@@ -1,3 +1,12 @@
+## 20.0.1.0.5 (2026-12-02)
+
+- Fixed PICKSPLIT-001: the manual backorder wizard proposed as kept quantity the
+  forecast of the product in its stock unit, without converting it to the unit
+  of the move. A move in dozens with 6 units available proposed 6 dozen kept,
+  and a move with stock missing proposed a negative quantity. The proposed kept
+  quantity is now converted to the move unit, at least the reserved quantity,
+  and limited between 0 and the demand.
+
 ## 20.0.1.0.4 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
