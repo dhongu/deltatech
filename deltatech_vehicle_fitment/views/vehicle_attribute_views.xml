@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_vehicle_attribute_list" model="ir.ui.view">
+        <field name="name">vehicle.attribute.list</field>
+        <field name="model">vehicle.attribute</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+            </list>
+        </field>
+    </record>
+    <record id="view_vehicle_attribute_form" model="ir.ui.view">
+        <field name="name">vehicle.attribute.form</field>
+        <field name="model">vehicle.attribute</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. Engine" /></h1>
+                    </div>
+                    <field name="value_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="name" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_vehicle_attribute" model="ir.actions.act_window">
+        <field name="name">Vehicle Attributes</field>
+        <field name="res_model">vehicle.attribute</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a vehicle attribute</p>
+            <p>Attributes tell apart variants of the same model, e.g. the engine of a combine or the body type of a car.</p>
+        </field>
+    </record>
+</odoo>
