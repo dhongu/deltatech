@@ -101,6 +101,16 @@ class TestVehicleFitment(TransactionCase):
         self.assertEqual(self.m7120.product_count, 3)
         self.assertEqual(self.case.model_count, 3)
         self.assertEqual(self.p_model.vehicle_fitment_count, 1)
+        # brand and series counts are grouped queries; they must match the Parts lists
+        brands = self.case | self.claas
+        self.assertEqual(brands.mapped("product_count"), [5, 1])
+        self.assertEqual(self.case.product_count, len(self._fit("vehicle_fit_brand_id", self.case)))
+        self.assertEqual(self.axial.product_count, len(self._fit("vehicle_fit_series_id", self.axial)))
+        self.p_old.active = False
+        self.case.invalidate_recordset(["product_count"])
+        self.axial.invalidate_recordset(["product_count"])
+        self.assertEqual(self.case.product_count, 4)
+        self.assertEqual(self.axial.product_count, 4)
 
     def test_constraints(self):
         with self.assertRaises(ValidationError):

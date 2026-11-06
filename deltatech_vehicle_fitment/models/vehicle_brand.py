@@ -29,9 +29,15 @@ class VehicleBrand(models.Model):
             brand.model_count = counts.get(brand.id, 0)
 
     def _compute_product_count(self):
-        Product = self.env["product.template"]
+        # one grouped query for all brands; a product with several fitments on the same brand counts once
+        groups = self.env["vehicle.fitment"]._read_group(
+            [("brand_id", "in", self.ids), ("product_tmpl_id.active", "=", True)],
+            ["brand_id"],
+            ["product_tmpl_id:count_distinct"],
+        )
+        counts = {brand.id: count for brand, count in groups}
         for brand in self:
-            brand.product_count = Product.search_count([("vehicle_fit_brand_id", "in", brand.ids)]) if brand.id else 0
+            brand.product_count = counts.get(brand.id, 0)
 
     def action_view_models(self):
         self.ensure_one()

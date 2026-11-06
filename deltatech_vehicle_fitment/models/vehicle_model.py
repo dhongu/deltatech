@@ -88,6 +88,8 @@ class VehicleModel(models.Model):
                 raise ValidationError(self.env._("The start year must be before the end year."))
 
     def _compute_product_count(self):
+        # Shown only on the model form (one record). It reuses the shop search, years and
+        # attributes included, so the count always matches the Parts list it opens.
         Product = self.env["product.template"]
         for model in self:
             model.product_count = Product.search_count([("vehicle_fit_model_id", "in", model.ids)]) if model.id else 0
