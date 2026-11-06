@@ -1,6 +1,8 @@
 # © 2026 Terrabit
 # See README.rst file on the addons root folder for license details
 
+from collections.abc import Iterable
+
 from odoo import api, fields, models
 from odoo.fields import Domain
 
@@ -40,36 +42,43 @@ class ProductTemplate(models.Model):
         self.vehicle_fit_model_id = False
 
     @api.model
-    def _vehicle_ids_from_search(self, comodel, operator, value):
-        if operator not in ("in", "="):
-            return None
-        if isinstance(value, int):
-            value = [value]
-        if isinstance(value, str):
-            return self.env[comodel].search([("display_name", "ilike", value)])
-        return self.env[comodel].browse([v for v in value if v])
+    def _search_vehicle_fit(self, comodel, operator, value, fitment_domain):
+        """Search products by the vehicle they fit.
+
+        ``fitment_domain(record)`` gives the fitments that match one brand, series or model.
+        An empty value (``= False``) means products without any fitment.
+        """
+        if operator == "any":
+            # text typed in the search bar arrives as ("any", [("display_name", "ilike", "7120")])
+            records = self.env[comodel].search(Domain(value))
+            with_none = False
+        elif operator not in ("in", "="):
+            return NotImplemented
+        else:
+            # Odoo 19 passes "in" values as an OrderedSet
+            values = list(value) if isinstance(value, Iterable) else [value]
+            records = self.env[comodel].browse([v for v in values if v])
+            with_none = any(not v for v in values)
+        domains = []
+        if records:
+            fitments = Domain.OR([fitment_domain(record) for record in records])
+            domains.append(Domain("vehicle_fitment_ids", "any", fitments))
+        if with_none:
+            domains.append(Domain("vehicle_fitment_ids", "=", False))
+        return Domain.OR(domains) if domains else Domain.FALSE
 
     def _search_vehicle_fit_brand(self, operator, value):
-        brands = self._vehicle_ids_from_search("vehicle.brand", operator, value)
-        if brands is None:
-            return NotImplemented
-        return [("vehicle_fitment_ids", "any", [("brand_id", "in", brands.ids)])]
+        return self._search_vehicle_fit(
+            "vehicle.brand", operator, value, lambda brand: Domain("brand_id", "=", brand.id)
+        )
 
     def _search_vehicle_fit_series(self, operator, value):
-        series = self._vehicle_ids_from_search("vehicle.series", operator, value)
-        if series is None:
-            return NotImplemented
         Fitment = self.env["vehicle.fitment"]
-        domain = Domain.OR([Fitment._domain_for_series(s) for s in series]) if series else Domain.FALSE
-        return Domain("vehicle_fitment_ids", "any", domain)
+        return self._search_vehicle_fit("vehicle.series", operator, value, Fitment._domain_for_series)
 
     def _search_vehicle_fit_model(self, operator, value):
-        vehicle_models = self._vehicle_ids_from_search("vehicle.model", operator, value)
-        if vehicle_models is None:
-            return NotImplemented
         Fitment = self.env["vehicle.fitment"]
-        domain = Domain.OR([Fitment._domain_for_model(m) for m in vehicle_models]) if vehicle_models else Domain.FALSE
-        return Domain("vehicle_fitment_ids", "any", domain)
+        return self._search_vehicle_fit("vehicle.model", operator, value, Fitment._domain_for_model)
 
     @api.model
     def _vehicle_domain(self, vehicle_model, include_universal=True):
