@@ -160,7 +160,10 @@ Denumire produs, Cod OEM, Sugestie AI) și bifa **Verificat**. Lista se poate ed
 multe rânduri deodată.
 
 Folosiți filtrul **De verificat** pentru liniile venite din importuri și încă neconfirmate, și
-gruparea după **Sursă** pentru a le lua pe rând. După verificare, bifați **Verificat** pe linie.
+gruparea după **Sursă** pentru a le lua pe rând. Filtrele **Nivel marcă**, **Nivel serie** și
+**Nivel model** arată liniile de pe un anumit nivel (de exemplu piesele legate doar pe marcă, care
+merită de obicei detaliate pe serie sau model), iar grupările după **Marcă** și **Serie** adună
+liniile pe vehicul. După verificare, bifați **Verificat** pe linie.
 
 ![Lista Compatibilități vehicule: nouă linii cu coloanele Produs, Marcă, Serie, Model, Nivel, Notă, Sursă și Verificat; liniile din Feed furnizor și Manual sunt bifate Verificat, cele din Cod OEM, Categorie produs și Denumire produs nu](../static/description/05_lista_compatibilitati.png)
 
@@ -195,6 +198,7 @@ consumabile.
 - [ ] Butonul **Piese** de pe modelul 7120 arată piesele legate de model, de seria Axial-Flow 20 și de marca Case IH, dar nu **Injector FPT 10.3** (limitat la motorul FPT 10.3).
 - [ ] Butonul **Piese** de pe modelul 8120 (motor FPT 10.3) arată și **Injector FPT 10.3**.
 - [ ] Butonul **Piese** de pe marca Case IH numără fiecare produs o singură dată, chiar dacă are mai multe linii pe marcă; produsele arhivate nu se numără.
+- [ ] Butonul **Piese** de pe seria Axial-Flow 20 (**Vânzări → Configurare → Vehicule → Serii vehicule**) numără piesele legate de serie, de modelele ei și de marca Case IH (fără limitare de ani sau motor), fiecare produs o singură dată.
 - [ ] Un produs bifat **Se potrivește la toate vehiculele** apare cu filtrul omonim din lista de produse, iar filtrul **Fără vehicule** arată doar produsele fără linii și fără această bifă.
 - [ ] A doua linie identică (același produs, aceeași marcă, serie și model) este refuzată cu mesajul de unicitate.
 - [ ] În **Compatibilități vehicule**, filtrul **De verificat** arată doar liniile nebifate **Verificat**.
@@ -209,6 +213,9 @@ consumabile.
 | Seria … nu aparține mărcii … | Pe un model s-a ales o serie a altei mărci | Corectați seria sau marca modelului |
 | Anul de început trebuie să fie înaintea anului de sfârșit. | **An de la** este mai mare decât **An până la** | Corectați anii; lăsați **An până la** gol pentru modelele încă în fabricație |
 | Seria trebuie să fie unică pe marcă. / Marca de vehicul trebuie să fie unică. | Seria sau marca există deja (poate arhivată) | Căutați înregistrarea existentă, inclusiv cu filtrul **Arhivat** |
+| Tipul de vehicul trebuie să fie unic. | Tipul există deja (poate arhivat) | Folosiți tipul existent sau reactivați-l |
+| Atributul de vehicul trebuie să fie unic. | Există deja un atribut cu același nume | Adăugați valorile noi în atributul existent |
+| Valoarea trebuie să fie unică pe atribut. | Atributul are deja o valoare cu același nume | Folosiți valoarea existentă |
 | La salvarea produsului apare o eroare de drepturi de acces | Utilizatorul nu are dreptul de a modifica produse (**Produse: Creare**) | Acordați dreptul sau adăugați linia din **Vânzări → Produse → Compatibilități vehicule** |
 | O piesă nu apare la un model, deși e legată de seria lui | Linia e limitată la alți ani sau la alt atribut (motor) decât ale modelului | Verificați coloanele **An de la**, **An până la** și **Doar pentru** ale liniei |
 
