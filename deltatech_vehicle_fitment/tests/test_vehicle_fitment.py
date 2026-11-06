@@ -92,6 +92,20 @@ class TestVehicleFitment(TransactionCase):
         )
         self.assertEqual(self._fit("vehicle_fit_brand_id", self.claas), self.p_claas)
 
+    def test_fit_without_vehicle(self):
+        # "= False" on the search fields means products without any fitment, not an error
+        Product = self.env["product.template"]
+        for field in ("vehicle_fit_brand_id", "vehicle_fit_series_id", "vehicle_fit_model_id"):
+            found = Product.search([("id", "in", self.products.ids), (field, "=", False)])
+            self.assertEqual(found, self.p_universal, field)
+        found = Product.search(
+            [("id", "in", self.products.ids), ("vehicle_fit_brand_id", "in", [False, self.claas.id])]
+        )
+        self.assertEqual(found, self.p_universal | self.p_claas)
+        # text typed in the product search bar
+        found = Product.search([("id", "in", self.products.ids), ("vehicle_fit_model_id", "ilike", "Lexion 580")])
+        self.assertEqual(found, self.p_claas)
+
     def test_vehicle_domain_universal(self):
         Product = self.env["product.template"]
         found = Product.search([("id", "in", self.products.ids)] + list(Product._vehicle_domain(self.lexion)))
