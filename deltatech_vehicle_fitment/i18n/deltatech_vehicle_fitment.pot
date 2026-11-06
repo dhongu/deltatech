@@ -1,0 +1,644 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_vehicle_fitment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 09:20+0000\n"
+"PO-Revision-Date: 2026-11-06 09:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_fitment
+msgid ""
+"A fitment says which brand, series or model a part fits. A part linked to a "
+"series fits every model of it."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_series
+msgid ""
+"A series or generation groups related models, e.g. John Deere 6000 - 30 or "
+"Volkswagen Golf VIII."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__ai
+msgid "AI suggestion"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__active
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__active
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__active
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__active
+msgid "Active"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_search
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_search
+msgid "Archived"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__attribute_id
+msgid "Attribute"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__attribute_value_ids
+msgid "Attributes"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_attribute
+msgid ""
+"Attributes tell apart variants of the same model, e.g. the engine of a "
+"combine or the body type of a car."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__brand_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__brand_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__brand_id
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__level__brand
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_search
+msgid "Brand"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+msgid "Brand Level"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_brand
+msgid ""
+"Brands group the series and models your parts fit, e.g. Case IH, Claas, "
+"Peugeot."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__complete_name
+msgid "Complete Name"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__verified
+msgid ""
+"Confirmed by a person. Imports do not overwrite or remove verified fitments."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_series
+msgid "Create a series"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_attribute
+msgid "Create a vehicle attribute"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_brand
+msgid "Create a vehicle brand"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_model
+msgid "Create a vehicle model"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_type
+msgid "Create a vehicle type"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__create_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__create_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__create_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__create_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__create_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__create_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__create_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__create_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__create_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__create_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__create_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__create_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_universal
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_universal
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_search_view
+msgid "Fits All Vehicles"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fit_brand_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fit_brand_id
+msgid "Fits Brand"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fit_model_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fit_model_id
+msgid "Fits Model"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fit_series_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fit_series_id
+msgid "Fits Series"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_type
+msgid ""
+"For example tractor, combine harvester, baler, passenger car, SUV, van."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__image_128
+msgid "Image 128"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__import
+msgid "Import"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__write_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__write_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__write_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__write_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__write_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__write_uid
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__write_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__write_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__write_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__write_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__write_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__write_date
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_model__year_to
+msgid "Leave empty while the model is still in production."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_series__year_to
+msgid "Leave empty while the series is still in production."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__level
+msgid "Level"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_fitment
+msgid "Link parts to vehicles"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__manual
+msgid "Manual"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__model_id
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__level__model
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
+msgid "Model"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__model_count
+msgid "Model Count"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+msgid "Model Level"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_model__name
+msgid "Model as the customer knows it, e.g. 6230PR, Axial-Flow 7120, 308 III"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__model_ids
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__model_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_form
+msgid "Models"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_model
+msgid ""
+"Models are what the customer selects in the shop, e.g. Case IH Axial-Flow "
+"7120 (2008–2013)."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__name
+msgid "Name"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__note
+msgid "Note"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__oem
+msgid "OEM code"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__attribute_value_ids
+msgid "Only for"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_form
+msgid "Parts"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#. odoo-python
+#: code:addons/deltatech_vehicle_fitment/models/product_template.py:0
+msgid "Parts for %s"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_product_template
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__product_tmpl_id
+msgid "Product"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__product_count
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__product_count
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__product_count
+msgid "Product Count"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__category
+msgid "Product category"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__name
+msgid "Product name"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__year_from
+msgid "Restricts the fitment to vehicles built from this year."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__year_to
+msgid "Restricts the fitment to vehicles built until this year."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__attribute_value_ids
+msgid ""
+"Restricts the fitment to vehicles with one of these attributes, e.g. a given"
+" engine."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__sequence
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__sequence
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__sequence
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__sequence
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__sequence
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_type__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__series_ids
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__series_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__series_id
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__level__series
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
+msgid "Series"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+msgid "Series Level"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_series__name
+msgid "Series or generation, e.g. 6000 - 30, Lexion 400, Golf VIII"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__source
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+msgid "Source"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__supplier
+msgid "Supplier feed"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#. odoo-python
+#: code:addons/deltatech_vehicle_fitment/models/vehicle_fitment.py:0
+msgid "The model must belong to the selected brand and series."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__level
+msgid ""
+"The most specific level the part was confirmed for. A part that fits a whole"
+" series also fits every model of that series."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_fitment_fitment_uniq
+msgid "The product already has a fitment for this vehicle."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#. odoo-python
+#: code:addons/deltatech_vehicle_fitment/models/vehicle_model.py:0
+msgid "The series %(series)s does not belong to the brand %(brand)s."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_series_name_uniq
+msgid "The series must be unique per brand."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#. odoo-python
+#: code:addons/deltatech_vehicle_fitment/models/vehicle_fitment.py:0
+msgid "The series must belong to the selected brand."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#. odoo-python
+#: code:addons/deltatech_vehicle_fitment/models/vehicle_fitment.py:0
+#: code:addons/deltatech_vehicle_fitment/models/vehicle_model.py:0
+msgid "The start year must be before the end year."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_attribute_value_value_uniq
+msgid "The value must be unique per attribute."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_attribute_name_uniq
+msgid "The vehicle attribute must be unique."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_brand_name_uniq
+msgid "The vehicle brand must be unique."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_type_name_uniq
+msgid "The vehicle type must be unique."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+msgid "To Verify"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_product_product__vehicle_universal
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_product_template__vehicle_universal
+msgid ""
+"Universal part or consumable, shown for every vehicle the customer selects."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__value_ids
+msgid "Values"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_attribute
+msgid "Vehicle Attribute"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_attribute_value
+msgid "Vehicle Attribute Value"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_attribute
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_attribute
+msgid "Vehicle Attributes"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_brand
+msgid "Vehicle Brand"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_brand
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_brand
+msgid "Vehicle Brands"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_fitment
+msgid "Vehicle Fitment"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fitment_count
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fitment_count
+msgid "Vehicle Fitment Count"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fitment_ids
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fitment_ids
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_fitment
+msgid "Vehicle Fitments"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_model
+msgid "Vehicle Model"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_model
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_model
+msgid "Vehicle Models"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_series
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_series
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_series
+msgid "Vehicle Series"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_type
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__type_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__type_id
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
+msgid "Vehicle Type"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_type
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__type_ids
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_type
+msgid "Vehicle Types"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_config
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_form_view
+msgid "Vehicles"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__verified
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
+msgid "Verified"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_search_view
+msgid "Without Vehicles"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__year_from
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__year_from
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__year_from
+msgid "Year From"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__year_to
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__year_to
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__year_to
+msgid "Year To"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_form
+msgid "e.g. 6000 - 30"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
+msgid "e.g. Axial-Flow 7120"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_attribute_form
+msgid "e.g. Engine"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_attribute__name
+msgid "e.g. Engine, Body type, Seats"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_model__attribute_value_ids
+msgid "e.g. Engine: CDC 8.3, Body type: SUV"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+msgid "e.g. John Deere"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__note
+msgid "e.g. from chassis number X, left side"
+msgstr ""
