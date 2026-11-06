@@ -8,8 +8,8 @@
                 <field name="brand_id" />
                 <field name="name" />
                 <field name="type_id" optional="show" />
-                <field name="year_from" optional="show" />
-                <field name="year_to" optional="show" />
+                <field name="year_from" optional="show" options="{'enable_formatting': false}" />
+                <field name="year_to" optional="show" options="{'enable_formatting': false}" />
             </list>
         </field>
     </record>
@@ -36,8 +36,8 @@
                             <field name="active" invisible="1" />
                         </group>
                         <group>
-                            <field name="year_from" />
-                            <field name="year_to" />
+                            <field name="year_from" options="{'enable_formatting': false}" />
+                            <field name="year_to" options="{'enable_formatting': false}" />
                         </group>
                     </group>
                     <notebook>
@@ -48,8 +48,8 @@
                                     <field name="name" />
                                     <field name="brand_id" column_invisible="1" />
                                     <field name="type_id" />
-                                    <field name="year_from" />
-                                    <field name="year_to" />
+                                    <field name="year_from" options="{'enable_formatting': false}" />
+                                    <field name="year_to" options="{'enable_formatting': false}" />
                                     <field name="attribute_value_ids" widget="many2many_tags" />
                                 </list>
                             </field>

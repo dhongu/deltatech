@@ -82,9 +82,12 @@ class ProductTemplate(models.Model):
     @api.model
     def _vehicle_fitment_products_action(self, domain, name):
         action = self.env["ir.actions.act_window"]._for_xml_id("product.product_template_action_all")
+        title = self.env._("Parts for %s", name)
         action.update(
             {
-                "name": self.env._("Parts for %s", name),
+                "name": title,
+                # the web client shows display_name as the list title, not name
+                "display_name": title,
                 "domain": domain,
                 "context": {"create": False},
             }

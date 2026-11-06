@@ -10,8 +10,8 @@
                 <field name="series_id" />
                 <field name="model_id" />
                 <field name="level" optional="show" />
-                <field name="year_from" optional="hide" />
-                <field name="year_to" optional="hide" />
+                <field name="year_from" optional="hide" options="{'enable_formatting': false}" />
+                <field name="year_to" optional="hide" options="{'enable_formatting': false}" />
                 <field name="attribute_value_ids" widget="many2many_tags" optional="hide" />
                 <field name="note" optional="show" />
                 <field name="source" optional="show" />
