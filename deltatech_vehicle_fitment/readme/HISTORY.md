@@ -3,3 +3,5 @@
 - Initial version: vehicle catalog (types, brands, series, models, attributes), product
   fitments at brand, series or model level with years and attribute restrictions,
   universal parts and product search by the vehicle they fit.
+- Production years are shown without a thousands separator (2008, not 2.008).
+- Consultant sheet with screenshots (RO) and usage screenshots (EN).

@@ -43,8 +43,8 @@
                                     <field name="sequence" widget="handle" />
                                     <field name="name" />
                                     <field name="type_id" />
-                                    <field name="year_from" />
-                                    <field name="year_to" />
+                                    <field name="year_from" options="{'enable_formatting': false}" />
+                                    <field name="year_to" options="{'enable_formatting': false}" />
                                 </list>
                             </field>
                         </page>
