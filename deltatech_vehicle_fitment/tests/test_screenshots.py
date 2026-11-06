@@ -1,17 +1,17 @@
 # © 2026 Terrabit
 # See README.rst file on addons root folder for license details
 #
-# Capturi de ecran pentru fișa „Compatibilitatea pieselor cu vehiculele" — generate în
-# timpul testelor, în limba RO (fișa) și EN (readme/USAGE.md), pe compania
-# „Demo Piese Agricole SRL".
+# Screenshots for the consultant sheet "Parts compatibility with vehicles", generated
+# during the tests, in Romanian (the sheet) and English (readme/USAGE.md), on the test
+# company "Demo Piese Agricole SRL".
 #
-# Catalogul de vehicule: combinele Case IH Axial-Flow (seria Axial-Flow 20, cu motorul ca
-# atribut), tractorul Case IH Magnum 335, combina Claas Lexion 480 și autoturismul
-# Peugeot 2008 II (caroseria ca atribut), pentru covorașe auto. Piesele sunt legate la
-# nivel de model, serie sau marcă, din surse diferite, unele încă neverificate.
+# Vehicle catalog: Case IH Axial-Flow combines (Axial-Flow 20 series, with the engine as
+# an attribute), the Case IH Magnum 335 tractor, the Claas Lexion 480 combine and the
+# Peugeot 2008 II car (body type as an attribute), for car mats. Parts are linked at
+# model, series or brand level, from different sources, some not verified yet.
 #
-# Rulare:
-#   ./odoo/odoo-bin -c odoo.conf -d <db> \
+# Run:
+#   ./odoo/odoo-bin -c odoo.conf -d <db> --without-demo=True \
 #       -i deltatech_vehicle_fitment,deltatech_doc_screenshots \
 #       --test-tags=/deltatech_vehicle_fitment:TestVehicleFitmentScreenshots --stop-after-init
 import unittest
@@ -42,7 +42,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
     @classmethod
     def setUpClass(cls):
         if ScreenshotCase is None:
-            raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
+            raise unittest.SkipTest("deltatech_doc_screenshots is not available")
         super().setUpClass()
         cls.prepare_ro_company(name="Demo Piese Agricole SRL")
         env = cls.env
@@ -126,7 +126,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
         Product = env["product.template"]
 
         def product(ro, en, code, price, **vals):
-            # prețul în RON: fără companie, produsul ia moneda companiei principale
+            # price in RON: without a company the product takes the main company currency
             vals.setdefault("company_id", env.company.id)
             rec = Product.create({"name": ro, "default_code": code, "list_price": price, "type": "consu", **vals})
             cls._tr(rec, ro, en)
@@ -170,7 +170,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
 
     def _shots(self):
         return [
-            # 1. marca, cu seriile ei și butoanele Modele / Piese
+            # 1. the brand, with its series and the Models / Parts buttons
             {
                 "url": f"id={self.case.id}&model=vehicle.brand&view_type=form",
                 "name": "01_marca_serii.png",
@@ -178,7 +178,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
                 "settle": 2000,
                 "highlight": ["div[name='series_ids'] .o_list_renderer", "button[name='action_view_products']"],
             },
-            # 2. modelul: seria, anii de fabricație și motorul
+            # 2. the model: series, production years and engine
             {
                 "url": f"id={self.m7120.id}&model=vehicle.model&view_type=form",
                 "name": "02_model_vehicul.png",
@@ -191,7 +191,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
                     "div[name='attribute_value_ids']",
                 ],
             },
-            # 3. produsul, tab-ul Vehicule: compatibilități pe model și pe serie
+            # 3. the product, Vehicles tab: fitments at model and series level
             {
                 "url": f"id={self.belt.id}&model=product.template&view_type=form",
                 "name": "03_produs_vehicule.png",
@@ -201,7 +201,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
                 "settle": 2000,
                 "highlight": ["div[name='vehicle_universal']", "div[name='vehicle_fitment_ids']"],
             },
-            # 4. piesele care se potrivesc la un model (butonul Piese de pe model)
+            # 4. the parts that fit a model (Parts button on the model)
             {
                 "url": f"id={self.m7120.id}&model=vehicle.model&view_type=form",
                 "name": "04_piese_model.png",
@@ -210,7 +210,7 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
                 "wait_after": ".o_kanban_view, .o_list_view",
                 "settle": 2500,
             },
-            # 5. toate compatibilitățile: sursa și bifa Verificat
+            # 5. all fitments: source and Verified flag
             {
                 "url": f"action={self.act_fitment}&view_type=list",
                 "name": "05_lista_compatibilitati.png",
