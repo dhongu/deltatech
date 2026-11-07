@@ -64,7 +64,13 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
         cls._tr(body, "Caroserie", "Body type")
 
         Brand = env["vehicle.brand"]
-        cls.case = Brand.create({"name": "Case IH", "type_ids": [Command.set((combine | tractor).ids)]})
+        cls.case = Brand.create(
+            {
+                "name": "Case IH",
+                "type_ids": [Command.set((combine | tractor).ids)],
+                "alias_names": "CASE-IH, INTERNATIONAL",
+            }
+        )
         claas = Brand.create({"name": "Claas", "type_ids": [Command.set(combine.ids)]})
         peugeot = Brand.create({"name": "Peugeot", "type_ids": [Command.set(car.ids)]})
 
@@ -176,7 +182,11 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
                 "name": "01_marca_serii.png",
                 "wait": ".o_form_view",
                 "settle": 2000,
-                "highlight": ["div[name='series_ids'] .o_list_renderer", "button[name='action_view_products']"],
+                "highlight": [
+                    "div[name='alias_names']",
+                    "div[name='series_ids'] .o_list_renderer",
+                    "button[name='action_view_products']",
+                ],
             },
             # 2. the model: series, production years and engine
             {
