@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 09:20+0000\n"
-"PO-Revision-Date: 2026-11-06 09:20+0000\n"
+"POT-Creation-Date: 2026-11-07 05:38+0000\n"
+"PO-Revision-Date: 2026-11-07 05:38+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -325,6 +325,19 @@ msgid "Only for"
 msgstr ""
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__alias_names
+msgid "Other Names"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_brand__alias_names
+msgid ""
+"Other spellings of the brand, separated by commas, e.g. CASE-IH, "
+"INTERNATIONAL CASE IH. Used to recognize the brand in category names and "
+"imported texts."
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_form
@@ -616,6 +629,11 @@ msgstr ""
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
 msgid "e.g. Axial-Flow 7120"
+msgstr ""
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+msgid "e.g. CASE-IH, INTERNATIONAL CASE IH"
 msgstr ""
 
 #. module: deltatech_vehicle_fitment

@@ -14,6 +14,11 @@ class VehicleBrand(models.Model):
     active = fields.Boolean(default=True)
     image_128 = fields.Image(max_width=128, max_height=128)
     type_ids = fields.Many2many("vehicle.type", string="Vehicle Types")
+    alias_names = fields.Char(
+        string="Other Names",
+        help="Other spellings of the brand, separated by commas, e.g. CASE-IH, INTERNATIONAL CASE IH. "
+        "Used to recognize the brand in category names and imported texts.",
+    )
     series_ids = fields.One2many("vehicle.series", "brand_id", string="Series")
     model_ids = fields.One2many("vehicle.model", "brand_id", string="Models")
     model_count = fields.Integer(compute="_compute_model_count")

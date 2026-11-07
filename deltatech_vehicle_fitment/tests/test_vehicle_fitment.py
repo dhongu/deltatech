@@ -13,9 +13,9 @@ class TestVehicleFitment(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.combine = cls.env["vehicle.type"].create({"name": "Combine harvester"})
-        cls.case = cls.env["vehicle.brand"].create({"name": "Case IH"})
-        cls.claas = cls.env["vehicle.brand"].create({"name": "Claas"})
+        cls.combine = cls.env["vehicle.type"].create({"name": "VF Combine harvester"})
+        cls.case = cls.env["vehicle.brand"].create({"name": "VF Case IH"})
+        cls.claas = cls.env["vehicle.brand"].create({"name": "VF Claas"})
         cls.axial = cls.env["vehicle.series"].create(
             {"name": "Axial-Flow 20", "brand_id": cls.case.id, "type_id": cls.combine.id}
         )
@@ -75,7 +75,7 @@ class TestVehicleFitment(TransactionCase):
         self.assertEqual(fitment.level, "model")
         self.assertEqual(self.p_series.vehicle_fitment_ids.level, "series")
         self.assertEqual(self.p_brand.vehicle_fitment_ids.level, "brand")
-        self.assertEqual(self.m7120.complete_name, "Case IH Axial-Flow 7120 (2008–2013)")
+        self.assertEqual(self.m7120.complete_name, "VF Case IH Axial-Flow 7120 (2008–2013)")
 
     def test_fit_model(self):
         # model, series and brand level fitments; the FPT engine and the pre-2005 seal do not fit

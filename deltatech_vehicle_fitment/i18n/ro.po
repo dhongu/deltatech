@@ -122,22 +122,22 @@ msgstr "Creați o serie"
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_attribute
 msgid "Create a vehicle attribute"
-msgstr "Creați un atribut de vehicul"
+msgstr "Creați un atribut de utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_brand
 msgid "Create a vehicle brand"
-msgstr "Creați o marcă de vehicul"
+msgstr "Creați o marcă de utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_model
 msgid "Create a vehicle model"
-msgstr "Creați un model de vehicul"
+msgstr "Creați un model de utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_type
 msgid "Create a vehicle type"
-msgstr "Creați un tip de vehicul"
+msgstr "Creați un tip de utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__create_uid
@@ -178,7 +178,7 @@ msgstr "Nume afișat"
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_universal
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_search_view
 msgid "Fits All Vehicles"
-msgstr "Se potrivește la toate vehiculele"
+msgstr "Se potrivește la toate utilajele"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fit_brand_id
@@ -266,7 +266,7 @@ msgstr "Nivel"
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_fitment
 msgid "Link parts to vehicles"
-msgstr "Legați piesele de vehicule"
+msgstr "Legați piesele de utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__manual
@@ -339,6 +339,22 @@ msgid "Only for"
 msgstr "Doar pentru"
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__alias_names
+msgid "Other Names"
+msgstr "Alte denumiri"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_brand__alias_names
+msgid ""
+"Other spellings of the brand, separated by commas, e.g. CASE-IH, "
+"INTERNATIONAL CASE IH. Used to recognize the brand in category names and "
+"imported texts."
+msgstr ""
+"Alte scrieri ale mărcii, separate prin virgulă, de ex. CASE-IH, "
+"INTERNATIONAL CASE IH. Folosite pentru a recunoaște marca în numele "
+"categoriilor și în textele importate."
+
+#. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_series_form
@@ -378,12 +394,12 @@ msgstr "Denumire produs"
 #: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__year_from
 msgid "Restricts the fitment to vehicles built from this year."
 msgstr ""
-"Limitează compatibilitatea la vehiculele fabricate începând cu acest an."
+"Limitează compatibilitatea la utilajele fabricate începând cu acest an."
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__year_to
 msgid "Restricts the fitment to vehicles built until this year."
-msgstr "Limitează compatibilitatea la vehiculele fabricate până în acest an."
+msgstr "Limitează compatibilitatea la utilajele fabricate până în acest an."
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__attribute_value_ids
@@ -391,7 +407,7 @@ msgid ""
 "Restricts the fitment to vehicles with one of these attributes, e.g. a given"
 " engine."
 msgstr ""
-"Limitează compatibilitatea la vehiculele cu unul dintre aceste atribute, de "
+"Limitează compatibilitatea la utilajele cu unul dintre aceste atribute, de "
 "ex. un anumit motor."
 
 #. module: deltatech_vehicle_fitment
@@ -454,7 +470,7 @@ msgstr ""
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_fitment_fitment_uniq
 msgid "The product already has a fitment for this vehicle."
-msgstr "Produsul are deja o compatibilitate pentru acest vehicul."
+msgstr "Produsul are deja o compatibilitate pentru acest utilaj."
 
 #. module: deltatech_vehicle_fitment
 #. odoo-python
@@ -488,17 +504,17 @@ msgstr "Valoarea trebuie să fie unică pe atribut."
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_attribute_name_uniq
 msgid "The vehicle attribute must be unique."
-msgstr "Atributul de vehicul trebuie să fie unic."
+msgstr "Atributul de utilaj trebuie să fie unic."
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_brand_name_uniq
 msgid "The vehicle brand must be unique."
-msgstr "Marca de vehicul trebuie să fie unică."
+msgstr "Marca de utilaj trebuie să fie unică."
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_type_name_uniq
 msgid "The vehicle type must be unique."
-msgstr "Tipul de vehicul trebuie să fie unic."
+msgstr "Tipul de utilaj trebuie să fie unic."
 
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
@@ -511,7 +527,7 @@ msgstr "De verificat"
 msgid ""
 "Universal part or consumable, shown for every vehicle the customer selects."
 msgstr ""
-"Piesă universală sau consumabil, afișat pentru orice vehicul ales de client."
+"Piesă universală sau consumabil, afișat pentru orice utilaj ales de client."
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__value_ids
@@ -521,34 +537,34 @@ msgstr "Valori"
 #. module: deltatech_vehicle_fitment
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_attribute
 msgid "Vehicle Attribute"
-msgstr "Atribut vehicul"
+msgstr "Atribut utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_attribute_value
 msgid "Vehicle Attribute Value"
-msgstr "Valoare atribut vehicul"
+msgstr "Valoare atribut utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_attribute
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_attribute
 msgid "Vehicle Attributes"
-msgstr "Atribute vehicul"
+msgstr "Atribute utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_brand
 msgid "Vehicle Brand"
-msgstr "Marcă vehicul"
+msgstr "Marcă utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_brand
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_brand
 msgid "Vehicle Brands"
-msgstr "Mărci vehicule"
+msgstr "Mărci utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_fitment
 msgid "Vehicle Fitment"
-msgstr "Compatibilitate vehicul"
+msgstr "Compatibilitate utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fitment_count
@@ -562,25 +578,25 @@ msgstr "Număr compatibilități"
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fitment_ids
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_fitment
 msgid "Vehicle Fitments"
-msgstr "Compatibilități vehicule"
+msgstr "Compatibilități utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_model
 msgid "Vehicle Model"
-msgstr "Model vehicul"
+msgstr "Model utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_model
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_model
 msgid "Vehicle Models"
-msgstr "Modele vehicule"
+msgstr "Modele utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_series
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_series
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_series
 msgid "Vehicle Series"
-msgstr "Serii vehicule"
+msgstr "Serii utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_type
@@ -588,20 +604,20 @@ msgstr "Serii vehicule"
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__type_id
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
 msgid "Vehicle Type"
-msgstr "Tip vehicul"
+msgstr "Tip utilaj"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_type
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__type_ids
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_type
 msgid "Vehicle Types"
-msgstr "Tipuri vehicule"
+msgstr "Tipuri utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_config
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_form_view
 msgid "Vehicles"
-msgstr "Vehicule"
+msgstr "Utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__verified
@@ -612,7 +628,7 @@ msgstr "Verificat"
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_search_view
 msgid "Without Vehicles"
-msgstr "Fără vehicule"
+msgstr "Fără utilaje"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__year_from
@@ -637,6 +653,11 @@ msgstr "de ex. 6000 - 30"
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_form
 msgid "e.g. Axial-Flow 7120"
 msgstr "de ex. Axial-Flow 7120"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_brand_form
+msgid "e.g. CASE-IH, INTERNATIONAL CASE IH"
+msgstr "de ex. CASE-IH, INTERNATIONAL CASE IH"
 
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_attribute_form
