@@ -16,8 +16,14 @@ Vehicle Fitment
 .. |badge2| image:: https://img.shields.io/badge/github-terrabit--solutions%2Fbitshop-lightgray.png?logo=github
     :target: https://github.com/terrabit-solutions/bitshop/tree/19.0/deltatech_vehicle_fitment
     :alt: terrabit-solutions/bitshop
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/terrabit-solutions/bitshop/blob/19.0/deltatech_vehicle_fitment/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/terrabit-solutions/bitshop/tree/19.0/deltatech_vehicle_fitment
+    :alt: 9 automated tests · 87% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Lets customers and sales staff find the spare parts that fit a given
 vehicle or machine: a tractor, a combine harvester, a passenger car or a
