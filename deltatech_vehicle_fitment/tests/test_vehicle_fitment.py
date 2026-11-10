@@ -126,6 +126,13 @@ class TestVehicleFitment(TransactionCase):
         self.assertEqual(self.case.product_count, 4)
         self.assertEqual(self.axial.product_count, 4)
 
+    def test_vehicles_button_on_the_variant_form(self):
+        # the variant form inherits the Vehicles button of the template form
+        action = self.p_model.product_variant_id.action_view_vehicle_fitments()
+        self.assertEqual(action["domain"], [("product_tmpl_id", "=", self.p_model.id)])
+        arch = self.env["product.product"].get_view(self.env.ref("product.product_normal_form_view").id, "form")["arch"]
+        self.assertIn("action_view_vehicle_fitments", arch)
+
     def test_constraints(self):
         with self.assertRaises(ValidationError):
             self.env["vehicle.fitment"].create(

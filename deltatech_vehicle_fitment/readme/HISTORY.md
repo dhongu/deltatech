@@ -1,3 +1,10 @@
+## 19.0.1.1.1
+
+- The Vehicles button now works on the product variant form too. The variant form is built on the
+  product form and inherited the button, but the variant had no such action: a module extending
+  the variant form (for example `deltatech_nap`) failed to install or update with
+  *action_view_vehicle_fitments is not a valid action on product.product*.
+
 ## 19.0.1.1.0
 
 - Romanian interface: *utilaj* instead of *vehicul* (Mărci utilaje, Tip utilaj), the word used for agricultural machines.
