@@ -11,6 +11,7 @@
     "category": "Sales",
     "depends": ["sale"],
     "license": "OPL-1",
+    "consultant_sheet": "full",
     "data": [
         "security/ir.model.access.csv",
         "views/vehicle_type_views.xml",
