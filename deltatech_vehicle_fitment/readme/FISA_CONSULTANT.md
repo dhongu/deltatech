@@ -80,6 +80,9 @@ Vânzări / Administrator.
    tab-ul **Serie** al mărcii (Pasul 1) sau din **Vânzări → Configurare → Utilaje → Serii
    utilaje**, unde fiecare serie are tab-ul **Modele** și butonul **Piese**.
 4. **Modele utilaje** — creați modelele, cu anii de fabricație și atributele lor (Pasul 2).
+5. **Termenul din interfață** — implicit interfața în română spune **utilaj**. La un magazin de
+   piese auto alegeți **Vehicul** în **Vânzări → Configurare → Setări → Catalog produse → Termen în
+   română pentru vehicule** (Pasul 6). Alegerea se aplică tuturor modulelor de utilaje instalate.
 
 ## 6. Flux de utilizare
 
@@ -174,6 +177,25 @@ liniile pe utilaj. După verificare, bifați **Verificat** pe linie.
 
 ![Lista Compatibilități utilaje: nouă linii cu coloanele Produs, Marcă, Serie, Model, Nivel, Notă, Sursă și Verificat; liniile din Feed furnizor și Manual sunt bifate Verificat, cele din Cod OEM, Categorie produs și Denumire produs nu](../static/description/05_lista_compatibilitati.png)
 
+### Pasul 6 — Termenul din interfață: utilaj sau vehicul
+
+Deschideți **Vânzări → Configurare → Setări** și, în secțiunea **Catalog produse**, setarea
+**Termen în română pentru vehicule**:
+
+- **Utilaj (utilaje agricole)** — implicit; meniurile și câmpurile spun Utilaje, Mărci utilaje,
+  Tip utilaj;
+- **Vehicul (autoturisme, utilitare)** — pentru un magazin de piese auto; aceleași texte devin
+  Vehicule, Mărci vehicule, Tip vehicul.
+
+Apăsați **Salvare**. Textele se schimbă în toate modulele de compatibilitate instalate care au
+varianta „vehicul” (modulul de bază, selectorul din magazin, utilajul pe comanda de vânzare),
+după reîncărcarea paginii. Alegerea se păstrează la actualizarea modulelor și se aplică singură
+unui modul de compatibilitate instalat mai târziu. Setarea schimbă doar interfața în română;
+engleza rămâne „vehicle”.
+
+Revenirea pe **Utilaj** pune la loc traducerile obișnuite. Atenție: traducerile acestor texte
+modificate de mână din **Setări → Traduceri** se pierd la schimbarea setării.
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu intră în rapoarte contabile sau declarații.
@@ -210,6 +232,8 @@ consumabile.
 - [ ] Un produs bifat **Se potrivește la toate utilajele** apare cu filtrul omonim din lista de produse, iar filtrul **Fără utilaje** arată doar produsele fără linii și fără această bifă.
 - [ ] A doua linie identică (același produs, aceeași marcă, serie și model) este refuzată cu mesajul de unicitate.
 - [ ] În **Compatibilități utilaje**, filtrul **De verificat** arată doar liniile nebifate **Verificat**.
+- [ ] Cu interfața în română, după alegerea **Vehicul** la **Termen în română pentru vehicule** și reîncărcarea paginii, meniul **Vânzări → Configurare** arată **Vehicule** și **Mărci vehicule**; după revenirea pe **Utilaj**, din nou **Utilaje**.
+- [ ] Cu **Vehicul** ales, după actualizarea modulului (sau instalarea selectorului din magazin), textele rămân cu „vehicul”.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -250,9 +274,12 @@ Regenerare (pe o bază fără date demo, ca moneda companiei să poată fi RON):
 
 ## 11. Observații pentru manual
 
-- Interfața în română folosește termenul **utilaj** (Mărci utilaje, Tip utilaj), potrivit pieselor
-  agricole: semănători, prese, pluguri. La un magazin auto, termenul se poate schimba în **vehicul**
-  din traducerile bazei (**Setări → Traduceri**), fără modificări de cod.
+- Interfața în română folosește implicit termenul **utilaj** (Mărci utilaje, Tip utilaj), potrivit
+  pieselor agricole: semănători, prese, pluguri. La un magazin auto se alege **vehicul** din
+  setarea **Termen în română pentru vehicule** (Pasul 6), care rescrie traducerile tuturor
+  modulelor de compatibilitate instalate și le reaplică la fiecare actualizare. Nu schimbați
+  termenul din **Setări → Traduceri**: Odoo păstrează traducerile existente la actualizare, dar
+  setarea le suprascrie.
 
 Păstrați ideea centrală: **o piesă se leagă o singură dată, la nivelul cel mai larg la care se
 potrivește** (marcă, serie sau model), iar Odoo o arată la toate modelele de sub acel nivel. Anii

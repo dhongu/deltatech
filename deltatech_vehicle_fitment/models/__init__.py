@@ -6,3 +6,5 @@ from . import vehicle_model
 from . import vehicle_fitment
 from . import product_template
 from . import product_product
+from . import ir_module_module
+from . import res_config_settings

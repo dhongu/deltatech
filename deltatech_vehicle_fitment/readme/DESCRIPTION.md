@@ -15,6 +15,7 @@ Features:
 - Each fitment keeps its source (manual, import, supplier feed, product category,
   product name, OEM code, AI suggestion) and a Verified flag, so later imports can
   respect the fitments confirmed by a person.
+- Romanian term configurable: *utilaj* (machines, the default) or *vehicul* (car parts shops).
 
 This module is the base for the shop vehicle selector (brand → model → engine) and for
 the fitment imports.

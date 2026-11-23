@@ -8,3 +8,9 @@ Go to *Sales > Configuration > Vehicles*:
 
 Users need the *Sales / Administrator* group to edit the vehicle catalog and the
 *Sales / User* group to edit fitments.
+
+**Romanian term.** The Romanian interface says *utilaj* (machine), the word used for agricultural
+machines. A car parts shop can switch it to *vehicul* in *Sales > Configuration > Settings >
+Product Catalog > Romanian Term for Vehicles*. The choice applies to every installed vehicle
+module that ships the variant (`i18n_extra/ro_vehicul.po`) and is applied again after each
+module update or installation.

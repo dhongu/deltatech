@@ -1,0 +1,180 @@
+# Romanian translation, "vehicul" variant of deltatech_vehicle_fitment.
+# Applied instead of i18n/ro.po when Settings > Sales > Romanian Term for Vehicles is Vehicul.
+# Regenerate after ro.po changes: only the entries that say "utilaj".
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 09:20+0000\n"
+"PO-Revision-Date: 2026-11-06 09:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_attribute
+msgid "Create a vehicle attribute"
+msgstr "Creați un atribut de vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_brand
+msgid "Create a vehicle brand"
+msgstr "Creați o marcă de vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_model
+msgid "Create a vehicle model"
+msgstr "Creați un model de vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_type
+msgid "Create a vehicle type"
+msgstr "Creați un tip de vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_universal
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_universal
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_search_view
+msgid "Fits All Vehicles"
+msgstr "Se potrivește la toate vehiculele"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_fitment
+msgid "Link parts to vehicles"
+msgstr "Legați piesele de vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__year_from
+msgid "Restricts the fitment to vehicles built from this year."
+msgstr ""
+"Limitează compatibilitatea la vehiculele fabricate începând cu acest an."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__year_to
+msgid "Restricts the fitment to vehicles built until this year."
+msgstr "Limitează compatibilitatea la vehiculele fabricate până în acest an."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__attribute_value_ids
+msgid ""
+"Restricts the fitment to vehicles with one of these attributes, e.g. a given"
+" engine."
+msgstr ""
+"Limitează compatibilitatea la vehiculele cu unul dintre aceste atribute, de "
+"ex. un anumit motor."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_fitment_fitment_uniq
+msgid "The product already has a fitment for this vehicle."
+msgstr "Produsul are deja o compatibilitate pentru acest vehicul."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_attribute_name_uniq
+msgid "The vehicle attribute must be unique."
+msgstr "Atributul de vehicul trebuie să fie unic."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_brand_name_uniq
+msgid "The vehicle brand must be unique."
+msgstr "Marca de vehicul trebuie să fie unică."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.constraint,message:deltatech_vehicle_fitment.constraint_vehicle_type_name_uniq
+msgid "The vehicle type must be unique."
+msgstr "Tipul de vehicul trebuie să fie unic."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_product_product__vehicle_universal
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_product_template__vehicle_universal
+msgid ""
+"Universal part or consumable, shown for every vehicle the customer selects."
+msgstr ""
+"Piesă universală sau consumabil, afișat pentru orice vehicul ales de client."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_attribute
+msgid "Vehicle Attribute"
+msgstr "Atribut vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_attribute_value
+msgid "Vehicle Attribute Value"
+msgstr "Valoare atribut vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_attribute
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_attribute
+msgid "Vehicle Attributes"
+msgstr "Atribute vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_brand
+msgid "Vehicle Brand"
+msgstr "Marcă vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_brand
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_brand
+msgid "Vehicle Brands"
+msgstr "Mărci vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_fitment
+msgid "Vehicle Fitment"
+msgstr "Compatibilitate vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__vehicle_fitment_ids
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__vehicle_fitment_ids
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_fitment
+msgid "Vehicle Fitments"
+msgstr "Compatibilități vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_model
+msgid "Vehicle Model"
+msgstr "Model vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_model
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_model
+msgid "Vehicle Models"
+msgstr "Modele vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_series
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_series
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_series
+msgid "Vehicle Series"
+msgstr "Serii vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_vehicle_type
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_model__type_id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_series__type_id
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_model_search
+msgid "Vehicle Type"
+msgstr "Tip vehicul"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.actions.act_window,name:deltatech_vehicle_fitment.action_vehicle_type
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__type_ids
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_type
+msgid "Vehicle Types"
+msgstr "Tipuri vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.ui.menu,name:deltatech_vehicle_fitment.menu_vehicle_config
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_form_view
+msgid "Vehicles"
+msgstr "Vehicule"
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_search_view
+msgid "Without Vehicles"
+msgstr "Fără vehicule"
