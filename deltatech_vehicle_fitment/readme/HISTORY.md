@@ -1,3 +1,10 @@
+## 19.0.1.2.0
+
+- Romanian term configurable in the sales settings: *utilaj* (default) or *vehicul* for a car
+  parts shop. The *vehicul* variant (`i18n_extra/ro_vehicul.po`) is applied to all the vehicle
+  modules that ship it, and again after each module update, because Odoo keeps the existing
+  translations on update.
+
 ## 19.0.1.1.1
 
 - The Vehicles button now works on the product variant form too. The variant form is built on the

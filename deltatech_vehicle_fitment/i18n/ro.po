@@ -6,15 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 09:20+0000\n"
-"PO-Revision-Date: 2026-11-06 09:20+0000\n"
+"POT-Creation-Date: 2026-11-23 12:16+0000\n"
+"PO-Revision-Date: 2026-11-23 12:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"Plural-Forms: \n"
 
 #. module: deltatech_vehicle_fitment
 #: model_terms:ir.actions.act_window,help:deltatech_vehicle_fitment.action_vehicle_fitment
@@ -107,6 +106,11 @@ msgid "Complete Name"
 msgstr "Nume complet"
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări configurare"
+
+#. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,help:deltatech_vehicle_fitment.field_vehicle_fitment__verified
 msgid ""
 "Confirmed by a person. Imports do not overwrite or remove verified fitments."
@@ -162,7 +166,10 @@ msgid "Created on"
 msgstr "Creat la"
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_ir_module_module__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__display_name
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__display_name
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__display_name
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__display_name
@@ -205,7 +212,10 @@ msgid ""
 msgstr "De exemplu tractor, combină, presă de balotat, autoturism, SUV, dubă."
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_ir_module_module__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_product__id
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_res_config_settings__id
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__id
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__id
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__id
@@ -314,6 +324,11 @@ msgstr ""
 "(2008–2013)."
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_ir_module_module
+msgid "Module"
+msgstr "Modul"
+
+#. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__name
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute_value__name
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_brand__name
@@ -381,6 +396,11 @@ msgid "Product Count"
 msgstr "Număr produse"
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model,name:deltatech_vehicle_fitment.model_product_product
+msgid "Product Variant"
+msgstr "Variantă produs"
+
+#. module: deltatech_vehicle_fitment
 #: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__vehicle_fitment__source__category
 msgid "Product category"
 msgstr "Categorie produs"
@@ -409,6 +429,11 @@ msgid ""
 msgstr ""
 "Limitează compatibilitatea la utilajele cu unul dintre aceste atribute, de "
 "ex. un anumit motor."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_res_config_settings__vehicle_ro_term
+msgid "Romanian Term for Vehicles"
+msgstr "Termen în română pentru vehicule"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__sequence
@@ -517,6 +542,21 @@ msgid "The vehicle type must be unique."
 msgstr "Tipul de utilaj trebuie să fie unic."
 
 #. module: deltatech_vehicle_fitment
+#: model:ir.model.fields,help:deltatech_vehicle_fitment.field_res_config_settings__vehicle_ro_term
+msgid ""
+"The word the Romanian interface of the vehicle modules uses: utilaj for "
+"agricultural machines, vehicul for a car parts shop."
+msgstr ""
+"Cuvântul folosit în interfața în română a modulelor de compatibilitate: "
+"utilaj pentru utilaje agricole, vehicul pentru un magazin de piese auto."
+
+#. module: deltatech_vehicle_fitment
+#: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.res_config_settings_view_form
+msgid "The word used in the Romanian interface of the vehicle fitment modules"
+msgstr ""
+"Cuvântul folosit în interfața în română a modulelor de compatibilitate piese"
+
+#. module: deltatech_vehicle_fitment
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.view_vehicle_fitment_search
 msgid "To Verify"
 msgstr "De verificat"
@@ -528,6 +568,11 @@ msgid ""
 "Universal part or consumable, shown for every vehicle the customer selects."
 msgstr ""
 "Piesă universală sau consumabil, afișat pentru orice utilaj ales de client."
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__res_config_settings__vehicle_ro_term__utilaj
+msgid "Utilaj (machines)"
+msgstr "Utilaj (utilaje agricole)"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_attribute__value_ids
@@ -618,6 +663,11 @@ msgstr "Tipuri utilaje"
 #: model_terms:ir.ui.view,arch_db:deltatech_vehicle_fitment.product_template_form_view
 msgid "Vehicles"
 msgstr "Utilaje"
+
+#. module: deltatech_vehicle_fitment
+#: model:ir.model.fields.selection,name:deltatech_vehicle_fitment.selection__res_config_settings__vehicle_ro_term__vehicul
+msgid "Vehicul (cars, vans)"
+msgstr "Vehicul (autoturisme, utilitare)"
 
 #. module: deltatech_vehicle_fitment
 #: model:ir.model.fields,field_description:deltatech_vehicle_fitment.field_vehicle_fitment__verified

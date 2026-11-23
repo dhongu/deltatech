@@ -19,9 +19,9 @@ Vehicle Fitment
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/terrabit-solutions/bitshop/blob/19.0/deltatech_vehicle_fitment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/terrabit-solutions/bitshop/tree/19.0/deltatech_vehicle_fitment
-    :alt: 10 automated tests · 87% code coverage
+    :alt: 10 automated tests · 89% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -47,6 +47,8 @@ Features:
 - Each fitment keeps its source (manual, import, supplier feed, product
   category, product name, OEM code, AI suggestion) and a Verified flag,
   so later imports can respect the fitments confirmed by a person.
+- Romanian term configurable: *utilaj* (machines, the default) or
+  *vehicul* (car parts shops).
 
 This module is the base for the shop vehicle selector (brand → model →
 engine) and for the fitment imports.
@@ -72,6 +74,13 @@ Go to *Sales > Configuration > Vehicles*:
 
 Users need the *Sales / Administrator* group to edit the vehicle catalog
 and the *Sales / User* group to edit fitments.
+
+**Romanian term.** The Romanian interface says *utilaj* (machine), the
+word used for agricultural machines. A car parts shop can switch it to
+*vehicul* in *Sales > Configuration > Settings > Product Catalog >
+Romanian Term for Vehicles*. The choice applies to every installed
+vehicle module that ships the variant (``i18n_extra/ro_vehicul.po``) and
+is applied again after each module update or installation.
 
 Usage
 =====
@@ -134,6 +143,15 @@ Usage
 
 Changelog
 =========
+
+19.0.1.2.0
+----------
+
+- Romanian term configurable in the sales settings: *utilaj* (default)
+  or *vehicul* for a car parts shop. The *vehicul* variant
+  (``i18n_extra/ro_vehicul.po``) is applied to all the vehicle modules
+  that ship it, and again after each module update, because Odoo keeps
+  the existing translations on update.
 
 19.0.1.1.1
 ----------
