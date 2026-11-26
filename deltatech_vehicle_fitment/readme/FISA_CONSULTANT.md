@@ -187,7 +187,7 @@ Deschideți **Vânzări → Configurare → Setări** și, în secțiunea **Cata
 - **Vehicul (autoturisme, utilitare)** — pentru un magazin de piese auto; aceleași texte devin
   Vehicule, Mărci vehicule, Tip vehicul.
 
-Apăsați **Salvare**. Textele se schimbă în toate modulele de compatibilitate instalate care au
+Apăsați **Salvează**. Textele se schimbă în toate modulele de compatibilitate instalate care au
 varianta „vehicul” (modulul de bază, selectorul din magazin, utilajul pe comanda de vânzare),
 după reîncărcarea paginii. Alegerea se păstrează la actualizarea modulelor și se aplică singură
 unui modul de compatibilitate instalat mai târziu. Setarea schimbă doar interfața în română;
@@ -195,6 +195,8 @@ engleza rămâne „vehicle”.
 
 Revenirea pe **Utilaj** pune la loc traducerile obișnuite. Atenție: traducerile acestor texte
 modificate de mână din **Setări → Traduceri** se pierd la schimbarea setării.
+
+![Setările Vânzărilor, secțiunea Catalog produse: setarea Termen în română pentru vehicule, cu opțiunile Utilaj (utilaje agricole), aleasă, și Vehicul (autoturisme, utilitare) (1)](../static/description/06_setare_termen.png)
 
 ### Note de monografie și raportare
 
@@ -263,12 +265,13 @@ sunt în `static/description/en/`:
 3. `03_produs_vehicule.png` — produsul Curea variator bătător, tab-ul **Utilaje**, cu legături pe model și pe serie.
 4. `04_piese_model.png` — piesele care se potrivesc la Case IH Axial-Flow 7120, deschise din butonul **Piese**.
 5. `05_lista_compatibilitati.png` — lista **Compatibilități utilaje**, cu nivelul, sursa și bifa **Verificat**.
+6. `06_setare_termen.png` — setarea **Termen în română pentru vehicule** din **Vânzări → Configurare → Setări** (doar cu `sale_management` instalat, care aduce secțiunea **Catalog produse**).
 
 Regenerare (pe o bază fără date demo, ca moneda companiei să poată fi RON):
 
 ```bash
 ./odoo/odoo-bin -c odoo.conf -d <db> --without-demo=True \
-    -i deltatech_vehicle_fitment,deltatech_doc_screenshots \
+    -i deltatech_vehicle_fitment,deltatech_doc_screenshots,sale_management \
     --test-tags=/deltatech_vehicle_fitment:TestVehicleFitmentScreenshots --stop-after-init
 ```
 
