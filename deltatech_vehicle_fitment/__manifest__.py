@@ -4,7 +4,7 @@
 
 {
     "name": "Vehicle Fitment",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.2.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "summary": "Parts compatibility with vehicles and machinery (brand, series, model)",

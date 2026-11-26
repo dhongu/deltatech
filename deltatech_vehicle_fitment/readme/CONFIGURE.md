@@ -14,3 +14,5 @@ machines. A car parts shop can switch it to *vehicul* in *Sales > Configuration 
 Product Catalog > Romanian Term for Vehicles*. The choice applies to every installed vehicle
 module that ships the variant (`i18n_extra/ro_vehicul.po`) and is applied again after each
 module update or installation.
+
+![Sales settings, Product Catalog section: the Romanian Term for Vehicles setting, with Utilaj (machines) chosen and Vehicul (cars, vans)](static/description/en/06_setare_termen.png)

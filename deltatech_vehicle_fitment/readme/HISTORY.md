@@ -1,3 +1,7 @@
+## 19.0.1.2.1 (2026-11-26)
+
+- Consultant sheet: screenshot of the Romanian term setting (step 6).
+
 ## 19.0.1.2.0
 
 - Romanian term configurable in the sales settings: *utilaj* (default) or *vehicul* for a car

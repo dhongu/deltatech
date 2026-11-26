@@ -172,10 +172,11 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
         Fitment.create({"product_tmpl_id": mats.id, "model_id": p2008ii.id, "source": "name"})
 
         cls.act_fitment = env.ref("deltatech_vehicle_fitment.action_vehicle_fitment").id
+        cls.act_settings = env.ref("sale.action_sale_config_settings").id
         env.flush_all()
 
     def _shots(self):
-        return [
+        shots = [
             # 1. the brand, with its series and the Models / Parts buttons
             {
                 "url": f"id={self.case.id}&model=vehicle.brand&view_type=form",
@@ -228,6 +229,21 @@ class TestVehicleFitmentScreenshots(ScreenshotCase or TransactionCase):
                 "settle": 2000,
             },
         ]
+        # the Product Catalog block of the Sales settings belongs to the sale_management app
+        if self.env["ir.module.module"]._get("sale_management").state == "installed":
+            shots.append(
+                # 6. the Romanian term of the interface, in the Sales settings
+                {
+                    "url": f"action={self.act_settings}",
+                    "name": "06_setare_termen.png",
+                    "wait": "#vehicle_ro_term_setting",
+                    "timeout": 40000,
+                    "settle": 2000,
+                    "eval": "document.querySelector('#vehicle_ro_term_setting').scrollIntoView({block: 'center'})",
+                    "highlight": ["#vehicle_ro_term_setting"],
+                }
+            )
+        return shots
 
     def test_capture_fise(self):
         self.capture_screenshots(self._shots(), hide_systray=True)
