@@ -104,8 +104,8 @@ class PurchaseOrderLine(models.Model):
         (20 boxes of 12 are 240 units), then multiplied by the extra quantity of the product.
         """
         self.ensure_one()
-        if self.uom_id and self.product_id and self.uom_id != self.product_id.uom_id:
-            qty = self.uom_id._compute_quantity(qty, self.product_id.uom_id, round=False)
+        if self.product_uom_id and self.product_id and self.product_uom_id != self.product_id.uom_id:
+            qty = self.product_uom_id._compute_quantity(qty, self.product_id.uom_id, round=False)
         digits = self.env["decimal.precision"].precision_get("Product Unit")
         return float_round(qty * (self.product_id.extra_qty or 1.0), precision_digits=digits)
 
@@ -119,7 +119,7 @@ class PurchaseOrderLine(models.Model):
 
     @api.depends(
         "extra_main_line_id.qty_received",
-        "extra_main_line_id.uom_id",
+        "extra_main_line_id.product_uom_id",
         "extra_main_line_id.product_id",
     )
     def _compute_qty_received(self):
@@ -167,7 +167,7 @@ class PurchaseOrderLine(models.Model):
         # extra line (and, through PTC's override, sometimes on this same line).
         if not self.env.context.get("skip_check_extra_product") and vals.keys() & {
             "product_qty",
-            "uom_id",
+            "product_uom_id",
             "product_id",
             "price_unit",
         }:
@@ -196,8 +196,8 @@ class PurchaseOrderLine(models.Model):
         if self.product_id.extra_percent:
             # the extra quantity is counted in the unit of the product: so is the price
             price_unit = self.price_unit
-            if self.uom_id and self.product_id and self.uom_id != self.product_id.uom_id:
-                price_unit = self.uom_id._compute_price(price_unit, self.product_id.uom_id)
+            if self.product_uom_id and self.product_id and self.product_uom_id != self.product_id.uom_id:
+                price_unit = self.product_uom_id._compute_price(price_unit, self.product_id.uom_id)
             return price_unit * self.product_id.extra_percent / 100.0
         return None
 

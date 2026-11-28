@@ -47,7 +47,7 @@ class TestExtraLineReceived(TransactionCase):
         po_form.partner_id = self.vendor
         with po_form.order_line.new() as po_line:
             po_line.product_id = self.bottle
-            po_line.uom_id = uom
+            po_line.product_uom_id = uom
             po_line.product_qty = qty
         return po_form.save()
 

@@ -1,6 +1,6 @@
 ## 19.0.1.7.0 (2026-11-28)
 
-- [IMP] a service extra line (deposit, fee, stamp) is received and billed together with its main line: its received quantity follows the received quantity of the main line (new method *Main Line*), and its quantity to bill follows what the main line has billed and has still to bill, whatever the control policy of the extra product. An extra line with goods keeps its own receipts. The lines of orders confirmed before the update keep their previous behavior.
+- [IMP] a service extra line (deposit, fee, stamp) is received and billed together with its main line: its received quantity follows the received quantity of the main line (new method *Main Line*), and its quantity to bill follows what the main line has billed and has still to bill, whatever the control policy of the extra product. An extra line with goods keeps its own receipts. The lines created before the update keep their previous behavior.
 - [IMP] the quantity of the extra line is computed in the unit of measure of the main product: 20 boxes of 12 give 240 extra units. A price in percent of the main line is computed per unit of the product as well, so its total does not change. A change of the unit of measure of the main line updates the extra line.
 - New technical field `extra_main_line_id`: the main line of an extra line.
 
