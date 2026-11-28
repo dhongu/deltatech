@@ -5,6 +5,7 @@
 import uuid
 
 from odoo import api, fields, models
+from odoo.tools import float_round
 
 
 class PurchaseOrder(models.Model):
@@ -60,6 +61,94 @@ class PurchaseOrderLine(models.Model):
         help="Technical field: last unit price computed for this extra line. "
         "A unit price that differs from it was set by the user and is kept as is.",
     )
+    extra_main_line_id = fields.Many2one(
+        "purchase.order.line",
+        compute="_compute_extra_main_line_id",
+        store=True,
+        index="btree_not_null",
+        help="Technical field: on an extra line, the main line that generated it.",
+    )
+    # an extra line reads these quantities from its main line, a line of the same model
+    qty_received = fields.Float(recursive=True)
+    qty_invoiced = fields.Float(recursive=True)
+    qty_to_invoice = fields.Float(recursive=True)
+    qty_received_method = fields.Selection(
+        selection_add=[("extra_line", "Main Line")],
+        ondelete={"extra_line": lambda lines: lines.write({"qty_received_method": "manual"})},
+    )
+
+    @api.depends("is_extra_line", "line_uuid", "order_id.order_line.line_uuid")
+    def _compute_extra_main_line_id(self):
+        for line in self:
+            main_line = self.browse()
+            if line.is_extra_line and line.line_uuid:
+                main_line = line.order_id.order_line.filtered(
+                    lambda li, line_uuid=line.line_uuid: not li.is_extra_line and li.line_uuid == line_uuid
+                )[:1]
+            line.extra_main_line_id = main_line
+
+    def _is_extra_line_following_main(self):
+        """Tell whether the received and invoiced quantities of this extra line follow its main line.
+
+        True for a service extra line (a fee, a deposit, a stamp): it has no receipt of its
+        own, so it is received and billed together with the product of the main line. An
+        extra line with goods keeps its own receipts.
+        """
+        self.ensure_one()
+        return self.is_extra_line and self.product_id.type == "service"
+
+    def _get_extra_line_qty(self, qty):
+        """Return the quantity of the extra line for ``qty`` of this main line.
+
+        The quantity of the main line is converted into the unit of measure of its product
+        (20 boxes of 12 are 240 units), then multiplied by the extra quantity of the product.
+        """
+        self.ensure_one()
+        if self.uom_id and self.product_id and self.uom_id != self.product_id.uom_id:
+            qty = self.uom_id._compute_quantity(qty, self.product_id.uom_id, round=False)
+        digits = self.env["decimal.precision"].precision_get("Product Unit")
+        return float_round(qty * (self.product_id.extra_qty or 1.0), precision_digits=digits)
+
+    @api.depends("is_extra_line")
+    def _compute_qty_received_method(self):
+        res = super()._compute_qty_received_method()
+        for line in self:
+            if line._is_extra_line_following_main():
+                line.qty_received_method = "extra_line"
+        return res
+
+    @api.depends(
+        "extra_main_line_id.qty_received",
+        "extra_main_line_id.uom_id",
+        "extra_main_line_id.product_id",
+    )
+    def _compute_qty_received(self):
+        return super()._compute_qty_received()
+
+    def _prepare_qty_received(self):
+        received_qties = super()._prepare_qty_received()
+        for line in self:
+            if line.qty_received_method == "extra_line" and line.extra_main_line_id:
+                main_line = line.extra_main_line_id
+                received_qties[line] = main_line._get_extra_line_qty(main_line.qty_received)
+        return received_qties
+
+    @api.depends("extra_main_line_id.qty_to_invoice", "extra_main_line_id.qty_invoiced")
+    def _compute_qty_invoiced(self):
+        res = super()._compute_qty_invoiced()
+        # whatever its own control policy, the extra line is billed together with its main
+        # line: as much as the main line has billed and has still to bill
+        for line in self:
+            if (
+                line.order_id.state != "purchase"
+                or line.qty_received_method != "extra_line"
+                or not line.extra_main_line_id
+            ):
+                continue
+            main_line = line.extra_main_line_id
+            target_qty = main_line._get_extra_line_qty(main_line.qty_invoiced + main_line.qty_to_invoice)
+            line.qty_to_invoice = target_qty - line.qty_invoiced
+        return res
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -78,6 +167,7 @@ class PurchaseOrderLine(models.Model):
         # extra line (and, through PTC's override, sometimes on this same line).
         if not self.env.context.get("skip_check_extra_product") and vals.keys() & {
             "product_qty",
+            "uom_id",
             "product_id",
             "price_unit",
         }:
@@ -104,7 +194,11 @@ class PurchaseOrderLine(models.Model):
         """
         self.ensure_one()
         if self.product_id.extra_percent:
-            return self.price_unit * self.product_id.extra_percent / 100.0
+            # the extra quantity is counted in the unit of the product: so is the price
+            price_unit = self.price_unit
+            if self.uom_id and self.product_id and self.uom_id != self.product_id.uom_id:
+                price_unit = self.uom_id._compute_price(price_unit, self.product_id.uom_id)
+            return price_unit * self.product_id.extra_percent / 100.0
         return None
 
     def _get_extra_line(self):
@@ -176,7 +270,7 @@ class PurchaseOrderLine(models.Model):
             if new_line:
                 new_uuid = str(uuid.uuid4())
                 values = {
-                    "product_qty": line.product_qty * (line.product_id.extra_qty or 1.0),
+                    "product_qty": line._get_extra_line_qty(line.product_qty),
                     "product_id": extra_product.id,
                     "product_uom_id": extra_product.uom_id.id,
                     "order_id": line.order_id.id,
@@ -195,7 +289,7 @@ class PurchaseOrderLine(models.Model):
                 # before the price of the extra line is set (a price that does not read the
                 # main line, decided by `_get_extra_price_unit`, no longer triggers it)
                 extra_line_id.mapped("name")
-            product_qty = line.product_qty * (line.product_id.extra_qty or 1.0)
+            product_qty = line._get_extra_line_qty(line.product_qty)
             if product_qty != extra_line_id.product_qty:
                 extra_line_id.product_qty = product_qty
             price_unit = line._get_extra_price_unit()
