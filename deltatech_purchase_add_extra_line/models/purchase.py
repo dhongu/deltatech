@@ -32,6 +32,41 @@ class PurchaseOrder(models.Model):
         self.order_line.with_context(backend=True).check_extra_product()
         return super().action_rfq_send()
 
+    def _compute_show_receive_button(self):
+        res = super()._compute_show_receive_button()
+        # the standard shows the button only when every line is received manually: an extra
+        # line received together with its main line must not hide it. With purchase_stock
+        # (it adds `move_ids`), the products are received through transfers and the button
+        # stays hidden
+        if "move_ids" in self.env["purchase.order.line"]._fields:
+            return res
+        for order in self:
+            if order.show_receive_button or order.state != "purchase":
+                continue
+            lines = order.order_line.filtered(lambda li: li.qty_received_method != "extra_line")
+            order.show_receive_button = (
+                len(lines) != len(order.order_line)
+                and any(li.qty_received < li.product_qty for li in lines)
+                and all(li.qty_received_method == "manual" for li in lines)
+            )
+        return res
+
+    def action_receive(self):
+        extra_lines = self.order_line.filtered(lambda li: li.qty_received_method == "extra_line")
+        if not extra_lines:
+            return super().action_receive()
+        # the standard refuses any line that is not received manually: an extra line is
+        # received together with its main line, so only the manual lines are set here
+        invalid_orders = self.filtered(
+            lambda o: o.state != "purchase"
+            or any(li.qty_received_method not in ("manual", "extra_line") for li in o.order_line)
+        )
+        if invalid_orders:
+            # raises the standard error for these orders
+            return super(PurchaseOrder, invalid_orders).action_receive()
+        for line in self.order_line - extra_lines:
+            line.qty_received = line.product_qty
+
     @api.onchange("order_line")
     def onchange_order_line(self):
         """

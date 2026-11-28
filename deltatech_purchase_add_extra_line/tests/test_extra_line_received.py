@@ -86,6 +86,18 @@ class TestExtraLineReceived(TransactionCase):
         main_line.qty_received = 10
         self.assertEqual(extra_line.qty_to_invoice, 72)
 
+    def test_receive_button_with_extra_line(self):
+        order = self._new_order(10, self.uom_dozen)
+        order.button_confirm()
+        main_line, extra_line = self._lines(order)
+        # with purchase_stock, the button is replaced by the receipts
+        with_stock = "move_ids" in self.env["purchase.order.line"]._fields
+        self.assertEqual(order.show_receive_button, not with_stock)
+        order.action_receive()
+        self.assertEqual(main_line.qty_received, 10)
+        self.assertEqual(extra_line.qty_received, 120)
+        self.assertFalse(order.show_receive_button)
+
     def test_goods_extra_line_keeps_own_receipt(self):
         self.deposit.type = "consu"
         order = self._new_order(3, self.uom_unit)
