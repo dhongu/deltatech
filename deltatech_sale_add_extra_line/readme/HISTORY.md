@@ -1,3 +1,9 @@
+## 20.0.1.7.0 (2026-11-28)
+
+- [IMP] a service extra line (deposit, fee, stamp) is delivered and invoiced together with its main line: its delivered quantity follows the delivered quantity of the main line (new method *Main Line*), and its quantity to invoice follows what the main line has invoiced and has still to invoice, whatever the invoicing policy of the extra product. Before, an extra service invoiced on ordered quantities went entirely on the first invoice of a partially delivered order, and a return did not take it back. An extra line with goods keeps its own deliveries. The lines of orders confirmed before the update keep their previous behavior.
+- [IMP] the quantity of the extra line is computed in the unit of measure of the main product: 20 boxes of 12 give 240 extra units. A price in percent of the main line is computed per unit of the product as well, so its total does not change.
+- New technical field `extra_main_line_id`: the main line of an extra line.
+
 ## 20.0.1.6.0 (2026-11-05)
 
 - [IMP] the unit price of the extra line comes from the new hook `_get_extra_price_unit` (by default, the percent of the main line price), which a module can override together with `_get_extra_product`: for example to charge an amount that differs for each main product, as the green stamp of electrical equipment does (`l10n_ro_green_stamp`).
