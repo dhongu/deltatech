@@ -1,3 +1,32 @@
+## 20.0.1.3.2 (2026-11-20)
+
+- Style1 and Style2 renamed to Grid (bordered table, address on the right) and Inline
+  (address next to the logo, striped rows); Compact Header renamed to Dense, so no name
+  is close to the standard Odoo 20 **Compact** layout. Only the displayed name changes:
+  the XML IDs stay, so companies that already use them keep their layout.
+
+## 20.0.1.3.1 (2026-11-16)
+
+- Empty `__init__.py` restored: the OCA tools (manifestoo, oca-checks-odoo-module) do not
+  recognize a module without it, so the CI of the suites that depend on this module failed.
+  The module still has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: `"online": true` in `static/description/banner.json`
+  (the banner no longer infers it from the missing `.py` files).
+
+## 20.0.1.3.0 (2026-11-16)
+
+- Three more report layouts: Compact Header (small font, tight margins, one-line header, for
+  documents with many lines), Minimal (black and white, no color bands, cheap to print)
+  and Accent (colored vertical bar along the left edge of the content, colored title).
+- Consultant sheet, USAGE and DESCRIPTION updated for the eight layouts (Style1, Style2, Band, Modern, Title Box, Compact Header, Minimal, Accent), with new screenshots and a demo GIF.
+- The Compact layout is named **Compact Header**, so it is not confused with the standard Odoo 20 **Compact** layout.
+
+## 20.0.1.2.0 (2026-11-16)
+
+- Three new report layouts: Band (full-width colored header band and footer band),
+  Modern (logo left, title and company details right, colored total bar) and Title Box
+  (boxed centered title, colored table header). Colors follow the company's primary/secondary colors.
+
 ## 20.0.1.1.2 (2026-11-09)
 
 - The "(importable, Odoo Online)" suffix was removed from the module name. Odoo Apps already shows
