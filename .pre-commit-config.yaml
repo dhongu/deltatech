@@ -77,9 +77,6 @@ repos:
     rev: v0.1.6
     hooks:
       - id: oca-checks-odoo-module
-        # Data-only modules for Odoo Online (Apps > Import Module) have no
-        # __init__.py, which this hook reports as an error
-        exclude: ^(deltatech_report_layout|deltatech_no_quick_create|deltatech_list_view|deltatech_invoice_product_filter|deltatech_saleorder_search)/
       - id: oca-checks-po
         args:
           - --disable=po-pretty-format
@@ -159,7 +156,7 @@ repos:
   # README.rst cu insignele (fișă, teste) îl face tb-gen-readme, fără oca-gen-addon-readme.
   # Ordinea contează: tb-test-stats -> tb-gen-readme -> tb-gen-index.
   - repo: https://github.com/dhongu/terrabit-pre-commit-hooks
-    rev: v1.11.1
+    rev: v1.18.0
     hooks:
       - id: tb-test-stats
         args: [--branch=20.0]

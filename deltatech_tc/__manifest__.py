@@ -3,14 +3,15 @@
 
 {
     "name": "Terrabit Connect - Base",
-    "summary": "Base for Terrabit Connect: station registry, outbound job queue, REST endpoints (X-Station-Key) and HTTP calls into the customer's local network.",
-    "version": "20.0.1.2.4",
+    "summary": "Base for Terrabit Connect: station registry, outbound job queue, REST endpoints (X-Station-Key), HTTP calls and named read-only PostgreSQL queries in the customer's local network.",
+    "version": "20.0.1.5.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Technical",
     # `bus.bus._sendone()` (notificări către manageri) e definit în `bus`.
     "depends": ["base", "bus"],
     "license": "OPL-1",
+    "consultant_sheet": "full",
     "data": [
         "security/deltatech_tc_security.xml",
         "security/ir.access.csv",
