@@ -1,3 +1,75 @@
+## 20.0.1.5.0 (2026-11-26)
+
+- **Finished `pg_query` pages go after 6 hours** (`deltatech_tc.pg_done_ttl_hours`), not 3 days:
+  their data is already in the records of the calling module, and a synchronization reads thousands
+  of them (on a trial odoo.sh database, one day of Winarhi pages took 300 MB of the 1 GB).
+  `deltatech_tc.pg_done_ttl_days` still counts when only it is set (`0` = no early deletion, as before).
+- `deltatech_tc.done_ttl_hours`: finished jobs of any type can go after a number of hours.
+- The queue cleanup runs every hour (was daily); the migration moves the existing cron.
+
+## 20.0.1.4.1 (2026-11-19)
+
+- Documentation, examples, tests and screenshots use a neutral `erp` profile and a `Server ERP`
+  station instead of a customer's names; no functional change.
+
+## 20.0.1.4.0 (2026-11-19)
+
+- `pg_query` accepts **SQL written in the calling module** (`_tc_enqueue_pg_query(station, profile,
+  sql=..., key=...)`), with psycopg2-style `%(name)s` parameters bound by the station and `key`
+  for keyset pagination (`%(after)s` in the SQL). The station runs it only on a profile with
+  `allow_sql` (Terrabit Connect PostgreSQL 0.2.0, feature `pg_sql:<profile>`;
+  `station._tc_has_pg_sql(profile)`). The read-only database user of the profile bounds what
+  Odoo can read. Named query files on the station remain available.
+- The station form lists a profile without query files by its name.
+
+## 20.0.1.3.1 (2026-11-19)
+
+- Database neutralization (odoo.sh staging / development copies, `odoo-bin neutralize`) gives
+  every station a new random key, so production's agents never serve the copy and an agent set
+  up for the copy can not authenticate on production. Jobs still pending or claimed are closed
+  in error instead of being run a second time.
+
+## 20.0.1.3.0 (2026-11-18)
+
+- New job type **`pg_query`** for the *Terrabit Connect PostgreSQL* agent
+  (`terrabit-solutions/terrabit-connect-postgresql`), a Windows service that runs **named,
+  read-only** queries on a PostgreSQL database in the customer's network. Odoo sends only the
+  profile name, the query name and its parameters, never SQL; the `.sql` files live on the
+  station. One page per job, keyset pagination (`after` = key of the last row).
+- `_tc_enqueue_pg_query()` queues the first page; with `follow` the next page is queued
+  automatically once the callback of the current one succeeded. The callback also receives a
+  failed page (`job.state == "error"`, `job.pg_error()` gives `{code, message}`), including one
+  failed after the retry limit. `pg_rows()` returns the rows of a page. Pages are retry-safe.
+- Heartbeat: the agent name (`agent`) and the installed queries (`pg_profiles`) are stored on
+  the station (**Agent**, **PostgreSQL queries**). `_tc_find(feature)` returns the company's
+  active station announcing a feature (whole element, e.g. `pg:erp`);
+  `_tc_has_pg_query(profile, query)` checks an installed query.
+- Daily cleanup: finished `pg_query` pages are deleted after 3 days
+  (`deltatech_tc.pg_done_ttl_days`).
+
+## 20.0.1.2.7 (2026-11-15)
+
+- The heartbeat answer (`/tc/heartbeat`) carries `lang`, the language of the station company's
+  partner (`en_US` when it has none). Terrabit Connect set to **Auto** uses it for its
+  interface: Romanian for `ro_*`, English otherwise. Older agents ignore the key.
+- Docs: the agent's interface is available in Romanian and English.
+- Port of 19.0.1.2.7 (dhongu/deltatech#4186).
+
+## 20.0.1.2.6 (2026-11-15)
+
+- Docs: screenshots of the Terrabit Connect app (main window, job queue, settings) in the
+  description, the configuration section and the consultant sheet. The download address is now written out in
+  full, because the Odoo Apps page turns links in the description into plain text. No code
+  change.
+
+## 20.0.1.2.5 (2026-11-15)
+
+- Port of 19.0.1.2.5.
+- The station shows the fiscal driver and the devices Terrabit Connect simulates (from the
+  heartbeat): a **Simulation** ribbon and a warning on the form, highlighted rows in the list.
+- Consultant sheet (`readme/FISA_CONSULTANT.md`), usage with screenshots, and the test that
+  generates them (`tests/test_screenshots.py`).
+
 ## 20.0.1.2.4 (2026-10-11)
 
 - Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.
