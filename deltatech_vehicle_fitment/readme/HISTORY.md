@@ -1,3 +1,8 @@
+## 19.0.1.2.2 (2026-11-29)
+
+- Moved from `terrabit-solutions/bitshop` to `dhongu/deltatech`, with its git history, so that
+  public suites can depend on it without access to a private repository. No functional change.
+
 ## 19.0.1.2.1 (2026-11-26)
 
 - Consultant sheet: screenshot of the Romanian term setting (step 6).
