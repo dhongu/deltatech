@@ -3,6 +3,7 @@
 
 from datetime import date, datetime
 
+from odoo.exceptions import UserError
 from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import SQL
@@ -86,6 +87,18 @@ class TestStockClose(TransactionCase):
         self._close_until(date(2025, 12, 31))
         self.assertEqual(self._storage_sheet_in_qty(only_active=True), 3.0)
         self.assertEqual(self._storage_sheet_in_qty(only_active=False), 8.0)
+
+    def test_inject_active_filter_raises_when_anchor_missing(self):
+        sheet = self.env["l10n.ro.stock.storage.sheet"].new({"only_active": True})
+        with self.assertRaises(UserError):
+            sheet._inject_active_filter("SELECT 1 FROM stock_move sm WHERE sm.state = 'done'")
+        # without Only active the SQL is left untouched, even without anchors
+        sheet.only_active = False
+        self.assertEqual(sheet._inject_active_filter("SELECT 1"), "SELECT 1")
+        # with an anchor the predicate is appended
+        sheet.only_active = True
+        sql = sheet._inject_active_filter("WHERE sm.location_id in %(locations)s")
+        self.assertIn("sm.l10n_ro_valuation_active = true", sql)
 
     def test_valuation_active_shown_in_move_list(self):
         arch = self.env["stock.move"].get_view(self.env.ref("stock.view_move_tree").id, "list")["arch"]
