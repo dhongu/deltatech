@@ -216,7 +216,10 @@ class TestProcessMining(TransactionCase):
         # partner.type is not tracked in base: the rule warns
         self.assertTrue(self.r_invoice.test_message)
         action = self.process.action_mining_test_rules()
-        self.assertEqual(action["tag"], "display_notification")
+        self.assertEqual(action["res_model"], "business.transaction.event.rule")
+        rules = self.env["business.transaction.event.rule"].search(action["domain"])
+        self.assertEqual(rules, self.process._mining_rules())
+        self.assertTrue(all(rules.mapped(lambda r: r.test_count >= 0)))
 
     def test_ca1_selection_label_matching(self):
         """CA1: a selection rule matches the stored label, not only the technical value."""

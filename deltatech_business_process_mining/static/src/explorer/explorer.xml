@@ -195,15 +195,21 @@
                     </div>
                     <t t-set="layout" t-value="mapLayout" />
                     <div t-if="layout" class="o_bpm_svg_wrap border rounded">
-                        <svg t-att-width="layout.width" t-att-height="layout.height" class="o_bpm_svg">
+                        <svg
+                            t-att-viewBox="'0 0 ' + layout.width + ' ' + layout.height"
+                            width="100%"
+                            t-att-style="'max-width:' + layout.width + 'px'"
+                            class="o_bpm_svg d-block mx-auto"
+                        >
                             <defs>
                                 <marker
                                     id="bpm_arrow"
                                     viewBox="0 0 10 10"
                                     refX="9"
                                     refY="5"
-                                    markerWidth="6"
-                                    markerHeight="6"
+                                    markerWidth="9"
+                                    markerHeight="9"
+                                    markerUnits="userSpaceOnUse"
                                     orient="auto-start-reverse"
                                 >
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#777" />
@@ -403,7 +409,13 @@
                         <div class="col-lg-5">
                             <h6>Breaches per week</h6>
                             <t t-set="chart" t-value="slaChart" />
-                            <svg t-if="chart" t-att-width="chart.W" t-att-height="chart.H" class="o_bpm_chart">
+                            <svg
+                                t-if="chart"
+                                t-att-viewBox="'0 0 ' + chart.W + ' ' + chart.H"
+                                width="100%"
+                                t-att-style="'max-width:' + chart.W + 'px'"
+                                class="o_bpm_chart d-block"
+                            >
                                 <t t-foreach="chart.bars" t-as="bar" t-key="bar.key">
                                     <rect t-att-x="bar.x" t-att-y="bar.yw" t-att-width="bar.w" t-att-height="bar.hw" class="o_bpm_ok" />
                                     <rect t-att-x="bar.x" t-att-y="bar.yb" t-att-width="bar.w" t-att-height="bar.hb" class="o_bpm_bad" />
@@ -442,7 +454,13 @@
                 <div t-if="state.tab === 'trend'">
                     <h6>Weekly median throughput time (closed cases, by week of last event)</h6>
                     <t t-set="trend" t-value="trendChart" />
-                    <svg t-if="trend" t-att-width="trend.W" t-att-height="trend.H" class="o_bpm_chart">
+                    <svg
+                                t-if="trend"
+                                t-att-viewBox="'0 0 ' + trend.W + ' ' + trend.H"
+                                width="100%"
+                                t-att-style="'max-width:' + trend.W + 'px'"
+                                class="o_bpm_chart d-block"
+                            >
                         <t t-foreach="trend.bars" t-as="bar" t-key="bar.key">
                             <rect t-att-x="bar.x" t-att-y="bar.y" t-att-width="bar.w" t-att-height="bar.h" class="o_bpm_count" />
                             <text t-att-x="bar.lx" t-att-y="trend.H - trend.pad + 14" text-anchor="middle" class="o_bpm_axis" t-esc="bar.label" />

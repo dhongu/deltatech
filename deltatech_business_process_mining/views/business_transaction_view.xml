@@ -45,6 +45,7 @@
                 <field name="case_model_id" />
                 <field name="domain" optional="hide" />
                 <field name="test_count" optional="show" />
+                <field name="test_message" optional="show" decoration-warning="test_message" />
                 <field name="active" widget="boolean_toggle" />
             </list>
         </field>

@@ -123,25 +123,18 @@ class BusinessProcess(models.Model):
     # Actions
     # ------------------------------------------------------------------
     def action_mining_test_rules(self):
+        """Count the events each rule would produce and show them in the rule list."""
         self._check_mining_config()
-        lines = []
+        rules = self.env["business.transaction.event.rule"]
         for process in self:
-            for rule in process._mining_rules():
-                rule.action_test_rule()
-                line = f"{rule.transaction_id.display_name} / {rule.model_id.name}: {rule.test_count}"
-                if rule.test_message:
-                    line += f" — {rule.test_message}"
-                lines.append(line)
-        return {
-            "type": "ir.actions.client",
-            "tag": "display_notification",
-            "params": {
-                "title": self.env._("Test Rules"),
-                "message": "\n".join(lines),
-                "sticky": True,
-                "type": "info",
-            },
-        }
+            rules |= process._mining_rules()
+        rules.action_test_rule()
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "deltatech_business_process_mining.action_business_transaction_event_rule"
+        )
+        action["name"] = self.env._("Test Rules")
+        action["domain"] = [("id", "in", rules.ids)]
+        return action
 
     def action_mining_extract(self):
         self._check_mining_config()

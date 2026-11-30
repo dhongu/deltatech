@@ -191,7 +191,8 @@
       },
       "Delivery Ready": {
         "transaction": "O2C-DRDY",
-        "parallel_group": "fulfil"
+        "parallel_group": "fulfil",
+        "optional": true
       },
       "Delivered": {
         "transaction": "O2C-DLVD",

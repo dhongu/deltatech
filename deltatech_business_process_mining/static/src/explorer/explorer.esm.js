@@ -26,6 +26,22 @@ export function formatDays(days) {
     return formatDuration((Number(days) || 0) * 86400);
 }
 
+/** SVG path through the dagre points, rounded with quadratic curves at the bends. */
+function smoothPath(pts) {
+    if (!pts.length) {
+        return "";
+    }
+    const f = (n) => n.toFixed(1);
+    let d = `M${f(pts[0].x)},${f(pts[0].y)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i].x + pts[i + 1].x) / 2;
+        const my = (pts[i].y + pts[i + 1].y) / 2;
+        d += ` Q${f(pts[i].x)},${f(pts[i].y)} ${f(mx)},${f(my)}`;
+    }
+    const last = pts[pts.length - 1];
+    return `${d} L${f(last.x)},${f(last.y)}`;
+}
+
 /** Green (fast) → red (slow) for a ratio in [0, 1]. */
 function speedColor(ratio) {
     const r = Math.max(0, Math.min(1, ratio || 0));
@@ -265,10 +281,7 @@ export class ProcessMiningExplorer extends Component {
         const outEdges = all.map((edge, index) => {
             const info = g.edge(edge.source, edge.target);
             const pts = info.points || [];
-            let d = "";
-            pts.forEach((p, i) => {
-                d += `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)} `;
-            });
+            const d = smoothPath(pts);
             const mid = pts[Math.floor(pts.length / 2)] || {x: 0, y: 0};
             const label = this.edgeLabel(edge);
             return {
