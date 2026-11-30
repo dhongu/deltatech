@@ -290,7 +290,14 @@ class BusinessProcess(models.Model):
                 existing.add(
                     (row["case_id"][0], row["rule_id"] and row["rule_id"][0], row["source_res_id"], row["date"])
                 )
+        # source names, read once per model (prefetched) instead of one query per source
+        source_ids = {}
+        for rule, source_id, _target, _date in pending:
+            source_ids.setdefault(rule.model_id.model, set()).add(source_id)
         names = {}
+        for model_name, ids in source_ids.items():
+            for record in self.env[model_name].sudo().with_context(active_test=False).browse(list(ids)).exists():
+                names[(model_name, record.id)] = record.display_name
         vals_list = []
         for rule, source_id, target, date in pending:
             case = cases[target]
@@ -298,9 +305,6 @@ class BusinessProcess(models.Model):
             if key in existing:
                 continue
             existing.add(key)
-            name_key = (rule.model_id.model, source_id)
-            if name_key not in names:
-                names[name_key] = self.env[rule.model_id.model].sudo().browse(source_id).display_name
             vals_list.append(
                 {
                     "case_id": case.id,
@@ -310,7 +314,7 @@ class BusinessProcess(models.Model):
                     "date": date,
                     "source_model": rule.model_id.model,
                     "source_res_id": source_id,
-                    "source_name": names[name_key],
+                    "source_name": names.get((rule.model_id.model, source_id), False),
                 }
             )
             touched.add(case.id)
