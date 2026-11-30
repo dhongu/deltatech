@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 24 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 27 automated tests</div>
       
     </div>
   </div>
@@ -53,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Business Process Mining shows how your documented business processes really run in Odoo.</p>
 <p><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_business_process</code> describes how a process <em>should</em> run: steps, transactions,
 tests. This module turns those steps into a <strong>reference flow</strong> and compares it with what
@@ -72,8 +76,8 @@ changes in the chatter and date fields.</p>
   <strong>top driver</strong> &#8212; the attribute value (warehouse, salesperson, customer&#8230;) that adds the most
   waiting time.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Conformance</span><div>skipped activity, wrong order, rework loop and unexpected end, against the
   reference flow. Steps can be <strong>optional</strong> or grouped as <strong>parallel</strong> (any order).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">SLA</span><div>limits between two activities, breaches per week and the breached cases with
-  their responsible.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Trend</span><div>weekly median throughput of closed cases.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Filters on date, open / closed, every attribute and "only SLA breached"; every number opens
-  the list of its cases.</div></div></li></ul>
+  their responsible.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Trend</span><div>weekly median throughput of closed cases.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Filters on date, open / closed, every attribute and "only SLA breached"; the deviation and
+  SLA counts and the breached cases open the list of their cases.</div></div></li></ul>
 <p><strong>Process library</strong></p>
 <p>Ready-made configurations for <strong>Order to Cash</strong>, <strong>Procure to Pay</strong>, <strong>Vendor Bill
 Processing</strong> and <strong>Delivery</strong> are shipped as process-library entries and imported with the
@@ -110,22 +114,249 @@ skipped.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Configure the process</strong> (a <strong>Business Admin</strong> user; details in the configuration section)</p>
 <ol>
-<li>Open <strong>Business process &#8594; Process Mining &#8594; Process Explorer</strong> and choose the process.</li>
-<li>Read the KPIs: cases, throughput, conformance, SLA breaches and rework rate.</li>
-<li><strong>Process Map</strong>: switch between <em>Frequency</em> and <em>Median duration</em>; move the <em>Show top</em>
-   slider to hide rare paths. Red edges are slow transitions.</li>
-<li><strong>Variants</strong>: click a variant to see only its cases on the map; click again to remove the
-   filter.</li>
-<li><strong>Bottlenecks</strong>: the first rows are the transitions where cases wait the most; the <em>Top
-   driver</em> column names the attribute value that slows them down.</li>
-<li><strong>Conformance</strong>: <em>View cases</em> opens the cases with a given deviation; click a deviation in
-   the right list to see its cases.</li>
-<li><strong>SLA</strong>: <em>View cases</em> opens the cases that breached an SLA; click a breached case to open it.</li>
-<li><strong>Trend</strong>: follow the weekly median throughput.</li>
-<li>Use the filters (dates, open / closed, attributes, <em>Only SLA breached</em>) to narrow every tab.</li>
-<li>From a case, <strong>Open Document</strong> opens the sales order (or other case record); each event
-    opens its source document.</li>
+<li>Open <strong>Business process &#8594; Business process &#8594; Business process</strong>, choose the process (e.g.
+   <em>Order to Cash (process mining)</em>, imported from the process library) and open the <strong>Process
+   Mining</strong> tab. Set the <strong>Case Model</strong>, an optional <strong>Case Domain</strong> and the <strong>End Activities</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Process Mining tab: Case Model Sales Order, Case Domain and End Activities Order Cancelled and Invoice Paid highlighted" src="en/01_proces_configurare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Process Mining tab: Case Model Sales Order, Case Domain and End Activities Order Cancelled and Invoice Paid highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>In the same tab, check the <strong>Reference Flow</strong> (one transaction per step, <strong>Optional</strong> and
+   <strong>Parallel Group</strong> columns), the <strong>Attributes</strong> and the <strong>SLAs</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Reference flow with optional steps and the parallel group fulfil, attributes and SLAs" src="en/02_flux_referinta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Reference flow with optional steps and the parallel group fulfil, attributes and SLAs</span>
+  </div>
+</div>
+<ol start="3">
+<li>On each transaction (<strong>Business process &#8594; Configuration &#8594; Transactions</strong>), add the <strong>Event
+   Rules</strong>: source model, rule type, field, new value and link to case.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Transaction Order Confirmed with its event rule: Sales Order, tracked field changed, Status, new value sale" src="en/03_tranzactie_reguli.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Transaction Order Confirmed with its event rule: Sales Order, tracked field changed, Status, new value sale</span>
+  </div>
+</div>
+<ol start="4">
+<li>Press <strong>Test Rules</strong>: each rule shows how many events it would produce.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Event rules with their link to case and the number of test events" src="en/04_test_reguli.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Event rules with their link to case and the number of test events</span>
+  </div>
+</div>
+<ol start="5">
+<li>Press <strong>Extract Events</strong>. The smart buttons show the cases, variants and events, and the
+   extraction log is shown under the fields. Tick <strong>Hourly Incremental Update</strong> to keep the data
+   up to date; <strong>Update (Incremental)</strong> adds only the new events and <strong>Reset Data</strong> deletes the
+   cases, events and variants of this process only.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Process after the extraction: smart buttons Cases, Variants and Events, extraction log and Hourly Incremental Update" src="en/05_extragere.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Process after the extraction: smart buttons Cases, Variants and Events, extraction log and Hourly Incremental Update</span>
+  </div>
+</div>
+<p><strong>Read the cases</strong></p>
+<ol start="6">
+<li><strong>Business process &#8594; Process Mining &#8594; Cases</strong> lists one case per document, with start, last
+   event, days, last activity, responsible, conformance, SLA breach and status.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Cases list with start, last event, days, last activity, responsible, Conformant, SLA Breached and status" src="en/06_cazuri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Cases list with start, last event, days, last activity, responsible, Conformant, SLA Breached and status</span>
+  </div>
+</div>
+<ol start="7">
+<li>A case shows its events in time order, each with its source document (order, transfer,
+   invoice); <strong>Open Document</strong> opens the sales order. An invoice created before the delivery stays
+   conformant when both steps are in the same parallel group.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Closed conformant case: events from Quotation Created to Invoice Paid with their source documents" src="en/07_caz_evenimente.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Closed conformant case: events from Quotation Created to Invoice Paid with their source documents</span>
+  </div>
+</div>
+<ol start="8">
+<li>The <strong>Deviations</strong> tab lists what differs from the reference flow: skipped activity, wrong
+   order, rework loop, unexpected end.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Case of an order cancelled and confirmed again: rework loop on Order Confirmed and Delivery Created" src="en/08_caz_abateri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Case of an order cancelled and confirmed again: rework loop on Order Confirmed and Delivery Created</span>
+  </div>
+</div>
+<p><strong>Explore the process</strong></p>
+<ol start="9">
+<li>Open <strong>Business process &#8594; Process Mining &#8594; Process Explorer</strong> and choose the process. Read the
+   KPIs: cases, median and average throughput, conformance, SLA breaches and rework rate.
+   <strong>Process Map</strong>: switch between <em>Frequency</em> and <em>Median duration</em>; move the <em>Show top</em> slider to
+   hide rare paths. Red edges are slow transitions.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Process Explorer: filters, KPIs and the process map by frequency, from Start to End" src="en/09_explorer_harta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Process Explorer: filters, KPIs and the process map by frequency, from Start to End</span>
+  </div>
+</div>
+<ol start="10">
+<li>
+<p><strong>Variants</strong>: the distinct paths with cases, share and duration. Click a variant to see only
+    its cases on the map and in the KPIs; click again to remove the filter.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Variants tab: distinct paths with cases, share, median and average" src="en/10_explorer_variante.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Variants tab: distinct paths with cases, share, median and average</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Process map filtered on the most frequent variant" src="en/11_explorer_varianta_filtru.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Process map filtered on the most frequent variant</span>
+  </div>
+</div>
+</li>
+<li>
+<p><strong>Bottlenecks</strong>: the first rows are the transitions where cases wait the most; the <em>Top
+    driver</em> column names the attribute value that slows them down.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Bottlenecks tab: transitions by total waiting time, with median, P90 and top driver" src="en/12_explorer_blocaje.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Bottlenecks tab: transitions by total waiting time, with median, P90 and top driver</span>
+  </div>
+</div>
+</li>
+<li>
+<p><strong>Conformance</strong>: <em>View cases</em> opens the cases with a given deviation type; click a deviation in
+    the right list to see its cases.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Conformance tab: deviation types with cases and share, reference flow and most frequent deviations" src="en/13_explorer_conformitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">13</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Conformance tab: deviation types with cases and share, reference flow and most frequent deviations</span>
+  </div>
+</div>
+</li>
+<li>
+<p><strong>SLA</strong>: limits, measured and breached cases, breaches per week and the breached cases with
+    their responsible; <em>View cases</em> opens them, a click on a row opens the case.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="SLA tab: three SLAs, breaches per week and breached cases" src="en/14_explorer_sla.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">14</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">SLA tab: three SLAs, breaches per week and breached cases</span>
+  </div>
+</div>
+</li>
+<li>
+<p><strong>Trend</strong>: the weekly median throughput of closed cases and the closed-case count.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Trend tab: weekly median throughput and closed cases" src="en/15_explorer_tendinta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">15</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Trend tab: weekly median throughput and closed cases</span>
+  </div>
+</div>
+</li>
+<li>
+<p>Use the filters (dates, open / closed, attributes, <em>Only SLA breached</em>) to narrow every tab and
+    every KPI.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Explorer filtered on one salesperson" src="en/16_explorer_filtre.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">16</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Explorer filtered on one salesperson</span>
+  </div>
+</div>
+</li>
+<li>
+<p>In the Conformance and SLA tabs, <em>View cases</em>, a deviation or a breached case opens the list
+    of the cases behind it; from a case, <strong>Open Document</strong> opens the sales
+    order (or other case record) and each event opens its source document.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Cases opened from a deviation of the Conformance tab" src="en/17_cazuri_din_explorer.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">17</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Cases opened from a deviation of the Conformance tab</span>
+  </div>
+</div>
+</li>
 </ol>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -136,6 +367,15 @@ skipped.</p>
   reference flow with optional and parallel steps, Process Explorer (map, variants,
   bottlenecks with top driver, conformance, SLA, trend) and process-library entries for
   Order to Cash, Procure to Pay, Vendor Bill Processing and Delivery.</li>
+<li>Explorer: the tab labels and the status of the breached SLA cases are translatable; consultant
+  sheet, screenshots (RO and EN) and demo GIF.</li>
+<li>Review fixes: the hourly update no longer commits inside a savepoint, the explorer filter values
+  are limited to the cases visible to the user, company check on cases and events, fewer queries
+  when rebuilding cases and when reading the source document names.</li>
+<li>The chatter watermark keeps the same one-hour margin as the date watermark: messages committed
+  late by a concurrent transaction are read by the next incremental update.</li>
+<li>The extract, update, test and reset actions check the Business Admin group on the server;
+  company rules on the case attributes and SLA lines.</li>
 </ul>
 </div>
 </div>
