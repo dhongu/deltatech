@@ -6,3 +6,6 @@
   Order to Cash, Procure to Pay, Vendor Bill Processing and Delivery.
 - Explorer: the tab labels and the status of the breached SLA cases are translatable; consultant
   sheet, screenshots (RO and EN) and demo GIF.
+- Review fixes: the hourly update no longer commits inside a savepoint, the explorer filter values
+  are limited to the cases visible to the user, company check on cases and events, fewer queries
+  when rebuilding cases.

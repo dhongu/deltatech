@@ -533,6 +533,11 @@ class TestProcessMining(TransactionCase):
         )
         visible = self.env["business.process.case"].with_user(user).search([("process_id", "=", self.process.id)])
         self.assertNotIn(case, visible)
+        # the explorer filter values come only from the visible cases
+        self.attr_user.process_id = self.process
+        data = self.env["business.process"].with_user(user).get_mining_explorer_data({"process_id": self.process.id})
+        values = {v for o in data["filter_options"] for v in o["values"]}
+        self.assertNotIn(self.ro.display_name, values)
 
     def test_explorer_without_process(self):
         """The explorer answers even when no process is configured for the filters."""

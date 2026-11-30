@@ -9,6 +9,7 @@ class BusinessProcessCase(models.Model):
 
     _name = "business.process.case"
     _description = "Business Process Mining Case"
+    _check_company_auto = True
     _order = "date_last desc, id desc"
 
     process_id = fields.Many2one("business.process", required=True, ondelete="cascade", index=True)

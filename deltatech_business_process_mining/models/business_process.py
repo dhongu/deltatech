@@ -177,13 +177,18 @@ class BusinessProcess(models.Model):
 
     @api.model
     def _cron_mining_update(self):
+        # No savepoint: the extraction commits after each batch, which would release it.
+        # On error the open batch is rolled back and the failure is logged on the process.
         for process in self.search([("mining_auto_update", "=", True), ("case_model_id", "!=", False)]):
             try:
-                with self.env.cr.savepoint():
-                    process.with_context(mining_commit=True)._mining_extract(full=False)
+                process.with_context(mining_commit=True)._mining_extract(full=False)
             except Exception as exc:  # pylint: disable=broad-except
                 _logger.exception("Process mining update failed for %s", process.display_name)
+                if odoo_module.current_test:
+                    raise
+                self.env.cr.rollback()
                 process.mining_log = self.env._("Update failed: %s", exc)
+                self.env.cr.commit()  # pylint: disable=invalid-commit
 
     # ------------------------------------------------------------------
     # Extraction
@@ -413,11 +418,11 @@ class BusinessProcess(models.Model):
         variants = {v.signature: v for v in Variant.search([("process_id", "=", self.id)])}
         all_events = cases.event_ids
         names = {t.id: t.name for t in all_events.transaction_id | self.step_ids.transaction_id}
-        records = Records.browse(cases.mapped("res_id"))
-        records.exists()
+        existing_ids = set(Records.browse(cases.mapped("res_id")).exists().ids)
         attributes = self.attribute_ids
         slas = self.sla_ids
         empty = cases.browse()
+        positions = {}  # sequence -> event ids, written once per position
         for case in cases:
             events = case.event_ids.sorted(lambda e: (e.date, stage_of.get(e.transaction_id.id, 999), e.id))
             if not events:
@@ -425,7 +430,7 @@ class BusinessProcess(models.Model):
                 continue
             for position, event in enumerate(events, 1):
                 if event.sequence != position:
-                    event.sequence = position
+                    positions.setdefault(position, []).append(event.id)
             seq = [e.transaction_id.id for e in events]
             signature = ",".join(str(t) for t in seq)
             variant = variants.get(signature)
@@ -442,7 +447,7 @@ class BusinessProcess(models.Model):
             devs = self._mining_deviations(seq, stages, stage_of, closed, names)
             kinds = {kind for kind, _msg in devs}
             record = Records.browse(case.res_id)
-            exists = bool(record.exists())
+            exists = case.res_id in existing_ids
 
             # SLA lines
             dates = {}
@@ -505,6 +510,9 @@ class BusinessProcess(models.Model):
             else:
                 vals["company_id"] = case.company_id.id or self.company_id.id
             case.write(vals)
+        Event = self.env["business.process.event"].sudo()
+        for position, event_ids in positions.items():
+            Event.browse(event_ids).write({"sequence": position})
         empty.unlink()
 
     # ------------------------------------------------------------------
@@ -569,7 +577,9 @@ class BusinessProcess(models.Model):
             "processes": processes,
             "process": {"id": process.id, "name": process.name},
             "domain": domain,
-            "filter_options": process._mining_filter_options(),
+            "filter_options": process._mining_filter_options(
+                self.env["business.process.case"].search([("process_id", "=", process.id)]).ids
+            ),
             "reference_flow": " → ".join(
                 s.transaction_id.name for s in process.step_ids.sorted(lambda s: (s.sequence, s.id)) if s.transaction_id
             ),
@@ -583,7 +593,8 @@ class BusinessProcess(models.Model):
         result["trend"] = process._mining_trend(case_ids)
         return result
 
-    def _mining_filter_options(self):
+    def _mining_filter_options(self, case_ids):
+        """Values of the categorical attributes, only on the cases visible to the user."""
         self.ensure_one()
         options = []
         for attr in self.attribute_ids:
@@ -592,9 +603,10 @@ class BusinessProcess(models.Model):
                 rows = self.env.execute_query(
                     SQL(
                         """SELECT value_char, count(*) FROM business_process_case_attribute
-                           WHERE attribute_id = %s AND value_char IS NOT NULL
+                           WHERE attribute_id = %s AND value_char IS NOT NULL AND case_id = ANY(%s)
                            GROUP BY value_char ORDER BY count(*) DESC, value_char LIMIT 200""",
                         attr.id,
+                        case_ids,
                     )
                 )
                 values = [row[0] for row in rows]

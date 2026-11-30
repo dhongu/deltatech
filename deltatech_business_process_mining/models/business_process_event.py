@@ -7,6 +7,7 @@ from odoo import fields, models
 class BusinessProcessEvent(models.Model):
     _name = "business.process.event"
     _description = "Business Process Mining Event"
+    _check_company_auto = True
     _order = "case_id, sequence, date, id"
 
     case_id = fields.Many2one("business.process.case", required=True, ondelete="cascade", index=True)
