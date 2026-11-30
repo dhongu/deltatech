@@ -19,9 +19,9 @@ Stock Inventory
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_inventory/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-109%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-111%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_inventory
-    :alt: 109 automated tests · 95% code coverage
+    :alt: 111 automated tests · 95% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -157,11 +157,31 @@ Usage
    (Rack/Row/Shelf/Case) from settings if you are not using "putaway"
    rules.
 8. View stock broken down by warehouse directly in the product Kanban
-   view.
+   view. The warehouses are listed alphabetically by name, or in the
+   order of the Warehouses list when *Kanban stock by warehouse
+   sequence* is checked in the settings.
 9. Use barcode scanning for faster operation.
 
 Changelog
 =========
+
+19.0.2.10.11 (2026-11-18)
+-------------------------
+
+- New setting *Kanban stock by warehouse sequence* (*Inventory >
+  Configuration > Settings*, *Traceability*): the stock per warehouse on
+  the product Kanban is listed in the order of the warehouses, set by
+  dragging them in *Inventory > Configuration > Warehouses*. Without it
+  the warehouses stay in alphabetical order of their names, as before.
+
+19.0.2.10.10 (2026-11-18)
+-------------------------
+
+- The Rack/Row/Shelf/Case position read with a location in the context
+  now comes from the warehouse of that location, also for a sublocation
+  (``B02/Stock/1A/1``). Before, only the stock location of a warehouse
+  was recognized and every sublocation got the position of the default
+  warehouse.
 
 19.0.2.10.9 (2026-10-16)
 ------------------------
@@ -410,10 +430,16 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_inventory>`_ project on GitHub.
 

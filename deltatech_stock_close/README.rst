@@ -22,9 +22,9 @@ Stock Close
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_close/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_close
-    :alt: 5 automated tests · 100% code coverage
+    :alt: 6 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -130,6 +130,14 @@ Usage
 
 Changelog
 =========
+
+19.0.1.1.5 (2026-11-30)
+-----------------------
+
+- The storage sheet with **Only active** now raises an explicit error
+  when the SQL of the base report no longer contains the expected
+  location predicates, instead of silently ignoring the filter
+  (dhongu/deltatech#3965).
 
 19.0.1.1.4 (2026-10-23)
 -----------------------

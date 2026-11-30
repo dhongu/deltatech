@@ -16,11 +16,14 @@ Business Process Mining
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_mining
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-24%20automated%20tests-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_business_process_mining/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-27%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_mining/tests
-    :alt: 24 automated tests
+    :alt: 27 automated tests
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Business Process Mining shows how your documented business processes
 really run in Odoo.
@@ -65,7 +68,8 @@ the chatter and date fields.
   breached cases with their responsible.
 - **Trend**: weekly median throughput of closed cases.
 - Filters on date, open / closed, every attribute and "only SLA
-  breached"; every number opens the list of its cases.
+  breached"; the deviation and SLA counts and the breached cases open
+  the list of their cases.
 
 **Process library**
 
@@ -117,27 +121,142 @@ The configuration is done by a user of the **Business Admin** group.
 Usage
 =====
 
-1.  Open **Business process → Process Mining → Process Explorer** and
-    choose the process.
-2.  Read the KPIs: cases, throughput, conformance, SLA breaches and
-    rework rate.
-3.  **Process Map**: switch between *Frequency* and *Median duration*;
-    move the *Show top* slider to hide rare paths. Red edges are slow
+**Configure the process** (a **Business Admin** user; details in the
+configuration section)
+
+1. Open **Business process → Business process → Business process**,
+   choose the process (e.g. *Order to Cash (process mining)*, imported
+   from the process library) and open the **Process Mining** tab. Set
+   the **Case Model**, an optional **Case Domain** and the **End
+   Activities**.
+
+   |Process Mining tab: Case Model Sales Order, Case Domain and End
+   Activities Order Cancelled and Invoice Paid highlighted|
+
+2. In the same tab, check the **Reference Flow** (one transaction per
+   step, **Optional** and **Parallel Group** columns), the
+   **Attributes** and the **SLAs**.
+
+   |Reference flow with optional steps and the parallel group fulfil,
+   attributes and SLAs|
+
+3. On each transaction (**Business process → Configuration →
+   Transactions**), add the **Event Rules**: source model, rule type,
+   field, new value and link to case.
+
+   |Transaction Order Confirmed with its event rule: Sales Order,
+   tracked field changed, Status, new value sale|
+
+4. Press **Test Rules**: each rule shows how many events it would
+   produce.
+
+   |Event rules with their link to case and the number of test events|
+
+5. Press **Extract Events**. The smart buttons show the cases, variants
+   and events, and the extraction log is shown under the fields. Tick
+   **Hourly Incremental Update** to keep the data up to date; **Update
+   (Incremental)** adds only the new events and **Reset Data** deletes
+   the cases, events and variants of this process only.
+
+   |Process after the extraction: smart buttons Cases, Variants and
+   Events, extraction log and Hourly Incremental Update|
+
+**Read the cases**
+
+6. **Business process → Process Mining → Cases** lists one case per
+   document, with start, last event, days, last activity, responsible,
+   conformance, SLA breach and status.
+
+   |Cases list with start, last event, days, last activity, responsible,
+   Conformant, SLA Breached and status|
+
+7. A case shows its events in time order, each with its source document
+   (order, transfer, invoice); **Open Document** opens the sales order.
+   An invoice created before the delivery stays conformant when both
+   steps are in the same parallel group.
+
+   |Closed conformant case: events from Quotation Created to Invoice
+   Paid with their source documents|
+
+8. The **Deviations** tab lists what differs from the reference flow:
+   skipped activity, wrong order, rework loop, unexpected end.
+
+   |Case of an order cancelled and confirmed again: rework loop on Order
+   Confirmed and Delivery Created|
+
+**Explore the process**
+
+9.  Open **Business process → Process Mining → Process Explorer** and
+    choose the process. Read the KPIs: cases, median and average
+    throughput, conformance, SLA breaches and rework rate. **Process
+    Map**: switch between *Frequency* and *Median duration*; move the
+    *Show top* slider to hide rare paths. Red edges are slow
     transitions.
-4.  **Variants**: click a variant to see only its cases on the map;
+
+    |Process Explorer: filters, KPIs and the process map by frequency,
+    from Start to End|
+
+10. **Variants**: the distinct paths with cases, share and duration.
+    Click a variant to see only its cases on the map and in the KPIs;
     click again to remove the filter.
-5.  **Bottlenecks**: the first rows are the transitions where cases wait
+
+    |Variants tab: distinct paths with cases, share, median and average|
+
+    |Process map filtered on the most frequent variant|
+
+11. **Bottlenecks**: the first rows are the transitions where cases wait
     the most; the *Top driver* column names the attribute value that
     slows them down.
-6.  **Conformance**: *View cases* opens the cases with a given
-    deviation; click a deviation in the right list to see its cases.
-7.  **SLA**: *View cases* opens the cases that breached an SLA; click a
-    breached case to open it.
-8.  **Trend**: follow the weekly median throughput.
-9.  Use the filters (dates, open / closed, attributes, *Only SLA
-    breached*) to narrow every tab.
-10. From a case, **Open Document** opens the sales order (or other case
-    record); each event opens its source document.
+
+    |Bottlenecks tab: transitions by total waiting time, with median,
+    P90 and top driver|
+
+12. **Conformance**: *View cases* opens the cases with a given deviation
+    type; click a deviation in the right list to see its cases.
+
+    |Conformance tab: deviation types with cases and share, reference
+    flow and most frequent deviations|
+
+13. **SLA**: limits, measured and breached cases, breaches per week and
+    the breached cases with their responsible; *View cases* opens them,
+    a click on a row opens the case.
+
+    |SLA tab: three SLAs, breaches per week and breached cases|
+
+14. **Trend**: the weekly median throughput of closed cases and the
+    closed-case count.
+
+    |Trend tab: weekly median throughput and closed cases|
+
+15. Use the filters (dates, open / closed, attributes, *Only SLA
+    breached*) to narrow every tab and every KPI.
+
+    |Explorer filtered on one salesperson|
+
+16. In the Conformance and SLA tabs, *View cases*, a deviation or a
+    breached case opens the list of the cases behind it; from a case,
+    **Open Document** opens the sales order (or other case record) and
+    each event opens its source document.
+
+    |Cases opened from a deviation of the Conformance tab|
+
+.. |Process Mining tab: Case Model Sales Order, Case Domain and End Activities Order Cancelled and Invoice Paid highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/01_proces_configurare.png
+.. |Reference flow with optional steps and the parallel group fulfil, attributes and SLAs| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/02_flux_referinta.png
+.. |Transaction Order Confirmed with its event rule: Sales Order, tracked field changed, Status, new value sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/03_tranzactie_reguli.png
+.. |Event rules with their link to case and the number of test events| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/04_test_reguli.png
+.. |Process after the extraction: smart buttons Cases, Variants and Events, extraction log and Hourly Incremental Update| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/05_extragere.png
+.. |Cases list with start, last event, days, last activity, responsible, Conformant, SLA Breached and status| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/06_cazuri.png
+.. |Closed conformant case: events from Quotation Created to Invoice Paid with their source documents| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/07_caz_evenimente.png
+.. |Case of an order cancelled and confirmed again: rework loop on Order Confirmed and Delivery Created| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/08_caz_abateri.png
+.. |Process Explorer: filters, KPIs and the process map by frequency, from Start to End| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/09_explorer_harta.png
+.. |Variants tab: distinct paths with cases, share, median and average| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/10_explorer_variante.png
+.. |Process map filtered on the most frequent variant| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/11_explorer_varianta_filtru.png
+.. |Bottlenecks tab: transitions by total waiting time, with median, P90 and top driver| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/12_explorer_blocaje.png
+.. |Conformance tab: deviation types with cases and share, reference flow and most frequent deviations| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/13_explorer_conformitate.png
+.. |SLA tab: three SLAs, breaches per week and breached cases| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/14_explorer_sla.png
+.. |Trend tab: weekly median throughput and closed cases| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/15_explorer_tendinta.png
+.. |Explorer filtered on one salesperson| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/16_explorer_filtre.png
+.. |Cases opened from a deviation of the Conformance tab| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/17_cazuri_din_explorer.png
 
 Changelog
 =========
@@ -150,6 +269,18 @@ Changelog
   steps, Process Explorer (map, variants, bottlenecks with top driver,
   conformance, SLA, trend) and process-library entries for Order to
   Cash, Procure to Pay, Vendor Bill Processing and Delivery.
+- Explorer: the tab labels and the status of the breached SLA cases are
+  translatable; consultant sheet, screenshots (RO and EN) and demo GIF.
+- Review fixes: the hourly update no longer commits inside a savepoint,
+  the explorer filter values are limited to the cases visible to the
+  user, company check on cases and events, fewer queries when rebuilding
+  cases and when reading the source document names.
+- The chatter watermark keeps the same one-hour margin as the date
+  watermark: messages committed late by a concurrent transaction are
+  read by the next incremental update.
+- The extract, update, test and reset actions check the Business Admin
+  group on the server; company rules on the case attributes and SLA
+  lines.
 
 Bug Tracker
 ===========

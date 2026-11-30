@@ -75,6 +75,12 @@ without any overlap:
 Changelog
 =========
 
+19.0.1.0.3 (2026-11-14)
+-----------------------
+
+- Apps Store banner: the "Odoo Online" badge shows that the module has
+  no Python code and installs on Odoo Online.
+
 19.0.1.0.2 (2026-11-11)
 -----------------------
 
