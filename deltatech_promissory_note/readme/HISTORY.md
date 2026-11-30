@@ -1,3 +1,22 @@
+## 19.0.1.0.11 (2026-11-30)
+
+- The *Promissory Note Bill* and *Promissory Notes Inventory* reports no longer print an empty
+  page: the bill shows the data of each selected note, the inventory lists the selected notes
+  with totals per currency.
+- Fixed the onchange of the beneficiary: it tested the issuer, so the beneficiary account and
+  bank stayed empty. Clearing the issuer or the beneficiary now also clears the bank.
+- The search view has the *Not Cashed* filter set by default by the menu action, plus *Cashed*,
+  *Cancelled*, type filters and grouping.
+- *Set cashed* posts a single notification on the note for all the users of the group (it posted
+  one identical message per user); the due date and the amount are formatted with the user's
+  language and currency. It also fills *Cashed amount* (the note amount) and *Cashed date*
+  (today) when they are empty.
+- A cancelled note can be set back to *Not cashed* (the cashed amount and date are cleared).
+  *Type* and *Agreement* are read-only once the note is no longer *Not cashed*.
+- New field *Company* (multi-company rule). The group is now named *Receives BO notifications*
+  (translatable); Romanian translation for the *BO Cashed* subtype; *Cashed amount* is no longer
+  labelled "RON" in Romanian, as notes can be in any currency.
+
 ## 19.0.1.0.10 (2026-11-30)
 
 - *Set cashed* works on several notes selected at once: the notification is now built

@@ -7,6 +7,7 @@ import logging
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools.misc import format_amount, format_date
 
 # Get the logger
 _logger = logging.getLogger(__name__)
@@ -29,6 +30,10 @@ class PromissoryNote(models.Model):
 
     type = fields.Selection(
         [("vendor", "Vendor"), ("customer", "Customer")], required=True, default="customer", string="Type"
+    )
+
+    company_id = fields.Many2one(
+        "res.company", string="Company", required=True, default=lambda self: self.env.company, index=True
     )
 
     agreement = fields.Char(string="Agreement")
@@ -92,17 +97,20 @@ class PromissoryNote(models.Model):
             self.bank_issuer_id = self.issuer_id.bank_ids[0].bank_id
         else:
             self.acc_issuer = False
+            self.bank_issuer_id = False
 
     @api.onchange("beneficiary_id")
     def onchange_beneficiary_id(self) -> None:
-        if self.issuer_id and self.beneficiary_id.bank_ids:
+        if self.beneficiary_id and self.beneficiary_id.bank_ids:
             self.acc_beneficiary = self.beneficiary_id.bank_ids[0].acc_number
             self.bank_beneficiary_id = self.beneficiary_id.bank_ids[0].bank_id
         else:
             self.acc_beneficiary = False
+            self.bank_beneficiary_id = False
 
     def action_not_cashed(self) -> None:
-        self.write({"state": "not_cashed"})
+        # also from Cancelled; the cashing data no longer applies
+        self.write({"state": "not_cashed", "cashed_amount": 0.0, "cashed_date": False})
 
     @api.constrains("amount")
     def _check_values(self) -> None:
@@ -117,34 +125,36 @@ class PromissoryNote(models.Model):
         return super()._track_subtype(init_values)
 
     def action_cashed(self) -> None:
-        self.write({"state": "cashed"})
-        for note in self.filtered("is_last_bo"):
-            users = self.env["res.users"].search([])
-            for user in users:
-                if user.has_group("deltatech_promissory_note.bo_notifications"):
-                    name = note.name
-                    issuer_name = note.issuer_id.name
-                    date = note.date_due
-                    cashed_amount = note.cashed_amount
-                    agreement = note.agreement
-                    subject = self.env._(
-                        "BO - the last - %(name)s for %(issuer_name)s has been cashed",
-                        name=name,
-                        issuer_name=issuer_name,
-                    )
-                    msg = self.env._(
-                        "The last promissory note cashed: %(name)s, date: %(date)s. Issuer: %(issuer_name)s, amount: %(cashed_amount)s, agreement: %(agreement)s",
-                        name=name,
-                        date=date,
-                        issuer_name=issuer_name,
-                        cashed_amount=cashed_amount,
-                        agreement=agreement,
-                    )
-                    partner_id = user.partner_id.id
-
-                    note.message_post(body=msg, subject=subject, partner_ids=[partner_id])
-
-                    _logger.info(f"BO_LOG: mail sent for BO {name}")
+        for note in self:
+            values = {"state": "cashed"}
+            if not note.cashed_amount:
+                values["cashed_amount"] = note.amount
+            if not note.cashed_date:
+                values["cashed_date"] = fields.Date.context_today(note)
+            note.write(values)
+        last_notes = self.filtered("is_last_bo")
+        if not last_notes:
+            return
+        group = self.env.ref("deltatech_promissory_note.bo_notifications")
+        partners = group.user_ids.partner_id
+        if not partners:
+            return
+        for note in last_notes:
+            subject = self.env._(
+                "BO - the last - %(name)s for %(issuer_name)s has been cashed",
+                name=note.name,
+                issuer_name=note.issuer_id.name,
+            )
+            msg = self.env._(
+                "The last promissory note cashed: %(name)s, due date: %(date)s. Issuer: %(issuer_name)s, amount: %(cashed_amount)s, agreement: %(agreement)s",
+                name=note.name,
+                date=format_date(self.env, note.date_due),
+                issuer_name=note.issuer_id.name,
+                cashed_amount=format_amount(self.env, note.cashed_amount, note.currency_id),
+                agreement=note.agreement or "",
+            )
+            note.message_post(body=msg, subject=subject, partner_ids=partners.ids)
+            _logger.info("BO_LOG: mail sent for BO %s", note.name)
 
     def action_cancel(self) -> None:
         self.write({"state": "cancel"})
