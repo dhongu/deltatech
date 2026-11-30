@@ -154,6 +154,7 @@ folosită de mai multe procese se configurează o singură dată.
 | **Legătură la caz** | calea de la documentul-sursă la documentul-caz (ex. `sale_id` pe transfer, `invoice_line_ids.sale_line_ids.order_id` pe factură); gol când sursa este chiar cazul |
 | **Model caz** | se calculează din legătură; regula e folosită doar de procesele cu același model de caz |
 | **Domeniu** (coloană opțională) | filtrează documentele-sursă care produc evenimente (ex. doar transferurile de ieșire) |
+| **Activ** | comutatorul regulii: o regulă dezactivată nu mai produce evenimente la extragere și nu apare la *Testează regulile*; evenimentele deja extrase rămân până la o nouă extragere completă |
 
 Un document legat de două comenzi (ex. o factură pentru două comenzi) produce câte un eveniment pe
 fiecare caz.
@@ -380,6 +381,11 @@ exploratorul și vederile pivot / grafic ale cazurilor.
 | *Evenimente test* = 0 și avertisment de câmp neurmărit | Câmpul nu e urmărit în chatter, deci nu are istoric | Folosiți alt câmp (ex. o dată) sau o regulă *Înregistrare creată* |
 | Jurnalul extragerii: „… evenimente ignorate: niciun caz găsit prin calea de legătură.” | Documentul-sursă nu duce la un document-caz (ex. transferuri fără comandă de vânzare) sau cazul e în afara domeniului | Normal pentru documentele care nu țin de proces; dacă numărul e mare, verificați legătura |
 | „Calea de legătură „…” nu este o cale relațională pe ….” la salvarea regulii | Calea din *Legătură la caz* nu există pe modelul sursă | Scrieți calea pe câmpuri existente (ex. `sale_id`) |
+| „Regula „…” are nevoie de un câmp.” la salvarea regulii | Tipul *Câmp urmărit modificat* sau *Câmp dată* fără *Câmp* | Alegeți câmpul urmărit, respectiv câmpul dată |
+| „O regulă „Câmp dată” are nevoie de un câmp de tip dată sau dată și oră.” | La *Câmp dată* s-a ales un câmp care nu e dată | Alegeți un câmp de tip dată sau dată și oră (ex. *Data transferului*) |
+| „Câmpul trebuie să aparțină modelului sursă.” | *Câmp* e din alt model decât *Model sursă* (ex. s-a schimbat modelul după alegerea câmpului) | Alegeți din nou câmpul, din modelul sursă |
+| „Calea de câmp „…” nu este validă pe ….” la salvarea unui atribut | *Cale câmp* a atributului nu există pe modelul cazului | Scrieți calea pe câmpuri existente ale cazului (ex. `partner_id.country_id`) |
+| „Doar un Business Admin poate extrage, actualiza, testa sau reseta datele de process mining.” | Utilizatorul nu are rolul *Business Admin* | Acțiunile din tab-ul Process Mining le face administratorul; ceilalți folosesc exploratorul |
 | „Niciun proces nu este configurat încă pentru analiză. …” în explorator | Niciun proces nu are model de caz și reguli | Configurați un proces (pașii 1–3) și extrageți evenimentele |
 | Cazurile nu se actualizează singure | *Actualizare incrementală orară* nu e bifată sau acțiunea programată e oprită | Bifați opțiunea pe proces; verificați acțiunea *Process Mining: incremental update* |
 

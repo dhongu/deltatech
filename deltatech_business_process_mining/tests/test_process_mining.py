@@ -3,7 +3,7 @@
 
 from datetime import datetime, timedelta
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import SQL
@@ -533,6 +533,18 @@ class TestProcessMining(TransactionCase):
         )
         visible = self.env["business.process.case"].with_user(user).search([("process_id", "=", self.process.id)])
         self.assertNotIn(case, visible)
+        for model in ("business.process.case.attribute", "business.process.case.sla"):
+            hidden = self.env[model].search([("case_id", "=", case.id)])
+            self.assertFalse(hidden & self.env[model].with_user(user).search([("case_id", "=", case.id)]))
+        # the mining actions are reserved to business admins, also through RPC
+        for method in (
+            "action_mining_extract",
+            "action_mining_update",
+            "action_mining_reset",
+            "action_mining_test_rules",
+        ):
+            with self.assertRaises(AccessError):
+                getattr(self.process.with_user(user), method)()
         # the explorer filter values come only from the visible cases
         self.attr_user.process_id = self.process
         data = self.env["business.process"].with_user(user).get_mining_explorer_data({"process_id": self.process.id})

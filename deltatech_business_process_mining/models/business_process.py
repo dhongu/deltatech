@@ -5,7 +5,7 @@ import logging
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.modules import module as odoo_module
 from odoo.tools import SQL
 from odoo.tools.safe_eval import safe_eval
@@ -106,6 +106,13 @@ class BusinessProcess(models.Model):
                 stage_of.setdefault(trans_id, index)
         return stages, stage_of
 
+    def _check_mining_manager(self):
+        """The mining actions run as superuser (they delete and rebuild data): admins only."""
+        if not self.env.user.has_group("deltatech_business_process.group_business_process_manager"):
+            raise AccessError(
+                self.env._("Only a Business Admin can extract, update, test or reset process mining data.")
+            )
+
     def _check_mining_config(self):
         for process in self:
             if not process.case_model_id:
@@ -124,6 +131,7 @@ class BusinessProcess(models.Model):
     # ------------------------------------------------------------------
     def action_mining_test_rules(self):
         """Count the events each rule would produce and show them in the rule list."""
+        self._check_mining_manager()
         self._check_mining_config()
         rules = self.env["business.transaction.event.rule"]
         for process in self:
@@ -137,18 +145,21 @@ class BusinessProcess(models.Model):
         return action
 
     def action_mining_extract(self):
+        self._check_mining_manager()
         self._check_mining_config()
         for process in self:
             process._mining_extract(full=True)
         return True
 
     def action_mining_update(self):
+        self._check_mining_manager()
         self._check_mining_config()
         for process in self:
             process._mining_extract(full=False)
         return True
 
     def action_mining_reset(self):
+        self._check_mining_manager()
         for process in self:
             process._mining_reset()
         return True

@@ -16,4 +16,18 @@
         <field name="model_id" ref="model_business_process_variant" />
         <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
     </record>
+    <record model="ir.rule" id="business_process_case_attribute_comp_rule">
+        <field name="name">Process mining case attribute multi-company</field>
+        <field name="model_id" ref="model_business_process_case_attribute" />
+        <field
+            name="domain_force"
+        >['|',('case_id.company_id','=',False),('case_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record model="ir.rule" id="business_process_case_sla_comp_rule">
+        <field name="name">Process mining case SLA multi-company</field>
+        <field name="model_id" ref="model_business_process_case_sla" />
+        <field
+            name="domain_force"
+        >['|',('case_id.company_id','=',False),('case_id.company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>

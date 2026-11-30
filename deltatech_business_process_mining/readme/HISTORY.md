@@ -11,3 +11,5 @@
   when rebuilding cases and when reading the source document names.
 - The chatter watermark keeps the same one-hour margin as the date watermark: messages committed
   late by a concurrent transaction are read by the next incremental update.
+- The extract, update, test and reset actions check the Business Admin group on the server;
+  company rules on the case attributes and SLA lines.
