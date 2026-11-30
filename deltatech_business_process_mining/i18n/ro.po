@@ -1,0 +1,1247 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 07:05+0000\n"
+"PO-Revision-Date: 2026-11-30 07:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "% paths ("
+msgstr "% din căi ("
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "%(cases)s cases rebuilt, %(events)s new events."
+msgstr "%(cases)s cazuri reconstruite, %(events)s evenimente noi."
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "%s events skipped: no case found through the link path."
+msgstr "%s evenimente ignorate: niciun caz găsit prin calea de legătură."
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_transaction_event_rule.py:0
+msgid "A 'Date field' rule needs a date or datetime field."
+msgstr "O regulă „Câmp dată” are nevoie de un câmp de tip dată sau dată și oră."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process__end_transaction_ids
+msgid "A case whose last event is one of these activities is closed."
+msgstr "Un caz al cărui ultim eveniment este una dintre aceste activități este închis."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.constraint,message:deltatech_business_process_mining.constraint_business_process_case_process_res_unique
+msgid "A record can be only once a case of a process."
+msgstr "O înregistrare poate fi un singur caz al unui proces."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.constraint,message:deltatech_business_process_mining.constraint_business_process_variant_process_signature_unique
+msgid "A variant must be unique per process."
+msgstr "O variantă trebuie să fie unică pe proces."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_event_search
+msgid "Activity"
+msgstr "Activitate"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "All"
+msgstr "Toate"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "All cases and events of this process will be rebuilt. Continue?"
+msgstr "Toate cazurile și evenimentele acestui proces vor fi reconstruite. Continuați?"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__amount
+msgid "Amount"
+msgstr "Valoare"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__attribute_id
+msgid "Attribute"
+msgstr "Atribut"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__attribute_ids
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__attribute_value_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Attributes"
+msgstr "Atribute"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Average"
+msgstr "Medie"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Average throughput"
+msgstr "Durată medie"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__breached
+msgid "Breached"
+msgstr "Depășite"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Breached cases"
+msgstr "Cazuri cu SLA depășit"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Breaches per week"
+msgstr "Depășiri pe săptămână"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_attribute
+msgid "Business Process Mining Attribute"
+msgstr "Atribut process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_case
+msgid "Business Process Mining Case"
+msgstr "Caz process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_case_attribute
+msgid "Business Process Mining Case Attribute"
+msgstr "Atribut caz process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_case_sla
+msgid "Business Process Mining Case SLA"
+msgstr "SLA caz process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_event
+msgid "Business Process Mining Event"
+msgstr "Eveniment process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_sla
+msgid "Business Process Mining SLA"
+msgstr "SLA process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_variant
+msgid "Business Process Mining Variant"
+msgstr "Variantă process mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_transaction_event_rule
+msgid "Business Transaction Event Rule"
+msgstr "Regulă de eveniment a tranzacției"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process
+msgid "Business process"
+msgstr "Proces de business"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_step
+msgid "Business process step"
+msgstr "Pas proces de business"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_transaction
+msgid "Business transaction"
+msgstr "Tranzacție de business"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__case_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__case_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__case_id
+msgid "Case"
+msgstr "Caz"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__case_domain
+msgid "Case Domain"
+msgstr "Domeniu caz"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__case_model_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__res_model
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__case_model_id
+msgid "Case Model"
+msgstr "Model caz"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__res_id
+msgid "Case Record ID"
+msgstr "ID înregistrare caz"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_process_case
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_case_count
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__case_count
+#: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_cases
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_variant_list
+msgid "Cases"
+msgstr "Cazuri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__case_ids
+msgid "Cases List"
+msgstr "Listă cazuri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_process_attribute__attr_type__categorical
+msgid "Categorical"
+msgstr "Categorial"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_process_case__state__closed
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Closed"
+msgstr "Închis"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Closed cases"
+msgstr "Cazuri închise"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process_variant__signature
+msgid "Comma separated transaction ids, in order."
+msgstr "ID-urile tranzacțiilor, separate prin virgulă, în ordine."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction_event_rule__new_value
+msgid "Comma separated values the tracked field must change to. Selection: technical values (e.g. sale); many2one / integer: ids; empty = any change."
+msgstr "Valorile, separate prin virgulă, la care trebuie să se schimbe câmpul urmărit. Selecție: valori tehnice (ex. sale); many2one / întreg: ID-uri; gol = orice schimbare."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__company_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__company_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__completed
+msgid "Completed"
+msgstr "Finalizat"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__conformant
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Conformant"
+msgstr "Conform"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__create_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__create_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__date
+msgid "Date"
+msgstr "Dată"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__date_from
+msgid "Date From"
+msgstr "Dată început"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__date_to
+msgid "Date To"
+msgstr "Dată sfârșit"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_transaction_event_rule__rule_type__date
+msgid "Date field"
+msgstr "Câmp dată"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__duration_days
+msgid "Days"
+msgstr "Zile"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Delete all cases, events and variants of this process?"
+msgstr "Ștergeți toate cazurile, evenimentele și variantele acestui proces?"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Deviation"
+msgstr "Abatere"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Deviation types"
+msgstr "Tipuri de abateri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__deviation
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
+msgid "Deviations"
+msgstr "Abateri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_library__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_step__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__domain
+msgid "Domain"
+msgstr "Domeniu"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Elapsed"
+msgstr "Durată"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__elapsed_days
+msgid "Elapsed Days"
+msgstr "Zile scurse"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "End"
+msgstr "Sfârșit"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__end_transaction_ids
+msgid "End Activities"
+msgstr "Activități de final"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__event_count
+msgid "Event Count"
+msgstr "Număr evenimente"
+
+#. module: deltatech_business_process_mining
+#: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_transaction_event_rule
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction__event_rule_ids
+#: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_event_rules
+msgid "Event Rules"
+msgstr "Reguli de eveniment"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_transaction_form_mining
+msgid "Event Rules (process mining)"
+msgstr "Reguli de eveniment (process mining)"
+
+#. module: deltatech_business_process_mining
+#: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_process_event
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_event_count
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__event_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Events"
+msgstr "Evenimente"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Extract Events"
+msgstr "Extrage evenimentele"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_log
+msgid "Extraction Log"
+msgstr "Jurnal extragere"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__field_id
+msgid "Field"
+msgstr "Câmp"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_transaction_event_rule.py:0
+msgid "Field %s is not tracked: no history, no events."
+msgstr "Câmpul %s nu este urmărit: fără istoric, fără evenimente."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__field_path
+msgid "Field Path"
+msgstr "Cale câmp"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process_attribute.py:0
+msgid "Field path '%(path)s' is not valid on %(model)s."
+msgstr "Calea de câmp „%(path)s” nu este validă pe %(model)s."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction_event_rule__link_path
+msgid "Field path from the source record to the case record (e.g. sale_id or invoice_line_ids.sale_line_ids.order_id). Empty when the source record is the case."
+msgstr "Calea de câmpuri de la înregistrarea sursă la înregistrarea cazului (ex. sale_id sau invoice_line_ids.sale_line_ids.order_id). Goală când înregistrarea sursă este chiar cazul."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process_attribute__field_path
+msgid "Field path on the case record, e.g. partner_id.country_id"
+msgstr "Cale de câmp pe înregistrarea cazului, ex. partner_id.country_id"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Frequency"
+msgstr "Frecvență"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__from_transaction_id
+msgid "From"
+msgstr "De la"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "From → To"
+msgstr "De la → La"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_auto_update
+msgid "Hourly Incremental Update"
+msgstr "Actualizare incrementală orară"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction__event_rule_ids
+msgid "How this transaction is recognised in the history of Odoo documents."
+msgstr "Cum este recunoscută această tranzacție în istoricul documentelor Odoo."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_library__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_step__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction__id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__last_transaction_id
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Last Activity"
+msgstr "Ultima activitate"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__date_last
+msgid "Last Event"
+msgstr "Ultimul eveniment"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_last_extraction
+msgid "Last Extraction Date"
+msgstr "Data ultimei extrageri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__write_uid
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__write_date
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process__mining_watermark_message_id
+msgid "Last chatter message read by the extraction."
+msgstr "Ultimul mesaj din chatter citit de extragere."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Limit"
+msgstr "Limită"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__limit_days
+msgid "Limit (days)"
+msgstr "Limită (zile)"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_transaction_event_rule.py:0
+msgid "Link path '%(path)s' is not a relational path on %(model)s."
+msgstr "Calea de legătură „%(path)s” nu este o cale relațională pe %(model)s."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__link_path
+msgid "Link to Case"
+msgstr "Legătură la caz"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Measured"
+msgstr "Măsurate"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Median"
+msgstr "Mediană"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Median duration"
+msgstr "Durată mediană"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Median throughput"
+msgstr "Durată mediană"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Median throughput (days)"
+msgstr "Durată mediană (zile)"
+
+#. module: deltatech_business_process_mining
+#: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_process_mining_config
+#: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_processes
+msgid "Mined Processes"
+msgstr "Procese analizate"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction_event_rule__model_id
+msgid "Model of the document whose history produces the event (e.g. Transfer)."
+msgstr "Modelul documentului al cărui istoric produce evenimentul (ex. Transfer)."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction_event_rule__case_model_id
+msgid "Model reached by the link path; the rule is used only by processes on this case model."
+msgstr "Modelul la care ajunge calea de legătură; regula este folosită doar de procesele pe acest model de caz."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Most frequent deviations"
+msgstr "Cele mai frecvente abateri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__name
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__new_value
+msgid "New Value"
+msgstr "Valoare nouă"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "No closed cases for the selected filters."
+msgstr "Niciun caz închis pentru filtrele selectate."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "No events for the selected filters."
+msgstr "Niciun eveniment pentru filtrele selectate."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "No process is configured for mining yet. Set a case model and event rules on a business process."
+msgstr "Niciun proces nu este configurat încă pentru analiză. Setați un model de caz și reguli de eveniment pe un proces de business."
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Not Conformant"
+msgstr "Neconform"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_process_attribute__attr_type__numeric
+msgid "Numeric"
+msgstr "Numeric"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__value_float
+msgid "Numeric Value"
+msgstr "Valoare numerică"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Only SLA breached"
+msgstr "Doar SLA depășit"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process__case_domain
+msgid "Only records matching this domain become cases."
+msgstr "Doar înregistrările care respectă acest domeniu devin cazuri."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction_event_rule__domain
+msgid "Only source records matching this domain produce events."
+msgstr "Doar înregistrările sursă care respectă acest domeniu produc evenimente."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_process_case__state__open
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Open"
+msgstr "Deschis"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
+msgid "Open Document"
+msgstr "Deschide documentul"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Open Explorer"
+msgstr "Deschide explorerul"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_step__mining_optional
+msgid "Optional (mining)"
+msgstr "Opțional (mining)"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "P90"
+msgstr "P90"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_step__mining_parallel_group
+msgid "Parallel Group (mining)"
+msgstr "Grup paralel (mining)"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__name
+msgid "Path"
+msgstr "Cale"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process_event__sequence
+msgid "Position of the event in its case, starting at 1."
+msgstr "Poziția evenimentului în cazul său, începând de la 1."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__process_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__process_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__process_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__process_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__process_id
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Process"
+msgstr "Proces"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Process %s has no event rule: add rules on the transactions of its steps that link to the case model."
+msgstr "Procesul %s nu are reguli de eveniment: adăugați reguli pe tranzacțiile pașilor săi care duc la modelul cazului."
+
+#. module: deltatech_business_process_mining
+#: model:ir.actions.client,name:deltatech_business_process_mining.action_mining_explorer
+#: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_explorer
+msgid "Process Explorer"
+msgstr "Explorator procese"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model,name:deltatech_business_process_mining.model_business_process_library
+msgid "Process Library (engine)"
+msgstr "Bibliotecă de procese (motor)"
+
+#. module: deltatech_business_process_mining
+#: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Process Mining"
+msgstr "Process Mining"
+
+#. module: deltatech_business_process_mining
+#: model:ir.actions.server,name:deltatech_business_process_mining.ir_cron_process_mining_update_ir_actions_server
+msgid "Process Mining: incremental update"
+msgstr "Process Mining: actualizare incrementală"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process_step__mining_optional
+msgid "Process mining: a case that skips this step is not reported as a deviation."
+msgstr "Process mining: un caz care sare peste acest pas nu este raportat ca abatere."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process_step__mining_parallel_group
+msgid "Process mining: consecutive steps with the same group may happen in any order."
+msgstr "Process mining: pașii consecutivi din același grup pot avea loc în orice ordine."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process__case_model_id
+msgid "Process mining: one record of this model is one case (e.g. Sales Order for Order to Cash)."
+msgstr "Process mining: o înregistrare a acestui model este un caz (ex. Comandă de vânzare pentru Order to Cash)."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_transaction_event_rule__rule_type__create
+msgid "Record created"
+msgstr "Înregistrare creată"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_step_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Reference Flow"
+msgstr "Flux de referință"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Reference flow:"
+msgstr "Flux de referință:"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Reset"
+msgstr "Resetare"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Reset Data"
+msgstr "Șterge datele"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__user_id
+msgid "Responsible"
+msgstr "Responsabil"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__dev_rework
+msgid "Rework Loop"
+msgstr "Buclă de reluare"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Rework loop"
+msgstr "Buclă de reluare"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Rework rate"
+msgstr "Rată de reluare"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Rework: %s repeated"
+msgstr "Reluare: %s repetat"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__rule_id
+msgid "Rule"
+msgstr "Regulă"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_transaction_event_rule.py:0
+msgid "Rule '%s' needs a field."
+msgstr "Regula „%s” are nevoie de un câmp."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__rule_type
+msgid "Rule Type"
+msgstr "Tip regulă"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__sla_line_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
+msgid "SLA"
+msgstr "SLA"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__sla_breached
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "SLA Breached"
+msgstr "SLA depășit"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "SLA breached"
+msgstr "SLA depășit"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__sla_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "SLAs"
+msgstr "SLA-uri"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__sequence
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__sequence
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__sequence
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Set the case model of process %s."
+msgstr "Setați modelul de caz al procesului %s."
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Share"
+msgstr "Pondere"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Show top"
+msgstr "Arată primele"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_variant__signature
+msgid "Signature"
+msgstr "Semnătură"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__dev_skipped
+msgid "Skipped Activity"
+msgstr "Activitate sărită"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Skipped activity"
+msgstr "Activitate sărită"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Skipped: %s"
+msgstr "Sărit: %s"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__sla_id
+msgid "Sla"
+msgstr "SLA"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__source_name
+msgid "Source Document"
+msgstr "Document sursă"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__source_model
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__model_id
+msgid "Source Model"
+msgstr "Model sursă"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__model
+msgid "Source Model Name"
+msgstr "Nume model sursă"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__source_res_id
+msgid "Source Record ID"
+msgstr "ID înregistrare sursă"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__date_start
+msgid "Start"
+msgstr "Start"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Start from"
+msgstr "Început de la"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Start to"
+msgstr "Început până la"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__state
+msgid "State"
+msgstr "Stare"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Status"
+msgstr "Stare"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process__mining_step_ids
+msgid "Steps used as reference flow."
+msgstr "Pașii folosiți ca flux de referință."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__test_count
+msgid "Test Events"
+msgstr "Evenimente test"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__test_message
+msgid "Test Message"
+msgstr "Mesaj test"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Test Rules"
+msgstr "Testează regulile"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_transaction_event_rule.py:0
+msgid "The field must belong to the source model."
+msgstr "Câmpul trebuie să aparțină modelului sursă."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_process__mining_auto_update
+msgid "The hourly scheduled action adds the new events of this process."
+msgstr "Acțiunea programată orară adaugă evenimentele noi ale acestui proces."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_sla__to_transaction_id
+msgid "To"
+msgstr "La"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Top driver"
+msgstr "Factor principal"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Total waiting"
+msgstr "Așteptare totală"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,help:deltatech_business_process_mining.field_business_transaction_event_rule__field_id
+msgid "Tracked field (for 'Tracked field changed') or date field (for 'Date field')."
+msgstr "Câmp urmărit (pentru „Câmp urmărit modificat”) sau câmp dată (pentru „Câmp dată”)."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields.selection,name:deltatech_business_process_mining.selection__business_transaction_event_rule__rule_type__tracking
+msgid "Tracked field changed"
+msgstr "Câmp urmărit modificat"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_event__transaction_id
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_transaction_event_rule__transaction_id
+msgid "Transaction"
+msgstr "Tranzacție"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Transition"
+msgstr "Tranziție"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Transitions ranked by total waiting time (cases × median). The driver is the attribute value adding the most waiting time."
+msgstr "Tranziții ordonate după timpul total de așteptare (cazuri × mediană). Factorul este valoarea de atribut care adaugă cel mai mult timp de așteptare."
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__attr_type
+msgid "Type"
+msgstr "Tip"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__dev_unexpected_end
+msgid "Unexpected End"
+msgstr "Final neașteptat"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Unexpected end"
+msgstr "Final neașteptat"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Unexpected end: %s"
+msgstr "Final neașteptat: %s"
+
+#. module: deltatech_business_process_mining
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Update (Incremental)"
+msgstr "Actualizare (incrementală)"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Update failed: %s"
+msgstr "Actualizarea a eșuat: %s"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_attribute__value_char
+msgid "Value"
+msgstr "Valoare"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__variant_id
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_search
+msgid "Variant"
+msgstr "Variantă"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Variant filter active"
+msgstr "Filtru pe variantă activ"
+
+#. module: deltatech_business_process_mining
+#: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_process_variant
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_variant_count
+#: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_variants
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
+msgid "Variants"
+msgstr "Variante"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "View cases"
+msgstr "Vezi cazurile"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_watermark_date
+msgid "Watermark Date"
+msgstr "Dată reper"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_watermark_message_id
+msgid "Watermark Message"
+msgstr "Mesaj reper"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Weekly median throughput time (closed cases, by week of last event)"
+msgstr "Durata mediană săptămânală (cazuri închise, pe săptămâna ultimului eveniment)"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "Within SLA"
+msgstr "În SLA"
+
+#. module: deltatech_business_process_mining
+#: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__dev_wrong_order
+msgid "Wrong Order"
+msgstr "Ordine greșită"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Wrong order"
+msgstr "Ordine greșită"
+
+#. module: deltatech_business_process_mining
+#. odoo-python
+#: code:addons/deltatech_business_process_mining/models/business_process.py:0
+msgid "Wrong order: %(late)s before %(early)s"
+msgstr "Ordine greșită: %(late)s înainte de %(early)s"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "cases"
+msgstr "cazuri"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "cases with a repeated step"
+msgstr "cazuri cu un pas repetat"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "cases, median"
+msgstr "cazuri, mediană"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "closed"
+msgstr "închise"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "closed cases"
+msgstr "cazuri închise"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "d"
+msgstr "z"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "fast"
+msgstr "rapid"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "follow the reference flow"
+msgstr "urmează fluxul de referință"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "max"
+msgstr "max"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "min"
+msgstr "min"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "of cases"
+msgstr "din cazuri"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "open ·"
+msgstr "deschise ·"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "slow"
+msgstr "lent"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+msgid "variants. Click a variant to show only its cases on the map."
+msgstr "variante. Apăsați pe o variantă pentru a vedea pe hartă doar cazurile ei."

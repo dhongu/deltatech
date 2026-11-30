@@ -1,0 +1,6 @@
+## 19.0.1.0.0 (2026-11-30)
+
+- Initial version: event rules on transactions, case extraction (full and hourly incremental),
+  reference flow with optional and parallel steps, Process Explorer (map, variants,
+  bottlenecks with top driver, conformance, SLA, trend) and process-library entries for
+  Order to Cash, Procure to Pay, Vendor Bill Processing and Delivery.

@@ -1,0 +1,264 @@
+{
+  "code": "PM-O2C",
+  "name": "Order to Cash (process mining)",
+  "area": "Sales",
+  "process_group": "Process Mining",
+  "state": "draft",
+  "description": "<p>Sales order from quotation to payment: sending, confirmation, delivery, invoicing and payment. Ships the process-mining configuration (event rules, attributes, SLAs).</p>",
+  "modules": ["sale_stock", "account"],
+  "steps": [
+    {
+      "name": "Quotation Created",
+      "sequence": 10
+    },
+    {
+      "name": "Quotation Sent",
+      "sequence": 20
+    },
+    {
+      "name": "Order Confirmed",
+      "sequence": 30
+    },
+    {
+      "name": "Delivery Created",
+      "sequence": 40
+    },
+    {
+      "name": "Delivery Ready",
+      "sequence": 50
+    },
+    {
+      "name": "Delivered",
+      "sequence": 60
+    },
+    {
+      "name": "Invoice Created",
+      "sequence": 70
+    },
+    {
+      "name": "Invoice Posted",
+      "sequence": 80
+    },
+    {
+      "name": "Invoice Paid",
+      "sequence": 90
+    }
+  ],
+  "mining": {
+    "case_model": "sale.order",
+    "case_domain": "[]",
+    "end_transactions": ["O2C-IPAY", "O2C-CANC"],
+    "transactions": [
+      {
+        "code": "O2C-QCRE",
+        "name": "Quotation Created",
+        "rules": [
+          {
+            "model": "sale.order",
+            "rule_type": "create"
+          }
+        ]
+      },
+      {
+        "code": "O2C-QSNT",
+        "name": "Quotation Sent",
+        "rules": [
+          {
+            "model": "sale.order",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "sent"
+          }
+        ]
+      },
+      {
+        "code": "O2C-CONF",
+        "name": "Order Confirmed",
+        "rules": [
+          {
+            "model": "sale.order",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "sale"
+          }
+        ]
+      },
+      {
+        "code": "O2C-CANC",
+        "name": "Order Cancelled",
+        "rules": [
+          {
+            "model": "sale.order",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "cancel"
+          }
+        ]
+      },
+      {
+        "code": "O2C-DCRE",
+        "name": "Delivery Created",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "create",
+            "link_path": "sale_id",
+            "domain": "[('picking_type_code', '=', 'outgoing')]"
+          }
+        ]
+      },
+      {
+        "code": "O2C-DRDY",
+        "name": "Delivery Ready",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "assigned",
+            "link_path": "sale_id",
+            "domain": "[('picking_type_code', '=', 'outgoing')]"
+          }
+        ]
+      },
+      {
+        "code": "O2C-DLVD",
+        "name": "Delivered",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "date",
+            "field": "date_done",
+            "link_path": "sale_id",
+            "domain": "[('picking_type_code', '=', 'outgoing'), ('state', '=', 'done')]"
+          }
+        ]
+      },
+      {
+        "code": "O2C-ICRE",
+        "name": "Invoice Created",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "create",
+            "link_path": "invoice_line_ids.sale_line_ids.order_id",
+            "domain": "[('move_type', '=', 'out_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "O2C-IPST",
+        "name": "Invoice Posted",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "posted",
+            "link_path": "invoice_line_ids.sale_line_ids.order_id",
+            "domain": "[('move_type', '=', 'out_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "O2C-IPAY",
+        "name": "Invoice Paid",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "payment_state",
+            "new_value": "in_payment,paid",
+            "link_path": "invoice_line_ids.sale_line_ids.order_id",
+            "domain": "[('move_type', '=', 'out_invoice')]"
+          }
+        ]
+      }
+    ],
+    "steps": {
+      "Quotation Created": {
+        "transaction": "O2C-QCRE"
+      },
+      "Quotation Sent": {
+        "transaction": "O2C-QSNT",
+        "optional": true
+      },
+      "Order Confirmed": {
+        "transaction": "O2C-CONF"
+      },
+      "Delivery Created": {
+        "transaction": "O2C-DCRE"
+      },
+      "Delivery Ready": {
+        "transaction": "O2C-DRDY",
+        "parallel_group": "fulfil"
+      },
+      "Delivered": {
+        "transaction": "O2C-DLVD",
+        "parallel_group": "fulfil"
+      },
+      "Invoice Created": {
+        "transaction": "O2C-ICRE",
+        "parallel_group": "fulfil"
+      },
+      "Invoice Posted": {
+        "transaction": "O2C-IPST"
+      },
+      "Invoice Paid": {
+        "transaction": "O2C-IPAY"
+      }
+    },
+    "attributes": [
+      {
+        "name": "Warehouse",
+        "field_path": "warehouse_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Salesperson",
+        "field_path": "user_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Sales Team",
+        "field_path": "team_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Customer",
+        "field_path": "partner_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Country",
+        "field_path": "partner_id.country_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Amount",
+        "field_path": "amount_total",
+        "type": "numeric"
+      }
+    ],
+    "slas": [
+      {
+        "name": "Quotation to confirmation",
+        "from": "O2C-QCRE",
+        "to": "O2C-CONF",
+        "limit_days": 5
+      },
+      {
+        "name": "Confirmation to delivery",
+        "from": "O2C-CONF",
+        "to": "O2C-DLVD",
+        "limit_days": 3
+      },
+      {
+        "name": "Invoice to payment",
+        "from": "O2C-IPST",
+        "to": "O2C-IPAY",
+        "limit_days": 30
+      }
+    ]
+  }
+}

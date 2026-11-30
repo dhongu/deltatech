@@ -1,0 +1,202 @@
+{
+  "code": "PM-P2P",
+  "name": "Procure to Pay (process mining)",
+  "area": "Purchase",
+  "process_group": "Process Mining",
+  "state": "draft",
+  "description": "<p>Purchase order from RFQ to vendor payment: confirmation, receipt, bill and payment. Ships the process-mining configuration.</p>",
+  "modules": ["purchase_stock", "account"],
+  "steps": [
+    {
+      "name": "RFQ Created",
+      "sequence": 10
+    },
+    {
+      "name": "RFQ Sent",
+      "sequence": 20
+    },
+    {
+      "name": "Purchase Order Confirmed",
+      "sequence": 30
+    },
+    {
+      "name": "Goods Received",
+      "sequence": 40
+    },
+    {
+      "name": "Bill Created",
+      "sequence": 50
+    },
+    {
+      "name": "Bill Posted",
+      "sequence": 60
+    },
+    {
+      "name": "Bill Paid",
+      "sequence": 70
+    }
+  ],
+  "mining": {
+    "case_model": "purchase.order",
+    "case_domain": "[]",
+    "end_transactions": ["P2P-BPAY", "P2P-CANC"],
+    "transactions": [
+      {
+        "code": "P2P-RCRE",
+        "name": "RFQ Created",
+        "rules": [
+          {
+            "model": "purchase.order",
+            "rule_type": "create"
+          }
+        ]
+      },
+      {
+        "code": "P2P-RSNT",
+        "name": "RFQ Sent",
+        "rules": [
+          {
+            "model": "purchase.order",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "sent"
+          }
+        ]
+      },
+      {
+        "code": "P2P-CONF",
+        "name": "Purchase Order Confirmed",
+        "rules": [
+          {
+            "model": "purchase.order",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "purchase"
+          }
+        ]
+      },
+      {
+        "code": "P2P-CANC",
+        "name": "Purchase Order Cancelled",
+        "rules": [
+          {
+            "model": "purchase.order",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "cancel"
+          }
+        ]
+      },
+      {
+        "code": "P2P-RECV",
+        "name": "Goods Received",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "date",
+            "field": "date_done",
+            "link_path": "purchase_id",
+            "domain": "[('picking_type_code', '=', 'incoming'), ('state', '=', 'done')]"
+          }
+        ]
+      },
+      {
+        "code": "P2P-BCRE",
+        "name": "Bill Created",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "create",
+            "link_path": "invoice_line_ids.purchase_line_id.order_id",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "P2P-BPST",
+        "name": "Bill Posted",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "posted",
+            "link_path": "invoice_line_ids.purchase_line_id.order_id",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "P2P-BPAY",
+        "name": "Bill Paid",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "payment_state",
+            "new_value": "in_payment,paid",
+            "link_path": "invoice_line_ids.purchase_line_id.order_id",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      }
+    ],
+    "steps": {
+      "RFQ Created": {
+        "transaction": "P2P-RCRE"
+      },
+      "RFQ Sent": {
+        "transaction": "P2P-RSNT",
+        "optional": true
+      },
+      "Purchase Order Confirmed": {
+        "transaction": "P2P-CONF"
+      },
+      "Goods Received": {
+        "transaction": "P2P-RECV",
+        "parallel_group": "match"
+      },
+      "Bill Created": {
+        "transaction": "P2P-BCRE",
+        "parallel_group": "match"
+      },
+      "Bill Posted": {
+        "transaction": "P2P-BPST"
+      },
+      "Bill Paid": {
+        "transaction": "P2P-BPAY"
+      }
+    },
+    "attributes": [
+      {
+        "name": "Vendor",
+        "field_path": "partner_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Buyer",
+        "field_path": "user_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Amount",
+        "field_path": "amount_total",
+        "type": "numeric"
+      }
+    ],
+    "slas": [
+      {
+        "name": "Confirmation to receipt",
+        "from": "P2P-CONF",
+        "to": "P2P-RECV",
+        "limit_days": 7
+      },
+      {
+        "name": "Bill to payment",
+        "from": "P2P-BPST",
+        "to": "P2P-BPAY",
+        "limit_days": 30
+      }
+    ]
+  }
+}
