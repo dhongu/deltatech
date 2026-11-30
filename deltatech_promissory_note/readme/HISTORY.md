@@ -1,3 +1,10 @@
+## 19.0.1.0.10 (2026-11-30)
+
+- *Set cashed* works on several notes selected at once: the notification is now built
+  from each note (it used to fail with *Expected singleton* after the state was already
+  written).
+- The check on the amount (greater than 0) raises a validation error instead of a user error.
+
 ## 19.0.1.0.9 (2026-10-22)
 
 - Listed on Odoo Apps as *Promissory Notes* (was *Promissory Note*). The technical name `deltatech_promissory_note` does not change.

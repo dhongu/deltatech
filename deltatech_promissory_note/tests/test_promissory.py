@@ -3,7 +3,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
 from odoo.tests import Form, new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
@@ -75,5 +75,17 @@ class TestPromissoryNote(TransactionCase):
         self.assertNotIn(not_notified.partner_id, notification.partner_ids)
 
     def test_amount_must_be_positive(self):
-        with self.assertRaises(UserError):
+        with self.assertRaises(ValidationError):
             self._new_note("customer", self.partner_a).amount = 0
+
+    def test_action_cashed_on_several_notes(self):
+        """Cashing several notes at once works and notifies for each last note."""
+        notified = new_test_user(
+            self.env, login="test_bo_multi", groups="base.group_user,deltatech_promissory_note.bo_notifications"
+        )
+        notes = self._new_note("customer", self.partner_a) | self._new_note("vendor", self.partner_b)
+        notes.action_cashed()
+        self.assertEqual(notes.mapped("state"), ["cashed", "cashed"])
+        for note in notes:
+            messages = note.message_ids.filtered(lambda message: "BO - the last" in (message.subject or ""))
+            self.assertEqual(messages.partner_ids, notified.partner_id)

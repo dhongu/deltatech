@@ -6,7 +6,7 @@
 import logging
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
 
 # Get the logger
 _logger = logging.getLogger(__name__)
@@ -108,7 +108,7 @@ class PromissoryNote(models.Model):
     def _check_values(self) -> None:
         for promissory in self:
             if promissory.amount <= 0.0:
-                raise UserError(self.env._("The <Value> field must be greater than 0!"))
+                raise ValidationError(self.env._("The <Value> field must be greater than 0!"))
 
     def _track_subtype(self, init_values: dict) -> models.Model:
         self.ensure_one()
@@ -118,15 +118,15 @@ class PromissoryNote(models.Model):
 
     def action_cashed(self) -> None:
         self.write({"state": "cashed"})
-        if self.is_last_bo:
+        for note in self.filtered("is_last_bo"):
             users = self.env["res.users"].search([])
             for user in users:
                 if user.has_group("deltatech_promissory_note.bo_notifications"):
-                    name = self.name
-                    issuer_name = self.issuer_id.name
-                    date = self.date_due
-                    cashed_amount = self.cashed_amount
-                    agreement = self.agreement
+                    name = note.name
+                    issuer_name = note.issuer_id.name
+                    date = note.date_due
+                    cashed_amount = note.cashed_amount
+                    agreement = note.agreement
                     subject = self.env._(
                         "BO - the last - %(name)s for %(issuer_name)s has been cashed",
                         name=name,
@@ -142,7 +142,7 @@ class PromissoryNote(models.Model):
                     )
                     partner_id = user.partner_id.id
 
-                    self.message_post(body=msg, subject=subject, partner_ids=[partner_id])
+                    note.message_post(body=msg, subject=subject, partner_ids=[partner_id])
 
                     _logger.info(f"BO_LOG: mail sent for BO {name}")
 
