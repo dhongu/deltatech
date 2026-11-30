@@ -19,9 +19,9 @@ Sale Margin - POS
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_margin_pos/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_margin_pos
-    :alt: 8 automated tests · 100% code coverage
+    :alt: 10 automated tests · 88% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -124,6 +124,15 @@ Changelog
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-11-19)
+-----------------------
+
+- Migration to Odoo 20. The point of sale no longer has a separate
+  invoice journal: the rows of the POS orders keep the closing journal
+  of the point of sale in the *Journal* column, and the commission rates
+  are looked up on the journal of the point of sale configuration, which
+  is the one of its customer invoices.
 
 19.0.1.1.0 (2026-11-18)
 -----------------------

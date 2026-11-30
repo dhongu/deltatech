@@ -19,8 +19,11 @@ Custom Invoice Exchange Rate
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_account_edit_currency_rate/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_account_edit_currency_rate/tests
+    :alt: 11 automated tests
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features
 ========
@@ -57,6 +60,13 @@ Usage
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Custom Invoice Exchange Rate* (was *Edit
+  Currency Rate*). The technical name
+  ``deltatech_account_edit_currency_rate`` does not change.
 
 19.0.1.0.2 (2026-10-09)
 -----------------------

@@ -19,9 +19,9 @@ Product Chatter Protection
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_chatter/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_product_chatter
-    :alt: 5 automated tests · 84% code coverage
+    :alt: 9 automated tests · 88% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -91,6 +91,24 @@ Notes
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Product Chatter Protection* (was *Product
+  Chatter*), with the same title on the Apps banner. The technical name
+  ``deltatech_product_chatter`` does not change.
+
+20.0.1.0.2 (2026-10-15)
+-----------------------
+
+- Block direct deletion of product chatter messages
+  (``mail.message.unlink()`` through ORM/RPC/scripts) for users outside
+  the security group, as the description promised: only the
+  edit/"Delete" action of the chatter was guarded before. Sudo is not
+  blocked, so deleting a product still removes its messages. Tests added
+  (the "other models" test gives its user read access on journal entries
+  when ``account`` is installed).
 
 20.0.1.0.1
 ----------

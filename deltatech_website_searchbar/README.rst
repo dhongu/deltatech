@@ -19,8 +19,11 @@ Website Searchbar Optimization
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_searchbar
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_searchbar/tests
+    :alt: 4 automated tests
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_tests|
 
 Website Searchbar Optimization
 ==============================
@@ -76,6 +79,12 @@ values are needed.
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-11-14)
+-----------------------
+
+- Apps Store banner: the "Odoo Online" badge shows that the module has
+  no Python code and installs on Odoo Online.
 
 19.0.1.0.3 (2026-10-16)
 -----------------------

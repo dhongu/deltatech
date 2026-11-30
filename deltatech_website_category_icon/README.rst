@@ -16,8 +16,11 @@ eCommerce Category Icons
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_category_icon
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_category_icon
+    :alt: 6 automated tests · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 Gives every eCommerce category its own **SVG icon** and shows it in the
 shop.
@@ -63,6 +66,14 @@ Usage
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-10-17)
+-----------------------
+
+- The icon and the name in the category list now sit in an inner flex
+  span, instead of making the link itself a flex box. Themes that
+  restyle the link (Agroamat forces ``display: block !important`` on it)
+  no longer push a long name's second line under the icon.
 
 20.0.1.0.0 (2026-10-17)
 -----------------------

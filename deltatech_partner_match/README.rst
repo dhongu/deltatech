@@ -22,9 +22,9 @@ Partner Match
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_partner_match/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_partner_match/tests
-    :alt: 21 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-23%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_partner_match
+    :alt: 23 automated tests · 89% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 

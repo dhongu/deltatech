@@ -19,8 +19,11 @@ Expenses Deduction - HR Expense Bridge
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_expenses_hr_expense/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2082%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_expenses_hr_expense
+    :alt: 8 automated tests · 82% code coverage
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 A bridge between the standard Odoo Expenses app (``hr_expense``) and the
 Terrabit expense report for cash advances (``deltatech_expenses``,
@@ -33,7 +36,8 @@ same expense twice.
 - **Send from the expense list**: The **Adaugă în decont de cheltuieli**
   action sends several selected expenses to a chosen report in one step.
 - **No double booking**: An expense linked to a report is posted only
-  through the report; its own posting buttons are hidden.
+  through the report; approving it does not create the standard journal
+  entry.
 - **Released on cancel**: When a report is cancelled, its imported lines
   are removed and the expenses become available again.
 - **Installed automatically**: The module installs itself when both
@@ -62,6 +66,13 @@ employee and use *Actions > Adaugă în decont de cheltuieli*.
 
 Changelog
 =========
+
+20.0.1.1.3 (2026-10-20)
+-----------------------
+
+- The import test with a VAT-on-top tax runs again:
+  ``deltatech_expenses`` 20.0.3.4.0 brings the gross line amount from
+  19.0, so imported expenses keep their total with VAT included.
 
 19.0.1.1.2 (2026-10-09)
 -----------------------

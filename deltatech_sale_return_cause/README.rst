@@ -10,9 +10,9 @@ Sale Return Cause
    !! source digest: sha256:376cf43b30946efc4f70adee9d2c23fbd35b76f713df9a230f082d22018e9b26
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Beta
+    :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sale_return_cause
     :alt: dhongu/deltatech
@@ -59,6 +59,12 @@ Features
 
 Changelog
 =========
+
+20.0.0.0.12 (2026-10-16)
+------------------------
+
+- Development status raised from Beta to Production/Stable: the module
+  has been in production use at customers for a long time.
 
 20.0.0.0.11 (2026-10-09)
 ------------------------

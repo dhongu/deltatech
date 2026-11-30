@@ -35,8 +35,8 @@ Key Features
 
 1. **Eight Predefined Layouts**:
 
-   - Adds eight report layouts to the system: Style1, Style2, Band,
-     Modern, Title Box, Compact Header, Minimal and Accent.
+   - Adds eight report layouts to the system: Grid, Inline, Band,
+     Modern, Title Box, Dense, Minimal and Accent.
    - Each one has its own header, footer and table design: a full-width
      colored header band, a boxed title, a compact one-line header for
      long documents, a black-and-white minimal design or a colored
@@ -75,25 +75,24 @@ Usage
 1. Go to **Settings > General Settings** and, in the **Companies**
    section, click **Configure Document Layout**.
 
-2. Under **Layout**, the eight new layouts (**Style1**, **Style2**,
-   **Band**, **Modern**, **Title Box**, **Compact Header**, **Minimal**
-   and **Accent**) are listed after the standard ones. Select
-   **Style1**: the preview shows a sample invoice with the logo on the
-   left and the company address aligned to the right. The **Tables** row
-   (Light, Boxed, Bold...) does not change Style1 and Style2: each of
-   them has its own table style, so that choice only applies to the
-   standard layouts.
+2. Under **Layout**, the eight new layouts (**Grid**, **Inline**,
+   **Band**, **Modern**, **Title Box**, **Dense**, **Minimal** and
+   **Accent**) are listed after the standard ones. Select **Grid**: the
+   preview shows a sample invoice with the logo on the left and the
+   company address aligned to the right. The **Tables** row (Light,
+   Boxed, Bold...) does not change Grid and Inline: each of them has its
+   own table style, so that choice only applies to the standard layouts.
 
-   |Configure your document layout dialog with Style1 selected under
+   |Configure your document layout dialog with Grid selected under
    Layout, next to the standard layouts and the other new layouts, and
    the invoice preview on the right|
 
-3. Select **Style2**: the company address sits next to the logo, and the
+3. Select **Inline**: the company address sits next to the logo, and the
    table header and the total use the primary color of the company.
    Change the colors under **Colors** if needed, then click **Continue**
    to save.
 
-   |Configure your document layout dialog with Style2 selected; the
+   |Configure your document layout dialog with Inline selected; the
    table header and the Total row use the primary color|
 
 4. Select **Band**: the document title and the company name sit on a
@@ -106,24 +105,24 @@ Usage
 
 5. The other layouts differ in header, footer and table style:
 
-   +--------------------+-------------------------------------------------+
-   | Layout             | What it looks like                              |
-   +====================+=================================================+
-   | **Modern**         | Logo on the left, colored title and company     |
-   |                    | details on the right, colored table header      |
-   +--------------------+-------------------------------------------------+
-   | **Title Box**      | Title in a box in the middle, logo on the left, |
-   |                    | company details on the right                    |
-   +--------------------+-------------------------------------------------+
-   | **Compact Header** | Small font, tight margins and a one-line        |
-   |                    | header, for documents with many lines           |
-   +--------------------+-------------------------------------------------+
-   | **Minimal**        | Black and white, no colored backgrounds, cheap  |
-   |                    | to print (ignores the company colors)           |
-   +--------------------+-------------------------------------------------+
-   | **Accent**         | Colored vertical bar along the left edge of the |
-   |                    | content, colored title                          |
-   +--------------------+-------------------------------------------------+
+   +---------------+------------------------------------------------------+
+   | Layout        | What it looks like                                   |
+   +===============+======================================================+
+   | **Modern**    | Logo on the left, colored title and company details  |
+   |               | on the right, colored table header                   |
+   +---------------+------------------------------------------------------+
+   | **Title Box** | Title in a box in the middle, logo on the left,      |
+   |               | company details on the right                         |
+   +---------------+------------------------------------------------------+
+   | **Dense**     | Small font, tight margins and a one-line header, for |
+   |               | documents with many lines                            |
+   +---------------+------------------------------------------------------+
+   | **Minimal**   | Black and white, no colored backgrounds, cheap to    |
+   |               | print (ignores the company colors)                   |
+   +---------------+------------------------------------------------------+
+   | **Accent**    | Colored vertical bar along the left edge of the      |
+   |               | content, colored title                               |
+   +---------------+------------------------------------------------------+
 
    |Invoice preview with Modern: logo on the left, title and company
    address on the right, teal table header|
@@ -131,8 +130,8 @@ Usage
    |Invoice preview with Title Box: title in a box between the logo and
    the company address|
 
-   |Invoice preview with Compact Header: one-line header, small font and
-   tight margins|
+   |Invoice preview with Dense: one-line header, small font and tight
+   margins|
 
    |Invoice preview with Minimal: black and white, company address on
    the left, logo and title on the right|
@@ -143,25 +142,45 @@ Usage
 6. Print any document of the company (quotation, invoice, delivery
    slip). It uses the selected layout:
 
-   |Header and footer of a document printed with Style1: logo on the
-   left, company address on the right|
+   |Header and footer of a document printed with Grid: logo on the left,
+   company address on the right|
 
-   |Header and footer of a document printed with Style2: company address
+   |Header and footer of a document printed with Inline: company address
    next to the logo, centered footer|
 
-.. |Configure your document layout dialog with Style1 selected under Layout, next to the standard layouts and the other new layouts, and the invoice preview on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/01_macheta_style1.png
-.. |Configure your document layout dialog with Style2 selected; the table header and the Total row use the primary color| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/02_macheta_style2.png
+.. |Configure your document layout dialog with Grid selected under Layout, next to the standard layouts and the other new layouts, and the invoice preview on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/01_macheta_style1.png
+.. |Configure your document layout dialog with Inline selected; the table header and the Total row use the primary color| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/02_macheta_style2.png
 .. |Configure your document layout dialog with Band selected; the invoice preview has the title on a purple band and a purple footer band| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/05_macheta_style3.png
 .. |Invoice preview with Modern: logo on the left, title and company address on the right, teal table header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/07_document_style4.png
 .. |Invoice preview with Title Box: title in a box between the logo and the company address| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/08_document_style5.png
-.. |Invoice preview with Compact Header: one-line header, small font and tight margins| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/09_document_style6.png
+.. |Invoice preview with Dense: one-line header, small font and tight margins| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/09_document_style6.png
 .. |Invoice preview with Minimal: black and white, company address on the left, logo and title on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/10_document_style7.png
 .. |Invoice preview with Accent: teal vertical bar along the left edge of the content| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/11_document_style8.png
-.. |Header and footer of a document printed with Style1: logo on the left, company address on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/03_document_style1.png
-.. |Header and footer of a document printed with Style2: company address next to the logo, centered footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/04_document_style2.png
+.. |Header and footer of a document printed with Grid: logo on the left, company address on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/03_document_style1.png
+.. |Header and footer of a document printed with Inline: company address next to the logo, centered footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/04_document_style2.png
 
 Changelog
 =========
+
+20.0.1.3.2 (2026-11-20)
+-----------------------
+
+- Style1 and Style2 renamed to Grid (bordered table, address on the
+  right) and Inline (address next to the logo, striped rows); Compact
+  Header renamed to Dense, so no name is close to the standard Odoo 20
+  **Compact** layout. Only the displayed name changes: the XML IDs stay,
+  so companies that already use them keep their layout.
+
+20.0.1.3.1 (2026-11-16)
+-----------------------
+
+- Empty ``__init__.py`` restored: the OCA tools (manifestoo,
+  oca-checks-odoo-module) do not recognize a module without it, so the
+  CI of the suites that depend on this module failed. The module still
+  has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: ``"online": true`` in
+  ``static/description/banner.json`` (the banner no longer infers it
+  from the missing ``.py`` files).
 
 20.0.1.3.0 (2026-11-16)
 -----------------------

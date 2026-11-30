@@ -16,8 +16,11 @@ Agreement Management
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_agreement_management
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_agreement_management
+    :alt: 9 automated tests · 93% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 Manage commercial and service agreements with partners — track reference
 numbers, dates, statuses, and print agreement documents directly from
@@ -130,6 +133,33 @@ error.
 
 Changelog
 =========
+
+20.0.0.0.8 (2026-10-14)
+-----------------------
+
+- Translations: .pot regenerated on 20.0 and Romanian translation
+  completed for the new terms.
+
+20.0.0.0.7 (2026-10-14)
+-----------------------
+
+- Fix: the partner search on the number of agreements ("With agreement"
+  filter) ignored the operator and the value and always returned the
+  partners with agreements, even for ``= 0``; it now honours the
+  operator and counts the agreements with a grouped query instead of
+  reading all of them.
+- Fix: the number of agreements on the partner was computed with
+  superuser rights; the count and the search now follow the same access
+  rights and record rules (a user without access sees 0).
+- Multi-company: global access restriction (``ir.access``) on the
+  agreements (the agreements of the allowed companies only) and company
+  consistency check of the partner.
+- The User/Manager groups are shown under their own privilege
+  ("Agreements", category Services) on the user form; a migration script
+  links the existing groups.
+- Agreement form: the status bar shows the real states (Draft, In
+  Progress, Terminated) instead of a non-existent "quote" state.
+- Agreement types: own list and form views (configuration menu).
 
 19.0.0.0.6 (2026-10-11)
 -----------------------

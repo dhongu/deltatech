@@ -19,9 +19,9 @@ Stock Inventory
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_stock_inventory/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-71%20automated%20tests%20%C2%B7%2082%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-73%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_stock_inventory
-    :alt: 71 automated tests · 82% code coverage
+    :alt: 73 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -162,6 +162,27 @@ Usage
 
 Changelog
 =========
+
+20.0.2.10.8 (2026-11-19)
+------------------------
+
+- Button icons use Odoo 20 Material Symbols names instead of Font
+  Awesome classes, which Odoo 20 no longer styles: the buttons showed
+  fragments of the icon name instead of the icon.
+
+20.0.2.10.7 (2026-10-14)
+------------------------
+
+- The *Clear* button on a counted quant now detaches it from its
+  inventory document and line again. The override still used the
+  pre-19.0 method name ``action_set_inventory_quantity_to_zero``, which
+  no longer exists, so it never ran: after *Clear*, a new count was
+  applied into the old document.
+- Removed dead code: the ``stock.picking`` override of
+  ``action_view_stock_valuation_layers`` (the parent method no longer
+  exists, stock valuation layers were removed) and the unused
+  ``stock.request.count`` extension (``wizard/stock_request_count.py``,
+  never imported). No functional change.
 
 20.0.2.10.6 (2026-10-12)
 ------------------------

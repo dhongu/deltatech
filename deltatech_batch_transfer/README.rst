@@ -16,8 +16,14 @@ Batch Transfer Extension
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_batch_transfer
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_batch_transfer/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_batch_transfer/tests
+    :alt: 8 automated tests
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Extends Odoo's batch transfer (batch picking) functionality to give
 warehouse operators better control over batches that contain
@@ -179,6 +185,13 @@ The batch form shows three extra fields added by this module:
 
 Changelog
 =========
+
+20.0.0.0.8 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Batch Transfer Extension* (was *Batch
+  Transfer*). The technical name ``deltatech_batch_transfer`` does not
+  change.
 
 20.0.0.0.7 (2026-10-16)
 -----------------------
