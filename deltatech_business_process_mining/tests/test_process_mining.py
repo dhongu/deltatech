@@ -441,7 +441,11 @@ class TestProcessMining(TransactionCase):
         self.process.action_mining_extract()
         case = self._case(first)
         events_before = case.event_ids.ids
-        self.assertTrue(self.process.mining_watermark_message_id)
+        # the watermarks keep a one-hour margin: on a fresh database no message is older than an
+        # hour, so the message watermark may stay 0 and the next run re-reads everything
+        self.assertTrue(self.process.mining_last_extraction)
+        self.assertTrue(self.process.mining_watermark_date)
+        self.assertLess(self.process.mining_watermark_date, self.process.mining_last_extraction)
         # nothing new: idempotent
         self.process.action_mining_update()
         self.assertEqual(case.event_ids.ids, events_before)
