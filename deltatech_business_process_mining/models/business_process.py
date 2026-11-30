@@ -221,7 +221,12 @@ class BusinessProcess(models.Model):
         # is harmless, events are idempotent.
         start = self.env.cr.now().replace(microsecond=0)
         watermark_next = start - timedelta(hours=1)
-        last_message = self.env["mail.message"].sudo().search([], order="id desc", limit=1).id or 0
+        # Same margin for the chatter: the next run re-reads the messages created in the last hour,
+        # so a message committed late by a concurrent transaction (with a lower id) is not lost.
+        last_message = (
+            self.env["mail.message"].sudo().search([("create_date", "<", watermark_next)], order="id desc", limit=1).id
+            or 0
+        )
         watermark_message = 0 if full else process.mining_watermark_message_id
         watermark_date = False if full else process.mining_watermark_date
 

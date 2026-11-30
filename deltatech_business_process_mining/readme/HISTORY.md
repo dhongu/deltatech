@@ -9,3 +9,5 @@
 - Review fixes: the hourly update no longer commits inside a savepoint, the explorer filter values
   are limited to the cases visible to the user, company check on cases and events, fewer queries
   when rebuilding cases and when reading the source document names.
+- The chatter watermark keeps the same one-hour margin as the date watermark: messages committed
+  late by a concurrent transaction are read by the next incremental update.
