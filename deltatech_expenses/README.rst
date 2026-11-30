@@ -19,9 +19,9 @@ Expenses Deduction
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_expenses/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-68%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-78%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_expenses
-    :alt: 68 automated tests · 91% code coverage
+    :alt: 78 automated tests · 91% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -129,11 +129,81 @@ Example: an advance of 1,000 RON and receipts of 800 RON leave 200 RON
 to be returned by the employee; after validation, the employee's 542
 balance is zero.
 
+**Per diem.** A line of type *Per Diem* is the per diem of a trip,
+without a receipt and without VAT. On validation it is booked as Dr 625
+= Cr 542 with the employee as partner, in the same entry as the per diem
+of the header; several lines can cover several trips. The account (625
+by default) comes from the report.
+
 Changelog
 =========
 
 Changelog
 =========
+
+19.0.3.12.6 (2026-11-28)
+------------------------
+
+- The totals of an expenses deduction (**Total Amount**, **Vouchers
+  Amount**, **Total Diem** and **Difference**) now depend on the tax and
+  subtotal amounts of the lines, so editing the amount of an existing
+  line no longer leaves stale totals in the cache of the same
+  transaction.
+
+19.0.3.12.5 (2026-11-26)
+------------------------
+
+- Moving a **supplier payment allocation** to a line of a done or
+  cancelled deduction is refused, as on create: the destination
+  deduction is now checked as well as the source one (#3975).
+
+19.0.3.12.4 (2026-11-20)
+------------------------
+
+- An expense entered with the **gross receipt amount** and a single
+  percentage tax excluded from price keeps the receipt total: the
+  one-cent rounding difference between the rounded base and the
+  recomputed VAT is absorbed in the VAT of the draft receipt, so a
+  settlement with an advance equal to the receipt no longer generates a
+  cash move for a non-existent difference. Open settlements are
+  recomputed on update.
+
+19.0.3.12.3 (2026-11-20)
+------------------------
+
+- An **Employee** without any accounting group can create and open an
+  expenses deduction again: the default cash/diem journal, the
+  settlement mode change and the currency of the journal no longer need
+  read access to journals (no more "You are not allowed to access
+  'Journal'"), and the form hides the journal fields from those without
+  accounting rights. The employee gets no extra rights.
+
+19.0.3.12.2 (2026-11-18)
+------------------------
+
+- **Invalidate** works again for an expense accountant without full
+  accounting rights when the enterprise Accountant app is installed:
+  cancelling the posted entries, receipts and payments no longer stops
+  with "Validated entries can only be changed by your accountant."
+
+19.0.3.12.1 (2026-11-18)
+------------------------
+
+- The per diem entry debits the header per diem as included in **Total
+  Diem** (without the Per Diem lines) instead of days × daily rate, so
+  it stays balanced with the 542 credit when a module takes a part out
+  of the report (the taxable per diem paid through payroll by
+  ``l10n_ro_expense_allowance_payroll``).
+
+19.0.3.12.0 (2026-11-10)
+------------------------
+
+- New expense line type **Per Diem**: no receipt and no VAT, it is
+  booked on validation as Dr per diem account (625 by default, taken
+  from the report) = Cr 542 with the employee as partner, in the same
+  entry as the per diem of the header. The lines add up to **Total
+  Diem** and, with a company card, to the amount owed to the employee.
+  Receipts and supplier payments are unchanged (ticket 09924).
 
 19.0.3.11.0 (2026-11-05)
 ------------------------

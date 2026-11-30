@@ -85,6 +85,17 @@ Usage
 Changelog
 =========
 
+19.0.1.1.2 (2026-11-16)
+-----------------------
+
+- Empty ``__init__.py`` restored: the OCA tools (manifestoo,
+  oca-checks-odoo-module) do not recognize a module without it, so the
+  CI of the suites that depend on this module failed. The module still
+  has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: ``"online": true`` in
+  ``static/description/banner.json`` (the banner no longer infers it
+  from the missing ``.py`` files).
+
 19.0.1.1.1 (2026-11-09)
 -----------------------
 
@@ -155,13 +166,16 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 .. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
     :target: https://github.com/danila12
     :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-danila12| 
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_saleorder_search>`_ project on GitHub.
 

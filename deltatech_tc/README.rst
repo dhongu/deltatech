@@ -19,9 +19,9 @@ Terrabit Connect - Base
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_tc/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-45%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-46%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_tc
-    :alt: 45 automated tests · 84% code coverage
+    :alt: 46 automated tests · 84% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -46,7 +46,9 @@ Odoo and Sync SPV|
 SPV message sync Pending, a document download Claimed and a finished SPV
 sync|
 
-The agent's interface is in Romanian.
+The agent's interface is in Romanian and English. By default (**Auto**)
+it follows the language of the station's company in Odoo; it can also be
+fixed per workstation profile.
 
 This module is the **generic foundation** every Terrabit Connect feature
 builds on: the connection layer, the job protocol, and the one job type
@@ -159,13 +161,19 @@ Terrabit Connect:
 |                          | secret                                    |
 +--------------------------+-------------------------------------------+
 
-In Terrabit Connect, import ``station.conf`` from **Setări → Importă
-config** (the agent's interface is in Romanian). The values are stored
-in the active profile of the workstation
+In Terrabit Connect, import ``station.conf`` from **Settings → Import
+config** (**Setări → Importă config** in the Romanian interface). The
+values are stored in the active profile of the workstation
 (``~/.terrabit-anaf-agent/profiles/<profile>.conf``) and applied without
-a restart. No other network configuration is required: the agent
-initiates all connections outbound to Odoo (no inbound port needs to be
-opened on the client side).
+a restart.
+
+The agent's interface language is set in **Settings → Appearance →
+Language**: **Auto** (default) follows the language of the station
+company's partner, sent by Odoo in the heartbeat answer (Romanian for
+``ro_RO``, English otherwise); **Română** or **English** fix it for the
+workstation profile (``TERRABIT_LANG=ro`` / ``en``). No other network
+configuration is required: the agent initiates all connections outbound
+to Odoo (no inbound port needs to be opened on the client side).
 
 |Terrabit Connect settings: configuration profile Default, active, on
 firma-demo.odoo.com with a station, and the features ANAF signature and
@@ -432,6 +440,17 @@ once the feature module is installed.
 
 Changelog
 =========
+
+19.0.1.2.7 (2026-11-15)
+-----------------------
+
+- The heartbeat answer (``/tc/heartbeat``) carries ``lang``, the
+  language of the station company's partner (``en_US`` when it has
+  none). Terrabit Connect set to **Auto** uses it for its interface:
+  Romanian for ``ro_*``, English otherwise. Older agents ignore the key.
+- Docs: the agent's interface is available in Romanian and English; the
+  consultant sheet covers the language in the initial setup, the first
+  heartbeat and the checks, and shows the app screenshots.
 
 19.0.1.2.6 (2026-11-15)
 -----------------------

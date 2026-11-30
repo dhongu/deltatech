@@ -16,11 +16,14 @@ Products Code
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_code
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_code/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-28%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_code
-    :alt: 22 automated tests · 95% code coverage
+    :alt: 28 automated tests · 94% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Product Codification
 ====================
@@ -54,8 +57,101 @@ Usage
 .. contents::
    :local:
 
+Usage
+=====
+
+Setup
+-----
+
+1. Create a sequence for the product codes (prefix, for example ``ZZ``,
+   and the number of digits) in **Settings → Technical → Sequences**
+   (developer mode), or directly from the **Code Sequence** field of the
+   category with **Create and Edit**.
+2. Go to **Inventory → Configuration → Product Categories** and open the
+   category. In the **Products** group choose the **Code Sequence**. For
+   barcodes, tick **Generate Barcode** and choose the **Barcode
+   Source**: *Internal prefix* (a 2-digit prefix between ``20`` and
+   ``29``, plus the digits of the reference or a random number) or *GS1
+   company prefix* (the next free GTIN-13 in the range of your GS1
+   prefix; fill in **GS1 Company Prefix**, 6-11 digits; **Free GTIN
+   Codes** shows how many are left). **Barcode Random** is ticked by
+   default: with it ticked the internal barcode is a random number;
+   unticked, it is built from the digits of the reference.
+
+|Product category form, Products group: Code Sequence filled in,
+Generate Barcode ticked, Barcode Source set to Internal prefix, Prefix
+Barcode 20 and Barcode Random unticked|
+
+Create a product
+----------------
+
+1. Go to **Inventory → Products → Products** and click **New**.
+2. Enter the name and choose the category configured above. Leave
+   **Reference** and **Barcode** empty.
+
+|New product form, General Information tab: Category set to Piese de
+schimb, Reference and Barcode fields empty and highlighted|
+
+3. Save the product. The reference is taken from the category sequence
+   and, if the category asks for it, the barcode is generated (from the
+   reference digits if **Barcode Random** is unticked). A reference
+   typed by hand is kept and no barcode is generated in that case.
+
+|Saved product: the breadcrumb shows [ZZ0001] Filtru de aer, Reference
+is ZZ0001 and Barcode is 2000000000015, both filled in automatically|
+
+When you create a product from a sales order line with **Create and
+edit**, choose the category in the dialog and leave the reference empty:
+the product gets its code on save. A quick create (name only) has no
+category, so no code is generated.
+
+Existing products
+-----------------
+
+Open the product (or select several in the list), open the **Actions**
+menu (gear icon) and choose **Force new internal code** to get a new
+number from the sequence, even if the product already has a reference.
+**Find Duplicate** lists, from the whole catalog, the products that
+share their reference with another product (same active status and
+company), whatever product you ran it from (products without a reference
+are listed too, if there are at least two). The existing barcode is not
+changed.
+
+|Actions menu open on product ZZ0001 Filtru de aer, with Find Duplicate
+and Force new internal code at the end of the list|
+
+Two active products of the same company cannot share a reference: saving
+is refused with "Internal Reference already exists".
+
+.. |Product category form, Products group: Code Sequence filled in, Generate Barcode ticked, Barcode Source set to Internal prefix, Prefix Barcode 20 and Barcode Random unticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/01_categorie.png
+.. |New product form, General Information tab: Category set to Piese de schimb, Reference and Barcode fields empty and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/02_produs_nou.png
+.. |Saved product: the breadcrumb shows [ZZ0001] Filtru de aer, Reference is ZZ0001 and Barcode is 2000000000015, both filled in automatically| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/03_cod_generat.png
+.. |Actions menu open on product ZZ0001 Filtru de aer, with Find Duplicate and Force new internal code at the end of the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/04_actiuni_produs.png
+
 Changelog
 =========
+
+19.0.1.2.3 (2026-11-27)
+=======================
+
+- Fix: a code already used no longer moves the category sequence to the
+  highest code found in the whole table. An old archived code or a
+  hand-typed one far above the counter (e.g. CP3000023 next to CP08xxxx)
+  made the sequence jump to 3000024. The sequence now skips only the
+  codes that are taken; if more than 1000 consecutive codes are taken
+  (large import), the counter moves past the highest code within the
+  next 100000 numbers, and an error is raised if no free code is found.
+
+19.0.1.2.2 (2026-11-12)
+=======================
+
+- Fix: an empty-string Internal Reference (from imports or API calls) is
+  now treated like an empty one, so the code is generated from the
+  category sequence instead of leaving the reference empty and giving a
+  random barcode.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``), usage guide with
+  screenshots and Romanian translation of the "Prefix Barcode" and
+  "Products" labels on the category form.
 
 19.0.1.2.1 (2026-10-14)
 =======================
@@ -151,10 +247,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_code>`_ project on GitHub.
 
