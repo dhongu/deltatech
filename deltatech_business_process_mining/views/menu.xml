@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        name="Process Mining"
+        id="menu_process_mining"
+        parent="deltatech_business_process.menu_business_process_app"
+        sequence="250"
+    />
+    <menuitem
+        name="Process Explorer"
+        id="menu_process_mining_explorer"
+        parent="menu_process_mining"
+        action="action_mining_explorer"
+        sequence="10"
+    />
+    <menuitem
+        name="Cases"
+        id="menu_process_mining_cases"
+        parent="menu_process_mining"
+        action="action_business_process_case"
+        sequence="20"
+    />
+    <menuitem
+        name="Variants"
+        id="menu_process_mining_variants"
+        parent="menu_process_mining"
+        action="action_business_process_variant"
+        sequence="30"
+    />
+    <menuitem
+        name="Mined Processes"
+        id="menu_process_mining_processes"
+        parent="menu_process_mining"
+        action="action_business_process_mining_config"
+        groups="deltatech_business_process.group_business_process_manager"
+        sequence="40"
+    />
+    <menuitem
+        name="Event Rules"
+        id="menu_process_mining_event_rules"
+        parent="menu_process_mining"
+        action="action_business_transaction_event_rule"
+        groups="deltatech_business_process.group_business_process_manager"
+        sequence="50"
+    />
+</odoo>
