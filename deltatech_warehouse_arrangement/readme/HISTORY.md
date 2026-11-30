@@ -1,3 +1,12 @@
+## 19.0.0.1.9 (2026-11-30)
+
+- Fix the duplicate rack barcode crash in the lot change location wizard: rack barcodes are now unique
+  (a duplicate is rejected on save) and, for duplicates already stored, scanning the code shows a clear error
+  instead of "Expected singleton".
+- Fix the storehouse on stock quants: it now follows the lot (like zone, shelf, section and rack), so moving a lot
+  to a rack of another storehouse updates the stock report and the grouping by storehouse; quants without a lot keep
+  the product storehouse. Existing quants are recomputed on update.
+
 ## 19.0.0.1.8 (2026-10-04)
 
 - Fix the full name of storehouses: it showed only the stock location name, without the storehouse name.
