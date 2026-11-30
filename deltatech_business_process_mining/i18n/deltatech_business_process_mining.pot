@@ -107,6 +107,12 @@ msgstr ""
 
 #. module: deltatech_business_process_mining
 #. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Bottlenecks"
+msgstr ""
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
 #: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__breached
 msgid "Breached"
@@ -265,6 +271,12 @@ msgstr ""
 #. module: deltatech_business_process_mining
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__completed
 msgid "Completed"
+msgstr ""
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Conformance"
 msgstr ""
 
 #. module: deltatech_business_process_mining
@@ -766,6 +778,12 @@ msgid "Process Library (engine)"
 msgstr ""
 
 #. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Process Map"
+msgstr ""
+
+#. module: deltatech_business_process_mining
 #: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
 msgid "Process Mining"
@@ -873,6 +891,7 @@ msgstr ""
 #. module: deltatech_business_process_mining
 #. odoo-javascript
 #: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__sla_line_ids
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
 msgid "SLA"
@@ -1083,6 +1102,12 @@ msgid ""
 msgstr ""
 
 #. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Trend"
+msgstr ""
+
+#. module: deltatech_business_process_mining
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__attr_type
 msgid "Type"
 msgstr ""
@@ -1133,6 +1158,8 @@ msgid "Variant filter active"
 msgstr ""
 
 #. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
 #: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_process_variant
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_variant_count
 #: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_variants

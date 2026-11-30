@@ -105,6 +105,12 @@ msgstr "Durată medie"
 
 #. module: deltatech_business_process_mining
 #. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Bottlenecks"
+msgstr "Blocaje"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
 #: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__breached
 msgid "Breached"
@@ -262,6 +268,12 @@ msgstr "Companie"
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case_sla__completed
 msgid "Completed"
 msgstr "Finalizat"
+
+#. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Conformance"
+msgstr "Conformitate"
 
 #. module: deltatech_business_process_mining
 #. odoo-javascript
@@ -752,6 +764,12 @@ msgid "Process Library (engine)"
 msgstr "Bibliotecă de procese (motor)"
 
 #. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Process Map"
+msgstr "Harta procesului"
+
+#. module: deltatech_business_process_mining
 #: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_form_mining
 msgid "Process Mining"
@@ -854,6 +872,7 @@ msgstr "Tip regulă"
 #. module: deltatech_business_process_mining
 #. odoo-javascript
 #: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.xml:0
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_case__sla_line_ids
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process_mining.view_business_process_case_form
 msgid "SLA"
@@ -1060,6 +1079,12 @@ msgid "Transitions ranked by total waiting time (cases × median). The driver is
 msgstr "Tranziții ordonate după timpul total de așteptare (cazuri × mediană). Factorul este valoarea de atribut care adaugă cel mai mult timp de așteptare."
 
 #. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
+msgid "Trend"
+msgstr "Tendință"
+
+#. module: deltatech_business_process_mining
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process_attribute__attr_type
 msgid "Type"
 msgstr "Tip"
@@ -1110,6 +1135,8 @@ msgid "Variant filter active"
 msgstr "Filtru pe variantă activ"
 
 #. module: deltatech_business_process_mining
+#. odoo-javascript
+#: code:addons/deltatech_business_process_mining/static/src/explorer/explorer.esm.js:0
 #: model:ir.actions.act_window,name:deltatech_business_process_mining.action_business_process_variant
 #: model:ir.model.fields,field_description:deltatech_business_process_mining.field_business_process__mining_variant_count
 #: model:ir.ui.menu,name:deltatech_business_process_mining.menu_process_mining_variants

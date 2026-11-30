@@ -62,7 +62,9 @@ drivers on real data.
 5. The consultant presses **Extract Events**; cases, events and variants are built.
 6. The manager opens **Process Explorer**, selects the process and a date range and browses the
    tabs: Map, Variants, Bottlenecks, Conformance, SLA, Trend.
-7. From any tab, a click opens the list of the cases behind the number.
+7. A click on a variant filters the map and the KPIs; in Conformance and SLA, *View cases*, a
+   deviation or a breached case opens the list of its cases. *(updated during implementation: the
+   map and the bottlenecks have no drill-down in v1)*
 8. The hourly cron (if enabled) adds only new events (incremental).
 
 ## Acceptance criteria

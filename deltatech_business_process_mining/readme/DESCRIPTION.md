@@ -31,8 +31,8 @@ changes in the chatter and date fields.
 - **SLA**: limits between two activities, breaches per week and the breached cases with
   their responsible.
 - **Trend**: weekly median throughput of closed cases.
-- Filters on date, open / closed, every attribute and "only SLA breached"; every number opens
-  the list of its cases.
+- Filters on date, open / closed, every attribute and "only SLA breached"; the deviation and
+  SLA counts and the breached cases open the list of their cases.
 
 **Process library**
 

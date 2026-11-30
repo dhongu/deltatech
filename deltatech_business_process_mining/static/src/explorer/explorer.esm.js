@@ -138,6 +138,18 @@ export class ProcessMiningExplorer extends Component {
         await this.load();
     }
 
+    /** Tab labels go through _t: string literals inside a template expression are not translated. */
+    get tabs() {
+        return [
+            ["map", _t("Process Map")],
+            ["variants", _t("Variants")],
+            ["bottlenecks", _t("Bottlenecks")],
+            ["conformance", _t("Conformance")],
+            ["sla", _t("SLA")],
+            ["trend", _t("Trend")],
+        ];
+    }
+
     setTab(tab) {
         this.state.tab = tab;
     }

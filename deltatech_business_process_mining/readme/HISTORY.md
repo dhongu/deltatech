@@ -4,3 +4,5 @@
   reference flow with optional and parallel steps, Process Explorer (map, variants,
   bottlenecks with top driver, conformance, SLA, trend) and process-library entries for
   Order to Cash, Procure to Pay, Vendor Bill Processing and Delivery.
+- Explorer: the tab labels and the status of the breached SLA cases are translatable; consultant
+  sheet, screenshots (RO and EN) and demo GIF.
