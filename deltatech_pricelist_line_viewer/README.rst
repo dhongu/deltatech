@@ -69,7 +69,7 @@ section, tick **Pricelists** and save.
 2. The list shows all the rules of this pricelist: product, minimum
    quantity, price and validity period. The **Price** column (2)
    describes the rule, as in the **Sales Prices** tab: the fixed price,
-   or the computation for *Discount* and *Formula* rules (e.g. "20 %
+   or the computation for *Discount* and *Surcharge* rules (e.g. "20 %
    discount on sales price"). For category or all-products rules the
    **Products** column is empty; show the optional **Apply On** column.
 
@@ -129,10 +129,10 @@ Changelog
   (dhongu/deltatech#3960).
 - The screen title is translatable (**Pricelist Rules**, RO *Reguli
   listă de prețuri*). The **Price** column shows the rule, as in the
-  pricelist form (fixed price, discount or formula), instead of 0.00 for
-  *Discount* / *Formula* rules; **Fixed Price** and **Price Type** are
-  optional columns. The access rights have readable names, also renamed
-  on existing databases (migration) (dhongu/deltatech#3953).
+  pricelist form (fixed price, discount or surcharge), instead of 0.00
+  for *Discount* / *Surcharge* rules; **Fixed Price** and **Price Type**
+  are optional columns. The access rights have readable names, also
+  renamed on existing databases (migration) (dhongu/deltatech#3953).
 
 20.0.0.0.4 (2026-11-04)
 -----------------------

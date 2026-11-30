@@ -16,11 +16,14 @@ Delivery Status
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_delivery_status
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_delivery_status/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_delivery_status
-    :alt: 8 automated tests · 85% code coverage
+    :alt: 11 automated tests · 86% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Deltatech Delivery Status
 =========================
@@ -32,10 +35,12 @@ Features
 --------
 
 - Adds detailed delivery status tracking to stock pickings
-- Integrates carrier status information with sales orders
-- Provides delivery status management within sales teams
-- Extends payment providers with delivery status information
-- Supports tracking of delivery packages through carriers
+- Lets you postpone and release the deliveries of a sales order
+- Lets sales teams postpone the deliveries of their orders paid by wire
+  transfer
+- Extends payment providers with a Postponed Delivery option
+- Keeps the carrier status of the parcel on the delivery, updated by the
+  shipping integrations
 - Enables monitoring of delivery status throughout the logistics process
 - Improves communication between sales, warehouse, and customers
   regarding shipment status
@@ -52,21 +57,23 @@ Delivery Blocking Features
 
   - Each payment provider can be configured with the "Postponed
     Delivery" option
-  - When enabled, deliveries are automatically blocked until payment
-    confirmation
+  - When enabled, deliveries are automatically blocked when the order is
+    confirmed before the payment is done
   - Once payment is confirmed, the system automatically releases the
     blocked deliveries
 
 - **Sales Team Configuration**: Sales teams can be configured to
-  postpone deliveries for specific payment methods
+  postpone the deliveries of the orders paid by wire transfer
 
   - Special handling for wire transfers, allowing businesses to verify
-    payment before shipping
+    payment before shipping; these deliveries are released manually,
+    from the order
 
 - **Order-level Management**: Provides functions to postpone or release
   deliveries at the sales order level
-- **Status Visibility**: Shows the postponed status on orders and
-  pickings for better operational awareness
+- **Status Visibility**: Shows the postponed status on pickings (ribbon
+  and field) and, on orders, through the Release button and the
+  Postponed delivery filter
 
 Delivery State Tracking
 -----------------------
@@ -87,6 +94,7 @@ process:
 - **In delivery**: The package is out for final delivery to the customer
 - **Delivered**: The package has been successfully delivered to the
   customer
+- **Refused**: The customer refused the package
 
 This granular state tracking provides several benefits:
 
@@ -104,7 +112,8 @@ indicates the availability status of products in pickings:
 
 - **Available**: All products are available and ready for delivery
 - **Partially available**: Some products are available, but not all
-- **Unavailable**: None of the products are available yet
+- **Unavailable**: The products are not reserved (for transfers
+  delivered all at once, also when they are only partially reserved)
 
 This module is essential for businesses that need to closely monitor the
 status of their deliveries and want to provide accurate tracking
@@ -118,8 +127,101 @@ and payment processes.
 .. contents::
    :local:
 
+Usage
+=====
+
+**Configure the postponed delivery**
+
+1. On a payment provider (**Accounting → Configuration → Online
+   Payments**), tick **Postponed Delivery**. When an order paid through
+   this provider is confirmed before the payment is done, its deliveries
+   are postponed; they are released automatically when the payment is
+   confirmed.
+
+   |Payment provider form with the Postponed Delivery option ticked|
+
+2. On a sales team (**Sales → Configuration → Teams**), tick **Postpone
+   delivery for transfer payment** to postpone the deliveries of the
+   team's orders paid by wire transfer. These deliveries are released
+   manually, once the payment is received.
+
+   |Sales team form with the Postpone delivery for transfer payment
+   option ticked|
+
+3. Optionally, **Postponed** on an operation type makes the transfers
+   created manually from that operation type start postponed. The system
+   parameter ``backorders.postponed`` = ``True`` does the same for the
+   backorders.
+
+   |Delivery Orders operation type with the Postponed option|
+
+**Postpone and release a delivery**
+
+1. On a confirmed sale order, click **Postpone**: all the deliveries of
+   the order that are not done or cancelled become postponed.
+
+   |Confirmed sale order S00201 with the Postpone button|
+
+2. A postponed delivery shows the **Postponed** ribbon and waits, even
+   if the products are reserved.
+
+   |Postponed delivery of order S00202, with the Postponed ribbon and
+   the Postponed field ticked|
+
+3. A postponed delivery cannot be validated: **Validate** stops with an
+   error.
+
+   |Error dialog: the transfer is postponed|
+
+4. The **Postponed delivery** filter of the sale orders lists the orders
+   waiting for release; on the transfers, the same role has the
+   **Postponed** filter.
+
+   |Sales Orders list with the Postponed delivery filter: order S00202|
+
+5. Once the payment is received, click **Release** on the order. The
+   **Postpone Delivery** and **Release Delivery** actions do the same on
+   several orders at once.
+
+   |Sale order S00202 with the Release button|
+
+**Follow the availability and the parcel**
+
+1. On the transfers in progress, **Available state** shows whether the
+   products are reserved: available, partially available or unavailable.
+
+   |Deliveries list with the availability column|
+
+2. On a done delivery, **Delivery State** shows where the parcel is at
+   the carrier, from *Ready in warehouse* to *Delivered* or *Refused*.
+   The shipping integrations update it; it can also be set by hand.
+
+   |Done delivery DC/OUT/00003 with the Delivery State In Transit|
+
+.. |Payment provider form with the Postponed Delivery option ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/01_furnizor_plata_livrare_amanata.png
+.. |Sales team form with the Postpone delivery for transfer payment option ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/02_echipa_vanzari_transfer.png
+.. |Delivery Orders operation type with the Postponed option| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/03_tip_operatie_amanat.png
+.. |Confirmed sale order S00201 with the Postpone button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/04_comanda_buton_amana.png
+.. |Postponed delivery of order S00202, with the Postponed ribbon and the Postponed field ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/05_livrare_amanata.png
+.. |Error dialog: the transfer is postponed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/06_validare_refuzata.png
+.. |Sales Orders list with the Postponed delivery filter: order S00202| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/07_comenzi_filtru_amanate.png
+.. |Sale order S00202 with the Release button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/08_comanda_buton_elibereaza.png
+.. |Deliveries list with the availability column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/09_livrari_disponibilitate.png
+.. |Done delivery DC/OUT/00003 with the Delivery State In Transit| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_delivery_status/static/description/en/10_livrare_stare_colet.png
+
 Changelog
 =========
+
+20.0.2.3.5 (2026-11-19)
+-----------------------
+
+- Button icons use Odoo 20 Material Symbols names instead of Font
+  Awesome classes, which Odoo 20 no longer styles: the buttons showed
+  fragments of the icon name instead of the icon.
+- Consultant sheet (readme/FISA_CONSULTANT.md), usage guide, screenshots
+  and demo GIF, generated by tests/test_screenshots.py. The description
+  no longer promises carrier status on the sales orders or a choice of
+  payment methods on the sales team.
 
 20.0.2.3.4 (2026-10-09)
 -----------------------

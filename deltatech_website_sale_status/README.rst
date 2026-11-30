@@ -16,8 +16,11 @@ eCommerce Sale Order status
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_status
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-39%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_sale_status
+    :alt: 39 automated tests · 95% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 The standard order status (Quotation, Sales Order, Cancelled) does not
 tell a shop customer, or the sales team, where the order is: waiting for

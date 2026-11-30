@@ -19,9 +19,9 @@ Product Labels
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_labels/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-18%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_product_labels
-    :alt: 17 automated tests · 79% code coverage
+    :alt: 18 automated tests · 84% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -57,6 +57,15 @@ Features:
 
 Changelog
 =========
+
+20.0.1.3.2 (2026-11-27)
+-----------------------
+
+- A barcode that is not a valid EAN-13 is printed on the label as it is,
+  in Code128. It was drawn as EAN-13, which recomputes the last digit:
+  an internal code with a wrong check digit came out as a different
+  code, sometimes another product's (5555500000372 printed as
+  5555500000371), and a code with letters stopped the report.
 
 20.0.1.3.1 (2026-10-22)
 -----------------------

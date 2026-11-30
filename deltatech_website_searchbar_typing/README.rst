@@ -22,8 +22,11 @@ Website Searchbar Typing Examples
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_searchbar_typing/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_searchbar_typing/tests
+    :alt: 3 automated tests
 
-|badge1| |badge2| |badge3| |badge_fisa|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 The placeholder of a website search box types example searches, one
 after another: each example is typed letter by letter, held for a
@@ -106,6 +109,19 @@ find something.
 
 Changelog
 =========
+
+20.0.1.1.2 (2026-11-24)
+-----------------------
+
+- Animated demo for the Apps Store page
+  (``static/description/en/demo.gif``), recorded by ``test_capture_gif``
+  and shown under the hero of the page.
+
+20.0.1.1.1 (2026-11-14)
+-----------------------
+
+- Apps Store banner: the "Odoo Online" badge shows that the module has
+  no Python code and installs on Odoo Online.
 
 20.0.1.1.0 (2026-10-17)
 -----------------------

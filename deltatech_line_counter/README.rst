@@ -19,9 +19,9 @@ Module Line Counter
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_line_counter/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_line_counter
-    :alt: 3 automated tests · 87% code coverage
+    :alt: 5 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -31,7 +31,10 @@ Module Line Counter
 This module adds a wizard to count lines of code in selected Odoo
 modules. It provides a quick way to estimate the size and complexity of
 modules by counting lines in ``.py``, ``.xml``, ``.js``, ``.css``, and
-``.scss`` files. Tests are excluded from the count.
+``.scss`` files. Tests are excluded from the count. The result is an
+estimate: only non-empty lines are counted (comments and docstrings
+included), only the file types above are considered, and files that
+cannot be read as UTF-8 are skipped.
 
 **Table of contents**
 
@@ -40,6 +43,22 @@ modules by counting lines in ``.py``, ``.xml``, ``.js``, ``.css``, and
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Module Line Counter* (was *Code Line
+  Counter*). The technical name ``deltatech_line_counter`` does not
+  change.
+
+20.0.1.0.2 (2026-10-15)
+-----------------------
+
+- The module name in the result is HTML-escaped. Unreadable files are
+  skipped explicitly (``OSError``/``UnicodeDecodeError``, logged at
+  debug level) instead of swallowing every exception. The description
+  states that the line count is an estimate. Tests added for the count,
+  the skipped files and the escaping.
 
 19.0.1.0.1 (2026-09-30)
 -----------------------

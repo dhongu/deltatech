@@ -16,9 +16,9 @@ Contact Personal Data
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_contact
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_contact/tests
-    :alt: 5 automated tests
+    :alt: 6 automated tests
 
 |badge1| |badge2| |badge_tests|
 
@@ -88,6 +88,13 @@ Limitations
 
 Changelog
 =========
+
+20.0.1.4.14 (2026-11-24)
+------------------------
+
+- Animated demo for the Apps Store page
+  (``static/description/en/demo.gif``), recorded by ``test_capture_gif``
+  and shown under the hero of the page.
 
 20.0.1.4.13 (2026-11-03)
 ------------------------

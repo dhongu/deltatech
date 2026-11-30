@@ -19,8 +19,11 @@ Doc Screenshots
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_doc_screenshots/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-20%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_doc_screenshots/tests
+    :alt: 20 automated tests
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 A **development tooling** module: it adds no business feature.
 
@@ -175,11 +178,15 @@ Other keys: ``path``, ``wait``, ``eval``, ``move`` (cursor only),
 (ms). Values may depend on the language, as in ``capture_screenshots``;
 ``intro={"title": ..., "summary": ..., "features": [...]}`` overrides
 the slide (e.g. Romanian texts when ``banner.json`` is in English) and
-``intro=False`` drops it. The GIF is 1120×700 by default (``viewport``);
-``scale=0.75`` makes a smaller file. Time in the GIF is virtual, so the
-pace does not depend on how fast the server answers, and identical
-frames are merged. When a step fails, the error names the step and saves
-the screen to a temporary ``.error.png``.
+``intro=False`` drops it. The browser runs at 1120×700 by default
+(``viewport``) and the GIF is exported at ``scale=0.8`` (896×560) with a
+128-colour palette (``colors``), which keeps the text readable at about
+25–30% less weight than 1120 px and 256 colours; with a wider
+``viewport``, pick ``scale`` for a final width of about 896 px (e.g.
+1600 → 0.56). Time in the GIF is virtual, so the pace does not depend on
+how fast the server answers, and identical frames are merged. When a
+step fails, the error names the step and saves the screen to a temporary
+``.error.png``.
 
 Keep ``static/description/en/demo.gif`` (and ``demo.gif`` for the
 Romanian page): ``tb-gen-index`` shows it automatically first in the
@@ -188,6 +195,20 @@ Overview tab of the Apps Store page, so do not reference it from
 
 Changelog
 =========
+
+20.0.1.3.0 (2026-11-22)
+-----------------------
+
+- Forward-port of 19.0.1.5.0. ``capture_gif``: smaller demo GIFs by
+  default. ``scale`` defaults to 0.8 (the default 1120×700 viewport
+  gives a 896×560 GIF) and the new ``colors`` parameter (default 128)
+  sets the size of the global palette, now passed to
+  ``GifRecorder.save``. On the ``deltatech_chatter`` GIF (85 frames)
+  this goes from 1.2 MB to about 880 KB with readable text; existing
+  tests need no change.
+- Consultant sheet: GIF size and palette in step 3 and in the checks;
+  step 4 (XLSX exports) gets its screenshot (``02_export_xlsx.png``,
+  made by the module test); the demo GIFs are regenerated at 896×560.
 
 20.0.1.2.0 (2026-11-18)
 -----------------------

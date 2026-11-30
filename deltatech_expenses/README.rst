@@ -19,9 +19,9 @@ Expenses Deduction
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_expenses/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-73%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_expenses
-    :alt: 21 automated tests · 88% code coverage
+    :alt: 73 automated tests · 91% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -71,6 +71,16 @@ Configuration
 4. On each employee, the **Work Contact** is used as partner on the
    journal entries; without it, the entries are posted without a
    partner.
+5. For expense reports in a foreign currency, create a cash journal with
+   that **Currency** (account 5314) and an expense journal on a 542
+   account in foreign currency, keep the exchange rates up to date and
+   set the exchange gain/loss accounts (765/665) in *Accounting >
+   Settings*.
+6. For bank transfers to the personal card of the employee and for
+   company cards, set an **Outstanding Payments** and an **Outstanding
+   Receipts** account (5125 "Sume în curs de decontare") on the payment
+   methods of the bank / card journal. The company card journal can be
+   set on the employee (*Settings* tab, **Company Card Journal**).
 
 Usage
 =====
@@ -86,6 +96,33 @@ Usage
    are posted, and the report is **Done**.
 4. **Invalidate** reverses a validated report, so it can be corrected.
 
+**Supplier payment.** A line of type *Supplier Payment* is a bill paid
+by the employee from the advance (Dr 401 = Cr 542). Its **Bills Paid**
+button lists the supplier bills it pays, with the amount allocated to
+each (partial payments allowed); without bills, it settles the oldest
+open bills first. The unallocated part is a supplier advance,
+reclassified Dr 4092 = Cr 401.
+
+**Settlement mode.** *Cash* pays the advance from the cash register.
+*Bank transfer (personal card)* pays it from a bank journal: Dr 542 = Cr
+5125 (outstanding payments), matched with the bank statement line (Dr
+5125 = Cr 5121); a refund is Dr 5125 = Cr 542. *Company card* has no
+advance: the receipts were paid by the company, so each one is settled
+Dr 401 = Cr 5125 of the card journal and matched with the card
+statement; only the per diem is owed to the employee and paid from the
+payment journal. A cash withdrawal with the company card is a separate
+*Bank transfer* report (Dr 542 = Cr 5121).
+
+**Foreign currency.** A report on a foreign currency cash journal is
+kept in that currency: the advance, the receipts, the per diem and the
+difference are entered in the currency, and each journal entry carries
+the currency amount and its company currency value at the exchange rate
+of its date (the advance at the advance date, each receipt at its date,
+the per diem and the difference at the expense date). At validation, 542
+is closed in the currency and the remaining company currency balance is
+posted as exchange difference: Dr 665 = Cr 542 (loss) or Dr 542 = Cr 765
+(gain).
+
 Example: an advance of 1,000 RON and receipts of 800 RON leave 200 RON
 to be returned by the employee; after validation, the employee's 542
 balance is zero.
@@ -95,6 +132,194 @@ Changelog
 
 Changelog
 =========
+
+20.0.3.8.3 (2026-11-21)
+-----------------------
+
+- Button icons use Odoo 20 Material Symbols names instead of Font
+  Awesome classes, which Odoo 20 no longer styles: the buttons showed
+  fragments of the icon name instead of the icon.
+
+20.0.3.8.2 (2026-11-20)
+-----------------------
+
+Forward-port of 19.0.3.12.4.
+
+- An expense entered with the **gross receipt amount** and a single
+  percentage tax excluded from price keeps the receipt total: the
+  one-cent rounding difference between the rounded base and the
+  recomputed VAT is absorbed in the VAT of the draft receipt, so a
+  settlement with an advance equal to the receipt no longer generates a
+  cash move for a non-existent difference. Open settlements are
+  recomputed on update.
+
+20.0.3.8.1 (2026-11-20)
+-----------------------
+
+Forward-port of 19.0.3.12.3.
+
+- An **Employee** without any accounting group can create and open an
+  expenses deduction again: the default cash/diem journal, the
+  settlement mode change and the currency of the journal no longer need
+  read access to journals (no more "You are not allowed to access
+  'Journal'"), and the form hides the journal fields from those without
+  accounting rights. The employee gets no extra rights.
+
+20.0.3.8.0 (2026-11-05)
+-----------------------
+
+Forward-port of 19.0.3.9.0 – 19.0.3.11.0.
+
+- A **Supplier Payment** line takes the payable account of the supplier
+  (401), set from the partner and read-only; an **Expense** line keeps
+  the default expense account, chosen by the accountant. A supplier
+  payment line has no VAT: the taxes cannot be filled in and are
+  ignored, as the bill paid already has its VAT booked. The amount paid
+  is the total of the line.
+- The **Expenses Deductions** counter on the employee
+  (``expenses_deduction_count``) is restricted to HR users, like the
+  company card journal: users without HR rights (website, PoS) got an
+  access error when reading an employee.
+- New journal option **Advance and Settlement via Bank Statement / Cash
+  Register** (cash, bank or company card journal, Journal Entries tab).
+  An expense report takes it from the journal of its settlement mode
+  (the card journal for Company card, the payment journal otherwise) and
+  stores it: reports in Draft follow a change of the journal option,
+  reports in Advance or Done keep their flow. The same company can thus
+  settle cash advances on the expense report and company card advances
+  through the bank statement. In this variant the expense report books
+  only the expenses, always on 542 with the employee as partner
+  (receipts, supplier payments, per diem), whatever the settlement mode.
+  It posts no advance, no refund, no extra payment and no exchange
+  difference on 542: the money handed to the employee and the refunds
+  are recorded from the cash register or the bank statement, reconciled
+  on 542. The report has no Advance step: it is validated from Draft,
+  gets its number then and ends in Done; the status bar shows only Draft
+  and Done, and the settlement lines are labelled "Decontare
+  cheltuieli".
+- In this variant, an expense report in a foreign currency is validated
+  only on a 542 account in that currency (account currency set), so that
+  the monthly revaluation revalues the balance of the employee; a report
+  in the company currency only on a 542 account without currency.
+  Changing the currency proposes the matching expense journal.
+- Smart button **Balance 542** on the expense report: the balance of the
+  employee on the 542 account of the report (in the account currency for
+  a 542 in a foreign currency); it opens the 542 ledger of the employee,
+  posted entries with the cumulated balance. Users without accounting
+  read rights see the balance as a field, without the link. In 20.0 the
+  standard cumulated balance is computed only on a ledger of one account
+  without other filters, so the 542 ledger of the employee has its own
+  cumulated balance column (``expenses_cumulated_balance``).
+- The advance date is today by default. Search filters **Advance** and
+  **Done** on the expense reports. The title of a draft expense report
+  is translated.
+- Migration (database coming from 19.0 before 19.0.3.11.0): on a company
+  that had the option in the settings, it is set on its cash, bank and
+  card journals, and its expense reports keep the variant they were
+  created with.
+- Consultant sheet and screenshots: journal option, balance button, 542
+  ledger, year-end reclassification of a credit balance on 542 to 4281.
+
+20.0.3.7.0 (2026-10-29)
+-----------------------
+
+- A supplier payment line can name the bills it pays (button on the
+  line, **Bills Paid**): for each bill, the allocated amount (by default
+  its amount due, at most the unallocated part of the payment). On
+  validation the entry Dr 401 = Cr 542 has one 401 line per bill,
+  reconciled only with that bill, so the bill becomes paid or partially
+  paid and shows the payment with the report number. Bills in the
+  currency of the report are settled in that currency; the exchange
+  difference goes to 665/765. Invalidating the report undoes the
+  reconciliations.
+- The unallocated part of a supplier payment is a supplier advance and
+  is still reclassified Dr 4092 = Cr 401, as when no bill covers the
+  payment.
+- Without bills named on the line, the payment settles the oldest open
+  bills first (by due date); it used to settle the newest bill first
+  (forward-port of 19.0.3.7.1).
+- The 401 line of a supplier payment is booked on the supplier company
+  (commercial partner): a line entered with a contact person of the
+  supplier did not find the company's bills.
+
+20.0.3.6.1 (2026-10-27)
+-----------------------
+
+- The company card journal on the employee is restricted to HR officers:
+  users without HR rights (e.g. the PoS cashier) got an access error
+  when reading employees, as the field was prefetched from the public
+  employee profile.
+
+20.0.3.6.0 (2026-10-27)
+-----------------------
+
+- Settlement mode on the expense report: **Cash** (as before), **Bank
+  transfer (personal card)** or **Company card**.
+
+  - Bank transfer: the advance and the difference go through the bank
+    journal, on the outstanding payments / receipts account of its
+    payment method (5125), so they are matched with the bank statement
+    lines instead of being posted twice on 5121 (Dr 542 = Cr 5125,
+    refund Dr 5125 = Cr 542).
+  - Company card: no advance and no 542 for the receipts, which are paid
+    by the company: the receipt Dr 6xx/4426 = Cr 401 is settled Dr 401 =
+    Cr 5125 of the card journal (supplier partner), matched with the
+    card statement. Only the per diem is owed to the employee (Dr 625 =
+    Cr 542, paid from the payment journal). The card journal can be set
+    on the employee.
+
+- The per diem entry falls back to today when the expense date is empty
+  (the entry could not be created without a date).
+- The migration (``migrations/20.0.3.6.0``) sets the Bank transfer mode
+  on the existing reports whose payment journal is a bank or card
+  journal. A report already in the Advance state keeps its posted
+  advance (Dr 542 = Cr 5121, posted directly on the bank account as
+  before); its difference is posted at validation on the outstanding
+  account (5125) of the bank journal, which must then be set on its
+  payment methods.
+
+20.0.3.5.0 (2026-10-27)
+-----------------------
+
+- Expense reports in a foreign currency. The report currency follows the
+  currency of the cash journal (it can be changed in draft) and the
+  lines take it. Every journal entry (advance, receipts, settlement from
+  542, per diem, difference) carries the currency amount and its company
+  currency value at the exchange rate of its own date (OMFP 1802/2014
+  pt. 319); the company currency balance left on 542 is closed as
+  exchange difference on 665/765. The journal items of the report show
+  the currency amount. The migration (``migrations/20.0.3.5.0``) keeps
+  existing reports in the company currency.
+
+20.0.3.4.0 (2026-10-20)
+-----------------------
+
+- Port of 19.0.3.4.0 (a25d1caee). The line amount is now always the
+  receipt total, VAT included, whatever the tax configuration. Before,
+  with the standard Romanian purchase taxes (VAT on top of the price),
+  VAT was added over the amount, so typing the receipt total inflated
+  the expense, the deductible VAT and the amount owed to the employee.
+  The migration (``migrations/20.0.3.4.0``) turns the amount of existing
+  lines into their previous gross (base + VAT), so their base and VAT do
+  not change; it is idempotent, so a database that already ran the
+  19.0.3.4.0 migration is not changed again.
+- The cash entry that settles the advance difference (refund or extra
+  payment) is dated on the expense date, not on the advance date.
+- A direct supplier payment from the advance that no open bill covers is
+  a supplier advance: the remainder is reclassified Dr 4092 = Cr 401 and
+  reconciled, so no debit balance is left on 401.
+- Tax columns and a "Vouchers" tab on the deduction form; the "Payments"
+  tab is shown only when it has payments. Romanian labels fixed.
+- Consultant sheet and screenshots updated; the screenshot test is back
+  in this module and runs without ``hr_expense``.
+
+20.0.3.3.5 (2026-10-15)
+-----------------------
+
+- The number of per diem days now accepts one decimal (for example 2.5).
+  For trips abroad the per diem is also paid for a part of a day (half
+  up to 12 hours), which a whole number could not hold. Existing values
+  are kept; the column is converted on update.
 
 20.0.3.3.4 (2026-10-10)
 -----------------------
@@ -148,6 +373,28 @@ Changelog
   deductions for Employee, full access for Approver/Accountant,
   multi-company on deductions and lines); report uses ``t-out``; journal
   entries unchanged from 19.0 (covered by a full Dr/Cr scenario test).
+
+19.0.3.4.0 (2026-10-01)
+-----------------------
+
+- The line amount is now always the receipt total, VAT included,
+  whatever the tax configuration. Before, with the standard Romanian
+  purchase taxes (VAT on top of the price), VAT was added over the
+  amount, so typing the receipt total inflated the expense, the
+  deductible VAT and the amount owed to the employee. The migration
+  turns the amount of existing lines into their previous gross (base +
+  VAT), so their base and VAT do not change.
+- The cash entry that settles the advance difference (refund or extra
+  payment) is dated on the expense date, not on the advance date.
+- A direct supplier payment from the advance that no open bill covers is
+  a supplier advance: the remainder is reclassified Dr 4092 = Cr 401 and
+  reconciled, so no debit balance is left on 401.
+- Tax columns and a "Vouchers" tab on the deduction form; the "Payments"
+  tab is shown only when it has payments. Romanian labels fixed ("Alte
+  informații", "Total chitanțe", "Diferență avans", "Cont diurnă",
+  journals).
+- Consultant sheet and screenshots updated; the screenshot test is back
+  in this module and runs without ``hr_expense``.
 
 19.0.3.3.1 (2026-09-25)
 -----------------------

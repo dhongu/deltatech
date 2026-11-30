@@ -16,8 +16,14 @@ Auto Reorder Rules
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_auto_reorder_rule
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_auto_reorder_rule/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_auto_reorder_rule
+    :alt: 7 automated tests · 86% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Automatically creates reorder rules (replenishment rules) for products
 in Odoo, reducing the manual overhead of setting up stock replenishment
@@ -131,6 +137,19 @@ reorder rules, including the ones created automatically by this module.
 
 Changelog
 =========
+
+20.0.0.1.11 (2026-10-27)
+------------------------
+
+- Reordering rules are created only for storable products. Non-stocked
+  goods no longer get a rule, so a kit bill of materials can be created
+  for them (Odoo forbids kits with reordering rules).
+
+20.0.0.1.10 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Auto Reorder Rules* (was *Auto Reorder Rule*).
+  The technical name ``deltatech_auto_reorder_rule`` does not change.
 
 19.0.0.1.9 (2026-10-16)
 -----------------------

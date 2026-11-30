@@ -19,9 +19,9 @@ Price Change Labels
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_price_change_label/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_price_change_label/tests
-    :alt: 1 automated test
+.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_price_change_label
+    :alt: 1 automated test · 90% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -44,6 +44,12 @@ The module installs by itself when both ``deltatech_price_change`` and
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-11-08)
+-----------------------
+
+- New module icon (ported from 19.0); the Apps Store main image shows
+  it.
 
 20.0.1.0.2 (2026-10-22)
 -----------------------

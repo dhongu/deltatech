@@ -16,9 +16,9 @@ Alternative Product Codes
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_alternative
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-26%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-32%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_alternative
-    :alt: 26 automated tests · 87% code coverage
+    :alt: 32 automated tests · 89% code coverage
 
 |badge1| |badge2| |badge_tests|
 
@@ -91,9 +91,16 @@ behaviour:
 |                   |                             |          | triggered.        |
 +-------------------+-----------------------------+----------+-------------------+
 
-These three values are stored as ``ir.config_parameter`` system
-parameters and can also be set directly via **Settings > Technical >
-Parameters > System Parameters** if needed.
+\| **Code Before Name** \| ``alternative.dropdown_code_first`` \|
+disabled \| The product selection list shows ``[code] name`` instead of
+the name with the code muted on the right. \| \| **Show Stock in
+Dropdown** \| ``alternative.dropdown_show_qty`` \| disabled \| The
+product selection list shows, muted on the right, the quantity on hand
+of storable products. \|
+
+These values are stored as ``ir.config_parameter`` system parameters and
+can also be set directly via **Settings > Technical > Parameters >
+System Parameters** if needed.
 
 Large Databases (Index on Alternative Codes)
 --------------------------------------------
@@ -246,6 +253,27 @@ the selected product.
 
 Changelog
 =========
+
+20.0.2.2.1 (2026-10-22)
+-----------------------
+
+- The module is listed on Odoo Apps as *Alternative Product Codes* (was
+  *Products Alternative*), the same title as its thumbnail and page
+  header. The technical name ``deltatech_alternative`` does not change,
+  so existing installations and dependencies are not affected.
+
+20.0.2.2.0 (2026-10-15)
+-----------------------
+
+**Added**
+
+- *Code Before Name* option: the product selection list shows the
+  classic ``[code] name`` again, instead of the standard layout with the
+  internal reference muted after the name.
+- *Show Stock in Dropdown* option: the muted part of the product
+  selection list shows the quantity on hand of storable products, with
+  the unit of measure. Product names elsewhere (documents, reports,
+  lists) are not affected.
 
 20.0.2.1.6 (2026-10-11)
 -----------------------

@@ -19,9 +19,9 @@ Product Category Colors
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_category_color/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_product_category_color
-    :alt: 3 automated tests · 100% code coverage
+    :alt: 4 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -36,6 +36,20 @@ Product Category Colors
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Product Category Colors* (was *Products
+  Category Color*). The technical name
+  ``deltatech_product_category_color`` does not change.
+
+20.0.1.0.2 (2026-10-15)
+-----------------------
+
+- ``stock.picking.categ_ids`` is computed from the moves (not cancelled)
+  instead of the move lines: transfers that are not reserved yet have no
+  move lines, so they showed no category. Tests added.
 
 20.0.1.0.1 (2026-10-02)
 -----------------------
