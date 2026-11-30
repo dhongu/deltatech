@@ -119,3 +119,34 @@ class TestStockPickingAmount(TransactionCase):
         self.picking._compute_amount()
         # Valuation layers for outgoing moves usually have negative value
         self.assertNotEqual(self.picking.amount, 0, "The computed amount should not be zero.")
+
+
+@tagged("post_install", "-at_install")
+class TestStockPickingCurrencyMultiCompany(TransactionCase):
+    def test_picking_currency_follows_picking_company(self):
+        eur = self.env.ref("base.EUR")
+        usd = self.env.ref("base.USD")
+        usd.active = True
+        company_2 = self.env["res.company"].create({"name": "Company USD", "currency_id": usd.id})
+        company_1 = self.env.company
+        other = (
+            company_2
+            if company_1.currency_id != usd
+            else self.env["res.company"].create({"name": "Company EUR", "currency_id": eur.id})
+        )
+        warehouse = self.env["stock.warehouse"].with_company(other).create({"name": "WH Other", "code": "WHO"})
+        picking_type = warehouse.int_type_id
+        picking = (
+            self.env["stock.picking"]
+            .with_company(company_1)
+            .create(
+                {
+                    "picking_type_id": picking_type.id,
+                    "location_id": picking_type.default_location_src_id.id,
+                    "location_dest_id": picking_type.default_location_dest_id.id,
+                    "company_id": other.id,
+                }
+            )
+        )
+        self.assertEqual(picking.currency_id, other.currency_id)
+        self.assertNotEqual(picking.currency_id, company_1.currency_id)
