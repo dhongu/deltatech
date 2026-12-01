@@ -31,7 +31,7 @@ spot, writes nothing yet, and shows **Before** and **After** for each one. The l
   transparent area.
 - Check that the product is complete (accessories, cap, funnel), that nothing is left around it and
   that white areas inside the product (the label) stayed opaque.
-- Untick the rows whose result is not good and press **Apply**. Only ticked rows are written.
+- Untick the rows whose result is not good and press **Apply**. Only ticked rows are written. If a product picture was replaced after the preview, **Apply** skips it (the new picture is kept, the state does not become *Removed*) and the notification lists the skipped images; run the action again or press **Refresh Preview**, then **Apply**.
 
 The wizard also sets how the result is framed: **Frame in a Square** with a **Margin (%)**, and a
 **Background Color** (empty = transparent, `#FFFFFF` = solid white). They start from the system
