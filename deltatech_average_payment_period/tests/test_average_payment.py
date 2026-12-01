@@ -91,3 +91,44 @@ class TestAveragePaymentPeriod(common.TransactionCase):
             [("partner_id", "=", self.partner.id)], ["partner_id"], ["payment_days:avg"]
         )
         self.assertEqual(group_data[0][1], 10.0, "Media zilelor de plată în raport ar trebui să fie 10.0")
+
+    def _paid_invoice(self, amount, days):
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner.id,
+                "journal_id": self.journal_sale.id,
+                "invoice_date": fields.Date.today(),
+                "invoice_line_ids": [
+                    (0, 0, {"name": "Test product", "quantity": 1, "price_unit": amount, "tax_ids": []})
+                ],
+            }
+        )
+        invoice.action_post()
+        self.env["account.payment.register"].with_context(active_model="account.move", active_ids=invoice.ids).create(
+            {"journal_id": self.journal_bank.id, "payment_date": fields.Date.add(invoice.invoice_date, days=days)}
+        )._create_payments()
+        return invoice
+
+    def test_pivot_weighted_average(self):
+        """The pivot (grouping sets) weights Payment Days by amount, like the graph (_read_group)."""
+        self._paid_invoice(10000.0, 10)
+        self._paid_invoice(1000.0, 40)
+        self.env.flush_all()
+        report = self.env["account.average.payment.report"]
+        domain = [("partner_id", "=", self.partner.id)]
+        expected = (10000.0 * 10 + 1000.0 * 40) / 11000.0  # 12,73 zile, nu media simplă de 25
+        total, by_partner = report._read_grouping_sets(
+            domain, [[], ["partner_id"]], ["payment_days:avg", "payment_days_simple:avg", "__count"]
+        )
+        self.assertAlmostEqual(total[0][0], expected, places=2)
+        self.assertAlmostEqual(total[0][1], 25.0, places=2)
+        self.assertEqual(total[0][2], 2)
+        self.assertEqual(by_partner[0][0], self.partner)
+        self.assertAlmostEqual(by_partner[0][1], expected, places=2)
+        # the webclient entry point of the pivot view
+        groups = report.formatted_read_grouping_sets(domain, [["partner_id"]], ["payment_days:avg"])
+        self.assertAlmostEqual(groups[0][0]["payment_days:avg"], expected, places=2)
+        # the graph view
+        rows = report._read_group(domain, ["partner_id"], ["payment_days:avg"])
+        self.assertAlmostEqual(rows[0][1], expected, places=2)
