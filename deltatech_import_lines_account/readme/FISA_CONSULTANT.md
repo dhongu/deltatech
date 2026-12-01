@@ -134,7 +134,9 @@ de asistent fără mapare manuală. Se recunosc și titlurile românești uzuale
   la facturi, **Număr**, **Partener** și **Preț unitar**.
 
 Opțional, scrieți un **Nume mapare** și apăsați **Salvează maparea**: data viitoare, coloanele
-aceluiași fișier se recunosc singure. Apăsați **Previzualizare**.
+aceluiași fișier se recunosc singure. Dacă ați corectat fișierul sau ați ales altă mapare, apăsați
+**Reîncarcă fișierul**: lista de coloane se reface din fișier și din maparea aleasă. Apăsați
+**Previzualizare**.
 
 ![Etapa Coloane: nouă coloane recunoscute după titlu, Număr, Data, Jurnal, Cont, Partener, Explicație, Debit, Credit, Taxe, fiecare cu prima valoare din fișier și ținta din Importă ca; butonul Previzualizare evidențiat](../static/description/03_asistent_coloane.png)
 
@@ -159,8 +161,9 @@ Etapa **Previzualizare** este o simulare: **nu se scrie nimic**. Citiți ecranul
    bifați **Omite documentele cu erori** ca să importați doar documentele fără erori. Un document
    cu o eroare nu se importă niciodată parțial: se omite întreg. Apăsați **Importă**.
 
-Fără bifa **Omite documentele cu erori**, **Importă** se oprește cu lista erorilor, în forma
-*Rândul 9, coloana Cont: contul 4119 nu a fost găsit*.
+Fără bifa **Omite documentele cu erori**, **Importă** se oprește cu fereastra de eroare
+*N documente au erori. Corectați fișierul sau bifați Omite documentele cu erori.*, urmată de lista
+erorilor, în forma *Rândul 9, coloana Cont: contul 4119 nu a fost găsit*.
 
 ![Previzualizarea notelor contabile: 6 rânduri cu erori și 2 documente gata de import; nota NC-103 neechilibrată cu diferența 100 pe coloana Debit, contul 4119 negăsit pe coloana Cont, nota NC-105 într-o perioadă blocată pe coloana Dată și rândul 10 marcat Document omis; bifa Omite documentele cu erori și butonul Importă evidențiate](../static/description/04_previzualizare_erori.png)
 
@@ -377,6 +380,12 @@ se creează din nou (verificați **Referința** în previzualizare).
 | *conturile în afara bilanțului (891000) nu pot fi folosite pe o factură* (în previzualizare, coloana **Cont**) | linia facturii e pe 891000 cu tipul **În Afara bilanțului** | schimbați tipul contului (secțiunea 5, pasul 3) |
 | *o plată necesită factura înregistrată* | **Sumă plătită** cu **Înregistrează documentele** debifat | bifați postarea sau scoateți plata |
 | *Asociați o coloană cu Cont.* | coloana contului nu are țintă | alegeți **Cont** în **Importă ca** |
+| *Asociați coloanele Debit și Credit sau coloana Valoare.* (la **Previzualizare**) | la note contabile sau solduri nu e mapată nicio coloană de sumă | alegeți **Debit** și **Credit** sau **Valoare** în **Importă ca** |
+| *Setați data soldului inițial.* / *Setați jurnalul soldului inițial.* | la solduri inițiale lipsește **Data** sau **Jurnal** din asistent | completați câmpul în etapa **Fișier** |
+| *N documente au erori. Corectați fișierul sau bifați Omite documentele cu erori.* (la **Importă**) | previzualizarea are rânduri în eroare | corectați fișierul sau bifați **Omite documentele cu erori** |
+| *diferit de primul rând al facturii …* | rândurile aceleiași facturi au alt partener, altă dată, alt tip sau alt jurnal în antet | scrieți același antet pe toate rândurile facturii |
+| *niciun jurnal sale/purchase pentru acest document* | nu există jurnal de vânzări/achiziții sau coloana **Jurnal** indică un jurnal de alt tip | creați jurnalul sau corectați coloana **Jurnal** |
+| *setați contul sau produsul liniei* | linia facturii nu are nici **Cont**, nici **Produs** | completați una dintre coloane |
 
 ## 10. Capturi de ecran
 
