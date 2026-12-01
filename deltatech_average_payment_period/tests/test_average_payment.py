@@ -66,9 +66,13 @@ class TestAveragePaymentPeriod(common.TransactionCase):
         invoice.invalidate_model(["line_ids"])
         receivable_line = invoice.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable")
 
+        # read from the database, not from the cache filled by the compute
+        receivable_line.invalidate_recordset()
         for line in receivable_line:
             self.assertTrue(line.full_reconcile_id, "Linia ar trebui să fie reconciliată complet")
-            self.assertEqual(line.payment_date, payment_date, "Data plății ar trebui să fie data plății înregistrate")
+            self.assertEqual(
+                line.full_payment_date, payment_date, "Data plății ar trebui să fie data plății înregistrate"
+            )
             self.assertEqual(line.payment_days, 10, "Zilele de plată ar trebui să fie 10")
             self.assertEqual(line.payment_days_simple, 10.0, "Zilele de plată simple ar trebui să fie 10.0")
 

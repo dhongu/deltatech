@@ -12,7 +12,8 @@ _logger = logging.getLogger(__name__)
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
-    payment_date = fields.Date(string="Payment Date", compute="_compute_payment_days", store=True)
+    # not payment_date: in Odoo 19 account.move.line already has payment_date ("Next Payment Date")
+    full_payment_date = fields.Date(string="Payment Date", compute="_compute_payment_days", store=True)
     payment_days = fields.Integer(string="Payment Days", compute="_compute_payment_days", store=True)
     payment_days_simple = fields.Float(string="Plain payment days", compute="_compute_payment_days_simple", store=True)
 
@@ -31,9 +32,9 @@ class AccountMoveLine(models.Model):
                         if line.debit > 0:
                             payment_date = line.date
                             break
-                aml.payment_date = payment_date
-            if aml.payment_date:
-                diff = fields.Date.from_string(aml.payment_date) - fields.Date.from_string(aml.date)
+                aml.full_payment_date = payment_date
+            if aml.full_payment_date:
+                diff = fields.Date.from_string(aml.full_payment_date) - fields.Date.from_string(aml.date)
                 aml.payment_days = diff.days
 
     @api.depends("date", "full_reconcile_id", "move_id.payment_state")
