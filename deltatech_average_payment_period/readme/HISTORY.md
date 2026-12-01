@@ -1,3 +1,9 @@
+## 20.0.1.0.6 (2026-12-01)
+
+- Average Payment Period report: the pivot view now shows Payment Days weighted by amount, like
+  the graph. In Odoo 19 the pivot reads through `_read_grouping_sets`, which bypassed the weighting
+  done in `_read_group` and showed the plain average of the lines (AVGPAY-003).
+
 ## 20.0.1.0.5 (2026-10-11)
 
 - Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.
