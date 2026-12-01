@@ -65,7 +65,12 @@ mijloc de transport), o adresă de livrare și o adresă de facturare.
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_contact` (depinde de `contacts`).
-2. Nu există setări proprii: fila **Date personale** apare imediat pe contactele de tip persoană.
+2. Fila **Date personale** apare imediat pe contactele de tip persoană, fără setări.
+3. Opțional, pentru a afișa o persoană doar cu numele ei, fără firmă, creați parametrul de sistem
+   `contact.get_name_only` (**Setări → Tehnic → Parametri → Parametri de sistem**) cu o valoare
+   nevidă, de exemplu `1`. Efectul: un contact de tip **Contact** apare doar cu numele persoanei (de
+   exemplu „Andrei Popescu"); adresele de livrare și de facturare și firma își păstrează afișarea
+   neschimbată („Agro Prod SRL, Depozit" / „Agro Prod SRL").
 
 ## 6. Flux de utilizare
 
@@ -171,6 +176,9 @@ introdus e chiar al persoanei (modulul verifică doar lungimea și cifra de cont
 - [ ] **Mijloc de transport** apare în **Vânzări & Achiziții → Diverse** pe persoană, nu pe firmă.
 - [ ] Filtrul **Livrare** arată doar adresele de livrare, **Facturare** doar pe cele de facturare.
 - [ ] Filtrul **Persoane** nu arată persoanele de contact ale firmelor.
+- [ ] Cu parametrul `contact.get_name_only` setat, persoana apare doar cu numele ei („Andrei Popescu"), iar
+      adresa de livrare a aceleiași firme păstrează firma („Agro Prod SRL, Depozit"); fără parametru,
+      persoana apare ca „Agro Prod SRL, Andrei Popescu".
 
 ## 9. Mesaje de eroare frecvente
 
@@ -214,8 +222,10 @@ Regenerare:
 - În fereastra care se deschide la clic pe o persoană din fila **Contacte** a unei firme, câmpurile de
   CI și CNP **nu apar**, deși modulul le adaugă acolo. Datele personale se completează din fișa
   persoanei (pasul 1) (issue dhongu/deltatech#3925).
-- Descrierea modulului menționează parametrul de sistem `contact.get_name_only` (numele contactului fără
-  firmă). În Odoo 19 parametrul nu mai are efect: persoana apare tot ca „Agro Prod SRL, Andrei Popescu" (issue dhongu/deltatech#3926).
+- Parametrul de sistem `contact.get_name_only` funcționează în Odoo 19: cu parametrul setat, un contact
+  de tip **Contact** apare doar cu numele persoanei („Andrei Popescu"), în loc de „Agro Prod SRL, Andrei
+  Popescu"; fără parametru, afișarea rămâne cea standard. Se aplică doar tipului **Contact**, nu și
+  adreselor de livrare sau facturare, nici firmei (issue dhongu/deltatech#3926).
 - Datele personale sunt vizibile oricui vede contactul. Dacă firma are nevoie de acces restrâns la CNP,
   se discută la implementare (nu e acoperit de modul).
 
