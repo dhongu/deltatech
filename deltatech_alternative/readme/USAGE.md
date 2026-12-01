@@ -1,13 +1,15 @@
 ## Search and Display Options
 
-1. Go to **Purchase > Configuration > Settings** and scroll to the **Products** section.
+1. Go to **Inventory > Configuration > Settings** and scroll to the **Products** section.
 2. Tick **Alternative Search** so that typing an alternative code in a product field finds the
-   product.
+   product. Below it, **Alternative Limit** caps the products added by alternative code (0 = no
+   cap) and **Minimum Length** is the number of characters from which the alternative codes are
+   searched.
 3. Optionally tick **Code Before Name** (the product selection list shows `[code] name`) and
    **Show Stock in Dropdown** (the list shows the quantity on hand of storable products).
 4. Click **Save**.
 
-![Purchase settings, Products section: Alternative Search, Code Before Name and Show Stock in Dropdown ticked and highlighted](static/description/en/01_setari_cautare_alternativa.png)
+![Inventory settings, Products section: Alternative Search ticked with Alternative Limit 10 and Minimum Length 3, Code Before Name and Show Stock in Dropdown ticked, all highlighted](static/description/en/01_setari_cautare_alternativa.png)
 
 ## Adding Alternative Codes to a Product
 

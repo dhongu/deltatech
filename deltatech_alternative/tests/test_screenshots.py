@@ -226,8 +226,8 @@ class TestAlternativeScreenshots(ScreenshotCase or object):
         return [
             {
                 "url": self._url(
-                    "purchase.action_purchase_configuration",
-                    "purchase.menu_purchase_general_settings",
+                    "stock.action_stock_config_settings",
+                    "stock.menu_stock_general_settings",
                     "res.config.settings",
                 ),
                 "name": "01_setari_cautare_alternativa.png",
