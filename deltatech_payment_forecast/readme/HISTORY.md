@@ -1,3 +1,9 @@
+## 20.0.0.0.8 (2026-12-01)
+
+- Consultant sheet and usage guide mention the *Customer receipts* / *Vendor payments* search
+  filters. The screenshot test no longer writes the computed `is_company` field. No change in
+  behavior.
+
 ## 20.0.0.0.7 (2026-12-01)
 
 - Forecast lines show their invoice number as title, instead of a technical record name.

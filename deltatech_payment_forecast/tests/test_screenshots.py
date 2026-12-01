@@ -72,7 +72,7 @@ class TestPaymentForecastScreenshots(AccountTestInvoicingCommon, ScreenshotCase 
         ro = env.ref("base.ro").id
         partners = env["res.partner"].create(
             [
-                {"name": name, "is_company": True, "country_id": ro, "lang": "ro_RO"}
+                {"name": name, "country_id": ro, "lang": "ro_RO"}
                 for name in (
                     "Alfa Construct SRL",
                     "Beta Retail SRL",
