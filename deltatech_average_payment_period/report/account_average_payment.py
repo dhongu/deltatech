@@ -94,7 +94,7 @@ class AccountAveragePaymentReport(models.Model):
          select l.id,
             l.partner_id,
             l.date,
-            l.payment_date,
+            l.full_payment_date as payment_date,
             l.payment_days,
 
             l.journal_id,
