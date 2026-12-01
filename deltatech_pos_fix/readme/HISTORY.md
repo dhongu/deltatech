@@ -5,6 +5,7 @@
   order paid in cash with change is reconciled with its invoice without this module. The test
   `test_pos_change_reconcile` stays, as a regression check on the core behavior with a shared
   receivable account (4111).
+- Consultant sheet (`readme/FISA_CONSULTANT.md`, text only: `consultant_sheet: simple`).
 
 ## 19.0.1.0.5 (2026-10-22)
 
