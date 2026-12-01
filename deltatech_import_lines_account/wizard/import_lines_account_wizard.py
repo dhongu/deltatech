@@ -12,6 +12,7 @@ import xlsxwriter
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_date, formatLang, html2plaintext
 
 from odoo.addons.deltatech_import_lines.wizard.import_lines_wizard import AmbiguousNumberError, parse_number
 
@@ -496,8 +497,10 @@ class ImportLinesAccountWizard(models.TransientModel):
         taxes = defaultdict(lambda: self.env["account.tax"])
         for tax in self.env["account.tax"].search(self.env["account.tax"]._check_company_domain(company)):
             taxes[tax.name.casefold()] |= tax
-            if tax.invoice_label and tax.invoice_label.casefold() != tax.name.casefold():
-                taxes[tax.invoice_label.casefold()] |= tax
+            labels = {tax.invoice_label, html2plaintext(tax.description or "").strip()}
+            for label in filter(None, labels):
+                if label.casefold() != tax.name.casefold():
+                    taxes[label.casefold()] |= tax
         currencies = {currency.name.casefold(): currency for currency in self.env["res.currency"].search([])}
         return {
             "accounts": accounts,
@@ -505,9 +508,26 @@ class ImportLinesAccountWizard(models.TransientModel):
             "taxes": taxes,
             "currencies": currencies,
             "partners": {},
+            "padded_accounts": {},
             "products": {},
             "analytic": {},
         }
+
+    def _find_account(self, cache, value):
+        """Account by code; a shorter code of the previous program (4111) matches the code padded with
+        zeros (411100) when only one account has it."""
+        key = value.strip().casefold()
+        accounts = cache["accounts"].get(key)
+        if accounts:
+            return accounts
+        padded = cache["padded_accounts"]
+        if key not in padded:
+            Account = self.env["account.account"]
+            for code, records in cache["accounts"].items():
+                if code.startswith(key) and not code[len(key) :].strip("0"):
+                    Account |= records
+            padded[key] = Account
+        return padded[key]
 
     def _find_partner(self, cache, value):
         if value in cache["partners"]:
@@ -574,12 +594,21 @@ class ImportLinesAccountWizard(models.TransientModel):
             distribution[key] = distribution.get(key, 0.0) + percent
         return distribution
 
-    def _parse_taxes(self, cache, text, type_tax_use=None):
-        """Taxes of a cell by name or label; the whole cell first, then split on ``;`` and ``,``."""
+    def _parse_taxes(self, cache, text, type_tax_use=None, account=None):
+        """Taxes of a cell by name, label on invoices or description; the whole cell first, then split
+        on ``;`` and ``,``. A name shared by a sale and a purchase tax is decided by the type of the
+        document, or, on a journal entry, by the VAT account of the row."""
         Tax = self.env["account.tax"]
 
         def find(name):
             taxes = cache["taxes"].get(name.strip().casefold(), Tax)
+            if account and len(taxes) > 1:
+                taxes = (
+                    taxes.filtered(
+                        lambda t: account in (t.invoice_repartition_line_ids | t.refund_repartition_line_ids).account_id
+                    )
+                    or taxes
+                )
             if type_tax_use and len(taxes) > 1:
                 taxes = taxes.filtered(lambda t: t.type_tax_use == type_tax_use) or taxes
             return taxes
@@ -603,7 +632,6 @@ class ImportLinesAccountWizard(models.TransientModel):
         """Resolve the account, partner, journal, currency, analytic and payment journal of a row."""
         resolved = {}
         lookups = (
-            ("account", cache["accounts"], self.env._("account %s not found"), self.env._("several accounts %s")),
             ("journal", cache["journals"], self.env._("journal %s not found"), self.env._("several journals %s")),
             (
                 "payment_journal",
@@ -621,6 +649,14 @@ class ImportLinesAccountWizard(models.TransientModel):
                     errors.append((target, several % cells[target]))
                 else:
                     resolved[target] = records
+        if "account" in cells:
+            accounts = self._find_account(cache, cells["account"])
+            if not accounts:
+                errors.append(("account", self.env._("account %s not found", cells["account"])))
+            elif len(accounts) > 1:
+                errors.append(("account", self.env._("several accounts %s", cells["account"])))
+            else:
+                resolved["account"] = accounts
         if "payment_journal" in resolved and resolved["payment_journal"].type not in ("bank", "cash"):
             errors.append(
                 ("payment_journal", self.env._("journal %s is not a bank or cash journal", cells["payment_journal"]))
@@ -713,13 +749,9 @@ class ImportLinesAccountWizard(models.TransientModel):
             vals.update({"currency_id": company.currency_id.id, "amount_currency": balance})
         if "analytic_distribution" in resolved:
             vals["analytic_distribution"] = resolved["analytic_distribution"]
-        if "tax" in cells:
-            try:
-                taxes = self._parse_taxes(cache, cells["tax"])
-                if taxes and account:
-                    vals.update(self._tax_values(taxes, account, balance))
-            except ValueError as error:
-                errors.append(("tax", str(error)))
+        if "tax" in cells and account:
+            # resolved per entry, once all its rows are read (see _resolve_entry_taxes)
+            vals["_tax_text"] = cells["tax"]
         vals["_journal"] = resolved.get("journal")
         return vals
 
@@ -753,14 +785,65 @@ class ImportLinesAccountWizard(models.TransientModel):
                 errors.append(("journal", self.env._("the journal is missing")))
             document["rows"].append({"row_number": row_number, "cells": cells, "vals": line, "errors": errors})
         for document in documents.values():
+            self._resolve_entry_taxes(cache, document)
             self._check_entry_document(document)
         return list(documents.values())
+
+    def _resolve_entry_taxes(self, cache, document):
+        """Set the taxes of the rows of an entry. A tax name shared by a sale and a purchase tax is
+        decided by the VAT line of the entry (its account is the account of the tax), so a reversal
+        keeps the type of the tax; the side of the line (debit = purchase) is only the fallback."""
+        Account = self.env["account.account"]
+        tax_rows = [row for row in document["rows"] if "_tax_text" in row["vals"]]
+        type_by_text = {}
+        for row in tax_rows:
+            account = Account.browse(row["vals"]["account_id"])
+            try:
+                taxes = self._parse_taxes(cache, row["vals"]["_tax_text"], account=account)
+            except ValueError:
+                continue
+            tax_accounts = (
+                (taxes.invoice_repartition_line_ids | taxes.refund_repartition_line_ids)
+                .filtered(lambda r: r.repartition_type == "tax")
+                .account_id
+            )
+            if len(taxes) == 1 and account in tax_accounts:
+                type_by_text.setdefault(row["vals"]["_tax_text"].strip().casefold(), taxes.type_tax_use)
+        for row in tax_rows:
+            vals = row["vals"]
+            text = vals.pop("_tax_text")
+            account = Account.browse(vals["account_id"])
+            balance = vals["balance"]
+            type_tax_use = type_by_text.get(text.strip().casefold()) or ("purchase" if balance > 0 else "sale")
+            try:
+                taxes = self._parse_taxes(cache, text, type_tax_use, account)
+                if taxes:
+                    vals.update(self._tax_values(taxes, account, balance))
+            except ValueError as error:
+                row["errors"].append(("tax", str(error)))
 
     def _check_entry_document(self, document):
         company = self.company_id
         rows = document["rows"]
         total = company.currency_id.round(sum(row["vals"]["balance"] for row in rows))
+        difference = formatLang(self.env, total, currency_obj=company.currency_id)
         document["errors"] = []
+        accounts = self.env["account.account"].browse(
+            [row["vals"]["account_id"] for row in rows if row["vals"]["account_id"]]
+        )
+        # the counterpart line exists only when the balances differ
+        if self.import_type == "opening" and self.counterpart_account_id and not company.currency_id.is_zero(total):
+            accounts |= self.counterpart_account_id
+        if len(set(accounts.mapped(lambda a: a.account_type == "off_balance"))) > 1:
+            document["errors"].append(
+                (
+                    "account",
+                    self.env._(
+                        "off-balance accounts (%s) cannot be mixed with balance sheet accounts in one entry",
+                        ", ".join(accounts.filtered(lambda a: a.account_type == "off_balance").mapped("code")),
+                    ),
+                )
+            )
         if self.import_type == "opening" and not company.currency_id.is_zero(total):
             if self.counterpart_account_id:
                 document["counterpart"] = -total
@@ -770,13 +853,16 @@ class ImportLinesAccountWizard(models.TransientModel):
                         "debit",
                         self.env._(
                             "the debit and credit balances differ by %(difference)s; set a counterpart account",
-                            difference=total,
+                            difference=difference,
                         ),
                     )
                 )
         elif not company.currency_id.is_zero(total):
             document["errors"].append(
-                ("debit", self.env._("the entry is not balanced: debit - credit = %(difference)s", difference=total))
+                (
+                    "debit",
+                    self.env._("the entry is not balanced: debit - credit = %(difference)s", difference=difference),
+                )
             )
         journal = document["journal"]
         if document["date"] and journal:
@@ -788,7 +874,7 @@ class ImportLinesAccountWizard(models.TransientModel):
                         "date",
                         self.env._(
                             "%(date)s is in a locked period (%(lock)s)",
-                            date=document["date"],
+                            date=format_date(self.env, document["date"]),
                             lock=company._format_lock_dates(locks),
                         ),
                     )
@@ -879,6 +965,15 @@ class ImportLinesAccountWizard(models.TransientModel):
             self._check_invoice_document(document)
         return list(documents.values())
 
+    def _invoice_line_has_tax(self, line, move_type):
+        """Taxes of the Taxes column, else the default taxes of the product (a line without product
+        and without the Taxes column has no tax)."""
+        if "tax_ids" in line:
+            return bool(line["tax_ids"][0][2])
+        product = self.env["product.product"].browse(line.get("product_id"))
+        taxes = product.taxes_id if move_type.startswith("out_") else product.supplier_taxes_id
+        return bool(taxes.filtered(lambda t: t.company_id == self.company_id or not t.company_id))
+
     def _check_invoice_document(self, document):
         header = document["header"]
         errors = document["errors"]
@@ -891,10 +986,24 @@ class ImportLinesAccountWizard(models.TransientModel):
         if not journal or journal.type != journal_type:
             errors.append(("journal", self.env._("no %s journal for this document", journal_type)))
         header["journal"] = journal
+        off_balance = (
+            self.env["account.account"]
+            .browse([row["vals"]["account_id"] for row in document["rows"] if row["vals"].get("account_id")])
+            .filtered(lambda a: a.account_type == "off_balance")
+        )
+        if off_balance:
+            errors.append(
+                (
+                    "account",
+                    self.env._(
+                        "off-balance accounts (%s) cannot be used on an invoice", ", ".join(off_balance.mapped("code"))
+                    ),
+                )
+            )
         invoice_date = header.get("invoice_date") or self.date or fields.Date.context_today(self)
         header["invoice_date"] = invoice_date
         accounting_date = header.get("date") or invoice_date
-        has_tax = any(row["vals"].get("tax_ids") != [Command.set([])] for row in document["rows"])
+        has_tax = any(self._invoice_line_has_tax(row["vals"], header["move_type"]) for row in document["rows"])
         if journal:
             locks = self.company_id._get_violated_lock_dates(accounting_date, has_tax, journal)
             if locks:
@@ -903,7 +1012,7 @@ class ImportLinesAccountWizard(models.TransientModel):
                         "date" if "date" in header else "invoice_date",
                         self.env._(
                             "%(date)s is in a locked period (%(lock)s)",
-                            date=accounting_date,
+                            date=format_date(self.env, accounting_date),
                             lock=self.company_id._format_lock_dates(locks),
                         ),
                     )
@@ -925,7 +1034,7 @@ class ImportLinesAccountWizard(models.TransientModel):
                             "payment_date",
                             self.env._(
                                 "%(date)s is in a locked period (%(lock)s)",
-                                date=payment_date,
+                                date=format_date(self.env, payment_date),
                                 lock=self.company_id._format_lock_dates(locks),
                             ),
                         )
@@ -1045,14 +1154,20 @@ class ImportLinesAccountWizard(models.TransientModel):
         else:
             moves = self._create_entries(valid)
         self._attach_file(moves)
-        return {
-            "type": "ir.actions.act_window",
-            "name": self.env._("Imported Documents"),
-            "res_model": "account.move",
-            "view_mode": "list,form",
-            "domain": [("id", "in", moves.ids)],
-            "context": {"create": False},
-        }
+        return self._action_open_moves(moves)
+
+    def _action_open_moves(self, moves):
+        """Open the imported documents with the list of their kind (journal entries or invoices)."""
+        move_types = set(moves.mapped("move_type"))
+        if move_types <= {"out_invoice", "out_refund"}:
+            xml_id = "account.action_move_out_invoice_type"
+        elif move_types <= {"in_invoice", "in_refund"}:
+            xml_id = "account.action_move_in_invoice_type"
+        else:
+            xml_id = "account.action_move_journal_line"
+        action = self.env["ir.actions.act_window"]._for_xml_id(xml_id)
+        action.update({"domain": [("id", "in", moves.ids)], "context": {"create": False}})
+        return action
 
     def _create_entries(self, documents):
         company = self.company_id

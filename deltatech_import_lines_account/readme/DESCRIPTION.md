@@ -33,7 +33,8 @@ mappings, same steps (file → columns → preview → import).
 - **Dry run**: the preview lists every row with its document, status,
   column and message; nothing is written until **Import**.
 - **Analytic distribution** (`CODE` or `CODE1:60;CODE2:40`), partner,
-  currency and amount in currency, due date on every line.
+  currency, amount in currency and due date on journal entry lines;
+  analytic distribution on invoice lines.
 - **Templates**: a **Download Template** button per type gives an XLSX
   with the expected columns, recognised without manual mapping. Romanian
   column titles (Cont, Sold final debitor, Scadență…) are recognised too.

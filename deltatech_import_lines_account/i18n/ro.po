@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 08:11+0000\n"
+"POT-Creation-Date: 2026-12-01 08:53+0000\n"
 "PO-Revision-Date: 2026-12-01 08:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,17 +14,20 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?"
+"2:1));\n"
 
 #. module: deltatech_import_lines_account
 #. odoo-python
 #: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
 msgid ""
-"%(count)s documents have errors. Fix the file or tick Skip Documents With Errors.\n"
+"%(count)s documents have errors. Fix the file or tick Skip Documents With "
+"Errors.\n"
 "\n"
 "%(report)s"
 msgstr ""
-"%(count)s documente au erori. Corectați fișierul sau bifați Omite documentele cu erori.\n"
+"%(count)s documente au erori. Corectați fișierul sau bifați Omite "
+"documentele cu erori.\n"
 "\n"
 "%(report)s"
 
@@ -38,9 +41,11 @@ msgstr "%(date)s se află într-o perioadă blocată (%(lock)s)"
 #. odoo-python
 #: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
 msgid ""
-"%s is ambiguous (decimal comma or thousands separator): remove the comma for"
-" an integer or use a decimal point for a decimal number"
-msgstr "%s este ambiguu (virgulă zecimală sau separator de mii): eliminați virgula pentru un număr întreg sau folosiți punctul pentru un număr zecimal"
+"%s is ambiguous (decimal comma or thousands separator): remove the comma for "
+"an integer or use a decimal point for a decimal number"
+msgstr ""
+"%s este ambiguu (virgulă zecimală sau separator de mii): eliminați virgula "
+"pentru un număr întreg sau folosiți punctul pentru un număr zecimal"
 
 #. module: deltatech_import_lines_account
 #. odoo-python
@@ -106,7 +111,9 @@ msgstr "Cont / Produs"
 msgid ""
 "Account that receives the difference between the debit and the credit "
 "balances (e.g. 891). Without it, an unbalanced file is refused."
-msgstr "Contul care primește diferența dintre soldurile debitoare și creditoare (de ex. 891). Fără el, un fișier dezechilibrat este refuzat."
+msgstr ""
+"Contul care primește diferența dintre soldurile debitoare și creditoare (de "
+"ex. 891). Fără el, un fișier dezechilibrat este refuzat."
 
 #. module: deltatech_import_lines_account
 #: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__amount
@@ -146,7 +153,9 @@ msgstr "Coloană"
 #. module: deltatech_import_lines_account
 #: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__separator
 msgid "Column separator for CSV and TXT files. Leave empty to detect it."
-msgstr "Separatorul de coloane pentru fișierele CSV și TXT. Lăsați gol pentru detectare automată."
+msgstr ""
+"Separatorul de coloane pentru fișierele CSV și TXT. Lăsați gol pentru "
+"detectare automată."
 
 #. module: deltatech_import_lines_account
 #: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__column_ids
@@ -212,7 +221,8 @@ msgstr "Dată"
 msgid ""
 "Date of the opening balance, and of the journal entry rows without a Date "
 "column."
-msgstr "Data soldului inițial și a rândurilor notei contabile fără coloană Dată."
+msgstr ""
+"Data soldului inițial și a rândurilor notei contabile fără coloană Dată."
 
 #. module: deltatech_import_lines_account
 #: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__debit
@@ -378,12 +388,6 @@ msgid "Import the valid documents and skip the documents with an error row."
 msgstr "Importă documentele valide și omite documentele cu un rând eronat."
 
 #. module: deltatech_import_lines_account
-#. odoo-python
-#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
-msgid "Imported Documents"
-msgstr "Documente importate"
-
-#. module: deltatech_import_lines_account
 #: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__invoice_date
 #: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__invoice_date
 msgid "Invoice Date"
@@ -416,7 +420,9 @@ msgstr "Jurnalul plăților fără coloană Jurnal plată."
 msgid ""
 "Journal of the rows without a Journal column. For invoices, used when its "
 "type fits the document."
-msgstr "Jurnalul rândurilor fără coloană Jurnal. Pentru facturi, este folosit când tipul său se potrivește documentului."
+msgstr ""
+"Jurnalul rândurilor fără coloană Jurnal. Pentru facturi, este folosit când "
+"tipul său se potrivește documentului."
 
 #. module: deltatech_import_lines_account
 #: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__label
@@ -644,10 +650,12 @@ msgstr "Stare"
 #. module: deltatech_import_lines_account
 #: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
 msgid ""
-"Supported files: XLSX, XLS, ODS, CSV and TXT. The first sheet of a spreadsheet is read.\n"
+"Supported files: XLSX, XLS, ODS, CSV and TXT. The first sheet of a "
+"spreadsheet is read.\n"
 "                    Download the template to see the expected columns."
 msgstr ""
-"Fișierele acceptate: XLSX, XLS, ODS, CSV și TXT. Se citește prima foaie a unui registru de calcul.\n"
+"Fișierele acceptate: XLSX, XLS, ODS, CSV și TXT. Se citește prima foaie a "
+"unui registru de calcul.\n"
 "                    Descărcați șablonul pentru a vedea coloanele așteptate."
 
 #. module: deltatech_import_lines_account
@@ -759,18 +767,6 @@ msgstr "de ex. 891"
 #. module: deltatech_import_lines_account
 #. odoo-python
 #: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
-msgid "id"
-msgstr "id"
-
-#. module: deltatech_import_lines_account
-#. odoo-python
-#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
-msgid "journal"
-msgstr "jurnal"
-
-#. module: deltatech_import_lines_account
-#. odoo-python
-#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
 msgid "journal %s is not a bank or cash journal"
 msgstr "jurnalul %s nu este un jurnal de bancă sau de numerar"
 
@@ -790,6 +786,22 @@ msgstr "lăsați gol pentru a actualiza maparea selectată"
 #: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
 msgid "no %s journal for this document"
 msgstr "niciun jurnal %s pentru acest document"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid ""
+"off-balance accounts (%s) cannot be mixed with balance sheet accounts in one "
+"entry"
+msgstr ""
+"conturile în afara bilanțului (%s) nu pot fi amestecate cu conturi de bilanț "
+"în aceeași notă"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "off-balance accounts (%s) cannot be used on an invoice"
+msgstr "conturile în afara bilanțului (%s) nu pot fi folosite pe o factură"
 
 #. module: deltatech_import_lines_account
 #. odoo-python
@@ -875,7 +887,9 @@ msgstr "lipsește data"
 msgid ""
 "the debit and credit balances differ by %(difference)s; set a counterpart "
 "account"
-msgstr "soldurile debitoare și creditoare diferă cu %(difference)s; setați un cont de contrapartidă"
+msgstr ""
+"soldurile debitoare și creditoare diferă cu %(difference)s; setați un cont "
+"de contrapartidă"
 
 #. module: deltatech_import_lines_account
 #. odoo-python

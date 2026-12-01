@@ -70,12 +70,12 @@
                             default_order="status desc, row_number"
                         >
                             <field name="row_number" />
-                            <field name="doc_key" />
+                            <field name="doc_key" width="170px" />
                             <field name="account_ref" />
                             <field name="partner_ref" />
                             <field name="label" />
                             <field name="amount" />
-                            <field name="status" />
+                            <field name="status" width="130px" />
                             <field name="column" />
                             <field name="message" />
                         </list>

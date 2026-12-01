@@ -351,3 +351,81 @@ class TestImportLinesAccount(AccountTestInvoicingCommon):
         wizard2 = self._wizard("entry", rows, has_header=False, mapping_id=mapping.id, date=date(2026, 1, 31))
         self.assertEqual(wizard2.column_ids.mapped("target"), ["ref", "account", "debit", "credit"])
         self.assertEqual(len(self._import(wizard2)), 1)
+
+    def test_short_account_code_and_off_balance(self):
+        """Short codes of the previous program match the padded code; off-balance accounts are not mixed."""
+        rows = [
+            ["Number", "Date", "Account", "Debit", "Credit"],
+            ["NC-1", "2026-01-31", "9641", 100, None],
+            ["NC-1", "2026-01-31", "9421", None, 100],
+        ]
+        move = self._import(self._wizard("entry", rows))
+        self.assertEqual(move.line_ids.account_id, self.acc_expense | self.acc_payroll)
+
+        self.acc_891.account_type = "off_balance"
+        rows = [["Account", "Debit", "Credit"], ["951210", 100, None]]
+        wizard = self._wizard("opening", rows, date=date(2025, 12, 31), counterpart_account_id=self.acc_891.id)
+        wizard.action_preview()
+        self.assertEqual(wizard.row_ids.status, "error")
+        self.assertIn("off-balance", wizard.row_ids.message)
+        # a balanced opening balance has no counterpart line: the off-balance counterpart is not used
+        rows = [["Account", "Debit", "Credit"], ["951210", 100, None], ["910120", None, 100]]
+        wizard = self._wizard("opening", rows, date=date(2025, 12, 31), counterpart_account_id=self.acc_891.id)
+        wizard.action_preview()
+        self.assertEqual(wizard.error_count, 0)
+        rows = [["Number", "Partner", "Account", "Unit Price"], ["F-9", "RO1234567", "989100", 100]]
+        wizard = self._wizard("invoice", rows, journal_id=False)
+        wizard.action_preview()
+        self.assertEqual((wizard.row_ids.status, wizard.row_ids.column), ("error", "Account"))
+
+    def test_tax_lock_date_only_for_taxed_invoices(self):
+        """CA3: the tax lock date refuses taxed invoices only; an untaxed open invoice is accepted."""
+        self.company_data["company"].tax_lock_date = date(2025, 12, 31)
+        rows = [
+            ["Number", "Invoice Date", "Partner", "Account", "Unit Price", "Taxes"],
+            ["F-1", "2025-11-15", "RO1234567", "970400", 100, None],
+        ]
+        wizard = self._wizard("invoice", rows, journal_id=False)
+        wizard.action_preview()
+        self.assertEqual(wizard.error_count, 0)
+        rows[1][5] = self.tax_sale.name
+        wizard = self._wizard("invoice", rows, journal_id=False)
+        wizard.action_preview()
+        self.assertEqual(wizard.row_ids.column, "Invoice Date")
+
+    def test_tax_name_shared_by_sale_and_purchase(self):
+        """A tax name used by a sale and a purchase tax is decided by the side of the entry line."""
+        sale_twin = self.tax_purchase.copy({"name": "21% shared", "type_tax_use": "sale"})
+        self.tax_purchase.name = "21% shared"
+        rows = [
+            ["Number", "Date", "Account", "Debit", "Credit", "Taxes"],
+            ["NA-2", "2026-02-10", "964100", 100, None, "21% shared"],
+            ["NA-2", "2026-02-10", "970400", None, 100, "21% shared"],
+        ]
+        move = self._import(self._wizard("entry", rows))
+        self.assertEqual(move.line_ids.filtered(lambda line: line.debit).tax_ids, self.tax_purchase)
+        self.assertEqual(move.line_ids.filtered(lambda line: line.credit).tax_ids, sale_twin)
+
+    def test_tax_type_from_vat_line_on_reversal(self):
+        """A reversed sale (base and VAT on the debit side) keeps the sale tax and its refund grids."""
+        acc_vat_out = self.env["account.account"].create(
+            {"code": "944270", "name": "VAT collected", "account_type": "liability_current"}
+        )
+        sale_twin = self.tax_purchase.copy({"name": "21% twin", "type_tax_use": "sale"})
+        (sale_twin.invoice_repartition_line_ids | sale_twin.refund_repartition_line_ids).filtered(
+            lambda r: r.repartition_type == "tax"
+        ).account_id = acc_vat_out
+        self.tax_purchase.name = "21% twin"
+        rows = [
+            ["Number", "Date", "Account", "Partner", "Debit", "Credit", "Taxes"],
+            ["ST-1", "2026-02-10", "970400", "RO1234567", 100, None, "21% twin"],
+            ["ST-1", "2026-02-10", "944270", "RO1234567", 21, None, "21% twin"],
+            ["ST-1", "2026-02-10", "941110", "RO1234567", None, 121, None],
+        ]
+        move = self._import(self._wizard("entry", rows))
+        base = move.line_ids.filtered(lambda line: line.account_id == self.acc_revenue)
+        vat = move.line_ids.filtered(lambda line: line.account_id == acc_vat_out)
+        self.assertEqual(base.tax_ids, sale_twin)
+        self.assertEqual(base.tax_tag_ids, self.tag_base_refund)
+        self.assertEqual(vat.tax_line_id, sale_twin)
+        self.assertEqual(vat.tax_repartition_line_id.document_type, "refund")

@@ -104,7 +104,7 @@ mappings are managed by the accounting administrator (`account.group_account_man
 | Post | Option, on by default | Migration data is final; draft is available for checking. |
 | Source file | Attached to every created document | Audit trail. |
 | Opening counterpart | Any account chosen in the wizard; the documentation recommends 891 *Bilanț de deschidere* (OMFP 1802/2014, group 89), never 121 or 473 | Advice of the accounting expert (Pacioli): 891 is settled once all the opening batches are imported. |
-| Partner on opening receivables/payables | Required on receivable and payable accounts | Partner ledgers, ageing and reconciliation need it (OMFP pct. 310). |
+| Partner on opening receivables/payables | Required on receivable and payable accounts | Partner ledgers, ageing and reconciliation need it (OMFP 1802/2014 pct. 329 alin. (1)). |
 | D394 | VAT lines of journal entries reach the tax grids (D300) only; documents that must be in D394 are imported as invoices | D394 is built from invoices, not from journal entries. |
 | Open invoices at go-live | The documentation recommends the remaining amount on one line on 891, without taxes; the payment columns stay available | Avoids doubling the revenue/VAT already in the opening balance and in declared periods. |
 | Opening balance | One entry at the chosen date in the chosen journal; debit and credit balance columns netted per row | As the trial balance gives final balances. |
