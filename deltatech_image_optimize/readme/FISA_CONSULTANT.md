@@ -142,6 +142,12 @@ arată **înainte** și **după**. În captură, două produse cu câte o imagin
    Coloana *Warning* e goală pe rândurile bifate.
 3. **Treceți mai departe** — debifați rândurile la care rezultatul nu e bun și apăsați **Apply**.
    Doar rândurile bifate se scriu.
+4. **Imagine schimbată după previzualizare** — dacă între previzualizare și **Apply** poza unui produs
+   a fost înlocuită (de exemplu de altcineva, din formularul produsului), asistentul nu o suprascrie cu
+   rezultatul calculat pe poza veche: omite rândul, poza nouă rămâne, starea *Background Removal* nu
+   devine *Removed*, iar notificarea listează produsele omise („N images were changed after the preview
+   and were skipped: …"). Rulați din nou acțiunea sau apăsați **Refresh Preview** pentru a vedea
+   rezultatul pe poza curentă, apoi **Apply**.
 
 *Method* este metoda aleasă. Cu *Automatic*, asistentul alege pe fiecare imagine: după culoare când
 marginea imaginii are o singură culoare, cu modelul AI altfel. Fotografia cu pâlnie (fundal alb) se
@@ -306,6 +312,9 @@ greșite, decizia de a șterge duplicatele, activarea recomprimării pe producț
 - [ ] Pe o fotografie pe fundal alb cu un accesoriu alături, rezultatul păstrează accesoriul întreg.
 - [ ] Zonele albe din interiorul produsului (eticheta) rămân opace în coloana *After*.
 - [ ] Rândul debifat nu se scrie: imaginea produsului rămâne cea veche după **Apply**.
+- [ ] Dacă poza produsului e înlocuită după deschiderea previzualizării, **Apply** o lasă neschimbată,
+      starea *Background Removal* nu devine *Removed* și notificarea numește produsul omis; după
+      **Refresh Preview** + **Apply**, decuparea se aplică pe poza nouă.
 - [ ] După **Apply**, imaginea e transparentă, iar filtrul personalizat *Background Removal* =
       *Removed* găsește produsul.
 - [ ] Cu metoda *AI model*, un produs la care modelul a pierdut accesoriul apare cu avertisment și
@@ -343,6 +352,7 @@ e marcată *Failed* și mesajul ajunge doar în jurnalul serverului.
 | *The AI model left out about N% of the product …* | rândul din asistent (debifat) | modelul AI a pierdut accesorii sau părți subțiri | verificați imaginea; de regulă *Automatic* o decupează corect |
 | *No product was found in the image.* | rândul din asistent | imaginea nu are un obiect distinct de fundal | imaginea rămâne neschimbată; verificați fotografia |
 | *The background is not a single color; framing needs a plain background.* | rândul din asistent | *Frame only* pe o fotografie cu fundal real | folosiți *Automatic* sau *AI model*; încadrarea cere fundal de o singură culoare |
+| *N images were changed after the preview and were skipped: … Run the action again to preview the current image.* | notificare, după **Apply** | poza produsului a fost înlocuită între previzualizare și **Apply**, iar rezultatul calculat nu mai corespunde | rulați din nou acțiunea sau apăsați **Refresh Preview**, apoi **Apply** |
 | *This product has no picture.* | fereastră, în editorul de website | produsul (sau varianta) nu are poză | adăugați poza pe produs |
 | *The product of this picture no longer exists.* | fereastră, în editorul de website | produsul a fost șters între timp | reîncărcați pagina |
 | *Background removal with the AI model needs the Python library rembg.* | fereastră, la pornirea acțiunii | `bg_method` = `rembg` în parametri, fără bibliotecă | instalați `rembg[cpu]` sau puneți `bg_method` = `auto` |
