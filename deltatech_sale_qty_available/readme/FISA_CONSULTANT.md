@@ -18,7 +18,7 @@ prognoza de stoc a produsului.
 
 ## 2. Bază legală și context
 
-Modulul nu are bază legală proprie și nu postează nimic în contabilitate; este doar o ajutor de
+Modulul nu are bază legală proprie și nu postează nimic în contabilitate; este doar un ajutor de
 vizualizare și filtrare a comenzilor, peste stocul din Odoo.
 
 ## 3. Utilizatori și roluri
