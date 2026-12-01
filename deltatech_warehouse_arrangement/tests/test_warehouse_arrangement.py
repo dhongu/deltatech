@@ -6,7 +6,7 @@ from unittest import mock
 
 from psycopg2 import IntegrityError
 
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
 
@@ -289,3 +289,46 @@ class TestWarehouseArrangement(TransactionCase):
         self.assertFalse(wizard.rack_id)
         wizard.do_change()
         self.assertEqual(lot_b.loc_rack_id, self.rack)
+
+    def test_rack_duplicate_barcode_rejected(self):
+        with self.assertRaisesRegex(ValidationError, "already used"):
+            self.env["warehouse.location.rack"].create(
+                {"name": "R3", "section_id": self.section.id, "barcode": "RACK-TEST-001"}
+            )
+        with self.assertRaisesRegex(ValidationError, "already used"):
+            self.rack2.barcode = "RACK-TEST-001"
+
+    def test_wizard_duplicate_rack_barcode(self):
+        self.env["stock.lot"].create({"name": "LOT-WIZ-DUPRACK", "product_id": self.product.id})
+        # legacy duplicate that predates the constraint
+        self.env.cr.execute(
+            "UPDATE warehouse_location_rack SET barcode = %s WHERE id = %s", ("RACK-TEST-001", self.rack2.id)
+        )
+        self.env.invalidate_all()
+        wizard = self.env["lot.change.location"].create({})
+        wizard.on_barcode_scanned("LOT-WIZ-DUPRACK")
+        with self.assertRaisesRegex(UserError, "Several locations"):
+            wizard.on_barcode_scanned("RACK-TEST-001")
+        self.assertFalse(wizard.rack_id)
+
+    def test_quant_storehouse_follows_lot(self):
+        stock2 = self.env["stock.location"].create(
+            {"name": "SH2 stock", "location_id": self.stock_location.location_id.id, "usage": "internal"}
+        )
+        storehouse2 = self.env["warehouse.location.storehouse"].create({"name": "SH2", "location_id": stock2.id})
+        zone2 = self.env["warehouse.location.zone"].create({"name": "Z2", "storehouse_id": storehouse2.id})
+        shelf2 = self.env["warehouse.location.shelf"].create({"name": "SF2", "zone_id": zone2.id})
+        section2 = self.env["warehouse.location.section"].create({"name": "SC2", "shelf_id": shelf2.id})
+        rack_other = self.env["warehouse.location.rack"].create(
+            {"name": "R9", "section_id": section2.id, "barcode": "RACK-OTHER-SH"}
+        )
+        lot = self.env["stock.lot"].create({"name": "LOT-QUANT-SH", "product_id": self.product.id})
+        self._move(self.product, lot, 5, self.supplier_location, self.stock_location)
+        quant = lot.quant_ids.filtered(lambda q: q.location_id == self.stock_location)
+        self.assertEqual(quant.loc_storehouse_id, self.storehouse)
+        wizard = self.env["lot.change.location"].create({})
+        wizard.on_barcode_scanned("LOT-QUANT-SH")
+        wizard.on_barcode_scanned("RACK-OTHER-SH")
+        wizard.do_change()
+        self.assertEqual(quant.loc_storehouse_id, storehouse2)
+        self.assertEqual(quant.loc_rack_id, rack_other)

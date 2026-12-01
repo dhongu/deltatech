@@ -31,6 +31,12 @@ class LotChangeLocation(models.TransientModel):
             if self.lot_scanned:
                 # search for location
                 rack_id = self.env["warehouse.location.rack"].search([("barcode", "=", barcode)])
+                if len(rack_id) > 1:
+                    raise UserError(
+                        self.env._(
+                            "Several locations with barcode %(barcode)s were found, fix the duplicate", barcode=barcode
+                        )
+                    )
                 if not rack_id:
                     raise UserError(self.env._("Location %(barcode)s not found", barcode=barcode))
                 else:
