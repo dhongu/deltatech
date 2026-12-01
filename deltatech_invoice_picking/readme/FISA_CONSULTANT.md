@@ -149,8 +149,9 @@ transferurilor interne coloana nu apare).
 
 Se creează factura furnizorului, în ciornă, cu cantitățile recepționate (5 birouri). Numărul facturii
 furnizorului se copiază pe comanda de achiziție, ca **Referință furnizor**, și apare pe butonul
-**Achiziții** al facturii (**P00101 (BM-2026-0457)**). **Referință factură** nu se completează singură
-în Odoo 19: introduceți-o, împreună cu **Data facturii**, înainte de **Confirmă**. O recepție deja
+**Achiziții** al facturii (**P00101 (BM-2026-0457)**). **Referință factură** se completează singură
+cu **Nr. factură furnizor** al recepțiilor facturate (mai multe numere se separă prin virgulă); dacă
+recepțiile nu au număr, rămâne goală și o introduceți de mână. Completați **Data facturii** înainte de **Confirmă**. O recepție deja
 facturată integral nu se mai poate factura a doua oară: Odoo refuză cu mesaj și nu creează o factură
 goală.
 
@@ -236,10 +237,10 @@ iar contul fiecărei linii vine din configurarea produsului și a categoriei.
 
 **Ce e automat:** cantitățile de pe factură din transferurile alese (convertite în unitatea liniei de
 comandă), legătura transfer → factură, starea **De facturat** după facturare, anulare, ștergere sau
-readucere în ciornă, numărul facturii furnizorului copiat pe comandă.
+readucere în ciornă, numărul facturii furnizorului copiat pe comandă și pe factură, ca **Referință factură**.
 
 **Ce rămâne manual:** alegerea transferurilor de facturat, completarea **Nr. factură furnizor**, a
-câmpurilor **Referință factură** și **Data facturii** pe factura furnizorului, validarea facturii, corecțiile pe factură (care nu se mai propagă pe transfer).
+**Datei facturii** pe factura furnizorului (și a **Referinței factură**, doar când recepțiile n-au număr), validarea facturii, corecțiile pe factură (care nu se mai propagă pe transfer).
 
 ## 8. Verificări pentru consultant
 
@@ -251,6 +252,8 @@ câmpurilor **Referință factură** și **Data facturii** pe factura furnizorul
 - [ ] O livrare facturată doar în parte rămâne **De facturat**, cu legătura către factură.
 - [ ] Pe o recepție fără **Nr. factură furnizor**, **Factură** se oprește cu mesaj; cu numărul completat,
   comanda de achiziție are **Referință furnizor** egală cu el (butonul **Achiziții** al facturii).
+- [ ] Pe factura furnizorului creată din recepție, **Referință factură** este completată cu **Nr. factură
+  furnizor** al recepției (la mai multe recepții, numerele separate prin virgulă).
 - [ ] A doua încercare de facturare a aceleiași recepții e refuzată cu „Recepțiile selectate sunt deja
   facturate".
 - [ ] Lotul efectuat se facturează cu **Facturează**; un lot cu o livrare facturată parțial nu apare ca
@@ -316,7 +319,8 @@ Regenerare:
 - Starea **De facturat** a unui transfer facturat parțial ține cont de toate facturile și facturile
   storno ale liniilor de comandă; cantitatea încă nefacturată se atribuie celor mai recente transferuri.
 - Pe facturile furnizorilor, numărul facturii furnizorului se completează pe recepție și ajunge pe
-  comanda de achiziție; pe factură, **Referință factură** se completează încă de mână (issue dhongu/deltatech#3916).
+  comanda de achiziție, iar pe factură, ca **Referință factură** (mai multe numere, separate prin virgulă);
+  dacă recepțiile nu au număr, **Referință factură** rămâne de completat de mână.
 
 ---
 
