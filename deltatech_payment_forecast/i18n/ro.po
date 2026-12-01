@@ -89,7 +89,7 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__incoming
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Incoming"
+msgid "Vendor payments"
 msgstr "Plăți furnizori"
 
 #. module: deltatech_payment_forecast
@@ -152,12 +152,8 @@ msgstr "Tip mișcare financiară"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__outgoing
-msgid "Outgoing"
-msgstr "Încasări clienți"
-
-#. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Outgoinig"
+msgid "Customer receipts"
 msgstr "Încasări clienți"
 
 #. module: deltatech_payment_forecast

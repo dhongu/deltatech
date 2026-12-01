@@ -17,13 +17,14 @@ history counts in full. A new manual run replaces the previous *Custom* lines of
 
 1. Open **Invoicing > Reporting > Payment forecast > Payment forecast report**.
 2. Group by **Days**: *Custom* is the manual run, the other groups are scheduled runs. Each row is
-   an open invoice with its date, due date, amount and open amount, in company currency; vendor
-   bills and customer credit notes are negative.
+   an open invoice with its **Move Type** (*Customer receipts* or *Vendor payments*), date, due
+   date, amount, open amount and **Payment amount**, in company currency; vendor bills and customer
+   credit notes are negative. The lines are read-only: they are created by the forecast run.
 
 ![Payment Forecast Report grouped by Days, with the Custom group open and one line per open invoice](static/description/en/02_raport_lista.png)
 
-3. Open a line to see the **Move Type** (*Outgoing* for customer invoices, *Incoming* for vendor
-   bills) and the **Payment amount** next to the **Invoice amount residual**. Below, the customer
+3. Open a line, shown by its invoice number, to see the **Payment amount** next to the **Invoice
+   amount residual**. Below, the customer
    usually pays in 75 days, so nothing is expected by the end date.
 
 ![Forecast line of a slow-paying customer: Invoice amount residual 9,680.00 and Payment amount 0.00](static/description/en/03_detaliu_linie.png)
