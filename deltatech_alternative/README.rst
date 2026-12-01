@@ -16,11 +16,14 @@ Alternative Product Codes
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_alternative
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_alternative/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-32%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_alternative
     :alt: 32 automated tests · 89% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Manage multiple alternative codes per product and find any item by any
 of its codes. This module is useful when the same product is known under
@@ -34,11 +37,12 @@ it regardless of which code they have at hand.
   record any number of extra codes, reorder them, and optionally hide
   individual codes from the combined display.
 - Exposes a computed **Alternative Code** field (visible in the product
-  list and on documents) that concatenates all visible codes for quick
-  reference.
+  list and on order and transfer lines) that concatenates all visible
+  codes for quick reference.
 - Extends product search so that typing an alternative code returns the
   matching product, on both product templates and their variants. The
-  search is opt-in and tunable from Settings.
+  search is opt-in and tunable (result limit, minimum length) from the
+  Inventory settings.
 - Surfaces the alternative code column on **Sales Order**, **Purchase
   Order**, and **Stock Move** lines, keeping the code visible throughout
   the order-to-delivery flow.
@@ -48,8 +52,8 @@ it regardless of which code they have at hand.
   one line and separated by ``;`` or ``,`` into one alternative record
   per code, without creating codes the product already has. Spaces are
   kept as part of the code (OEM numbers such as ``366 200 05 01``).
-  Activate it in **Settings > Technical > Scheduled Actions** when
-  needed.
+  Activate it in **Settings > Technical > Automation > Scheduled
+  Actions** when needed.
 
 **Table of contents**
 
@@ -62,41 +66,56 @@ Configuration
 Alternative Search Settings
 ---------------------------
 
-Navigate to **Settings > Inventory** (the setting is injected after the
-*Units of Measure* section) to configure the alternative-code search
-behaviour:
+Navigate to **Inventory > Configuration > Settings**, section
+**Products** (the settings are added after *Units of Measure &
+Packagings*), to configure the alternative-code search and the product
+selection list:
 
-+-------------------+-----------------------------+----------+-------------------+
-| Setting           | System Parameter            | Default  | Effect            |
-+===================+=============================+==========+===================+
-| **Alternative     | ``alternative.search_name`` | disabled | When enabled,     |
-| Search**          |                             |          | product           |
-| (checkbox)        |                             |          | name-search       |
-|                   |                             |          | queries also scan |
-|                   |                             |          | alternative       |
-|                   |                             |          | codes.            |
-+-------------------+-----------------------------+----------+-------------------+
-| **Alternative     | ``alternative.limit``       | 10       | Maximum number of |
-| Limit**           |                             |          | extra results     |
-|                   |                             |          | returned from the |
-|                   |                             |          | alternative-code  |
-|                   |                             |          | search.           |
-+-------------------+-----------------------------+----------+-------------------+
-| **Minimum         | ``alternative.length_min``  | 3        | Minimum number of |
-| Length**          |                             |          | characters the    |
-|                   |                             |          | user must type    |
-|                   |                             |          | before the        |
-|                   |                             |          | alternative       |
-|                   |                             |          | search is         |
-|                   |                             |          | triggered.        |
-+-------------------+-----------------------------+----------+-------------------+
-
-\| **Code Before Name** \| ``alternative.dropdown_code_first`` \|
-disabled \| The product selection list shows ``[code] name`` instead of
-the name with the code muted on the right. \| \| **Show Stock in
-Dropdown** \| ``alternative.dropdown_show_qty`` \| disabled \| The
-product selection list shows, muted on the right, the quantity on hand
-of storable products. \|
++-------------------+-------------------------------------+----------+-------------------+
+| Setting           | System Parameter                    | Default  | Effect            |
++===================+=====================================+==========+===================+
+| **Alternative     | ``alternative.search_name``         | disabled | When enabled,     |
+| Search**          |                                     |          | product           |
+| (checkbox)        |                                     |          | name-search       |
+|                   |                                     |          | queries also scan |
+|                   |                                     |          | alternative       |
+|                   |                                     |          | codes.            |
++-------------------+-------------------------------------+----------+-------------------+
+| **Alternative     | ``alternative.limit``               | 10       | Maximum number of |
+| Limit** (shown    |                                     |          | products added to |
+| when *Alternative |                                     |          | a selection list  |
+| Search* is        |                                     |          | by alternative    |
+| ticked)           |                                     |          | code; 0 means no  |
+|                   |                                     |          | limit.            |
++-------------------+-------------------------------------+----------+-------------------+
+| **Minimum         | ``alternative.length_min``          | 3        | Minimum number of |
+| Length** (shown   |                                     |          | characters typed  |
+| when *Alternative |                                     |          | before the        |
+| Search* is        |                                     |          | alternative codes |
+| ticked)           |                                     |          | are searched. A   |
+|                   |                                     |          | shorter text      |
+|                   |                                     |          | cannot use the    |
+|                   |                                     |          | trigram index and |
+|                   |                                     |          | would scan the    |
+|                   |                                     |          | whole table.      |
++-------------------+-------------------------------------+----------+-------------------+
+| **Code Before     | ``alternative.dropdown_code_first`` | disabled | The product       |
+| Name**            |                                     |          | selection list    |
+|                   |                                     |          | shows             |
+|                   |                                     |          | ``[code] name``   |
+|                   |                                     |          | instead of the    |
+|                   |                                     |          | name with the     |
+|                   |                                     |          | code muted on the |
+|                   |                                     |          | right.            |
++-------------------+-------------------------------------+----------+-------------------+
+| **Show Stock in   | ``alternative.dropdown_show_qty``   | disabled | The product       |
+| Dropdown**        |                                     |          | selection list    |
+|                   |                                     |          | shows, muted on   |
+|                   |                                     |          | the right, the    |
+|                   |                                     |          | quantity on hand  |
+|                   |                                     |          | of storable       |
+|                   |                                     |          | products.         |
++-------------------+-------------------------------------+----------+-------------------+
 
 These values are stored as ``ir.config_parameter`` system parameters and
 can also be set directly via **Settings > Technical > Parameters >
@@ -207,52 +226,142 @@ module). Rename it instead of building a new one:
 Usage
 =====
 
+Search and Display Options
+--------------------------
+
+1. Go to **Inventory > Configuration > Settings** and scroll to the
+   **Products** section.
+2. Tick **Alternative Search** so that typing an alternative code in a
+   product field finds the product. Below it, **Alternative Limit** caps
+   the products added by alternative code (0 = no cap) and **Minimum
+   Length** is the number of characters from which the alternative codes
+   are searched.
+3. Optionally tick **Code Before Name** (the product selection list
+   shows ``[code] name``) and **Show Stock in Dropdown** (the list shows
+   the quantity on hand of storable products).
+4. Click **Save**.
+
+|Inventory settings, Products section: Alternative Search ticked with
+Alternative Limit 10 and Minimum Length 3, Code Before Name and Show
+Stock in Dropdown ticked, all highlighted|
+
 Adding Alternative Codes to a Product
 -------------------------------------
 
 1. Open **Inventory > Products > Products** (or **Sales > Products >
-   Products**).
-2. Select or create the product you want to enrich.
-3. Go to the **Alternative** tab on the product form.
-4. Click **Add a line** and enter the alternative code in the **Code**
-   column.
-5. Repeat for every additional code. Use the drag handle to reorder
-   them.
-6. Tick **Hide** on any code you do not want included in the combined
-   **Alternative Code** display field.
-7. Save. The **Alternative Code** field (visible in the General
-   Information section and in the product list) is automatically
-   updated.
+   Products**) and select the product.
+2. Go to the **Alternative** tab and click **Add a line**. Enter one
+   code per line in the **Code** column.
+3. Drag the handle to reorder the codes.
+4. Tick **Hide** on a code you do not want displayed (for example an old
+   code). A hidden code is still searchable.
+5. Save.
+
+|Product form, Alternative tab: four codes, the last one hidden|
+
+On the **General Information** tab, **Alternative Code** shows the
+visible codes joined with ``;``. **Used For** is a free text field, for
+example the compatible machines.
+
+|Product form, General Information tab: Alternative Code and Used For
+highlighted|
 
 Searching by Alternative Code
 -----------------------------
 
-Once **Alternative Search** is enabled in Settings:
+In the product list, the **Alternative Code** column shows the codes of
+each product. Type a code in the search bar and choose **Search
+Alternatives for: …**. The search bar also searches **Used For** and
+**Vendor Code** (the vendor's product code).
 
-1. Open any product selection field — on a Sales Order line, Purchase
-   Order line, Stock Move, or the product list itself.
-2. Type part of an alternative code (at least the number of characters
-   set in **Minimum Length**).
-3. The matching product appears in the dropdown alongside any products
-   whose name matches the same text.
+|Product list with the Alternative Code column and the search options
+for W 712|
 
-Alternative Code on Sales and Purchase Orders
----------------------------------------------
+With **Alternative Search** enabled, type an alternative code in the
+product field of a sales order, a purchase order, a transfer or any
+other product field: the product with that code is proposed together
+with the products found by name and internal reference. The field's own
+restrictions still apply (for example, a product that cannot be sold is
+not proposed on a sales order).
 
-The **Alternative Code** column is available (optional, hidden by
-default) on Sales Order and Purchase Order lines. To show it:
+|Request for quotation: OC 90 typed on a new line finds [FU-1001] Filtru
+ulei motor, with its stock|
 
-1. Open a Sales Order (**Sales > Orders > Orders**) or Purchase Order
-   (**Purchase > Orders > Purchase Orders**).
-2. In the order lines list, click the optional-columns button (the
-   settings icon on the right of the column headers).
-3. Tick **Alternative Code** to display the column.
+Alternative Code on Orders and Transfers
+----------------------------------------
 
-The column is read-only and reflects the concatenated visible codes of
-the selected product.
+The **Alternative Code** column is available, hidden by default, on
+sales order lines, purchase order lines and transfer operations. To show
+it, click the optional columns button on the right of the column headers
+and tick **Alternative Code**. The column is read-only and shows the
+visible codes of the product.
+
+|Sales order with the Alternative Code column shown on the lines|
+
+|Receipt, Operations tab, with the Alternative Code column shown|
+
+Splitting Codes Entered on One Line
+-----------------------------------
+
+Codes imported on one line and separated by ``;`` or ``,`` (for example
+``GDB1330; 0 986 424 795, 8DB 355 019-311``) are split into one line per
+code by the scheduled action **Alternative: Split multi-code records**.
+It is inactive after installation.
+
+1. Activate the developer mode and go to **Settings > Technical >
+   Automation > Scheduled Actions**.
+2. Open **Alternative: Split multi-code records** and switch on
+   **Active**, or click **Run Manually** for a single run.
+
+|Scheduled action Alternative: Split multi-code records, with Active and
+Run Manually highlighted|
+
+The first code stays on the original line; the others become new lines
+with the same sequence and **Hide** flag. Spaces inside a code are kept,
+and a code the product already has is not created again.
+
+|Product Alternative tab after the split: three separate codes|
+
+.. |Inventory settings, Products section: Alternative Search ticked with Alternative Limit 10 and Minimum Length 3, Code Before Name and Show Stock in Dropdown ticked, all highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/01_setari_cautare_alternativa.png
+.. |Product form, Alternative tab: four codes, the last one hidden| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/02_produs_tab_alternative.png
+.. |Product form, General Information tab: Alternative Code and Used For highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/03_produs_cod_alternativ.png
+.. |Product list with the Alternative Code column and the search options for W 712| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/04_lista_produse_cautare_cod.png
+.. |Request for quotation: OC 90 typed on a new line finds [FU-1001] Filtru ulei motor, with its stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/05_comanda_achizitie_cautare_cod.png
+.. |Sales order with the Alternative Code column shown on the lines| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/06_comanda_vanzare_coloana_cod.png
+.. |Receipt, Operations tab, with the Alternative Code column shown| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/07_receptie_coloana_cod.png
+.. |Scheduled action Alternative: Split multi-code records, with Active and Run Manually highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/08_actiune_planificata_separare.png
+.. |Product Alternative tab after the split: three separate codes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_alternative/static/description/en/09_produs_coduri_separate.png
 
 Changelog
 =========
+
+20.0.2.3.0 (2026-12-01)
+-----------------------
+
+**Added**
+
+- *Alternative Limit* and *Minimum Length* now apply to the product
+  search; before, they were stored but never read. Below *Minimum
+  Length* characters (default 3) the alternative codes are not searched,
+  so a 1–2 character text no longer scans the whole code table.
+  *Alternative Limit* (default 10) caps the products added by
+  alternative code; 0 means no limit. Both fields now have labels in the
+  settings and are shown only when *Alternative Search* is ticked.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``) with screenshots
+  generated by ``tests/test_screenshots.py`` (RO for the sheet, EN for
+  the usage page, plus the demo GIF). The usage page is rewritten from
+  the sheet.
+
+**Fixed**
+
+- The settings are shown in **Inventory > Configuration > Settings**
+  (section *Products*). The view matched the *Units of Measure* setting
+  of the Purchase settings first, so they appeared under Purchase.
+- Field label *Minimum Length* (was *Mimim Length*); Romanian label of
+  *Alternative Limit*: *Limită rezultate*. Romanian translation
+  completed (help of *Alternative Search*, *Alternative Code:* label of
+  the mobile order line, name of the split scheduled action).
+- Configuration notes and description updated accordingly.
 
 20.0.2.2.1 (2026-10-22)
 -----------------------
