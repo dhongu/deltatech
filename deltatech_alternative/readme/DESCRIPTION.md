@@ -9,10 +9,10 @@ team needs to locate it regardless of which code they have at hand.
   of extra codes, reorder them, and optionally hide individual codes from the combined
   display.
 - Exposes a computed **Alternative Code** field (visible in the product list and on
-  documents) that concatenates all visible codes for quick reference.
+  order and transfer lines) that concatenates all visible codes for quick reference.
 - Extends product search so that typing an alternative code returns the matching product,
-  on both product templates and their variants. The search is opt-in, enabled from the
-  Purchase settings.
+  on both product templates and their variants. The search is opt-in and tunable (result
+  limit, minimum length) from the Inventory settings.
 - Surfaces the alternative code column on **Sales Order**, **Purchase Order**, and
   **Stock Move** lines, keeping the code visible throughout the order-to-delivery flow.
 - Adds a free-text **Used For** field on the product to note what the item can be used for,

@@ -40,7 +40,7 @@ Modulul nu implementează o obligație legală. Lucrează doar pe nomenclatorul 
 
 | Rol | Ce face | Drepturi recomandate la testare |
 |---|---|---|
-| Administrator | Activează opțiunile de căutare și de afișare | **Administrare: Setări** (meniul **Achiziții → Configurare → Setări**) |
+| Administrator | Activează opțiunile de căutare și de afișare | **Administrare: Setări** (meniul **Inventar → Configurare → Setări**) |
 | Responsabil nomenclator | Adaugă, ordonează și ascunde codurile alternative pe produs | **Inventar: Administrator** (dreptul de a modifica produsele și codurile lor) |
 | Agent de vânzări / achizitor / gestionar | Caută produsul după cod pe comenzi și transferuri; vede coloana **Cod alternativ** | **Vânzări: Utilizator**, **Achiziții: Utilizator**, **Inventar: Utilizator** |
 
@@ -71,7 +71,7 @@ Date minime pentru demo (cele din capturi), pe compania **Demo Piese Auto SRL**,
 1. Instalați modulul. Depinde de **Inventar**, **Vânzări** și **Achiziții**, care se instalează
    odată cu el.
 2. Activați limba română pentru utilizatori, ca etichetele modulului să apară în română.
-3. Activați opțiunile din **Achiziții → Configurare → Setări** (pasul 1 din flux).
+3. Activați opțiunile din **Inventar → Configurare → Setări** (pasul 1 din flux).
 4. Pentru baze cu sute de mii de coduri, citiți întâi secțiunea *Large Databases* din
    `readme/CONFIGURE.md` (indexul de căutare pe coduri, extensiile PostgreSQL `pg_trgm` și
    `unaccent`); e o sarcină pentru administratorul serverului, nu pentru operator.
@@ -80,13 +80,17 @@ Date minime pentru demo (cele din capturi), pe compania **Demo Piese Auto SRL**,
 
 ### Pasul 1 — Opțiunile de căutare și de afișare
 
-Deschideți **Achiziții → Configurare → Setări** și coborâți la secțiunea **Produse**. Modulul
+Deschideți **Inventar → Configurare → Setări** și coborâți la secțiunea **Produse**. Modulul
 adaugă acolo, după **Unități de măsură și ambalaje**, trei setări:
 
 1. **Căutare alternativă** — bifată, căutarea produsului după text caută și în codurile alternative.
-   Sub ea apar, fără etichetă, două valori numerice (implicit **10** și **3**): **Limită
-   alternativă** și **Lungime minimă**. În versiunea curentă nu influențează căutarea (vezi
-   *Limitări cunoscute*, secțiunea 11);
+   Cu opțiunea bifată apar dedesubt:
+   - **Limită rezultate** (implicit **10**) — câte produse se adaugă cel mult în lista
+     de alegere pe baza codurilor alternative, pe lângă cele găsite după nume și referință; **0**
+     înseamnă fără limită;
+   - **Lungime minimă** (implicit **3**) — de la câte caractere tastate se caută și în codurile
+     alternative. Un text mai scurt caută doar după nume și referință; pe bazele mari, un text de
+     1–2 caractere ar parcurge toate codurile;
 2. **Cod în fața numelui** — în lista de alegere a produsului (variantă), produsul apare ca
    `[cod] nume`, ca în versiunile Odoo mai vechi, în loc de numele urmat de cod scris estompat;
 3. **Stoc în lista de alegere** — în aceeași listă, la produsele stocabile, apare estompat cantitatea
@@ -95,7 +99,7 @@ adaugă acolo, după **Unități de măsură și ambalaje**, trei setări:
 Bifați opțiunile dorite și apăsați **Salvare**. Opțiunile 2 și 3 schimbă doar lista de alegere a
 produsului, nu și denumirea de pe documente, rapoarte și liste.
 
-![Setările Achiziții, secțiunea Produse: Căutare alternativă bifată, cu valorile 10 și 3 dedesubt, Cod în fața numelui și Stoc în lista de alegere bifate, evidențiate în ordine lângă Unități de măsură și ambalaje](../static/description/01_setari_cautare_alternativa.png)
+![Setările Inventar, secțiunea Produse: Căutare alternativă bifată, cu Limită rezultate 10 și Lungime minimă 3 dedesubt, Cod în fața numelui și Stoc în lista de alegere bifate, evidențiate în ordine sub Unități de măsură și ambalaje](../static/description/01_setari_cautare_alternativa.png)
 
 ### Pasul 2 — Codurile alternative ale produsului
 
@@ -161,7 +165,8 @@ altă companie sau din altă categorie decât cea permisă nu apare, chiar dacă
 Pe comanda de vânzare (**Vânzări → Comenzi → Comenzi**), coloana **Cod alternativ** e disponibilă pe
 linii, dar ascunsă implicit. O afișați din butonul coloanelor opționale (pictograma din dreapta
 capului de tabel), bifând **Cod alternativ**. Odoo ține minte alegerea în browserul utilizatorului.
-Coloana nu se poate modifica: arată codurile vizibile ale produsului.
+Coloana nu se poate modifica: arată codurile vizibile ale produsului (la plăcuțele de frână, codurile
+sunt deja separate de acțiunea planificată din pasul 8).
 
 Aceeași coloană opțională există pe liniile comenzii de achiziție.
 
@@ -213,8 +218,8 @@ văd în lista de produse (coloana **Cod alternativ**) și pe liniile comenzilor
 |---|---|
 | `product` | produsul, cu tabul **Alternative**, câmpurile **Cod alternativ** și **Utilizat la** |
 | `sale` | coloana opțională **Cod alternativ** pe liniile comenzii de vânzare; codurile apar și pe cardurile din catalogul de produse al comenzilor (**Catalog**) |
-| `purchase` | setările modulului (în **Achiziții → Configurare → Setări**) și coloana opțională **Cod alternativ** pe liniile comenzii de achiziție |
-| `stock` | coloana opțională **Cod alternativ** pe transferuri și pe operațiunile detaliate |
+| `purchase` | coloana opțională **Cod alternativ** pe liniile comenzii de achiziție |
+| `stock` | setările modulului (în **Inventar → Configurare → Setări**) și coloana opțională **Cod alternativ** pe transferuri și pe operațiunile detaliate |
 | `deltatech_alternative_website` | modul înrudit: căutarea după cod alternativ în magazinul online (are fișa lui) |
 
 Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
@@ -233,8 +238,13 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
 
 ## 8. Verificări pentru consultant
 
-- [ ] În **Achiziții → Configurare → Setări**, secțiunea **Produse**, apar **Căutare alternativă**,
-      **Cod în fața numelui** și **Stoc în lista de alegere**.
+- [ ] În **Inventar → Configurare → Setări**, secțiunea **Produse**, apar **Căutare alternativă**
+      (cu **Limită rezultate** și **Lungime minimă**), **Cod în fața numelui** și **Stoc
+      în lista de alegere**.
+- [ ] Cu **Lungime minimă** 3, tastarea a două caractere dintr-un cod alternativ nu găsește
+      produsul; trei caractere îl găsesc.
+- [ ] Cu **Limită rezultate** 1, un cod comun mai multor produse aduce în lista de
+      alegere un singur produs găsit după cod.
 - [ ] Pe produs, tabul **Alternative** permite adăugarea, ordonarea și ascunderea codurilor.
 - [ ] **Cod alternativ** arată codurile vizibile unite cu `; `, fără cele bifate **Ascuns**.
 - [ ] Cu **Căutare alternativă** activă, tastarea unui cod (inclusiv a unuia ascuns) în câmpul
@@ -258,7 +268,9 @@ Modulul nu are mesaje de eroare proprii. Situațiile frecvente sunt comportament
 
 | Situație | Cauză | Remediere |
 |---|---|---|
-| Produsul nu se găsește după codul alternativ pe comandă | **Căutare alternativă** e inactivă | Bifați opțiunea în **Achiziții → Configurare → Setări** |
+| Produsul nu se găsește după codul alternativ pe comandă | **Căutare alternativă** e inactivă | Bifați opțiunea în **Inventar → Configurare → Setări** |
+| Produsul nu se găsește după primele caractere ale codului | Textul tastat e mai scurt decât **Lungime minimă** | Tastați mai multe caractere sau micșorați **Lungime minimă** |
+| Nu apar toate produsele care au același cod | S-a atins **Limită rezultate** | Măriți limita sau puneți **0** (fără limită) |
 | Produsul nu se găsește după cod, deși opțiunea e activă | Câmpul limitează produsele (ex. **Poate fi vândut** nebifat, altă companie) | Verificați bifele **Poate fi vândut** / **Poate fi cumpărat** și compania produsului |
 | Codul scris în **Cod alternativ** nu se salvează | Produsul are două sau mai multe coduri, sau un cod ascuns | Modificați codurile din tabul **Alternative** |
 | Codurile scrise pe un singur rând nu se despart | Acțiunea planificată e inactivă (așa se instalează) | Activați-o sau rulați-o manual (pasul 8) |
@@ -274,7 +286,7 @@ de Apps.
 
 | # | Fișier | Conținut |
 |---|---|---|
-| 1 | `01_setari_cautare_alternativa.png` | Setările Achiziții, secțiunea Produse: **Căutare alternativă**, **Cod în fața numelui**, **Stoc în lista de alegere** |
+| 1 | `01_setari_cautare_alternativa.png` | Setările Inventar, secțiunea Produse: **Căutare alternativă** (cu **Limită rezultate** și **Lungime minimă**), **Cod în fața numelui**, **Stoc în lista de alegere** |
 | 2 | `02_produs_tab_alternative.png` | Tabul **Alternative** al produsului, cu un cod ascuns |
 | 3 | `03_produs_cod_alternativ.png` | Câmpurile **Cod alternativ** și **Utilizat la** pe produs |
 | 4 | `04_lista_produse_cautare_cod.png` | Lista de produse cu coloana **Cod alternativ** și căutarea după cod |
@@ -307,11 +319,6 @@ alternative **nu apar** pe documentele tipărite.
 
 ### Limitări cunoscute
 
-- **Limită alternativă** și **Lungime minimă** (cele două valori fără etichetă de sub **Căutare
-  alternativă**) se salvează, dar în versiunea curentă nu influențează căutarea: codurile
-  alternative se caută de la primul caracter, iar rezultatele se limitează doar la numărul de
-  rânduri al listei de alegere.
-- Setările modulului apar în **Achiziții → Setări**, nu în **Inventar → Setări**.
 - Opțiunile **Cod în fața numelui** și **Stoc în lista de alegere** se aplică doar câmpurilor care
   aleg o variantă de produs (comanda de achiziție, transferuri). Pe comanda de vânzare, unde se
   alege produsul (șablonul), lista de alegere rămâne cea standard; căutarea după cod funcționează
@@ -320,6 +327,8 @@ alternative **nu apar** pe documentele tipărite.
   disponibil (nerezervat).
 - Coloana **Cod alternativ** de pe documente arată codurile **actuale** ale produsului, nu pe cele de
   la data documentului.
+- Codurile alternative se caută doar dacă lista de alegere nu s-a umplut deja cu produse găsite
+  după nume și referință. Când un cod scurt aduce multe produse după nume, tastați codul mai exact.
 - Acțiunea planificată prelucrează cel mult 5.000 de linii la o rulare; restul se despart la rulările
   următoare.
 

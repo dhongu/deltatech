@@ -34,7 +34,7 @@ msgstr "Cod alternativ"
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_limit
 msgid "Alternative Limit"
-msgstr "Limită alternativă"
+msgstr "Limită rezultate"
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_search
@@ -157,7 +157,7 @@ msgstr "Ultima actualizare pe"
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_length_min
-msgid "Mimim Length"
+msgid "Minimum Length"
 msgstr "Lungime minimă"
 
 #. module: deltatech_alternative
