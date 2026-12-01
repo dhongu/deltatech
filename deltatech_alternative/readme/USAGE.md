@@ -1,36 +1,74 @@
+## Search and Display Options
+
+1. Go to **Purchase > Configuration > Settings** and scroll to the **Products** section.
+2. Tick **Alternative Search** so that typing an alternative code in a product field finds the
+   product.
+3. Optionally tick **Code Before Name** (the product selection list shows `[code] name`) and
+   **Show Stock in Dropdown** (the list shows the quantity on hand of storable products).
+4. Click **Save**.
+
+![Purchase settings, Products section: Alternative Search, Code Before Name and Show Stock in Dropdown ticked and highlighted](static/description/en/01_setari_cautare_alternativa.png)
+
 ## Adding Alternative Codes to a Product
 
-1. Open **Inventory > Products > Products** (or **Sales > Products > Products**).
-2. Select or create the product you want to enrich.
-3. Go to the **Alternative** tab on the product form.
-4. Click **Add a line** and enter the alternative code in the **Code** column.
-5. Repeat for every additional code. Use the drag handle to reorder them.
-6. Tick **Hide** on any code you do not want included in the combined **Alternative Code**
-   display field.
-7. Save. The **Alternative Code** field (visible in the General Information section and in
-   the product list) is automatically updated.
+1. Open **Inventory > Products > Products** (or **Sales > Products > Products**) and select the
+   product.
+2. Go to the **Alternative** tab and click **Add a line**. Enter one code per line in the
+   **Code** column.
+3. Drag the handle to reorder the codes.
+4. Tick **Hide** on a code you do not want displayed (for example an old code). A hidden code is
+   still searchable.
+5. Save.
+
+![Product form, Alternative tab: four codes, the last one hidden](static/description/en/02_produs_tab_alternative.png)
+
+On the **General Information** tab, **Alternative Code** shows the visible codes joined with `; `.
+**Used For** is a free text field, for example the compatible machines.
+
+![Product form, General Information tab: Alternative Code and Used For highlighted](static/description/en/03_produs_cod_alternativ.png)
 
 ## Searching by Alternative Code
 
-Once **Alternative Search** is enabled in Settings:
+In the product list, the **Alternative Code** column shows the codes of each product. Type a code
+in the search bar and choose **Search Alternatives for: …**. The search bar also searches **Used
+For** and **Vendor Code** (the vendor's product code).
 
-1. Open any product selection field — on a Sales Order line, Purchase Order line, Stock
-   Move, or the product list itself.
-2. Type part of an alternative code (at least the number of characters set in
-   **Minimum Length**).
-3. The matching product appears in the dropdown alongside any products whose name matches
-   the same text.
+![Product list with the Alternative Code column and the search options for W 712](static/description/en/04_lista_produse_cautare_cod.png)
 
-## Alternative Code on Sales and Purchase Orders
+With **Alternative Search** enabled, type an alternative code in the product field of a sales
+order, a purchase order, a transfer or any other product field: the product with that code is
+proposed together with the products found by name and internal reference. The field's own
+restrictions still apply (for example, a product that cannot be sold is not proposed on a sales
+order).
 
-The **Alternative Code** column is available (optional, hidden by default) on Sales Order
-and Purchase Order lines. To show it:
+![Request for quotation: OC 90 typed on a new line finds [FU-1001] Filtru ulei motor, with its stock](static/description/en/05_comanda_achizitie_cautare_cod.png)
 
-1. Open a Sales Order (**Sales > Orders > Orders**) or Purchase Order
-   (**Purchase > Orders > Purchase Orders**).
-2. In the order lines list, click the optional-columns button (the settings icon on the
-   right of the column headers).
-3. Tick **Alternative Code** to display the column.
+## Alternative Code on Orders and Transfers
 
-The column is read-only and reflects the concatenated visible codes of the selected
-product.
+The **Alternative Code** column is available, hidden by default, on sales order lines, purchase
+order lines and transfer operations. To show it, click the optional columns button on the right
+of the column headers and tick **Alternative Code**. The column is read-only and shows the visible
+codes of the product.
+
+![Sales order with the Alternative Code column shown on the lines](static/description/en/06_comanda_vanzare_coloana_cod.png)
+
+![Receipt, Operations tab, with the Alternative Code column shown](static/description/en/07_receptie_coloana_cod.png)
+
+## Splitting Codes Entered on One Line
+
+Codes imported on one line and separated by `;` or `,` (for example
+`GDB1330; 0 986 424 795, 8DB 355 019-311`) are split into one line per code by the scheduled
+action **Alternative: Split multi-code records**. It is inactive after installation.
+
+1. Activate the developer mode and go to **Settings > Technical > Automation > Scheduled
+   Actions**.
+2. Open **Alternative: Split multi-code records** and switch on **Active**, or click **Run
+   Manually** for a single run.
+
+![Scheduled action Alternative: Split multi-code records, with Active and Run Manually highlighted](static/description/en/08_actiune_planificata_separare.png)
+
+The first code stays on the original line; the others become new lines with the same sequence and
+**Hide** flag. Spaces inside a code are kept, and a code the product already has is not created
+again.
+
+![Product Alternative tab after the split: three separate codes](static/description/en/09_produs_coduri_separate.png)

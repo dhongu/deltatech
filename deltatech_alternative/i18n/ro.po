@@ -316,3 +316,21 @@ msgstr ""
 #: code:addons/deltatech_alternative/models/product.py:0
 msgid "Stock: %(qty)s %(uom)s"
 msgstr "Stoc: %(qty)s %(uom)s"
+
+#. module: deltatech_alternative
+#: model_terms:ir.ui.view,arch_db:deltatech_alternative.view_order_form
+msgid "Alternative Code:"
+msgstr "Cod alternativ:"
+
+#. module: deltatech_alternative
+#: model_terms:ir.ui.view,arch_db:deltatech_alternative.res_config_settings_view_form
+msgid ""
+"Enable searching for alternative products by searching in product name."
+msgstr ""
+"Permite găsirea produselor după codurile alternative, la căutarea după "
+"denumire."
+
+#. module: deltatech_alternative
+#: model:ir.actions.server,name:deltatech_alternative.ir_cron_split_alternative_codes_ir_actions_server
+msgid "Alternative: Split multi-code records"
+msgstr "Coduri alternative: separarea codurilor de pe un rând"
