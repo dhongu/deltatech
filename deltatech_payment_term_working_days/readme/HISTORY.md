@@ -1,3 +1,11 @@
+## 19.0.1.0.2 (2026-12-01)
+
+- Docs: consultant sheet (`readme/FISA_CONSULTANT.md`, in Romanian) with five
+  screenshots of the flow: public holidays, payment term, legal ceiling warning,
+  journal items of the invoice with the due dates and printed invoice. The same
+  screenshots in English for `readme/USAGE.md`, plus the demo GIF of the Apps
+  page. No code change.
+
 ## 19.0.1.0.1 (2026-10-12)
 
 - Docs: screenshots of the payment term form, of the legal ceiling warning and of
