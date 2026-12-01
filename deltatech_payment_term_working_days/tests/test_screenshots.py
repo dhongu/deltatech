@@ -83,7 +83,19 @@ SHOW_DUE_DATE = """(async () => {
         th.style.width = "150px";
         th.style.minWidth = "150px";
     });
+    // the numbered badge of a highlighted cell is not clipped by the cell
+    const style = document.createElement("style");
+    style.textContent = ".o_list_table td.o_data_cell { overflow: visible !important; }";
+    document.head.appendChild(style);
     await pause(300);
+})()"""
+
+# The numbered badge of a highlighted list cell sits over its top left corner: the cells of the
+# lists must not clip it.
+UNCLIP_CELLS = """(() => {
+    const style = document.createElement("style");
+    style.textContent = ".o_list_table td.o_data_cell { overflow: visible !important; }";
+    document.head.appendChild(style);
 })()"""
 
 # The browser of the screenshots runs in UTC: the public holidays (midnight in Bucharest) are shown
@@ -201,8 +213,10 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
                 "url": f"action={terms}&id={self.term.id}&model=account.payment.term&view_type=form",
                 "name": "02_termen_zile_lucratoare.png",
                 "wait": ".o_form_view",
+                "eval": UNCLIP_CELLS,
+                # the Count cells, not the rows: the badge of a row is cut at the left edge
                 "highlight": [
-                    "div[name='line_ids'] tr.o_data_row",
+                    "div[name='line_ids'] tr.o_data_row td[name='day_count']",
                     "div[name='postpone_to_working_day']",
                 ],
                 "settle": 2000,
@@ -225,7 +239,7 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
                 "click_tab": "Journal Items",
                 "eval": SHOW_DUE_DATE,
                 "eval_wait": 500,
-                "highlight": ["div[name='line_ids'] tr.o_data_row:nth-child(n+3)"],
+                "highlight": ["div[name='line_ids'] tr.o_data_row:nth-child(n+3) td[name='date_maturity']"],
                 "settle": 2500,
                 "full": True,
             },

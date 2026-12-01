@@ -63,7 +63,7 @@ pe liniile de creanță sau de datorie ale facturii:
 - `401` — Furnizori: la facturile de furnizor, la fel.
 
 Date minime pentru demo:
-- o companie cu program de lucru luni–vineri, cu fusul orar Europe/Bucharest;
+- o companie cu fusul orar Europe/Bucharest și program de lucru luni–vineri;
 - sărbătorile legale ale anului, introduse fără resursă (în exemplu: cele 16 zile din 2026);
 - un termen de plată cu o linie în zile lucrătoare și una în zile calendaristice, cu opțiunea de
   mutare bifată („Avans 50% în 3 zile lucrătoare, rest la 30 de zile”);
@@ -103,16 +103,16 @@ Rusaliile) au datele corecte și că nu au completată coloana **Resursă**.
 **Facturare → Configurare → Termene plată** (în Contabilitate: **Contabilitate → Configurare →
 Termene plată**), deschideți sau creați un termen.
 
-În lista **Termeni de scadență** (liniile în chenare portocalii), alegeți pe fiecare linie, în
-coloana **Numărare**:
+În lista **Termeni de scadență**, alegeți pe fiecare linie, în coloana **Numărare** (în chenare
+portocalii):
 - **Zile calendaristice** — comportamentul standard Odoo;
 - **Zile lucrătoare** — zilele de după data facturii (sau de după sfârșitul lunii) sar peste
   weekenduri și peste sărbătorile companiei.
 
 Coloana nu apare pe liniile cu scadență „în ziua X a lunii următoare”, unde ziua e fixă.
 
-Bifați **Mută pe următoarea zi lucrătoare** (bifa în chenar portocaliu) ca orice scadență care cade într-o zi nelucrătoare
-să treacă pe prima zi lucrătoare de după ea. Opțiunea se aplică tuturor liniilor, calendaristice
+Bifați **Mută pe următoarea zi lucrătoare** (bifa în chenar portocaliu) ca orice scadență care
+cade într-o zi nelucrătoare să treacă pe prima zi lucrătoare de după ea. Opțiunea se aplică tuturor liniilor, calendaristice
 și lucrătoare.
 
 ![Termenul Avans 50% în 3 zile lucrătoare, rest la 30 de zile: prima linie are Numărare Zile lucrătoare, a doua Zile calendaristice, opțiunea Mută pe următoarea zi lucrătoare e bifată, iar Previzualizare arată pentru exemplul din 9 aprilie ratele scadente la 16.04.2026 și 11.05.2026](../static/description/02_termen_zile_lucratoare.png)
@@ -129,8 +129,8 @@ postate își păstrează scadențele.
 ### Pasul 3 — Avertismentul de plafon legal
 
 Pe un termen cu o linie în zile lucrătoare care poate depăși 60 de zile calendaristice de la data
-facturii, formularul afișează un avertisment galben (evidențiat cu bulina 1). Estimarea socotește 5 zile lucrătoare
-drept o săptămână, plus o lună sau două pentru liniile numărate de la sfârșitul lunii.
+facturii, formularul afișează un avertisment galben (evidențiat cu bulina 1). Estimarea socotește
+5 zile lucrătoare drept o săptămână, plus o lună sau două pentru liniile numărate de la sfârșitul lunii.
 
 ![Termenul 45 de zile lucrătoare cu avertismentul galben din antet: o linie numărată în zile lucrătoare poate depăși 60 de zile calendaristice de la data facturii, plafonul legal uzual al termenelor de plată între profesioniști; Previzualizare dă scadența 17.06.2026 pentru exemplul din 9 aprilie](../static/description/03_avertisment_plafon_legal.png)
 
@@ -143,15 +143,17 @@ numărul de zile.
 
 **Facturare → Clienți → Facturi**, creați factura, alegeți **Termeni de plată** și **Data
 facturii**, apoi **Confirmă**. Pe tabul **Elemente jurnal**, afișați coloana **Data scadenței** din
-selectorul de coloane din dreapta listei (în captură titlul ei apare trunchiat, „Data scaden…”).
+selectorul de coloane din dreapta listei.
 
-Găsiți pe ecran liniile de **4111 Clienți**, câte una pe rată (`installment #1`, `installment #2`,
-în chenarele portocalii) și citiți coloana **Data scadenței**. Pentru factura din joi 09.04.2026:
+Găsiți pe ecran liniile de **4111 Clienți**, câte una pe rată (`installment #1`, `installment #2`),
+și citiți coloana **Data scadenței** (scadențele în chenare portocalii). Odoo afișează cu roșu
+scadențele depășite față de ziua curentă: în captură, făcută după aprilie 2026, ambele rate apar cu
+roșu, fără să fie o eroare. Pentru factura din joi 09.04.2026:
 - rata 1 (3 zile lucrătoare) sare peste Vinerea Mare, Paștele, A doua zi de Paști și weekend:
   **16 aprilie** (Odoo standard ar fi dat 12 aprilie, duminica de Paști);
 - rata 2 (30 de zile calendaristice) ar cădea sâmbătă 09.05.2026 și e mutată pe **luni 11 mai**.
 
-![Factura INV/2026/00001 din 9 aprilie, tabul Elemente jurnal: venitul pe 704000 Venituri din servicii prestate, TVA pe 442700, iar cele două linii 411100 Clienți de câte 605,00 lei, evidențiate, au în coloana Data scadenței 16 apr. și 11 mai](../static/description/04_factura_scadente.png)
+![Factura INV/2026/00001 din 9 aprilie, tabul Elemente jurnal: venitul pe 704000 Venituri din servicii prestate, TVA pe 442700, iar cele două linii 411100 Clienți de câte 605,00 lei au în coloana Data scadenței, evidențiate, 16 apr. și 11 mai](../static/description/04_factura_scadente.png)
 
 Verificați că suma ratelor egalează totalul facturii (2 × 605,00 = 1.210,00 lei) și că nicio
 scadență nu cade într-un weekend sau într-o sărbătoare din lista de la pasul 1. Etichetele
@@ -201,7 +203,8 @@ Data reducerii pentru plata anticipată și zilele de întârziere rămân în z
 
 ## 8. Verificări pentru consultant
 
-- [ ] Programul de lucru al companiei are zilele lucrătoare corecte și fusul orar Europe/Bucharest.
+- [ ] Programul de lucru al companiei are zilele lucrătoare corecte, iar compania are fusul orar
+      Europe/Bucharest (**Setări → Utilizatori & Companii → Companii** → compania → **Fus orar**).
 - [ ] Sărbătorile anului curent și ale anului următor sunt introduse, fără resursă, cu datele
       corecte pentru Paști și Rusalii.
 - [ ] Pe un termen cu o linie în **Zile lucrătoare**, **Previzualizare** pentru o dată de joi
@@ -222,7 +225,9 @@ Modulul nu ridică mesaje de eroare proprii. Situațiile frecvente sunt rezultat
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | Scadența cade într-o sărbătoare | sărbătoarea lipsește sau are completată o **Resursă**, alt program de lucru ori altă companie | introduceți sărbătoarea fără resursă, pentru compania facturii, fără program sau cu programul companiei |
-| Scadența cade pe o zi lucrătoare greșită în jurul sărbătorii | fusul orar al programului de lucru nu e Europe/Bucharest, iar sărbătoarea se întinde pe altă zi | setați fusul orar al programului de lucru și reintroduceți sărbătoarea de la 00:00 la 23:59 |
+| Scadența cade pe o zi lucrătoare greșită în jurul sărbătorii | fusul orar al companiei nu e Europe/Bucharest, iar sărbătoarea se întinde pe altă zi | setați **Fus orar** pe companie (**Setări → Utilizatori & Companii → Companii**) și reintroduceți sărbătoarea de la 00:00 la 23:59 |
+| O sărbătoare introdusă e ignorată | are **Se consideră ca** = **Program de lucru** (de ex. un training) | lăsați **Se consideră ca** = **Absență** pentru sărbătorile legale |
+| Scadențele nu mai sar peste weekend: toate zilele sunt lucrătoare | programul de lucru al companiei e flexibil, fără intervale pe zile | alegeți pentru companie un program cu intervale luni–vineri |
 | Scadențele din ianuarie nu sar peste 1–2 ianuarie | sărbătorile anului următor nu sunt introduse | adăugați sărbătorile anului următor înainte de facturile din decembrie |
 | Coloana **Numărare** lipsește pe o linie | linia are scadența „în ziua X a lunii următoare”, cu zi fixă | normal: pentru aceste linii numărarea nu se aplică; folosiți opțiunea de mutare |
 | Factura postată are scadența veche | termenul a fost modificat după postare | readuceți factura în ciornă și postați-o din nou, dacă e cazul |
