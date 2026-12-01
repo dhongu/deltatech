@@ -1,3 +1,11 @@
+## 19.0.0.0.6 (2026-12-01)
+
+- Forecast lines show their invoice number as title, instead of a technical record name.
+- *Move type* labels follow the money: *Customer receipts* and *Vendor payments* (were
+  *Outgoing* and *Incoming*); the search filter typo is fixed. The stored values are unchanged.
+- The forecast list shows the move type and the forecasted payment amount, with wider columns, and
+  no longer allows creating or editing lines by hand.
+
 ## 19.0.0.0.5 (2026-12-01)
 
 - Consultant sheet (Romanian), usage guide with screenshots and an animated demo for the Apps Store

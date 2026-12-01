@@ -8,7 +8,7 @@
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
     "category": "Accounting",
-    "version": "19.0.0.0.5",
+    "version": "19.0.0.0.6",
     "depends": ["account", "deltatech_average_payment_period"],
     "data": [
         "security/groups.xml",

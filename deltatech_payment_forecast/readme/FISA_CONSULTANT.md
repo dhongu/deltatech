@@ -115,8 +115,10 @@ Meniu: **Facturare → Raportare → Forecast plăți / încasări → Raport fo
 
 **Găsiți pe ecran:** grupați după **Nr. zile** (din căutare, **Grupează după → Nr. zile**): grupul
 **Custom** este rularea manuală de la pasul 1, celelalte grupuri sunt rulările programate. În
-grupul deschis, fiecare rând este o factură: **Partener**, **Factură**, **Dată factură**, **Dată
-scadență factură**, **Valoare totală factură** și **Sold deschis factură**.
+grupul deschis, fiecare rând este o factură: **Partener**, **Factură**, **Tip mișcare financiară**
+(*Încasări clienți* sau *Plăți furnizori*), **Dată factură**, **Dată scadență factură**, **Valoare
+totală factură**, **Sold deschis factură** și **Valoare prognozată plată/încasare**. Rândurile nu se
+creează și nu se modifică manual: le scrie doar rularea prognozei.
 
 **Verificați:**
 - apar toate facturile deschise scadente până la data de sfârșit (în exemplu, factura lui Alfa
@@ -128,9 +130,9 @@ scadență factură**, **Valoare totală factură** și **Sold deschis factură*
 
 ### Pasul 3 — Detaliul unei linii
 
-Deschideți rândul facturii lui **Beta Retail SRL** din grupul **Custom**. Formularul arată, pe lângă
-datele facturii, **Tip mișcare financiară** (*Încasări clienți* sau *Plăți furnizori*) și **Valoare
-prognozată plată/încasare**.
+Deschideți rândul facturii lui **Beta Retail SRL** din grupul **Custom**. Formularul, cu numărul
+facturii în titlu, arată datele facturii, **Tip mișcare financiară** și **Valoare prognozată
+plată/încasare**.
 
 **Verificați:** Beta Retail plătește de obicei în 75 de zile; factura are data de acum 20 de zile,
 deci plata estimată cade la azi + 55 de zile, după **Dată sfârșit** (azi + 30). **Sold deschis
