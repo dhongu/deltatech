@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="import_lines_account_wizard_form" model="ir.ui.view">
+        <field name="name">import.lines.account.wizard.form</field>
+        <field name="model">import.lines.account.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import from File">
+                <field name="state" widget="statusbar" />
+                <field name="company_id" invisible="1" />
+                <field name="mapping_res_model" invisible="1" />
+                <group invisible="state == 'preview'">
+                    <group>
+                        <field name="import_type" widget="radio" readonly="state != 'upload'" />
+                        <field name="file" filename="file_name" readonly="state != 'upload'" />
+                        <field name="file_name" invisible="1" />
+                        <field name="mapping_id" options="{'no_create': True}" />
+                        <field name="has_header" />
+                        <field name="separator" placeholder="detected" />
+                    </group>
+                    <group>
+                        <field name="journal_id" required="import_type == 'opening'" />
+                        <field name="date" required="import_type == 'opening'" />
+                        <field name="ref" invisible="import_type != 'opening'" placeholder="Opening balance" />
+                        <field
+                            name="counterpart_account_id"
+                            invisible="import_type != 'opening'"
+                            placeholder="e.g. 891"
+                        />
+                        <field name="move_type" invisible="import_type != 'invoice'" />
+                        <field name="payment_journal_id" invisible="import_type != 'invoice'" />
+                        <field name="post" />
+                    </group>
+                </group>
+                <div invisible="state != 'upload'" class="text-muted">
+                    Supported files: XLSX, XLS, ODS, CSV and TXT. The first sheet of a spreadsheet is read.
+                    Download the template to see the expected columns.
+                </div>
+                <div invisible="state != 'map'">
+                    <field name="column_ids" nolabel="1">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="column_index" />
+                            <field name="header" />
+                            <field name="sample" />
+                            <field name="target" />
+                        </list>
+                    </field>
+                    <group>
+                        <group string="Save the mapping">
+                            <field name="mapping_name" placeholder="leave empty to update the selected mapping" />
+                        </group>
+                    </group>
+                </div>
+                <div invisible="state != 'preview'">
+                    <div class="alert alert-warning" role="alert" invisible="not error_count">
+                        Rows with errors (their documents are not imported):
+                        <field name="error_count" class="oe_inline fw-bold" />
+                    </div>
+                    <div class="alert alert-info" role="status">
+                        Documents ready to import:
+                        <field name="document_count" class="oe_inline fw-bold" />,
+                        valid rows:
+                        <field name="ok_count" class="oe_inline fw-bold" />.
+                        Nothing has been written yet.
+                    </div>
+                    <field name="row_ids" nolabel="1" readonly="1">
+                        <list
+                            decoration-danger="status == 'error'"
+                            decoration-warning="status == 'document'"
+                            decoration-muted="status == 'ok'"
+                            default_order="status desc, row_number"
+                        >
+                            <field name="row_number" />
+                            <field name="doc_key" />
+                            <field name="account_ref" />
+                            <field name="partner_ref" />
+                            <field name="label" />
+                            <field name="amount" />
+                            <field name="status" />
+                            <field name="column" />
+                            <field name="message" />
+                        </list>
+                    </field>
+                    <group invisible="not error_count">
+                        <field name="skip_errors" />
+                    </group>
+                </div>
+                <footer>
+                    <button
+                        name="action_load"
+                        string="Next"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'upload'"
+                        data-hotkey="q"
+                    />
+                    <button
+                        name="action_download_template"
+                        string="Download Template"
+                        type="object"
+                        invisible="state != 'upload'"
+                    />
+                    <button
+                        name="action_preview"
+                        string="Preview"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'map'"
+                        data-hotkey="q"
+                    />
+                    <button
+                        name="action_save_mapping"
+                        string="Save Mapping"
+                        type="object"
+                        invisible="state != 'map'"
+                    />
+                    <button name="action_load" string="Reload File" type="object" invisible="state != 'map'" />
+                    <button
+                        name="action_import"
+                        string="Import"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'preview'"
+                        data-hotkey="q"
+                    />
+                    <button name="action_back" string="Back" type="object" invisible="state != 'preview'" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_import_lines_account_wizard" model="ir.actions.act_window">
+        <field name="name">Import from File</field>
+        <field name="res_model">import.lines.account.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'dialog_size': 'extra-large'}</field>
+    </record>
+
+    <menuitem
+        id="menu_import_lines_account_wizard"
+        action="action_import_lines_account_wizard"
+        parent="account.menu_finance_entries"
+        groups="account.group_account_user"
+        sequence="90"
+    />
+</odoo>
