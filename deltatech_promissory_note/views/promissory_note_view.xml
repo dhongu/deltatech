@@ -24,6 +24,7 @@
                 <field name="is_last_bo" />
                 <field name="cashed_amount" sum="cashed_amount" />
                 <field name="state" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
                  <field name="activity_exception_decoration" widget="activity_exception" />
             </list>
         </field>
@@ -43,9 +44,8 @@
                     />
                     <button
                         name="action_not_cashed"
-                        invisible="state != 'cashed'"
+                        invisible="state == 'not_cashed'"
                         type="object"
-                        class="oe_highlight"
                         string="Set Not Cashed"
                     />
                     <button
@@ -69,8 +69,8 @@
                     </div>
                     <group>
                         <group>
-                            <field name="type" />
-                            <field name="agreement" />
+                            <field name="type" readonly="state != 'not_cashed'" />
+                            <field name="agreement" readonly="state != 'not_cashed'" />
                             <field name="date_due" readonly="state != 'not_cashed'" />
                         </group>
                         <group>
@@ -82,6 +82,7 @@
                             <field name="cashed_amount" />
                             <field name="cashed_date" />
                             <field name="is_last_bo" />
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'not_cashed'" />
                         </group>
                         <group>
                             <field name="acc_issuer" readonly="state != 'not_cashed'" />
@@ -116,6 +117,19 @@
                 <field name="agreement" />
                 <field name="issuer_id" />
                 <field name="beneficiary_id" />
+                <filter string="Not Cashed" name="not_cashed" domain="[('state', '=', 'not_cashed')]" />
+                <filter string="Cashed" name="cashed" domain="[('state', '=', 'cashed')]" />
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]" />
+                <separator />
+                <filter string="Customer" name="type_customer" domain="[('type', '=', 'customer')]" />
+                <filter string="Vendor" name="type_vendor" domain="[('type', '=', 'vendor')]" />
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}" />
+                    <filter string="Type" name="group_type" context="{'group_by': 'type'}" />
+                    <filter string="Issuer" name="group_issuer" context="{'group_by': 'issuer_id'}" />
+                    <filter string="Beneficiary" name="group_beneficiary" context="{'group_by': 'beneficiary_id'}" />
+                    <filter string="Due Date" name="group_date_due" context="{'group_by': 'date_due:month'}" />
+                </group>
             </search>
         </field>
     </record>
