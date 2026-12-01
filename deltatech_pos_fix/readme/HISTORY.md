@@ -1,3 +1,11 @@
+## 19.0.1.0.6 (2026-12-01)
+
+- Removed the override of `pos.payment._get_receivable_lines_for_invoice_reconciliation` added in
+  19.0.1.0.4: Odoo fixed the same issue in core (odoo/odoo#293469, 20.10.2026), so an invoiced POS
+  order paid in cash with change is reconciled with its invoice without this module. The test
+  `test_pos_change_reconcile` stays, as a regression check on the core behavior with a shared
+  receivable account (4111).
+
 ## 19.0.1.0.5 (2026-10-22)
 
 - Odoo Apps banner title: *POS Tax-Included Total Fix* (was *POS Fiscal Position Fix*), the same as the module name.
