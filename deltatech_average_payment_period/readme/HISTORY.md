@@ -16,16 +16,17 @@
 
 ## 20.0.1.0.7 (2026-12-01)
 
-- The payment date of a fully reconciled line is now stored in `full_payment_date`. In Odoo 19,
+- The payment date of a fully reconciled line is now stored in `full_payment_date`. Since Odoo 19,
   `account.move.line.payment_date` is a standard field ("Next Payment Date") and the module used
   to override it: the journal item form showed the due date instead of the payment date. The
   migration renames the column, so the stored dates are kept; the Average Payment Period report
-  is unchanged (AVGPAY-004).
+  is unchanged (AVGPAY-004). The migration does nothing on databases upgraded from 19.0 that
+  already have `full_payment_date`.
 
 ## 20.0.1.0.6 (2026-12-01)
 
 - Average Payment Period report: the pivot view now shows Payment Days weighted by amount, like
-  the graph. In Odoo 19 the pivot reads through `_read_grouping_sets`, which bypassed the weighting
+  the graph. Since Odoo 19 the pivot reads through `_read_grouping_sets`, which bypassed the weighting
   done in `_read_group` and showed the plain average of the lines (AVGPAY-003).
 
 ## 20.0.1.0.5 (2026-10-11)

@@ -12,7 +12,7 @@ _logger = logging.getLogger(__name__)
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
-    # not payment_date: in Odoo 19 account.move.line already has payment_date ("Next Payment Date")
+    # not payment_date: since Odoo 19 account.move.line already has payment_date ("Next Payment Date")
     full_payment_date = fields.Date(string="Payment Date", compute="_compute_payment_days", store=True)
     payment_days = fields.Integer(string="Payment Days", compute="_compute_payment_days", store=True)
     payment_days_simple = fields.Float(string="Plain payment days", compute="_compute_payment_days_simple", store=True)
