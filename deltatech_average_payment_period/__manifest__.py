@@ -6,7 +6,7 @@
 {
     "name": "Average Payment Period",
     "summary": "Computes average duration of cash accounting",
-    "version": "20.0.1.0.7",
+    "version": "20.0.1.0.8",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Accounting & Finance",
