@@ -19,7 +19,8 @@ history counts in full. A new manual run replaces the previous *Custom* lines of
 2. Group by **Days**: *Custom* is the manual run, the other groups are scheduled runs. Each row is
    an open invoice with its **Move Type** (*Customer receipts* or *Vendor payments*), date, due
    date, amount, open amount and **Payment amount**, in company currency; vendor bills and customer
-   credit notes are negative. The lines are read-only: they are created by the forecast run.
+   credit notes are negative. The lines are read-only: they are created by the forecast run. The
+   *Customer receipts* and *Vendor payments* search filters keep only one side.
 
 ![Payment Forecast Report grouped by Days, with the Custom group open and one line per open invoice](static/description/en/02_raport_lista.png)
 

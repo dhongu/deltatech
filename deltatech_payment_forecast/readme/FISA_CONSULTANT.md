@@ -118,7 +118,9 @@ Meniu: **Facturare → Raportare → Forecast plăți / încasări → Raport fo
 grupul deschis, fiecare rând este o factură: **Partener**, **Factură**, **Tip mișcare financiară**
 (*Încasări clienți* sau *Plăți furnizori*), **Dată factură**, **Dată scadență factură**, **Valoare
 totală factură**, **Sold deschis factură** și **Valoare prognozată plată/încasare**. Rândurile nu se
-creează și nu se modifică manual: le scrie doar rularea prognozei.
+creează și nu se modifică manual: le scrie doar rularea prognozei. Din căutare, filtrele
+**Încasări clienți** și **Plăți furnizori** păstrează în listă doar facturile clienților, respectiv
+ale furnizorilor.
 
 **Verificați:**
 - apar toate facturile deschise scadente până la data de sfârșit (în exemplu, factura lui Alfa
