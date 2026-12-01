@@ -4,4 +4,4 @@ Salespeople who analyze sales by customer sometimes need the customer's email ad
 - **Current value**: The field shows the email stored on the customer of the order. Nothing is copied onto the order, so a changed email also appears on past orders.
 - **Filter and group**: The email is also part of the grouping of the report query, so the report can be filtered or grouped by it. The module adds no column, filter or menu, so the field is picked by hand, for example in a custom filter or grouping.
 
-The module depends on *Sales* (`sale`) and has no groups or access rules of its own: whoever can open the report can read the emails.
+The module depends on *Sales* (`sale`). The email is personal data, so the field is restricted to the *Sales / Administrator* group (sales managers): other users can still open and use the report, but they cannot read, filter or group by the email, and an explicit attempt is refused with an access error. The module adds no groups of its own.
