@@ -1,6 +1,6 @@
 {
     "name": "POS Tax-Included Total Fix",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "category": "Point of Sale",
     "summary": "Fix POS total calculation when using tax-included fiscal position mapping",
     "license": "LGPL-3",
@@ -16,4 +16,5 @@
     },
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
+    "consultant_sheet": "simple",
 }
