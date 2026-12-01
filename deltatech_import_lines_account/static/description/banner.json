@@ -1,0 +1,6 @@
+{
+  "title": "Import Journal Entries & Invoices",
+  "summary": "Excel/CSV: entries, invoices, opening balances",
+  "lang": "en",
+  "features": ["Dry run with errors by row and column", "VAT lines with tax grids", "Opening balance with counterpart"]
+}

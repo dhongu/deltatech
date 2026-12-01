@@ -1,0 +1,928 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_import_lines_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 08:53+0000\n"
+"PO-Revision-Date: 2026-12-01 08:11+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?"
+"2:1));\n"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid ""
+"%(count)s documents have errors. Fix the file or tick Skip Documents With "
+"Errors.\n"
+"\n"
+"%(report)s"
+msgstr ""
+"%(count)s documente au erori. Corectați fișierul sau bifați Omite "
+"documentele cu erori.\n"
+"\n"
+"%(report)s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "%(date)s is in a locked period (%(lock)s)"
+msgstr "%(date)s se află într-o perioadă blocată (%(lock)s)"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid ""
+"%s is ambiguous (decimal comma or thousands separator): remove the comma for "
+"an integer or use a decimal point for a decimal number"
+msgstr ""
+"%s este ambiguu (virgulă zecimală sau separator de mii): eliminați virgula "
+"pentru un număr întreg sau folosiți punctul pentru un număr zecimal"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "%s is not a date"
+msgstr "%s nu este o dată"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "%s is not a document type"
+msgstr "%s nu este un tip de document"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "%s is not a number"
+msgstr "%s nu este un număr"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "%s is not a percentage"
+msgstr "%s nu este un procent"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid ""
+",\n"
+"                        valid rows:"
+msgstr ""
+",\n"
+"                        rânduri valide:"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid ""
+".\n"
+"                        Nothing has been written yet."
+msgstr ""
+".\n"
+"                        Nu s-a scris nimic încă."
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "... and %s more"
+msgstr "... și încă %s"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__account
+msgid "Account"
+msgstr "Cont"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__account_ref
+msgid "Account / Product"
+msgstr "Cont / Produs"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__counterpart_account_id
+msgid ""
+"Account that receives the difference between the debit and the credit "
+"balances (e.g. 891). Without it, an unbalanced file is refused."
+msgstr ""
+"Contul care primește diferența dintre soldurile debitoare și creditoare (de "
+"ex. 891). Fără el, un fișier dezechilibrat este refuzat."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__amount
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__amount
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__amount
+msgid "Amount"
+msgstr "Valoare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__amount_currency
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__amount_currency
+msgid "Amount in Currency"
+msgstr "Valoare în valută"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__analytic
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__analytic
+msgid "Analytic"
+msgstr "Analitic"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Back"
+msgstr "Înapoi"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Cancel"
+msgstr "Anulează"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__column_index
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__column
+msgid "Column"
+msgstr "Coloană"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__separator
+msgid "Column separator for CSV and TXT files. Leave empty to detect it."
+msgstr ""
+"Separatorul de coloane pentru fișierele CSV și TXT. Lăsați gol pentru "
+"detectare automată."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__column_ids
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__state__map
+msgid "Columns"
+msgstr "Coloane"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__counterpart_account_id
+msgid "Counterpart Account"
+msgstr "Cont de contrapartidă"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__create_uid
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__create_uid
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__create_date
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__create_date
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__credit
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__credit
+msgid "Credit"
+msgstr "Credit"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__currency
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__currency
+msgid "Currency"
+msgstr "Valută"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__move_type__out_refund
+msgid "Customer Credit Note"
+msgstr "Notă de credit client"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__move_type__out_invoice
+msgid "Customer Invoice"
+msgstr "Factură client"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__date
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__date
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__date
+msgid "Date"
+msgstr "Dată"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__date
+msgid ""
+"Date of the opening balance, and of the journal entry rows without a Date "
+"column."
+msgstr ""
+"Data soldului inițial și a rândurilor notei contabile fără coloană Dată."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__debit
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__debit
+msgid "Debit"
+msgstr "Debit"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__move_type
+msgid "Default Document Type"
+msgstr "Tip implicit de document"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__discount
+msgid "Discount (%)"
+msgstr "Discount (%)"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__display_name
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__display_name
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__display_name
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_mapping__display_name
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_mapping_column__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__doc_key
+msgid "Document"
+msgstr "Document"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__document_count
+msgid "Document Count"
+msgstr "Număr de documente"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_row__status__document
+msgid "Document Skipped"
+msgstr "Document omis"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__move_type
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__move_type
+msgid "Document Type"
+msgstr "Tip document"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Documents ready to import:"
+msgstr "Documente gata de import:"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Download Template"
+msgstr "Descarcă șablonul"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__date_maturity
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__date_maturity
+msgid "Due Date"
+msgstr "Scadență"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_row__status__error
+msgid "Error"
+msgstr "Eroare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__error_count
+msgid "Error Count"
+msgstr "Număr de erori"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Error on row %s of the document"
+msgstr "Eroare la rândul %s al documentului"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__file
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__state__upload
+msgid "File"
+msgstr "Fișier"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__file_name
+msgid "File Name"
+msgstr "Nume fișier"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__sample
+msgid "First Value"
+msgstr "Prima valoare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__has_header
+msgid "Header Row"
+msgstr "Rând de antet"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__id
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__id
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__id
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_mapping__id
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_mapping_column__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__import_type
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Import"
+msgstr "Importă"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__target
+msgid "Import As"
+msgstr "Importă ca"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model,name:deltatech_import_lines_account.model_import_lines_account_wizard_column
+msgid "Import Journal Entries Wizard Column"
+msgstr "Coloană asistent import note contabile"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model,name:deltatech_import_lines_account.model_import_lines_account_wizard_row
+msgid "Import Journal Entries Wizard Row"
+msgstr "Rând asistent import note contabile"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model,name:deltatech_import_lines_account.model_import_lines_account_wizard
+msgid "Import Journal Entries and Invoices"
+msgstr "Import note contabile și facturi"
+
+#. module: deltatech_import_lines_account
+#: model:ir.ui.menu,name:deltatech_import_lines_account.menu_import_lines_mapping_account
+msgid "Import Line Mappings"
+msgstr "Mapări import linii"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model,name:deltatech_import_lines_account.model_import_lines_mapping
+msgid "Import Lines Column Mapping"
+msgstr "Mapare coloane import linii"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model,name:deltatech_import_lines_account.model_import_lines_mapping_column
+msgid "Import Lines Mapping Column"
+msgstr "Coloană mapare import linii"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+#: model:ir.actions.act_window,name:deltatech_import_lines_account.action_import_lines_account_wizard
+#: model:ir.ui.menu,name:deltatech_import_lines_account.menu_import_lines_account_wizard
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Import from File"
+msgstr "Import din fișier"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__skip_errors
+msgid "Import the valid documents and skip the documents with an error row."
+msgstr "Importă documentele valide și omite documentele cu un rând eronat."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__invoice_date
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__invoice_date
+msgid "Invoice Date"
+msgstr "Data facturii"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__import_type__invoice
+msgid "Invoices"
+msgstr "Facturi"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__journal_id
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__journal
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__journal
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__import_type__entry
+msgid "Journal Entries"
+msgstr "Note contabile"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__payment_journal_id
+msgid "Journal of the payments without a Payment Journal column."
+msgstr "Jurnalul plăților fără coloană Jurnal plată."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__journal_id
+msgid ""
+"Journal of the rows without a Journal column. For invoices, used when its "
+"type fits the document."
+msgstr ""
+"Jurnalul rândurilor fără coloană Jurnal. Pentru facturi, este folosit când "
+"tipul său se potrivește documentului."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__label
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__label
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__label
+msgid "Label"
+msgstr "Etichetă"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__write_uid
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__write_uid
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__write_date
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__write_date
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Map a column to %s."
+msgstr "Asociați o coloană cu %s."
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Map the Debit and Credit columns or the Amount column."
+msgstr "Asociați coloanele Debit și Credit sau coloana Valoare."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__mapping_name
+msgid "Mapping Name"
+msgstr "Nume mapare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__mapping_res_model
+msgid "Mapping Res Model"
+msgstr "Model resursă mapare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__message
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Next"
+msgstr "Următorul"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__ref
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__ref
+msgid "Number"
+msgstr "Număr"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_row__status__ok
+msgid "OK"
+msgstr "OK"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__ok_count
+msgid "Ok Count"
+msgstr "Număr OK"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__import_type__opening
+msgid "Opening Balances"
+msgstr "Solduri inițiale"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Opening balance"
+msgstr "Sold inițial"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Opening balance counterpart"
+msgstr "Contrapartida soldului inițial"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__partner_ref
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__partner
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__partner
+msgid "Partner"
+msgstr "Partener"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__payment_amount
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__payment_amount
+msgid "Payment Amount"
+msgstr "Valoare plată"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__payment_date
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__payment_date
+msgid "Payment Date"
+msgstr "Data plății"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__payment_journal_id
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__payment_journal
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__payment_journal
+msgid "Payment Journal"
+msgstr "Jurnal plată"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__post
+msgid "Post Documents"
+msgstr "Înregistrează documentele"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__state__preview
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Preview"
+msgstr "Previzualizare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__product
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__quantity
+msgid "Quantity"
+msgstr "Cantitate"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__ref
+msgid "Reference"
+msgstr "Referință"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__ref
+msgid "Reference of the opening balance entry."
+msgstr "Referința notei contabile a soldului inițial."
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Reload File"
+msgstr "Reîncarcă fișierul"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__row_number
+msgid "Row"
+msgstr "Rând"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Row %(row)s, column %(column)s: %(message)s"
+msgstr "Rândul %(row)s, coloana %(column)s: %(message)s"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__row_ids
+msgid "Rows"
+msgstr "Rânduri"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Rows with errors (their documents are not imported):"
+msgstr "Rânduri cu erori (documentele lor nu sunt importate):"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Save Mapping"
+msgstr "Salvează maparea"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "Save the mapping"
+msgstr "Salvează maparea"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__mapping_id
+msgid "Saved Mapping"
+msgstr "Mapare salvată"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Select the file to import."
+msgstr "Selectați fișierul de importat."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__separator
+msgid "Separator"
+msgstr "Separator"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Set the date of the opening balance."
+msgstr "Setați data soldului inițial."
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "Set the journal of the opening balance."
+msgstr "Setați jurnalul soldului inițial."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__skip_errors
+msgid "Skip Documents With Errors"
+msgstr "Omite documentele cu erori"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard__state
+msgid "State"
+msgstr "Stare"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__status
+msgid "Status"
+msgstr "Stare"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid ""
+"Supported files: XLSX, XLS, ODS, CSV and TXT. The first sheet of a "
+"spreadsheet is read.\n"
+"                    Download the template to see the expected columns."
+msgstr ""
+"Fișierele acceptate: XLSX, XLS, ODS, CSV și TXT. Se citește prima foaie a "
+"unui registru de calcul.\n"
+"                    Descărcați șablonul pentru a vedea coloanele așteptate."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_mapping_column__target
+msgid "Target"
+msgstr "Țintă"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__tax
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_mapping_column__target__tax
+msgid "Taxes"
+msgstr "Taxe"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "The %s target is set on more than one column."
+msgstr "Ținta %s este setată pe mai multe coloane."
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "The file has no rows to import."
+msgstr "Fișierul nu are rânduri de importat."
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "There are no valid documents to import."
+msgstr "Nu există documente valide de importat."
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "This import does not use the columns: %s."
+msgstr "Acest import nu folosește coloanele: %s."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__header
+msgid "Title"
+msgstr "Titlu"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,help:deltatech_import_lines_account.field_import_lines_account_wizard__move_type
+msgid "Type of the invoices without a Document Type column."
+msgstr "Tipul facturilor fără coloană Tip document."
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard_column__target__price_unit
+msgid "Unit Price"
+msgstr "Preț unitar"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__move_type__in_invoice
+msgid "Vendor Bill"
+msgstr "Factură furnizor"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields.selection,name:deltatech_import_lines_account.selection__import_lines_account_wizard__move_type__in_refund
+msgid "Vendor Credit Note"
+msgstr "Notă de credit furnizor"
+
+#. module: deltatech_import_lines_account
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_column__wizard_id
+#: model:ir.model.fields,field_description:deltatech_import_lines_account.field_import_lines_account_wizard_row__wizard_id
+msgid "Wizard"
+msgstr "Asistent"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "a payment needs the invoice posted"
+msgstr "o plată necesită factura înregistrată"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "account %s not found"
+msgstr "contul %s nu a fost găsit"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "analytic account %s not found"
+msgstr "contul analitic %s nu a fost găsit"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "currency %s not found or not active"
+msgstr "moneda %s nu a fost găsită sau nu este activă"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "detected"
+msgstr "detectat"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "different from the first row of invoice %s"
+msgstr "diferit de primul rând al facturii %s"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "e.g. 891"
+msgstr "de ex. 891"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "journal %s is not a bank or cash journal"
+msgstr "jurnalul %s nu este un jurnal de bancă sau de numerar"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "journal %s not found"
+msgstr "jurnalul %s nu a fost găsit"
+
+#. module: deltatech_import_lines_account
+#: model_terms:ir.ui.view,arch_db:deltatech_import_lines_account.import_lines_account_wizard_form
+msgid "leave empty to update the selected mapping"
+msgstr "lăsați gol pentru a actualiza maparea selectată"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "no %s journal for this document"
+msgstr "niciun jurnal %s pentru acest document"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid ""
+"off-balance accounts (%s) cannot be mixed with balance sheet accounts in one "
+"entry"
+msgstr ""
+"conturile în afara bilanțului (%s) nu pot fi amestecate cu conturi de bilanț "
+"în aceeași notă"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "off-balance accounts (%s) cannot be used on an invoice"
+msgstr "conturile în afara bilanțului (%s) nu pot fi folosite pe o factură"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "partner %s not found"
+msgstr "partenerul %s nu a fost găsit"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "payment_journal"
+msgstr "payment_journal"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "product %s not found"
+msgstr "produsul %s nu a fost găsit"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "set the account or the product of the line"
+msgstr "setați contul sau produsul liniei"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "several accounts %s"
+msgstr "mai multe conturi %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "several analytic accounts %s"
+msgstr "mai multe conturi analitice %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "several journals %s"
+msgstr "mai multe jurnale %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "several partners %s"
+msgstr "mai mulți parteneri %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "several products %s"
+msgstr "mai multe produse %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "several taxes named %s"
+msgstr "mai multe taxe numite %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "tax %s not found"
+msgstr "taxa %s nu a fost găsită"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the account is missing"
+msgstr "lipsește contul"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the date is missing"
+msgstr "lipsește data"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid ""
+"the debit and credit balances differ by %(difference)s; set a counterpart "
+"account"
+msgstr ""
+"soldurile debitoare și creditoare diferă cu %(difference)s; setați un cont "
+"de contrapartidă"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the entry is not balanced: debit - credit = %(difference)s"
+msgstr "nota nu este echilibrată: debit - credit = %(difference)s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the journal is missing"
+msgstr "lipsește jurnalul"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the partner is missing"
+msgstr "lipsește partenerul"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the partner is required on account %s"
+msgstr "partenerul este obligatoriu pe contul %s"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the payment journal is missing"
+msgstr "lipsește jurnalul plății"
+
+#. module: deltatech_import_lines_account
+#. odoo-python
+#: code:addons/deltatech_import_lines_account/wizard/import_lines_account_wizard.py:0
+msgid "the unit price is missing"
+msgstr "lipsește prețul unitar"
