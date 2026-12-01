@@ -1,3 +1,11 @@
+## 19.0.1.0.8 (2026-12-01)
+
+- Payment Date and Payment Days are always recomputed when a full reconciliation is created or
+  removed. Odoo sets and clears `full_reconcile_id` on the lines with raw SQL, without triggering
+  the recompute, so new reconciliations could leave the days empty and an undone reconciliation
+  kept the old values. A line that is no longer fully reconciled now has no payment date and 0
+  days. Moved from the customer module `terrabit_rsy`, which patched it locally.
+
 ## 19.0.1.0.7 (2026-12-01)
 
 - The payment date of a fully reconciled line is now stored in `full_payment_date`. In Odoo 19,

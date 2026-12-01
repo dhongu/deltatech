@@ -136,3 +136,63 @@ class TestAveragePaymentPeriod(common.TransactionCase):
         # the graph view
         rows = report._read_group(domain, ["partner_id"], ["payment_days:avg"])
         self.assertAlmostEqual(rows[0][1], expected, places=2)
+
+    def test_unreconcile_resets_payment_days(self):
+        """Undoing the reconciliation clears the stored payment date and days of the line."""
+        invoice = self._paid_invoice(500.0, 7)
+        self.env.flush_all()
+        line = invoice.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable")
+        line.invalidate_recordset()
+        self.assertEqual(line.payment_days, 7)
+        line.remove_move_reconcile()
+        self.env.flush_all()
+        line.invalidate_recordset()
+        self.assertFalse(line.full_reconcile_id)
+        self.assertFalse(line.full_payment_date)
+        self.assertEqual(line.payment_days, 0)
+
+    def test_manual_reconcile_sets_payment_days(self):
+        """A reconciliation made from the lines (not from a payment) also fills the payment days."""
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner.id,
+                "journal_id": self.journal_sale.id,
+                "invoice_date": fields.Date.today(),
+                "invoice_line_ids": [
+                    (0, 0, {"name": "Test product", "quantity": 1, "price_unit": 300.0, "tax_ids": []})
+                ],
+            }
+        )
+        invoice.action_post()
+        inv_line = invoice.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable")
+        entry = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": fields.Date.add(invoice.date, days=12),
+                "journal_id": self.journal_bank.id,
+                "line_ids": [
+                    (
+                        0,
+                        0,
+                        {"account_id": inv_line.account_id.id, "partner_id": self.partner.id, "credit": inv_line.debit},
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "account_id": self.journal_bank.default_account_id.id,
+                            "partner_id": self.partner.id,
+                            "debit": inv_line.debit,
+                        },
+                    ),
+                ],
+            }
+        )
+        entry.action_post()
+        (inv_line + entry.line_ids.filtered(lambda l: l.account_id == inv_line.account_id)).reconcile()
+        self.env.flush_all()
+        inv_line.invalidate_recordset()
+        self.assertTrue(inv_line.full_reconcile_id)
+        self.assertEqual(inv_line.full_payment_date, entry.date)
+        self.assertEqual(inv_line.payment_days, 12)
