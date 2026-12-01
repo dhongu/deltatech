@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_import_lines_account_wizard,import.lines.account.wizard,model_import_lines_account_wizard,account.group_account_user,1,1,1,1
+access_import_lines_account_wizard_column,import.lines.account.wizard.column,model_import_lines_account_wizard_column,account.group_account_user,1,1,1,1
+access_import_lines_account_wizard_row,import.lines.account.wizard.row,model_import_lines_account_wizard_row,account.group_account_user,1,1,1,1

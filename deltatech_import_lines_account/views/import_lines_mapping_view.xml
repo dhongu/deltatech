@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="import_lines_mapping_form" model="ir.ui.view">
+        <field name="name">import.lines.mapping.form.account</field>
+        <field name="model">import.lines.mapping</field>
+        <field name="inherit_id" ref="deltatech_import_lines.import_lines_mapping_form" />
+        <field name="arch" type="xml">
+            <field name="match_by" position="attributes">
+                <attribute name="invisible">res_model in ('import.account.entry', 'import.account.invoice', 'import.account.opening')</attribute>
+            </field>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_import_lines_mapping_account"
+        action="deltatech_import_lines.action_import_lines_mapping"
+        parent="account.account_account_menu"
+        sequence="90"
+    />
+</odoo>
