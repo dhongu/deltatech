@@ -186,7 +186,7 @@ Capturile sunt cele din `static/description/` (interfață în engleză): nu au 
 - Zilele de întârziere din rapoartele pe vechime și dobânda de întârziere se numără calendaristic; mutarea
   scadenței pe următoarea zi lucrătoare le păstrează corecte. Numărarea lor în zile lucrătoare nu e
   planificată.
-- Sărbătorile trebuie introduse în fiecare an, inainte ca facturile anului să ajungă la scadență.
+- Sărbătorile trebuie introduse în fiecare an, înainte ca facturile anului să ajungă la scadență.
 
 ---
 
