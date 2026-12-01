@@ -266,7 +266,7 @@ class TestPaymentForecastScreenshots(AccountTestInvoicingCommon, ScreenshotCase 
 
     # ------------------------------------------------------------------
     def _gif_steps(self):
-        # Data e un buton; la click devine câmp de text cu calendar, în care se tastează data.
+        # În Odoo 20 data e direct un câmp de text; la click se deschide calendarul și se tastează data.
         date_to = self.date_to.strftime("%m/%d/%Y")
         return [
             {"goto": f"action={self.act_report.id}&menu_id={self.menu.id}", "wait": ".o_list_view, .o_view_nocontent"},
@@ -274,7 +274,7 @@ class TestPaymentForecastScreenshots(AccountTestInvoicingCommon, ScreenshotCase 
             {"click": ".o_menu_sections button:has-text('Reporting')", "wait_after": ".dropdown-menu"},
             {"click": ".dropdown-item:has-text('Generate payment forecast')", "wait_after": ".modal .o_form_view"},
             {"caption": "Pick the end date of the forecast"},
-            {"click": "div[name='date_to'] button", "wait_after": ".o_datetime_picker"},
+            {"click": "div[name='date_to'] input", "wait_after": ".o_datetime_picker"},
             {"type": date_to, "into": "div[name='date_to'] input", "clear": True},
             {"press": "Enter", "hold": 600},
             {"caption": "The forecast reads each partner's payment habits"},
