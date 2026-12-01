@@ -15,7 +15,7 @@ Când analizează vânzările pe clienți, managerul de vânzări are uneori nev
 clientului lângă cifre (pentru o campanie, o ofertă de reînnoire sau o discuție cu clienții cu cele
 mai mari comenzi). Modulul `deltatech_sale_report` adaugă în **analiza vânzărilor** (`sale.report`)
 câmpul **E-mail partener** (în engleză *Partner Email*), citit din fișa clientului comenzii în
-același interogare cu restul coloanelor raportului. Câmpul este un instrument de analiză pentru
+aceeași interogare cu restul coloanelor raportului. Câmpul este un instrument de analiză pentru
 managerii de vânzări: nu e vizibil celorlalți utilizatori ai aplicației Vânzări.
 
 ## 2. Bază legală și context
@@ -86,7 +86,7 @@ comandă de vânzare confirmată pe numele lui și două utilizatoare: manager �
    câmpul **E-mail partener**. În vizualizarea pivot, același câmp se alege din antetul rândurilor
    sau al coloanelor, la **Grupare personalizată**.
 2. **Verificați** că rândurile sunt grupate pe adresele de e-mail ale clienților, cu totalurile
-   (de exemplu **Total**) pe fiecare adresă.
+   pe fiecare adresă.
 3. Pentru filtrare, alegeți **Adăugați un filtru personalizat**, câmpul **E-mail partener** și o
    condiție (de exemplu *conține* `example`).
 
@@ -140,14 +140,14 @@ etc.) nu se schimbă.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Eroare de acces (nu aveți permisiunea de a accesa câmpul **E-mail partener**) | Utilizatorul nu are rolul **Vânzări: Administrator** și încearcă să citească, să filtreze sau să grupeze după câmp | Dacă are nevoie de e-mailuri, acordați-i rolul **Administrator** în Vânzări; altfel folosiți alt câmp de grupare (client, comercial) |
+| Eroare de acces la câmpul **E-mail partener** (AccessError) | Utilizatorul nu are rolul **Vânzări: Administrator** și încearcă să citească, să filtreze sau să grupeze după câmp | Dacă are nevoie de e-mailuri, acordați-i rolul **Administrator** în Vânzări; altfel folosiți alt câmp de grupare (client, comercial) |
 | **E-mail partener** gol pe un rând | Clientul comenzii nu are e-mail completat în fișa de contact | Completați **E-mail** pe fișa clientului |
 | **E-mail partener** nu apare în ecran | Modulul nu adaugă coloană sau filtru: câmpul se alege manual | Alegeți-l la **Adăugați grupare personalizată** / **Adăugați un filtru personalizat** (rol **Administrator**) |
 
 ## 10. Capturi de ecran
 
 Modulul nu are capturi în fișă: nu adaugă ecrane noi (nici meniuri, nici vizualizări), iar singura
-schimbare vizibilă este un câmp în lista de câmpuri a gruparii și a filtrului personalizat din
+schimbare vizibilă este un câmp în lista de câmpuri a grupării și a filtrului personalizat din
 analiza standard. Capturile analizei standard se regăsesc în documentația Odoo pentru
 aplicația Vânzări.
 
