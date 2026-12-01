@@ -86,7 +86,9 @@ secțiune), deci se vede imediat unde se află polița.
 
 Deschideți o poliță (sau **Nou(ă)**): alegeți **Secțiune** (1), iar **Full Name** (2) arată calea
 completă. În **Barcode** (3) scrieți codul de bare al poliței, cel scanat la mutarea loturilor (pasul
-7). Dacă îl lăsați gol, eticheta folosește numele poliței.
+7). Codul de bare trebuie să fie **unic** între polițe: la salvare, un cod deja folosit pe altă poliță
+este refuzat cu mesajul „The rack barcode … is already used” (secțiunea 9). Dacă îl lăsați gol,
+eticheta folosește numele poliței, iar regula de unicitate nu se aplică.
 
 ![Formularul poliței P01: Secțiune S1 (1), Full Name Hala: H1/Zona: Z1/Raft: R01/Secțiune: S1/Polița: P01 (2) și Barcode H1-Z1-R01-S1-P01 (3)](../static/description/03_polita_formular.png)
 
@@ -170,6 +172,9 @@ coloane de amplasare, filtrate pe produs.
 3. Pentru o listă de culegere pe polițe, folosiți căutarea după **Hala**, **Zone Location** sau
    **Rack Location**, ori gruparea **Hala** / **Zona** / **Raft** / **Secțiune** / **Polița** din
    meniul de căutare.
+4. Coloana **Hala** urmează lotul, ca zona, raftul, secțiunea și polița: dacă mutați lotul pe o
+   poliță din altă hală, coloana **Hala** și gruparea după **Hala** din lista de stoc se schimbă
+   odată cu lotul. Stocul fără lot păstrează **Hala** produsului.
 
 ![Lista Locații filtrată pe produsul CBL-CU25: două rânduri în WH/Stock, LOT-2026-001 cu 100,00 și LOT-2026-002 cu 200,00 (1); coloanele Hala H1, Zone Location Z1, Shelf Location R01, Section Location S1 și Rack Location P01, respectiv P02 (2)](../static/description/10_stoc_pe_polite.png)
 
@@ -223,18 +228,28 @@ locații decât locația principală a halei.
       butonul **În stoc**.
 - [ ] În *Raportare → Locații*, coloanele **Hala** … **Rack Location** arată amplasarea pe fiecare lot;
       gruparea după **Polița** funcționează.
+- [ ] Salvarea unei polițe cu un cod de bare deja folosit pe altă poliță este refuzată cu mesajul
+      „The rack barcode … is already used”; o poliță fără cod de bare se salvează.
+- [ ] După mutarea unui lot pe o poliță din altă hală (**Hala** schimbată pe lot), în *Raportare →
+      Locații* coloana **Hala** a lotului și gruparea după **Hala** arată noua hală; stocul fără lot
+      arată hala produsului.
+- [ ] În *Change lot*, scanarea unui cod de bare existent pe mai multe polițe (duplicate vechi) dă
+      mesajul „Several locations with barcode … were found, fix the duplicate”.
 - [ ] Ecranul *Change lot* recunoaște scanarea lotului și a poliței (câmpurile se completează); notați
       că butoanele **Apply** / **Reset** lipsesc (pasul 7).
 
 ## 9. Mesaje de eroare frecvente
 
-Mesajele apar în ecranul *Change lot*, la scanare.
+Primele patru mesaje apar în ecranul *Change lot*, la scanare; ultimul, la salvarea poliței. Cele
+două mesaje noi, cu cod de bare, apar în engleză în interfața română (nu au încă traducere).
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Lotul/numărul de serie … nu a fost găsit | Primul cod scanat nu este numele unui lot (de exemplu ați scanat întâi polița) | Scanați întâi eticheta lotului, apoi pe cea a poliței |
 | Locația … nu a fost găsită | Codul scanat după lot nu este codul de bare al niciunei polițe | Verificați câmpul **Barcode** al poliței și retipăriți eticheta |
 | Au fost găsite mai multe loturi/numere de serie …, scanați altul | Același nume de lot există la mai multe produse | Mutați lotul manual, din formularul lotului (tabul **Locație**) |
+| Several locations with barcode … were found, fix the duplicate | Codul scanat după lot există la mai multe polițe (duplicate rămase de dinainte de regula de unicitate) | Corectați codul de bare al polițelor duplicate (fiecare poliță cu cod propriu), apoi scanați din nou |
+| The rack barcode … is already used | La salvarea poliței, codul de bare introdus există deja pe altă poliță | Folosiți un cod de bare unic pe poliță |
 
 ## 10. Capturi de ecran
 
@@ -272,8 +287,9 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Un lot nou primește amplasarea produsului la creare, oriunde ar fi recepționat. Un lot existent o
   primește din nou doar la recepția **direct** în locația principală a halei (nu și într-o sublocație
   a ei); atunci amplasarea modificată manual pe lot se pierde și revine la cea a produsului.
-- În lista de stoc, coloana **Hala** vine de la produs, iar celelalte niveluri (zonă … poliță) vin de
-  la lot: pentru produsele fără loturi, doar **Hala** este completată.
+- În lista de stoc, toate nivelurile (hală, zonă, raft, secțiune, poliță) urmează lotul: la mutarea
+  lotului pe o poliță din altă hală se schimbă și coloana **Hala** și gruparea după ea. Doar stocul
+  fără lot păstrează **Hala** produsului (și are completată doar **Hala**, nu și celelalte niveluri).
 - Mai multe etichete sunt încă în engleză în interfața română (**Zone Location**, **Rack Location**,
   **Full Name**, **Barcode**, **Change lot**, **Rack Labels**, **Lot Scanned**): păstrați-le în
   manual exact așa până la completarea traducerii.
