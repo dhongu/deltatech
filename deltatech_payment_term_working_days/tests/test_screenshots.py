@@ -1,14 +1,15 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 #
-# Screenshots of the module, generated during the tests, in Romanian.
+# Screenshots of the consultant sheet: Romanian for the sheet (static/description/), English for
+# readme/USAGE.md (static/description/en/), plus the demo GIF of the Apps page (en/demo.gif).
 #
 # Seeds: the 2026 Romanian public holidays on the company, a payment term with a line in
 # working days and a line in calendar days moved to the next working day, a 45 working
 # days term (legal ceiling warning) and an invoice issued before Easter with the first term.
 #
 # Run:
-#   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_payment_term_working_days,l10n_ro_doc_screenshots \
+#   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_payment_term_working_days,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
 import unittest
 from datetime import UTC, date, datetime, time, timedelta
@@ -20,7 +21,7 @@ from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 try:
-    from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
 except ImportError:
     ScreenshotCase = None
 
@@ -43,6 +44,62 @@ RO_HOLIDAYS_2026 = [
     (date(2026, 12, 26), "A doua zi de Crăciun"),
 ]
 
+# The Due Date column of the journal items is optional and hidden by default (the tax grids are
+# hidden instead), and a scripted click
+# does not open the column menu: the column is saved as shown in the list preferences of the
+# renderer, then the tab is switched back and forth for the list to be mounted again with it.
+SHOW_DUE_DATE = """(async () => {
+    const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const tab = (name) => document.querySelector(`.o_notebook .nav-link[name='${name}']`);
+    const activate = async (name) => {
+        for (let i = 0; i < 30 && !tab(name)?.classList.contains("active"); i++) {
+            tab(name)?.click();
+            await pause(300);
+        }
+        await pause(500);
+    };
+    await activate("aml_tab");
+    const renderers = [];
+    const walk = (node) => {
+        const comp = node.component;
+        if (comp && comp.saveOptionalActiveFields && comp.keyOptionalFields.includes(",line_ids,list,")) {
+            renderers.push(comp);
+        }
+        Object.values(node.children || {}).forEach(walk);
+    };
+    walk(odoo.__WOWL_DEBUG__.root.__owl__);
+    for (const renderer of renderers) {
+        renderer.optionalActiveFields.date_maturity = true;
+        // the tax grids are not needed here and leave the Due Date column too narrow
+        renderer.optionalActiveFields.tax_tag_ids = false;
+        renderer.saveOptionalActiveFields(
+            renderer.allColumns.filter((col) => col.optional && renderer.optionalActiveFields[col.name])
+        );
+    }
+    await activate("invoice_tab");
+    await activate("aml_tab");
+    // the list keeps the column widths of its first rendering: room for the full column title
+    document.querySelectorAll(".o_notebook th[data-name='date_maturity']").forEach((th) => {
+        th.style.width = "150px";
+        th.style.minWidth = "150px";
+    });
+    await pause(300);
+})()"""
+
+# The browser of the screenshots runs in UTC: the public holidays (midnight in Bucharest) are shown
+# in the Bucharest time zone, then the list is loaded again through the view switcher.
+SHOW_BUCHAREST_TIME = """(async () => {
+    const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    luxon.Settings.defaultZone = "Europe/Bucharest";
+    for (const view of ["calendar", "list"]) {
+        for (let i = 0; i < 20 && !document.querySelector(`.o_${view}_view`); i++) {
+            document.querySelector(`.o_switch_view.o_${view}`).click();
+            await pause(300);
+        }
+    }
+    await pause(800);
+})()"""
+
 
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
@@ -52,10 +109,13 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
     @AccountTestInvoicingCommon.setup_country("ro")
     def setUpClass(cls):
         if ScreenshotCase is None:
-            raise unittest.SkipTest("l10n_ro_doc_screenshots indisponibil")
+            raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         company = cls.prepare_ro_company(name="Demo Termene SRL")
-        cls.env.ref("base.user_admin").write({"company_ids": [(4, company.id)], "company_id": company.id})
+        # the public holidays are shown in the time zone of the user: midnight in Bucharest
+        cls.env.ref("base.user_admin").write(
+            {"company_ids": [(4, company.id)], "company_id": company.id, "tz": "Europe/Bucharest"}
+        )
         env = cls.env
 
         company.tz = "Europe/Bucharest"
@@ -94,7 +154,15 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
                 ],
             }
         )
-        product = env["product.product"].create({"name": "Servicii de consultanță", "type": "service"})
+        # a service is income from services rendered: 704, not 707 (sale of goods)
+        income_704 = env["account.account"].search(
+            [("code", "=like", "704%"), ("company_ids", "in", company.id)], limit=1
+        )
+        product = env["product.product"].create(
+            {"name": "Servicii de consultanță", "type": "service", "property_account_income_id": income_704.id}
+        )
+        # the Preview of the payment terms is computed for the invoice date of the example
+        env.ref("account.action_payment_term_form").context = "{'example_date': '2026-04-09'}"
         partner = env["res.partner"].create(
             {"name": "Client Demo SRL", "country_id": env.ref("base.ro").id, "lang": "ro_RO"}
         )
@@ -107,34 +175,95 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
             invoice_line_ids=[Command.create({"product_id": product.id, "quantity": 1, "price_unit": 1000.0})],
             post=True,
         )
+        # the label of the sales tax on the printed invoice, in the language of the screenshot
+        tax = cls.invoice.invoice_line_ids.tax_ids
+        tax.with_context(lang="ro_RO").invoice_label = "TVA 21%"
+        tax.with_context(lang="en_US").invoice_label = "VAT 21%"
+
+    def _shots(self):
+        env = self.env
+        leaves = env.ref("resource.action_resource_calendar_leave_tree").id
+        leaves_menu = env.ref("resource.menu_view_resource_calendar_leaves_search").id
+        # opened through the action, else the breadcrumb shows the "New" chip on a saved record
+        terms = env.ref("account.action_payment_term_form").id
+        invoices = env.ref("account.action_move_out_invoice").id
+        return [
+            # 1. the public holidays of the company, read by the module
+            {
+                "url": f"action={leaves}&menu_id={leaves_menu}&view_type=list",
+                "name": "01_sarbatori_legale.png",
+                "wait": ".o_list_view",
+                "eval": SHOW_BUCHAREST_TIME,
+                "settle": 1500,
+            },
+            # 2. the payment term: a line in working days, a line in calendar days, the move option
+            {
+                "url": f"action={terms}&id={self.term.id}&model=account.payment.term&view_type=form",
+                "name": "02_termen_zile_lucratoare.png",
+                "wait": ".o_form_view",
+                "highlight": [
+                    "div[name='line_ids'] tr.o_data_row",
+                    "div[name='postpone_to_working_day']",
+                ],
+                "settle": 2000,
+                "full": True,
+            },
+            # 3. the legal ceiling warning on a 45 working days term
+            {
+                "url": f"action={terms}&id={self.term_long.id}&model=account.payment.term&view_type=form",
+                "name": "03_avertisment_plafon_legal.png",
+                "wait": ".o_form_view",
+                "highlight": [".o_form_sheet .alert-warning"],
+                "settle": 2000,
+                "full": True,
+            },
+            # 4. the posted invoice: the receivable lines carry the moved due dates
+            {
+                "url": f"action={invoices}&id={self.invoice.id}&model=account.move&view_type=form",
+                "name": "04_factura_scadente.png",
+                "wait": ".o_form_view",
+                "click_tab": "Journal Items",
+                "eval": SHOW_DUE_DATE,
+                "eval_wait": 500,
+                "highlight": ["div[name='line_ids'] tr.o_data_row:nth-child(n+3)"],
+                "settle": 2500,
+                "full": True,
+            },
+            # 5. the printed invoice lists the installments with their due dates
+            self.report_shot("account.report_invoice", self.invoice, "05_factura_tiparita.png"),
+        ]
 
     def test_capture_fise(self):
-        # opened through the action, else the breadcrumb shows the "New" chip on a saved record
-        terms = self.env.ref("account.action_payment_term_form").id
-        # the printed invoice lists the installments with their due dates
-        invoice_shot = self.report_shot("account.report_invoice", self.invoice, "working_days_invoice_due_dates.png")
-        self.capture_screenshots(
-            [
-                {
-                    "url": f"action={terms}&id={self.term.id}&model=account.payment.term&view_type=form",
-                    "name": "working_days_payment_term.png",
-                    "wait": ".o_form_view",
-                    "highlight": [
-                        "div[name='line_ids'] td[name='day_count']",
-                        "div[name='postpone_to_working_day']",
-                    ],
-                    "settle": 2000,
-                    "full": True,
-                },
-                {
-                    "url": f"action={terms}&id={self.term_long.id}&model=account.payment.term&view_type=form",
-                    "name": "working_days_legal_warning.png",
-                    "wait": ".o_form_view",
-                    "highlight": [".o_form_sheet .alert-warning"],
-                    "settle": 2000,
-                    "full": True,
-                },
-                invoice_shot,
-            ],
-            viewport=(1500, 1000),
-        )
+        self.capture_screenshots(self._shots(), viewport=(1500, 1000))
+
+    def test_capture_usage(self):
+        self.capture_screenshots(self._shots(), viewport=(1500, 1000), lang="en_US")
+
+    def _gif_steps(self):
+        env = self.env
+        terms = env.ref("account.action_payment_term_form").id
+        terms_menu = env.ref("account.menu_action_payment_term_form").id
+        invoices = env.ref("account.action_move_out_invoice").id
+        invoices_menu = env.ref("account.menu_action_move_out_invoice_type").id
+        return [
+            {
+                "goto": f"action={terms}&menu_id={terms_menu}&id={self.term.id}&model=account.payment.term&view_type=form"
+            },
+            {"caption": "Each line counts calendar or working days", "hold": 600},
+            {"move": "div[name='line_ids'] tr.o_data_row:first-child td[name='day_count']", "hold": 1800},
+            {"caption": "Due dates can move off weekends and holidays"},
+            {"move": "div[name='postpone_to_working_day']", "hold": 2000},
+            {
+                "goto": f"action={invoices}&menu_id={invoices_menu}&id={self.invoice.id}"
+                "&model=account.move&view_type=form"
+            },
+            {"caption": "An invoice issued on the Thursday before Easter", "hold": 1500},
+            {"click": ".o_notebook .nav-link[name='aml_tab']", "wait_after": "div[name='line_ids']"},
+            {"eval": SHOW_DUE_DATE, "hold": 800},
+            {"caption": "Easter is skipped, Saturday becomes Monday"},
+            {"move": "div[name='line_ids'] tr.o_data_row:nth-child(3) td[name='date_maturity']", "hold": 3000},
+            {"caption": "", "hide_cursor": True, "hold": 600},
+        ]
+
+    def test_capture_gif(self):
+        self.capture_gif(self._gif_steps(), lang="en_US")
