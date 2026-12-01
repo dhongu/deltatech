@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
 
 
-            <xpath expr="//setting[@id='sell_purchase_uom']" position="after">
+            <xpath expr="//app[@name='stock']//setting[@id='sell_purchase_uom']" position="after">
                 <setting
                     id="alternative_search"
                     name="alternative_search"
