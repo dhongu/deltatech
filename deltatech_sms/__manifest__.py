@@ -6,6 +6,7 @@
     "name": "SMS Custom Gateway",
     "summary": "Send Odoo SMS through your own 4Pay or Wapi account instead of IAP",
     "version": "19.0.1.0.4",
+    "consultant_sheet": "simple",
     "author": "Terrabit, Dorin Hongu, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Extra Tools",
