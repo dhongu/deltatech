@@ -9,9 +9,7 @@
                     <field name="state" invisible="1" />
                     <field name="name" invisible="1" />
                     <group invisible="state!='choose'" string="Export">
-                        <group>
-                            <field name="domain" widget="domain" />
-                        </group>
+                        <field name="domain" widget="domain" options="{'model': 'ir.attachment'}" />
                     </group>
                     <div invisible="state!='get'">
                         <h2>Export Complete</h2>
@@ -25,7 +23,7 @@
                             />
                         </p>
                         <div class="alert alert-warning" role="alert" invisible="not missing_info">
-                            <strong>Attachments without readable content (not included in the archive):</strong>
+                            <p class="fw-bold mb-1">Attachments without readable content (not included in the archive):</p>
                             <field name="missing_info" nolabel="1" />
                         </div>
                     </div>

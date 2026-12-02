@@ -1,4 +1,5 @@
 import base64
+import os
 import zipfile
 from io import BytesIO
 
@@ -35,3 +36,21 @@ class TestExportAttachment(TransactionCase):
         self.assertEqual(wizard.exported_count, 2)
         self.assertEqual(wizard.skipped_url_count, 1)
         self.assertFalse(wizard.missing_info)
+
+    def test_export_reports_missing_content(self):
+        Attachment = self.env["ir.attachment"]
+        self.env["ir.config_parameter"].sudo().set_param("ir_attachment.location", "file")
+        lost = Attachment.create({"name": "lost.txt", "raw": b"content lost from the filestore 4417"})
+        kept = Attachment.create({"name": "kept.txt", "raw": b"content still in the filestore 4417"})
+
+        # simulate a file lost from the filestore: size is still declared, content is gone
+        os.remove(lost._full_path(lost.store_fname))
+        lost.invalidate_recordset()
+        self.assertTrue(lost.file_size)
+
+        wizard, archive = self._export(lost | kept)
+
+        self.assertEqual(archive.namelist(), [kept.store_fname])
+        self.assertEqual(wizard.exported_count, 1)
+        self.assertIn(f"[{lost.id}] lost.txt", wizard.missing_info)
+        self.assertNotIn("kept.txt", wizard.missing_info)

@@ -20,8 +20,8 @@ class ExportAttachment(models.TransientModel):
     data_file = fields.Binary(string="File", readonly=True)
     state = fields.Selection([("choose", "choose"), ("get", "get")], default="choose")
     domain = fields.Char(default='[("mimetype","not in",["application/pdf"])]')
-    exported_count = fields.Integer(readonly=True)
-    skipped_url_count = fields.Integer(readonly=True)
+    exported_count = fields.Integer(string="Exported attachments", readonly=True)
+    skipped_url_count = fields.Integer(string="Skipped URL attachments", readonly=True)
     missing_info = fields.Text(string="Attachments without content", readonly=True)
 
     def _get_archive_member_name(self, attachment):
@@ -76,6 +76,7 @@ class ExportAttachment(models.TransientModel):
 
         return {
             "type": "ir.actions.act_window",
+            "name": self.env._("Export attachment"),
             "res_model": "export.attachment",
             "view_mode": "form",
             "res_id": self.id,
