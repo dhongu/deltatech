@@ -149,6 +149,10 @@ class StockPicking(models.Model):
                                 selection = fields_info[f_name].get("selection", [])
                                 return dict(selection).get(val, val)
                             elif f_type in ["one2many", "many2many"]:
+                                if isinstance(val, models.BaseModel):
+                                    # valoarea veche e un recordset, nu o listă de comenzi:
+                                    # o arătăm prin numele liniilor, nu ca „stock.move(7, 8)"
+                                    return " | ".join(format_record_ref(None, rec) for rec in val)
                                 formatted_commands = []
                                 target_model_name = fields_info[f_name]["relation"]
                                 target_model = self.env[target_model_name]

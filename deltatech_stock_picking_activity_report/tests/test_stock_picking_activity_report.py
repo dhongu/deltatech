@@ -419,3 +419,22 @@ class TestStockPickingActivityReport(TransactionCase):
         record = self._records(picking)
         self.assertEqual(record.change_date, date(2026, 12, 3))
         self.assertTrue(record.activity_log.startswith("01:30:00 - "), record.activity_log)
+
+    def test_old_lines_logged_by_name(self):
+        """Valoarea veche a liniilor apare prin numele lor, nu ca recordset tehnic."""
+        picking = self._new_picking().with_user(self.stock_user)
+        move = picking.move_ids
+        picking.write({"move_ids": [(1, move.id, {"product_uom_qty": 2.0})]})
+
+        log = self._records(picking).activity_log
+        self.assertNotIn("stock.move(", log)
+        self.assertIn(f"{move.display_name} -> Update", log)
+
+    def test_record_display_name(self):
+        picking = self._new_picking().with_user(self.stock_user)
+        picking.action_confirm()
+
+        record = self._records(picking)
+        self.assertIn(picking.name, record.display_name)
+        self.assertIn(self.stock_user.name, record.display_name)
+        self.assertNotIn("stock.picking.activity.record", record.display_name)
