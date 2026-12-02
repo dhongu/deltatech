@@ -202,3 +202,27 @@ class TestSaleReturnCause(TransactionCase):
         self.assertEqual(order_2.return_amount, -credit_2.amount_total_signed)
         self.assertNotEqual(order_1.return_amount, order_2.return_amount)
         self.assertEqual(order_3.return_amount, 0.0)
+
+    def test_08_grouped_credit_note_split_per_order(self):
+        """#3532: a credit note grouping several orders gives each order only its own lines"""
+        order_1 = self._create_order(return_cause_id=self.return_cause.id)
+        order_2 = self._create_order(return_cause_id=self.return_cause.id)
+        order_2.order_line.price_unit = 200.0
+        orders = order_1 | order_2
+        orders.action_confirm()
+        invoice = orders._create_invoices(grouped=False)
+        self.assertEqual(len(invoice), 1, "both orders go on the same invoice")
+        invoice.action_post()
+        move_reversal = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=invoice.ids)
+            .create({"date": fields.Date.today(), "reason": "Test Refund", "journal_id": invoice.journal_id.id})
+        )
+        credit_note = self.env["account.move"].browse(move_reversal.refund_moves()["res_id"])
+        credit_note.action_post()
+        orders.check_and_update_return_amount()
+        total = -credit_note.amount_total_signed
+        line_1 = credit_note.invoice_line_ids.filtered(lambda line: line.sale_line_ids.order_id == order_1)
+        self.assertAlmostEqual(order_1.return_amount, total * line_1.price_total / credit_note.amount_total, 2)
+        self.assertAlmostEqual(order_1.return_amount + order_2.return_amount, total, 2)
+        self.assertLess(order_1.return_amount, order_2.return_amount)
