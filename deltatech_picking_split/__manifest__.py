@@ -3,7 +3,7 @@
 {
     "name": "Picking Split",
     "summary": "Split a transfer into a backorder manually, line by line",
-    "version": "20.0.1.0.5",
+    "version": "20.0.1.0.6",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",

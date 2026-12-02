@@ -1,3 +1,12 @@
+## 20.0.1.0.6 (2026-12-02)
+
+- Fixed: when every line kept its whole demand, the wizard still created an
+  empty backorder and posted its link on the transfer. It now refuses the split,
+  as it does when every line keeps nothing (before, that case silently did nothing).
+- Fixed: keeping less than the reserved quantity removed the whole reservation
+  of the line, so a Ready transfer went back to Waiting. The kept quantity is now
+  reserved again on the lines that were reserved before the split.
+
 ## 20.0.1.0.5 (2026-12-02)
 
 - Fixed PICKSPLIT-001: the manual backorder wizard proposed as kept quantity the

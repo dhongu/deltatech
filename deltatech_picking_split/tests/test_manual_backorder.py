@@ -106,3 +106,29 @@ class TestManualBackorder(TransactionCase):
         self.assertAlmostEqual(move.product_uom_qty, 0.5)
         self.assertAlmostEqual(backorder.move_ids.product_uom_qty, 0.5)
         self.assertEqual(backorder.move_ids.uom_id, dozen)
+
+    def test_keep_all_refused(self):
+        """Keeping the whole demand on every line no longer creates an empty backorder"""
+        wizard = self._wizard(5.0)
+        with self.assertRaises(UserError):
+            wizard.do_create_backorder()
+        self.assertFalse(self._backorders())
+
+    def test_keep_nothing_refused(self):
+        wizard = self._wizard(0.0)
+        with self.assertRaises(UserError):
+            wizard.do_create_backorder()
+        self.assertEqual(self.move.product_uom_qty, 5.0)
+        self.assertFalse(self._backorders())
+
+    def test_split_keeps_reservation(self):
+        """Keeping less than the reserved quantity keeps the kept quantity reserved"""
+        warehouse = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1)
+        self.env["stock.quant"]._update_available_quantity(self.product, warehouse.lot_stock_id, 10.0)
+        self.picking.action_assign()
+        self.assertEqual(self.picking.state, "assigned")
+        self._wizard(3.0).do_create_backorder()
+        self.assertEqual(self.move.product_uom_qty, 3.0)
+        self.assertEqual(self.move.quantity, 3.0)
+        self.assertEqual(self.picking.state, "assigned")
+        self.assertEqual(self._backorders().move_ids.product_uom_qty, 2.0)
