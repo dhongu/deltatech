@@ -171,6 +171,7 @@ class TestReceptionNoteScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
                 "wait": ".o_form_view div[name='order_line'] .o_data_row",
                 "highlight": [
                     "div[name='reception_type']",
+                    "div[name='date_sent']",
                     ".o_statusbar_status",
                     "div[name='order_line'] td[name='product_qty']",
                 ],

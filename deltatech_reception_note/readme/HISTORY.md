@@ -1,3 +1,8 @@
+## 19.0.0.1.11 (2026-12-02)
+
+- Screenshot `03_rfq_doar_cereri.png` (RO and EN) regenerated: the *Date sent* of the RFQ created by
+  the *Create reception note* wizard is now filled and highlighted, as the consultant sheet says.
+
 ## 19.0.0.1.10 (2026-12-02)
 
 - Fixed: the *RFQ Only* order created by *Create reception note* now has *Date sent* filled (RECEPTION-008).
