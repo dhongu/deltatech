@@ -1,3 +1,12 @@
+## 19.0.1.15.0 (2026-12-02)
+
+- Replacing an optimized image with a new one clears the *Image Optimized On* flag of the attachment,
+  so the next batch optimizes the new content (originals and variants). Refs #3677.
+- Recompressing a transparent original to WebP now refreshes the gallery image checksum, so the
+  duplicates report keeps recognizing identical content. Refs #3678.
+- *Duplicated Images*: searching by *Product* works (searchable field over all images of the group,
+  not only the 10 shown in the label). Refs #3679.
+
 ## 19.0.1.14.2 (2026-11-28)
 
 - Background removal wizard: *Apply* no longer overwrites an image that was replaced after the preview
