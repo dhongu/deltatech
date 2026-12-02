@@ -2,6 +2,8 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
+from markupsafe import Markup
+
 from odoo import fields, models
 from odoo.exceptions import UserError
 
@@ -47,10 +49,11 @@ class PurchaseOrder(models.Model):
             if order.ignore_quantities:
                 lines = order.with_company(order.company_id).reduce_from_rfq()
                 if lines:
-                    message = self.env._("Quantities forced on this reception note:<br />")
+                    message = Markup(self.env._("Quantities forced on this reception note:<br />"))
                     for line in lines:
-                        message += self.env._(
-                            "Product [{product_code}]{product_name}: quantity: {quantity} {uom}<br />"
+                        # Markup.format escapes the values, the <br /> of the translated text stays HTML
+                        message += Markup(
+                            self.env._("Product [{product_code}]{product_name}: quantity: {quantity} {uom}<br />")
                         ).format(
                             product_code=line["product_id"].default_code,
                             product_name=line["product_id"].name,
