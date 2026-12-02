@@ -4,7 +4,7 @@
 
 {
     "name": "Download File",
-    "version": "19.0.0.1.5",
+    "version": "19.0.0.1.6",
     "author": "Terrabit,Dorin Hongu",
     "summary": "Open PDF reports directly in a new browser tab",
     "website": "https://www.terrabit.ro",

@@ -1,3 +1,9 @@
+## 19.0.0.1.6 (2026-12-02)
+
+- The Direct Download flag now reaches the PDF handler: it is kept by the action cleaning
+  (Print menu) and added to the dictionary returned by `report_action` (buttons), so a report
+  with Direct Download checked is downloaded instead of opened in a new tab (#3513).
+
 ## 19.0.0.1.5 (2026-10-06)
 
 - Apps Store description: what the module does and why, with a Configuration section for
