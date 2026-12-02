@@ -44,7 +44,7 @@ Nu există setări. Se instalează modulul (depinde de `sale_stock`); indicatoru
 
 Etichetele apar în interfața în română astfel: **Is ready** = „Este gata”, filtrul **Is Ready** = „Este gata”, **Available** = „Disponibil”; politicile de livrare au denumirile traduse de Odoo.
 
-### Oferte (ciornă sau trimise)
+### Pasul 1 — Oferte (ciornă sau trimise)
 
 Oferta este **pregătită** când stocul fizic minus ieșirile în așteptare acoperă cantitatea de livrat:
 
@@ -61,13 +61,13 @@ Reguli de calcul:
 - liniile de servicii sau produse nestocate nu au stoc, deci la politica `one` o ofertă cu o astfel de
   linie (de exemplu transport) nu devine verde.
 
-### Comenzi confirmate
+### Pasul 2 — Comenzi confirmate
 
 Comanda este pregătită când transferurile ei au stoc rezervat: orice mutare rezervată la `direct`,
 toate mutările transferurilor neterminate la `one`. Comanda rămâne pregătită după livrare până la
 facturarea completă; comenzile anulate nu sunt niciodată pregătite.
 
-### Unde se vede
+### Pasul 3 — Unde se vede
 
 - în listele de oferte și comenzi, rândurile pregătite apar în verde;
 - filtrul **Is Ready** din căutare întoarce comenzile pregătite;
