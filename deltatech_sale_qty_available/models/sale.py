@@ -24,6 +24,7 @@ class SaleOrder(models.Model):
         "order_line.product_id.qty_available",
         "order_line.product_id.outgoing_qty",
         "order_line.qty_to_deliver",
+        "order_line.product_uom_id",
         "picking_ids.state",
         "picking_ids.move_ids.quantity",
         "picking_ids.move_ids.product_uom_qty",
@@ -36,15 +37,7 @@ class SaleOrder(models.Model):
                 "sale",
             ] and order.invoice_status not in ["invoiced"]
             if is_ready and order.state in ("draft", "sent"):
-                if order.picking_policy == "direct":
-                    is_ready = False
-                    for line in order.order_line:
-                        available = line.product_id.qty_available - line.product_id.outgoing_qty
-                        is_ready = is_ready or (available >= line.qty_to_deliver)
-                else:
-                    for line in order.order_line:
-                        available = line.product_id.qty_available - line.product_id.outgoing_qty
-                        is_ready = is_ready and (available >= line.qty_to_deliver)
+                is_ready = order._is_quotation_stock_ready()
 
             if is_ready and order.state not in ["draft", "sent"]:
                 # verific daca comanzile de livrare au stocul rezervat
@@ -60,6 +53,32 @@ class SaleOrder(models.Model):
                         for move in picking.move_ids:
                             is_ready = is_ready and (move.quantity == move.product_uom_qty)
             order.is_ready = is_ready
+
+    def _is_quotation_stock_ready(self):
+        """Stock check for draft/sent quotations.
+
+        The demand of each line is converted from the sales UoM to the stock UoM
+        of the product, and the demand of lines with the same product is
+        cumulated, so the same stock is not reused by several lines.
+        """
+        self.ensure_one()
+        results = []
+        allocated = {}  # product -> quantity (stock UoM) already used by previous lines
+        for line in self.order_line:
+            product = line.product_id
+            demand = line.qty_to_deliver
+            if line.product_uom_id and product and line.product_uom_id != product.uom_id:
+                demand = line.product_uom_id._compute_quantity(demand, product.uom_id, round=False)
+            available = product.qty_available - product.outgoing_qty - allocated.get(product, 0.0)
+            ready = available >= demand
+            results.append(ready)
+            if ready and demand > 0:
+                allocated[product] = allocated.get(product, 0.0) + demand
+        if not results:
+            return True
+        if self.picking_policy == "direct":
+            return any(results)
+        return all(results)
 
     @api.model
     def _search_is_ready(self, operator, value):
