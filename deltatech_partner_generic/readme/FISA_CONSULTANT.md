@@ -120,8 +120,8 @@ jurnalele de bancă și de numerar nebifate cu **Restricție generică**.
 
 Găsiți pe ecran: deschideți lista câmpului **Jurnal**. Verificați că jurnalul de bancă bifat la Pasul 2
 lipsește din listă. Jurnalul propus la crearea plății este și el unul permis (aici **Numerar**), chiar dacă
-jurnalul restricționat e primul jurnal de bancă al companiei. La plăți, restricția se aplică doar pe
-partenerul generic însuși, nu și pe contactele lui.
+jurnalul restricționat e primul jurnal de bancă al companiei. Restricția se aplică și plăților pe contactele (persoanele de
+contact) partenerului generic, ca la bloc la facturare.
 
 ![Plata de client în ciornă pentru Generic ①, 108,90 lei: câmpul Jurnal ② are lista deschisă, care propune doar jurnalul Numerar, fără jurnalul Bancă restricționat](../static/description/05_plata_jurnale_permise.png)
 
