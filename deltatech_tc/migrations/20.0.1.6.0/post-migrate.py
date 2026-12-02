@@ -16,6 +16,10 @@ def migrate(cr, version):
     """
     if not version:
         return
+    cr.execute("SELECT value FROM ir_config_parameter WHERE key = 'deltatech_tc.group_errors'")
+    row = cr.fetchone()
+    if row and row[0].strip() == "0":
+        return  # grouping turned off: keep every job in error
     cr.execute(
         """
         SELECT id, station_id, job_type, callback_model, callback_res_id, callback_method, error,

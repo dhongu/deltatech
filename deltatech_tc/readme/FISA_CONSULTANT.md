@@ -99,6 +99,10 @@ Nu se folosesc conturi contabile. Date minime pentru demo:
    rulează din oră în oră. Pe o bază mai veche poate exista parametrul
    `deltatech_tc.pg_done_ttl_days`: dacă e completat doar el, el decide (în zile; `0` = paginile
    urmează regula celorlalte joburi), nu implicitul de 6 ore.
+7. Joburile în **Eroare** se păstrează 7 zile (parametrul `deltatech_tc.error_ttl_days`; înainte de
+   versiunea 20.0.1.6.0 erau 90). O eroare repetată rămâne oricum în ultimul ei job, cu numărul de
+   repetări și data primei apariții. Parametrul `deltatech_tc.group_errors` (implicit `1`) grupează
+   erorile repetate; cu `0` fiecare job în eroare rămâne separat.
 
 ## 6. Flux de utilizare
 
@@ -170,6 +174,10 @@ stația, **Tip job** și **Stare**:
 - **Finalizat** (rând verde) — executat cu succes;
 - **Eroare** (rând roșu) — stația a raportat o eroare.
 
+La joburile în **Eroare**, coloana **Repetări** arată de câte ori a apărut aceeași eroare, iar
+coloana **Prima eroare** (ascunsă implicit, se afișează din meniul coloanelor opționale) data primei
+apariții.
+
 Tipurile de job din coloana **Tip job** sunt **Ping**, **Cerere HTTP (rețea locală)** și **Interogare
 PostgreSQL (LAN)**, plus cele adăugate de modulele specializate.
 
@@ -194,6 +202,14 @@ preluare (15 minute implicit): joburile care nu schimbă nimic dacă se repetă 
 `GET`/`HEAD`, interogările PostgreSQL, care doar citesc) se oferă din nou stației; celelalte rămân **Preluat**, pentru că s-ar putea să se fi
 executat deja. Înainte de **Reîncearcă** pe un astfel de job, verificați pe aparat sau la ANAF dacă
 operația a avut loc.
+
+**Erorile repetate.** Când un job pică la fel ca un job anterior aflat încă în **Eroare** (aceeași
+stație, același tip de job, același modul care l-a cerut și același cod de eroare — de exemplu
+`connect_failed` la PostgreSQL — sau, pentru celelalte joburi, același mesaj), jobul nou preia
+contorul celor vechi, iar acestea se șterg. În listă rămâne un singur job, cu **Repetări** = de câte
+ori a apărut eroarea și **Prima eroare** = când a început. Tab-ul **Eroare** al formularului arată
+ambele câmpuri deasupra mesajului. O eroare cu alt cod sau pe altă stație rămâne job separat.
+**Reîncearcă** readuce **Repetări** la 1 și golește **Prima eroare**.
 
 ![Formularul unui job HTTP request (LAN), de tip Cerere HTTP (rețea locală), în starea Eroare, cu tab-ul Eroare deschis și mesajul host 192.168.1.60 is not in TERRABIT_HTTP_ALLOW; butonul Reîncearcă din antet este evidențiat 1](../static/description/05_job_eroare.png)
 
@@ -255,7 +271,10 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 - [ ] Un utilizator cu rolul **Operator** nu vede meniul **Setări → Terrabit Connect**.
 - [ ] După **Regenerează cheia**, stația nu se mai conectează până la importul noului `station.conf`.
 - [ ] Un job în **Eroare** are mesajul în tab-ul **Eroare**, iar **Reîncearcă** îl readuce **În
-  așteptare**.
+  așteptare**, cu **Repetări** = 1 și **Prima eroare** goală.
+- [ ] Aceeași eroare repetată (de exemplu o stație PostgreSQL fără acces la baza de date) lasă un
+  singur job în **Eroare**, cu **Repetări** egal cu numărul de apariții și **Prima eroare** = prima;
+  o eroare cu alt cod rămâne job separat.
 - [ ] O stație cu agentul PostgreSQL are, după heartbeat, **Agent** = `tc-postgresql`,
   **Funcționalități** = `postgresql,pg:<profil>` (plus `pg_sql:<profil>` pentru profilurile care
   acceptă SQL trimis din modul, `allow_sql`) și, la **Interogări PostgreSQL**, interogările
@@ -265,6 +284,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 - [ ] Acțiunea planificată **Terrabit Connect: queue cleanup** rulează din oră în oră; paginile
   PostgreSQL **Finalizat** de peste 6 ore dispar la următoarea rulare, iar cu
   `deltatech_tc.done_ttl_hours` completat dispar și celelalte joburi finalizate mai vechi de atâtea ore.
+  Joburile în **Eroare** mai vechi de 7 zile (`deltatech_tc.error_ttl_days`) dispar și ele.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -273,6 +293,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 | Joburile rămân **În așteptare** | Preluarea joburilor nu e activată pe stație | Setați `TERRABIT_POLL_JOBS=1` în profilul stației |
 | **Văzut ultima dată** nu se actualizează | Cheie greșită sau regenerată, stație arhivată, adresă Odoo greșită | Descărcați din nou `station.conf` și importați-l; verificați că stația e activă |
 | Pe staging nicio stație nu răspunde, joburile copiate sunt în **Eroare** („the database was neutralized”) | La copierea bazei (staging / dezvoltare pe odoo.sh) fiecare stație primește o cheie nouă, iar joburile rămase în așteptare se închid, ca să nu ruleze a doua oară | Comportament intenționat: pentru teste descărcați `station.conf` din staging și folosiți-l pe o stație de test |
+| Un job în **Eroare** are **Repetări** mai mare de 1, iar joburile anterioare cu aceeași eroare nu mai apar în listă | Aceeași eroare s-a repetat (de exemplu `connect_failed`: stația nu ajunge la baza de date, VPN căzut); se păstrează doar ultimul job, cu contorul și **Prima eroare** | Comportament intenționat: remediați cauza (VPN, rețea, baza de date); **Prima eroare** arată de când durează problema |
 | Jobul HTTP în **Eroare**: aparatul nu e în lista permisă | Aparatul nu e în `TERRABIT_HTTP_ALLOW` pe calculatorul stației | Adăugați adresa aparatului în profilul stației |
 | „Un job HTTP are nevoie de „url” în parametri.” (*An HTTP job needs a 'url' in its payload.*) | Jobul HTTP nu are adresă | Corectați modulul sau parametrii jobului |
 | „Un job PostgreSQL are nevoie de 'profile'/'query' format din litere, cifre și liniuțe de subliniere.” (*A PostgreSQL job needs a '%(key)s' made of letters, digits and underscores.*) | Modulul de integrare a cerut un profil, o interogare sau o coloană de paginare (`key`, la SQL trimis din modul) cu nume invalid | Corectați modulul; profilul vine din configurarea stației, interogarea din fișierele `.sql` instalate pe server, iar `key` e o coloană din SQL-ul modulului |
