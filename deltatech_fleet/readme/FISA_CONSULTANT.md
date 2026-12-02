@@ -45,6 +45,10 @@ carduri, categorii) au drepturi doar pentru **Manager Flotă**; un utilizator Fl
 **Foi parcurs**, **Traseu parcurs** și **Date de bază**, dar nu poate deschide înregistrările. Pentru
 testare folosiți un **Manager Flotă**.
 
+Accesul pe companie: nivelul rezervorului (**Level Reservoir**, pe vehicul, foaie și alimentare)
+se calculează numai pentru vehiculele pe care utilizatorul are voie să le citească. Un vehicul din
+altă companie decât cele permise utilizatorului produce o eroare de acces, nu o valoare.
+
 ## 4. Conturi și date implicate
 
 Modulul nu generează note contabile. Costul alimentărilor intră în costurile vehiculului din aplicația
@@ -138,9 +142,9 @@ apar sub coloane.
 2. **Verificați** — **Odometer End** − **Odometer Start** este egal cu **Total distance**; nivelul
    rezervorului la sfârșit este aproximativ nivelul de la început + litrii alimentați − consumul normat;
    niciun traseu nu iese din perioada foii; fiecare alimentare din perioadă este în foaie.
-   Totalurile se recalculează la adăugarea sau ștergerea rândurilor, dar **nu** la modificarea
-   distanței sau a litrilor unui rând deja salvat (issue dhongu/deltatech#3680): după o astfel de
-   modificare, verificați totalurile cu sumele din coloane.
+   Totalurile (distanță, consum normat, litri, sumă) se recalculează la adăugarea sau ștergerea
+   rândurilor și, de la versiunea 19.0.1.0.6, și la modificarea distanței sau a litrilor unui rând
+   deja salvat.
 
    ![Antetul foii MS/00010: Total distance 240 marcat cu 1, Total Liter 40 marcat cu 2, Normal Consumption 15,60 marcat cu 3, Level Reservoir Start 9 marcat cu 4 și Level Reservoir End 33,40 marcat cu 5; kilometrajul 45.000 la început și 45.240 la sfârșit](../static/description/05_verificare_foaie.png)
 
@@ -214,6 +218,12 @@ combustibil.
 - [ ] **Done** este refuzat pentru o foaie fără trasee (distanță zero).
 - [ ] PDF-ul **Map Sheet** conține traseele și alimentările foii.
 - [ ] O alimentare cu litri și preț pe litru calculează suma.
+- [ ] După modificarea distanței unui traseu sau a litrilor unei alimentări deja salvate, **Total
+  distance**, **Normal Consumption**, **Total Liter** și **Total Amount** se actualizează la salvare.
+- [ ] Un utilizator cu acces doar la compania A nu poate vedea nivelul rezervorului unui vehicul din
+  compania B (eroare de acces).
+- [ ] Raportul costurilor Flotei (analiza costurilor) arată rânduri distincte pentru un vehicul cu
+  mai multe luni sau tipuri de cost (service, contract); selectarea unui rând deschide rândul corect.
 - [ ] **Distance Report** arată costul și distanța pe vehicul pentru perioada aleasă.
 - [ ] Butonul **(creare)** de pe traseu creează traseul invers, cu locațiile inversate.
 
@@ -228,7 +238,7 @@ combustibil.
 | *The Indicative must be unique !* | Indicativul este folosit de alt vehicul | Alegeți alt indicativ |
 | *Emptying the odometer value of a vehicle is not allowed.* | Kilometrajul alimentării a fost golit | Completați kilometrajul |
 | Eroare de acces la deschiderea foilor de parcurs | Utilizatorul are doar rolul *Fleet: Officer* | Acordați rolul **Manager Flotă** |
-| Totalurile foii nu corespund rândurilor | Un rând salvat a fost modificat (issue dhongu/deltatech#3680) | Ștergeți și readăugați rândul, sau corectați după remedierea issue-ului |
+| Eroare de acces la nivelul rezervorului unui vehicul | Vehiculul aparține unei companii care nu este permisă utilizatorului | Activați compania în selectorul de companii sau folosiți un utilizator cu acces la ea |
 
 ## 10. Capturi de ecran
 
@@ -261,8 +271,9 @@ raportul costului pe kilometru pe octombrie 2026.
   de data de sfârșit, **Odometer start** și **Reservoir lever start** repetate pentru valorile de
   sfârșit (vezi captura de la pasul 5). Valorile tipărite sunt corecte (sfârșitul perioadei,
   kilometrajul și nivelul rezervorului la sfârșit); etichetele se corectează în raport.
-- Issue-uri deschise relevante: dhongu/deltatech#3680 (totalurile foii), dhongu/deltatech#3681
-  (nivelul rezervorului, accesul pe companie), dhongu/deltatech#3682 (raportul de costuri).
+- Totalurile foii se recalculează și la modificarea unui rând salvat (dhongu/deltatech#3680),
+  nivelul rezervorului respectă accesul pe companie (#3681), iar raportul de costuri are un
+  identificator propriu pe fiecare rând (#3682); toate trei sunt remediate în 19.0.1.0.6.
 
 ---
 
