@@ -2,6 +2,7 @@
 
 - The date and time of the journal follow the user's timezone, not the server clock (UTC in production): the time in the log matches the chatter again, and the activity done after midnight is no longer recorded on the previous day.
 - Only the messages and notes written by a user tick **Chatter Message**. The automatic notes posted by Odoo (for example when the initial demand of a line changes) stay in the log as `System note:` lines and no longer inflate the message count of the report. The text of a message is logged on one line, without the blank lines left by its HTML.
+- The previous lines of a transfer are logged by their names, instead of the technical `stock.move(7, 8)`, and a journal entry is named after its transfer, user and date (for example `WH/OUT/00003 – Ana Popescu – 12/02/2026`) instead of `stock.picking.activity.record,5`.
 
 ## 20.0.1.1.4 (2026-12-02)
 
