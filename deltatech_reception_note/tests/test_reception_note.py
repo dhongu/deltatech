@@ -250,3 +250,13 @@ class TestPurchaseOrderReceptionType(TransactionCase):
         (confirmed | new_note).button_confirm()
         self.assertEqual(new_note.state, "purchase")
         self.assertEqual(rfq_order.order_line.product_qty, 5)
+
+    def test_forced_quantities_message_keeps_line_breaks(self):
+        """RECEPTION-007: mesajul cantitatilor fortate are randuri HTML, nu `<br />` afisat literal."""
+        self._order("rfq_only", 2, self.product.uom_id, state="sent")
+        reception_order = self._order("note", 5, self.product.uom_id)
+        reception_order.ignore_quantities = True
+        reception_order.button_confirm()
+        body = reception_order.message_ids.filtered(lambda m: "TEST_PRODUCT" in (m.body or "")).body
+        self.assertIn("<br>", body)
+        self.assertNotIn("&lt;br", body)
