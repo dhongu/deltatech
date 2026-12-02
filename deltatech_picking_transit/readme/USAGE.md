@@ -60,7 +60,7 @@
 
 ## Reassign Location (optional)
 
-10. When the system parameter `deltatech_picking_transit.use_sub_locations` is set, internal
+10. When the system parameter `deltatech_picking_transit.use_sub_locations` is `True`, internal
     transfers show the **Reassign Location** button: on each detailed operation, the source
     location becomes the first location within the source location (the source location itself
     or one of its sublocations) that has the product in stock.

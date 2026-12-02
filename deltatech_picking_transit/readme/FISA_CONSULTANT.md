@@ -38,7 +38,7 @@ transferurile de stoc:
   avizul de însoțire a mărfii); modulul nu le generează, ele rămân cele din Odoo standard sau din
   localizarea folosită;
 - fiecare dintre cele două transferuri e un **transfer intern** Odoo obișnuit, cu numerotarea
-  tipului de operație (ex. `BUC/TRO/00001` la livrare, `CLJ/TRI/00001` la recepție).
+  tipului de operație (ex. `TRO00001` la livrare, `TRI00001` la recepție).
 
 ## 3. Utilizatori și roluri
 
@@ -131,7 +131,7 @@ rezervare, transferul ajunge în starea **Pregătit**.
   transferul pereche);
 - transferul de recepție nu a fost încă creat.
 
-![Transferul BUC/TRO/00001 în starea Pregătit, tip Depozit București: Livrare în tranzit, de la BUC/Stock la Tranzit București - Cluj, cu trei produse disponibile; butonul Creare transfer evidențiat înaintea lui Validează](../static/description/03_transfer_livrare_buton_creare.png)
+![Transferul TRO00001 în starea Pregătit, tip Depozit București: Livrare în tranzit, de la BUC/Stock la Tranzit București - Cluj, cu trei produse disponibile; butonul Creare transfer evidențiat înaintea lui Validează](../static/description/03_transfer_livrare_buton_creare.png)
 
 ### Pasul 4 — Asistentul „Creare transfer”
 
@@ -144,7 +144,7 @@ recepția preia cantitățile cerute, iar o eventuală restanță a livrării se
 existentă (pasul 9). Dacă recepția se creează după o validare parțială, ea preia doar cantitatea
 livrată, iar restanța își va crea, tot cu **Creare transfer**, propria recepție.
 
-![Fereastra Creare transfer deschisă peste transferul BUC/TRO/00001: câmpul Tip operație completat cu Depozit Cluj: Recepție din tranzit și butonul Confirmare, evidențiate](../static/description/04_asistent_creare_transfer.png)
+![Fereastra Creare transfer deschisă peste transferul TRO00001: câmpul Tip operație completat cu Depozit Cluj: Recepție din tranzit și butonul Confirmare, evidențiate](../static/description/04_asistent_creare_transfer.png)
 
 ### Pasul 5 — Transferul de recepție creat
 
@@ -154,7 +154,7 @@ Modulul creează și confirmă al doilea transfer, în depozitul destinatar:
   destinație implicită a tipului de operație ales;
 - aceleași produse și cantități ca livrarea, în momentul creării (cantitățile cerute pe livrare);
 - **Contact** = adresa depozitului expeditor;
-- în chatter, mesajul **Acest transfer a fost generat din BUC/TRO/00001.**
+- în chatter, mesajul **Acest transfer a fost generat din TRO00001.**
 
 Gestionarul de la Cluj găsește transferul în **Inventar → Operații → Transferuri → Intern** (sau
 pe cardul tipului de operație din **Imagine de ansamblu**). Cât livrarea nu e validată, recepția stă
@@ -162,14 +162,14 @@ pe cardul tipului de operație din **Imagine de ansamblu**). Cât livrarea nu e 
 după **Verifică disponibilitatea**. La sosirea mărfii, gestionarul verifică produsele și apasă
 **Validează**.
 
-![Transferul de recepție CLJ/TRI/00001, după validarea livrării, în starea Pregătit, tip Depozit Cluj: Recepție din tranzit, de la Tranzit București - Cluj la CLJ/Stock, cu aceleași trei produse; evidențiate Contact Demo Distribuție SRL și mesajul din chatter Acest transfer a fost generat din BUC/TRO/00001](../static/description/05_transfer_receptie_creat.png)
+![Transferul de recepție TRI00001, după validarea livrării, în starea Pregătit, tip Depozit Cluj: Recepție din tranzit, de la Tranzit București - Cluj la CLJ/Stock, cu aceleași trei produse; evidențiate Contact Demo Distribuție SRL și mesajul din chatter Acest transfer a fost generat din TRO00001](../static/description/05_transfer_receptie_creat.png)
 
 ### Pasul 6 — Livrarea după crearea recepției
 
 Gestionarul de la București validează apoi livrarea (**Validează**), când marfa pleacă. Pe livrare:
 
 1. **Găsiți pe ecran** câmpul **Contact**, completat acum cu adresa depozitului destinatar (aici
-   *Demo Distribuție SRL, Depozit Cluj*), și mesajul din chatter **Transferul CLJ/TRI/00001 a fost
+   *Demo Distribuție SRL, Depozit Cluj*), și mesajul din chatter **Transferul TRI00001 a fost
    generat.**;
 2. **Verificați** că butonul **Creare transfer** nu mai apare: un al doilea clic ar crea o recepție
    dublă, iar modulul îl blochează cu mesajul *Transferul secundar a fost deja creat.*
@@ -177,7 +177,7 @@ Gestionarul de la București validează apoi livrarea (**Validează**), când ma
 Livrarea rămâne modificabilă și după crearea recepției. Modificările făcute pe livrare (produse,
 cantități) **nu** se copiază pe recepție: corectați-le pe ambele transferuri.
 
-![Livrarea BUC/TRO/00001 în starea Efectuat, fără butonul Creare transfer; evidențiate Contact Demo Distribuție SRL, Depozit Cluj și mesajul din chatter Transferul CLJ/TRI/00001 a fost generat](../static/description/06_transfer_livrare_dupa_creare.png)
+![Livrarea TRO00001 în starea Efectuat, fără butonul Creare transfer; evidențiate Contact Demo Distribuție SRL, Depozit Cluj și mesajul din chatter Transferul TRI00001 a fost generat](../static/description/06_transfer_livrare_dupa_creare.png)
 
 ### Pasul 7 — Modul automat: tipul de operație
 
@@ -197,13 +197,13 @@ modulul:
 1. caută depozitul a cărui **Adresă** este contactul livrării;
 2. alege, în acel depozit, tipul de operație intern marcat **Recepție**;
 3. creează recepția, la fel ca din asistent (pasul 5), și scrie în chatter-ul livrării
-   **Transferul CLJ/TRI/00002 a fost generat.**
+   **Transferul TRI00002 a fost generat.**
 
 Fără contact, fără depozit cu acea adresă sau fără tip de operație de recepție în depozitul găsit,
 validarea se oprește cu un mesaj (secțiunea 9). Livrările cu **Document sursă** se validează normal,
 fără recepție automată.
 
-![Livrarea BUC/TRA/00001, tip Livrare automată, în starea Efectuat; evidențiate Contact Demo Distribuție SRL, Depozit Cluj și mesajul din chatter Transferul CLJ/TRI/00002 a fost generat](../static/description/08_transfer_automat_validat.png)
+![Livrarea TRA00001, tip Livrare automată, în starea Efectuat; evidențiate Contact Demo Distribuție SRL, Depozit Cluj și mesajul din chatter Transferul TRI00002 a fost generat](../static/description/08_transfer_automat_validat.png)
 
 ### Pasul 9 — Livrare parțială: restanța
 
@@ -213,11 +213,11 @@ transfer** înainte de validare, ca în pasul 4), ea conține **toate** cantită
 restanța nu mai creează o a doua recepție:
 
 1. **Găsiți pe ecran**, pe restanță (câmpul **Restanță la** arată livrarea inițială), mesajul din
-   chatter **Produsele acestei restanțe vor fi recepționate în CLJ/TRI/00003.**;
+   chatter **Produsele acestei restanțe vor fi recepționate în TRI00003.**;
 2. **Verificați** că, la validarea restanței, nu apare o recepție nouă: produsele ei se primesc pe
    recepția indicată în mesaj, care așteaptă până ajung în tranzit.
 
-![Restanța BUC/TRA/00003, Restanță la BUC/TRA/00002, cu produsul Priză dublă cu împământare, 30 bucăți rămase; mesajul din chatter Produsele acestei restanțe vor fi recepționate în CLJ/TRI/00003 evidențiat](../static/description/09_restanta_mesaj_receptie.png)
+![Restanța TRA00003, Restanță la TRA00002, cu produsul Priză dublă cu împământare, 30 bucăți rămase; mesajul din chatter Produsele acestei restanțe vor fi recepționate în TRI00003 evidențiat](../static/description/09_restanta_mesaj_receptie.png)
 
 La validarea recepției, modulul verifică produsele: se pot recepționa doar produsele care apar pe
 livrarea sursă sau pe restanțele ei. Un produs adăugat manual pe recepție, care nu a plecat din
@@ -227,7 +227,7 @@ depozitul expeditor, oprește validarea cu un mesaj (secțiunea 9).
 
 Dacă stocul depozitului e împărțit pe sublocații (rafturi), modulul poate afișa pe **toate**
 transferurile interne butonul **Reatribuire locație**. Butonul apare doar dacă parametrul de sistem
-`deltatech_picking_transit.use_sub_locations` are o valoare (**Setări → Tehnic → Parametri →
+`deltatech_picking_transit.use_sub_locations` are valoarea `True` (**Setări → Tehnic → Parametri →
 Parametri sistem**, cu modul dezvoltator activ).
 
 La apăsare, pe fiecare operațiune detaliată a transferului, locația sursă devine prima locație în
@@ -235,7 +235,7 @@ care produsul are stoc, căutată în locația sursă și în sublocațiile ei (
 sursă). Butonul doar schimbă locația din care se ia marfa; nu verifică dacă locația găsită are
 cantitatea necesară.
 
-![Transferul intern BUC/INT/00002 al depozitului București, în starea Pregătit, cu produsul Întrerupător simplu alb, 20 bucăți; butonul Reatribuire locație evidențiat înaintea lui Validează](../static/description/10_buton_reatribuire_locatie.png)
+![Transferul intern BUC/INT/00001 al depozitului București, în starea Pregătit, cu produsul Întrerupător simplu alb, 20 bucăți; butonul Reatribuire locație evidențiat înaintea lui Validează](../static/description/10_buton_reatribuire_locatie.png)
 
 ### Note de monografie și raportare
 
@@ -290,7 +290,7 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
 - [ ] La o livrare parțială cu restanță, restanța are mesajul cu recepția existentă și nu creează o
       recepție nouă la validare.
 - [ ] Un produs adăugat manual pe recepție, care nu e pe livrare, oprește validarea recepției.
-- [ ] Cu parametrul `deltatech_picking_transit.use_sub_locations` setat, transferurile interne au
+- [ ] Cu parametrul `deltatech_picking_transit.use_sub_locations` pe `True`, transferurile interne au
       butonul **Reatribuire locație**; fără parametru, butonul nu apare.
 
 ## 9. Mesaje de eroare frecvente

@@ -139,8 +139,6 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
                     "type": "consu",
                     "is_storable": True,
                     "standard_price": cost,
-                    "taxes_id": [Command.clear()],
-                    "supplier_taxes_id": [Command.clear()],
                 }
             )
 
@@ -372,12 +370,12 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
         self.capture_screenshots(self._shots(), hide_systray=True, lang=lang)
         self._seed_flows(lang)
         self.capture_screenshots(self._shots_after(), hide_systray=True, lang=lang)
-        set_param = self.env["ir.config_parameter"].sudo().set_param
-        set_param("deltatech_picking_transit.use_sub_locations", "True")
+        set_bool = self.env["ir.config_parameter"].sudo().set_bool
+        set_bool("deltatech_picking_transit.use_sub_locations", True)
         try:
             self.capture_screenshots(self._shots_sub_locations(), hide_systray=True, lang=lang)
         finally:
-            set_param("deltatech_picking_transit.use_sub_locations", False)
+            set_bool("deltatech_picking_transit.use_sub_locations", False)
 
     def test_capture_fise(self):  # RO -> static/description/, pentru fișă
         self._capture("ro_RO")

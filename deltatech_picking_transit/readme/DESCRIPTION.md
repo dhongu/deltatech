@@ -30,7 +30,7 @@ message tells which transfer will receive its products. Create the second transf
 before validating the first one, so that it gets the demanded quantities.
 
 **Reassign Location (optional).** When the system parameter
-`deltatech_picking_transit.use_sub_locations` is set, internal transfers show a
+`deltatech_picking_transit.use_sub_locations` is `True`, internal transfers show a
 **Reassign Location** button that sets, on each detailed operation, the first
 location within the source location (the source location itself or one of its
 sublocations) that has the product in stock.
