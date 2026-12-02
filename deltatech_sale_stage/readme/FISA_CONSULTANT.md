@@ -110,6 +110,11 @@ Creați factura din comandă și **validați-o**. În momentul validării, dacă
 Faza **Invoiced** se setează cu drepturi ridicate, deci contabilul cu drept de **Facturare** poate
 valida factura chiar dacă nu are niciun drept pe Vânzări.
 
+Dacă alegeți **manual** faza **Invoiced** în formularul comenzii, aplicația verifică starea de facturare:
+pe o comandă complet facturată faza se acceptă, iar pe o comandă care nu e complet facturată apare
+eroarea „The order was not invoiced”. În acest caz facturați restul comenzii sau lăsați faza să fie
+setată automat de validarea facturii.
+
 ### Pasul 6 — Anularea
 
 **Anulează** pe comandă o mută în faza bifată **Canceled**; alegerea manuală a unei faze **Canceled**
