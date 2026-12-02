@@ -83,9 +83,7 @@ class TestReceptionNoteScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
         in_type.sequence_id.implementation = "no_gap"
 
         ro = env.ref("base.ro").id
-        cls.beta = env["res.partner"].create(
-            {"name": "Beta Mobila SRL", "is_company": True, "country_id": ro, "lang": "ro_RO"}
-        )
+        cls.beta = env["res.partner"].create({"name": "Beta Mobila SRL", "country_id": ro, "lang": "ro_RO"})
 
         # comanda normală, recepționată parțial: 4 scaune din 10; restul rămâne în recepția ulterioară
         cls.order = cls._purchase("P00101", [(cls.chair, 10.0, 300.0), (cls.desk, 4.0, 800.0)])
@@ -353,10 +351,10 @@ class TestReceptionNoteScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
             {"caption": "with the vendor's delivery note number", "type": "AV-2026-118", "into": "delivery_note_no"},
             {
                 "caption": "and the products received",
-                "click": "div[name='order_line'] .o_field_x2many_list_row_add a",
+                "click": "div[name='order_line'] .o_field_x2many_list_row_add button",
                 "wait_after": "div[name='order_line'] .o_selected_row",
             },
-            {"type": "Scaun ergonomic", "into": "div[name='order_line'] .o_selected_row td[name='product_id'] input"},
+            {"type": "Scaun ergonomic", "into": "div[name='order_line'] .o_selected_row div[name='product_id'] input"},
             {
                 "wait": ".o-autocomplete--dropdown-menu",
                 "click": ".o-autocomplete--dropdown-item:has-text('Scaun ergonomic Nova')",
