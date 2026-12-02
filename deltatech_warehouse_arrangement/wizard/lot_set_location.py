@@ -46,26 +46,27 @@ class LotChangeLocation(models.TransientModel):
                 raise UserError(self.env._("Lot/serial %(barcode)s not found", barcode=barcode))
 
     def do_change(self):
-        if self.lot_id and self.rack_id:
-            values = {
-                "loc_storehouse_id": self.rack_id.section_id.shelf_id.zone_id.storehouse_id.id,
-                "loc_zone_id": self.rack_id.section_id.shelf_id.zone_id.id,
-                "loc_shelf_id": self.rack_id.section_id.shelf_id.id,
-                "loc_section_id": self.rack_id.section_id.id,
-                "loc_rack_id": self.rack_id.id,
-            }
-            self.lot_id.write(values)
-            return {
-                "type": "ir.actions.client",
-                "tag": "display_notification",
-                "params": {
-                    "type": "success",
-                    "message": self.env._(
-                        "Lot %(lot)s moved to %(rack)s", lot=self.lot_id.name, rack=self.rack_id.display_name
-                    ),
-                    "next": self._reopen_action(),
-                },
-            }
+        if not (self.lot_id and self.rack_id):
+            raise UserError(self.env._("Scan a lot and a rack before applying"))
+        values = {
+            "loc_storehouse_id": self.rack_id.section_id.shelf_id.zone_id.storehouse_id.id,
+            "loc_zone_id": self.rack_id.section_id.shelf_id.zone_id.id,
+            "loc_shelf_id": self.rack_id.section_id.shelf_id.id,
+            "loc_section_id": self.rack_id.section_id.id,
+            "loc_rack_id": self.rack_id.id,
+        }
+        self.lot_id.write(values)
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "success",
+                "message": self.env._(
+                    "Lot %(lot)s moved to %(rack)s", lot=self.lot_id.name, rack=self.rack_id.display_name
+                ),
+                "next": self._reopen_action(),
+            },
+        }
 
     def reset(self):
         self.rack_id = False

@@ -259,8 +259,9 @@ class TestWarehouseArrangement(TransactionCase):
         self.assertFalse(wizard.lot_id)
         self.assertFalse(wizard.rack_id)
         self.assertFalse(wizard.lot_scanned)
-        # nothing selected: do_change does nothing
-        wizard.do_change()
+        # nothing selected: do_change refuses with a clear message
+        with self.assertRaises(UserError):
+            wizard.do_change()
 
     def test_wizard_errors(self):
         self.env["stock.lot"].create({"name": "LOT-WIZ-ERR", "product_id": self.product.id})
@@ -292,7 +293,8 @@ class TestWarehouseArrangement(TransactionCase):
         wizard.on_barcode_scanned("LOT-WIZ-B")
         self.assertEqual(wizard.lot_id, lot_b)
         self.assertFalse(wizard.rack_id)
-        wizard.do_change()
+        with self.assertRaises(UserError):
+            wizard.do_change()
         self.assertEqual(lot_b.loc_rack_id, self.rack)
 
     def test_rack_duplicate_barcode_rejected(self):
