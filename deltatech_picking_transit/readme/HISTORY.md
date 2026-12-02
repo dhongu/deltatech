@@ -6,7 +6,8 @@
   the moves are linked after the kits are exploded. A draft first transfer is confirmed when the second one is created.
 - Guards on the linked second transfer (inventory, barcode and RPC validations included): it cannot be validated before
   the first transfer is done, nor receive more than the first transfer and its backorders delivered, per product and
-  lot. Partial receptions and backorders on both legs are allowed.
+  lot (the receiving transfers created for the backorders count as received). Partial receptions and backorders on
+  both legs are allowed.
 - With the option off, the behaviour is unchanged. The guards are modelled on `md_internal_warehouse_transfer`
   (MD Trade Concept SRL, Alexandru Grecu).
 

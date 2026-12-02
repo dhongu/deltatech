@@ -186,6 +186,22 @@ class TestStockPickingTransitLinked(TransactionCase):
         self._validate(second_backorder)
         self.assertEqual(second_backorder.state, "done")
 
+    def test_second_transfer_of_a_backorder_counts_as_received(self):
+        picking = self._create_first_picking()
+        self._validate(picking, 2, backorder=True)
+        second = self._create_second_picking(picking)
+        first_backorder = picking.backorder_ids
+        # the backorder was created before the second transfer: it gets its own
+        backorder_second = self._create_second_picking(first_backorder)
+        self._validate(first_backorder, 2)
+        self._validate(backorder_second)
+        self.assertEqual(backorder_second.state, "done")
+        # 4 delivered on the chain, 2 already received by the backorder's second transfer
+        with self.assertRaisesRegex(UserError, "more than the source transfer"):
+            self._validate(second, 4)
+        self._validate(second, 2)
+        self.assertEqual(second.state, "done")
+
     def test_second_receives_the_delivered_lot(self):
         self.delivery_type.auto_second_transfer = True
         picking = self._create_first_picking(self.lot_product, 2)

@@ -139,6 +139,14 @@ class StockPicking(models.Model):
             chain |= todo
         return chain
 
+    def _get_transit_source_root(self):
+        """The first transfer of the backorder chain."""
+        root = roots = self.sudo()
+        while root.backorder_id and root.backorder_id not in roots:
+            root = root.backorder_id
+            roots |= root
+        return root
+
     def _create_backorder(self, backorder_moves=None):
         backorders = super()._create_backorder(backorder_moves=backorder_moves)
         for backorder in backorders.filtered(lambda p: p.backorder_id.second_transfer_created):
@@ -239,12 +247,15 @@ class StockPicking(models.Model):
 
     def _check_linked_transfer_quantity(self):
         """The second transfer cannot receive more than the source transfer (and its backorders) delivered,
-        per product and lot, taking into account what the second transfer (and its backorders) already received."""
+        per product and lot, taking into account what the second transfers of the whole chain already received."""
         for picking in self:
             source = picking.sudo().source_transfer_id
-            delivered_lines = source._get_transit_source_chain().move_line_ids.filtered(lambda ml: ml.state == "done")
+            # a backorder of the source may have its own second transfer: count the whole chain on both legs
+            root = source._get_transit_source_root()
+            chain = root._get_transit_source_chain()
+            delivered_lines = chain.move_line_ids.filtered(lambda ml: ml.state == "done")
             delivered = self._get_done_quantities(delivered_lines)
-            received_pickings = self.sudo().search([("source_transfer_id", "=", source.id), ("state", "=", "done")])
+            received_pickings = self.sudo().search([("source_transfer_id", "in", chain.ids), ("state", "=", "done")])
             received = self._get_done_quantities((received_pickings - picking).move_line_ids)
             moves = picking.move_ids.filtered(lambda m: m.state not in ("done", "cancel"))
             moves = moves.filtered("picked") or moves
@@ -258,7 +269,7 @@ class StockPicking(models.Model):
                             "%(product)s: %(quantity)s to receive, %(available)s delivered and not yet received",
                             product=f"{product.display_name} ({lot.name})" if lot else product.display_name,
                             quantity=f"{quantity:g} {product.uom_id.name}",
-                            available=f"{max(available, 0.0):g}",
+                            available=f"{max(available, 0.0):g} {product.uom_id.name}",
                         )
                     )
             if problems:
@@ -267,7 +278,7 @@ class StockPicking(models.Model):
                         "You cannot receive in %(picking)s more than the source transfer %(source_transfer)s "
                         "and its backorders delivered:\n%(rows)s",
                         picking=picking.name,
-                        source_transfer=source.name,
+                        source_transfer=root.name,
                         rows="\n".join(problems),
                     )
                 )

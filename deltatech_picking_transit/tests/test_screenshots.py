@@ -8,7 +8,8 @@
 # Seedează două depozite (București, Cluj) legate printr-o locație de tranzit, tipurile de
 # operație pentru cele două etape (livrare manuală, livrare automată, recepție) și câteva
 # transferuri în stările din flux: unul pregătit (butonul Creare transfer), unul cu
-# transferul secundar creat din asistent, unul validat în modul automat și o restanță.
+# transferul secundar creat din asistent, unul validat în modul automat, o restanță și,
+# cu opțiunea „Leagă al doilea transfer de primul", o recepție legată și gărzile ei.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_picking_transit,deltatech_doc_screenshots \
@@ -112,6 +113,19 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
                 "default_location_dest_id": cls.transit.id,
             }
         )
+        cls.linked_delivery_type = picking_type.create(
+            {
+                "name": "Livrare legată",
+                "code": "internal",
+                "sequence_code": "TRL",
+                "warehouse_id": cls.wh_buc.id,
+                "company_id": company.id,
+                "two_step_transfer_use": "delivery",
+                "link_second_transfer": True,
+                "default_location_src_id": stock_buc.id,
+                "default_location_dest_id": cls.transit.id,
+            }
+        )
         cls.reception_type = picking_type.create(
             {
                 "name": "Recepție din tranzit",
@@ -127,9 +141,8 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
 
         # secvențe no_gap: se anulează odată cu testul, deci numerele transferurilor
         # (BUC/TRO/00001...) sunt aceleași pe capturile RO și EN, la fiecare rulare
-        (cls.delivery_type | cls.auto_delivery_type | cls.reception_type | cls.wh_buc.int_type_id).sequence_id.write(
-            {"implementation": "no_gap"}
-        )
+        picking_types = cls.delivery_type | cls.auto_delivery_type | cls.linked_delivery_type | cls.reception_type
+        (picking_types | cls.wh_buc.int_type_id).sequence_id.write({"implementation": "no_gap"})
 
         def product(name, code, cost):
             return env["product.product"].create(
@@ -218,6 +231,48 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
         self.backorder = self.picking_partial.backorder_ids
 
         env.flush_all()
+
+    def _seed_linked(self, lang):
+        """Livrarea cu tipul „Livrare legată" și recepția ei, creată din asistent cât livrarea e
+        Pregătit (pașii 11–12). Pe recepție se completează de mână toate cantitățile, ca la
+        validare să apară garda de ordine."""
+        env = self.env(context=dict(self.env.context, lang=lang))
+        self.picking_linked = self._delivery(env, self.linked_delivery_type, [(self.cable, 10), (self.switch, 100)])
+        wizard = (
+            env["stock.picking.transfer.wizard"]
+            .with_context(active_id=self.picking_linked.id)
+            .create({"operation_id": self.reception_type.id})
+        )
+        wizard.confirm_transfer()
+        self.reception_linked = env["stock.picking"].search([("source_transfer_id", "=", self.picking_linked.id)])
+        self._fill_quantities(self.reception_linked)
+        env.flush_all()
+
+    def _seed_linked_partial(self, lang):
+        """Livrarea legată validată parțial, cu restanță: recepția rezervă doar ce a plecat
+        (pasul 13)."""
+        env = self.env(context=dict(self.env.context, lang=lang))
+        self.reception_linked.move_ids.picked = False
+        self.reception_linked.do_unreserve()
+        picking = self.picking_linked.with_env(env)
+        picking.move_ids.filtered(lambda m: m.product_id == self.cable).quantity = 6
+        picking.move_ids.picked = True
+        res = picking.button_validate()
+        Form.from_action(env, res).save().process()
+        env.flush_all()
+
+    def _seed_linked_over(self, lang):
+        """Pe recepție, cantitatea de cablu dusă peste ce a plecat (pasul 14)."""
+        self.reception_linked.move_ids.filtered(lambda m: m.product_id == self.cable).quantity = 10
+        self.reception_linked.move_ids.picked = True
+        self.env.flush_all()
+
+    @classmethod
+    def _fill_quantities(cls, picking):
+        """Cantitățile completate pe transfer, fără validare: validarea o face captura, din buton."""
+        for move in picking.move_ids:
+            move.quantity = move.product_uom_qty
+        picking.move_ids.picked = True
 
     @classmethod
     def _delivery(cls, env, picking_type, lines, partner=None):
@@ -367,6 +422,47 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
             },
         ]
 
+    def _shots_linked(self):
+        """Opțiunea „Leagă al doilea transfer de primul" (pașii 11–12)."""
+        return [
+            {
+                "url": self._type_url(self.linked_delivery_type),
+                "name": "11_tip_operatie_legat.png",
+                "wait": ".o_form_view",
+                "highlight": ["div[name='two_step_transfer_use']", "div[name='link_second_transfer']"],
+            },
+            {
+                "url": self._picking_url(self.reception_linked),
+                "name": "12_receptie_legata_eroare_ordine.png",
+                "wait": ".o_form_view",
+                "click_btn": "button[name='button_validate']",
+                "wait_after": ".o_error_dialog",
+                "highlight": [".o_error_dialog .modal-body"],
+            },
+        ]
+
+    def _shots_linked_partial(self):
+        return [
+            {
+                "url": self._picking_url(self.reception_linked),
+                "name": "13_receptie_legata_rezervare_partiala.png",
+                "wait": ".o_form_view",
+                "highlight": ["div[name='move_ids'] .o_data_row:first-child td[name='quantity']"],
+            },
+        ]
+
+    def _shots_linked_over(self):
+        return [
+            {
+                "url": self._picking_url(self.reception_linked),
+                "name": "14_receptie_legata_eroare_cantitate.png",
+                "wait": ".o_form_view",
+                "click_btn": "button[name='button_validate']",
+                "wait_after": ".o_error_dialog",
+                "highlight": [".o_error_dialog .modal-body"],
+            },
+        ]
+
     def _capture(self, lang):
         self._seed_ready(lang)
         self.capture_screenshots(self._shots(), hide_systray=True, lang=lang)
@@ -378,6 +474,12 @@ class TestPickingTransitScreenshots(ScreenshotCase or object):
             self.capture_screenshots(self._shots_sub_locations(), hide_systray=True, lang=lang)
         finally:
             set_param("deltatech_picking_transit.use_sub_locations", False)
+        self._seed_linked(lang)
+        self.capture_screenshots(self._shots_linked(), hide_systray=True, lang=lang)
+        self._seed_linked_partial(lang)
+        self.capture_screenshots(self._shots_linked_partial(), hide_systray=True, lang=lang)
+        self._seed_linked_over(lang)
+        self.capture_screenshots(self._shots_linked_over(), hide_systray=True, lang=lang)
 
     def test_capture_fise(self):  # RO -> static/description/, pentru fișă
         self._capture("ro_RO")

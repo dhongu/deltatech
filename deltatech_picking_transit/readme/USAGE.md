@@ -66,3 +66,33 @@
     or one of its sublocations) that has the product in stock.
 
     ![Internal transfer with the Reassign Location button](static/description/en/10_buton_reatribuire_locatie.png)
+
+## Link Second Transfer to First (optional)
+
+11. Check **Link Second Transfer to First** on the delivery operation type (shown when **Two Step
+    Transfer Use** is *Delivery*). It works with both the **Create Transfer** button and **Auto
+    Second Transfer**, and applies to the receiving transfers created after it is checked. Each
+    product of the receiving transfer is then chained to the same product of the delivery: the
+    receiving transfer reserves goods only from its own delivery, not from everything in transit.
+    A draft delivery is confirmed first, so kits are exploded and linked component by component.
+
+    ![Delivery operation type with Link Second Transfer to First checked](static/description/en/11_tip_operatie_legat.png)
+
+12. The linked receiving transfer stays *Waiting* until the delivery is validated and does not
+    reserve goods that other deliveries left in transit. Validating it before the delivery is done,
+    even with the quantities set by hand, is blocked, from the form as well as from barcode or
+    other integrations.
+
+    ![Linked receiving transfer, Ready after the quantities were set by hand, with the Invalid Operation message: it cannot be validated before the source transfer is done](static/description/en/12_receptie_legata_eroare_ordine.png)
+
+13. After a partial delivery with a backorder, the receiving transfer reserves only what left, with
+    the same lots. Receive it with a backorder: the backorder of the receiving transfer stays linked
+    and is reserved once the backorder of the delivery is validated.
+
+    ![Linked receiving transfer after a partial delivery: Demand 10.00 and Quantity 6.00 for the cable, 100.00 reserved for the switch](static/description/en/13_receptie_legata_rezervare_partiala.png)
+
+14. The receiving transfer cannot receive more than the delivery and its backorders shipped, per
+    product and lot, minus what was already received: a higher quantity or a lot that was not
+    shipped blocks the validation, with the list of products in excess.
+
+    ![Invalid Operation message listing the cable: 10 Units to receive, 6 Units delivered and not yet received](static/description/en/14_receptie_legata_eroare_cantitate.png)
