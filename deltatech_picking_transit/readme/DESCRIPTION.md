@@ -24,14 +24,16 @@ marked *Reception* is used. Transfers with a **Source Document** (replenishment,
 sale orders) are skipped, since their receiving transfer already exists.
 
 **Checks on reception.** The second transfer can be validated only with products
-that come from the first transfer or its backorders. A backorder of the first
-transfer does not create another second transfer: a chatter message tells which
-transfer will receive its products.
+that come from the first transfer or its backorders. Once the second transfer
+exists, a backorder of the first transfer does not create another one: a chatter
+message tells which transfer will receive its products. Create the second transfer
+before validating the first one, so that it gets the demanded quantities.
 
 **Reassign Location (optional).** When the system parameter
 `deltatech_picking_transit.use_sub_locations` is set, internal transfers show a
 **Reassign Location** button that sets, on each detailed operation, the first
-sublocation of the source location that has the product in stock.
+location within the source location (the source location itself or one of its
+sublocations) that has the product in stock.
 
 ## Configuration
 
