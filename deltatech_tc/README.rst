@@ -225,7 +225,16 @@ optional:
 |                                        |         | daily cleanup (``0`` =      |
 |                                        |         | keep)                       |
 +----------------------------------------+---------+-----------------------------+
-| ``deltatech_tc.error_ttl_days``        | 90      | Same for jobs in error      |
+| ``deltatech_tc.error_ttl_days``        | 7       | Same for jobs in error (90  |
+|                                        |         | before 19.0.1.3.0)          |
++----------------------------------------+---------+-----------------------------+
+| ``deltatech_tc.group_errors``          | 1       | A repeated error (same      |
+|                                        |         | station, job type, callback |
+|                                        |         | and error text) keeps only  |
+|                                        |         | its latest job, with        |
+|                                        |         | **Repeats** and **First     |
+|                                        |         | error**. ``0`` keeps every  |
+|                                        |         | job                         |
 +----------------------------------------+---------+-----------------------------+
 | ``deltatech_tc.pending_ttl_hours``     | 0       | Pending jobs no station     |
 |                                        |         | picked up expire after this |
@@ -440,6 +449,20 @@ once the feature module is installed.
 
 Changelog
 =========
+
+19.0.1.3.0 (2026-12-02)
+-----------------------
+
+- **A repeated error keeps one job**: when a job fails with the same
+  error as an earlier job in error (same station, job type, callback and
+  error text), the earlier jobs are deleted and the latest one shows
+  **Repeats** and **First error**. A device that can not be reached no
+  longer leaves one job in error per run. A different error stays a
+  separate job. ``deltatech_tc.group_errors = 0`` turns grouping off.
+- **Jobs in error are kept 7 days** (was 90): a repeated error now lives
+  on in its latest job, so the history is short. Set
+  ``deltatech_tc.error_ttl_days`` to keep them longer.
+- The migration groups the jobs already in error the same way.
 
 19.0.1.2.7 (2026-11-15)
 -----------------------
