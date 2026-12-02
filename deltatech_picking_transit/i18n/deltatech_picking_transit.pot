@@ -36,6 +36,8 @@ msgid "Create Second Transfer Automatically"
 msgstr ""
 
 #. module: deltatech_picking_transit
+#. odoo-python
+#: code:addons/deltatech_picking_transit/models/stock_picking.py:0
 #: model_terms:ir.ui.view,arch_db:deltatech_picking_transit.view_picking_form_inherit
 #: model_terms:ir.ui.view,arch_db:deltatech_picking_transit.view_stock_picking_transfer_wizard_form
 msgid "Create Transfer"
