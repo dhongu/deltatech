@@ -2,7 +2,7 @@
 
 1. Go to **Inventory > Operations > Transfers > Deliveries** (or any other transfer type) and open
    a transfer that is not yet **Done** or **Cancelled**.
-2. Click the gear next to the transfer name (the **Action** menu) and select **Manual Backorder**.
+2. Click the ⋮ button next to the transfer name (the **Action** menu) and select **Manual Backorder**.
 
 ![Delivery in the Ready state with three lines, one partly available and one not available; the Action menu is open and Manual Backorder is highlighted, above the standard Split action](static/description/en/01_livrare_meniu_actiune.png)
 
@@ -24,8 +24,8 @@ message with a link to the new backorder is posted in the chatter.
 
 The backorder is a copy of the original transfer (partner, operation type, source document) with
 **Back Order of** set to it. It holds the lines kept at 0 and the remaining part of the split
-lines. The new part of a split line starts in **Draft**, unreserved: click **Mark as Todo** and,
-on a delivery, **Check Availability** when the goods are in stock. Lines moved whole keep their
+lines. The new part of a split line starts in **Draft**, unreserved: click **Mark as To Do** and,
+on a delivery, **Reserve** when the goods are in stock. Lines moved whole keep their
 state and reservation, so a backorder holding only such lines is **Ready** or **Waiting** at once.
 
 ![New backorder in Draft: Back Order of points to the original delivery; the Demand column (highlighted) shows the moved quantities, 12 and 4, both Not Available](static/description/en/04_restanta_noua.png)

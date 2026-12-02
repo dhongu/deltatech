@@ -63,7 +63,7 @@ tuturor utilizatorilor de inventar, fără un drept separat.
 2. Asigurați-vă că utilizatorii care împart transferuri au rolul **Inventar / Operator** sau
    **Inventar / Administrator**.
 3. Pentru demo, creați produsele și livrările din secțiunea 4, confirmați livrările și apăsați
-   **Verificați disponibilitatea**.
+   **Rezervă**.
 
 ## 6. Flux de utilizare
 
@@ -71,7 +71,7 @@ tuturor utilizatorilor de inventar, fără un drept separat.
 
 Mergeți la **Inventar → Operații → Transferuri → Livrări** (sau la orice alt tip de transfer:
 recepții, transferuri interne) și deschideți transferul de împărțit. Transferul trebuie să nu fie
-**Efectuat** sau **Anulat**. Apăsați rotița de lângă numele transferului (meniul **Acțiune**) și
+**Efectuat** sau **Anulat**. Apăsați butonul ⋮ de lângă numele transferului (meniul **Acțiune**) și
 alegeți **Restanță manuală**.
 
 În exemplu, livrarea are 10 vopsele, dar pe stoc sunt doar 6; trafaletele sunt disponibile integral,
@@ -127,8 +127,8 @@ transferul original. Conține:
 - partea nepăstrată din liniile împărțite (aici, Vopsea lavabilă albă 15 L, 4 buc.).
 
 Partea nouă a liniilor împărțite pornește în **Ciornă**, nerezervată, deci restanța din exemplu
-apare în starea **Ciornă**. Când vreți să o pregătiți, apăsați **Marchează de efectuat**, apoi, pe
-livrări, **Verificați disponibilitatea** când marfa e pe stoc. Liniile mutate întregi (**Păstrat =
+apare în starea **Ciornă**. Când vreți să o pregătiți, apăsați **Marchează ca de făcut**, apoi, pe
+livrări, **Rezervă** când marfa e pe stoc. Liniile mutate întregi (**Păstrat =
 0**) își păstrează starea și rezervarea: o restanță făcută numai din astfel de linii apare direct
 **Pregătit** sau **În așteptare**.
 
@@ -233,7 +233,7 @@ Regenerare:
 - Explicați diferența față de acțiunea standard **Separă** (secțiunea 7), pe care utilizatorii o
   văd în același meniu.
 - Subliniați că partea nouă a liniilor împărțite pornește în **Ciornă** și nerezervată (trebuie
-  **Marchează de efectuat** și, pe livrări, **Verificați disponibilitatea** când vine marfa), iar
+  **Marchează ca de făcut** și, pe livrări, **Rezervă** când vine marfa), iar
   liniile mutate întregi își păstrează starea și rezervarea.
 - La produsele cu loturi sau serii, verificați lotul rezervat după împărțire: când cantitatea
   păstrată e sub cea rezervată, Odoo reface rezervarea și poate alege alt lot.

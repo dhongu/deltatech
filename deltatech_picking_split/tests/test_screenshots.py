@@ -25,7 +25,7 @@ except ImportError:
 
 ACTION_LABEL = {"ro_RO": "Restanță manuală", "en_US": "Manual Backorder"}
 
-# Deschide meniul Acțiune (rotița) al formularului.
+# Deschide meniul Acțiune (butonul ⋮) al formularului.
 OPEN_ACTION_MENU = """async () => {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     document.querySelector('.o_cp_action_menus button.dropdown-toggle, .o_cp_action_menus button').click();

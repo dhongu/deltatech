@@ -16,6 +16,8 @@
   Necesar, Păstrat).
 - Consultant sheet (FISA_CONSULTANT.md, in Romanian) with screenshots, usage
   steps with screenshots for the Apps Store page and a demo GIF.
+- Screenshots and demo GIF taken again on the Odoo 20 interface; the sheet and
+  the usage steps name its buttons (the ⋮ Action menu, Reserve, Mark as To Do).
 
 ## 20.0.1.0.5 (2026-12-02)
 
