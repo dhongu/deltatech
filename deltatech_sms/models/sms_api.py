@@ -25,9 +25,9 @@ class SmsApi(BaseSmsApi):
                 response = account.sudo().send_sms(number["number"], message["content"])
                 if response["status"] != 200:
                     res_value["state"] = "server_error"
-                    message = response.get("message")
-                    if isinstance(message, bytes):
-                        message = message.decode("utf-8", errors="replace")
-                    res_value["failure_reason"] = str(message) if message else ""
+                    reason = response.get("message")
+                    if isinstance(reason, bytes):
+                        reason = reason.decode("utf-8", errors="replace")
+                    res_value["failure_reason"] = str(reason) if reason else ""
                 res += [res_value]
         return res

@@ -118,6 +118,29 @@ class TestDeltatechSms(TransactionCase):
         self.assertEqual(res, {"ok": 1})
         sup.assert_called_once()
 
+    def test_smsapi_two_numbers_first_fails(self):
+        import importlib
+
+        SmsApi = importlib.import_module("odoo.addons.deltatech_sms.models.sms_api").SmsApi
+        params = {
+            "messages": [{"content": "Hi", "numbers": [{"number": "+1", "uuid": "u1"}, {"number": "+2", "uuid": "u2"}]}]
+        }
+        account_model = type(self.env["iap.account"])
+        calls = []
+
+        def fake_send(rec, number, content):
+            calls.append((number, content))
+            return {"status": 500, "message": b"fail"} if number == "+1" else {"status": 200, "message": "OK"}
+
+        with (
+            patch.object(account_model, "send_sms", fake_send),
+            patch.object(account_model, "get", return_value=self.env["iap.account"]),
+        ):
+            res = SmsApi(self.env)._contact_iap("/api/sms/3/send", params)
+        self.assertEqual(calls, [("+1", "Hi"), ("+2", "Hi")])
+        self.assertEqual(res[0]["failure_reason"], "fail")
+        self.assertEqual(res[1]["state"], "success")
+
     def test_smsapi_bytes_reason_is_decoded(self):
         import importlib
 
