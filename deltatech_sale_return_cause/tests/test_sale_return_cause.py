@@ -114,13 +114,11 @@ class TestSaleReturnCause(TransactionCase):
         # Check return amount
         order.check_and_update_return_amount()
 
-        # amount_total_signed for out_refund is negative in Odoo
-        # Let's check the code logic:
-        # total_credit_amount = sum(credit_notes.mapped(lambda x: x.amount_total_signed))
-        # order.return_amount = total_credit_amount
+        # amount_total_signed is negative on a credit note; the return amount is positive
 
         self.assertNotEqual(order.return_amount, 0.0)
-        self.assertEqual(order.return_amount, credit_note.amount_total_signed)
+        self.assertEqual(order.return_amount, -credit_note.amount_total_signed)
+        self.assertGreater(order.return_amount, 0.0)
 
     def test_04_cron_check_and_update_return_amount(self):
         """Test cron method"""
@@ -200,7 +198,7 @@ class TestSaleReturnCause(TransactionCase):
         credit_2 = self._invoice_and_refund(order_2, 70.0)
         self._invoice_and_refund(order_3, 50.0)
         (order_1 | order_2 | order_3).check_and_update_return_amount()
-        self.assertEqual(order_1.return_amount, credit_1.amount_total_signed)
-        self.assertEqual(order_2.return_amount, credit_2.amount_total_signed)
+        self.assertEqual(order_1.return_amount, -credit_1.amount_total_signed)
+        self.assertEqual(order_2.return_amount, -credit_2.amount_total_signed)
         self.assertNotEqual(order_1.return_amount, order_2.return_amount)
         self.assertEqual(order_3.return_amount, 0.0)

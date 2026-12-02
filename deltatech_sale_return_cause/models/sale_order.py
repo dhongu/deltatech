@@ -71,7 +71,8 @@ class SaleOrder(models.Model):
             if (order.return_cause or order.return_cause_id) and order.invoice_count >= 2:
                 # Get all credit notes related to these invoices
                 credit_notes = order.invoice_ids.filtered(lambda x: x.move_type == "out_refund" and x.state == "posted")
-                total_credit_amount = sum(credit_notes.mapped(lambda x: x.amount_total_signed))
+                # amount_total_signed is negative on credit notes: the return amount is shown positive
+                total_credit_amount = -sum(credit_notes.mapped(lambda x: x.amount_total_signed))
 
                 # Update the return_amount field
                 order.return_amount = total_credit_amount
