@@ -88,7 +88,14 @@ class FleetMapSheet(models.Model):
                 else:
                     sheet.odometer_end_id = self.env["fleet.vehicle.odometer"].create(data)
 
-    @api.depends("route_log_ids", "log_fuel_ids")
+    @api.depends(
+        "route_log_ids",
+        "route_log_ids.distance",
+        "route_log_ids.norm_cons",
+        "log_fuel_ids",
+        "log_fuel_ids.liter",
+        "log_fuel_ids.amount",
+    )
     def _compute_amount_all(self):
         for sheet in self:
             liter = amount = 0.0
