@@ -256,7 +256,10 @@ poza comună mai multor produse.
 2. **Verificați** — *Removable* este mai mic decât *Copies*: pe fiecare produs rămâne o imagine.
    Filtrul *Shared Across Products* arată poza folosită pe mai multe produse — de regulă o problemă de
    feed, care **nu** se șterge.
-3. **Treceți mai departe** — butonul *Images* deschide imaginile grupului. Ștergerea se face din
+3. **Căutați după produs** — în bara de căutare, opțiunea *Product* filtrează grupurile care conțin
+   imagini ale produsului (sau variantei) căutat, pe toate imaginile grupului, nu doar pe cele
+   câteva afișate în coloana *Used On*.
+4. **Treceți mai departe** — butonul *Images* deschide imaginile grupului. Ștergerea se face din
    *Pagină web → eCommerce → Produse → Remove Duplicated Images* (Pasul 9).
 
 ![Lista imaginilor duplicate](screenshots/07_imagini_duplicate.png)
@@ -276,7 +279,10 @@ rămân mereu. **Remove Duplicates** ① cere confirmare și șterge definitiv.
 images*. Acțiunea e **inactivă** la instalare ②. Rulați-o întâi pe staging cu **Rulează manual** ①:
 o rulare ia cele mai mari `batch` originale (implicit 50) peste `min_size`, le micșorează la
 `max_dim` pixeli și le recodează, apoi recomprimă tot atâtea variante și curăță filestore-ul.
-Rezultatul se păstrează doar dacă e mai mic. Verificați produsele cu cele mai mari imagini, apoi
+Rezultatul se păstrează doar dacă e mai mic. O imagine înlocuită ulterior cu alta nouă (marcajul
+*Image Optimized On* se golește la schimbarea conținutului) este recomprimată la lotul următor. La
+originalele transparente recodate în WebP, checksum-ul imaginii din galerie se aliniază cu cel al
+atașamentului, ca raportul de duplicate să recunoască în continuare conținutul identic. Verificați produsele cu cele mai mari imagini, apoi
 activați acțiunea pe producție.
 
 ![Acțiunea planificată de recomprimare](screenshots/09_recomprimare_cron.png)
@@ -334,9 +340,15 @@ greșite, decizia de a șterge duplicatele, activarea recomprimării pe producț
 - [ ] Pe o variantă cu poză proprie, **Remove Background** schimbă poza variantei, nu pe a produsului.
 - [ ] În *Duplicated Images*, o poză pusă de două ori pe același produs are *Removable* = 1; o poză
       folosită pe două produse are *Removable* = 0.
+- [ ] În *Duplicated Images*, căutarea *Product* după numele unui produs din grup returnează grupul,
+      chiar dacă produsul nu apare în primele imagini din *Used On*.
 - [ ] După **Remove Duplicates**, fiecare produs are o singură copie a pozei.
 - [ ] Recomprimarea rulată manual pe staging micșorează imaginile mari fără a schimba aspectul lor;
       `force_jpeg` a rămas 0.
+- [ ] O imagine deja recomprimată, înlocuită cu alta mare, este recomprimată din nou la următoarea
+      rulare.
+- [ ] După recodarea în WebP a unei imagini transparente din galerie, o copie identică (WebP) încărcată
+      ulterior apare în același grup în *Duplicated Images*.
 
 ## 9. Mesaje de eroare frecvente
 
