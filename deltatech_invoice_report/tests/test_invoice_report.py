@@ -255,3 +255,29 @@ class TestProductInvoiceHistorySql(AccountTestInvoicingCommon):
         year = str(fields.Date.today().year)
         history = self.env["product.invoice.history"].search([("template_id", "=", self.template.id)])
         self.assertEqual([(rec.year, rec.qty_in, rec.qty_out) for rec in history], [(year, 0.0, 8.0)])
+
+    def test_invoice_analysis_region_supplier_and_template(self):
+        """Invoice Analysis exposes the partner region, the default supplier and the template."""
+        state = self.env.ref("base.RO_CJ")
+        self.partner.write({"country_id": self.env.ref("base.ro").id, "state_id": state.id})
+        vendor_b = self.env["res.partner"].create({"name": "Vendor B"})
+        vendor_a = self.env["res.partner"].create({"name": "Vendor A"})
+        self.env["product.supplierinfo"].create(
+            [
+                {"product_tmpl_id": self.template.id, "partner_id": vendor_a.id},
+                {"product_tmpl_id": self.template.id, "partner_id": vendor_b.id},
+            ]
+        )
+        move = self._move("out_invoice", 5)
+        lines = self.env["account.invoice.report"].search([("move_id", "=", move.id)])
+        self.assertRecordValues(
+            lines,
+            [
+                {
+                    "state_id": state.id,
+                    "supplier_id": min(vendor_a.id, vendor_b.id),
+                    "product_tmpl_id": self.template.id,
+                    "quantity": 5.0,
+                }
+            ],
+        )

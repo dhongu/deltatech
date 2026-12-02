@@ -12,8 +12,8 @@ class ProductInvoiceHistory(models.TransientModel):
 
     template_id = fields.Many2one("product.template")
     year = fields.Char(string="Year")
-    qty_in = fields.Float(string="Qty In", digits="Product Unit of Measure")
-    qty_out = fields.Float(string="Qty Out", digits="Product Unit of Measure")
+    qty_in = fields.Float(string="Qty In", digits="Product Unit")
+    qty_out = fields.Float(string="Qty Out", digits="Product Unit")
 
 
 class ProductTemplate(models.Model):

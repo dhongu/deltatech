@@ -11,7 +11,7 @@
                     class="oe_stat_button"
                     name="action_view_invoice"
                     type="object"
-                    icon="fa-line-chart"
+                    icon="show_chart"
                     string="Invoiced"
                     help="Invoice analysis of the sales invoices for this product, by year"
                 />
@@ -34,7 +34,7 @@
                             string="Refresh"
                             type="object"
                             class="btn-link mb-1 px-0"
-                            icon="fa-refresh"
+                            icon="refresh"
                         />
                     </div>
 

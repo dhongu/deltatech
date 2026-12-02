@@ -1,3 +1,10 @@
+## 20.0.1.0.12 (2026-12-02)
+
+- Migration to Odoo 20.0: access rights in `ir.access`; the region, default supplier and product
+  template columns of Invoice Analysis added through `_select_list(table)` (the `_select` /
+  `_from` / `_group_by` hooks are gone); `Product Unit` precision; Material Symbols icons.
+- Screenshots and demo GIF regenerated on Odoo 20.
+
 ## 19.0.1.0.12 (2026-12-02)
 
 - Fix: the **Invoiced** smart button (described as "View Invoices") was missing from the product

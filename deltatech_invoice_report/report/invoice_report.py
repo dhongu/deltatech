@@ -12,25 +12,14 @@ class AccountInvoiceReport(models.Model):
     supplier_id = fields.Many2one("res.partner", string="Default Supplier", readonly=True)
     product_tmpl_id = fields.Many2one("product.template", string="Product Template", readonly=True)
 
-    def _select(self) -> SQL:
-        return SQL(
-            "%s , partner.state_id,   supplier.partner_id as supplier_id, template.id as product_tmpl_id",
-            super()._select(),
-        )
-
-    def _from(self) -> SQL:
-        return SQL(
-            "%s LEFT JOIN ( select product_tmpl_id, min(partner_id) as partner_id from product_supplierinfo group by product_tmpl_id ) supplier ON template.id = supplier.product_tmpl_id",
-            super()._from(),
-        )
-
-        # return (
-        #     super()._from()
-        #     + """
-        #  LEFT JOIN ( select product_tmpl_id, min(partner_id) as partner_id
-        #  from product_supplierinfo group by product_tmpl_id ) supplier ON template.id = supplier.product_tmpl_id
-        # """
-        # )
-
-    def _group_by(self):
-        return super()._group_by() + ", partner.state_id,     supplier.partner_id "
+    def _select_list(self, table):
+        product_tmpl = table.product_id.product_tmpl_id
+        return super()._select_list(table) + [
+            SQL("%s AS state_id", table.partner_id.state_id),
+            SQL(
+                "(SELECT MIN(supplierinfo.partner_id) FROM product_supplierinfo supplierinfo"
+                " WHERE supplierinfo.product_tmpl_id = %s) AS supplier_id",
+                product_tmpl,
+            ),
+            SQL("%s AS product_tmpl_id", product_tmpl),
+        ]

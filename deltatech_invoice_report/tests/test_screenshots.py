@@ -112,7 +112,6 @@ class TestInvoiceReportScreenshots(ScreenshotCase or object):
             return env["res.partner"].create(
                 {
                     "name": name,
-                    "is_company": True,
                     "city": city,
                     "country_id": romania.id,
                     "state_id": env.ref(state_xmlid).id,
