@@ -235,6 +235,32 @@ msgstr "Nu se poate confirma acest tip de comandă"
 msgid "or"
 msgstr "sau"
 
+#. module: deltatech_reception_note
+#: code:addons/deltatech_reception_note/wizard/reception_note.py:0
+msgid "Select at least one purchase order."
+msgstr "Selectați cel puțin o comandă de achiziție."
+
+#. module: deltatech_reception_note
+#: model:ir.model,name:deltatech_reception_note.model_reception_note_consumption
+msgid "Quantity taken from an RFQ line by a reception note"
+msgstr "Cantitate luată dintr-o linie de cerere de ofertă de o notă de recepție"
+
+#. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__consumption_ids
+msgid "Consumed RFQ quantities"
+msgstr "Cantități consumate din cereri"
+
+#. module: deltatech_reception_note
+#: model:ir.model.fields,help:deltatech_reception_note.field_purchase_order__consumption_ids
+msgid "Quantities taken from the sent RFQs when this reception note was confirmed"
+msgstr "Cantitățile luate din cererile trimise când a fost confirmată această notă de recepție"
+
+#. module: deltatech_reception_note
+#: code:addons/deltatech_reception_note/models/purchase.py:0
+#, python-format
+msgid "The receipt of the reception note %s is already validated, so the note cannot be cancelled."
+msgstr "Recepția notei de recepție %s este deja validată, deci nota nu poate fi anulată."
+
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modificare la"
 

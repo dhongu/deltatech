@@ -103,8 +103,7 @@ de două ori. Dacă s-a întâmplat, anulați cererea în plus.
 Cererea nouă (aici **P00102**) are **Tip** = **Doar CdO** și starea **CdO trimisă**. Preia
 furnizorul, compania, moneda, poziția fiscală, termenul de plată, prețurile și taxele comenzii
 inițiale. Cantitățile sunt cele încă nerecepționate: 6 scaune și 4 birouri. **Data trimiterii**
-rămâne goală pe cererea creată de asistent. Doar **Marchează ca trimisă** (Pasul 4) o completează.
-O cerere **Doar CdO**
+se completează cu data și ora creării, ca la **Marchează ca trimisă** (Pasul 4). O cerere **Doar CdO**
 nu se confirmă niciodată. Butonul **Confirmă comanda** nu apare, iar confirmarea pe altă cale
 se oprește cu mesaj (secțiunea 9).
 
@@ -149,6 +148,14 @@ bucăți poate consuma dintr-o cerere în baxuri. Pe **P00102** au rămas 2 scau
 cerere consumată integral este marcată ca goală (Pasul 10).
 
 ![Cererea Doar CdO P00102 după confirmarea notei P00103: Scaun ergonomic Nova a scăzut la 2,00 bucăți, iar Birou reglabil Flex la 0,00](../static/description/07_rfq_consumat.png)
+
+**Anularea notei.** Cât recepția notei este încă **Pregătit**, nota confirmată se poate anula
+(**Anulează**; dacă nota e blocată, apăsați întâi **Deblochează**). Cantitățile consumate se întorc pe
+liniile cererilor **Doar CdO** din care au fost luate, iar o cerere marcată ca goală nu mai este
+goală. După **Setează ca ciornă** și o nouă confirmare, cererea ajunge la aceleași cantități ca după
+prima confirmare. Cantitățile forțate cu **Ignoră cantitățile negăsite** nu au linie de cerere, deci
+nu se întorc nicăieri. După validarea recepției, nota nu se mai anulează: mesajul din secțiunea 9
+trimite la recepția efectuată.
 
 ### Pasul 8 — Recepțiile pe drum
 
@@ -264,6 +271,8 @@ introduse manual, introducerea notei cu **Nr. aviz** și cantitățile de pe avi
 - [ ] Cererea **Doar CdO** nu are butonul **Confirmă comanda**.
 - [ ] O cerere **Doar CdO** introdusă manual se trece în **CdO trimisă** cu **Marchează ca trimisă**,
   iar **Data trimiterii** se completează.
+- [ ] O cerere creată de asistentul **Creează notă de recepție** are **Data trimiterii** completată
+  (coloana opțională din lista **Cereri de ofertă**).
 - [ ] O notă de recepție nouă din **Pregătire note de recepție** are **Tip** = **Notă de recepție**.
 - [ ] La confirmarea notei P00103, cererea P00102 scade la 2 scaune și 0 birouri, iar recepția
   notei apare în **Pe drum**.
@@ -273,6 +282,10 @@ introduse manual, introducerea notei cu **Nr. aviz** și cantitățile de pe avi
   forțate, pe rânduri separate.
 - [ ] O cerere consumată integral apare la filtrul **Goale** din **Cereri de ofertă**.
 - [ ] O notă a companiei A nu consumă cererile **Doar CdO** ale companiei B.
+- [ ] Cât recepția notei P00103 este **Pregătit**, anularea notei readuce pe cererea P00102 cantitățile
+  luate de P00103 și o scoate din filtrul **Goale** dacă era goală. După **Setează ca ciornă** și o nouă
+  confirmare, cantitățile se consumă o singură dată.
+- [ ] După validarea recepției, nota nu se mai poate anula (mesajul din secțiunea 9).
 - [ ] O notă confirmată a doua oară (de exemplu, prin import) nu mai scade din cereri.
 - [ ] Recepția validată apare în **De facturat**.
 
@@ -283,6 +296,8 @@ introduse manual, introducerea notei cu **Nr. aviz** și cantitățile de pe avi
 | `Produsul [...] nu se găsește într-o CdO trimisă. Bifați „Ignoră cantitățile negăsite” pentru a-l recepționa oricum.` | Pe nicio cerere **Doar CdO** trimisă a furnizorului nu mai există cantitate din produs | Verificați furnizorul și cererile în ciornă (**Marchează ca trimisă**). Dacă marfa e peste comandă și se acceptă, bifați **Ignoră cantitățile negăsite** |
 | `Cantitatea [...] pentru produsul [...] nu se găsește într-o CdO trimisă. Bifați „Ignoră cantitățile negăsite” pentru a o recepționa oricum.` | Pe cererile trimise există produsul, dar mai puțin decât pe notă. Cantitatea lipsă e afișată în unitatea liniei notei | Corectați cantitatea după aviz sau, dacă diferența se acceptă, bifați **Ignoră cantitățile negăsite** |
 | `Nu se poate confirma acest tip de comandă` | S-a încercat confirmarea unor cereri **Doar CdO**. Mesajul apare doar când toate comenzile alese sunt **Doar CdO**. Într-o selecție mixtă, cererile **Doar CdO** sunt sărite fără mesaj | Cererile **Doar CdO** nu se confirmă. Marfa se primește prin note de recepție |
+| `Selectați cel puțin o comandă de achiziție.` | Asistentul **Creează notă de recepție** a fost apelat fără nicio comandă selectată (apel tehnic, nu din formularul comenzii) | Rulați acțiunea din formularul unei comenzi **Normale** confirmate |
+| `Recepția notei de recepție [...] este deja validată, deci nota nu poate fi anulată.` | S-a încercat anularea unei note ale cărei bunuri au fost deja primite în stoc | Marfa rămâne recepționată. Dacă a fost o greșeală, se corectează prin returul recepției, nu prin anularea notei |
 
 ## 10. Capturi de ecran
 
@@ -319,6 +334,10 @@ Regenerare:
   deschise. Nota de recepție se introduce separat, la sosirea mărfii.
 - Consumul cererilor se face pe furnizor și companie, nu pe comandă. O notă poate acoperi marfa
   mai multor comenzi, începând cu cererile cele mai vechi.
+- Anularea unei note confirmate, cât recepția ei nu e validată, returnează cantitățile în cererile din
+  care au fost luate. Notele confirmate înainte de versiunea 19.0.0.1.10 nu au înregistrare de consum
+  și nu returnează nimic: înainte de reconfirmare, adăugați manual pe cererea **Doar CdO** cantitățile
+  consumate de notă.
 - Cererile **Doar CdO** în ciornă nu sunt consumate. Marcați-le ca trimise înainte de prima notă.
 - **Ignoră cantitățile negăsite** acceptă marfă peste comandă. Diferențele față de aviz sau de
   comandă se tratează conform procedurii interne de recepție (comisie, constatare de diferențe pe

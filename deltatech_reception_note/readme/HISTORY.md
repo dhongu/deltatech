@@ -1,3 +1,13 @@
+## 19.0.0.1.10 (2026-12-02)
+
+- Fixed: the *RFQ Only* order created by *Create reception note* now has *Date sent* filled (RECEPTION-008).
+- Fixed: *Create reception note* without selected orders raises a message instead of a traceback (RECEPTION-005).
+- Fixed: cancelling a confirmed reception note gives the quantities it consumed back to the RFQ lines
+  and clears *Is empty*, so a new confirmation consumes them once (RECEPTION-006). Notes confirmed
+  before this version have no consumption record, so their cancellation does not give anything back.
+  A note whose receipt is already validated can no longer be cancelled, otherwise the goods would be
+  expected again on the RFQ.
+
 ## 19.0.0.1.9 (2026-12-02)
 
 - Fixed: the chatter message of the quantities forced on a reception note showed the line breaks
