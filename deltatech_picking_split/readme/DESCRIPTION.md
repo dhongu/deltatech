@@ -3,7 +3,8 @@ In standard Odoo a backorder is created when a transfer is validated with less t
 - **Split from the transfer**: An action in the *Action* menu of a transfer opens a window with one row per line, showing the demand and an editable **Kept** quantity.
 - **Sensible default**: The proposed kept quantity is the available or the reserved quantity, whichever is higher, converted to the unit of measure of the line and never below zero or above the demand.
 - **New backorder transfer**: Whatever is not kept goes to a new transfer, created as a copy of the original and linked to it as its backorder. A line with nothing kept moves whole; a line kept in part is split, and its new part starts in Draft.
+- **Reservation kept**: When a line keeps less than its reserved quantity, the kept quantity stays reserved on the original transfer.
 - **Trace on the original**: A message with a link to the new transfer is posted on the original one.
-- **Safeguards**: The window refuses a kept quantity below zero or above the demand, a line that no longer belongs to the transfer, and a transfer that is already done or cancelled.
+- **Safeguards**: The window refuses a kept quantity below zero or above the demand, a line that no longer belongs to the transfer, a transfer that is already done or cancelled, a split where every line keeps nothing and a split where every line keeps its whole demand.
 
-The module depends only on *Inventory* and is available to the Inventory users. It does not reserve the new transfer. At least one line must keep some quantity: if every kept quantity is zero, nothing is changed.
+The module depends only on *Inventory* and is available to the Inventory users. It does not reserve the new transfer.
