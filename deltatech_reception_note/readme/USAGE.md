@@ -13,7 +13,7 @@
    the source order. Find it in *Purchase > Orders > Requests for Quotation*. An *RFQ Only* order
    cannot be confirmed.
 
-   ![RFQ-only order P00102 in the RFQ Sent state, with 6 chairs and 4 desks still expected](static/description/en/03_rfq_doar_cereri.png)
+   ![RFQ-only order P00102 in the RFQ Sent state, with the Date sent filled in, 6 chairs and 4 desks still expected](static/description/en/03_rfq_doar_cereri.png)
 
 4. An *RFQ Only* order can also be entered by hand: choose *Type* *RFQ Only*, add the products and
    click *Set as sent*. Only sent RFQ-only orders are consumed by reception notes.

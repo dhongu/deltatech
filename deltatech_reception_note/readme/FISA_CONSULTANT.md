@@ -107,7 +107,7 @@ se completează cu data și ora creării, ca la **Marchează ca trimisă** (Pasu
 nu se confirmă niciodată. Butonul **Confirmă comanda** nu apare, iar confirmarea pe altă cale
 se oprește cu mesaj (secțiunea 9).
 
-![Cererea de ofertă P00102 de tip Doar CdO, în starea CdO trimisă, cu 6,00 bucăți Scaun ergonomic Nova și 4,00 bucăți Birou reglabil Flex, fără butonul Confirmă comanda](../static/description/03_rfq_doar_cereri.png)
+![Cererea de ofertă P00102 de tip Doar CdO, în starea CdO trimisă, cu Data trimiterii completată, cu 6,00 bucăți Scaun ergonomic Nova și 4,00 bucăți Birou reglabil Flex, fără butonul Confirmă comanda](../static/description/03_rfq_doar_cereri.png)
 
 ### Pasul 4 — Cerere Doar CdO introdusă manual
 
