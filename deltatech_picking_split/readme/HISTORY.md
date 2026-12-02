@@ -6,6 +6,14 @@
 - Fixed: keeping less than the reserved quantity removed the whole reservation
   of the line, so a Ready transfer went back to Waiting. The kept quantity is now
   reserved again on the lines that were reserved before the split.
+- The *Action* menu entry and the window title read *Manual Backorder* (was
+  *Manual backorderr*); the window has no empty block and no "or" between the
+  buttons, and the hidden move column no longer shows as an empty column.
+- Fixed: the message posted on the original transfer showed its HTML as text,
+  so the link to the backorder could not be opened. It is now a working link.
+- Romanian translation refreshed from a new template: the chatter message and
+  the Apply button are translated again, with the Odoo terms (Restanță,
+  Necesar, Păstrat).
 
 ## 19.0.1.0.5 (2026-11-11)
 
