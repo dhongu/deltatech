@@ -389,11 +389,12 @@ că pe totaluri ambele se recalculează din sume.
 - **Notele de credit fără retur legat de comandă** au costul facturii doar dacă sunt stornarea ei
   (același preț și discount); altfel au cost 0, până la validarea returului și **Actualizare preț
   achiziție**.
-- **Pe facturile fără livrare**, recalcularea (zilnică sau din asistent, cu **Preț din livrare**) pune
-  costul **curent** al produsului și suprascrie astfel, în primele 7 zile, un cost corectat manual.
-  Recalcularea zilnică nu scrie niciodată costul 0.
+- **Pe facturile fără livrare**, recalcularea (zilnică sau din asistent, cu **Preț din livrare**) nu
+  atinge costul: un cost corectat manual rămâne. Costul curent al produsului se pune doar la crearea
+  liniei. Recalcularea zilnică nu scrie niciodată costul 0.
 - **Recalcularea fără bifa „Preț din livrare”** ia costul curent al produsului (convertit în unitatea
-  liniei) și îl pune și pe notele de credit fără retur, care ar trebui să aibă cost 0.
+  liniei, în moneda companiei) pe liniile facturilor. Pe notele de credit aplică aceeași regulă ca
+  la calculul liniei: stornare = costul liniei facturii, reducere de preț = cost 0.
 - **Corectarea manuală a costului sau a agentului** în raport e posibilă doar cu
   `deltatech_sale_commission` (din formularul liniei); agentul se scrie atunci pe **toată** factura.
 - **La actualizarea de la o versiune anterioară, pe o bază fără `deltatech_sale_commission`**, costul
