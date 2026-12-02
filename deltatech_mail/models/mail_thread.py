@@ -22,9 +22,10 @@ class MailThread(models.AbstractModel):
         # that portal and public authors (no access to the model) can post too
         body_subs = self.env["mail.body.substitution"].sudo().search([])
         for sub in body_subs:
-            if isinstance(body, str):
-                body = str(body).replace(str(sub.body_part), str(sub.substitution))
-                body = Markup(body)
+            if isinstance(body, str) and sub.body_part and str(sub.body_part) in body:
+                # only a body that really changed is declared HTML; a plain text
+                # without a match keeps the native escaping
+                body = Markup(str(body).replace(str(sub.body_part), str(sub.substitution)))
         return super().message_post(body=body, **kwargs)
 
     def _message_compute_author(self, author_id=None, email_from=None):
@@ -34,7 +35,9 @@ class MailThread(models.AbstractModel):
         # email_from (incoming email, template) is kept
         use_company_email = self.env["ir.config_parameter"].sudo().get_param("mail.use_company_email", "False")
         if computed_from and tools.str2bool(use_company_email, False):
-            company = self.env.user.company_id
+            # same rule as the queued emails: the company of the author
+            author = self.env["res.partner"].sudo().browse(author_id)
+            company = author.company_id or author.user_ids[:1].company_id or self.env.user.company_id
             if not company.email:
                 raise UserError(self.env._("Unable to post message, please configure the company's email address."))
             email_from = tools.formataddr((company.name, company.email))
