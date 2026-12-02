@@ -14,6 +14,8 @@
 - Romanian translation refreshed from a new template: the chatter message and
   the Apply button are translated again, with the Odoo terms (Restanță,
   Necesar, Păstrat).
+- Consultant sheet (FISA_CONSULTANT.md, in Romanian) with screenshots, usage
+  steps with screenshots for the Apps Store page and a demo GIF.
 
 ## 19.0.1.0.5 (2026-11-11)
 
