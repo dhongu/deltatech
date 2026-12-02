@@ -14,13 +14,16 @@ Invoice Report
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_invoice_report
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_report
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_invoice_report
-    :alt: 10 automated tests · 94% code coverage
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_invoice_report/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_report/tests
+    :alt: 16 automated tests
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Extends the standard Odoo invoice analysis report and the product form
 with purchase/sales history data, making it easy to see how much of each
@@ -29,19 +32,20 @@ record.
 
 **✨ Key features:**
 
-- Adds **Region** (partner state) and **Default Supplier** fields to
-  ``account.invoice.report``, so invoice analysis can be grouped or
-  filtered by customer region or primary supplier.
-- Adds a **History** tab on the product template form showing yearly
-  quantities invoiced (qty in from purchase invoices, qty out from sales
-  invoices).
+- Adds **Region** (state of the invoiced partner) and **Default
+  Supplier** (among the vendors of the product, the oldest partner
+  record) to ``account.invoice.report``, so the invoice analysis can be
+  grouped by customer region or by product supplier.
+- Adds a **History** tab on the product form showing yearly net
+  quantities invoiced (qty in from vendor bills, qty out from customer
+  invoices, credit notes subtracted, in the product unit of measure).
 - A **Refresh** button on the History tab recomputes the history on
   demand for the current product using an optimised raw SQL query.
 - A daily **cron job** (``Update Product Invoice History by Year``)
   keeps the history table up to date automatically across all products.
-- A **View Invoices** button on both the product template and product
-  variant form opens the Invoice Analysis report pre-filtered and
-  grouped by year and move type for that product.
+- An **Invoiced** smart button on both the product template and product
+  variant form opens the Invoice Analysis report on the sales invoices
+  and credit notes of that product, grouped by year and document type.
 
 **Table of contents**
 
@@ -86,7 +90,7 @@ History by Year** is created under **Settings > Technical > Automation >
 Scheduled Actions**. It is active by default and runs every day.
 
 - To change the frequency, open the scheduled action and adjust
-  **Interval** and **Interval Unit**.
+  **Execute Every** (number and unit).
 - To disable automatic refresh, set the action to inactive; users can
   still refresh individual products manually via the **Refresh** button
   on the History tab.
@@ -105,44 +109,123 @@ manually:
 Usage
 =====
 
-Viewing invoice history on a product
-------------------------------------
+Viewing the invoiced history on a product
+-----------------------------------------
 
-1. Go to **Inventory** (or **Sales** / **Purchase**) and open any
-   product.
-2. Click the **History** tab.
-3. The table shows one row per year with **Qty In** (purchase invoices)
-   and **Qty Out** (sales invoices) totals for that product.
-4. Click the **Refresh** button (circular arrow icon) to recompute the
-   history immediately from all posted invoices for this product.
+1. Open a product, for example from **Invoicing > Customers > Products**
+   (or from **Sales**, **Purchase** or **Inventory**), and click the
+   **History** tab.
 
-Opening the Invoice Analysis report for a product
--------------------------------------------------
+2. The table shows one row per year, most recent first:
 
-1. From the product form, click the **View Invoices** button (available
-   on both the product template and the product variant form).
-2. The **Invoice Analysis** report opens pre-filtered to the selected
-   product and pre-grouped by year, with move type as a column group.
+   - **Qty In**: quantities on vendor bills, minus vendor credit notes;
+   - **Qty Out**: quantities on customer invoices, minus customer credit
+     notes.
 
-Using the extended Invoice Analysis report
+   Quantities are converted to the unit of measure of the product and
+   include all its variants. The rows are read-only.
+
+3. Click **Refresh** under the table to rebuild the history of this
+   product immediately from all posted invoices; otherwise the daily
+   scheduled action refreshes it.
+
+|Product form on the History tab: years 2026, 2025 and 2024 with Qty In
+580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and
+the Refresh button under the table are highlighted|
+
+These are invoiced quantities, not stock quantities: they can differ
+from receipts and deliveries (uninvoiced receipts, invoices issued
+before delivery).
+
+Opening the Invoice Analysis for a product
 ------------------------------------------
 
-1. Go to **Accounting > Reporting > Invoice Analysis** (or use the
-   standard Invoice Analysis menu).
-2. Use the new **Region** group-by filter to aggregate invoices by the
-   customer or supplier's state/region.
-3. The **Default Supplier** column is available in the pivot/graph view
-   to identify the primary supplier assigned to each product.
+1. On the product form, click the **Invoiced** smart button (also
+   available on the product variant form, where it shows only that
+   variant).
+2. The **Invoices Analysis** opens with the **Invoiced** filter (posted
+   documents only) on the customer invoices and credit notes of the
+   product, grouped by year. Switch to the **Pivot** view: the columns
+   split **Customer Invoice** and **Customer Credit Note**, with
+   **Product Quantity** and **Untaxed Amount**; credit notes are
+   negative.
+
+|Invoices Analysis pivot opened from the product, with the Invoiced
+filter: years 2024 to 2026 in rows, Customer Invoice and Customer Credit
+Note in columns; in 2026, 600 bags invoiced, -10 on the credit note, 590
+net for 106,200.00 untaxed|
+
+Grouping the Invoice Analysis by region
+---------------------------------------
+
+1. Go to **Invoicing > Reporting > Management > Invoice Analysis** and
+   switch to the **Pivot** view.
+2. The analysis opens with the **Invoiced** and **Customers** filters on
+   and grouped by month: remove only the monthly grouping (keep
+   **Customers**), then choose **Group By > Region**.
+3. Each row is the state of the customer company (the commercial partner
+   of the invoice); partners without a state are grouped under **None**.
+
+|Invoices Analysis pivot with the Invoiced and Customers filters,
+grouped by Region: Cluj, Iași and Timiș in rows, product categories in
+columns, 472,390.00 untaxed in total|
+
+Grouping the Invoice Analysis by default supplier
+-------------------------------------------------
+
+1. In the same analysis, choose **Group By > Custom Group > Default
+   Supplier**.
+2. Sales are split by the vendor set on the product. When a product has
+   several vendors, the module takes the oldest partner record among
+   them, not the order of the list and not the vendor of each actual
+   purchase.
+
+|Invoices Analysis pivot with the Invoiced and Customers filters,
+grouped by Default Supplier: Agro Furnizor SRL 252,890.00 and Semințe
+Vest SRL 219,500.00|
 
 Automatic daily refresh
 -----------------------
 
-The cron job **Update Product Invoice History by Year** runs once per
-day and recomputes the history table for all products. No manual action
-is required for routine updates.
+The scheduled action **Update Product Invoice History by Year**
+(**Settings > Technical > Automation > Scheduled Actions**, in developer
+mode) runs once per day and rebuilds the history of all products. Use
+**Run Manually** to build it right after installation or after an
+invoice import.
+
+|Scheduled action Update Product Invoice History by Year: model Product,
+executed every 1 day, active, with the Run Manually button highlighted|
+
+.. |Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and the Refresh button under the table are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_report/static/description/en/01_produs_istoric.png
+.. |Invoices Analysis pivot opened from the product, with the Invoiced filter: years 2024 to 2026 in rows, Customer Invoice and Customer Credit Note in columns; in 2026, 600 bags invoiced, -10 on the credit note, 590 net for 106,200.00 untaxed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_report/static/description/en/02_analiza_produs.png
+.. |Invoices Analysis pivot with the Invoiced and Customers filters, grouped by Region: Cluj, Iași and Timiș in rows, product categories in columns, 472,390.00 untaxed in total| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_report/static/description/en/03_analiza_judet.png
+.. |Invoices Analysis pivot with the Invoiced and Customers filters, grouped by Default Supplier: Agro Furnizor SRL 252,890.00 and Semințe Vest SRL 219,500.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_report/static/description/en/04_analiza_furnizor.png
+.. |Scheduled action Update Product Invoice History by Year: model Product, executed every 1 day, active, with the Run Manually button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_report/static/description/en/05_actiune_programata.png
 
 Changelog
 =========
+
+20.0.1.0.12 (2026-12-02)
+------------------------
+
+- Migration to Odoo 20.0: access rights in ``ir.access``; the region,
+  default supplier and product template columns of Invoice Analysis
+  added through ``_select_list(table)`` (the ``_select`` / ``_from`` /
+  ``_group_by`` hooks are gone); ``Product Unit`` precision; Material
+  Symbols icons.
+- Screenshots and demo GIF regenerated on Odoo 20.
+
+19.0.1.0.12 (2026-12-02)
+------------------------
+
+- Fix: the **Invoiced** smart button (described as "View Invoices") was
+  missing from the product form, and its action grouped on fields that
+  no longer exist; it now opens the Invoice Analysis on the sales of the
+  product, by year and document type.
+- Fix: the History tab is read-only and lists the most recent year
+  first.
+- Docs: consultant sheet (RO) with screenshots, English usage
+  screenshots and demo GIF.
 
 19.0.1.0.11 (2026-10-14)
 ------------------------
@@ -211,6 +294,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_invoice_report>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_report>`_ project on GitHub.
 
 You are welcome to contribute.
