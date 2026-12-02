@@ -81,7 +81,7 @@ msgstr ""
 #. module: deltatech_picking_transit
 #: model:ir.model.fields,field_description:deltatech_picking_transit.field_stock_picking__is_transit_transfer
 msgid "Is Transit Transfer"
-msgstr "Este transfer tranzit"
+msgstr "Este transfer de tranzit"
 
 #. module: deltatech_picking_transit
 #: model:ir.model.fields,field_description:deltatech_picking_transit.field_stock_picking_transfer_wizard__write_uid
@@ -98,24 +98,24 @@ msgstr "Ultima actualizare la"
 #: code:addons/deltatech_picking_transit/models/stock_picking.py:0
 #, python-format
 msgid "No 2 step reception found for warehouse %s"
-msgstr "Nu a fost gasita receptie in 2 etape pentru depozitul %s"
+msgstr "Nu a fost găsită o recepție în două etape pentru depozitul %s"
 
 #. module: deltatech_picking_transit
 #. odoo-python
 #: code:addons/deltatech_picking_transit/models/stock_picking.py:0
 #, python-format
 msgid "No warehouse found for partner %s"
-msgstr "Nu a fost gasit depozit pentru partenerul %s"
+msgstr "Nu a fost găsit un depozit pentru partenerul %s"
 
 #. module: deltatech_picking_transit
 #: model:ir.model.fields,field_description:deltatech_picking_transit.field_stock_picking_transfer_wizard__operation_id
 msgid "Operation Type"
-msgstr "Tip operatie"
+msgstr "Tip operație"
 
 #. module: deltatech_picking_transit
 #: model:ir.model,name:deltatech_picking_transit.model_stock_picking_type
 msgid "Picking Type"
-msgstr "Tip ridicare"
+msgstr "Tip operație"
 
 #. module: deltatech_picking_transit
 #: model_terms:ir.ui.view,arch_db:deltatech_picking_transit.view_picking_form_inherit
@@ -125,12 +125,12 @@ msgstr "Reatribuire locație"
 #. module: deltatech_picking_transit
 #: model:ir.model.fields.selection,name:deltatech_picking_transit.selection__stock_picking_type__two_step_transfer_use__reception
 msgid "Reception"
-msgstr "Receptie"
+msgstr "Recepție"
 
 #. module: deltatech_picking_transit
 #: model:ir.model.fields,field_description:deltatech_picking_transit.field_stock_picking__second_transfer_created
 msgid "Second Transfer Created"
-msgstr "Transfer secund creat"
+msgstr "Transfer secundar creat"
 
 #. module: deltatech_picking_transit
 #. odoo-python
@@ -147,12 +147,12 @@ msgstr "Transfer sursă"
 #. module: deltatech_picking_transit
 #: model:ir.model,name:deltatech_picking_transit.model_stock_picking_transfer_wizard
 msgid "Stock Picking Transfer Wizard"
-msgstr "Asistent transfer ridicare stoc"
+msgstr "Asistent creare transfer secundar"
 
 #. module: deltatech_picking_transit
 #: model:ir.model.fields,field_description:deltatech_picking_transit.field_stock_picking__sub_location_existent
 msgid "Sub Location Existent"
-msgstr "Există sublocatie"
+msgstr "Există sublocație"
 
 #. module: deltatech_picking_transit
 #. odoo-python
@@ -170,7 +170,7 @@ msgstr "Acest transfer a fost generat din %s."
 #. module: deltatech_picking_transit
 #: model:ir.model,name:deltatech_picking_transit.model_stock_picking
 msgid "Transfer"
-msgstr ""
+msgstr "Transfer"
 
 #. module: deltatech_picking_transit
 #. odoo-python
@@ -182,7 +182,7 @@ msgstr "Transferul %s a fost generat."
 #. module: deltatech_picking_transit
 #: model:ir.model.fields,field_description:deltatech_picking_transit.field_stock_picking_type__two_step_transfer_use
 msgid "Two Step Transfer Use"
-msgstr "Folos transferul două etape"
+msgstr "Transfer în două etape"
 
 #. module: deltatech_picking_transit
 #. odoo-python
@@ -192,8 +192,8 @@ msgid ""
 "You cannot validate the picking because the product %s is not from the "
 "source picking"
 msgstr ""
-"Nu puteti valida documentul de transfer deoarece produsul %s nu este din "
-"documentul sursa"
+"Nu puteți valida transferul deoarece produsul %s nu provine din "
+"transferul sursă"
 
 #. module: deltatech_picking_transit
 #. odoo-python
