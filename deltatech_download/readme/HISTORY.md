@@ -3,7 +3,8 @@
 - The PDF handler no longer runs the close callbacks itself: in Odoo 19 the action service already
   calls `onClose` and `act_window_close` (`close_on_report_download`) when a handler returns a truthy
   result, so they ran twice (#3514). When the new tab is blocked by the popup blocker, the handler
-  now steps aside and the standard download runs.
+  now steps aside and the standard download runs. Covered by a Hoot test
+  (`static/tests/pdf_report_handler.test.js`).
 - Consultant sheet and usage section updated for the blocked-popup fallback.
 
 ## 19.0.0.1.6 (2026-12-02)

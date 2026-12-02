@@ -21,5 +21,6 @@
     "maintainers": ["dhongu"],
     "assets": {
         "web.assets_backend": ["deltatech_download/static/src/js/action_manager.esm.js"],
+        "web.assets_unit_tests": ["deltatech_download/static/tests/pdf_report_handler.test.js"],
     },
 }
