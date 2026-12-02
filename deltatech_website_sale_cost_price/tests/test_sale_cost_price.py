@@ -187,3 +187,6 @@ class TestWebsiteSaleCostPrice(WebsiteSaleCommon):
         self.assertEqual(len(template.product_variant_ids), 2)
         with MockRequest(self.env, website=self.website):
             self.assertFalse(template._website_show_quick_add())
+            # One variant below the price, one above the cost: the button stays visible.
+            template.product_variant_ids[0].standard_price = 5.0
+            self.assertTrue(template._website_show_quick_add())

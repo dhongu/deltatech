@@ -192,6 +192,30 @@ Modulul nu afișează mesaje proprii: semnalul pentru client este lipsa prețulu
 | Produs cu mai multe variante are buton de coș în listă, deși o variantă e sub prag | Lista ascunde butonul doar când prețul e sub costul tuturor variantelor | Oprirea variantei se vede pe pagina produsului (**Contactați-ne**) și la adăugarea în coș |
 | Produse corect prețuite sunt oprite, cu **Prețul de cost include TVA** bifat | **Cost** din produs este de fapt fără TVA | Debifați opțiunea sau treceți costul cu TVA |
 
+## 10. Capturi de ecran
+
+Capturile sunt **generate automat** de testul `tests/test_screenshots.py` (mixinul `ScreenshotCase`
+din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „RO Company" în RON, cu
+prețurile din magazin afișate fără TVA. Capturile din magazin sunt făcute ca administrator: lista și
+pagina produsului arată la fel ca pentru un vizitator (excepția administratorului ține doar de
+adăugarea în coș). Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_website_sale_cost_price,deltatech_doc_screenshots \
+    --test-tags=/deltatech_website_sale_cost_price:TestCostPriceScreenshots --stop-after-init
+```
+
+| Fișier | Ce arată |
+|---|---|
+| `01_setari_pret_cost.png` | Setările site-ului: regula activată, costul fără TVA, marja de 10% |
+| `02_produs_pret_cost.png` | Produsul oprit: prețul de vânzare și costul |
+| `03_magazin_lista_produse.png` | Lista din magazin: produsul oprit fără coș, celălalt cu coș |
+| `04_produs_blocat_magazin.png` | Pagina produsului oprit, cu **Contactați-ne** |
+| `05_produs_permis_magazin.png` | Pagina produsului peste prag, cu preț și **Adaugă în coș** |
+
+Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din aceleași shot-uri, în
+`static/description/en/`.
+
 ## 11. Observații pentru manual
 
 - Explicați pragul cu un exemplu numeric (cost × (1 + marjă/100)); operatorii confundă marja cu
