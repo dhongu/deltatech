@@ -162,7 +162,9 @@ anularea comenzii când se alege manual o fază **Confirmed** / **Canceled**.
 - [ ] Un contabil fără drepturi pe Vânzări validează factura care completează comanda, iar comanda
       trece în **Invoiced**, fără eroare de acces.
 - [ ] **Anulează** mută comanda în **Canceled**.
-- [ ] Acțiunea server a unei faze rulează la intrarea comenzii în fază.
+- [ ] Acțiunea server a unei faze rulează la intrarea comenzii în fază, doar pe comanda care își schimbă
+      faza (nu și pe alte comenzi dintr-o acțiune de grup).
+- [ ] Alegerea manuală a fazei **Invoiced** pe o comandă complet facturată nu dă eroare.
 - [ ] Gruparea **Phase** din lista de comenzi arată numărul corect de comenzi pe fiecare fază.
 - [ ] Un **Utilizator vânzări** vede fazele, dar nu le poate crea sau modifica în configurare.
 
@@ -174,7 +176,7 @@ anularea comenzii când se alege manual o fază **Confirmed** / **Canceled**.
 | Faza nu se schimbă la validarea livrării | Tipul de operație nu are **Phase** setată | Completați **Phase** pe tipul de operație |
 | Faza „sare” înapoi la validarea livrării | Faza tipului de operație se aplică indiferent de ordine | Alegeți pe tipul de operație o fază ulterioară celei curente |
 | Faza nu trece în **Invoiced** după validarea facturii | Comanda nu e încă complet facturată | Facturați restul sau acceptați faza curentă |
-| „The order was not invoiced” la alegerea manuală a fazei **Invoiced** pe o comandă facturată | Condiția din verificarea manuală este inversată — problemă cunoscută (dhongu/deltatech#3533) | Lăsați faza **Invoiced** să fie setată automat de validarea facturii |
+| „The order was not invoiced” la alegerea manuală a fazei **Invoiced** pe o comandă care nu e complet facturată | Verificarea manuală a fazei blochează comenzile nefacturate complet | Facturați comanda complet sau lăsați faza **Invoiced** să fie setată automat de validarea facturii |
 | Eroare de drepturi la crearea unei faze | Utilizatorul nu e **Administrator** vânzări | Fazele le configurează managerul de vânzări |
 
 ## 10. Capturi de ecran
