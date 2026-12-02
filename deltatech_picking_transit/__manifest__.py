@@ -16,4 +16,5 @@
     ],
     "development_status": "Beta",
     "maintainers": ["VoicuStefan2001"],
+    "consultant_sheet": "full",
 }
