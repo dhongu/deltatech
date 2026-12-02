@@ -74,10 +74,8 @@ class SaleOrder(models.Model):
             results.append(ready)
             if ready and demand > 0:
                 allocated[product] = allocated.get(product, 0.0) + demand
-        if not results:
-            return True
         if self.picking_policy == "direct":
-            return any(results)
+            return any(results)  # no lines -> False, as before
         return all(results)
 
     @api.model

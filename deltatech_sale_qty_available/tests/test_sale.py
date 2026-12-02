@@ -136,6 +136,13 @@ class TestSale(TransactionCase):
         so._compute_is_ready()
         self.assertTrue(so.is_ready)
 
+    def test_quotation_without_lines(self):
+        direct = self.env["sale.order"].create({"partner_id": self.partner_a.id, "picking_policy": "direct"})
+        one = self.env["sale.order"].create({"partner_id": self.partner_a.id, "picking_policy": "one"})
+        (direct | one)._compute_is_ready()
+        self.assertFalse(direct.is_ready)
+        self.assertTrue(one.is_ready)
+
     def test_cancelled_order_not_ready(self):
         so = self._create_so([(self.product_a, 10)])
         so._action_cancel()
