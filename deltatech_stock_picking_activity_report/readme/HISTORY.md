@@ -4,6 +4,7 @@
 - Only the messages and notes written by a user tick **Chatter Message**. The automatic notes posted by Odoo (for example when the initial demand of a line changes) stay in the log as `System note:` lines and no longer inflate the message count of the report. The text of a message is logged on one line, without the blank lines left by its HTML.
 - The previous lines of a transfer are logged by their names, instead of the technical `stock.move(7, 8)`, and a journal entry is named after its transfer, user and date (for example `WH/OUT/00003 – Ana Popescu – 12/02/2026`) instead of `stock.picking.activity.record,5`.
 - Romanian translation: the transfer is called *Transfer*, as in standard Odoo, instead of *Ridicare*.
+- Consultant sheet (in Romanian), usage guide with screenshots and demo animation; the description names the menu as it is, **Inventory > Reporting > Activity Records**.
 
 ## 19.0.1.1.4 (2026-10-17)
 
