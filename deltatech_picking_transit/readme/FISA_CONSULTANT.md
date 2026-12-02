@@ -144,7 +144,7 @@ recepția preia cantitățile cerute, iar o eventuală restanță a livrării se
 existentă (pasul 9). Dacă recepția se creează după o validare parțială, ea preia doar cantitatea
 livrată, iar restanța își va crea, tot cu **Creare transfer**, propria recepție.
 
-![Fereastra Create Transfer deschisă peste transferul BUC/TRO/00001: câmpul Tip operație completat cu Depozit Cluj: Recepție din tranzit și butonul Confirmare, evidențiate](../static/description/04_asistent_creare_transfer.png)
+![Fereastra Creare transfer deschisă peste transferul BUC/TRO/00001: câmpul Tip operație completat cu Depozit Cluj: Recepție din tranzit și butonul Confirmare, evidențiate](../static/description/04_asistent_creare_transfer.png)
 
 ### Pasul 5 — Transferul de recepție creat
 
@@ -359,7 +359,6 @@ nesosită se vede pe locația de tranzit.
 - Recepția rezervă marfa din locația de tranzit după metoda de rezervare a tipului de operație.
   Dacă aceeași locație de tranzit servește mai multe rute, recepția poate rezerva marfă plecată cu
   altă livrare: folosiți câte o locație de tranzit pe rută (ex. *Tranzit București - Cluj*).
-- Titlul ferestrei asistentului apare în engleză (*Create Transfer*) și în interfața în română.
 - Butonul **Reatribuire locație** apare pe toate transferurile interne, nu doar pe cele în două
   etape, și alege prima locație cu stoc, fără să țină cont de cantitate.
 
