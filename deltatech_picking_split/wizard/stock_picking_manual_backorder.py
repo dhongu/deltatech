@@ -81,14 +81,8 @@ class ManualBackOrder(models.TransientModel):
                 "backorder_id": picking.id,
             }
         )
-        picking.message_post(
-            body=self.env._(
-                "The backorder <a href=# data-oe-model=stock.picking "
-                "data-oe-id=%(backorder_id)d>%(backorder_name)s</a> has been created.",
-                backorder_id=backorder_picking.id,
-                backorder_name=backorder_picking.name,
-            )
-        )
+        # the link is Markup, so the message keeps it clickable instead of escaping it
+        picking.message_post(body=self.env._("The backorder %s has been created.", backorder_picking._get_html_link()))
 
         # moves kept in part whose reservation will be dropped by lowering their demand
         reserved = to_split.move_id.filtered(lambda m: not m.uom_id.is_zero(m.quantity))
