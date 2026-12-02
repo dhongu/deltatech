@@ -15,6 +15,19 @@
                     </group>
                     <div invisible="state!='get'">
                         <h2>Export Complete</h2>
+                        <p>
+                            Exported attachments: <field name="exported_count" class="oe_inline" />
+                        </p>
+                        <p invisible="not skipped_url_count">
+                            URL attachments skipped (no binary content): <field
+                                name="skipped_url_count"
+                                class="oe_inline"
+                            />
+                        </p>
+                        <div class="alert alert-warning" role="alert" invisible="not missing_info">
+                            <strong>Attachments without readable content (not included in the archive):</strong>
+                            <field name="missing_info" nolabel="1" />
+                        </div>
                     </div>
                     <footer invisible="state!='choose'">
                         <button name="do_export" string="Apply" type="object" class="oe_highlight" />
