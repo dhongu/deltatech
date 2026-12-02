@@ -38,7 +38,7 @@
 7. To move a lot to another rack, open *Inventory > Operations > Adjustments > Change lot* and scan
    the lot label, then the new rack label: **Lot** (1) and **Rack** (2) are filled in.
 
-   ![Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked](static/description/en/08_schimbare_locatie_lot.png)
+   ![Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked, Apply button (3)](static/description/en/08_schimbare_locatie_lot.png)
 
    Click **Apply** to move the lot to the scanned rack (a confirmation is shown and a fresh screen opens for
    the next scan) or **Reset** to clear the scan. You can also choose the rack directly on the lot, tab

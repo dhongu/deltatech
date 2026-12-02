@@ -145,7 +145,7 @@ Cu cititorul de coduri de bare, scanați întâi **eticheta lotului**, apoi **et
 Câmpul **Lot** (1) se completează la prima scanare, iar **Polița** (2), la a doua; bifa **Lot Scanned**
 arată că lotul a fost recunoscut. Dacă scanați alt lot, polița aleasă pentru lotul anterior se golește.
 
-![Ecranul Change lot după cele două scanări: Lot LOT-2026-002 (1), Polița P02 (Hala: H1/Zona: Z1/Raft: R01/Secțiune: S1/Polița: P02) (2) și bifa Lot Scanned activă](../static/description/08_schimbare_locatie_lot.png)
+![Ecranul Change lot după cele două scanări: Lot LOT-2026-002 (1), Polița P02 (Hala: H1/Zona: Z1/Raft: R01/Secțiune: S1/Polița: P02) (2) bifa Lot Scanned activă și butonul Aplică (3), în fereastra de dialog](../static/description/08_schimbare_locatie_lot.png)
 
 Apăsați **Apply** pentru a muta lotul pe polița scanată (apare o confirmare și se deschide un ecran nou
 pentru următoarea scanare) sau **Reset** pentru a goli scanarea. Alternativ, puteți muta lotul manual din
@@ -267,7 +267,7 @@ loturile sunt create de test. Regenerare:
 | `05_produs_locatii.png` | Amplasarea implicită pe produs, tabul Locație |
 | `06_receptie_loturi.png` | Recepția efectuată în `WH/Stock`, cu cele două loturi |
 | `07_lot_locatii_receptie.png` | Lotul recepționat, cu amplasarea preluată de la produs |
-| `08_schimbare_locatie_lot.png` | Ecranul Change lot după scanarea lotului și a poliței |
+| `08_schimbare_locatie_lot.png` | Fereastra Change lot după scanarea lotului și a poliței, cu butonul Aplică |
 | `09_lot_polita_noua.png` | Lotul mutat pe polița P02 |
 | `10_stoc_pe_polite.png` | Lista Locații cu amplasarea pe fiecare lot |
 

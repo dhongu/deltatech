@@ -5,6 +5,7 @@
   and a fresh wizard opens for the next scan; **Reset** clears the scan. The technical "Barcode Scanned" field is
   hidden. Refs #3949.
 - Complete the Romanian translation (`i18n/ro.po`) for the wizard, location levels and rack labels. Refs #3949.
+- Refresh the Change lot screenshots (RO and EN) to show the dialog with the Apply/Reset buttons.
 - Consultant sheet and usage guide: removed the "Odoo 19: Apply/Reset missing" note, now obsolete (#4371).
 
 ## 19.0.0.1.9 (2026-11-30)

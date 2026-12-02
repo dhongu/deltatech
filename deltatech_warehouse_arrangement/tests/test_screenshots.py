@@ -248,7 +248,11 @@ class TestWarehouseArrangementScreenshots(ScreenshotCase or object):
                 "url": self._form(wizard, f"{mod}.action_lot_change_location"),
                 "name": "08_schimbare_locatie_lot.png",
                 "wait": ".o_form_view",
-                "highlight": ["div[name='lot_id']", "div[name='rack_id']"],
+                "highlight": [
+                    ".modal div[name='lot_id']",
+                    ".modal div[name='rack_id']",
+                    ".modal footer button[name='do_change']",
+                ],
             },
         ]
 
@@ -328,8 +332,7 @@ class TestWarehouseArrangementScreenshots(ScreenshotCase or object):
         self.assertEqual(wizard.rack_id, self.rack2)
         self.env.flush_all()
         self.capture_screenshots(self._shots_wizard(wizard), **options)
-        # în Odoo 19 asistentul deschis din meniu nu are butoane (footer-ul apare doar în dialog):
-        # polița nouă se alege direct pe lot, în tabul Locație
+        # rezultatul aplicării: lotul are polița nouă, în tabul Locație
         self.lot2.write({"loc_rack_id": self.rack2.id})
         self.env.flush_all()
         self.capture_screenshots(self._shots_after()[:1], **options)
