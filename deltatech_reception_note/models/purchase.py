@@ -17,6 +17,13 @@ class PurchaseOrder(models.Model):
     delivery_note_no = fields.Char(string="Delivery Note No")
     is_empty = fields.Boolean(string="Is empty", default=False)
     date_sent = fields.Datetime(string="Date sent")
+    consumption_ids = fields.One2many(
+        "reception.note.consumption",
+        "note_id",
+        string="Consumed RFQ quantities",
+        copy=False,
+        help="Quantities taken from the sent RFQs when this reception note was confirmed",
+    )
     ignore_quantities = fields.Boolean(
         string="Ignore quantities",
         default=False,
@@ -64,6 +71,11 @@ class PurchaseOrder(models.Model):
             else:
                 order.with_company(order.company_id).reduce_from_rfq()
         return res
+
+    def button_cancel(self):
+        # give back to the RFQs what the cancelled reception notes consumed
+        self.mapped("consumption_ids").give_back()
+        return super().button_cancel()
 
     def reduce_from_rfq(self):
         self.ensure_one()
@@ -145,16 +157,26 @@ class PurchaseOrder(models.Model):
                             product_qty = product_uom._compute_quantity(
                                 rfq_qty - quantity, rfq_line.product_uom_id, round=False
                             )
-                            rfq_line.write({"product_qty": product_qty})
+                            self._consume_rfq_line(rfq_line, product_qty)
                             quantity = 0
                         else:
                             quantity -= rfq_qty
-                            rfq_line.write({"product_qty": 0})
+                            self._consume_rfq_line(rfq_line, 0)
                 rfq_lines.order_id.check_if_empty()
         errors = found_errors + quantity_errors
         if errors:
             raise UserError("\n".join(errors))
         return lines_to_add
+
+    def _consume_rfq_line(self, rfq_line, new_qty):
+        """Write the remaining quantity on the RFQ line and record what was taken from it."""
+        self.ensure_one()
+        taken = rfq_line.product_qty - new_qty
+        rfq_line.write({"product_qty": new_qty})
+        if taken:
+            self.env["reception.note.consumption"].create(
+                {"note_id": self.id, "rfq_line_id": rfq_line.id, "product_qty": taken}
+            )
 
     def check_if_empty(self):
         for order in self:
@@ -163,3 +185,22 @@ class PurchaseOrder(models.Model):
                 qty += line.product_qty
             if qty == 0.0:
                 order.write({"is_empty": True})
+
+
+class ReceptionNoteConsumption(models.Model):
+    _name = "reception.note.consumption"
+    _description = "Quantity taken from an RFQ line by a reception note"
+
+    note_id = fields.Many2one("purchase.order", required=True, ondelete="cascade", index=True)
+    rfq_line_id = fields.Many2one("purchase.order.line", required=True, ondelete="cascade")
+    # in the unit of the RFQ line
+    product_qty = fields.Float(digits="Product Unit", required=True)
+
+    def give_back(self):
+        """Return the quantities to their RFQ lines and forget the consumption."""
+        for consumption in self:
+            line = consumption.rfq_line_id
+            line.write({"product_qty": line.product_qty + consumption.product_qty})
+            if line.order_id.is_empty:
+                line.order_id.is_empty = False
+        self.unlink()
