@@ -74,8 +74,14 @@ class CommissionUpdatePurchasePrice(models.TransientModel):
                 if purchase_price is not None:
                     invoice_line.write({"purchase_price": purchase_price})
 
+            elif invoice_line.move_id.move_type == "out_refund":
+                # a credit note takes the cost by the credit note rule (reversal: the cost of the
+                # invoice line; price reduction: 0), never the current product cost
+                invoice_line.write({"purchase_price": invoice_line._purchase_price_from_document()})
+
             elif invoice_line.product_id.standard_price > 0:
-                # the product cost is per product unit, the cost of the line per line unit
+                # the product cost is per product unit, the cost of the line per line unit; both are in
+                # the company currency, like the cost computed on the line
                 product_uom = invoice_line.product_id.uom_id
                 purchase_price = product_uom._compute_price(
                     invoice_line.product_id.standard_price, invoice_line.product_uom_id or product_uom
