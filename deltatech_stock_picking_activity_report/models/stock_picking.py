@@ -233,9 +233,16 @@ class StockPicking(models.Model):
         res = super().message_post(**kwargs)
         body = kwargs.get("body", "")
         if body:
-            clean_body = re.sub("<.*?>", "", body)
-            if clean_body.strip():
-                self.with_context(chatter_message=True)._log_picking_activity_report(f"Message: {clean_body.strip()}")
+            # Spațiile și rândurile goale rămase din HTML se comprimă într-un singur spațiu.
+            clean_body = " ".join(re.sub("<.*?>", " ", body).split())
+            if clean_body:
+                # Doar mesajele și notele scrise de utilizator (tip „comment") bifează
+                # „Mesaj chatter"; notele automate ale Odoo (ex. „Cantitatea necesară
+                # inițială a fost actualizată") rămân doar în jurnal, ca note de sistem.
+                if kwargs.get("message_type") == "comment":
+                    self.with_context(chatter_message=True)._log_picking_activity_report(f"Message: {clean_body}")
+                else:
+                    self._log_picking_activity_report(f"System note: {clean_body}")
         return res
 
     def action_confirm(self):

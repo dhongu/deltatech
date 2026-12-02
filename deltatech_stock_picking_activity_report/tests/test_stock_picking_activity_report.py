@@ -286,12 +286,23 @@ class TestStockPickingActivityReport(TransactionCase):
 
     def test_message_post_logs_and_flags_chatter(self):
         picking = self._new_picking().with_user(self.stock_user)
-        picking.message_post(body="<p>Picking <b>note</b></p>")
+        picking.message_post(body="<p>Picking <b>note</b></p>", message_type="comment")
 
         records = self._records(picking)
         self.assertEqual(len(records), 1)
         self.assertTrue(records.chatter_message)
         self.assertIn("Message: Picking note", records.activity_log)
+
+    def test_automatic_note_does_not_flag_chatter(self):
+        """O notă automată a Odoo nu e un mesaj al operatorului: nu bifează „Mesaj chatter"."""
+        picking = self._new_picking().with_user(self.stock_user)
+        picking.message_post(body="<div>\n    <b>Quantity</b>\n    <ul><li>updated</li></ul>\n</div>")
+
+        records = self._records(picking)
+        self.assertEqual(len(records), 1)
+        self.assertFalse(records.chatter_message)
+        self.assertEqual(records.chatter_message_count, 0)
+        self.assertIn("System note: Quantity updated", records.activity_log)
 
     def test_system_user_does_not_log(self):
         self.assertEqual(self.env.user.login, "__system__")
