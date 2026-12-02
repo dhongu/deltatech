@@ -63,16 +63,16 @@ Datele minime pentru demo (cele din capturi):
 - patru comenzi de vânzare confirmate:
   - **Birotica Plus SRL** (Iași): 4 scaune și 4 lămpi, fără motiv de retur, pe care se alege
     motivul în pasul 2;
-  - **Office Concept SRL** (Cluj-Napoca): 2 birouri, motiv **Nu se potrivesc desi sunt dedicate**,
+  - **Office Concept SRL** (Cluj-Napoca): 2 birouri, motiv **Nu se potrivesc deși sunt dedicate**,
     facturată, cu o notă de credit postată pentru un birou (1.890 lei + TVA = 2.286,90 lei);
   - **Casa Modernă SRL** (Brașov): 2 scaune, motiv **Nu este mulțumit de calitate**;
-  - **Atelier Design SRL** (Timișoara): 6 lămpi, motiv **Expediat gresit depozit**.
+  - **Atelier Design SRL** (Timișoara): 6 lămpi, motiv **Expediat greșit depozit**.
 
 ## 5. Configurare inițială
 
 1. Instalați modulul (depinde doar de **Vânzări**). La instalare se creează 12 motive de retur
    (calitate, expediere greșită, comandă greșită a clientului, colet neridicat, colet pierdut etc.),
-   acțiunea programată zilnică **Verifica si actualizeaza suma returnata** și parametrul de sistem
+   acțiunea programată zilnică **Verifică și actualizează suma returnată** și parametrul de sistem
    `deltatech_sale_return_cause.auto_calculate` = `True`.
 2. Revizuiți lista de motive (pasul 1 din flux): redenumiți, ordonați, adăugați sau dezactivați
    motive după procesul firmei.
@@ -89,17 +89,17 @@ Datele minime pentru demo (cele din capturi):
 ### Pasul 1 — Verificați lista motivelor de retur
 
 Mergeți la **Vânzări → Configurare → Cauze de retur**. Lista arată motivele în ordinea în care apar
-pe comandă. Coloanele sunt **Cauza** și **Active**:
+pe comandă. Coloanele sunt **Cauză** și **Activ**:
 
 - trageți de mânerul din stânga ca să schimbați ordinea;
 - apăsați **Nou(ă)** pentru un motiv nou; lista se editează direct pe rând;
-- dezactivați comutatorul **Active** pentru un motiv care nu se mai folosește: nu mai apare la
+- dezactivați comutatorul **Activ** pentru un motiv care nu se mai folosește: nu mai apare la
   alegere, dar rămâne pe comenzile vechi și în rapoarte.
 
 Denumirea motivului se poate traduce (română și engleză), ca să apară corect în limba fiecărui
 utilizator.
 
-![Lista Cauze de retur din Vânzări → Configurare: cele 12 motive instalate implicit, de la Nu este mulțumit de calitate la Colet pierdut curier, fiecare cu comutatorul Active pornit; sunt evidențiate coloanele Cauza (1) și Active (2)](../static/description/01_lista_motive_retur.png)
+![Lista Cauze de retur din Vânzări → Configurare: cele 12 motive instalate implicit, de la Nu este mulțumit de calitate la Colet pierdut curier, fiecare cu comutatorul Activ pornit; sunt evidențiate coloanele Cauză (1) și Activ (2)](../static/description/01_lista_motive_retur.png)
 
 ### Pasul 2 — Alegeți motivul returului pe comandă
 
@@ -113,7 +113,7 @@ de la prima alegere.
 
 Motivul se poate alege pe orice comandă, indiferent de stare, și se poate schimba oricând.
 
-![Comanda de vânzare către Birotica Plus SRL, confirmată, cu lista de prețuri în RON, cu tab-ul Alte informații deschis; câmpul Motiv retur, evidențiat (1), are lista deschisă cu motivele active, de la Nu este mulțumit de calitate la Garantia 200% și Caută mai mult; Valoare retur este 0,00](../static/description/02_comanda_alegere_motiv.png)
+![Comanda de vânzare către Birotica Plus SRL, confirmată, cu lista de prețuri în RON, cu tab-ul Alte informații deschis; câmpul Motiv retur, evidențiat (1), are lista deschisă cu motivele active, de la Nu este mulțumit de calitate la Garanția 200% și Caută mai mult; Valoare retur este 0,00](../static/description/02_comanda_alegere_motiv.png)
 
 ### Pasul 3 — Verificați valoarea returului după nota de credit
 
@@ -124,20 +124,19 @@ comenzii (butonul **Notă credit** de pe factură), postată. Nota de credit apa
 Cu calculul automat pornit, acțiunea programată zilnică recalculează **Valoare retur** pentru
 comenzile din ultimele 365 de zile (după **Data comenzii**) care au un motiv de retur și cel puțin
 două documente în **Facturi** (factura și nota de credit). Valoarea este suma notelor de credit
-postate ale comenzii, cu TVA, în moneda companiei.
+postate ale comenzii, cu TVA, în moneda companiei, afișată pozitiv (în exemplu, **2.286,90**).
 
-**Atenție:**
+Dacă o notă de credit cuprinde linii din mai multe comenzi (factură grupată), fiecare comandă
+primește doar partea liniilor ei, cu TVA; liniile adăugate manual, fără legătură cu o comandă, nu
+intră în nicio comandă. O notă de credit care ține de o singură comandă intră cu tot totalul ei,
+inclusiv liniile adăugate manual.
 
-- valoarea apare cu **semn negativ** (în exemplu, **-2.286,90**), pentru că se preia totalul semnat
-  al notelor de credit;
-- câmpul se actualizează abia la următoarea rulare a acțiunii programate (o dată pe zi), nu în
-  momentul postării notei de credit;
-- dacă o notă de credit cuprinde linii din mai multe comenzi (factură grupată), totalul ei întreg se
-  atribuie fiecărei comenzi implicate.
+**Atenție:** câmpul se actualizează abia la următoarea rulare a acțiunii programate (o dată pe zi),
+nu în momentul postării notei de credit.
 
 În exemplu, comanda Office Concept SRL are două birouri; nota de credit stornează unul.
 
-![Comanda de vânzare către Office Concept SRL, tab-ul Alte informații: Motiv retur Nu se potrivesc desi sunt dedicate (1), Valoare retur -2.286,90 (2), needitabilă, și butonul Facturi cu 2 documente, factura și nota de credit (3)](../static/description/03_comanda_valoare_retur.png)
+![Comanda de vânzare către Office Concept SRL, tab-ul Alte informații: Motiv retur Nu se potrivesc deși sunt dedicate (1), Valoare retur 2.286,90 (2), needitabilă, și butonul Facturi cu 2 documente, factura și nota de credit (3)](../static/description/03_comanda_valoare_retur.png)
 
 ### Pasul 4 — Urmăriți comenzile cu retur în listă
 
@@ -145,13 +144,13 @@ postate ale comenzii, cu TVA, în moneda companiei.
 după **Stare factură**. Comenzile fără retur au coloana goală. Pentru o listă doar cu retururi,
 grupați după **Motiv retur** din meniul de căutare (**Grupează după → Grup personalizat**) sau sortați după coloană.
 
-![Lista Comenzi de vânzare cu cele patru comenzi demo: coloana Motiv retur, evidențiată (1), arată Expediat gresit depozit, Nu este mulțumit de calitate și Nu se potrivesc desi sunt dedicate, iar comanda Birotica Plus SRL nu are motiv](../static/description/04_lista_comenzi_motiv.png)
+![Lista Comenzi de vânzare cu cele patru comenzi demo: coloana Motiv retur, evidențiată (1), arată Expediat greșit depozit, Nu este mulțumit de calitate și Nu se potrivesc deși sunt dedicate, iar comanda Birotica Plus SRL nu are motiv](../static/description/04_lista_comenzi_motiv.png)
 
 ### Pasul 5 — Analizați retururile pe motive
 
 Mergeți la **Vânzări → Raportare → Vânzări** (raportul **Analiza vânzări**; meniul **Raportare** îl văd doar managerii de vânzări) și treceți pe vizualizarea
 **Pivot**. Din meniul de căutare, la **Grupează după**, sunt trei grupări noi: **Motiv retur**,
-**Data motiv retur** și **Motiv retur (Legacy)**.
+**Data motiv retur** și **Motiv retur (vechi)**.
 
 1. **Găsiți pe ecran** — grupați rândurile după **Motiv retur**: fiecare rând e un motiv, cu
    **Total** (valoarea comenzilor, cu TVA) și **Număr** (numărul de **linii** de comandă). Comenzile
@@ -167,15 +166,16 @@ Mergeți la **Vânzări → Raportare → Vânzări** (raportul **Analiza vânz�
    treceți pe **Grafic**; pentru prelucrare, apăsați butonul de descărcare din bara pivotului
    (export **XLSX**) sau **Introduceți în foaia de calcul**.
 
-![Analiza vânzărilor în vizualizarea Pivot, cu filtrul salvat Motive de retur: rândurile Nu este mulțumit de calitate (1.573,00 lei), Expediat gresit depozit (1.052,70 lei) și Nu se potrivesc desi sunt dedicate (4.573,80 lei), evidențiate, cu Total 7.199,50 lei și Număr 3](../static/description/05_analiza_vanzari_motive.png)
+![Analiza vânzărilor în vizualizarea Pivot, cu filtrul salvat Motive de retur: rândurile Nu este mulțumit de calitate (1.573,00 lei), Expediat greșit depozit (1.052,70 lei) și Nu se potrivesc deși sunt dedicate (4.573,80 lei), evidențiate, cu Total 7.199,50 lei și Număr 3](../static/description/05_analiza_vanzari_motive.png)
 
 ### Note de monografie și raportare
 
 Modulul **nu generează note contabile**. Returul se contabilizează în fluxul standard, prin nota de
-credit, care inversează factura inițială: Dr 707 „Venituri din vânzarea mărfurilor” (sau contul de
-venit al produsului) și Dr 4427 „TVA colectată” / Cr 4111 „Clienți”, pentru valoarea stornată. În exemplu,
-nota de credit pentru un birou: Dr 707 1.890,00 și Dr 4427 396,90 / Cr 4111 2.286,90. Reintrarea în stoc se face prin transferul de retur, după
-setările de evaluare a stocului ale companiei.
+credit. Pe planul de conturi RO, Odoo o postează ca stornare în roșu (cu minus), pe aceleași laturi
+ca factura: Dr 4111 „Clienți” = Cr 707 „Venituri din vânzarea mărfurilor” (sau contul de venit al
+produsului) + Cr 4427 „TVA colectată”. În exemplu, nota de credit pentru un birou:
+Dr 4111 −2.286,90 = Cr 707 −1.890,00 + Cr 4427 −396,90. Reintrarea în stoc se face prin transferul
+de retur, după setările de evaluare a stocului ale companiei.
 
 **Valoare retur** de pe comandă este doar informativă: suma, cu TVA, a notelor de credit postate
 ale comenzii.
@@ -198,13 +198,15 @@ de credit (cu parametrul `auto_calculate` pornit), grupările noi din **Analiza 
 
 - [ ] **Vânzări → Configurare → Cauze de retur** listează cele 12 motive implicite; un motiv nou
       adăugat apare la alegere pe comandă.
-- [ ] Un motiv cu **Active** oprit nu mai apare în lista de pe comandă, dar rămâne pe comenzile vechi.
+- [ ] Un motiv cu **Activ** oprit nu mai apare în lista de pe comandă, dar rămâne pe comenzile vechi.
 - [ ] Pe o comandă, tab-ul **Alte informații** are câmpurile **Motiv retur** și **Valoare retur**.
 - [ ] După alegerea motivului, **Data motiv retur** e data zilei (verificați în **Analiza vânzări**,
       grupare **Data motiv retur**); la schimbarea motivului, data nu se modifică.
 - [ ] Cu `auto_calculate` = `True`, **Valoare retur** nu se poate edita; după postarea notei de credit
-      și rularea acțiunii **Verifica si actualizeaza suma returnata** (**Setări → Tehnic → Acțiuni
-      programate → Rulează manual**), valoarea este totalul notelor de credit, cu semn negativ.
+      și rularea acțiunii **Verifică și actualizează suma returnată** (**Setări → Tehnic → Acțiuni
+      programate → Rulează manual**), valoarea este totalul notelor de credit, pozitiv.
+- [ ] La o notă de credit pe o factură grupată din două comenzi, fiecare comandă primește doar
+      partea liniilor ei, iar suma celor două valori este totalul notei de credit.
 - [ ] Cu `auto_calculate` = `False`, **Valoare retur** se poate completa manual și acțiunea programată
       nu o mai suprascrie.
 - [ ] Lista de comenzi are coloana **Motiv retur**.
@@ -216,10 +218,9 @@ Modulul nu afișează mesaje de eroare proprii. Situații care pot deruta:
 
 | Situație | Cauză | Remediere |
 |---|---|---|
-| **Valoare retur** rămâne 0 după postarea notei de credit | Acțiunea programată rulează o dată pe zi | Așteptați rularea următoare sau rulați manual acțiunea **Verifica si actualizeaza suma returnata** |
+| **Valoare retur** rămâne 0 după postarea notei de credit | Acțiunea programată rulează o dată pe zi | Așteptați rularea următoare sau rulați manual acțiunea **Verifică și actualizează suma returnată** |
 | **Valoare retur** rămâne 0 și după rulare | Comanda nu are motiv, are un singur document în **Facturi** sau e mai veche de 365 de zile | Alegeți motivul; verificați că nota de credit e postată și legată de comandă |
 | **Valoare retur** nu se poate modifica | Parametrul `auto_calculate` este `True` | Setați-l pe `False` dacă valoarea se completează manual |
-| **Valoare retur** e mai mare, în valoare absolută, decât returul comenzii | Nota de credit acoperă mai multe comenzi (factură grupată) | Emiteți note de credit separate pe comandă |
 | Motivul nu apare în lista de pe comandă | Motivul e dezactivat | Reactivați-l în **Cauze de retur** |
 
 ## 10. Capturi de ecran
@@ -252,9 +253,13 @@ Regenerare:
   notă de credit), nu ca un înlocuitor: modulul nu creează documente.
 - Stabiliți cu clientul cine alege motivul (agentul de vânzări, depozitul, relațiile cu clienții) și
   în ce moment, ca data reținută să fie relevantă.
-- Explicați semnul negativ al **Valoare retur** și faptul că valoarea apare abia a doua zi.
-- La facturile grupate pe mai multe comenzi, recomandați note de credit separate pe comandă.
-- Câmpul **Motiv retur (Legacy)** vine dintr-o versiune veche a modulului, cu motivele fixe; apare
+- Explicați că **Valoare retur** apare abia după rularea zilnică a acțiunii programate.
+- La o factură grupată pe mai multe comenzi, nota de credit se împarte pe comenzi după liniile
+  fiecăreia; liniile fără legătură cu o comandă (adăugate manual pe nota de credit) nu intră în
+  nicio comandă. O notă de credit a unei singure comenzi intră cu tot totalul ei.
+- La actualizarea modulului la versiunea 19.0.0.0.13, valorile **Valoare retur** negative deja
+  salvate devin pozitive, doar cu calculul automat pornit; valorile introduse manual rămân neschimbate.
+- Câmpul **Motiv retur (vechi)** vine dintr-o versiune veche a modulului, cu motivele fixe; apare
   pe comandă doar dacă e completat și rămâne pentru istoricul migrat. Comenzile noi folosesc
   **Motiv retur**.
 

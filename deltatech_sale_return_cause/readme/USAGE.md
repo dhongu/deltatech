@@ -22,16 +22,16 @@ The return itself follows the standard flow: return transfer, then a credit note
 invoice, posted. A daily scheduled action, **Check and Update Return Amount**, then sets the
 **Return Amount** of the orders from the last 365 days that have a return cause and at least two
 documents under **Invoices**: the total of their posted credit notes, taxes included, in company
-currency. The amount is shown with a negative sign (signed credit note total).
+currency, shown as a positive amount.
 
-![Returned sales order, Other Info tab: Return Cause Does not fit, Return Amount negative and read-only, and the Invoices smart button (highlighted) with the invoice and the credit note](static/description/en/03_comanda_valoare_retur.png)
+![Returned sales order, Other Info tab: Return Cause Does not fit, Return Amount 2,286.90, read-only, and the Invoices smart button (highlighted) with the invoice and the credit note](static/description/en/03_comanda_valoare_retur.png)
 
 To enter the amount by hand instead, set the system parameter
 `deltatech_sale_return_cause.auto_calculate` to `False` (**Settings > Technical > System
 Parameters**, developer mode): the field becomes editable and the scheduled action stops updating it.
 
-If one credit note covers several orders (grouped invoice), its whole total is assigned to each of
-them: issue one credit note per order.
+If one credit note covers several orders (grouped invoice), each order gets only the part of its
+own lines, taxes included.
 
 ## Following and Analyzing Returns
 

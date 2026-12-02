@@ -23,9 +23,24 @@ try:
 except ImportError:
     ScreenshotCase = None
 
+# Deschide tab-ul „Alte informații” și așteaptă să se așeze, ca evidențierile să rămână pe câmpuri.
+OPEN_OTHER_INFO = """async () => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    document.querySelector("a.nav-link[name='other_information']").click();
+    for (let i = 0; i < 40 && !document.querySelector("div[name='return_amount']"); i++) {
+        await sleep(250);
+    }
+    await sleep(1500);
+}"""
+
 # Deschide lista de motive a câmpului „Motiv retur" din formularul comenzii.
 OPEN_CAUSE_DROPDOWN = """async () => {
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    document.querySelector("a.nav-link[name='other_information']").click();
+    for (let i = 0; i < 40 && !document.querySelector("div[name='return_cause_id'] input"); i++) {
+        await sleep(250);
+    }
+    await sleep(1000);
     const input = document.querySelector("div[name='return_cause_id'] input");
     input.focus();
     input.click();
@@ -159,7 +174,6 @@ class TestSaleReturnCauseScreenshots(ScreenshotCase or object):
                 "url": self._order_url(self.order_new),
                 "name": "02_comanda_alegere_motiv.png",
                 "wait": ".o_form_view",
-                "click_tab": "Other Info",
                 "eval": OPEN_CAUSE_DROPDOWN,
                 "highlight": ["div[name='return_cause_id']"],
             },
@@ -167,8 +181,7 @@ class TestSaleReturnCauseScreenshots(ScreenshotCase or object):
                 "url": self._order_url(self.order_refund),
                 "name": "03_comanda_valoare_retur.png",
                 "wait": ".o_form_view",
-                "click_tab": "Other Info",
-                "settle": 2500,
+                "eval": OPEN_OTHER_INFO,
                 "highlight": [
                     "div[name='return_cause_id']",
                     "div[name='return_amount']",
