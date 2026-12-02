@@ -27,7 +27,7 @@ DEFAULT_CLAIM_TIMEOUT_MINUTES = 15  # a claimed job without result is considered
 DEFAULT_MAX_ATTEMPTS = 3  # offers of a retry-safe job before it is failed
 DEFAULT_DONE_TTL_DAYS = 30
 DEFAULT_DONE_TTL_HOURS = 0  # 0 = finished jobs follow DEFAULT_DONE_TTL_DAYS
-DEFAULT_ERROR_TTL_DAYS = 90
+DEFAULT_ERROR_TTL_DAYS = 7
 DEFAULT_PENDING_TTL_HOURS = 0  # 0 = pending jobs never expire
 # pg_query pages can be large (a synchronization reads thousands of them) and their data lives on
 # in the callback's records: they go a few hours after they were processed
@@ -37,6 +37,38 @@ DEFAULT_PG_DONE_TTL_HOURS = 6
 PG_NAME_RE = re.compile(r"^[A-Za-z0-9_]{1,64}$")
 PG_PAGE_SIZE_MAX = 10000
 PG_SQL_MAX_BYTES = 100000  # the agent refuses longer SQL too
+
+
+def error_code(job_type, error):
+    """The part of a job error that decides whether two failures are "the same error".
+
+    Plain function (no ORM) so the migration can compute it on raw rows; see
+    :meth:`DeltatechTcJob._tc_error_code`.
+    """
+    error = error or ""
+    if job_type == "pg_query":
+        try:
+            data = json.loads(error)
+        except ValueError:
+            data = None
+        if isinstance(data, dict) and data.get("code") and data["code"] != "error":
+            return str(data["code"])
+    return " ".join(error.split())[:200]
+
+
+def error_key(station_id, job_type, callback_model, callback_res_id, callback_method, error):
+    """Grouping key of a job in error: station, job type, callback and error code."""
+    return "|".join(
+        str(part)
+        for part in (
+            station_id,
+            job_type,
+            callback_model or "",
+            callback_res_id or 0,
+            callback_method or "",
+            error_code(job_type, error),
+        )
+    )
 
 
 class DeltatechTcJob(models.Model):
@@ -108,6 +140,26 @@ class DeltatechTcJob(models.Model):
     callback_method = fields.Char(
         readonly=True,
         help=f"Method invoked with the finished job. Must start with '{CALLBACK_PREFIX}'.",
+    )
+    error_repeat_count = fields.Integer(
+        string="Repeats",
+        default=1,
+        readonly=True,
+        copy=False,
+        help="How many times the same error happened on this station for the same job type and "
+        "callback. Only the latest such job is kept; the earlier ones are deleted.",
+    )
+    first_error_at = fields.Datetime(
+        string="First error",
+        readonly=True,
+        copy=False,
+        help="When the error repeated in this job happened for the first time.",
+    )
+    error_key = fields.Char(
+        readonly=True,
+        copy=False,
+        index="btree_not_null",
+        help="Station, job type, callback and error code: jobs in error with the same key are grouped.",
     )
 
     @api.depends("job_type")
@@ -561,6 +613,9 @@ class DeltatechTcJob(models.Model):
                 "claimed_at": False,
                 "done_at": False,
                 "attempt_count": 0,
+                "error_repeat_count": 1,
+                "first_error_at": False,
+                "error_key": False,
             }
         )
         return True
@@ -663,9 +718,60 @@ class DeltatechTcJob(models.Model):
             except Exception as exc:  # noqa: BLE001 - a processing error must not break the response
                 _logger.exception("Processing result of job %s failed", self.id)
                 self.sudo().write({"state": "error", "error": str(exc)[:4000]})
+                self.sudo()._tc_group_errors()
         else:
             self.sudo().write({"state": "error", "error": error or "", "done_at": fields.Datetime.now()})
+            self.sudo()._tc_group_errors()
             self.sudo()._tc_notify_error()
+        return True
+
+    def _tc_error_code(self):
+        """What makes two failures of the same job "the same error".
+
+        A ``pg_query`` agent error has a machine-readable code (``connect_failed``,
+        ``query_failed``...), whose message varies (timestamps, addresses); anything
+        else (a plain-text agent error, a failing callback) is compared by its text,
+        whitespace collapsed, first 200 characters.
+        """
+        self.ensure_one()
+        return error_code(self.job_type, self.error)
+
+    def _tc_error_key(self):
+        self.ensure_one()
+        return error_key(
+            self.station_id.id,
+            self.job_type,
+            self.callback_model,
+            self.callback_res_id,
+            self.callback_method,
+            self.error,
+        )
+
+    def _tc_group_errors(self):
+        """Keep only the latest job of a repeated error, with a counter and the first occurrence.
+
+        A station that can not reach its database (VPN down) fails every scheduled job
+        the same way: one job in error per minute, kept for ``error_ttl_days``. The job
+        in error absorbs the earlier jobs in error with the same key (station, job type,
+        callback and error code, see :meth:`_tc_error_key`): it adds up their
+        ``error_repeat_count``, takes the earliest ``first_error_at`` and deletes them,
+        so "failing since X, N times" stays visible on one record. A different error
+        code stays apart. ``deltatech_tc.group_errors = 0`` turns grouping off.
+        """
+        grouping = self._tc_param("group_errors", 1)
+        for job in self.filtered(lambda j: j.state == "error"):
+            vals = {"first_error_at": job.first_error_at or job.done_at or fields.Datetime.now()}
+            if grouping:
+                key = job._tc_error_key()
+                vals["error_key"] = key
+                previous = self.sudo().search([("error_key", "=", key), ("state", "=", "error"), ("id", "!=", job.id)])
+                if previous:
+                    vals["error_repeat_count"] = job.error_repeat_count + sum(previous.mapped("error_repeat_count"))
+                    vals["first_error_at"] = min(
+                        [vals["first_error_at"]] + [p.first_error_at or p.done_at or p.create_date for p in previous]
+                    )
+                    previous.unlink()
+            job.sudo().write(vals)
         return True
 
     def _process_result(self):

@@ -1,5 +1,6 @@
 import json
 from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import AccessError
@@ -149,8 +150,8 @@ class TestTcQueue(TransactionCase):
         now = fields.Datetime.now()
         old_done = self._job(state="done", done_at=now - timedelta(days=31))
         new_done = self._job(state="done", done_at=now - timedelta(days=5))
-        old_error = self._job(state="error", done_at=now - timedelta(days=91))
-        new_error = self._job(state="error", done_at=now - timedelta(days=31))
+        old_error = self._job(state="error", done_at=now - timedelta(days=8))
+        new_error = self._job(state="error", done_at=now - timedelta(days=5))
         pending = self._job()
         claimed = self._job(state="claimed", claimed_at=now - timedelta(days=200))
         self.Job._gc_jobs()
@@ -195,3 +196,67 @@ class TestTcQueue(TransactionCase):
         cron = self.env.ref("deltatech_tc.ir_cron_deltatech_tc_gc_jobs")
         self.assertEqual(cron.code, "model._gc_jobs()")
         self.assertEqual((cron.interval_number, cron.interval_type), (1, "hours"))
+
+    # ------------------------------------------------------------------
+    # repeated errors
+    # ------------------------------------------------------------------
+    def _pg_fail(self, code, station=None, when=None):
+        job = self._job(
+            "pg_query",
+            station=station,
+            payload=json.dumps({"profile": "erp", "query": "items"}),
+            callback_model="res.partner",
+            callback_res_id=0,
+            callback_method="_tc_on_page",
+        )
+        # the page callback is told about the failure; a no-op stands in for the consumer
+        with patch.object(type(self.env["res.partner"]), "_tc_on_page", lambda rec, job: None, create=True):
+            job._store_result("error", error=json.dumps({"code": code, "message": f"{code} at {when}"}))
+        if when:
+            # backdate the failure, keeping an earlier first occurrence already absorbed
+            job.write({"done_at": when, "first_error_at": min(when, job.first_error_at)})
+        return job
+
+    def test_repeated_error_keeps_latest_job_with_count_and_first_occurrence(self):
+        now = fields.Datetime.now()
+        first = self._pg_fail("connect_failed", when=now - timedelta(minutes=2))
+        self._pg_fail("connect_failed", when=now - timedelta(minutes=1))
+        last = self._pg_fail("connect_failed")
+        jobs = self.Job.search([("station_id", "=", self.station.id), ("state", "=", "error")])
+        self.assertEqual(jobs, last, "Only the latest job of a repeated error is kept.")
+        self.assertEqual(last.error_repeat_count, 3)
+        self.assertEqual(last.first_error_at, now - timedelta(minutes=2))
+        self.assertFalse(first.exists())
+
+    def test_other_error_code_or_station_stays_apart(self):
+        connect = self._pg_fail("connect_failed")
+        query = self._pg_fail("query_failed")
+        foreign = self._pg_fail("connect_failed", station=self.other)
+        self.assertEqual((connect | query | foreign).exists(), connect | query | foreign)
+        self.assertEqual((connect | query | foreign).mapped("error_repeat_count"), [1, 1, 1])
+        self.assertTrue(connect.first_error_at)
+
+    def test_plain_text_errors_group_by_text(self):
+        a = self._job()
+        a._store_result("error", error="boom  \n")
+        b = self._job()
+        b._store_result("error", error="other")
+        c = self._job()
+        c._store_result("error", error="boom")
+        self.assertFalse(a.exists())
+        self.assertEqual(c.error_repeat_count, 2)
+        self.assertEqual(b.error_repeat_count, 1)
+
+    def test_grouping_can_be_turned_off(self):
+        self._set_param("group_errors", "0")
+        a = self._pg_fail("connect_failed")
+        b = self._pg_fail("connect_failed")
+        self.assertEqual((a | b).exists(), a | b)
+        self.assertEqual(b.error_repeat_count, 1)
+
+    def test_retry_resets_repeat_count(self):
+        self._pg_fail("connect_failed")
+        job = self._pg_fail("connect_failed")
+        job.action_retry()
+        self.assertEqual(job.error_repeat_count, 1)
+        self.assertFalse(job.first_error_at)

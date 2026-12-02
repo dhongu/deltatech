@@ -581,3 +581,43 @@ msgstr "ex. PC Contabilitate"
 #: code:addons/deltatech_tc/models/deltatech_tc_station.py:0
 msgid "station_id"
 msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__error_repeat_count
+msgid "Repeats"
+msgstr "Repetări"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__error_repeat_count
+msgid ""
+"How many times the same error happened on this station for the same job "
+"type and callback. Only the latest such job is kept; the earlier ones are "
+"deleted."
+msgstr ""
+"De câte ori a apărut aceeași eroare pe această stație, pentru același tip de "
+"job și callback. Se păstrează doar ultimul astfel de job; cele anterioare se "
+"șterg."
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__first_error_at
+msgid "First error"
+msgstr "Prima eroare"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__first_error_at
+msgid "When the error repeated in this job happened for the first time."
+msgstr "Când a apărut prima dată eroarea repetată în acest job."
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__error_key
+msgid "Error Key"
+msgstr "Cheie eroare"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__error_key
+msgid ""
+"Station, job type, callback and error code: jobs in error with the same key "
+"are grouped."
+msgstr ""
+"Stația, tipul jobului, callback-ul și codul erorii: joburile în eroare cu "
+"aceeași cheie se grupează."
