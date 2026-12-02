@@ -99,3 +99,40 @@ class TestAllLeadsImpliedGroups(TransactionCase):
         mod.migrate(self.env.cr, "19.0.1.0.5")
         all_leads.invalidate_recordset()
         self.assertIn(salesman, all_leads.implied_ids)
+
+
+class TestPersonalPartnerRule(TransactionCase):
+    def test_follower_branch_uses_partners(self):
+        rule = self.env.ref("deltatech_sale_team.res_partner_personal_rule")
+        self.assertIn("message_partner_ids", rule.domain_force)
+        self.assertNotIn("message_follower_ids", rule.domain_force)
+
+    def test_salesman_sees_followed_partner(self):
+        salesman = self.env["res.users"].create(
+            {
+                "name": "Follower Salesman",
+                "login": "follower_salesman",
+                "group_ids": [(6, 0, [self.env.ref("sales_team.group_sale_salesman").id])],
+            }
+        )
+        other = self.env["res.users"].create({"name": "Other Salesman", "login": "other_salesman"})
+        followed = self.env["res.partner"].create({"name": "Followed", "user_id": other.id})
+        not_followed = self.env["res.partner"].create({"name": "Not followed", "user_id": other.id})
+        followed.message_subscribe(partner_ids=salesman.partner_id.ids)
+        visible = self.env["res.partner"].with_user(salesman).search([("id", "in", (followed | not_followed).ids)])
+        self.assertEqual(visible, followed)
+
+    def test_migration_rewrites_rule(self):
+        import importlib.util
+        import os
+
+        rule = self.env.ref("deltatech_sale_team.res_partner_personal_rule")
+        rule.domain_force = rule.domain_force.replace("message_partner_ids", "message_follower_ids")
+        path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "migrations", "19.0.1.0.7", "post-migration.py")
+        spec = importlib.util.spec_from_file_location("mig", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.env.flush_all()
+        mod.migrate(self.env.cr, "19.0.1.0.6")
+        rule.invalidate_recordset()
+        self.assertIn("message_partner_ids", rule.domain_force)
