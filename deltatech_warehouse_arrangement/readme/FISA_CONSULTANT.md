@@ -140,20 +140,16 @@ Amplasarea lotului se poate corecta manual aici, oricând, ca la produs.
 
 **Meniu:** *Inventar → Operații → Ajustări → Change lot*.
 
-Ecranul se deschide pe toată pagina; în titlu (breadcrumb) apare numele tehnic
-`lot.change.location`, iar deasupra câmpurilor eticheta **Barcode Scanned**, fără câmp de completat.
+Ecranul se deschide ca fereastră de dialog, cu butoanele **Aplică** și **Resetează** în subsol.
 Cu cititorul de coduri de bare, scanați întâi **eticheta lotului**, apoi **eticheta poliței** noi.
-Câmpul **Lot** (1) se completează la prima scanare, iar **Polița** (2), la a doua; bifa **Lot Scanned**
+Câmpul **Lot** (1) se completează la prima scanare, iar **Polița** (2), la a doua; bifa **Lot scanat**
 arată că lotul a fost recunoscut. Dacă scanați alt lot, polița aleasă pentru lotul anterior se golește.
 
-![Ecranul Change lot după cele două scanări: Lot LOT-2026-002 (1), Polița P02 (Hala: H1/Zona: Z1/Raft: R01/Secțiune: S1/Polița: P02) (2) și bifa Lot Scanned activă; ecranul nu are butoane de aplicare](../static/description/08_schimbare_locatie_lot.png)
+![Ecranul Change lot după cele două scanări: Lot LOT-2026-002 (1), Polița P02 (Hala: H1/Zona: Z1/Raft: R01/Secțiune: S1/Polița: P02) (2) bifa Lot scanat activă și butonul Aplică (3), în fereastra de dialog](../static/description/08_schimbare_locatie_lot.png)
 
-> **Atenție (Odoo 19):** ecranul se deschide pe toată pagina, iar butoanele **Apply** și **Reset**
-> definite de modul nu sunt afișate (Odoo arată butoanele din subsolul unui asistent doar când
-> acesta e deschis ca fereastră de dialog). Scanarea completează câmpurile, dar amplasarea lotului
-> **nu se schimbă**. Până la corectare, mutați lotul manual: deschideți lotul (*Inventar → Produse →
-> Loturi / Numere seriale*), tabul **Locație**, și alegeți polița nouă în **Rack Location** (și, dacă e
-> cazul, celelalte niveluri), apoi salvați.
+Apăsați **Aplică** pentru a muta lotul pe polița scanată (apare mesajul „Lotul … a fost mutat pe …” și se
+deschide un ecran nou pentru următoarea scanare) sau **Resetează** pentru a goli scanarea. Alternativ, puteți muta lotul manual din
+fișa lui (*Inventar → Produse → Loturi / Numere seriale*), tabul **Locație**, câmpul **Rack Location**.
 
 ![Lotul LOT-2026-002, tabul Locație, după mutare: Rack Location (1) este acum P02 (Hala: H1/Zona: Z1/Raft: R01/Secțiune: S1/Polița: P02); celelalte niveluri au rămas H1 / Z1 / R01 / S1](../static/description/09_lot_polita_noua.png)
 
@@ -204,7 +200,7 @@ contabilă asociată.
 completă a fiecărui nivel; codul de bare pe etichetă.
 
 **Ce rămâne manual:** definirea ierarhiei și a codurilor de bare; amplasarea pe produse; mutarea unui
-lot pe altă poliță (vezi avertismentul de la pasul 7); amplasarea loturilor recepționate în alte
+lot pe altă poliță (se face cu *Change lot*, pasul 7); amplasarea loturilor recepționate în alte
 locații decât locația principală a halei.
 
 ## 8. Verificări pentru consultant
@@ -235,13 +231,16 @@ locații decât locația principală a halei.
       arată hala produsului.
 - [ ] În *Change lot*, scanarea unui cod de bare existent pe mai multe polițe (duplicate vechi) dă
       mesajul „Several locations with barcode … were found, fix the duplicate”.
-- [ ] Ecranul *Change lot* recunoaște scanarea lotului și a poliței (câmpurile se completează); notați
-      că butoanele **Apply** / **Reset** lipsesc (pasul 7).
+- [ ] Ecranul *Change lot* recunoaște scanarea lotului și a poliței (câmpurile se completează), iar **Aplică**
+      mută lotul pe poliță și arată „Lotul … a fost mutat pe …”.
+- [ ] **Resetează** golește scanarea (lot, poliță, bifa Lot scanat) și redeschide un ecran curat.
+- [ ] **Aplică** fără lot sau fără poliță scanată dă mesajul „Scan a lot and a rack before applying”.
 
 ## 9. Mesaje de eroare frecvente
 
-Primele patru mesaje apar în ecranul *Change lot*, la scanare; ultimul, la salvarea poliței. Cele
-două mesaje noi, cu cod de bare, apar în engleză în interfața română (nu au încă traducere).
+Primele cinci mesaje apar în ecranul *Change lot*, la scanare sau la **Aplică**; ultimul, la salvarea poliței. Cele
+două mesaje cu cod de bare („Several locations…”, „The rack barcode…”) apar în engleză în interfața română (nu
+au încă traducere); celelalte sunt traduse.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
@@ -249,6 +248,7 @@ două mesaje noi, cu cod de bare, apar în engleză în interfața română (nu 
 | Locația … nu a fost găsită | Codul scanat după lot nu este codul de bare al niciunei polițe | Verificați câmpul **Barcode** al poliței și retipăriți eticheta |
 | Au fost găsite mai multe loturi/numere de serie …, scanați altul | Același nume de lot există la mai multe produse | Mutați lotul manual, din formularul lotului (tabul **Locație**) |
 | Several locations with barcode … were found, fix the duplicate | Codul scanat după lot există la mai multe polițe (duplicate rămase de dinainte de regula de unicitate) | Corectați codul de bare al polițelor duplicate (fiecare poliță cu cod propriu), apoi scanați din nou |
+| Scanați un lot și o poliță înainte de aplicare | Ați apăsat **Aplică** fără lot sau fără poliță scanată | Scanați eticheta lotului, apoi pe cea a poliței, și apăsați din nou **Aplică** |
 | The rack barcode … is already used | La salvarea poliței, codul de bare introdus există deja pe altă poliță | Folosiți un cod de bare unic pe poliță |
 
 ## 10. Capturi de ecran
@@ -271,7 +271,7 @@ loturile sunt create de test. Regenerare:
 | `05_produs_locatii.png` | Amplasarea implicită pe produs, tabul Locație |
 | `06_receptie_loturi.png` | Recepția efectuată în `WH/Stock`, cu cele două loturi |
 | `07_lot_locatii_receptie.png` | Lotul recepționat, cu amplasarea preluată de la produs |
-| `08_schimbare_locatie_lot.png` | Ecranul Change lot după scanarea lotului și a poliței |
+| `08_schimbare_locatie_lot.png` | Fereastra Change lot după scanarea lotului și a poliței, cu butonul Aplică |
 | `09_lot_polita_noua.png` | Lotul mutat pe polița P02 |
 | `10_stoc_pe_polite.png` | Lista Locații cu amplasarea pe fiecare lot |
 
@@ -290,11 +290,13 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - În lista de stoc, toate nivelurile (hală, zonă, raft, secțiune, poliță) urmează lotul: la mutarea
   lotului pe o poliță din altă hală se schimbă și coloana **Hala** și gruparea după ea. Doar stocul
   fără lot păstrează **Hala** produsului (și are completată doar **Hala**, nu și celelalte niveluri).
-- Mai multe etichete sunt încă în engleză în interfața română (**Zone Location**, **Rack Location**,
-  **Full Name**, **Barcode**, **Change lot**, **Rack Labels**, **Lot Scanned**): păstrați-le în
-  manual exact așa până la completarea traducerii.
-- Până la corectarea ecranului *Change lot* (pasul 7), prezentați mutarea manuală din formularul
-  lotului ca procedura de lucru.
+- Etichetele **Change lot**, **Rack Labels**, **Lot Scanned** (Lot scanat), **Barcode**, **Full Name**, **Zone Location** și
+  **Rack Location** sunt traduse în `ro.po` (Schimbă lotul, Etichete polițe, Lot scanat, Cod de bare, Nume complet,
+  Locația zonei, Locația poliței) și apar așa într-o bază actualizată; capturile pașilor 4, 5, 7 (lot), 8 și 10 au
+  fost făcute înainte de traducere și arată încă etichetele în engleză. Folosiți în manual denumirile din
+  interfața voastră.
+- Mutarea unui lot pe altă poliță se prezintă cu *Change lot* (pasul 7); mutarea manuală din formularul lotului
+  rămâne varianta alternativă.
 
 ---
 

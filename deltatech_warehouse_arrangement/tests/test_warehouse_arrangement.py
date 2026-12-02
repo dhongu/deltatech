@@ -240,6 +240,10 @@ class TestWarehouseArrangement(TransactionCase):
         self.assertEqual(lot.loc_rack_id, self.rack)
 
     # ------------------------------------------------------------------ wizard
+    def test_wizard_action_opens_in_dialog(self):
+        action = self.env.ref("deltatech_warehouse_arrangement.action_lot_change_location")
+        self.assertEqual(action.target, "new")
+
     def test_wizard_scan_and_change(self):
         lot = self.env["stock.lot"].create({"name": "LOT-WIZ-UNIQUE", "product_id": self.product.id})
         wizard = self.env["lot.change.location"].create({})
@@ -248,14 +252,16 @@ class TestWarehouseArrangement(TransactionCase):
         self.assertTrue(wizard.lot_scanned)
         wizard.on_barcode_scanned("RACK-TEST-002")
         self.assertEqual(wizard.rack_id, self.rack2)
-        wizard.do_change()
+        result = wizard.do_change()
+        self.assertEqual(result["params"]["next"]["target"], "new")
         self.assertEqual(self._loc_vals(lot), (self.storehouse, self.zone, self.shelf, self.section, self.rack2))
-        wizard.reset()
+        self.assertEqual(wizard.reset()["target"], "new")
         self.assertFalse(wizard.lot_id)
         self.assertFalse(wizard.rack_id)
         self.assertFalse(wizard.lot_scanned)
-        # nothing selected: do_change does nothing
-        wizard.do_change()
+        # nothing selected: do_change refuses with a clear message
+        with self.assertRaises(UserError):
+            wizard.do_change()
 
     def test_wizard_errors(self):
         self.env["stock.lot"].create({"name": "LOT-WIZ-ERR", "product_id": self.product.id})
@@ -287,7 +293,8 @@ class TestWarehouseArrangement(TransactionCase):
         wizard.on_barcode_scanned("LOT-WIZ-B")
         self.assertEqual(wizard.lot_id, lot_b)
         self.assertFalse(wizard.rack_id)
-        wizard.do_change()
+        with self.assertRaises(UserError):
+            wizard.do_change()
         self.assertEqual(lot_b.loc_rack_id, self.rack)
 
     def test_rack_duplicate_barcode_rejected(self):
