@@ -55,3 +55,12 @@ class TestGenericPartnerPaymentRegister(AccountTestInvoicingCommon):
         wizard = self._register(bill)
 
         self.assertEqual(wizard.journal_id._origin, self.allowed_journal)
+
+    def test_restricted_journal_is_hidden_for_contact_of_generic_partner(self):
+        contact = self.env["res.partner"].create(
+            {"name": "Generic supplier, Shop 1", "parent_id": self.generic_partner.id, "type": "contact"}
+        )
+        wizard = self._register(self._posted_bill(contact))
+
+        self.assertNotIn(self.restricted_journal, wizard.available_journal_ids._origin)
+        self.assertEqual(wizard.journal_id._origin, self.allowed_journal)

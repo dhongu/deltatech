@@ -1,3 +1,11 @@
+## 19.0.2.0.6 (2026-12-02)
+
+- A payment, and the **Register Payment** wizard, for a contact (child) of the generic
+  partner now leaves out the journals marked *Generic Restriction*, the same way the
+  invoice block already treats the contacts of the generic partner (dhongu/deltatech#4300).
+- The Generic Partner setting is visible without the Sales app: it already lives in the
+  Invoicing settings since 19.0.2.0.4 (dhongu/deltatech#4299).
+
 ## 19.0.2.0.5 (2026-11-03)
 
 - Description rewritten after the code: the generic partner is declared in the
