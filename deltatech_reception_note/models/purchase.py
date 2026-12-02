@@ -73,7 +73,16 @@ class PurchaseOrder(models.Model):
         return res
 
     def button_cancel(self):
-        # give back to the RFQs what the cancelled reception notes consumed
+        # give back to the RFQs what the cancelled reception notes consumed, unless the goods
+        # were already received: they would be expected (and received) a second time
+        for note in self.filtered("consumption_ids"):
+            if "done" in note.picking_ids.mapped("state"):
+                raise UserError(
+                    self.env._(
+                        "The receipt of the reception note %s is already validated, so the note cannot be cancelled.",
+                        note.name,
+                    )
+                )
         self.mapped("consumption_ids").give_back()
         return super().button_cancel()
 

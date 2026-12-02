@@ -255,6 +255,12 @@ msgstr "Cantități consumate din cereri"
 msgid "Quantities taken from the sent RFQs when this reception note was confirmed"
 msgstr "Cantitățile luate din cererile trimise când a fost confirmată această notă de recepție"
 
+#. module: deltatech_reception_note
+#: code:addons/deltatech_reception_note/models/purchase.py:0
+#, python-format
+msgid "The receipt of the reception note %s is already validated, so the note cannot be cancelled."
+msgstr "Recepția notei de recepție %s este deja validată, deci nota nu poate fi anulată."
+
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modificare la"
 

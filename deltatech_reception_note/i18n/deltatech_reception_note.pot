@@ -245,3 +245,9 @@ msgstr ""
 #: model:ir.model.fields,help:deltatech_reception_note.field_purchase_order__consumption_ids
 msgid "Quantities taken from the sent RFQs when this reception note was confirmed"
 msgstr ""
+
+#. module: deltatech_reception_note
+#: code:addons/deltatech_reception_note/models/purchase.py:0
+#, python-format
+msgid "The receipt of the reception note %s is already validated, so the note cannot be cancelled."
+msgstr ""

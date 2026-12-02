@@ -287,3 +287,13 @@ class TestPurchaseOrderReceptionType(TransactionCase):
         note.button_draft()
         note.button_confirm()
         self.assertEqual(rfq_order.order_line.product_qty, 0)
+
+    def test_cancel_note_with_validated_receipt_is_refused(self):
+        """RECEPTION-006: dupa validarea receptiei nota nu se mai anuleaza (marfa ar fi asteptata din nou)."""
+        rfq_order = self._order("rfq_only", 5, self.product.uom_id, state="sent")
+        note = self._order("note", 5, self.product.uom_id)
+        note.button_confirm()
+        note.picking_ids.write({"state": "done"})
+        with self.assertRaises(UserError):
+            note.button_cancel()
+        self.assertEqual(rfq_order.order_line.product_qty, 0)
