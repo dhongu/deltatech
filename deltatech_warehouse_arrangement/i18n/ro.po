@@ -22,7 +22,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__active
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__active
 msgid "Active"
-msgstr ""
+msgstr "Activ"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_rack__create_uid
@@ -31,7 +31,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__create_uid
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_rack__create_date
@@ -40,7 +40,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__create_date
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_product_template__display_name
@@ -61,7 +61,7 @@ msgstr "Afiseaza nume"
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__full_name
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__full_name
 msgid "Full Name"
-msgstr ""
+msgstr "Nume complet"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_product_template__id
@@ -73,7 +73,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__id
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_rack__write_uid
@@ -82,7 +82,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__write_uid
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare de"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_rack__write_date
@@ -91,7 +91,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_storehouse__write_date
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_zone__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultima actualizare la"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.ui.menu,name:deltatech_warehouse_arrangement.menu_locations
@@ -103,7 +103,7 @@ msgstr "Locație"
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model,name:deltatech_warehouse_arrangement.model_stock_lot
 msgid "Lot/Serial"
-msgstr ""
+msgstr "Lot/Serie"
 
 #. module: deltatech_warehouse_arrangement
 #: model:ir.model.fields,field_description:deltatech_warehouse_arrangement.field_warehouse_location_rack__name
@@ -279,3 +279,79 @@ msgstr "Au fost găsite mai multe loturi/numere de serie %(barcode)s, scanați a
 #: code:addons/deltatech_warehouse_arrangement/wizard/lot_set_location.py:0
 msgid "Lot/serial %(barcode)s not found"
 msgstr "Lotul/numărul de serie %(barcode)s nu a fost găsit"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Apply"
+msgstr "Aplică"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Barcode"
+msgstr "Cod de bare"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Barcode Scanned"
+msgstr "Cod de bare scanat"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Change Lot Location"
+msgstr "Schimbă locația lotului"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Change lot"
+msgstr "Schimbă lotul"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Lot"
+msgstr "Lot"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Lot Change Location Wizard"
+msgstr "Asistent schimbare locație lot"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Lot Scanned"
+msgstr "Lot scanat"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Rack Labels"
+msgstr "Etichete polițe"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Rack Location"
+msgstr "Locația poliței"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Reset"
+msgstr "Resetează"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Section Location"
+msgstr "Locația secțiunii"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Shelf Location"
+msgstr "Locația raftului"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Zone Location"
+msgstr "Locația zonei"
+
+#. module: deltatech_warehouse_arrangement
+msgid "or"
+msgstr "sau"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Value of the last barcode scanned."
+msgstr "Valoarea ultimului cod de bare scanat."
+
+#. module: deltatech_warehouse_arrangement
+msgid "Product Moves (Stock Move Line)"
+msgstr "Mișcări produs (linie mișcare stoc)"
+
+#. module: deltatech_warehouse_arrangement
+msgid "Lot %(lot)s moved to %(rack)s"
+msgstr "Lotul %(lot)s a fost mutat pe %(rack)s"

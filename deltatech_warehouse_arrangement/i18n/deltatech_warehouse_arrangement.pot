@@ -375,3 +375,9 @@ msgstr ""
 #: code:addons/deltatech_warehouse_arrangement/wizard/lot_set_location.py:0
 msgid "Lot/serial %(barcode)s not found"
 msgstr ""
+
+#. module: deltatech_warehouse_arrangement
+#. odoo-python
+#: code:addons/deltatech_warehouse_arrangement/wizard/lot_set_location.py:0
+msgid "Lot %(lot)s moved to %(rack)s"
+msgstr ""

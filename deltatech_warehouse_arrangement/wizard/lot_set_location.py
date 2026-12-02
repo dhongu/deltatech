@@ -55,8 +55,30 @@ class LotChangeLocation(models.TransientModel):
                 "loc_rack_id": self.rack_id.id,
             }
             self.lot_id.write(values)
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "type": "success",
+                    "message": self.env._(
+                        "Lot %(lot)s moved to %(rack)s", lot=self.lot_id.name, rack=self.rack_id.display_name
+                    ),
+                    "next": self._reopen_action(),
+                },
+            }
 
     def reset(self):
         self.rack_id = False
         self.lot_id = False
         self.lot_scanned = False
+        return self._reopen_action()
+
+    def _reopen_action(self):
+        # the dialog closes after a button; reopen a fresh wizard for the next scan
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": self._name,
+            "view_mode": "form",
+            "target": "new",
+            "name": self.env._("Change Lot Location"),
+        }

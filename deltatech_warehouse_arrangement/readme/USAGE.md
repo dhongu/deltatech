@@ -40,9 +40,9 @@
 
    ![Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked](static/description/en/08_schimbare_locatie_lot.png)
 
-   In Odoo 19 this screen opens full page and its **Apply** / **Reset** buttons are not shown, so the
-   scan does not change the lot. Until this is fixed, choose the new rack directly on the lot, tab
-   **Locations**, field **Rack Location**, and save.
+   Click **Apply** to move the lot to the scanned rack (a confirmation is shown and a fresh screen opens for
+   the next scan) or **Reset** to clear the scan. You can also choose the rack directly on the lot, tab
+   **Locations**, field **Rack Location**.
 
    ![Lot LOT-2026-002, tab Locations: Rack Location (1) is now P02](static/description/en/09_lot_polita_noua.png)
 

@@ -1,3 +1,12 @@
+## 19.0.0.1.10 (2026-12-02)
+
+- Fix the Change lot wizard: the menu action now opens it in a dialog (`target="new"`), so the **Apply** and **Reset**
+  buttons are shown and the lot arrangement can be changed from the screen. After **Apply** a confirmation is shown
+  and a fresh wizard opens for the next scan; **Reset** clears the scan. The technical "Barcode Scanned" field is
+  hidden. Refs #3949.
+- Complete the Romanian translation (`i18n/ro.po`) for the wizard, location levels and rack labels. Refs #3949.
+- Consultant sheet and usage guide: removed the "Odoo 19: Apply/Reset missing" note, now obsolete (#4371).
+
 ## 19.0.0.1.9 (2026-11-30)
 
 - Fix the duplicate rack barcode crash in the lot change location wizard: rack barcodes are now unique
