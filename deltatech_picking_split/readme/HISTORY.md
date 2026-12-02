@@ -1,3 +1,33 @@
+## 20.0.1.0.6 (2026-12-02)
+
+- Fixed: when every line kept its whole demand, the wizard still created an
+  empty backorder and posted its link on the transfer. It now refuses the split,
+  as it does when every line keeps nothing (before, that case silently did nothing).
+- Fixed: keeping less than the reserved quantity removed the whole reservation
+  of the line, so a Ready transfer went back to Waiting. The kept quantity is now
+  reserved again on the lines that were reserved before the split.
+- The *Action* menu entry and the window title read *Manual Backorder* (was
+  *Manual backorderr*); the window has no empty block and no "or" between the
+  buttons, and the hidden move column no longer shows as an empty column.
+- Fixed: the message posted on the original transfer showed its HTML as text,
+  so the link to the backorder could not be opened. It is now a working link.
+- Romanian translation refreshed from a new template: the chatter message and
+  the Apply button are translated again, with the Odoo terms (Restanță,
+  Necesar, Păstrat).
+- Consultant sheet (FISA_CONSULTANT.md, in Romanian) with screenshots, usage
+  steps with screenshots for the Apps Store page and a demo GIF.
+- Screenshots and demo GIF taken again on the Odoo 20 interface; the sheet and
+  the usage steps name its buttons (the ⋮ Action menu, Reserve, Mark as To Do).
+
+## 20.0.1.0.5 (2026-12-02)
+
+- Fixed PICKSPLIT-001: the manual backorder wizard proposed as kept quantity the
+  forecast of the product in its stock unit, without converting it to the unit
+  of the move. A move in dozens with 6 units available proposed 6 dozen kept,
+  and a move with stock missing proposed a negative quantity. The proposed kept
+  quantity is now converted to the move unit, at least the reserved quantity,
+  and limited between 0 and the demand.
+
 ## 20.0.1.0.4 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.

@@ -21,11 +21,17 @@ class ManualBackOrder(models.TransientModel):
 
         line_ids = []
         for move in picking.move_ids:
+            # forecast_availability is in the product unit and is negative when stock is missing;
+            # the kept quantity is in the move unit, between 0 and the demand
+            forecast = move.product_id.uom_id._compute_quantity(
+                move.forecast_availability, move.uom_id, rounding_method="HALF-UP"
+            )
+            kept_qty = min(max(forecast, move.quantity, 0.0), move.product_uom_qty)
             values = {
                 "product_id": move.product_id.id,
                 "move_id": move.id,
                 "product_uom_qty": move.product_uom_qty,
-                "kept_qty": move.forecast_availability,
+                "kept_qty": kept_qty,
             }
             line_ids += [(0, 0, values)]
         defaults["line_ids"] = line_ids
@@ -57,44 +63,50 @@ class ManualBackOrder(models.TransientModel):
         active_id = self.env.context.get("active_id")
         picking = self.env["stock.picking"].browse(active_id)
         self._check_kept_quantities(picking)
-        quality = 0
-        for line in self.line_ids:
-            quality += line.kept_qty
-        if quality:
-            backorder_picking = picking.copy(
-                {
-                    "name": "/",
-                    "state": "draft",
-                    "move_ids": [],
-                    "move_line_ids": [],
-                    "backorder_id": picking.id,
-                }
-            )
-            picking.message_post(
-                body=self.env._(
-                    "The backorder <a href=# data-oe-model=stock.picking "
-                    "data-oe-id=%(backorder_id)d>%(backorder_name)s</a> has been created.",
-                    backorder_id=backorder_picking.id,
-                    backorder_name=backorder_picking.name,
-                )
-            )
+        lines = self.line_ids
+        if all(line.move_id.uom_id.is_zero(line.kept_qty) for line in lines):
+            raise UserError(self.env._("Keep a quantity on at least one line."))
+        to_split = lines.filtered(
+            lambda line: line.move_id.uom_id.compare(line.kept_qty, line.move_id.product_uom_qty) < 0
+        )
+        if not to_split:
+            raise UserError(self.env._("Nothing to move: every line keeps its whole demand."))
 
-            for line in self.line_ids:
-                if line.kept_qty == 0:
-                    line.move_id.write({"picking_id": backorder_picking.id})
-                    line.move_id.mapped("move_line_ids").write({"picking_id": backorder_picking.id})
-                else:
-                    diff = line.move_id.product_uom_qty - line.kept_qty
-                    if not line.move_id.uom_id.is_zero(diff):
-                        line.move_id.write({"product_uom_qty": line.kept_qty})
-                        line.move_id.copy(
-                            {
-                                "picking_id": backorder_picking.id,
-                                "product_uom_qty": diff,
-                                "move_line_ids": [],
-                            }
-                        )
-            # backorder_picking.action_assign()
+        backorder_picking = picking.copy(
+            {
+                "name": "/",
+                "state": "draft",
+                "move_ids": [],
+                "move_line_ids": [],
+                "backorder_id": picking.id,
+            }
+        )
+        # the link is Markup, so the message keeps it clickable instead of escaping it
+        picking.message_post(body=self.env._("The backorder %s has been created.", backorder_picking._get_html_link()))
+
+        # moves kept in part whose reservation will be dropped by lowering their demand
+        reserved = to_split.move_id.filtered(lambda m: not m.uom_id.is_zero(m.quantity))
+        for line in to_split:
+            move = line.move_id
+            if move.uom_id.is_zero(line.kept_qty):
+                move.write({"picking_id": backorder_picking.id})
+                move.move_line_ids.write({"picking_id": backorder_picking.id})
+            else:
+                diff = move.product_uom_qty - line.kept_qty
+                move.write({"product_uom_qty": line.kept_qty})
+                move.copy(
+                    {
+                        "picking_id": backorder_picking.id,
+                        "product_uom_qty": diff,
+                        "move_line_ids": [],
+                    }
+                )
+        # lowering the demand drops the reservation of the move: the kept quantity is
+        # reserved again, only on the moves that were reserved before the split
+        reserved.filtered(
+            lambda m: m.picking_id == picking and m.state in ("confirmed", "partially_available")
+        )._action_assign()
+        return True
 
 
 class ManualBackOrderLine(models.TransientModel):
