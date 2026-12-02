@@ -1,3 +1,7 @@
+## 20.0.1.1.5 (2026-12-02)
+
+- The date and time of the journal follow the user's timezone, not the server clock (UTC in production): the time in the log matches the chatter again, and the activity done after midnight is no longer recorded on the previous day.
+
 ## 20.0.1.1.4 (2026-12-02)
 
 - The validation journal records each transfer with its own quantity: when several transfers were validated together, every journal received the quantity of the last one of the batch (and, in mixed batches, the entries/exits/internal moves of the others).

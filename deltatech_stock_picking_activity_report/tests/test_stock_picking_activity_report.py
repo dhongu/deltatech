@@ -4,6 +4,7 @@ import base64
 import io
 from datetime import date
 
+from freezegun import freeze_time
 from PIL import Image
 
 from odoo.tests import Form, TransactionCase, tagged
@@ -405,3 +406,15 @@ class TestStockPickingActivityReport(TransactionCase):
         self.assertTrue(records.has_validated)
         self.assertEqual(records.has_validated_count, 1)
         self.assertEqual(records.exit_product_number, 2.0)
+
+    def test_log_uses_user_timezone(self):
+        """Data și ora jurnalului sunt în fusul utilizatorului, nu ale serverului (UTC)."""
+        self.stock_user.tz = "Europe/Bucharest"
+        picking = self._new_picking().with_user(self.stock_user)
+        # 23:30 UTC pe 2 decembrie = 01:30 pe 3 decembrie, ora României
+        with freeze_time("2026-12-02 23:30:00"):
+            picking.action_confirm()
+
+        record = self._records(picking)
+        self.assertEqual(record.change_date, date(2026, 12, 3))
+        self.assertTrue(record.activity_log.startswith("01:30:00 - "), record.activity_log)

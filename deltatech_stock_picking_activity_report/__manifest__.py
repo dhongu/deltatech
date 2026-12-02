@@ -1,6 +1,6 @@
 {
     "name": "Stock Picking Activity Report",
-    "version": "20.0.1.1.4",
+    "version": "20.0.1.1.5",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Inventory",

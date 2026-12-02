@@ -1,8 +1,7 @@
 import logging
 import re
-from datetime import datetime
 
-from odoo import models
+from odoo import fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -51,8 +50,11 @@ class StockPicking(models.Model):
     def _log_picking_activity_report(self, log_msg):
         try:
             if self.env.user.has_group("base.group_user") and self.env.user.login != "__system__":
-                today = datetime.now().date()
-                now = datetime.now().strftime("%H:%M:%S")
+                # Data și ora în fusul utilizatorului, nu ale serverului (UTC în
+                # producție): altfel ora din jurnal diferă de cea din chatter, iar
+                # activitatea de după miezul nopții cade pe ziua anterioară.
+                today = fields.Date.context_today(self)
+                now = fields.Datetime.context_timestamp(self, fields.Datetime.now()).strftime("%H:%M:%S")
                 full_log_msg = f"{now} - {truncate(log_msg, MAX_MESSAGE_LENGTH)}\n"
                 for picking in self:
                     picking_id = picking.id
