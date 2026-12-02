@@ -5,6 +5,7 @@
     "name": "Sale Qty Available",
     "summary": "Highlight sale orders ready for delivery in the order list",
     "version": "19.0.1.0.6",
+    "consultant_sheet": "simple",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules/Stock",
