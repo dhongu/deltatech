@@ -145,9 +145,17 @@ class IrAttachment(models.Model):
         copy=False,
         index=True,
         help="Set once the image optimizer has recompressed this image "
-        "attachment. Prevents reprocessing on the next run. Updated images "
-        "get a fresh attachment (empty flag) and are picked up automatically.",
+        "attachment. Prevents reprocessing on the next run. The flag is cleared "
+        "when the content of the attachment is replaced, so updated images are "
+        "picked up automatically.",
     )
+
+    def write(self, vals):
+        # conținut nou fără marcaj explicit (înlocuirea unei imagini): atașamentul se reia la
+        # următorul lot; optimizatorul își trimite singur marcajul, deci nu intră aici
+        if "deltatech_image_optimized" not in vals and any(key in vals for key in ("raw", "datas", "db_datas")):
+            vals = dict(vals, deltatech_image_optimized=False)
+        return super().write(vals)
 
     # ------------------------------------------------------------------
     # Configuration
@@ -333,6 +341,10 @@ class IrAttachment(models.Model):
                     _logger.warning("Image optimize (webp) failed for att %s: %s", att.id, exc)
                     att.deltatech_image_optimized = now
                 else:
+                    # recodarea schimbă checksum-ul atașamentului: îl aducem și pe product.image
+                    if att.res_model == "product.image" and att.res_field == "image_1920":
+                        self.env.flush_all()
+                        self.env["product.image"].browse(att.res_id)._dedup_sync_checksum()
                     freed += len(raw) - len(data)
                     if not shared:
                         freed_disk += len(raw) - len(data)
