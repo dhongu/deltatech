@@ -18,5 +18,6 @@
     "images": ["images/main_screenshot.png"],
     "installable": True,
     "development_status": "Production/Stable",
+    "consultant_sheet": "full",
     "maintainers": ["dhongu", "VoicuStefan2001"],
 }
