@@ -27,7 +27,7 @@ DEFAULT_CLAIM_TIMEOUT_MINUTES = 15  # a claimed job without result is considered
 DEFAULT_MAX_ATTEMPTS = 3  # offers of a retry-safe job before it is failed
 DEFAULT_DONE_TTL_DAYS = 30
 DEFAULT_DONE_TTL_HOURS = 0  # 0 = finished jobs follow DEFAULT_DONE_TTL_DAYS
-DEFAULT_ERROR_TTL_DAYS = 90
+DEFAULT_ERROR_TTL_DAYS = 7
 DEFAULT_PENDING_TTL_HOURS = 0  # 0 = pending jobs never expire
 # pg_query pages can be large (a synchronization reads thousands of them) and their data lives on
 # in the callback's records: they go a few hours after they were processed
