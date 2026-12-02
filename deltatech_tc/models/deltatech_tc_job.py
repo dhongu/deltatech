@@ -39,6 +39,38 @@ PG_PAGE_SIZE_MAX = 10000
 PG_SQL_MAX_BYTES = 100000  # the agent refuses longer SQL too
 
 
+def error_code(job_type, error):
+    """The part of a job error that decides whether two failures are "the same error".
+
+    Plain function (no ORM) so the migration can compute it on raw rows; see
+    :meth:`DeltatechTcJob._tc_error_code`.
+    """
+    error = error or ""
+    if job_type == "pg_query":
+        try:
+            data = json.loads(error)
+        except ValueError:
+            data = None
+        if isinstance(data, dict) and data.get("code") and data["code"] != "error":
+            return str(data["code"])
+    return " ".join(error.split())[:200]
+
+
+def error_key(station_id, job_type, callback_model, callback_res_id, callback_method, error):
+    """Grouping key of a job in error: station, job type, callback and error code."""
+    return "|".join(
+        str(part)
+        for part in (
+            station_id,
+            job_type,
+            callback_model or "",
+            callback_res_id or 0,
+            callback_method or "",
+            error_code(job_type, error),
+        )
+    )
+
+
 class DeltatechTcJob(models.Model):
     """A unit of work Terrabit Connect executes locally on behalf of a company.
 
@@ -702,24 +734,17 @@ class DeltatechTcJob(models.Model):
         whitespace collapsed, first 200 characters.
         """
         self.ensure_one()
-        if self.job_type == "pg_query":
-            code = self.pg_error().get("code")
-            if code and code != "error":
-                return str(code)
-        return " ".join((self.error or "").split())[:200]
+        return error_code(self.job_type, self.error)
 
     def _tc_error_key(self):
         self.ensure_one()
-        return "|".join(
-            str(part)
-            for part in (
-                self.station_id.id,
-                self.job_type,
-                self.callback_model or "",
-                self.callback_res_id or 0,
-                self.callback_method or "",
-                self._tc_error_code(),
-            )
+        return error_key(
+            self.station_id.id,
+            self.job_type,
+            self.callback_model,
+            self.callback_res_id,
+            self.callback_method,
+            self.error,
         )
 
     def _tc_group_errors(self):
