@@ -241,17 +241,20 @@ Dacă costul unei linii e greșit (de exemplu livrarea s-a validat după factura
 s-a corectat), treceți raportul pe vizualizarea **listă**, ștergeți din căutare gruparea **Produs** (×),
 ca rândurile să apară una câte una, cu produsul și factura, selectați liniile și alegeți **⚙ Acțiuni →
 Actualizare preț achiziție**:
-- **Preț din livrare** (implicit) — recalculează costul din livrare, iar dacă nu există, ia costul
-  produsului;
-- fără bifă — ia direct costul actual al produsului, convertit în unitatea liniei, și pe notele de
-  credit (vezi limitările): folosiți varianta implicită;
+- **Preț din livrare** (implicit) — recalculează costul din livrare. Pe o linie **fără livrare** nu
+  schimbă nimic: costul stocat, inclusiv unul corectat manual, rămâne;
+- fără bifă — ia direct costul actual al produsului, convertit în unitatea liniei și în moneda
+  companiei, pe liniile facturilor. Pe notele de credit aplică regula lor (stornare: costul liniei din
+  factură; reducere de preț: 0), nu costul produsului. Totuși, folosiți varianta implicită: costul
+  produsului de azi nu e costul mărfii livrate atunci;
 - **Pentru toate liniile** — aplică recalcularea pe **toate** liniile din raport, din toate perioadele,
   nu doar pe cele selectate.
 
 Apăsați **Aplică**. Profitul din raport se actualizează imediat. Atenție: recalcularea **rescrie
 profitul perioadelor deja raportate** (și, cu comisioane, baza comisioanelor); pe perioade închise,
-rulați-o doar cu acordul clientului. Pe notele de credit fără retur,
-recalcularea din livrare păstrează costul 0. Asistentul e rezervat managerilor de vânzări (și, cu
+rulați-o doar cu acordul clientului. Pe o notă de credit fără retur,
+recalcularea din livrare dă costul liniei din factură, dacă nota e stornarea ei (același preț și
+discount), și 0 la o reducere de preț. Asistentul e rezervat managerilor de vânzări (și, cu
 `deltatech_sale_commission`, grupului **Administrator comisioane**).
 
 În plus, acțiunea programată **Actualizare zilnică preț achiziție** (*Setări → Tehnic → Acțiuni
@@ -309,6 +312,10 @@ cost.
 - [ ] Preț cost pe factură = costul real al mărfii livrate (2.800,00 pe demo), nu prețul de listă.
 - [ ] În raport, pe demo: total vânzare 42.000,00, cost 33.000,00, profit 9.000,00; adaos total 27,27 %,
       calculat din sume, nu media rândurilor.
+- [ ] Pe o factură **fără livrare**, cu **Cost** corectat manual pe linie: după **Actualizare preț
+      achiziție** cu **Preț din livrare** (și după acțiunea zilnică), costul rămâne cel scris de mână.
+- [ ] **Actualizare preț achiziție** fără bifa **Preț din livrare**, pe o stornare de factură: costul
+      devine cel al liniei din factură; pe o notă cu prețul modificat rămâne 0 (nu costul produsului).
 - [ ] O linie de **2 Duzini** dintr-un produs pe Unități, cu cost 60 lei/unitate: în raport, 24,00
       Unități, preț de achiziție 60,00, valoare cost 1.440,00 — aceeași valoare ca pe factură (2 × 720).
 - [ ] Raportul se deschide cu filtrul **Produse stocabile**: o factură cu un serviciu nu apare; scoțând
