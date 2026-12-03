@@ -59,8 +59,6 @@ class TestStockOperations(TransactionCase):
                 "quantity": 1.0,
             }
         )
-        picking.move_line_ids[0].onchange_location_id()
-        picking.move_line_ids[0]._default_lot_name()
 
         # Validate picking
         picking.button_validate()
