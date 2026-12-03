@@ -39,12 +39,12 @@ necesare pentru testare:
 
 - un produs finit, cu rețetă de tip **Fabricație**, cantitate 100 kg;
 - un ingredient principal (substanța activă) și un ingredient secundar (diluantul);
-- opțional, pentru concentrare, activarea opțiunii **Subproduse** (*Producție → Configurare → Setări*).
+- opțional, pentru concentrare, activarea opțiunii **Produse secundare** (*Producție → Configurare → Setări*).
 
 ## 5. Configurare inițială
 
 1. Instalați modulul (depinde de **Producție**, **Stoc**, **Vânzări**).
-2. Dacă folosiți concentrarea cu subproduse, activați **Subproduse** în setările de producție.
+2. Dacă folosiți concentrarea cu subproduse, activați **Produse secundare** în setările de producție.
 3. Pe rețetă, completați **Concentrație** (a produsului finit) și **Concentrație primar** (a
    ingredientului principal), în aceeași unitate (de exemplu procente).
 4. Pe liniile de componente, alegeți **Tip ingredient**: **Primar** (substanța activă), **Secundar**
@@ -65,17 +65,22 @@ câmpurile **Concentrație** și **Concentrație primar**; pe liniile de compone
 3. **Verificați** — la modificarea oricărui câmp (concentrații sau cantitatea rețetei), linia
    **Primar** devine 100 × 20 / 50 = **40 kg**, iar linia **Secundar** primește diferența, **60 kg**.
 
+![Rețeta Soluție HCl 20% (kg), cantitate 100: Concentrație 20,00 (1) și Concentrație primară 50,00 (2); în fila Componente Acid clorhidric 50% este Primar cu 40,00, iar Apă demineralizată este Secundar cu 60,00](../static/description/01_reteta_concentratii.png)
+
 ### Pasul 2 — Conversia în unitatea de măsură a fiecărei linii
 
 Cantitatea calculată se exprimă în unitatea de măsură a produsului finit (cea a rețetei) și se
 convertește în unitatea de măsură a fiecărei linii.
 
-1. **Găsiți pe ecran** — coloana **UoM** (unitate de măsură) de pe liniile de componente.
+1. **Găsiți pe ecran** — coloana **Cantitate** de pe liniile de componente; unitatea de măsură se
+   poate afișa din selectorul de coloane (pictograma din dreapta antetului listei).
 2. **Verificați** — dacă rețeta este pe 100 kg, iar ingredientul primar este în grame, linia primară
    arată **40000 g** (nu 40), iar cea secundară, tot în grame, **60000 g**.
 3. **De reținut** — dacă o linie are o unitate din altă familie decât cea a produsului finit
    (de exemplu bucăți față de kg), conversia nu e posibilă și cantitatea rămâne necorectată: alegeți
    unități compatibile.
+
+![Rețeta Soluție HCl 20% (g), aceeași cantitate de 100 kg: Acid clorhidric 50% Primar are 40.000,00 și Apă demineralizată Secundar are 60.000,00, în grame](../static/description/02_unitati_masura.png)
 
 ### Pasul 3 — Concentrare: excedent pe subprodus
 
@@ -83,8 +88,10 @@ Dacă rezultatul depășește cantitatea rețetei (de exemplu **Concentrație** 
 ingredientul primar), diferența nu se mai poate completa cu diluant.
 
 1. **Verificați** — linia **Primar** devine 100 × 60 / 50 = **120 kg**, linia **Secundar** devine **0**,
-   iar subprodusul (fila **Subproduse**) primește excedentul, 20 kg.
+   iar subprodusul (fila **Produse secundare**) primește excedentul, 20 kg.
 2. **De reținut** — dacă rețeta are mai multe subproduse, toate primesc aceeași cantitate de excedent.
+
+![Rețeta Soluție HCl 60%: Concentrație 60,00 și Concentrație primară 50,00; fila Produse secundare arată subprodusul Condens recuperat cu cantitatea 20,00](../static/description/03_concentrare_subprodus.png)
 
 ### Pasul 4 — Recalcularea pe ordinul de producție
 
@@ -98,6 +105,8 @@ ingredientul primar), diferența nu se mai poate completa cu diluant.
    în unitatea fiecărei linii, fără să se modifice rețeta.
 3. **Verificați** — cantitățile din **Componente** corespund formulei din Pasul 1, convertite în
    unitatea fiecărei linii.
+
+![Ordinul de producție în ciornă pentru Soluție HCl 20% (kg), cantitate 100: câmpurile de concentrație 20,00 (1) și 50,00 (2) lângă Listă de materiale; fila Componente arată cererile 40,00 și 60,00](../static/description/04_ordin_productie.png)
 
 ### Note de monografie și raportare
 
@@ -137,19 +146,24 @@ cantitățile din rețetă până când câmpurile se modifică pe formular.
 | Cantitățile nu se recalculează | **Concentrație primar** este goală sau 0, ori nicio linie nu are **Tip ingredient** = **Primar** | Completați concentrația primară și marcați ingredientul activ ca **Primar** |
 | Cantitatea unei linii e de 1000 de ori mai mică / mare | Unitatea liniei diferă de a produsului finit (kg față de g) la versiuni fără conversie, sau unitățile sunt din familii diferite | Folosiți unități compatibile; versiunea 19.0.1.0.6 convertește unitățile compatibile |
 | Linia secundară rămâne 0 | Rezultatul depășește cantitatea rețetei (concentrare): nu mai e loc pentru diluant | Verificați concentrațiile; excedentul merge pe subprodus |
-| Subprodusul nu apare | Opțiunea **Subproduse** nu e activată în setările de producție | Activați **Subproduse** |
+| Produsul secundar nu apare | Opțiunea **Produse secundare** nu e activată în setările de producție | Activați **Produse secundare** |
 | Ordinul creat automat nu are concentrațiile | Recalcularea rulează doar la editarea formularului | Deschideți ordinul și modificați câmpurile de concentrație |
 
 ## 10. Capturi de ecran
 
-Fișa nu are încă capturi. Capturile planificate, în ordinea pașilor din secțiunea 6, se generează cu
-`fisa-screenshots` (test `tests/test_screenshots.py`, RO, pe baza de demo):
+Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`), în română, pe „RO Company". Regenerare:
 
-| Fișier planificat | Ce arată |
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_mrp_concentration,deltatech_doc_screenshots \
+    --test-tags=/deltatech_mrp_concentration:TestConcentrationScreenshots --stop-after-init
+```
+
+| Fișier | Ce arată |
 |---|---|
-| `01_reteta_concentratii.png` | Rețeta: concentrațiile și coloana Tip ingredient |
-| `02_unitati_masura.png` | Liniile rețetei cu cantități convertite (g) |
-| `03_concentrare_subprodus.png` | Concentrarea: linia secundară 0, subprodus cu excedent |
+| `01_reteta_concentratii.png` | Rețeta: concentrațiile și coloana Tip ingredient (40 / 60 kg) |
+| `02_unitati_masura.png` | Aceeași rețetă cu liniile în grame (40.000 / 60.000) |
+| `03_concentrare_subprodus.png` | Concentrarea: fila Produse secundare cu excedentul de 20 |
 | `04_ordin_productie.png` | Ordinul de producție cu concentrațiile și componentele recalculate |
 
 ## 11. Observații pentru manual
