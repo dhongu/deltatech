@@ -1,3 +1,12 @@
+## 19.0.1.0.5 (2026-12-03)
+
+**Fixed**
+
+- Security: the URL check and the HTTP request each resolved the host name separately, so a
+  host answering first with a public and then with a private address (DNS rebinding) could
+  still make the server call internal services. The request now connects to the address
+  that was checked, keeping the host name for the certificate check.
+
 ## 19.0.1.0.4 (2026-11-03)
 
 - Description rewritten from the code: removed the product-level button that fetches all lines, which does not exist; prices are fetched line by line.
