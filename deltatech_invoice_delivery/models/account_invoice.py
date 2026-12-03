@@ -10,16 +10,22 @@ from odoo.tools.misc import clean_context
 class AccountInvoice(models.Model):
     _inherit = "account.move"
 
-    def action_post(self):
+    def _post(self, soft=True):
+        # _post is the common path of action_post, of the native batch validation
+        # (action_validate_moves_with_confirmation) and of the scheduled posting
         sale_invoices = self.filtered(
             lambda inv: inv.move_type == "out_invoice" and inv.state == "draft" and inv.journal_id.invoice_delivery
         )
         if "pos_order_ids" in self._fields:
             sale_invoices = sale_invoices.filtered(lambda inv: not inv.pos_order_ids)
+        if soft:
+            # a scheduled (future dated) invoice is not posted yet, so it is not delivered yet
+            today = fields.Date.context_today(self)
+            sale_invoices = sale_invoices.filtered(lambda inv: not inv.date or inv.date <= today)
         if sale_invoices:
             sale_invoices.add_to_sale()
             sale_invoices.delivery_form_stock()
-        return super().action_post()
+        return super()._post(soft=soft)
 
     def _get_lines_to_deliver(self):
         """Storable products of the invoice that are not linked to a sale order"""

@@ -1,3 +1,7 @@
+## 19.0.1.0.1 (2026-12-03)
+
+- [FIX] The delivery is also generated when the invoice is validated through the native batch validation or its confirmation wizard (they call `_post` directly, bypassing `action_post`). A future dated invoice that is only scheduled is not delivered until it is really posted (#3538).
+
 ## 19.0.1.0.0 (2026-10-12)
 
 - Migrated to Odoo 19.
