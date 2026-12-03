@@ -39,8 +39,8 @@ msgid ""
 "No eligible line for purchase (products without purchase_ok or quantity <= "
 "0)."
 msgstr ""
-"Nicio linie eligibilă pentru achiziție (produse fără purchase_ok sau "
-"cantitate <= 0)."
+"Nicio linie eligibilă pentru achiziție (produse fără bifa Achiziții sau cu "
+"cantitate zero)."
 
 #. module: deltatech_sale_purchase_requisition
 #: model:ir.model,name:deltatech_sale_purchase_requisition.model_purchase_order
@@ -65,12 +65,12 @@ msgstr "CdO-uri"
 #. module: deltatech_sale_purchase_requisition
 #: model:ir.model.fields,help:deltatech_sale_purchase_requisition.field_purchase_order__quote_id
 msgid "Related quote from which this RFQ/PO was initiated."
-msgstr "Cotația aferentă din care a fost inițiat acest CdO/CO."
+msgstr "Oferta de vânzare din care a fost inițiată această cerere de ofertă."
 
 #. module: deltatech_sale_purchase_requisition
 #: model:ir.model.fields,field_description:deltatech_sale_purchase_requisition.field_purchase_order__quote_id
 msgid "Sale Quote"
-msgstr "Cotație de vânzare"
+msgstr "Ofertă de vânzare"
 
 #. module: deltatech_sale_purchase_requisition
 #: model:ir.model,name:deltatech_sale_purchase_requisition.model_sale_order
@@ -81,4 +81,4 @@ msgstr "Comandă de vânzare"
 #. odoo-python
 #: code:addons/deltatech_sale_purchase_requisition/models/sale_order.py:0
 msgid "There are no lines on this quotation."
-msgstr "Nu există linii în această cotație."
+msgstr "Nu există linii pe această ofertă."
