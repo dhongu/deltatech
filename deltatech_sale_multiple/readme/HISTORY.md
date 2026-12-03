@@ -1,4 +1,4 @@
-## .1 (2026-12-03)
+## 19.0.1.1.7 (2026-12-03)
 
 - [DOC] Consultant sheet: values given at creation of a product with several variants do not reach the variants (they are set on each variant afterwards), matching the code (#3950).
 
