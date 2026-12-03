@@ -84,11 +84,25 @@ pigmentului generic a fost înlocuită cu `RAL Alb`, la aceeași cantitate.
    modifica doar cât comanda este **Ciornă** sau **Confirmată**); componenta se schimbă imediat.
    Înlocuirea rezistă și la modificarea cantității de produs.
 
-### Pasul 3 — Confirmarea și producția
+### Pasul 3 — Schimbarea produsului pe comanda în ciornă
+
+1. **Găsiți pe ecran** — câmpul **Produs** al comenzii în ciornă, care are deja pigmentul **RAL** completat.
+2. **Schimbați** produsul cu o altă variantă. Dacă noua variantă are altă culoare cu pigment
+   corespunzător, **RAL** se completează cu acel pigment. Dacă nu are atribut de culoare sau nu există
+   pigment pentru culoarea ei, **RAL** se golește: pigmentul variantei anterioare nu rămâne pe comandă.
+3. **Verificați** — în fila **Componente**, pigmentul generic `RAL 0000` din noua listă de materiale nu
+   mai este înlocuit cu pigmentul variantei anterioare. Dacă este nevoie de o nuanță, alegeți-o manual
+   în **RAL**.
+
+**Pigment ales înainte de prima salvare.** Dacă alegeți pigmentul în **RAL** chiar la crearea comenzii
+(înainte de prima salvare), la salvare acesta se păstrează și nu este înlocuit cu pigmentul dedus din
+culoarea variantei.
+
+### Pasul 4 — Confirmarea și producția
 
 **Confirmă**, apoi produceți comanda ca de obicei. Din stoc se consumă pigmentul real, nu cel generic.
 
-### Pasul 4 — Lotul produsului finit
+### Pasul 5 — Lotul produsului finit
 
 La generarea lotului produsului finit pe comandă (butonul de generare lot/serie), lotul primește
 pigmentul în câmpul **RAL**. Lotul se vede în **Inventar → Produse → Loturi/Numere de serie**, unde
@@ -119,6 +133,8 @@ nu se potrivește automat.
 
 - [ ] Comanda pentru varianta Alb are **RAL** = `RAL Alb` și componenta `RAL Alb`.
 - [ ] Schimbarea manuală a **RAL** pe o comandă în ciornă schimbă componenta.
+- [ ] Schimbarea produsului pe o comandă în ciornă, cu o variantă fără potrivire de culoare, golește **RAL**; în **Componente** nu apare pigmentul variantei anterioare.
+- [ ] Un pigment ales în **RAL** înainte de prima salvare a comenzii se păstrează după salvare.
 - [ ] Modificarea cantității de produs păstrează pigmentul real în componente.
 - [ ] Pe o comandă finalizată, câmpul **RAL** nu mai poate fi modificat.
 - [ ] Un produs fără atribut de culoare are **RAL** gol, iar componenta generică rămâne neschimbată.
@@ -133,6 +149,7 @@ nu se potrivește automat.
 | Se alege un pigment greșit | Mai mulți pigmenți au în referință textul `RAL <valoare>` (ex. `RAL Alb` și `RAL Alb mat`) | Folosiți referințe unice, care nu se conțin una pe alta |
 | Componenta `RAL 0000` nu se înlocuiește | Pigmentul generic nu are referința exact `RAL 0000` | Corectați referința internă |
 | Lipsă stoc la `RAL 0000` | Comanda nu are **RAL** completat | Alegeți pigmentul în **RAL** înainte de confirmare |
+| După schimbarea produsului, **RAL** este gol | Noua variantă nu are atribut de culoare sau nu există pigment `RAL <valoare>` pentru culoarea ei (comportament corect) | Alegeți manual pigmentul în **RAL** sau corectați nomenclatorul |
 | **RAL** nu se poate modifica | Comanda a trecut de starea **Confirmată** | Schimbarea pigmentului se face înainte de începerea producției |
 
 ## 10. Capturi de ecran
