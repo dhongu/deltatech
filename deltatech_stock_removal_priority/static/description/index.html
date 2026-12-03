@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -36,6 +38,16 @@
     <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
        data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-configure"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-configure" href="#tb-panel-configure"
+       style="padding:10px 22px;"><span class="fa fa-cogs" style="margin-right:6px;" aria-hidden="true"></span>Configuration</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
   <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
@@ -46,6 +58,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module introduces a priority-based stock removal strategy for Odoo warehouse locations. It gives inventory managers granular control over the order in which items are picked from different storage areas, ensuring optimal logistical flows and storage utilization.</p>
 <p>Designed to work together with <strong>deltatech_putaway_strategy</strong>: putaway rules direct products to specific sub-locations at receipt, and this module uses those same rules to determine the removal order at picking time.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Key <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Features</span></h2>
@@ -53,25 +69,25 @@
 <li>
 <p><strong>Priority-Based Picking Strategy</strong>:</p>
 <ul>
-<li>Adds a dedicated removal strategy called <strong>Priority</strong> to the stock location configuration.</li>
-<li>Ensures that Odoo automatically selects stock from the highest priority locations first during the picking process.</li>
+<li>Adds a dedicated removal strategy called <strong>Priority</strong>, available on product categories and stock locations.</li>
+<li>When stock is reserved, Odoo takes it from the highest priority locations first and moves to the next ones only if the quantity is not covered.</li>
 </ul>
 </li>
 <li>
 <p><strong>Automatic Priority from Putaway Rules</strong>:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>The removal priority for each stock quant is automatically derived from existing <strong>putaway rules</strong>.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Rules are matched first by product, then by product category.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>A configurable default priority can be set via system parameters (default: 999).</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>The removal priority of each stock quant is derived from the putaway rules whose <strong>Store to</strong> location is the quant's location: the rule's sequence is the priority (the order of the rules in the list; first = picked first).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Rules are matched first by product, then by the product's own category (not its parent categories).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Locations without a matching rule get a configurable default priority (system parameter, default: 999), so they are emptied last.</div></div></li></ul>
 </li>
 <li>
 <p><strong>Always Up-to-Date Priorities</strong>:</p>
 <ul>
-<li>When a putaway rule is created, modified, or deleted, the removal priority of all affected quants is automatically recalculated.</li>
-<li>No manual intervention required.</li>
+<li>When a putaway rule is created, modified, archived, restored or deleted, the removal priority of all affected quants is automatically recalculated.</li>
+<li>Changing the product category, the location type or the default priority parameter recalculates the affected quants as well.</li>
 </ul>
 </li>
 <li>
-<p><strong>Exclude Locations Support</strong>:</p>
+<p><strong>Excluded Locations Support</strong>:</p>
 <ul>
-<li>Specific locations can be excluded from stock gathering during picking operations.</li>
+<li>Locations passed by other modules in the reservation context are left out of stock gathering; <strong>deltatech_putaway_strategy</strong> uses this to avoid reserving from the root stock location.</li>
 </ul>
 </li>
 <li>
@@ -82,22 +98,80 @@
 </ul>
 </li>
 </ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-configure" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-cogs" style="margin-right:6px;" aria-hidden="true"></span>Configuration</span></div>
 <ol>
-<li>Navigate to <strong>Inventory &gt; Configuration &gt; Locations</strong>.</li>
-<li>Configure <strong>Putaway Rules</strong> with appropriate sequence values &#8212; lower sequence = higher priority.</li>
-<li>Go to <strong>Inventory &gt; Configuration &gt; Product Categories</strong>.</li>
-<li>Set the <strong>Removal Strategy</strong> for the desired product categories to <strong>Priority</strong>.</li>
-<li>Create a stock movement (picking) for a product in that category.</li>
-<li>The system will automatically suggest picking items from the highest priority locations first.</li>
+<li>Enable <strong>Inventory &gt; Configuration &gt; Settings &gt; Storage Locations</strong>; without it the <strong>Putaway Rules</strong> menu and the sub-locations are not available.</li>
+<li>Create the internal sub-locations of your stock (<strong>Inventory &gt; Configuration &gt; Locations</strong>).</li>
+<li>Optionally, in developer mode, go to <strong>Settings &gt; Technical &gt; System Parameters</strong> and set the key <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.removal_priority.default</code> to an integer: the priority of the locations without a matching putaway rule (default: 999). Changing it recalculates the affected quants.</li>
 </ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
-<ul>
-<li>To set a custom default priority, go to <strong>Settings &gt; Technical &gt; System Parameters</strong> and set the key <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.removal_priority.default</code> to the desired integer value (default: 999).</li>
-</ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Go to <strong>Inventory &gt; Configuration &gt; Putaway Rules</strong> and create a rule for each location, for a <strong>Product</strong> or a <strong>Product Category</strong>, with the location in <strong>Store to</strong>. The order of the rows is the picking priority: the first row is picked first. After creating the rules, drag them at least once into the wanted order; rules left with the same sequence are taken in the alphabetical order of their location.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Putaway Rules list: a rule for the product Screw M6 x 20 to Shelf A - fast access, then two rules for the category Warehouse consumables to Shelf B and to Mezzanine - reserve; the Store to column is highlighted" src="en/01_reguli_plasare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Putaway Rules list: a rule for the product Screw M6 x 20 to Shelf A - fast access, then two rules for the category Warehouse consumables to Shelf B and to Mezzanine - reserve; the Store to column is highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>Go to <strong>Inventory &gt; Configuration &gt; Product Categories</strong>, open the category and set <strong>Force Removal Strategy</strong> to <strong>Priority</strong>. You can also set <strong>Removal Strategy: Priority</strong> on the stock location; the strategy of the category takes precedence.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product category Warehouse consumables with Force Removal Strategy set to Priority" src="en/02_categorie_prioritate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product category Warehouse consumables with Force Removal Strategy set to Priority</span>
+  </div>
+</div>
+<ol start="3">
+<li>On the product form, click the <strong>Quantity On Hand</strong> value (a link visible to Inventory administrators) to open the stock per location. In the example the product has 10 boxes in each of Shelf A, Shelf B and Mezzanine; after the delivery below is reserved, the <strong>Reserved Quantity</strong> column shows 10 on Shelf A, 5 on Shelf B and none on the Mezzanine.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Locations list for Screw M6 x 20 (box of 100): 10.00 boxes in each of three internal locations, with the highlighted Reserved Quantity column showing 0.00, 5.00 and 10.00" src="en/03_stoc_pe_locatii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Locations list for Screw M6 x 20 (box of 100): 10.00 boxes in each of three internal locations, with the highlighted Reserved Quantity column showing 0.00, 5.00 and 10.00</span>
+  </div>
+</div>
+<ol start="4">
+<li>Confirm a delivery and click <strong>Check Availability</strong>. Click <strong>Details</strong> on the product line: the <strong>Detailed Operations</strong> dialog shows the locations in priority order. For 15 boxes, 10 are picked from Shelf A (first rule) and 5 from Shelf B (second rule); the Mezzanine is not used.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery in state Ready with the Detailed Operations dialog: the Pick From column (highlighted) shows 10.00 boxes from WH/Stock/Shelf A - fast access and 5.00 from WH/Stock/Shelf B" src="en/04_livrare_rezervata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery in state Ready with the Detailed Operations dialog: the Pick From column (highlighted) shows 10.00 boxes from WH/Stock/Shelf A - fast access and 5.00 from WH/Stock/Shelf B</span>
+  </div>
+</div>
+<p>A rule gives priority only to the exact location in <strong>Store to</strong> (not its sub-locations) and only to the product's own category. A delivery reserved before the rules changed keeps its locations: unreserve it and check availability again.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
+<ul>
+<li>Consultant sheet (readme/FISA_CONSULTANT.md) with the usage flow and screenshots, plus the
+  English usage steps, configuration and demo GIF for the Apps Store page.</li>
+<li>Description aligned with the code: putaway rules menu, exact category matching and the
+  excluded locations used by deltatech_putaway_strategy.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
 <ul>
 <li>Development status raised from Beta to Production/Stable: the module has been in
@@ -132,18 +206,19 @@
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
