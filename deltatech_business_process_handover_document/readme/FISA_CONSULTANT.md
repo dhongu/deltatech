@@ -115,6 +115,11 @@ descarcă un PDF A4 cu:
 
 Limba documentului este limba utilizatorului care îl tipărește.
 
+Pentru mai multe proiecte deodată: în lista de proiecte bifați proiectele, apoi butonul **Tipărire**
+din bara de sus → **Proces verbal**. Se descarcă un singur PDF în care fiecare proiect este un document
+complet (proces-verbal, Anexa 1 și Dezvoltări personalizate, fiecare cu datele proiectului lui), iar
+fiecare proiect începe pe pagină nouă.
+
 ### Note de monografie și raportare
 
 Modulul **nu generează note contabile**. Procesul-verbal semnat poate susține recepția serviciilor și
@@ -144,6 +149,8 @@ documentului tipărit.
 - [ ] Cu **Handover Stage Filter** setat, apar doar procesele etapei și dezvoltările legate de pașii lor.
 - [ ] Fără etapă, apar toate procesele și dezvoltările proiectului.
 - [ ] Documentul tipărit de un utilizator cu limba română are textul în română.
+- [ ] Tipărit din listă pentru două proiecte, PDF-ul are pentru fiecare proiect procesul-verbal, Anexa 1 și
+      Dezvoltările lui, iar al doilea proiect începe pe pagină nouă.
 
 ## 9. Mesaje de eroare frecvente
 
