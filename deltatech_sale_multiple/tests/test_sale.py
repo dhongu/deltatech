@@ -102,3 +102,13 @@ class TestSaleMultiple(TransactionCase):
         arch = self.env["product.product"].get_view(view.id)["arch"]
         self.assertIn('name="qty_multiple"', arch)
         self.assertIn('name="qty_minim"', arch)
+
+    def test_template_create_keeps_quantity_rules(self):
+        """Values given when the template is created reach the variant (#3950)."""
+        template = self.env["product.template"].create(
+            {"name": "Created With Rules", "qty_multiple": 50, "qty_minim": 100}
+        )
+        self.assertEqual(template.product_variant_id.qty_multiple, 50.0)
+        self.assertEqual(template.product_variant_id.qty_minim, 100.0)
+        self.assertEqual(template.qty_multiple, 50.0)
+        self.assertEqual(template.qty_minim, 100.0)
