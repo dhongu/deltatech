@@ -1,5 +1,10 @@
 # History
 
+## 19.0.1.1.2 (2026-12-03)
+
+- Documentation: the consultant sheet and the usage steps now say that pages with restricted visibility are left
+  out of `/llms.txt` (new check, troubleshooting row and screenshot); screenshots regenerated.
+
 ## 19.0.1.1.1 (2026-12-03)
 
 - Fix: pages whose visibility is restricted (logged-in users, a group or a password) are no longer listed
