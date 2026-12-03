@@ -1,3 +1,8 @@
+## 19.0.1.0.5 (2026-12-03)
+
+- Fix (#3855): changing only *Multiple Quantity* on a reordering rule did not update *To Order* until min/max, the
+  product or the scheduler recomputed it. *To Order* now follows the multiple right away.
+
 ## 19.0.1.0.4 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in
