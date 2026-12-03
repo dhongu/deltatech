@@ -42,8 +42,12 @@ Nu există un temei legal specific; este un instrument de contabilitate de gesti
 ### Pasul 1 — Atribuirea contului analitic pe locație
 **Inventar → Configurare → Locații** → deschideți locația → câmpul **Cont analitic**. Salvați. Repetați pentru locația de destinație.
 
+![Formularul locației WH/Stock/Magazie centrală, câmpul Cont analitic (1) completat cu Magazie centrală](../static/description/01_locatie_cont_analitic.png)
+
 ### Pasul 2 — Validarea unui transfer
 **Inventar → Operațiuni → Transferuri** → creați un transfer intern între cele două locații (sau o recepție/livrare cu o locație urmărită), completați cantitatea și apăsați **Validează**. La trecerea mișcării în starea *Efectuat*, modulul creează liniile analitice. Dacă una dintre locații nu are cont analitic, nu se creează nimic.
+
+![Transferul WH/INT/00001 de 40 de bucăți Șurub M8x40, de la Magazie centrală la Atelier producție, în starea Efectuat (1)](../static/description/02_transfer_validat.png)
 
 ### Pasul 3 — Citirea liniilor analitice
 **Contabilitate → Analitic → Elemente analitice** (sau din contul analitic). Pentru fiecare mișcare găsiți două linii:
@@ -51,10 +55,14 @@ Nu există un temei legal specific; este un instrument de contabilitate de gesti
 1. **Găsește pe ecran:** coloanele *Cont analitic*, *Referință*, *Sumă*, *Cantitate*, *Unitate de măsură*.
 2. **Verifică:** linia contului sursă are suma pozitivă (cantitate × preț unitar al mișcării), linia contului destinație are aceeași sumă cu semn opus; referința conține numele transferului (și nota transferului, dacă există); cantitatea și unitatea sunt cele ale mișcării.
 
+![Elemente analitice: două linii pentru același transfer, Magazie centrală 100,00 lei și Atelier producție -100,00 lei, ambele în RO Company; coloana cont analitic (1) evidențiată](../static/description/03_elemente_analitice.png)
+
 Valoarea folosește prețul unitar al mișcării; dacă lipsește, prețul calculat de Odoo pentru mișcare, iar în ultimă instanță prețul standard al produsului. Cantitatea mișcării se convertește în unitatea produsului pentru calcul.
 
 ### Pasul 4 — Transfer pe altă companie (multi-companie)
 Dacă utilizatorul are mai multe companii permise și validează un transfer al companiei B în timp ce compania activă este A, liniile analitice se creează în **compania mutării (B)**, cu moneda companiei B. Verificați în **Elemente analitice** (cu compania B selectată) că liniile apar la B, nu la A. Conturile analitice folosite trebuie să fie ale companiei B sau partajate (#3589).
+
+![Elemente analitice cu compania Depozit Nord SRL activă: liniile Raft Nord 1 (25,00 lei) și Raft Nord 2 (-25,00 lei) au compania Depozit Nord SRL; conturile (1) evidențiate](../static/description/04_linii_compania_b.png)
 
 ### Note de monografie și raportare
 Modulul nu generează note Dr/Cr în contabilitatea generală. Efectul este exclusiv analitic: o linie pozitivă pe contul sursă și una negativă, de aceeași valoare, pe contul destinație.
@@ -86,12 +94,12 @@ Modulul nu generează note Dr/Cr în contabilitatea generală. Efectul este excl
 
 ## 10. Capturi de ecran
 
-Capturile nu sunt încă generate. Se rulează `fisa-screenshots` (Mentor); nu există imagini în fișă până atunci. Capturi planificate, în ordinea pașilor din secțiunea 6:
+Capturile sunt generate de `tests/test_screenshots.py` (`ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „RO Company”, în ordinea pașilor din secțiunea 6:
 
-- `01_locatie_cont_analitic.png` — formularul locației cu câmpul Cont analitic (pasul 1)
-- `02_transfer_validat.png` — transferul în starea Efectuat (pasul 2)
-- `03_elemente_analitice.png` — cele două linii analitice ale mișcării (pasul 3)
-- `04_linii_compania_b.png` — liniile create în compania mutării (pasul 4)
+1. `01_locatie_cont_analitic.png` — formularul locației cu câmpul **Cont analitic** (pasul 1);
+2. `02_transfer_validat.png` — transferul în starea **Efectuat** (pasul 2);
+3. `03_elemente_analitice.png` — cele două linii analitice ale mișcării (pasul 3);
+4. `04_linii_compania_b.png` — liniile create în compania mutării, cu compania B activă (pasul 4).
 
 ## 11. Observații pentru manual
 
