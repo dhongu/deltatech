@@ -57,7 +57,8 @@ Modulul **nu generează note contabile** și nu atinge conturi. Date minime pent
 2. Stabiliți cu clientul pentru ce produse are sens un stoc minim. Produsele cu **Total Minimum** 0
    nu apar niciodată ca „sub minim”.
 3. Limitele sunt în **unitatea de măsură a produsului** (de exemplu bucăți, topuri, kg) și se compară
-   cu stocul din toate locațiile interne, cumulat pe toate variantele produsului.
+   cu stocul produsului, cumulat pe toate variantele: cel din companiile alese în selectorul de
+   companii (și din depozitul ales, când lista e deschisă pentru un depozit).
 
 ## 6. Flux de utilizare
 
@@ -87,10 +88,8 @@ celelalte filtre, dacă vreți toate produsele).
 - coloana **În stoc** a listei arată, pentru fiecare produs găsit, o valoare mai mică decât minimul
   lui.
 
-Atenție: filtrul adună stocul din **toate locațiile interne din baza de date**, indiferent de
-companie sau depozit, în timp ce stocul afișat pe produs ține cont de compania aleasă. La firmele cu
-mai multe companii sau depozite, rezultatul filtrului poate diferi de stocul văzut pe produs (vedeți
-secțiunea 9).
+Filtrul folosește același stoc ca fișa produsului: companiile alese în selectorul de companii și,
+dacă lista este deschisă pentru un depozit anume, doar stocul acelui depozit.
 
 ### Pasul 3 — Generarea raportului de reaprovizionare
 
@@ -158,7 +157,7 @@ reaprovizionare.
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | „Select at least one product to generate the reordering report.” | Fereastra a fost deschisă fără produse bifate (sau din alt ecran decât lista de produse) | Bifați produsele în **Inventar → Produse → Produse** și porniți din nou acțiunea |
-| **Below Minimum** nu arată un produs care pe fișă are stocul sub minim (sau invers) | Filtrul adună stocul din toate companiile și depozitele, fișa produsului doar pe compania curentă | Problemă cunoscută a modulului (dhongu/deltatech#3838); la firmele cu o singură companie și un singur depozit nu apare. Verificați cu raportul Excel, care folosește stocul afișat pe produs |
+| **Below Minimum** arată alt rezultat decât se aștepta utilizatorul | În selectorul de companii sunt alese alte companii decât cea vizată | Alegeți în selectorul de companii doar compania (sau companiile) pentru care se face aprovizionarea |
 | Etichetele câmpurilor și ale raportului sunt în engleză | Modulul nu are traducere în română | Comportament actual; folosiți denumirile din fișă |
 | Raportul nu se generează (eroare despre `xlsxwriter`) | Biblioteca Python lipsește de pe server | Instalați `xlsxwriter` pe server |
 
@@ -182,9 +181,8 @@ română, după care se leagă în pașii din secțiunea 6.
 Prezentați modulul ca o alternativă **simplă** la regulile de reaprovizionare: limitele se pun pe
 produs, iar Odoo doar arată ce e sub minim și cât trebuie comandat; comenzile le face omul. Explicați
 diferența dintre cele două coloane ale raportului (**Under Quantity** = urgent, până la minim;
-**Required Quantity** = cât să comandați, până la maxim). La clienții cu mai multe companii sau
-depozite, menționați limitarea filtrului **Below Minimum** și recomandați raportul Excel pentru
-decizie.
+**Required Quantity** = cât să comandați, până la maxim). La clienții cu mai multe companii, arătați
+că filtrul și raportul folosesc stocul companiilor alese în selectorul de companii.
 
 ---
 
