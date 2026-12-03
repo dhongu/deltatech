@@ -1,3 +1,8 @@
+## 19.0.1.0.8 (2026-12-03)
+
+- Fix: an image URL in *Image File Name* (and in the name of a `product.image`) now loads the image when the
+  record is **created** too (import without ID column, `create` from code or API), not only on edit.
+
 ## 19.0.1.0.7 (2026-11-04)
 
 - Consultant sheet (`readme/FISA_CONSULTANT.md`), usage steps and description in English, with screenshots
