@@ -21,6 +21,8 @@ class MrpProduction(models.Model):
         else:
             res = False
         # determinare produs RAL in functie de atributul culoare pe care il are produsul selectat
+        # Invalidam pigmentul dedus anterior: daca noul produs nu are potrivire, nu ramane cel vechi.
+        self.ral_id = False
 
         attribute_values_ids = self.product_id.product_template_attribute_value_ids.mapped("product_attribute_value_id")
 

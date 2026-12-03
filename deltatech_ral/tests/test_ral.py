@@ -127,3 +127,13 @@ class TestRal(TransactionCase):
         production.action_generate_serial()
 
         self.assertEqual(lot.ral_id.id, self.product_ral_red.id, "RAL ar fi trebuit propagat către lot")
+
+    def test_06_change_product_resets_ral(self):
+        """Schimbarea produsului fără potrivire RAL golește pigmentul anterior"""
+        other = self.env["product.product"].create({"name": "No color product", "is_storable": True})
+        production = self.env["mrp.production"].new({"product_id": self.product_finished_variant.id})
+        production._onchange_product_id()
+        self.assertEqual(production.ral_id, self.product_ral_red)
+        production.product_id = other
+        production._onchange_product_id()
+        self.assertFalse(production.ral_id, "Pigmentul produsului anterior nu trebuie păstrat")
