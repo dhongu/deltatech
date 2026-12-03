@@ -57,6 +57,15 @@ Batches need **Inventory → Configuration → Settings → Batch, Wave & Cluste
 
 ![Done batch BATCH/00101 with the Invoice button](static/description/en/09_lot_buton_factura.png)
 
+**Partial delivery with a backorder**
+
+When you validate a partial delivery (for example 6 of 10 chairs) and create a backorder, the **To invoice**
+flag is set only on the delivery that was actually validated (**Done**), not when the backorder wizard
+opens. The backorder (state **Ready**) does not inherit the flag: it gets **To invoice** when it is
+validated in turn, and is then invoiced on its own quantity.
+
+![Backorder DC/OUT/00002 of order S00101, state Ready: no Invoice button, and on the Additional Info tab the invoice is empty and To invoice is not set](static/description/en/13_comanda_restanta.png)
+
 **Refund a return**
 
 A validated return of an invoiced delivery is **To invoice**, with no invoice linked. Click **Invoice**
