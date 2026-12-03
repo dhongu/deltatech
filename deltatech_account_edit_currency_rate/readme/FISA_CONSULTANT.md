@@ -150,8 +150,9 @@ Nota de credit a aceleiași facturi, la același curs, stornată în roșu (cu m
 Soldul contului 704 iese corect, dar înregistrarea nu este conformă: contul de venit se debitează
 doar la închiderea prin 121. În plus, rulajele debitoare și creditoare ale lui 704 (balanța de
 verificare, D406 / SAF-T) cresc amândouă cu 500,00 lei. Verificați nota de credit în tabul
-**Elemente jurnal**; până la corectarea în Odoo, rulajul se poate corecta cu o notă de rectificare în
-roșu pe același cont (704 Debit -500,00 / 704 Credit -500,00), după validarea contabilului.
+**Elemente jurnal**. Corecția se face pe **nota de credit** (linia de venit pe Credit -500,00), cu
+acordul contabilului, nu printr-o notă separată în oglindă pe contul 704 (Debit și Credit pe același
+cont de venit). Până la corectarea în Odoo, semnalați cazul consultantului responsabil de localizare.
 
 Factură de furnizor, aceleași valori:
 
