@@ -1,3 +1,8 @@
+## 19.0.1.1.4 (2026-12-03)
+
+- The RFQ fields and the *RFQs* smart button are restricted to purchase users, so salesmen without
+  purchase rights can open the sale order form without an access error (#3518).
+
 ## 19.0.1.1.3 (2026-11-03)
 
 - Description rewritten after the code: the button is *Create RFQ* and the smart button *RFQs*
