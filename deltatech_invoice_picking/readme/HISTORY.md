@@ -1,3 +1,7 @@
+## 19.0.1.0.21 (2026-12-03)
+
+- Fixed: the To invoice flag was set before a partial delivery was validated (backorder wizard) and copied onto the backorder; it is now set only on done transfers and is not copied (#3915).
+
 ## 19.0.1.0.20 (2026-11-28)
 
 - Fixed: the Bill Reference of the vendor bill created from a receipt stayed empty; it is now filled
