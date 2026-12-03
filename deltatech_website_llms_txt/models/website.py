@@ -71,7 +71,9 @@ class Website(models.Model):
         return "\n".join(lines).rstrip() + "\n"
 
     def _get_llms_txt_default_summary(self):
-        homepage = self.with_context(website_id=self.id)._get_website_pages(domain=[("url", "=", "/")], limit=1)
+        homepage = self.with_context(website_id=self.id)._get_website_pages(
+            domain=[("url", "=", "/"), ("visibility", "=", "public")], limit=1
+        )
         return self._get_llms_txt_page_description(homepage)
 
     def _get_llms_txt_page_description(self, page):
@@ -101,7 +103,12 @@ class Website(models.Model):
         """List of (title, [(name, absolute url, note)]): other modules add their sections."""
         base_url = self.get_base_url()
         pages = self.with_context(website_id=self.id)._get_website_pages(
-            domain=[("is_published", "=", True), ("website_indexed", "=", True)],
+            domain=[
+                ("is_published", "=", True),
+                ("website_indexed", "=", True),
+                # pages restricted to logged-in users, a group or a password must not be listed publicly
+                ("visibility", "=", "public"),
+            ],
             order="url",
             limit=LLMS_TXT_LINK_LIMIT,
         )
