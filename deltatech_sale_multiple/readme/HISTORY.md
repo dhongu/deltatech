@@ -1,3 +1,7 @@
+## 19.0.1.1.5 (2026-12-03)
+
+- [FIX] *Multiple Qty* and *Minimum Qty* filled when the product is first created were lost (back to 1 and 0); they now reach the variant (#3950).
+
 ## 19.0.1.1.4 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in

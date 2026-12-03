@@ -4,7 +4,7 @@
 {
     "name": "Sale Qty Multiple",
     "summary": "Minimum and multiple sale quantities per product, applied automatically",
-    "version": "19.0.1.1.4",
+    "version": "19.0.1.1.5",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Sales",
