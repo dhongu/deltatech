@@ -1,3 +1,9 @@
+## 19.0.0.0.5 (2026-12-03)
+
+- Add the consultant sheet (`FISA_CONSULTANT.md`) with screenshots, the usage guide, the demo GIF and the
+  Romanian translation (`i18n/ro.po`); the sheet explains the roles: only *Editor and Designer* can
+  manage the widgets, other internal users are read-only.
+
 ## 19.0.0.0.4 (2026-12-03)
 
 - Fix: only *Website / Designer* users can create, edit or delete floating widgets. Any internal user

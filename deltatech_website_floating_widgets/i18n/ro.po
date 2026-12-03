@@ -1,0 +1,251 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_website_floating_widgets
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 05:29+0000\n"
+"PO-Revision-Date: 2026-12-03 05:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-at
+msgid "At"
+msgstr "Arond"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__background_color
+msgid "Background Color"
+msgstr "Culoare fundal"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__button_shape
+msgid "Button Shape"
+msgstr "Forma butonului"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__button_shape__circle
+msgid "Circle"
+msgstr "Cerc"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-comment
+msgid "Comment"
+msgstr "Comentariu"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-comments
+msgid "Comments"
+msgstr "Comentarii"
+
+#. module: deltatech_website_floating_widgets
+#: model_terms:ir.actions.act_window,help:deltatech_website_floating_widgets.website_floating_widget_action
+msgid "Create a new floating widget"
+msgstr "Creați un buton flotant nou"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__create_date
+msgid "Created on"
+msgstr "Creat în"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__display_on_desktop
+msgid "Display on Desktop"
+msgstr "Afișat pe desktop"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__display_on_mobile
+msgid "Display on Mobile"
+msgstr "Afișat pe mobil"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-envelope
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__email
+msgid "Email"
+msgstr "E-mail"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-exclamation
+msgid "Exclamation"
+msgstr "Semn de exclamare"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-external-link
+msgid "External Link"
+msgstr "Legătură externă"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-facebook
+msgid "Facebook"
+msgstr "Facebook"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.actions.act_window,name:deltatech_website_floating_widgets.website_floating_widget_action
+#: model:ir.ui.menu,name:deltatech_website_floating_widgets.menu_website_floating_widget
+msgid "Floating Widgets"
+msgstr "Butoane flotante"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-globe
+msgid "Globe"
+msgstr "Glob"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__icon
+msgid "Icon"
+msgstr "Pictogramă"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-info
+msgid "Info"
+msgstr "Informații"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-instagram
+msgid "Instagram"
+msgstr "Instagram"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare în"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__link
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-link
+msgid "Link"
+msgstr "Legătură"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-linkedin
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-map-marker
+msgid "Map Marker"
+msgstr "Marcaj hartă"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__new_tab
+msgid "Open in new tab"
+msgstr "Deschide în fila nouă"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-phone
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__phone
+msgid "Phone"
+msgstr "Telefon"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__icon_preview
+msgid "Preview"
+msgstr "Previzualizare"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-question
+msgid "Question"
+msgstr "Întrebare"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__button_shape__rounded
+msgid "Rounded"
+msgstr "Rotunjit"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-search
+msgid "Search"
+msgstr "Căutare"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-share-alt
+msgid "Share"
+msgstr "Distribuie"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__button_shape__square
+msgid "Square"
+msgstr "Pătrat"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__text_color
+msgid "Text Color"
+msgstr "Culoare text"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-tiktok
+msgid "TikTok"
+msgstr "TikTok"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-twitter
+msgid "Twitter"
+msgstr "Twitter"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__type
+msgid "Type"
+msgstr "Tip"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__url
+msgid "URL"
+msgstr "URL"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-user
+msgid "User"
+msgstr "Utilizator"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model,name:deltatech_website_floating_widgets.model_website_floating_widget
+msgid "Website Floating Widget"
+msgstr "Buton flotant website"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-whatsapp
+msgid "WhatsApp"
+msgstr "WhatsApp"
