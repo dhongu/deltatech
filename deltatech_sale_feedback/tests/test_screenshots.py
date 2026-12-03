@@ -15,7 +15,6 @@ import unittest
 
 from odoo import Command
 from odoo.tests import tagged
-from odoo.tools import mute_logger
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -32,18 +31,6 @@ OPEN_ACTION_MENU = """
 
 # Deschide meniul „Acțiuni" și apasă intrarea „Solicitare feedback" (eticheta e în limba capturii).
 # Detaliile tehnice ale erorii rămân închise: traceback-ul conține căile locale ale serverului.
-RUN_REQUEST_FEEDBACK = """
-    new Promise((resolve) => {
-        [...document.querySelectorAll('.o_cp_action_menus button')]
-            .find((b) => b.querySelector('.fa-cog')).click();
-        setTimeout(() => {
-            [...document.querySelectorAll('.o-dropdown--menu .dropdown-item')]
-                .find((i) => i.textContent.includes('%(label)s')).click();
-            resolve();
-        }, 800);
-    })
-"""
-
 FEEDBACK_LABEL = {"ro_RO": "Solicitare feedback", "en_US": "Request feedback"}
 
 
@@ -124,28 +111,10 @@ class TestSaleFeedbackScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
                     for lang, label in FEEDBACK_LABEL.items()
                 },
             },
-            {
-                "url": invoice_url,
-                "name": "05_eroare_trimitere.png",
-                "wait": ".o_form_view",
-                "eval": {lang: RUN_REQUEST_FEEDBACK % {"label": label} for lang, label in FEEDBACK_LABEL.items()},
-                "eval_wait": 2500,
-                "settle": 3000,
-            },
-            {
-                "url": f"id={self.template.id}&model=mail.template&view_type=form",
-                "name": "06_sablon_email.png",
-                "wait": ".o_form_view",
-                "settle": 2500,
-                "full": True,
-            },
         ]
 
-    # pasul 5 provoacă intenționat eroarea de server a trimiterii pe 19.0
-    @mute_logger("odoo.http")
     def test_capture_fise(self):
         self.capture_screenshots(self._shots())
 
-    @mute_logger("odoo.http")
     def test_capture_usage(self):
         self.capture_screenshots(self._shots(), lang="en_US")
