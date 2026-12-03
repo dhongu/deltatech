@@ -326,3 +326,55 @@ class TestInvoiceDiscount(TransactionCase):
         self.assertEqual(invoice.state, "posted")
         self.assertAlmostEqual(self.product.standard_price, 90.0)
         self.assertAlmostEqual(purchase_order.order_line.price_subtotal, invoice.invoice_line_ids.price_subtotal)
+
+    def test_add_to_purchase_uses_invoice_company(self):
+        """The generated purchase order belongs to the invoice company, not the active one (#3539)."""
+        company_b = self.env["res.company"].create({"name": "Receipt Company B"})
+        journal_b = self.env["account.journal"].create(
+            {"name": "Purchase B", "code": "PURB", "type": "purchase", "company_id": company_b.id}
+        )
+        account_b = self.env["account.account"].create(
+            {"name": "Expense B", "code": "600B", "account_type": "expense", "company_ids": [(6, 0, company_b.ids)]}
+        )
+        payable_b = self.env["account.account"].create(
+            {
+                "name": "Payable B",
+                "code": "401B",
+                "account_type": "liability_payable",
+                "reconcile": True,
+                "company_ids": [(6, 0, company_b.ids)],
+            }
+        )
+        self.partner.with_company(company_b).property_account_payable_id = payable_b
+        env = self.env(context=dict(self.env.context, allowed_company_ids=[self.env.company.id, company_b.id]))
+        invoice = (
+            env["account.move"]
+            .with_company(company_b)
+            .create(
+                {
+                    "partner_id": self.partner.id,
+                    "move_type": "in_invoice",
+                    "journal_id": journal_b.id,
+                    "invoice_date": "2024-07-31",
+                    "invoice_line_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "product_id": self.product.id,
+                                "quantity": 2,
+                                "price_unit": 10,
+                                "name": "P",
+                                "account_id": account_b.id,
+                            },
+                        )
+                    ],
+                }
+            )
+        )
+        self.assertEqual(invoice.company_id, company_b)
+        # the active company stays the first allowed one
+        invoice.with_env(env).add_to_purchase()
+        order = self.env["purchase.order"].with_company(company_b).search([("from_invoice_id", "=", invoice.id)])
+        self.assertEqual(len(order), 1)
+        self.assertEqual(order.company_id, company_b)
