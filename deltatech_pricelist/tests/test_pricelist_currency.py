@@ -4,6 +4,8 @@
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
+from ..hooks import post_init_hook
+
 
 @tagged("post_install", "-at_install")
 class TestPricelistCurrency(TransactionCase):
@@ -28,3 +30,10 @@ class TestPricelistCurrency(TransactionCase):
         company.price_currency_id = False
         template = self.env["product.template"].create({"name": "Q", "company_id": company.id})
         self.assertEqual(template.currency_id, ron)
+
+    def test_post_init_hook_fills_missing_currency(self):
+        ron = self.env.ref("base.RON")
+        company = self.env["res.company"].create({"name": "Hook company", "currency_id": ron.id})
+        company.price_currency_id = False
+        post_init_hook(self.env)
+        self.assertEqual(company.price_currency_id, ron)

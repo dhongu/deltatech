@@ -3,6 +3,7 @@
 - Fix: the price list currency of a company now defaults to the company currency instead of EUR;
   on installation each existing company gets its own currency, so products no longer switch to EUR.
   The product currency falls back to the company currency when no price list currency is set (#3910).
+- Description, consultant sheet and tests updated for the new default (including the `post_init_hook`).
 - Removed the unused `price_text` model file (it was never imported).
 
 ## 19.0.1.0.3 (2026-11-03)
