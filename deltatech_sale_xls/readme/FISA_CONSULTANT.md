@@ -96,7 +96,10 @@ Cum se potrivesc rândurile din fișier:
   la orice import standard Odoo, cu eroare de import.
 - **Coloana „Order Reference" (`order_id`):** dacă importul se face fără butonul **Order lines**,
   comanda se ia din prima linie a fișierului, iar coloana poate conține **numărul comenzii** (ex.
-  `S00042`) sau id-ul ei din baza de date.
+  `S00042`) sau id-ul ei din baza de date. Un id care nu mai există în baza de date nu selectează
+  nicio comandă. Când importul pornește din butonul **Order lines** al unei comenzi **goale**, coloana
+  nu contează: valoarea ei se înlocuiește cu comanda curentă, deci toate rândurile intră în această
+  comandă.
 
 ### Pasul 4 — Citirea avertismentelor
 
@@ -112,10 +115,11 @@ fișierul, până dispare banda, apoi apăsați **Importă**.
 
 Pentru exemplu s-a folosit o a doua comandă, cu aceleași linii inițiale, în care s-a importat un fișier
 similar. Pe comanda dvs., reveniți pe ea, apoi deschideți din nou **Order lines**: cantitățile și prețurile reflectă
-fișierul. În exemplu, fișierul a avut Hârtia la 20 buc × 24,00 și Dosarul de două ori; rămâne valoarea
-ultimului rând (90 buc × 3,00), iar Capsatorul, care nu era pe comandă, a fost sărit cu avertisment.
+fișierul. În exemplu, fișierul a avut Hârtia la 20 buc × 24,00 și Dosarul la 80 buc × 3,20; Pixul,
+care nu era în fișier, a rămas neschimbat, iar Capsatorul, care nu era pe comandă, și produsul
+inexistent au fost sărite cu avertisment.
 
-![Lista liniilor comenzii după import: Hârtie copiator A4 20 la 24,00, Dosar plastic 90 la 3,00 (valorile ultimului rând din fișier), Pix albastru neschimbat la 100 și 1,20](../static/description/05_comanda_dupa_import.png)
+![Lista liniilor comenzii după import: Hârtie copiator A4 20 la 24,00, Dosar plastic 80 la 3,20, Pix albastru neschimbat la 100 și 1,20](../static/description/05_comanda_dupa_import.png)
 
 ### Note de monografie și raportare
 
@@ -170,7 +174,7 @@ Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `Sc
 | `02_linii_comanda.png` | Lista liniilor comenzii |
 | `03_import.png` | Ecranul de import de fișier |
 | `04_avertismente_import.png` | Ecranul de import după Test, cu avertismentul pentru rândul sărit |
-| `05_comanda_dupa_import.png` | Liniile comenzii după import (produs dublat, rânduri sărite) |
+| `05_comanda_dupa_import.png` | Liniile comenzii după import (cantități și prețuri din fișier, rânduri sărite) |
 
 ## 11. Observații pentru manual
 
