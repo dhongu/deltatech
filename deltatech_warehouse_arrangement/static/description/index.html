@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -166,17 +168,17 @@ creating an Odoo stock location for each of them.</p>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked" src="en/08_schimbare_locatie_lot.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked, Apply button (3)" src="en/08_schimbare_locatie_lot.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked, Apply button (3)</span>
   </div>
 </div>
-<p>In Odoo 19 this screen opens full page and its <strong>Apply</strong> / <strong>Reset</strong> buttons are not shown, so the
-   scan does not change the lot. Until this is fixed, choose the new rack directly on the lot, tab
-   <strong>Locations</strong>, field <strong>Rack Location</strong>, and save.</p>
+<p>Click <strong>Apply</strong> to move the lot to the scanned rack (a confirmation is shown and a fresh screen opens for
+   the next scan) or <strong>Reset</strong> to clear the scan. You can also choose the rack directly on the lot, tab
+   <strong>Locations</strong>, field <strong>Rack Location</strong>.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Lot LOT-2026-002, tab Locations: Rack Location (1) is now P02" src="en/09_lot_polita_noua.png"/>
@@ -213,6 +215,26 @@ shelves, sections and racks; the other internal users can read them.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-02)</span></h2>
+<ul>
+<li>Fix the Change lot wizard: the menu action now opens it in a dialog (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">target="new"</code>), so the <strong>Apply</strong> and <strong>Reset</strong>
+  buttons are shown and the lot arrangement can be changed from the screen. After <strong>Apply</strong> a confirmation is shown
+  and a fresh wizard opens for the next scan; <strong>Reset</strong> clears the scan. The technical "Barcode Scanned" field is
+  hidden with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">d-none</code> (the scanner widget stays mounted, so scanning keeps working). Refs #3949.</li>
+<li>Complete the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) for the wizard, location levels and rack labels. Refs #3949.</li>
+<li>Change lot wizard: <strong>Apply</strong> without a scanned lot or rack now shows an error instead of closing silently.</li>
+<li>Refresh the Change lot screenshots (RO and EN) to show the dialog with the Apply/Reset buttons.</li>
+<li>Consultant sheet and usage guide: removed the "Odoo 19: Apply/Reset missing" note, now obsolete (#4371).</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-30)</span></h2>
+<ul>
+<li>Fix the duplicate rack barcode crash in the lot change location wizard: rack barcodes are now unique
+  (a duplicate is rejected on save) and, for duplicates already stored, scanning the code shows a clear error
+  instead of "Expected singleton".</li>
+<li>Fix the storehouse on stock quants: it now follows the lot (like zone, shelf, section and rack), so moving a lot
+  to a rack of another storehouse updates the stock report and the grouping by storehouse; quants without a lot keep
+  the product storehouse. Existing quants are recomputed on update.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-04)</span></h2>
 <ul>
 <li>Fix the full name of storehouses: it showed only the stock location name, without the storehouse name.</li>
@@ -273,18 +295,19 @@ shelves, sections and racks; the other internal users can read them.</p>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

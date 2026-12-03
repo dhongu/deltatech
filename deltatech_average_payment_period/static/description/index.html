@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -51,37 +53,114 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Tracks how long customers and suppliers actually take to pay, giving finance teams a concrete measure of cash-collection and payment efficiency.</p>
-<p>For each reconciled journal entry the module records the exact payment date and computes the number of days elapsed since the invoice date. An aggregated pivot/graph report &#8212; <strong>Average Payment Period</strong> &#8212; is added directly to the Accounting Reports menu so managers can slice the data by partner, journal, or period at a glance.</p>
+<p>For each fully reconciled line of a customer invoice or vendor bill, the module stores the date of the payment that closed it and the number of days elapsed since the accounting date of the invoice. An <strong>Average Payment Period</strong> report (pivot and graph) is added to the Accounting/Invoicing <strong>Reporting</strong> menu, so managers can compare partners at a glance. Unpaid and partially paid invoices are not included.</p>
 <p><strong>&#10024; Key features:</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Payment Date</span><div>&#8212; automatically derived from the reconciliation partner line and stored on each <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.move.line</code>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Payment Days</span><div>&#8212; difference (in days) between the invoice date and the payment date, weighted by the line amount for accurate averages across grouped data.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Plain Payment Days</span><div>&#8212; simplified variant limited to customer invoices (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">out_invoice</code>) and vendor bills (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">in_invoice</code>), excluding credit notes, for cleaner KPI reporting.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Average Payment Period report</span><div>&#8212; a dedicated pivot and graph view (menu: Accounting &gt; Reporting &gt; Average Payment Period) grouped by partner by default; filterable by date, partner, journal, and account.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Weighted average calculation</span><div>&#8212; when grouping rows, the average is computed as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sum(amount &#215; days) / sum(amount)</code> rather than a plain arithmetic mean, preventing distortion from small-amount outliers.</div></div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Payment Date</span><div>&#8212; the date of the reconciliation counterpart line (the payment, or the credit note) that fully settled the invoice line, stored on each <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.move.line</code> and shown on the journal item form.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Payment Days</span><div>&#8212; difference in days between the accounting date of the invoice and the payment date.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Plain Payment Days</span><div>&#8212; the same value, limited to posted customer invoices and vendor bills (credit notes excluded), averaged without weighting.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Average Payment Period report</span><div>&#8212; pivot and graph views (menu: Accounting &gt; Reporting &gt; Average Payment Period), grouped by partner by default; searchable by partner, reference and date, with groupings by partner and date (journal or account through a custom group).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Amount-weighted average</span><div>&#8212; in both the pivot and the graph, Payment Days is averaged as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sum(amount &#215; days) / sum(amount)</code>, so a large invoice weighs more than a small one.</div></div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Viewing the Average Payment Period <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">report</span></h2>
 <ol>
-<li>Open <strong>Accounting</strong> and navigate to <strong>Reporting &gt; Average Payment Period</strong>.</li>
-<li>The pivot view opens pre-grouped by <strong>Partner</strong>, showing for each partner:<ul>
-<li><strong>Balance</strong> &#8212; total reconciled amount.</li>
-<li><strong>Payment Days</strong> &#8212; weighted-average days to payment across all reconciled lines.</li>
-<li><strong>Plain payment days</strong> &#8212; average days for customer invoices and vendor bills only (credit notes excluded).</li>
+<li>Open <strong>Invoicing &gt; Reporting &gt; Average Payment Period</strong> (with the Enterprise Accounting app:
+   <strong>Accounting &gt; Reporting &gt; Average Payment Period</strong>). The pivot view opens grouped by <strong>Partner</strong>.</li>
+<li>Keep customers and suppliers apart: click the <strong>Total</strong> row header, choose <strong>Journal</strong> under
+   <strong>Custom Group</strong>, then expand each journal by <strong>Partner</strong>. The <strong>Sales</strong> journal gives the collection
+   period of your customers, the <strong>Purchases</strong> journal the payment period towards your suppliers.
+   For each row the pivot shows:<ul>
+<li><strong>Balance</strong> &#8212; the reconciled invoice amount, tax included (positive for customers, negative
+ for suppliers);</li>
+<li><strong>Payment Days</strong> &#8212; the effective collection (customers) or payment (suppliers) period,
+ weighted by the invoice amount: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sum(amount &#215; days) / sum(amount)</code>;</li>
+<li><strong>Plain payment days</strong> &#8212; the plain average of the days over the invoices, credit notes
+ excluded. A customer who pays a large invoice in 10 days and a small one in 40 days shows
+ about 13 weighted days and 25 plain days.</li>
 </ul>
 </li>
-<li>Use the <strong>search bar</strong> to filter by partner name, reference, or date range. The <strong>Date</strong> filter supports month/quarter/year buckets.</li>
-<li>Switch to the <strong>Graph</strong> view for a visual comparison across partners or time periods.</li>
-<li>Add or remove groupings (e.g. <strong>Date</strong>, <strong>Journal</strong>) via the <strong>Group By</strong> menu to break down the average by period or by journal type.</li>
 </ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">How Payment Days are <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">populated</span></h2>
-<p>Payment Days are computed automatically whenever a journal entry line is fully reconciled:</p>
-<ul>
-<li>The module looks at the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">full_reconcile_id</code> of each <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.move.line</code> and finds the date of the matching counter line (credit side for debit lines and vice versa).</li>
-<li>This date is stored as <strong>Payment Date</strong> on the journal entry line (visible in the Journal Items form under the <strong>Due Date</strong> field group).</li>
-<li>The difference <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">payment_date - invoice_date</code> (in days) is stored as <strong>Payment Days</strong>.</li>
-</ul>
-<p>No manual action is required; values update automatically on reconciliation and de-reconciliation.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Average Payment Period pivot grouped by Sales and Purchases journals and by partner: Alfa Construct 13 weighted Payment Days and 25.00 plain payment days, Sales 37 days, Purchases 40 days" src="en/01_pivot_parteneri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Average Payment Period pivot grouped by Sales and Purchases journals and by partner: Alfa Construct 13 weighted Payment Days and 25.00 plain payment days, Sales 37 days, Purchases 40 days</span>
+  </div>
+</div>
+<ol start="3">
+<li>Switch to the <strong>Graph</strong> view and pick <strong>Payment Days</strong> under <strong>Measures</strong> (the graph starts
+   on <strong>Count</strong>) to compare partners at a glance.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Bar graph of Payment Days by partner: Alfa Construct about 13 days, Beta Retail 75, Delta Materiale 45, Epsilon Logistic 20 and Gamma Design 30" src="en/02_grafic_parteneri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Bar graph of Payment Days by partner: Alfa Construct about 13 days, Beta Retail 75, Delta Materiale 45, Epsilon Logistic 20 and Gamma Design 30</span>
+  </div>
+</div>
+<ol start="4">
+<li>Use the search bar to filter by partner, reference or date (the <strong>Date</strong> filter offers
+   month, quarter and year), and the <strong>Group By</strong> menu to break the figures down by <strong>Date</strong>.</li>
+</ol>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">How Payment Days are filled <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">in</span></h2>
+<p>No manual action is needed. When an invoice line of a <strong>Sales</strong> or <strong>Purchases</strong> journal is fully
+reconciled, the module stores the date of the counterpart line that closed it (the payment, or the
+credit note) as <strong>Payment Date</strong>, and the number of days since the accounting date of the invoice as
+<strong>Payment Days</strong>. Both are shown on the journal item form (<strong>Review &gt; Control &gt; Journal Items</strong>).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Journal item form of a customer invoice receivable line: Date, Due Date 30 days later, Payment Date 10 days after the invoice and Payment Days 10" src="en/03_element_jurnal.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Journal item form of a customer invoice receivable line: Date, Due Date 30 days later, Payment Date 10 days after the invoice and Payment Days 10</span>
+  </div>
+</div>
+<p>Only fully reconciled lines are counted: unpaid and partially paid invoices are left out. If a
+reconciliation is undone, the line drops out of the report and its Payment Date and Payment Days
+are cleared until the next full reconciliation.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
+<ul>
+<li>Docs: consultant sheet (FISA_CONSULTANT.md, Romanian) with screenshots generated by
+  tests/test_screenshots.py (RO for the sheet, EN for USAGE.md) and the demo GIF for the Apps page.</li>
+<li>Docs: DESCRIPTION.md and USAGE.md aligned with the code: days counted from the accounting date of
+  the invoice, only fully reconciled invoices, weighted and plain averages, journal and account
+  groupings through a custom group. No code change.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
+<ul>
+<li>Payment Date and Payment Days are always recomputed when a full reconciliation is created or
+  removed. Odoo sets and clears <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">full_reconcile_id</code> on the lines with raw SQL, without triggering
+  the recompute, so new reconciliations could leave the days empty and an undone reconciliation
+  kept the old values. A line that is no longer fully reconciled now has no payment date and 0
+  days. Moved from the customer module <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">terrabit_rsy</code>, which patched it locally.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
+<ul>
+<li>The payment date of a fully reconciled line is now stored in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">full_payment_date</code>. In Odoo 19,
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.move.line.payment_date</code> is a standard field ("Next Payment Date") and the module used
+  to override it: the journal item form showed the due date instead of the payment date. The
+  migration renames the column, so the stored dates are kept; the Average Payment Period report
+  is unchanged (AVGPAY-004).</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
+<ul>
+<li>Average Payment Period report: the pivot view now shows Payment Days weighted by amount, like
+  the graph. In Odoo 19 the pivot reads through <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_read_grouping_sets</code>, which bypassed the weighting
+  done in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_read_group</code> and showed the plain average of the lines (AVGPAY-003).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-11)</span></h2>
 <ul>
 <li>Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.</li>
@@ -118,18 +197,19 @@
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
