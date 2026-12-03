@@ -162,6 +162,8 @@ class TestWishlistScreenshots(ScreenshotCase or object):
                 ),
                 "name": "02_formular_favorit.png",
                 "wait": ".o_form_view",
+                # valoarea se mută spre dreapta, ca ecusonul să nu-i acopere prima cifră
+                "eval": "document.querySelector(\"div[name='qty_available']\").style.paddingLeft = '20px'",
                 "highlight": ["div[name='qty_available']"],
                 "settle": 1500,
             },
@@ -188,8 +190,14 @@ class TestWishlistScreenshots(ScreenshotCase or object):
                     "url": f"action={rfq_action}&model=purchase.order&view_type=list",
                     "name": "04_cereri_oferta.png",
                     "wait": ".o_list_view .o_data_row",
-                    "eval": f"({LIST_JS})()",
-                    "highlight": ["td[name='name']"],
+                    # conturul doar pe textul referinței: pe toată celula intra în coloana Furnizor
+                    "eval": (
+                        f"({LIST_JS})();"
+                        "document.querySelectorAll(\"td[name='name']\").forEach((td) => {"
+                        'td.innerHTML = \'<span class="fise-ref" style="padding-left: 16px">\''
+                        " + td.innerHTML + '</span>'; })"
+                    ),
+                    "highlight": ["td[name='name'] .fise-ref"],
                     "settle": 1500,
                 },
                 # Pasul 5 — o cerere de ofertă: produsul favorit, cantitatea 1
@@ -197,6 +205,13 @@ class TestWishlistScreenshots(ScreenshotCase or object):
                     "url": f"action={rfq_action}&id={self.purchase.id}&model=purchase.order&view_type=form",
                     "name": "05_cerere_oferta.png",
                     "wait": ".o_form_view",
+                    # ecusoanele nu acoperă valorile și nu sunt tăiate de celulele tabelului
+                    "eval": (
+                        "document.querySelector(\"div[name='partner_id']\").style.paddingLeft = '20px';"
+                        "document.querySelectorAll(\"div[name='order_line'] .o_list_renderer,"
+                        " div[name='order_line'] table, div[name='order_line'] td\")"
+                        ".forEach((el) => { el.style.overflow = 'visible'; })"
+                    ),
                     "highlight": ["div[name='partner_id']", "div[name='order_line'] td[name='product_qty']"],
                     "settle": 1500,
                 },
