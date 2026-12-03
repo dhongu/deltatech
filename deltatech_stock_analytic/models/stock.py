@@ -33,8 +33,9 @@ class StockMove(models.Model):
     def _create_location_analytic_lines(self):
         # Liniile analitice sunt o consecință a validării: și un utilizator de stoc
         # fără drepturi pe contabilitatea analitică trebuie să poată valida transferul.
-        AnalyticLine = self.env["account.analytic.line"].sudo()
         for move in self.sudo():
+            # liniile se creează în compania mutării, nu în compania curentă a utilizatorului
+            AnalyticLine = self.env["account.analytic.line"].sudo().with_company(move.company_id)
             # Idempotent: o mișcare are cel mult o pereche sursă/destinație.
             if move.location_analytic_line_ids or not move.can_create_analytics():
                 continue
@@ -54,6 +55,7 @@ class StockMove(models.Model):
             date = fields.Date.context_today(move, move.date)
             analytic_source_values = {
                 "name": move.product_id.name,
+                "company_id": move.company_id.id,
                 "account_id": move.location_id.analytic_id.id,
                 "ref": ref,
                 "date": date,
@@ -64,6 +66,7 @@ class StockMove(models.Model):
             }
             analytic_dest_values = {
                 "name": move.product_id.name,
+                "company_id": move.company_id.id,
                 "account_id": move.location_dest_id.analytic_id.id,
                 "ref": ref,
                 "date": date,
