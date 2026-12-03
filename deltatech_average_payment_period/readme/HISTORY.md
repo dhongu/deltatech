@@ -5,6 +5,8 @@
   of the reconciled counterpart lines (AVGPAY-001).
 - When an invoice is paid in instalments, the date of the latest payment, the one that closes it,
   is kept.
+- Docs: the consultant sheet says that Plain Payment Days is also reset when the reconciliation is
+  removed (sections 8 and 11).
 
 ## 19.0.1.0.9 (2026-12-01)
 

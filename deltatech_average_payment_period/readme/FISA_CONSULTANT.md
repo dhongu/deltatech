@@ -205,7 +205,7 @@ perioadei și interpretarea notelor de credit, a avansurilor și a facturilor î
 - [ ] În pivot: **Vânzări** 37 de zile, **Achiziții** 40 de zile (ponderat).
 - [ ] În grafic, cu indicatorul **Zile plată**, Alfa Construct are aproximativ 12,7 zile, ca în pivot.
 - [ ] După anularea reconcilierii unei facturi, factura dispare din raport, iar pe linia ei
-      **Dată plată** e goală și **Zile plată** = 0.
+      **Dată plată** e goală, iar **Zile plată** și **Zile plată simple** sunt 0.
 - [ ] Cu două companii, un utilizator vede în raport doar facturile companiilor active.
 
 ## 9. Mesaje de eroare frecvente
@@ -252,8 +252,9 @@ facturile achitate, nu cât de mari sunt restanțele. Limitări de spus clar:
 - sumele includ **TVA**, deci nu se compară direct cu cifra de afaceri din DSO-ul clasic;
 - **Zile plată** e ponderată cu valoarea facturilor, **Zile plată simple** nu; pentru lichiditate
   folosiți prima;
-- după anularea unei reconcilieri, factura iese din raport, iar **Dată plată** și **Zile plată** de
-  pe linie se golesc până la următoarea reconciliere integrală.
+- după anularea unei reconcilieri, factura iese din raport, iar **Dată plată**, **Zile plată** și
+  **Zile plată simple** de pe linie se golesc (zilele devin 0) până la următoarea reconciliere
+  integrală.
 
 ---
 
