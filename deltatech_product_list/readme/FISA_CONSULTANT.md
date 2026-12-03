@@ -80,7 +80,10 @@ Apăsați **Nou** pentru o listă nouă.
   produse îndeplinesc regula în acel moment;
 - **Limită** — numărul maxim de produse folosite din listă (implicit 80).
 
-Salvați.
+Salvați. La salvare filtrul **Produse** este validat: un filtru care nu poate fi citit (de exemplu
+scris cu `true` în loc de `True`, cum se întâmplă la import sau prin API) sau care nu este o listă este
+refuzat cu un mesaj de eroare, iar lista nu se salvează. Filtrele create din fereastra de filtre a Odoo
+sunt valide.
 
 ![Formularul listei, cu filtrul și limita](../static/description/02_lista_formular_filtru.png)
 
@@ -126,6 +129,7 @@ Ce rămâne manual: definirea filtrului și a limitei, arhivarea listelor nefolo
 - [ ] Filtrul **Vânzări** + categoria „Electrocasnice” numără 5 înregistrări în demo.
 - [ ] Un produs nou, vandabil, din categoria „Electrocasnice” crește numărul la 6 fără nicio
       modificare a listei.
+- [ ] Un filtru invalid (de exemplu `[["sale_ok", "=", true]]`, cu `true` în loc de `True`) este refuzat la salvare.
 - [ ] O listă arhivată are banda **Arhivat** și dispare din lista implicită.
 - [ ] Un utilizator dintr-o altă companie nu vede lista creată pe compania demo.
 
@@ -135,6 +139,8 @@ Ce rămâne manual: definirea filtrului și a limitei, arhivarea listelor nefolo
 |---|---|---|
 | Meniul **Listă produse** lipsește | Utilizatorul nu are niciun drept în **Vânzări** | Acordați cel puțin **Vânzări: Utilizator: Numai documente proprii** |
 | Lista nu se poate salva sau modifica (eroare de acces) | Utilizatorul vede listele, dar nu are drepturi de vânzări | Acordați cel puțin **Vânzări: Utilizator: Numai documente proprii** sau lăsați modificarea unui agent de vânzări |
+| „The product domain is not valid (...)” la salvarea listei | Filtrul **Produse** nu poate fi citit (de exemplu JSON `true` în loc de `True`, sintaxă greșită) | Refaceți filtrul din fereastra de filtre a Odoo sau corectați textul |
+| „The product domain must be a list.” la salvarea listei | Filtrul **Produse** este o valoare care nu e listă de condiții | Folosiți o listă de condiții, de exemplu `[("sale_ok", "=", True)]` |
 | Feed-ul are mai puține produse decât arată filtrul | **Limită** este mai mică decât numărul de produse găsite | Măriți **Limită** |
 | Un produs apare de mai multe ori în feed | Produsul are variante, iar lista lucrează pe variante | Comportament normal; restrângeți filtrul la variantele dorite, dacă e nevoie |
 
