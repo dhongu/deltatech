@@ -3,6 +3,7 @@
 - Fix: *deltatech_sale_payment* is now a dependency. The Unpaid Orders action
   filters on `payment_status`, defined there, and failed with an unknown field
   error when the module was installed alone.
+- Development status lowered to *Production/Stable*, that of its new dependency.
 
 ## 19.0.2.0.14 (2026-11-03)
 

@@ -24,6 +24,6 @@
     "qweb": ["static/src/xml/*.xml"],
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
-    "development_status": "Mature",
+    "development_status": "Production/Stable",
     "maintainers": ["dhongu", "danila12"],
 }
