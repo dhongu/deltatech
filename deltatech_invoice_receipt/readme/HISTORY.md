@@ -1,3 +1,7 @@
+## 19.0.2.0.7 (2026-12-03)
+
+- Consultant sheet (`FISA_CONSULTANT.md`), usage guide with screenshots and demo GIF added; screenshot tests added (#3539).
+
 ## 19.0.2.0.6 (2026-12-03)
 
 - [FIX] The purchase order generated from a vendor bill takes the company of the bill, not the active company (#3539).
