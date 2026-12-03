@@ -1,3 +1,9 @@
+## 19.0.2.1.12 (2026-12-03)
+
+- Fix: the provider restrictions (value limit, restricted partner tags, providers allowed by the carrier) are
+  now enforced when the transaction is created (`/shop/payment/transaction/<order_id>`), not only when the
+  list of providers is displayed. A request with the id of an excluded provider is refused.
+
 ## 19.0.2.1.11 (2026-11-24)
 
 - The demo GIF is kept only in English (`static/description/en/demo.gif`), the language of the Apps Store page; the Romanian copy is removed.

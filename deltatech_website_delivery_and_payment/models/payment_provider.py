@@ -37,12 +37,13 @@ class PaymentAcquirer(models.Model):
         if partner:
             compatible_providers = compatible_providers.filtered(lambda p: not p.is_restricted(partner))
         if sale_order_id:
-            for provider in compatible_providers:
-                if provider.value_limit and order.amount_total > provider.value_limit:
-                    compatible_providers -= provider
-
-            # If the order has a selected delivery carrier with allowed providers, intersect
-            carrier = order.carrier_id
-            if carrier and carrier.acquirer_allowed_ids:
-                compatible_providers = compatible_providers & carrier.acquirer_allowed_ids
+            compatible_providers = compatible_providers.filtered(lambda p: not p._is_restricted_for_order(order))
         return compatible_providers
+
+    def _is_restricted_for_order(self, order):
+        """The provider is excluded for the order by its value limit or by the carrier's allowed providers."""
+        self.ensure_one()
+        if self.value_limit and order.amount_total > self.value_limit:
+            return True
+        allowed = order.carrier_id.acquirer_allowed_ids
+        return bool(allowed) and self not in allowed
