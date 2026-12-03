@@ -88,7 +88,9 @@ class StockPicking(models.Model):
 
     def _import_lines_set_lot(self, move, row, lot):
         move.move_line_ids.unlink()
-        vals = move._prepare_move_line_vals(quantity=row["quantity"])
+        # the helper expects the quantity in the product unit, the row is in its own unit
+        quantity = (row["uom"] or move.product_id.uom_id)._compute_quantity(row["quantity"], move.product_id.uom_id)
+        vals = move._prepare_move_line_vals(quantity=quantity)
         if lot:
             vals["lot_id"] = lot.id
         else:
