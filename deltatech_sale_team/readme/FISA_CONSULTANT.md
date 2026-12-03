@@ -128,7 +128,7 @@ depozitului implicit pe fiecare echipă.
 - [ ] Pe o comandă nouă, alegerea echipei „Magazin Cluj” setează depozitul Cluj.
 - [ ] Agentul din București nu vede comenzile agentului din Cluj.
 - [ ] Agentul nu vede clienții alocați altui agent, dar vede clienții fără vânzător.
-      Accesul prin urmărirea clientului nu e fiabil până la corecția dhongu/deltatech#3535.
+      Un client urmărit de agent (agentul este în urmăritori) apare și dacă e alocat altui vânzător.
 - [ ] Șeful de echipă București vede comenzile tuturor agenților din București și pe cele fără echipă,
       dar nu pe cele din Cluj.
 - [ ] Șeful de echipă vede în **Echipe de vânzări** doar echipa București.
@@ -143,7 +143,7 @@ depozitului implicit pe fiecare echipă.
 | Șeful de echipă nu vede comenzile echipei | Nu este membru al echipei sau nu are grupul **Team Manager** | Adăugați-l ca membru și în grup |
 | Șeful de echipă vede comenzile tuturor echipelor | Are și grupul **Toate documentele** (sau Administrator) | Scoateți grupul superior |
 | Agentul nu găsește un client existent | Clientul are alt vânzător | Alocați clientul agentului sau lăsați-l fără vânzător |
-| Agentul nu vede un client pe care îl urmărește (sau vede unul pe care nu îl urmărește) | Ramura „urmăritor” a regulii compară greșit abonarea cu partenerul — problemă cunoscută (dhongu/deltatech#3535) | Până la corecție, nu vă bazați pe urmărire pentru acces; alocați clientul agentului |
+| Agentul nu vede un client pe care îl urmărește | Partenerul agentului nu e în lista de urmăritori a clientului, sau regula nu a fost actualizată după trecerea la 19.0.1.0.7 | Adăugați agentul la urmăritorii clientului; actualizați modulul |
 | Depozitul nu se schimbă la alegerea echipei | Echipa nu are **Default Warehouse** | Completați depozitul pe echipă |
 | Grupul **Team Manager** nu apare în formularul utilizatorului | Grupul nu are categorie proprie | Atribuiți-l din **Grupuri**, cu modul dezvoltator activ |
 
