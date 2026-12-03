@@ -101,6 +101,10 @@ Recepția are câte o linie pe produs. Rândurile aceluiași produs cu loturi di
 cu câte o operațiune detaliată pe lot. Mișcările adăugate într-un transfer confirmat se confirmă imediat, iar
 Odoo le unește cu liniile existente ale aceluiași produs. Validarea rămâne pasul standard (**Validează**).
 
+Dacă rândul cu lot are o unitate de măsură diferită de cea a produsului (de exemplu 12 duzini pentru un produs
+ținut în bucăți), cantitatea din operațiunea detaliată se convertește în unitatea produsului: 12 duzini devin
+144 de bucăți, la fel ca cererea liniei (12 duzini).
+
 ![Recepția, cu liniile importate](../../deltatech_import_lines/static/description/09_receptie_linii_importate.png)
 
 ### Pasul 3 — Inventar: butonul „Import cantități numărate"
@@ -178,6 +182,7 @@ de ajustare a inventarului, ca la o numărătoare introdusă manual.
 - [ ] Un lot indicat pentru un produs fără urmărire e marcat **Eroare lot/serie**.
 - [ ] Un număr de serie cu cantitatea 2, sau repetat pe două rânduri, e marcat **Eroare lot/serie**.
 - [ ] Cele două rânduri ale aceluiași produs, cu loturi diferite, ajung într-o singură linie de recepție, cu două operațiuni detaliate.
+- [ ] Un rând cu lot, în altă unitate decât a produsului (12 duzini), are operațiunea detaliată de 144 de bucăți, egală cu cererea liniei.
 - [ ] **Import cantități numărate** apare în **Inventariere fizică**, pentru utilizatorii de stoc.
 - [ ] Un produs urmărit pe lot, fără lot în fișier, e refuzat în inventar.
 - [ ] Rândurile aceluiași produs și lot dintr-o numărătoare se adună în coloana **Faptic**, fără aplicarea inventarului.
