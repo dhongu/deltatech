@@ -4,7 +4,7 @@
 {
     "name": "Sale Report Additional Info",
     "summary": "Customer email in the sales analysis report",
-    "version": "19.0.0.0.3",
+    "version": "19.0.0.0.4",
     "author": "Terrabit, Voicu Stefa",
     "website": "https://www.terrabit.ro",
     "depends": ["sale"],
@@ -12,6 +12,6 @@
     "data": [],
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
-    "development_status": "Production/Stable",
+    "development_status": "Beta",
     "maintainers": ["dhongu", "VoicuStefan2001"],
 }

@@ -1,3 +1,7 @@
+## 19.0.0.0.4 (2026-12-03)
+
+- Development status lowered from Production/Stable to Beta (young module on 19.0); file headers name the real author; the internal review note removed from `readme/` (kept in git history) (#4091).
+
 ## 19.0.0.0.3 (2026-11-30)
 
 - Security: the Partner Email field of the sales analysis is now restricted to the Sales / Administrator group (sales managers); other users can no longer read, filter or group by customer emails. Added tests, including a negative access test.
