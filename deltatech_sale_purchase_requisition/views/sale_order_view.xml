@@ -18,8 +18,8 @@
                         type="object"
                         class="oe_stat_button"
                         icon="fa-shopping-basket"
-                        invisible = "not rfq_count" >
-
+                        groups="purchase.group_purchase_user"
+                        invisible="not rfq_count">
                     <field name="rfq_count" widget="statinfo" string="RFQs"/>
                 </button>
             </xpath>
