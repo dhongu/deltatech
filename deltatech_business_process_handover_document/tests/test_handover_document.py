@@ -163,6 +163,44 @@ class TestHandoverDocument(TransactionCase):
         self.project.handover_stage_id = first
         self.assertEqual(self.project.handover_development_ids, dev_first)
 
+    def _project_with_annexes(self, name):
+        """Project with one process (Annex 1) and one development in production (Custom Developments)."""
+        project = self.env["business.project"].create({"name": name, "customer_id": self.partner.id})
+        self.env["business.process"].create(
+            {"name": f"Process {name}", "project_id": project.id, "area_id": self.area.id}
+        )
+        dev_type = self.env["business.development.type"].create({"name": f"Type {name}"})
+        self.env["business.development"].create(
+            {
+                "name": f"Development {name}",
+                "code": f"DEV-{name}",
+                "type_id": dev_type.id,
+                "project_id": project.id,
+                "area_id": self.area.id,
+                "state": "production",
+            }
+        )
+        return project
+
+    def test_batch_report_annexes_per_project(self):
+        """HANDOVER-001: printing several projects renders the annexes of each one, not only of the last."""
+        project_a = self._project_with_annexes("Alpha")
+        project_b = self._project_with_annexes("Beta")
+        empty_project = self.env["business.project"].create({"name": "Empty", "customer_id": self.partner.id})
+        report = "deltatech_business_process_handover_document.report_bp_document"
+        for projects in (project_a | project_b | empty_project, empty_project | project_b | project_a):
+            html = self.env["ir.actions.report"]._render_qweb_html(report, projects.ids)[0].decode()
+            for name in ("Alpha", "Beta"):
+                self.assertTrue(f"Process {name}" in html, f"Annex 1 of project {name} is missing")
+                self.assertTrue(f"Development {name}" in html, f"Custom Developments of project {name} are missing")
+            self.assertEqual(html.count("Handover Report for the Odoo System"), 3)
+            self.assertEqual(html.count("Annex 1.</h6>"), 3)
+            self.assertEqual(html.count("Custom Developments</h6>"), 3)
+
+        html = self.env["ir.actions.report"]._render_qweb_html(report, project_a.ids)[0].decode()
+        self.assertTrue("Process Alpha" in html, "Annex 1 of project Alpha is missing")
+        self.assertFalse("Process Beta" in html, "Annex 1 of another project is printed")
+
     def test_report_action_available(self):
         # Ensure the report action defined by this module exists and can be retrieved
         action = self.env.ref("deltatech_business_process_handover_document.action_report_verbal_process")
