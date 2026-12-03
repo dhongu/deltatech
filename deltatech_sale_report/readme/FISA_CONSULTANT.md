@@ -79,7 +79,7 @@ comandă de vânzare confirmată pe numele lui și doi utilizatori: manager și 
 2. **Verificați** că analiza se deschide și pentru utilizatorul agent de vânzări, cu aceleași cifre
    ca înainte de instalarea modulului. Meniul **Raportare** este vizibil doar managerului de vânzări;
    agentul ajunge la aceeași analiză deschizând adresa `/odoo/action-sale.action_order_report_all`
-   în browser (sau butonul inteligent **Vândute** din fișa unui produs), nu prin meniu.
+   în browser (sau butonul inteligent **Vândut** din fișa unui produs, care deschide analiza filtrată pe acel produs), nu prin meniu.
 
 ![Analiza vânzărilor în vizualizarea pivot, pentru managerul de vânzări: filtrele Comenzi de vânzare și Ultimele 365 de zile, cantitățile comandate pe luni și pe stări; nicio coloană E-mail partener](../static/description/01_analiza_vanzari.png)
 
@@ -109,7 +109,7 @@ Cu utilizatorul agent de vânzări (fără rolul **Administrator**), deschideți
    către câmp (de exemplu dintr-un raport personalizat sau prin API) este refuzată cu eroare de
    acces.
 
-![Agent de vânzări: lista „Grup personalizat” nu conține E-mail partener](../static/description/03_agent_fara_email.png)
+![Agent de vânzări: meniul barei de căutare deschis, cu lista Grup personalizat desfășurată alfabetic; între Echipa de vânzări și Entitate Client nu apare E-mail partener](../static/description/03_agent_fara_email.png)
 
 ### Note de monografie și raportare
 
