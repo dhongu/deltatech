@@ -8,7 +8,8 @@
 ## 20.0.1.1.1 (2026-12-03)
 
 - Fix: pages whose visibility is restricted (logged-in users, a group or a password) are no longer listed
-  in the public `/llms.txt`, nor used for its default summary.
+  in the public `/llms.txt`, nor used for its default summary (on 20.0 only `public` pages are kept,
+  as `visibility` is required there).
 
 ## 20.0.1.1.0 (2026-11-14)
 

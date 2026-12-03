@@ -72,7 +72,7 @@ class Website(models.Model):
 
     def _get_llms_txt_default_summary(self):
         homepage = self.with_context(website_id=self.id)._get_website_pages(
-            domain=[("url", "=", "/"), ("visibility", "in", [False, ""])], limit=1
+            domain=[("url", "=", "/"), ("visibility", "=", "public")], limit=1
         )
         return self._get_llms_txt_page_description(homepage)
 
@@ -107,7 +107,7 @@ class Website(models.Model):
                 ("is_published", "=", True),
                 ("website_indexed", "=", True),
                 # pages restricted to logged-in users, a group or a password must not be listed publicly
-                ("visibility", "in", [False, ""]),
+                ("visibility", "=", "public"),
             ],
             order="url",
             limit=LLMS_TXT_LINK_LIMIT,

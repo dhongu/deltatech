@@ -58,7 +58,7 @@ class TestLlmsTxt(HttpCase):
                 self.page.visibility_password_display = "secret"
             content = self.website._get_llms_txt()
             self.assertNotIn("/llms-delivery", content, visibility)
-        self.page.visibility = False
+        self.page.visibility = "public"
         self.assertIn("/llms-delivery", self.website._get_llms_txt())
 
     def test_description_from_template(self):

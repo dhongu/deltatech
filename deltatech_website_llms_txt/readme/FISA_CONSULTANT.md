@@ -170,7 +170,7 @@ indexate.
 |-----------------|-----------------|-----------|
 | `/llms.txt` răspunde cu 404 | setarea **llms.txt** este debifată pe acest website | bifați setarea și salvați |
 | Paginile apar fără descriere | paginile nu au meta description, nici în dialogul SEO, nici în șablon | completați descrierea din dialogul SEO al paginii |
-| Paginile temei apar fără descriere, deși au descriere pe site | versiune veche a modulului, care citea doar dialogul SEO | actualizați modulul la 19.0.1.1.0 sau mai nou |
+| Paginile temei apar fără descriere, deși au descriere pe site | versiune veche a modulului, care citea doar dialogul SEO | actualizați modulul la 20.0.1.1.0 sau mai nou |
 | O pagină lipsește din listă | pagina este nepublicată, scoasă din indexare sau are vizibilitate restricționată (**Logat**, **Grup restricționat**, **Parolă**) | publicați pagina, activați **Indexed** sau setați **Vizibilitate** pe public, în **Site → Această pagină → Proprietăți** (ori în lista **Site → Conținut → Pagini**) |
 | Adresele din fișier încep cu altă adresă decât domeniul public | domeniul website-ului nu este completat | completați **Domeniu** în **Pagină web → Configurare → Setări** |
 | Fișierul nu se schimbă după modificarea textelor | este completat **llms.txt personalizat**, care înlocuiește fișierul generat | goliți **llms.txt personalizat** |
