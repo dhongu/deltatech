@@ -1,3 +1,7 @@
+## 19.0.0.0.5 (2026-12-03)
+
+- Consultant sheet: screenshots of the sales analysis, the grouping by Partner Email and the salesman's view without the field (RO in `static/description/`, EN in `static/description/en/`); added `readme/USAGE.md`; UI labels and the salesman's access path corrected (#4091).
+
 ## 19.0.0.0.4 (2026-12-03)
 
 - Development status lowered from Production/Stable to Beta (young module on 19.0); file headers name the real author; the internal review note removed from `readme/` (kept in git history) (#4091).

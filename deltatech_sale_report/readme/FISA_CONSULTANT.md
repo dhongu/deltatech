@@ -51,13 +51,13 @@ grupul standard **Vânzări: Administrator** (`sales_team.group_sale_manager`).
 Modulul **nu generează note contabile** și nu folosește conturi din planul de conturi. Datele de
 care depinde:
 
-- comenzile de vânzare confirmate (afișate în analiză cu starea lor, ca în Odoo standard);
+- comenzile de vânzare (implicit analiza are filtrul *Comenzi de vânzare*; ofertele apar dacă scoateți filtrul), cu starea lor, ca în Odoo standard;
 - **E-mail** din fișa de contact a clientului comenzii. Câmpul nu se copiază pe comandă: raportul
   citește valoarea **curentă** din fișa clientului, deci o adresă modificată apare și pe comenzile
   mai vechi.
 
 Date minime pentru demo: un client cu e-mail completat (de exemplu `client@example.com`), o
-comandă de vânzare confirmată pe numele lui și două utilizatoare: manager și agent de vânzări.
+comandă de vânzare confirmată pe numele lui și doi utilizatori: manager și agent de vânzări.
 
 ## 5. Configurare inițială
 
@@ -72,26 +72,33 @@ comandă de vânzare confirmată pe numele lui și două utilizatoare: manager �
 
 **Meniu:** *Vânzări → Raportare → Vânzări* (analiza vânzărilor).
 
-1. **Găsiți pe ecran** analiza (vizualizarea implicită, pivot sau grafic) cu comenzile de vânzare.
+1. **Găsiți pe ecran** analiza cu comenzile de vânzare. Se deschide în vizualizarea **Grafic**;
+   comutați pe **Pivot** (iconița tabel din dreapta sus), ca în capturi.
    Modulul nu adaugă coloane, filtre sau meniuri proprii: **E-mail partener** nu apare singur pe
    ecran.
 2. **Verificați** că analiza se deschide și pentru utilizatorul agent de vânzări, cu aceleași cifre
-   ca înainte de instalarea modulului.
+   ca înainte de instalarea modulului. Meniul **Raportare** este vizibil doar managerului de vânzări;
+   agentul ajunge la aceeași analiză deschizând adresa `/odoo/action-sale.action_order_report_all`
+   în browser (sau butonul inteligent **Vândute** din fișa unui produs), nu prin meniu.
+
+![Analiza vânzărilor în vizualizarea pivot, pentru managerul de vânzări: filtrele Comenzi de vânzare și Ultimele 365 de zile, cantitățile comandate pe luni și pe stări; nicio coloană E-mail partener](../static/description/01_analiza_vanzari.png)
 
 ### Pasul 2 — Grupați după e-mailul clientului (manager de vânzări)
 
-**Meniu:** *Vânzări → Raportare → Vânzări*, bara **Caută**.
+**Meniu:** *Vânzări → Raportare → Vânzări*, săgeata din dreapta barei de căutare.
 
-1. Deschideți meniul **Caută** al analizei și alegeți **Adăugați grupare personalizată**, apoi
-   câmpul **E-mail partener**. În vizualizarea pivot, același câmp se alege din antetul rândurilor
-   sau al coloanelor, la **Grupare personalizată**.
+1. Deschideți meniul barei de căutare (săgeata din dreapta ei) și, sub **Grupează după**, alegeți
+   din lista **Grup personalizat** câmpul **E-mail partener**. În vizualizarea pivot, același câmp se alege din antetul rândurilor
+   sau al coloanelor, la **Grup personalizat**.
 2. **Verificați** că rândurile sunt grupate pe adresele de e-mail ale clienților, cu totalurile
    pe fiecare adresă.
-3. Pentru filtrare, alegeți **Adăugați un filtru personalizat**, câmpul **E-mail partener** și o
+3. Pentru filtrare, alegeți **Filtre → Filtru personalizat...**, câmpul **E-mail partener** și o
    condiție (de exemplu *conține* `example`).
 
 Câmpul **E-mail partener** este disponibil numai utilizatorilor cu rolul **Vânzări: Administrator**;
 lista câmpurilor din grupare și filtru a agentului de vânzări nu îl conține.
+
+![Analiza vânzărilor în pivot, grupată pe rânduri după E-mail partener (eticheta verde din bara de căutare): câte un rând pentru fiecare adresă de client, cu cantitatea comandată pe Vânzări și Pre-vânzări și totalul general 160,00](../static/description/02_grupare_email.png)
 
 ### Pasul 3 — Verificați restricția pentru agentul de vânzări
 
@@ -101,6 +108,8 @@ Cu utilizatorul agent de vânzări (fără rolul **Administrator**), deschideți
 2. **E-mail partener** nu este disponibil la gruparea sau filtrul personalizat. O cerere explicită
    către câmp (de exemplu dintr-un raport personalizat sau prin API) este refuzată cu eroare de
    acces.
+
+![Agent de vânzări: lista „Grup personalizat” nu conține E-mail partener](../static/description/03_agent_fara_email.png)
 
 ### Note de monografie și raportare
 
@@ -124,7 +133,8 @@ etc.) nu se schimbă.
 ## 8. Verificări pentru consultant
 
 - [ ] Analiza vânzărilor (*Vânzări → Raportare → Vânzări*) se deschide pentru manager și pentru
-      agent, cu aceleași cifre ca înainte de instalare.
+      agent (acesta din urmă fără meniu, prin adresa acțiunii); cifrele agentului coincid cu ale
+      managerului filtrate pe *Agent de vânzări* = agentul.
 - [ ] Managerul (rol **Administrator**) poate grupa analiza după **E-mail partener** și poate
       filtra după el.
 - [ ] Valoarea afișată este e-mailul curent din fișa clientului: după modificarea e-mailului pe
@@ -140,16 +150,19 @@ etc.) nu se schimbă.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Eroare de acces la câmpul **E-mail partener** (AccessError) | Utilizatorul nu are rolul **Vânzări: Administrator** și încearcă să citească, să filtreze sau să grupeze după câmp | Dacă are nevoie de e-mailuri, acordați-i rolul **Administrator** în Vânzări; altfel folosiți alt câmp de grupare (client, comercial) |
+| Eroare de acces la câmpul **E-mail partener** (eroare de acces) | Utilizatorul nu are rolul **Vânzări: Administrator** și încearcă să citească, să filtreze sau să grupeze după câmp | Dacă are nevoie de e-mailuri, acordați-i rolul **Administrator** în Vânzări; altfel folosiți alt câmp de grupare (client, comercial) |
 | **E-mail partener** gol pe un rând | Clientul comenzii nu are e-mail completat în fișa de contact | Completați **E-mail** pe fișa clientului |
-| **E-mail partener** nu apare în ecran | Modulul nu adaugă coloană sau filtru: câmpul se alege manual | Alegeți-l la **Adăugați grupare personalizată** / **Adăugați un filtru personalizat** (rol **Administrator**) |
+| **E-mail partener** nu apare în ecran | Modulul nu adaugă coloană sau filtru: câmpul se alege manual | Alegeți-l la **Grup personalizat** / **Filtru personalizat...** (rol **Administrator**) |
 
 ## 10. Capturi de ecran
 
-Modulul nu are capturi în fișă: nu adaugă ecrane noi (nici meniuri, nici vizualizări), iar singura
-schimbare vizibilă este un câmp în lista de câmpuri a grupării și a filtrului personalizat din
-analiza standard. Capturile analizei standard se regăsesc în documentația Odoo pentru
-aplicația Vânzări.
+Capturile sunt făcute pe „RO Company", cu interfața în română, în `static/description/`:
+
+| Fișier | Ce arată | Pasul |
+|---|---|---|
+| `01_analiza_vanzari.png` | Analiza vânzărilor (pivot), fără coloana **E-mail partener** | 1 |
+| `02_grupare_email.png` | Analiza grupată după **E-mail partener** (manager de vânzări) | 2 |
+| `03_agent_fara_email.png` | Lista **Grup personalizat** a agentului de vânzări, fără **E-mail partener** | 3 |
 
 ## 11. Observații pentru manual
 

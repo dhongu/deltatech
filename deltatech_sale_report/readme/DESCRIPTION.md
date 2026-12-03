@@ -1,4 +1,4 @@
-Salespeople who analyze sales by customer sometimes need the customer's email address next to the figures. This module adds it to the sales analysis report as a *Partner Email* field.
+Sales managers who analyze sales by customer sometimes need the customer's email address next to the figures. This module adds it to the sales analysis report as a *Partner Email* field.
 
 - **New report field**: *Partner Email* is added to the model behind the sales analysis (`sale.report`) as a text field, read in the same query as the other report columns.
 - **Current value**: The field shows the email stored on the customer of the order. Nothing is copied onto the order, so a changed email also appears on past orders.
