@@ -1,3 +1,8 @@
+## 19.0.1.0.2 (2026-12-03)
+
+- [DOC] Consultant sheet (`FISA_CONSULTANT.md`) with screenshots and the demo animation; usage guide with images;
+  the warehouse option in the configuration guide uses the label of Odoo 19 (*Deliver (1 step)*).
+
 ## 19.0.1.0.1 (2026-12-03)
 
 - [FIX] The delivery is also generated when the invoice is validated through the native batch validation or its confirmation wizard (they call `_post` directly, bypassing `action_post`). A future dated invoice that is only scheduled is not delivered until it is really posted (#3538).
