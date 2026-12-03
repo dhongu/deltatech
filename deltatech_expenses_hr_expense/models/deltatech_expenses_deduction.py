@@ -24,6 +24,26 @@ class DeltatechExpensesDeduction(models.Model):
             ]
         )
 
+    def _hr_expense_amount(self, expense):
+        """Suma cheltuielii hr.expense în moneda decontului (TVA inclus).
+
+        `total_amount` e în moneda companiei, `total_amount_currency` în moneda cheltuielii; linia
+        de decont e în moneda decontului. Moneda decontului == moneda cheltuielii: suma în valută,
+        fără conversie; == moneda companiei: `total_amount` (cursul cheltuielii); altfel conversie
+        din moneda cheltuielii la cursul zilei cheltuielii."""
+        self.ensure_one()
+        currency = self.currency_id or self.company_id.currency_id
+        if currency == expense.currency_id:
+            return expense.total_amount_currency
+        if currency == self.company_id.currency_id:
+            return expense.total_amount
+        return expense.currency_id._convert(
+            expense.total_amount_currency,
+            currency,
+            self.company_id,
+            expense.date or fields.Date.context_today(self),
+        )
+
     def _import_hr_expenses(self, expenses):
         """Creează linii de decont din cheltuielile hr.expense date și le leagă de decont
         (setând expenses_deduction_id), astfel încât contabilizarea să se facă doar aici.
@@ -51,9 +71,9 @@ class DeltatechExpensesDeduction(models.Model):
             raise UserError(
                 self.env._(
                     "Următoarele cheltuieli nu pot fi preluate în acest decont (angajat/companie diferite, "
-                    "stare neeligibilă sau deja contabilizate): %s"
+                    "stare neeligibilă sau deja contabilizate): %s",
+                    ", ".join(invalid.mapped("name")),
                 )
-                % ", ".join(invalid.mapped("name"))
             )
         for expense in expenses:
             # Suma liniei de decont e mereu brută (TVA inclus), indiferent de flag-ul price_include
@@ -64,13 +84,12 @@ class DeltatechExpensesDeduction(models.Model):
                     "hr_expense_id": expense.id,
                     "name": expense.name,
                     "date": expense.date,
-                    "amount": expense.total_amount,
+                    "amount": self._hr_expense_amount(expense),
                     "tax_ids": [(6, 0, expense.tax_ids.ids)],
                     "partner_id": expense.vendor_id.id,
                     "expense_account_id": expense.account_id.id,
                     "analytic_distribution": expense.analytic_distribution,
                     "type": "expenses",
-                    "currency_id": expense.currency_id.id,
                 }
             )
         if expenses:

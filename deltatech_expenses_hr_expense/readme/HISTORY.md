@@ -1,3 +1,11 @@
+## 19.0.1.1.3 (2026-11-30)
+
+- Fix: importing an HR expense into a foreign-currency deduction no longer reads the amount in
+  company currency as if it were in the deduction currency (100 EUR at 5 RON/EUR was imported as
+  500 EUR). The amount is now taken in the deduction currency: the expense foreign amount when the
+  currencies match, the company-currency amount for a deduction in company currency, otherwise
+  converted at the expense date rate.
+
 ## 19.0.1.1.2 (2026-10-09)
 
 - Apps Store banner (banner.json).

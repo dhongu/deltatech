@@ -295,3 +295,44 @@ class TestExpensesHrBridge(TestExpenses):
         with self.assertRaises(UserError):
             deduction._import_hr_expenses(expense)
         self.assertFalse(expense.expenses_deduction_id)
+
+    def _hr_expense_in(self, currency, amount_currency, total_amount):
+        product = self.env["product.product"].create(
+            {"name": "Cheltuiala HR val", "can_be_expensed": True, "type": "consu"}
+        )
+        expense = self.env["hr.expense"].create(
+            {
+                "name": "Cheltuiala valuta",
+                "employee_id": self.employee.id,
+                "product_id": product.id,
+                "currency_id": currency.id,
+                "total_amount_currency": amount_currency,
+                "account_id": self.acc_exp.id,
+            }
+        )
+        expense.approval_state = "approved"
+        # curs sintetic: total_amount (moneda companiei) fixat explicit
+        expense.total_amount = total_amount
+        return expense
+
+    def test_import_hr_expense_foreign_currency_deduction(self):
+        """100 EUR (500 lei) importat într-un decont EUR dă linie de 100 EUR, nu 500."""
+        foreign = self._foreign_currency(self.company)
+        journal = self._foreign_cash_journal(foreign)
+        deduction = self._new_deduction(0.0, journal_id=journal.id)
+        self.assertEqual(deduction.currency_id, foreign)
+        expense = self._hr_expense_in(foreign, 100.0, 500.0)
+        self.assertAlmostEqual(expense.total_amount, 500.0, places=2)
+        deduction._import_hr_expenses(expense)
+        line = deduction.expenses_line_ids
+        self.assertEqual(line.currency_id, foreign)
+        self.assertAlmostEqual(line.amount, 100.0, places=2)
+
+    def test_import_hr_expense_company_currency_deduction(self):
+        """Cheltuiala în valută într-un decont în moneda companiei: suma în lei a cheltuielii."""
+        foreign = self._foreign_currency(self.company)
+        deduction = self._new_deduction(0.0)
+        self.assertEqual(deduction.currency_id, self.company.currency_id)
+        expense = self._hr_expense_in(foreign, 100.0, 500.0)
+        deduction._import_hr_expenses(expense)
+        self.assertAlmostEqual(deduction.expenses_line_ids.amount, 500.0, places=2)
