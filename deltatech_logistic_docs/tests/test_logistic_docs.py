@@ -411,3 +411,32 @@ class TestPurchaseOrderAttachments(TransactionCase):
         self.assertIsInstance(action, dict)
         self.assertEqual(action.get("res_model"), "ir.attachment")
         self.assertIn("domain", action)
+
+    def test_receipt_includes_vendor_bill_main_attachment(self):
+        """LOGDOCS-001: on a receipt, Documents shows the main attachment of the purchase order's bills."""
+        product = self.Product.create({"name": "Produs recepție", "type": "consu"})
+        po = self.PurchaseOrder.create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [(0, 0, {"product_id": product.id, "product_qty": 1.0, "price_unit": 10.0})],
+            }
+        )
+        po.button_confirm()
+        picking_in = po.picking_ids
+        self.assertEqual(picking_in.purchase_id, po)
+        bill = self.AccountMove.create(
+            {
+                "move_type": "in_invoice",
+                "partner_id": self.partner.id,
+                "invoice_line_ids": [
+                    (0, 0, {"product_id": product.id, "quantity": 1.0, "purchase_line_id": po.order_line.id})
+                ],
+            }
+        )
+        # the scan of the bill, filed on another record and set as the bill's main attachment
+        scan = self.Attachment.create(
+            {"name": "scan_factura.pdf", "raw": b"1", "res_model": "res.partner", "res_id": self.partner.id}
+        )
+        bill.message_main_attachment_id = scan
+        self.assertIn(bill, po.invoice_ids)
+        self.assertIn(scan, self.Attachment.search(picking_in.get_attachment_domain()))
