@@ -1,5 +1,10 @@
 # History
 
+## 19.0.1.1.1 (2026-12-03)
+
+- Fix: pages whose visibility is restricted (logged-in users, a group or a password) are no longer listed
+  in the public `/llms.txt`, nor used for its default summary.
+
 ## 19.0.1.1.0 (2026-11-02)
 
 - The pages without a meta description in their SEO settings take the one set in their
