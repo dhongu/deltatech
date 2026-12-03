@@ -2,7 +2,7 @@
 
 - Fix: the location analytic lines are created in the company of the stock move, not in
   the current company of the user, so a transfer of company B validated while company A is
-  the active one no longer produces lines in the wrong company or currency. Refs #3589.
+  the active one no longer produces lines in the wrong company or currency. The amount also uses the product cost (`standard_price`) of the move company. Refs #3589.
 
 ## 19.0.1.0.5 (2026-10-23)
 
