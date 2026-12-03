@@ -34,8 +34,10 @@ class StockMove(models.Model):
         # Liniile analitice sunt o consecință a validării: și un utilizator de stoc
         # fără drepturi pe contabilitatea analitică trebuie să poată valida transferul.
         for move in self.sudo():
-            # liniile se creează în compania mutării, nu în compania curentă a utilizatorului
-            AnalyticLine = self.env["account.analytic.line"].sudo().with_company(move.company_id)
+            # totul se citește și se creează în compania mutării, nu în compania curentă a utilizatorului
+            # (inclusiv `standard_price`, câmp dependent de companie)
+            move = move.with_company(move.company_id)
+            AnalyticLine = move.env["account.analytic.line"]
             # Idempotent: o mișcare are cel mult o pereche sursă/destinație.
             if move.location_analytic_line_ids or not move.can_create_analytics():
                 continue
