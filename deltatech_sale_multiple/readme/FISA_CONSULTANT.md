@@ -57,7 +57,8 @@ Modulul nu folosește conturi contabile. Datele minime pentru demo:
 
 Valorile completate chiar la crearea produsului sunt păstrate: după salvare, ele se regăsesc pe produs
 și pe varianta lui (la un produs nou, ele nu mai revin la 1 și 0). Dacă produsul este creat direct cu
-mai multe variante, valorile se completează pe fiecare variantă.
+mai multe variante, valorile date la creare nu ajung pe variante: se setează apoi pe fiecare variantă
+(pașii de mai jos).
 
 Dacă produsul are mai multe variante, grupul nu apare pe fișa produsului; regulile se setează pe
 fiecare variantă: fișa produsului → butonul **Variante** → deschideți varianta → grupul **Cantitate**
