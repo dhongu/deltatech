@@ -91,7 +91,7 @@ class TestInvoiceReceiptScreenshots(ScreenshotCase or object):
         cls.paper = product("Hârtie copiator A4", "HC-A4", 22.0)
         cls.toner = product("Toner imprimantă", "TN-100", 180.0)
         cls.vendor = env["res.partner"].create(
-            {"name": "Papetărie Distribuție SRL", "is_company": True, "city": "Cluj-Napoca", "lang": "ro_RO"}
+            {"name": "Papetărie Distribuție SRL", "city": "Cluj-Napoca", "lang": "ro_RO"}
         )
         today = fields.Date.context_today(env["res.partner"])
 
