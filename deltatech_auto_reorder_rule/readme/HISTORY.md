@@ -11,6 +11,8 @@
   and an auto-rule route of that company (or without company).
 - **Fix (#3830): the Rules Wizard skips non-stocked variants**, like *Create rule* does since 20.0.0.1.11; a kit bill
   of materials is no longer refused because the wizard added a reordering rule on the product.
+- Consultant sheet and usage guide describe the per-warehouse rules and the wizard (company of the location,
+  non-stocked variants skipped).
 
 ## 20.0.0.1.11 (2026-10-27)
 

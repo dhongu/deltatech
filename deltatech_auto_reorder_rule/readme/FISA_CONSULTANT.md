@@ -74,7 +74,8 @@ stocabil) și salvați.
 Ce se întâmplă: pentru fiecare depozit cu **Generate Reorder Rules**, al companiei produsului (sau al
 companiei active, la produsele comune mai multor companii), se creează o regulă pe locația de stoc a
 depozitului, cu **Min** 0, **Max** 0, declanșare **Manual** și ruta marcată **Use This for Auto Rules**.
-Dacă produsul are deja o regulă în compania respectivă, nu se mai creează alta.
+Fiecare depozit se verifică separat: dacă produsul are deja o regulă pe locația de stoc a unui depozit
+(activă sau arhivată), acolo nu se mai creează alta, dar depozitele fără regulă o primesc.
 
 Dacă produsul **nu** are bifat **Track Inventory**, nu se creează nicio regulă.
 
@@ -84,8 +85,9 @@ Dacă produsul **nu** are bifat **Track Inventory**, nu se creează nicio regul�
 rule**. Acțiunea este disponibilă și din formularul produsului (meniul **Actions**).
 
 Ce se întâmplă: aceeași regulă ca la pasul 1 se creează pentru fiecare variantă stocabilă a produselor
-selectate care nu are încă regulă. Produsele nestocate și cele care au deja regulă sunt sărite fără
-mesaj.
+selectate, în fiecare depozit activat în care varianta nu are încă regulă. Așa se completează și
+regulile unui depozit activat mai târziu; regulile existente rămân neschimbate și nu apar dubluri.
+Produsele nestocate sunt sărite fără mesaj.
 
 ### Pasul 3 — Reguli cu cantități proprii (asistent)
 
@@ -97,10 +99,12 @@ Deschideți formularul unui produs (**Inventory → Products → Products**, apo
 - **Trigger** — *Automatic* (planificatorul generează singur comenzile) sau *Manual*;
 - **Stock Locations** — una sau mai multe locații pentru care se creează reguli.
 
-Apăsați **Create Rules**. Se creează câte o regulă pentru fiecare variantă a produsului și fiecare
-locație aleasă, cu ruta marcată pentru regulile automate. Spre deosebire de pașii 1–2, asistentul nu
-verifică dacă există deja o regulă și nu filtrează variantele nestocate: folosiți-l doar pe produse
-stocabile și pe locații fără regulă, ca să nu apară reguli duble.
+Apăsați **Create Rules**. Se creează câte o regulă pentru fiecare variantă stocabilă a produsului și
+fiecare locație aleasă; variantele nestocate sunt sărite, ca la pașii 1–2. Fiecare regulă primește
+compania locației (la locațiile fără companie, compania activă) și ruta marcată **Use This for Auto
+Rules** a acelei companii sau o rută fără companie. Puteți alege deci și locații ale altor companii
+permise. Spre deosebire de pașii 1–2, asistentul nu verifică dacă există deja o regulă: alegeți locații
+fără regulă, ca să nu apară reguli duble.
 
 ### Pasul 4 — Verificarea regulilor create
 
@@ -140,10 +144,14 @@ crearea regulilor pentru produsele existente (acțiunea **Create rule**) și pen
   Rules**.
 - [ ] Într-un mediu cu mai multe companii, un produs creat în compania activă primește regula pe
   depozitul acelei companii.
-- [ ] **Actions → Create rule** pe o listă de produse creează reguli doar pentru cele stocabile fără
-  regulă; rularea a doua oară nu dublează regulile.
-- [ ] **Open Rules Wizard** creează câte o regulă pe variantă și locație, cu cantitățile și declanșarea
-  alese.
+- [ ] **Actions → Create rule** pe o listă de produse creează reguli doar pentru cele stocabile, în
+  depozitele în care nu au regulă; rularea a doua oară nu dublează regulile.
+- [ ] Un produs care are regulă doar într-un depozit primește, la **Create rule**, regulile lipsă din
+  celelalte depozite activate; regula existentă rămâne neschimbată.
+- [ ] **Open Rules Wizard** creează câte o regulă pe variantă stocabilă și locație, cu cantitățile și
+  declanșarea alese; pe un produs fără **Track Inventory** nu creează nicio regulă.
+- [ ] Cu locații din două companii permise, asistentul pune pe fiecare regulă compania locației și ruta
+  pentru regulile automate a acelei companii.
 - [ ] Cu parametrul `deltatech_auto_reorder_rule.dont_auto_create_rule` = `True`, produsul nou nu mai
   primește regulă, dar **Create rule** funcționează.
 
@@ -151,9 +159,8 @@ crearea regulilor pentru produsele existente (acțiunea **Create rule**) și pen
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| `You can not create a kit-type bill of materials for products that have at least one reordering rule.` | Produsul are o regulă (creată înainte de versiunea 20.0.0.1.11 sau din asistent) | Ștergeți regula din **Replenishment** sau debifați **Track Inventory** înainte de a crea regula |
+| `You can not create a kit-type bill of materials for products that have at least one reordering rule.` | Produsul are o regulă creată înainte de versiunea 20.0.0.1.11 (din **Create rule**) sau 20.0.0.1.12 (din asistent), ori adăugată de mână | Ștergeți regula din **Replenishment** sau debifați **Track Inventory** înainte de a crea regula |
 | `The minimum quantity must be less than or equal to the maximum quantity.` | În asistent, **Minimum Quantity** e mai mare decât **Maximum Quantity** | Corectați cantitățile |
-| Eroare de companie la salvarea regulii | Locația aleasă în asistent aparține altei companii decât cea activă | Alegeți locații ale companiei active |
 | Produsul nou nu are regulă | Depozitul nu are **Generate Reorder Rules**, produsul nu e stocabil sau parametrul de sistem oprește crearea | Verificați depozitul, bifa **Track Inventory** și parametrul |
 
 ## 10. Capturi de ecran

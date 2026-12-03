@@ -7,7 +7,7 @@ After the module is installed and configured (see CONFIGURE), every new storable
 1. Go to **Inventory > Products > Products** (or **Sales > Products > Products**).
 2. Select one or more products in the list view.
 3. Open the **Action** menu and click **Create rule**.
-4. The system creates a reorder rule for each selected product that does not already have one, using the configured warehouse(s) and route.
+4. The system creates a reorder rule for each storable variant of the selected products in every enabled warehouse where it has no rule yet (active or archived), using the configured route. Existing rules are kept, so a warehouse enabled later gets its rules and nothing is duplicated.
 
 ## Creating rules with custom quantities (wizard)
 
@@ -18,7 +18,7 @@ After the module is installed and configured (see CONFIGURE), every new storable
    - **Maximum Quantity** — the quantity to replenish up to.
    - **Trigger** — choose *Automatic* (scheduler-driven) or *Manual*.
    - **Stock Locations** — select one or more internal locations for which to create rules.
-4. Click **Create Rules**. A separate `stock.warehouse.orderpoint` record is created for each product variant and each selected location.
+4. Click **Create Rules**. A separate `stock.warehouse.orderpoint` record is created for each storable product variant and each selected location; non-stocked variants are skipped. Each rule gets the company of its location and the auto-rule route of that company (or a route without company).
 
 ## Reviewing created rules
 
