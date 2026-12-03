@@ -13,16 +13,17 @@ line of the order.
 **Import into an order with lines**: when the order already has lines, each row updates the existing
 line with the same product (quantity, price and the other imported columns). The product is
 recognized by the internal reference between square brackets (`[CODE] Name`, as in the export) or,
-failing that, by its exact name. Rows with a product that is not found or is not on the order are
-skipped.
+failing that, by its exact name. If the order has the same product on two lines, the first one is
+updated. Rows with a product that is not found or is not on the order cannot be loaded and are
+reported as warnings on the import screen.
 
 **Price formula hook**: the `use_specific_price_formula` method is called on the imported unit
 prices of a new order, so a customer-specific module can apply its own price rule.
 
 ## Limitations
 
-- When the order already has lines, a row for a new product is skipped without a message; it cannot
-  add a line.
-- If the order has two lines with the same product, the import of that product fails.
-- Without the **Order lines** button, the order is read from the **Order Reference** column only
-  when it holds the database id of the order, not its number.
+- When the order already has lines, a row for a new product cannot add a line: it is skipped and
+  reported as a warning.
+- If the file has the same product on several rows, they all update the same line and the last row wins.
+- Without the **Order lines** button, the order is read from the first row of the **Order Reference**
+  column, which can hold the order number or its database id.

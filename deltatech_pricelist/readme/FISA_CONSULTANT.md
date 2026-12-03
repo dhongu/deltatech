@@ -64,9 +64,10 @@ Eticheta nu are traducere în română: apare în engleză și în interfața ro
 
 ## 5. Configurare inițială
 
-1. Instalați modulul (depinde de **Vânzări**, `sale`). La instalare, **toate companiile primesc EUR**
-   ca **Price List Currency** — vezi avertismentul de mai jos. Și companiile create după instalare
-   primesc implicit EUR: verificați câmpul la fiecare companie nouă.
+1. Instalați modulul (depinde de **Vânzări**, `sale`). La instalare, fiecare companie primește
+   **moneda ei** ca **Price List Currency**, deci prețurile existente nu își schimbă moneda. La fel
+   și companiile create după instalare. Dacă alegeți altă monedă (de exemplu EUR), vezi avertismentul
+   de mai jos.
 2. Activați valuta în care țineți prețurile (*Facturare → Configurare → Contabilitate → Valute*,
    comutatorul **Activ** pe EUR) și opțiunea **Liste de prețuri** din *Vânzări → Configurare → Setări*,
    dacă folosiți liste de prețuri.
@@ -91,9 +92,12 @@ Currency**: moneda în care se citesc prețurile de vânzare ale produselor. Sal
 - Pentru prețuri în lei (comportamentul standard Odoo): aceeași monedă ca **Moneda**, adică **RON**.
 
 Setarea e pe companie: toate produsele companiei folosesc aceeași monedă. Produsele fără companie
-(comune mai multor companii) folosesc moneda listei de prețuri a companiei principale. Nu lăsați
-câmpul gol: pe o companie fără **Price List Currency**, produsele ei preiau moneda listei de prețuri a
-companiei principale, nu moneda companiei.
+(comune mai multor companii) folosesc moneda listei de prețuri a companiei principale. Dacă
+**Price List Currency** e gol pe o companie, produsele ei folosesc moneda companiei (apoi, pentru
+produsele fără companie, moneda companiei principale). Câmpul se completează automat la crearea
+companiei. **Atenție:** schimbarea ulterioară a monedei (de exemplu din RON în EUR) face ca prețurile
+existente să fie citite în noua monedă, fără conversie. Pe bazele unde modulul era deja instalat
+rămâne valoarea EUR scrisă la instalarea veche; verificați-o.
 
 ![Formularul companiei RO Company, tabul Informații generale: Moneda (1) este RON, iar Price List Currency (2), câmpul adăugat de modul, este EUR](../static/description/01_moneda_lista_preturi_companie.png)
 
@@ -175,7 +179,9 @@ cursul s-a schimbat.
 ## 8. Verificări pentru consultant
 
 - [ ] Câmpul **Price List Currency** apare pe formularul companiei, sub **Moneda**.
-- [ ] Cu **Price List Currency** = EUR, **Preț vânzare** al produsului se afișează cu €, iar **Cost**
+- [ ] O companie nouă are **Price List Currency** = moneda ei; după instalarea modulului, prețurile
+      existente rămân în moneda companiei (nu trec în EUR).
+- [ ] Cu **Price List Currency** = EUR, ales explicit, **Preț vânzare** al produsului se afișează cu €, iar **Cost**
       cu lei.
 - [ ] Valuta EUR are un curs la data documentelor (*Valute → EUR → Tarife*).
 - [ ] Pe o ofertă cu listă de prețuri în RON, **Preț unitar** = preț de vânzare × curs (120 € × 5 =
@@ -200,8 +206,8 @@ Modulul nu afișează mesaje de eroare proprii. Situațiile de mai jos se văd �
 
 | Ce vede operatorul | Cauză | Remediere |
 |---|---|---|
-| Prețurile produselor au simbolul € după instalare, deși au fost introduse în lei | La instalare (și la crearea unei companii noi), companiile primesc EUR ca **Price List Currency** | Setați **Price List Currency** = RON sau actualizați prețurile în euro |
-| Prețurile unei filiale apar în moneda companiei principale | **Price List Currency** e gol pe filială | Completați explicit câmpul pe filială |
+| Prețurile produselor au simbolul € deși au fost introduse în lei | **Price List Currency** a fost setat pe EUR (explicit, sau rămas din versiunea veche a modulului, care punea EUR la instalare) | Setați **Price List Currency** = RON sau actualizați prețurile în euro |
+| Prețurile unei filiale apar în altă monedă decât cea așteptată | **Price List Currency** e setat pe alt valută pe filială | Verificați câmpul pe filială; dacă e gol, produsele folosesc moneda filialei |
 | **Preț unitar** în lei este egal cu prețul în euro (120,00 în loc de 600,00) | Valuta EUR nu are niciun curs, deci conversia se face la cursul 1 | Introduceți cursul EUR (*Valute → EUR → Tarife*) sau porniți actualizarea automată |
 | Prețul unitar folosește un curs vechi | Cursul nu era actualizat la data ofertei sau oferta a fost creată înainte de cursul nou: conversia se face la cursul de la data ofertei (**Data ofertă**; după confirmare, **Data comenzii**) | Actualizați cursul; pentru o ofertă veche, faceți o ofertă nouă (alternativ, în modul dezvoltator, modificați **Data ofertă** și adăugați din nou liniile) |
 | O companie din grup are prețuri în altă monedă decât cea așteptată | Setarea e per companie; produsele fără companie folosesc setarea companiei principale | Verificați **Price List Currency** pe fiecare companie și compania produsului |
@@ -230,13 +236,15 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 
 ## 11. Observații pentru manual
 
-- Păstrați avertismentul de la instalare: prețurile existente nu se convertesc, iar implicit toate
-  companiile primesc EUR. E prima întrebare la o bază în producție.
+- Păstrați avertismentul de la instalare: prețurile existente nu se convertesc, iar implicit fiecare
+  companie primește moneda ei. Schimbarea ulterioară a monedei listei (ex. în EUR) nu convertește
+  prețurile existente. E prima întrebare la o bază în producție; pe bazele cu modulul instalat înainte
+  de 19.0.1.0.4 verificați dacă a rămas EUR scris la instalare.
 - Explicați diferența dintre **Moneda** (contabilitate, documente) și **Price List Currency** (doar
   prețul de vânzare de pe produs); costul rămâne în moneda companiei.
 - Precizați că oferta păstrează prețul calculat la adăugarea liniei, la cursul de la data ofertei (**Data ofertă**; după confirmare, **Data comenzii**):
   la o ofertă veche, prețul nu urmează singur cursul nou.
-- La grupuri cu mai multe companii, menționați că produsele comune folosesc moneda listei de prețuri a
+- La grupuri cu mai multe companii, menționați că produsele comune (fără companie) folosesc moneda listei de prețuri a
   companiei principale.
 
 ---

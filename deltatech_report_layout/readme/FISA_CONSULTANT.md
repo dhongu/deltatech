@@ -54,6 +54,9 @@ Nu se folosesc conturi contabile și nu se generează note contabile. Pentru dem
    Actualizare informații**.
 3. Dacă documentele trebuie să arate CUI-ul și numărul de la Registrul Comerțului, treceți-le în
    câmpul **Adresă** din fereastra de configurare a aspectului (pasul 1 de mai jos).
+4. Opțional, sigle pe echipe de vânzări: cu modulul `deltatech_team_logo` instalat, încărcați sigla
+   echipei în **Vânzări → Configurare → Echipe de vânzări**, câmpul **Sigla** din colțul dreapta-sus
+   al formularului (pasul 7 de mai jos).
 
 ## 6. Flux de utilizare
 
@@ -141,6 +144,15 @@ Capturile arată previzualizarea facturii exemplu din fereastra de configurare, 
 bază (sigla și culorile companiei), nu o factură reală; pe o factură reală, antetul și subsolul sunt
 aceleași, iar conținutul vine din raportul tipărit.
 
+### Pasul 7 — Sigla echipei de vânzări pe documentul tipărit (opțional)
+
+Cu modulul `deltatech_team_logo` instalat, deschideți **Vânzări → Configurare → Echipe de vânzări**,
+alegeți echipa și încărcați imaginea în câmpul **Sigla**. Creați o ofertă cu acea echipă în câmpul
+**Echipa de vânzări** (fila **Alte informații**) și tipăriți-o din **Tipăriți**: în oricare dintre
+cele opt machete, antetul are sigla echipei în locul siglei companiei. Factura, avizul și celelalte
+documente care au echipa de vânzări primesc aceeași siglă. Documentele fără echipă, sau cu o echipă
+fără siglă proprie, păstrează sigla companiei.
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile (Dr/Cr): schimbă doar aspectul rapoartelor PDF.
@@ -153,9 +165,11 @@ Modulul nu generează note contabile (Dr/Cr): schimbă doar aspectul rapoartelor
 | `base_setup` | Butonul **Configurare aspect document** din **Setări → Configurări generale** |
 | `account`, `sale`, `purchase`, `stock` | Rapoartele lor (factură, ofertă, comandă, aviz) folosesc macheta aleasă |
 | `base_import_module` | Importul arhivei zip pe Odoo Online |
+| `deltatech_team_logo` (opțional) | Sigla echipei de vânzări înlocuiește sigla companiei în cele opt machete, pe documentele care au o echipă cu siglă proprie |
 
 **Ce e automat:** toate documentele care folosesc antetul standard trec pe macheta aleasă; culorile,
-sigla, sloganul și subsolul se preiau din configurarea companiei.
+sigla, sloganul și subsolul se preiau din configurarea companiei; cu `deltatech_team_logo`, sigla
+vine de la echipa de vânzări a documentului, dacă echipa are siglă proprie.
 
 **Ce rămâne manual:** alegerea machetei pentru fiecare companie, din fereastra de configurare.
 
@@ -173,6 +187,9 @@ sigla, sloganul și subsolul se preiau din configurarea companiei.
   Modulul**), modulul apare în **Aplicații** și cele opt machete
   sunt disponibile.
 - [ ] Într-o bază cu mai multe companii, fiecare companie își păstrează macheta proprie.
+- [ ] Cu `deltatech_team_logo` instalat: o ofertă a unei echipe cu siglă proprie se tipărește cu sigla
+  echipei în oricare dintre cele opt machete; o ofertă fără echipă, sau cu o echipă fără siglă, se
+  tipărește cu sigla companiei.
 
 ## 9. Mesaje de eroare frecvente
 

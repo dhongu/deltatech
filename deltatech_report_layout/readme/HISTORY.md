@@ -1,3 +1,10 @@
+## 20.0.1.3.3 (2026-12-03)
+
+- The eight layouts (Grid, Inline, Band, Modern, Title Box, Dense, Minimal, Accent) show the
+  sales team logo when **Sales Team Logo** (`deltatech_team_logo`) is installed and the document
+  has a team with its own logo, like the standard Odoo layouts. Without that module, or when the
+  team has no logo, they keep showing the company logo.
+
 ## 20.0.1.3.2 (2026-11-20)
 
 - Style1 and Style2 renamed to Grid (bordered table, address on the right) and Inline

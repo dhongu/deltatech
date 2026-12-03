@@ -211,6 +211,12 @@ postează în istoricul comenzii, iar responsabilul comenzii primește activitat
 **„Import SPV necesită verificare”**. Rezolvați liniile pe comandă, apoi relansați importul manual
 (pașii 1–6).
 
+Dacă importul automat **eșuează** (de exemplu recepția este refuzată de Valuation Guard), importul
+este anulat integral: liniile comenzii și prețurile furnizorului rămân **neschimbate**. Atașarea
+XML-ului nu este blocată. În istoricul comenzii apare nota „Automatic UBL import of … failed and was
+rolled back: …” cu cauza erorii, iar responsabilul primește aceeași activitate
+**„Import SPV necesită verificare”**. Corectați cauza, apoi relansați importul manual (pașii 1–6).
+
 ![Nota colorată și activitatea de verificare pe comandă](screenshots/07_activitate_verificare.png)
 
 Dacă documentul XML este o **notă de credit**, nu se aplică pe comandă: jurnalul afișează
@@ -267,6 +273,9 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 - [ ] O linie cu altă cotă de TVA decât în factură produce avertismentul de cotă TVA.
 - [ ] O notă de credit XML nu modifică comanda și este semnalată în jurnal.
 - [ ] La importul automat cu linii neasociate apare activitatea „Import SPV necesită verificare”.
+- [ ] La un import automat eșuat (de ex. recepție refuzată), liniile și prețurile furnizorului ale
+      comenzii rămân neschimbate, în istoric apare nota „Automatic UBL import of … failed and was
+      rolled back: …” și se creează activitatea „Import SPV necesită verificare”.
 - [ ] O linie cu preț 50 pentru `BaseQuantity` 100 (200 de bucăți, total 100) dă 0,50 pe linia
       comenzii și în prețul de furnizor; cu `BaseQuantity` egală cu cantitatea și total 2000 pentru
       preț 10 rămâne 10, iar jurnalul avertizează.
@@ -285,6 +294,7 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 | „Crearea facturii de furnizor a fost sărită: comanda … nu este încă confirmată…” | Comanda este în stadiul de cerere de ofertă | Confirmați comanda și relansați importul |
 | „Factura de furnizor nu a fost creată: pe comanda … nu a mai rămas nimic de facturat.” | Comanda e deja facturată sau se facturează pe cantități recepționate și nimic nu e recepționat | Verificați facturile existente; validați recepția (bifați **Validează recepția din XML**) |
 | „Factura furnizor există deja pentru această referință de factură (…)” | Factura a fost deja importată | Nu e nevoie de acțiune; folosiți **Vezi factura furnizor** |
+| Nota „Automatic UBL import of … failed and was rolled back: …” în istoricul comenzii | Importul automat a eșuat (de ex. recepție refuzată de Valuation Guard) și a fost anulat; comanda nu s-a modificat | Corectați cauza indicată în notă, apoi relansați importul manual (pașii 1–6) |
 | „Atenție: recepția … nu a putut fi validată; verificați-o manual.” | Cantitățile nu pot fi setate (de ex. produs cu lot/serie) | Completați și validați recepția manual |
 | „Cota TVA diferă pe … linie(i) …” | Furnizorul nu are poziția fiscală potrivită (intracomunitar / import), deci comanda a luat TVA-ul intern | Setați poziția fiscală pe furnizor și pe comandă, apoi creați factura |
 | Total fără TVA corect, total cu TVA diferit | Cotele de TVA ale comenzii diferă de cele din factură | Verificați poziția fiscală și taxele liniilor |

@@ -4,7 +4,7 @@
 {
     "name": "MRP Concentration",
     "summary": "Recompute the main ingredient from the product and ingredient concentrations",
-    "version": "20.0.1.0.5",
+    "version": "20.0.1.0.6",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",

@@ -78,7 +78,7 @@ Date minime pentru demo:
 Scenariul: avizul furnizorului vine în `receptie.xlsx`, cu produse pe lot, apoi gestionarul importă
 numărătoarea de inventar din `inventar.xlsx`. Pașii asistentului (fișier, coloane, previzualizare) sunt cei
 din fișa modulului `deltatech_import_lines`; aici sunt ecranele specifice stocului. Capturile sunt generate de
-testul modulului `deltatech_import_lines` și sunt copiate în `static/description/` al acestui modul.
+testul modulului `deltatech_import_lines` și se află în `deltatech_import_lines/static/description/`.
 
 ### Pasul 1 — Recepție: coloana Lot/Număr de serie
 
@@ -100,6 +100,10 @@ antet (dispare după finalizare sau anulare). În pasul de coloane, mapați o co
 Recepția are câte o linie pe produs. Rândurile aceluiași produs cu loturi diferite apar într-o singură linie,
 cu câte o operațiune detaliată pe lot. Mișcările adăugate într-un transfer confirmat se confirmă imediat, iar
 Odoo le unește cu liniile existente ale aceluiași produs. Validarea rămâne pasul standard (**Validează**).
+
+Dacă rândul cu lot are o unitate de măsură diferită de cea a produsului (de exemplu 12 duzini pentru un produs
+ținut în bucăți), cantitatea din operațiunea detaliată se convertește în unitatea produsului: 12 duzini devin
+144 de bucăți, la fel ca cererea liniei (12 duzini).
 
 ![Recepția, cu liniile importate](../static/description/09_receptie_linii_importate.png)
 
@@ -178,6 +182,7 @@ de ajustare a inventarului, ca la o numărătoare introdusă manual.
 - [ ] Un lot indicat pentru un produs fără urmărire e marcat **Eroare lot/serie**.
 - [ ] Un număr de serie cu cantitatea 2, sau repetat pe două rânduri, e marcat **Eroare lot/serie**.
 - [ ] Cele două rânduri ale aceluiași produs, cu loturi diferite, ajung într-o singură linie de recepție, cu două operațiuni detaliate.
+- [ ] Un rând cu lot, în altă unitate decât a produsului (12 duzini), are operațiunea detaliată de 144 de bucăți, egală cu cererea liniei.
 - [ ] **Import cantități numărate** apare în **Inventariere fizică**, pentru utilizatorii de stoc.
 - [ ] Un produs urmărit pe lot, fără lot în fișier, e refuzat în inventar.
 - [ ] Rândurile aceluiași produs și lot dintr-o numărătoare se adună în coloana **Faptic**, fără aplicarea inventarului.
@@ -200,10 +205,10 @@ de ajustare a inventarului, ca la o numărătoare introdusă manual.
 
 ## 10. Capturi de ecran
 
-Ecranele modulului sunt **generate automat** de testul modulului de bază,
-`deltatech_import_lines/tests/test_screenshots.py` (mixinul `ScreenshotCase` din `deltatech_doc_screenshots`,
-import defensiv), în română, pe compania „Demo Import SRL" în RON, în `deltatech_import_lines/static/description/`.
-Copiile lor din `static/description/` al acestui modul se actualizează după fiecare regenerare:
+Modulul nu are un test de capturi propriu: ecranele lui sunt capturate de testul modulului de bază, în
+`deltatech_import_lines/static/description/`, **generate automat** din `deltatech_import_lines/tests/test_screenshots.py`
+(copiate aici, în `static/description/`, ca fișa să le găsească în propriul modul; mixinul `ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „Demo
+Import SRL" în RON:
 
 1. `08_receptie_loturi.png` — previzualizarea pe recepție, cu loturile;
 2. `09_receptie_linii_importate.png` — recepția, cu liniile importate;
@@ -217,10 +222,6 @@ Regenerare:
 ./odoo/odoo-bin -c odoo.conf -d <db> \
     -i deltatech_import_lines_sale,deltatech_import_lines_purchase,deltatech_import_lines_stock,deltatech_import_lines_mrp,deltatech_doc_screenshots \
     --test-tags=fise_screenshots --stop-after-init --http-port=8987 --gevent-port=8988
-for f in 08_receptie_loturi 09_receptie_linii_importate 10_inventar_buton_import \
-         11_inventar_previzualizare 12_inventar_cantitati_numarate; do
-    cp deltatech_import_lines/static/description/$f.png deltatech_import_lines_stock/static/description/
-done
 ```
 
 ## 11. Observații pentru manual

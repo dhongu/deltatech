@@ -38,7 +38,9 @@ class SaleOrderLine(models.Model):
         )
         if not bom_ids:
             bom_ids = self.product_id.bom_ids.filtered(
-                lambda bom: bom.type == "phantom" and bom.product_tmpl_id == self.product_id.product_tmpl_id
+                lambda bom: bom.type == "phantom"
+                and not bom.product_id
+                and bom.product_tmpl_id == self.product_id.product_tmpl_id
             )
         if bom_ids:
             return bom_ids[0]

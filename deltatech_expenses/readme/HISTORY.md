@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.0.3.8.4 (2026-12-03)
+
+- Fix: the 19.0.3.0.0 migration from partners to employees now works per deduction company: the
+  employee is searched and created in the company of the deduction and the update only touches the
+  deductions of that company, instead of giving one employee to the deductions of all companies
+  that share a work contact (#3385).
+
 ## 20.0.3.8.3 (2026-11-21)
 
 - Button icons use Odoo 20 Material Symbols names instead of Font Awesome classes, which Odoo 20 no longer styles: the buttons showed fragments of the icon name instead of the icon.
