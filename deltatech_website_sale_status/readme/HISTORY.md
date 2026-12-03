@@ -1,3 +1,10 @@
+## 19.0.2.0.16 (2026-12-03)
+
+- Added the consultant sheet (`readme/FISA_CONSULTANT.md`) with screenshots, the usage guide
+  (`readme/USAGE.md`) and the demo GIF; screenshot test `tests/test_screenshots.py`.
+- Description: the Unpaid Orders limitation is removed, *deltatech_sale_payment* being a dependency
+  since 19.0.2.0.15.
+
 ## 19.0.2.0.15 (2026-12-03)
 
 - Fix: *deltatech_sale_payment* is now a dependency. The Unpaid Orders action
