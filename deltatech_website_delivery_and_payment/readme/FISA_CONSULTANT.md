@@ -198,7 +198,9 @@ Clientul mărește cantitatea la 10 bucăți și revine la plată cu **Curier ra
    Numerar la livrare, deci rămâne doar **Card**. Dacă dintr-o combinație de reguli nu mai rămâne
    niciun furnizor, în locul listei apare alerta standard **Nicio metodă de plată disponibilă**
    (vezi secțiunea 9).
-3. **Continuați** — **Achită acum** cu metoda rămasă.
+3. **Continuați** — **Achită acum** cu metoda rămasă. Dacă regulile s-ar schimba între afișarea
+   listei și apăsarea butonului (de exemplu o etichetă pusă clientului din backend), plata este
+   refuzată la crearea tranzacției, cu mesajul din secțiunea 9.
 
 ![Pasul Plată cu Curier rapid și 10 bucăți în coș: totalul comenzii cu TVA este 2.317,15 lei, iar lista Metodă de plată are doar Card; Numerar la livrare nu mai apare](../static/description/09_site_plata_peste_limita.png)
 
@@ -239,6 +241,14 @@ comenzii. Nu există raport sau export propriu.
 
 **Ce e automat:** filtrarea metodelor de livrare la pasul **Adresa** și a metodelor de plată la
 pasul **Plată**, la fiecare încărcare a paginii, după coșul și clientul curent. Regulile de plată
+ale unei comenzi din checkout-ul magazinului (furnizori permiși pe livrare, limită de valoare,
+etichete) se verifică **și la apăsarea butonului Achită acum / Confirmă**, nu doar la afișarea listei: dacă
+furnizorul ales nu mai respectă regulile (de exemplu clientului i s-a pus între timp o etichetă
+restricționată, sau id-ul furnizorului a fost trimis direct), plata este refuzată cu mesajul
+„Această metodă de plată nu este disponibilă pentru comanda dvs.” (în engleză, dacă interfața nu e
+în română) și nu se creează nicio tranzacție. Verificarea se face doar în checkout-ul magazinului;
+la plata din portal a unei oferte, a unei facturi sau printr-un link de plată regulile doar ascund
+furnizorii din listă. Regulile de plată
 (furnizori permiși, limită de valoare, etichete) se aplică și când clientul plătește din portal o
 ofertă trimisă pe email. La plata unei facturi din portal și la un link de plată fără comandă se
 aplică **doar etichetele** furnizorului (nu Limită valoare și nici Furnizori de plată permiși); acolo
@@ -271,6 +281,12 @@ alinierea cu regulile standard ale Odoo:
       persoană de contact, ajunge eticheta pe **firmă**. Verificați și plata unei facturi din portal.
 - [ ] O comandă cu totalul (cu TVA și transport) peste **Limită valoare** nu vede furnizorul; la un
       total egal cu limita îl vede.
+- [ ] Refuz la crearea tranzacției: deschideți pasul **Plată** cu **Curier rapid** și un coș sub 1.500 lei, pentru un client fără eticheta „Client restant”, apoi, din
+      backend, puneți clientului eticheta din **Ascuns pentru etichetele** a furnizorului Numerar la
+      livrare și apăsați **Confirmă** cu acest furnizor; plata este refuzată cu „Această metodă de
+      plată nu este disponibilă pentru comanda dvs.” și nu apare nicio tranzacție nouă în
+      **Facturare > Configurare > Plăți online > Tranzacții plată** (meniu vizibil doar în modul
+      dezvoltator, cu drepturi de administrator Facturare / Contabilitate).
 - [ ] Rambursul apare doar pe metodele de livrare cu bifa standard **Numerar la livrare**.
 - [ ] **Logo** pe metoda de livrare și **Furnizor de plată** pe contact nu schimbă nimic în checkout.
 
@@ -281,6 +297,8 @@ alinierea cu regulile standard ale Odoo:
 | „Ne pare rău, nu putem expedia comanda dvs.” la pasul **Plată** | După filtrare (greutate, etichete, plus regulile standard de destinație) nu a rămas nicio metodă de livrare pentru coș și adresă. | Verificați **Limite greutate** și etichetele clientului; asigurați o metodă de livrare fără restricții, ca rezervă. |
 | „Nicio metodă de plată disponibilă” (alertă la pasul **Plată**) | Intersecția dintre **Furnizori de plată permiși**, limita de valoare și etichete a eliminat toți furnizorii. | Adăugați în lista metodei de livrare un furnizor fără limită de valoare (ex. Transfer bancar). |
 | Numerar la livrare nu apare deși e în **Furnizori de plată permiși** | Metoda de livrare nu are bifa standard **Numerar la livrare**, totalul depășește **Limită valoare** sau clientul are o etichetă restricționată. | Bifați **Numerar la livrare** pe metoda de livrare; verificați limita și etichetele. |
+| „Această metodă de plată nu este disponibilă pentru comanda dvs.” la apăsarea **Achită acum** / **Confirmă** | Furnizorul ales nu mai respectă regulile comenzii în momentul creării tranzacției: clientul are o etichetă restricționată pusă după afișarea paginii, limita de valoare a fost schimbată sau id-ul furnizorului a fost trimis direct. | Reîncărcați pasul **Plată** și alegeți unul dintre furnizorii afișați; dacă lista nu e cea așteptată, verificați limita, lista de furnizori permiși și etichetele clientului. |
+| „Coșul a fost actualizat. Vă rugăm să reîmprospătați pagina.” („The cart has been updated. Please refresh the page.”) la **Achită acum** | Coșul s-a modificat (alt tab) după afișarea paginii; mesaj standard Odoo, nu al modulului. | Reîncărcați pagina. |
 | Revânzătorul vede totuși cardul la plata unei facturi | Plata se face dintr-un cont autentificat al altui partener (contează utilizatorul logat, nu partenerul facturii) sau eticheta lipsește de pe firmă. | Verificați eticheta pe firma revânzătorului și contul cu care se plătește. |
 
 ## 10. Capturi de ecran
