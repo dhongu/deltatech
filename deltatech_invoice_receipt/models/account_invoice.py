@@ -64,32 +64,41 @@ class AccountInvoice(models.Model):
                 # trebuie sa verific daca sunt produse stocabile ?
 
                 if len(purchase_order) != 1:
-                    purchase_order = self.env["purchase.order"].create(
-                        {
-                            "partner_id": invoice.partner_id.id,
-                            "date_order": invoice.invoice_date,
-                            "partner_ref": invoice.ref,
-                            "fiscal_position_id": invoice.fiscal_position_id.id,
-                            "from_invoice_id": invoice.id,
-                            "currency_id": invoice.currency_id.id,  # Preluare Moneda in comanda de achizitie
-                            # "group_id": procurement_group.id
-                        }
+                    purchase_order = (
+                        self.env["purchase.order"]
+                        .with_company(invoice.company_id)
+                        .create(
+                            {
+                                "company_id": invoice.company_id.id,
+                                "partner_id": invoice.partner_id.id,
+                                "date_order": invoice.invoice_date,
+                                "partner_ref": invoice.ref,
+                                "fiscal_position_id": invoice.fiscal_position_id.id,
+                                "from_invoice_id": invoice.id,
+                                "currency_id": invoice.currency_id.id,  # Preluare Moneda in comanda de achizitie
+                                # "group_id": procurement_group.id
+                            }
+                        )
                     )
 
                 for line in lines_without_purchase:
-                    line_po = self.env["purchase.order.line"].create(
-                        {
-                            "order_id": purchase_order.id,
-                            "date_planned": invoice.invoice_date,
-                            "sequence": line.sequence,
-                            "product_id": line.product_id.id,
-                            "uom_id": line.product_uom_id.id,
-                            "name": line.name,
-                            "price_unit": line.price_unit,
-                            "product_qty": line.quantity,
-                            "discount": line.discount,
-                            "tax_ids": [(6, 0, line.tax_ids.ids)],
-                        }
+                    line_po = (
+                        self.env["purchase.order.line"]
+                        .with_company(invoice.company_id)
+                        .create(
+                            {
+                                "order_id": purchase_order.id,
+                                "date_planned": invoice.invoice_date,
+                                "sequence": line.sequence,
+                                "product_id": line.product_id.id,
+                                "uom_id": line.product_uom_id.id,
+                                "name": line.name,
+                                "price_unit": line.price_unit,
+                                "product_qty": line.quantity,
+                                "discount": line.discount,
+                                "tax_ids": [(6, 0, line.tax_ids.ids)],
+                            }
+                        )
                     )
                     line.write(
                         {

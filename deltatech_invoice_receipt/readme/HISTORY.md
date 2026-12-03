@@ -1,3 +1,8 @@
+## 20.0.2.0.6 (2026-12-03)
+
+- Port of 19.0.2.0.6: the purchase order generated from a vendor bill takes the company of the bill, not the active company (#3539).
+- Consultant sheet (`FISA_CONSULTANT.md`), usage guide with screenshots and demo GIF added; screenshot tests added (#3539).
+
 ## 20.0.2.0.5 (2026-11-06)
 
 - Port of 19.0.2.0.4: the discount of the bill line is copied to the purchase order
