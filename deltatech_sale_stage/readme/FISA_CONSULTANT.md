@@ -48,6 +48,12 @@ Modulul nu atinge contabilitatea; nu există conturi implicate. Date folosite:
   culoare și bifele de eveniment **Send Email**, **Confirmed**, **Pre Advice**, **Shipped**,
   **Delivered**, **Refused**, **Invoiced**, **Paid**, **Canceled**, plus o **Action** (acțiune server)
   opțională;
+
+  > **Etichete în interfață:** fișa folosește etichetele englezești din cod. Într-o bază Odoo cu limba
+  > română, o parte apar tradusă: **Send Email** = „Trimite email”, **Confirmed** = „Confirmat”,
+  > **Delivered** = „Livrat”, **Invoiced** = „Facturat”, **Paid** = „Plătit”, **Action** = „Acțiune”.
+  > Celelalte (**Phase**, **Pre Advice**, **Shipped**, **Refused**, **Canceled**) rămân în engleză.
+  > Mesajul „The order was not invoiced” apare ca „Comanda nu a fost facturată”.
 - **Tipul de operație** de stoc (ex. Livrări), pe care se poate seta o fază implicită;
 - **Statusul de livrare** al transferului (`delivery_state`), completat de modulele de curierat
   (`deltatech_delivery_status` și conectorii de curier).
@@ -109,6 +115,11 @@ Creați factura din comandă și **validați-o**. În momentul validării, dacă
 **complet facturată**, ea trece în faza bifată **Invoiced**. O factură parțială nu mută comanda.
 Validarea funcționează și pentru un contabil fără drepturi pe Vânzări.
 
+Dacă alegeți **manual** faza **Invoiced** în formularul comenzii, aplicația verifică starea de facturare:
+pe o comandă complet facturată faza se acceptă, iar pe o comandă care nu e complet facturată apare
+eroarea „The order was not invoiced” („Comanda nu a fost facturată”). În acest caz facturați restul
+comenzii sau lăsați faza să fie setată automat de validarea facturii.
+
 ### Pasul 6 — Anularea
 
 **Anulează** pe comandă o mută în faza bifată **Canceled**; alegerea manuală a unei faze **Canceled**
@@ -160,7 +171,9 @@ anularea comenzii când se alege manual o fază **Confirmed** / **Canceled**.
 - [ ] O factură parțială **nu** schimbă faza; factura care completează comanda o mută în **Invoiced**.
 - [ ] Un utilizator doar cu drepturi de Facturare validează factura fără eroare de acces.
 - [ ] **Anulează** mută comanda în **Canceled**.
-- [ ] Acțiunea server a unei faze rulează la intrarea comenzii în fază.
+- [ ] Acțiunea server a unei faze rulează la intrarea comenzii în fază, doar pe comanda care își schimbă
+      faza (nu și pe alte comenzi dintr-o acțiune de grup).
+- [ ] Alegerea manuală a fazei **Invoiced** pe o comandă complet facturată nu dă eroare.
 - [ ] Gruparea **Phase** din lista de comenzi arată numărul corect de comenzi pe fiecare fază.
 - [ ] Un **Utilizator vânzări** vede fazele, dar nu le poate crea sau modifica în configurare.
 
@@ -172,7 +185,7 @@ anularea comenzii când se alege manual o fază **Confirmed** / **Canceled**.
 | Faza nu se schimbă la validarea livrării | Tipul de operație nu are **Phase** setată | Completați **Phase** pe tipul de operație |
 | Faza „sare” înapoi la validarea livrării | Faza tipului de operație se aplică indiferent de ordine | Alegeți pe tipul de operație o fază ulterioară celei curente |
 | Faza nu trece în **Invoiced** după validarea facturii | Comanda nu e încă complet facturată | Facturați restul sau acceptați faza curentă |
-| „The order was not invoiced” la alegerea manuală a fazei **Invoiced** pe o comandă facturată | Condiția din verificarea manuală este inversată — problemă cunoscută (dhongu/deltatech#3533) | Lăsați faza **Invoiced** să fie setată automat de validarea facturii |
+| „The order was not invoiced” („Comanda nu a fost facturată”) la alegerea manuală a fazei **Invoiced** pe o comandă care nu e complet facturată | Verificarea manuală a fazei blochează comenzile nefacturate complet | Facturați comanda complet sau lăsați faza **Invoiced** să fie setată automat de validarea facturii |
 | Eroare de drepturi la crearea unei faze | Utilizatorul nu e **Administrator** vânzări | Fazele le configurează managerul de vânzări |
 
 ## 10. Capturi de ecran

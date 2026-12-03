@@ -5,9 +5,10 @@
 
 {
     "name": "Sale Order Phases",
-    "version": "20.0.1.2.10",
+    "version": "20.0.1.2.11",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
+    "consultant_sheet": "simple",
     "website": "https://www.terrabit.ro",
     "summary": "Custom fulfilment stages on sale orders: prepared, shipped, delivered",
     "category": "Sales",
