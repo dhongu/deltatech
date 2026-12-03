@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-03)
+
+- [DOC] Consultant sheet (`FISA_CONSULTANT.md`), usage guide with screenshots, demo GIF and screenshot test; description limitations updated after the import fixes.
+
 ## 19.0.1.0.5 (2026-12-03)
 
 - [FIX] Import on an order with duplicate products no longer raises `Expected singleton`: the first matching line is updated (#3937).
