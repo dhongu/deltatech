@@ -17,8 +17,8 @@ before posting invoice*. Open the order, click **Confirm Order**, then click
 **Confirm** on the bill again.
 
 **Receipt validated with the bill.** When the bill is posted, the receipts of the
-orders created from bills are validated with the ordered quantities, and the
-stock moves are dated on the order date (the bill date).
+orders created from bills are validated with the ordered quantities; the stock
+valuation entry, when one is created, is dated on the bill date.
 
 **Negative quantities on purchase orders.** A purchase order line with a
 negative quantity of a storable product creates a separate return transfer to
