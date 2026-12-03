@@ -17,7 +17,7 @@ până când operatorul nu scrie sau nu generează numerele de lot, rând cu râ
 face două lucruri:
 
 - **la validarea recepției de la furnizor**, rândurile produselor urmărite pe loturi care nu au număr de
-  lot primesc automat următorul număr din secvența de loturi a Odoo; operatorul poate valida direct;
+  lot primesc automat următorul număr din secvența de loturi a produsului (sau din cea generală a Odoo); operatorul poate valida direct;
 - **locația lotului**: pe lot apare locația în care se află stocul lui (raftul, celula), coloana
   **Locație** în lista loturilor și căutarea loturilor după locație.
 
@@ -39,8 +39,8 @@ Modulul nu are temei legal specific: este un instrument operațional de depozit.
 | Operator de depozit (*Inventar / Utilizator*) | Validează recepțiile; caută loturile după locație |
 | Gestionar (*Inventar / Administrator*) | Configurează urmărirea pe loturi, locațiile și tipurile de operație; vede și câmpul **Locație** standard din grupul **Inventar** al lotului |
 
-Cu modulul, și operatorii (*Inventar / Utilizator*) pot muta stocul unui lot schimbând **Locație** în fișa
-lotului (Pasul 6); în Odoo standard, doar gestionarii văd și pot modifica acest câmp.
+Modulul nu adaugă un câmp **Locație** în fișa lotului: ca în Odoo standard, doar gestionarii îl văd și
+îl pot modifica (Pasul 6); operatorii (*Inventar / Utilizator*) nu pot muta stocul unui lot din fișa lui.
 
 **Roluri recomandate la testare:** un utilizator *Inventar / Utilizator*, pentru recepție și căutarea
 loturilor, și un *Inventar / Administrator*, pentru configurare.
@@ -69,11 +69,12 @@ standard **Serial Numbers** (cod `stock.lot.serial`, implicit 7 cifre: `0000001`
 3. Verificați tipul de operație al recepțiilor (*Inventar → Configurare → Tip operație*, de exemplu
    **Recepții**): în grupul **Lot/Număr serial** trebuie bifat **Creați nou** (implicit pe recepții).
    Loturile se generează doar pe operațiile de tip *Recepție* sau *Dropship* care au bifat **Creați nou**.
-   Cu doar **Folosește cele existente**, modulul completează numărul, dar Odoo nu creează lotul și
-   validarea se oprește (secțiunea 9), iar numărul consumat rămâne gol în secvență.
+   Cu doar **Folosește cele existente**, modulul nu generează nimic și nu consumă niciun număr din
+   secvență; validarea cere lotul ales sau scris pe rând, cu mesajul standard Odoo (secțiunea 9).
 4. Opțional, prefixul numerelor de lot se schimbă în secvența **Serial Numbers** (*Setări → Tehnic →
-   Secvențe*, în modul dezvoltator). Atenție la câmpul de pe produs pentru prefixul propriu al loturilor
-   (vezi secțiunea 11): modulul nu îl folosește.
+   Secvențe*, în modul dezvoltator), iar pe un produs anume, în câmpul de prefix propriu al loturilor
+   (**Lot/Serial personalizat**, vezi secțiunea 11): dacă produsul are secvență proprie, numărul se ia
+   din ea; altfel, din secvența generală **Serial Numbers**.
 
 ## 6. Flux de utilizare
 
@@ -106,7 +107,8 @@ pentru fiecare loc de depozitare.
 2. **Verificați** că suma cantităților este egală cu **Necesar** (aici 12 + 8 = 20) și că fiecare rând are
    raftul corect în **Stocați la**. Coloana **Lot/Număr Serial** poate rămâne goală: la validare, fiecare
    rând gol primește propriul număr de lot. Dacă furnizorul a trimis numărul lui de lot și vreți să-l
-   păstrați, scrieți-l aici; rândul acela nu mai primește număr generat.
+   păstrați, scrieți-l aici; rândul acela nu mai primește număr generat. La fel, un rând pe care ați ales
+   deja un lot existent nu consumă niciun număr din secvență.
 3. **Mergeți mai departe**: **Salvează** fereastra, apoi **Validează** recepția.
 
 Fără modul, validarea cu coloana goală se oprește cu mesajul „Este necesar să specificați un nr de
@@ -143,15 +145,16 @@ de căutare ca să vedeți lista simplă. Modulul adaugă coloana **Locație**.
 
 ### Pasul 6 — Fișa lotului, cu câmpul Locație
 
-Deschideți un lot din listă. Câmpul **Locație** adăugat de modul apare în stânga, sub **Produs** și
-**Referință**, pentru toți utilizatorii depozitului. Gestionarii (*Inventar / Administrator*) mai văd o
-dată aceeași valoare în grupul **Inventar**, în dreapta, prin câmpul standard al Odoo.
+Deschideți un lot din listă. Modulul nu adaugă un câmp propriu în fișă: locația apare doar în câmpul
+standard al Odoo, din grupul **Inventar**, vizibil gestionarilor (*Inventar / Administrator*). Operatorii
+văd locația lotului în lista loturilor (Pasul 5), nu în fișa lui.
 
-Câmpul se poate modifica: dacă tot stocul lotului este într-o singură locație, alegerea altei locații
-**mută stocul lotului** acolo (mișcare internă cu mesajul „Lot/Număr Serial Relocat”). Dacă lotul este în
-mai multe locații, Odoo refuză mutarea (secțiunea 9). Pentru mutările obișnuite folosiți un transfer intern.
+Câmpul se poate modifica de către gestionari: dacă tot stocul lotului este într-o singură locație,
+alegerea altei locații **mută stocul lotului** acolo (mișcare internă cu mesajul „Lot/Număr Serial
+Relocat”). Dacă lotul este în mai multe locații, Odoo refuză mutarea (secțiunea 9). Pentru mutările
+obișnuite folosiți un transfer intern.
 
-![Fișa lotului 0000001: Produs Vopsea lavabilă albă 15 L, Cantitate în stoc 12,00; câmpul Locație adăugat de modul arată WH/Stock/Raft A1 (1), iar în grupul Inventar apare aceeași locație în câmpul standard](../static/description/06_fisa_lot_locatie.png)
+![Fișa lotului 0000001, văzută de un gestionar: Produs Vopsea lavabilă albă 15 L, Cantitate în stoc 12,00; în grupul Inventar câmpul standard Locație arată WH/Stock/Raft A1 (1)](../static/description/06_fisa_lot_locatie.png)
 
 ### Pasul 7 — Căutarea loturilor după locație
 
@@ -193,6 +196,10 @@ validare; locația lotului, recalculată la fiecare mișcare de stoc.
 - [ ] O recepție cu coloana **Lot/Număr Serial** goală se validează fără mesaj de eroare.
 - [ ] După validare, fiecare rând al recepției are un lot propriu, în ordine din secvența **Serial Numbers**.
 - [ ] Un rând cu lotul furnizorului scris manual își păstrează numărul după validare.
+- [ ] Un rând pe care s-a ales deja un lot existent nu consumă număr: următorul număr din secvență rămâne neschimbat.
+- [ ] Pe un produs cu prefix propriu (**Lot/Serial personalizat**), numărul generat poartă prefixul produsului, nu pe cel din **Serial Numbers**.
+- [ ] Pe un tip de operație fără **Creați nou**, validarea nu generează și nu consumă numere.
+- [ ] Un utilizator *Inventar / Utilizator* nu vede câmpul **Locație** în fișa lotului; gestionarul îl vede o singură dată.
 - [ ] Un produs urmărit **Prin număr serial unic** nu primește număr generat (Odoo cere în continuare numerele de serie).
 - [ ] În lista loturilor, coloana **Locație** arată raftul pentru loturile aflate într-un singur loc și e goală pentru loturile împărțite.
 - [ ] După un transfer intern care golește un raft, locația lotului se actualizează.
@@ -203,7 +210,7 @@ validare; locația lotului, recalculată la fiecare mișcare de stoc.
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | „Este necesar să specificați un nr de Lot/Număr serial pentru produse …” la validare | Operația nu este o recepție de la furnizor sau dropship, ori produsul este urmărit pe număr de serie, iar rândurile nu au lot | Scrieți sau alegeți lotul pe rând; la numerele de serie folosiți **Generați Serii/Loturi** |
-| „Trebuie să furnizați un număr de lot/serie pentru produsul: …” la validarea recepției | Tipul de operație are doar **Folosește cele existente**, fără **Creați nou**: modulul pune numărul, dar Odoo nu creează lotul | Bifați **Creați nou** pe tipul de operație sau alegeți un lot existent pe rând |
+| „Trebuie să furnizați un număr de lot/serie pentru produsul: …” la validarea recepției | Tipul de operație are doar **Folosește cele existente**, fără **Creați nou**: modulul nu generează nimic | Bifați **Creați nou** pe tipul de operație sau alegeți un lot existent pe rând |
 | „Puteți muta un lot/serie într-o locație nouă doar dacă există într-o singură locație.” | S-a modificat **Locație** pe un lot aflat în mai multe locații | Mutați stocul printr-un transfer intern |
 | Coloana **Locație** goală pe un lot cu stoc | Lotul are stoc în mai multe locații | Comportament normal; vedeți locațiile din butonul **Locație** al fișei lotului |
 
@@ -218,7 +225,7 @@ Capturile sunt **generate automat** din `tests/test_screenshots.py`, cu mixinul 
 3. `03_operatii_detaliate_fara_lot.png` — **Operații detaliate**: rândurile pe rafturi, fără lot.
 4. `04_loturi_generate_receptie.png` — recepția **Efectuat**: loturile `0000001` și `0000002` generate.
 5. `05_lista_loturi_locatie.png` — lista loturilor cu coloana **Locație**.
-6. `06_fisa_lot_locatie.png` — fișa lotului, cu câmpul **Locație**.
+6. `06_fisa_lot_locatie.png` — fișa lotului, câmpul standard **Locație**.
 7. `07_cautare_loturi_locatie.png` — lista loturilor filtrată după **Locație: Raft A1**.
 
 Regenerare:
@@ -234,19 +241,16 @@ Regenerare:
   pune singur la **Validează**, câte unul pe fiecare rând.
 - Loturile generate au număr intern; dacă firma trebuie să păstreze lotul furnizorului (de exemplu pentru o
   retragere de pe piață), operatorul îl scrie înainte de validare.
-- Câmpul de pe produs pentru prefixul propriu al loturilor (**Lot/Serial personalizat**, tabul **Inventar**, grupul **Trasabilitate**) nu
-  este folosit de modul: loturile generate la recepție vin din secvența generală **Serial Numbers**. Dacă
-  pe unele produse s-a definit un prefix propriu, Odoo creează pentru el o secvență nouă cu același cod, iar
-  modulul poate lua numărul din oricare dintre ele. Pe bazele unde se folosesc prefixe pe produs,
-  verificați numerele generate înainte de a pune modulul în producție.
+- Prefixul propriu al loturilor de pe produs (**Lot/Serial personalizat**, tabul **Inventar**, grupul
+  **Trasabilitate**) este respectat: la recepție, numărul se ia din secvența produsului când există una,
+  altfel din secvența generală **Serial Numbers**. Produsele cu același prefix împart aceeași secvență.
 - Locația lotului există și în Odoo standard (vizibilă doar gestionarilor, în grupul **Inventar**);
-  modulul o face vizibilă tuturor, o adaugă ca coloană în listă și o face căutabilă. Câmpul rămâne
-  modificabil, deci și operatorii pot muta stocul unui lot din fișa lui.
+  modulul adaugă doar coloana în listă și căutarea după locație. Operatorii nu pot muta stocul unui lot
+  din fișa lui; pentru mutări folosiți un transfer intern.
+- Un rând cu lot deja ales nu consumă număr din secvență, iar pe tipurile de operație fără **Creați nou**
+  modulul nu generează nimic, deci nu apar goluri în numerotare.
 - Nu resetați secvența **Serial Numbers** pe o bază cu loturi existente: un număr generat care există deja
   pentru produs leagă rândul de lotul vechi, în loc să creeze unul nou.
-- În fereastra **Operații detaliate**, modulul trimite locația sursă a rândului ca filtru implicit
-  **Locație** la căutarea extinsă a lotului (**Caută mai mult...**), pe operațiile unde se alege lotul
-  existent; acest comportament nu este ilustrat cu captură.
 - Pe livrări, transferuri interne și producție modulul nu generează loturi.
 
 ---
