@@ -76,7 +76,7 @@ class TestSale(TransactionCase):
 class TestUnpaidOrdersAction(TransactionCase):
     def test_unpaid_orders_action_domain_fields_exist(self):
         """The Unpaid Orders action must be usable: its domain only uses existing fields."""
-        action = self.env.ref("website_sale.action_view_unpaid_quotation_tree")
+        action = self.env.ref("website_sale.action_unpaid_orders_ecommerce")
         self.assertIn("payment_status", action.domain)
         self.assertIn("payment_status", self.env["sale.order"]._fields)
         orders = self.env["sale.order"].search(safe_eval(action.domain))

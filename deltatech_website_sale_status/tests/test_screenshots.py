@@ -151,7 +151,7 @@ class TestSaleStatusScreenshots(ScreenshotCase or object):
 
     def _shots(self):
         orders = self.env.ref("sale.action_orders")
-        unpaid = self.env.ref("website_sale.action_view_unpaid_quotation_tree")
+        unpaid = self.env.ref("website_sale.action_unpaid_orders_ecommerce")
         settings = self.env.ref("sale.action_sale_config_settings")
         return [
             {
