@@ -1,3 +1,8 @@
+## 19.0.2.1.13 (2026-12-03)
+
+- Consultant sheet and USAGE: the refusal at transaction creation ("This payment method is not available for
+  your order."), the server-side check in the automatic behaviour, a verification step and the new error message; Romanian translation of the refusal message.
+
 ## 19.0.2.1.12 (2026-12-03)
 
 - Fix: the provider restrictions (value limit, restricted partner tags, providers allowed by the carrier) are
