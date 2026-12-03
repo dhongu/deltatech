@@ -134,3 +134,15 @@ class TestImportLinesStock(ImportLinesCommon):
         lot_quant = quants.filtered(lambda q: q.lot_id == self.lot)
         self.assertTrue(lot_quant.inventory_quantity_set)
         self.assertEqual(lot_quant.inventory_quantity, 0.0)
+
+    def test_lot_row_in_alternative_uom(self):
+        """12 dozen with a lot: the detailed line is 144 units, as the move demand (#3990)."""
+        dozen = self.env.ref("uom.product_uom_dozen")
+        receipt = self._picking(self.warehouse.in_type_id)
+        row = {"product": self.product_lot, "quantity": 12.0, "uom": dozen, "lot_name": "LOT-DOZEN"}
+        move = self.env["stock.move"].create(dict(receipt._import_lines_prepare_move(row), picking_id=receipt.id))
+        receipt._import_lines_set_lot(move, row, False)
+        self.assertEqual(move.uom_id, dozen)
+        self.assertEqual(move.product_uom_qty, 12.0)
+        line = move.move_line_ids
+        self.assertEqual(line.uom_id._compute_quantity(line.quantity, move.product_id.uom_id), 144.0)
