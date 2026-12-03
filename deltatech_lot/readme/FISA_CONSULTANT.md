@@ -225,7 +225,7 @@ Capturile sunt **generate automat** din `tests/test_screenshots.py`, cu mixinul 
 3. `03_operatii_detaliate_fara_lot.png` — **Operații detaliate**: rândurile pe rafturi, fără lot.
 4. `04_loturi_generate_receptie.png` — recepția **Efectuat**: loturile `0000001` și `0000002` generate.
 5. `05_lista_loturi_locatie.png` — lista loturilor cu coloana **Locație**.
-6. `06_fisa_lot_locatie.png` — fișa lotului, câmpul standard **Locație** (de refăcut: fără câmpul adăugat de modul).
+6. `06_fisa_lot_locatie.png` — fișa lotului, câmpul standard **Locație**.
 7. `07_cautare_loturi_locatie.png` — lista loturilor filtrată după **Locație: Raft A1**.
 
 Regenerare:
