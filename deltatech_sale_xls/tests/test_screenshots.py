@@ -165,13 +165,31 @@ class TestSaleXlsScreenshots(AccountTestInvoicingCommon, ScreenshotCase or objec
         self.capture_screenshots(self._shots(), lang="en_US")
 
     def _gif_steps(self):
-        order = self.order_before
+        before = f"id={self.order_before.id}&model=sale.order&view_type=form"
+        after = f"id={self.order_after.id}&model=sale.order&view_type=form"
+        upload = "async () => {const sleep = (ms) => new Promise((r) => setTimeout(r, ms));" + (
+            JS_UPLOAD_BODY.replace("HEADER", json.dumps(HEADERS["en_US"])) + "}"
+        )
         return [
-            {"goto": f"id={order.id}&model=sale.order&view_type=form", "wait": ".o_form_view"},
-            {"caption": "A customer sends the order changes as a spreadsheet", "hold": 1500},
-            {"click": "button[name='show_order_lines']", "wait_after": ".o_list_view"},
-            {"caption": "The order lines open in a list, ready to export", "hold": 2000},
-            {"eval": JS_OPEN_IMPORT, "caption": "The same list loads the customer file back", "hold": 2500},
+            {"goto": before, "wait": ".o_form_view"},
+            {"caption": "A customer sends order changes as a spreadsheet", "hold": 3000},
+            {
+                "caption": "The salesperson opens the order lines",
+                "move": "button[name='show_order_lines']",
+                "hold": 800,
+            },
+            {"click": "button[name='show_order_lines']", "wait_after": ".o_list_view", "hold": 2500},
+            {"caption": "The same list loads the customer's file back", "eval": JS_OPEN_IMPORT, "hold": 3000},
+            {"caption": "Each row is matched to a line by product", "eval": upload, "hold": 4000},
+            {"caption": "Rows that cannot be loaded come up as warnings", "hold": 3500},
+            {
+                "goto": after,
+                "wait": ".o_form_view",
+                "caption": "Back on the order, nothing was typed by hand",
+                "hold": 2500,
+            },
+            {"click": "button[name='show_order_lines']", "wait_after": ".o_list_view", "hold": 500},
+            {"caption": "Quantities and prices now follow the file", "hold": 4500},
             {"caption": "", "hide_cursor": True, "hold": 600},
         ]
 
