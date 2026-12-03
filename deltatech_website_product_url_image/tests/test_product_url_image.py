@@ -179,3 +179,25 @@ class TestProductUrlImage(TransactionCase):
             product_image.onchange_name()
         self.assertEqual(product_image.name, "photo.png")
         self.assertTrue(product_image.image_1920)
+
+    # ---------- create ----------
+    def test_template_create_url_loads_image(self):
+        with patch(REQUESTS_GET, return_value=_response(self.png)):
+            tmpl = self.env["product.template"].create({"name": "Created", "image_file_name": URL})
+        self.assertEqual(tmpl.image_file_name, "photo.png")
+        self.assertTrue(tmpl.image_1920)
+
+    def test_template_create_multi_mixed(self):
+        with patch(REQUESTS_GET, return_value=_response(self.png)):
+            tmpls = self.env["product.template"].create(
+                [{"name": "A", "image_file_name": URL}, {"name": "B", "image_file_name": "plain.png"}]
+            )
+        self.assertEqual(tmpls.mapped("image_file_name"), ["photo.png", "plain.png"])
+        self.assertTrue(tmpls[0].image_1920)
+        self.assertFalse(tmpls[1].image_1920)
+
+    def test_product_image_create_url_loads_image(self):
+        with patch(REQUESTS_GET, return_value=_response(self.png)):
+            img = self.env["product.image"].create({"name": URL, "product_tmpl_id": self.template.id})
+        self.assertEqual(img.name, "photo.png")
+        self.assertTrue(img.image_1920)
