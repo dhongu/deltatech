@@ -1,3 +1,8 @@
+## 20.0.1.0.1 (2026-12-03)
+
+- Tests: the vendor bill checks call `_post`, where the check lives, as on 19.0;
+  `deltatech_invoice_receipt` overrides `action_post` on vendor bills and stops before posting.
+
 ## 19.0.1.0.0
 
 - Initial version: the check on the source of storable product lines, moved here from

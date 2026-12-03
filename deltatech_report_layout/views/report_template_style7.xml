@@ -7,7 +7,7 @@
                 <t t-else=""><span t-field="company.company_details" /></t>
                 <div t-if="forced_vat"><t t-out="company.country_id.vat_label or 'Tax ID'">Tax ID</t>: <span t-out="forced_vat" /></div></div>
                 <div class="text-end">
-                    <div class="mb-2"><img t-if="company.logo" class="o_company_logo_big" t-att-src="image_data_uri(company.logo)" alt="Logo" /></div>
+                    <div class="mb-2"><img t-if="report_logo or company.logo" class="o_company_logo_big" t-att-src="image_data_uri(report_logo or company.logo)" alt="Logo" /></div>
                     <h2 class="m-0 text-uppercase" t-out="layout_document_title or 'Document'" />
                 </div>
             </div>
