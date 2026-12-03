@@ -4,7 +4,7 @@
 {
     "name": "Logistic Documents",
     "summary": "See the files attached to orders, transfers and invoices from any of them",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
