@@ -93,7 +93,7 @@ antet (dispare după finalizare sau anulare). În pasul de coloane, mapați o co
   - pe livrări și transferuri interne, lotul trebuie să existe deja.
 - Apăsați **Importă** (sau bifați mai întâi **Omite rândurile cu erori**).
 
-![Previzualizarea pe recepție, cu loturile](../../deltatech_import_lines/static/description/08_receptie_loturi.png)
+![Previzualizarea pe recepție, cu loturile](../static/description/08_receptie_loturi.png)
 
 ### Pasul 2 — Recepția cu liniile importate
 
@@ -105,13 +105,13 @@ Dacă rândul cu lot are o unitate de măsură diferită de cea a produsului (de
 ținut în bucăți), cantitatea din operațiunea detaliată se convertește în unitatea produsului: 12 duzini devin
 144 de bucăți, la fel ca cererea liniei (12 duzini).
 
-![Recepția, cu liniile importate](../../deltatech_import_lines/static/description/09_receptie_linii_importate.png)
+![Recepția, cu liniile importate](../static/description/09_receptie_linii_importate.png)
 
 ### Pasul 3 — Inventar: butonul „Import cantități numărate"
 
 **Inventar → Operațiuni → Inventariere fizică** → butonul **Import cantități numărate** din antetul listei.
 
-![Inventarul fizic, cu butonul de import](../../deltatech_import_lines/static/description/10_inventar_buton_import.png)
+![Inventarul fizic, cu butonul de import](../static/description/10_inventar_buton_import.png)
 
 ### Pasul 4 — Locația numărată și previzualizarea
 
@@ -127,7 +127,7 @@ previzualizare, ci doar în pasul **Fișier**.
   - cantitatea 0 e acceptată, pentru produsele numărate și găsite lipsă;
   - rândurile aceluiași produs și lot se adună.
 
-![Asistentul de inventar, previzualizarea](../../deltatech_import_lines/static/description/11_inventar_previzualizare.png)
+![Asistentul de inventar, previzualizarea](../static/description/11_inventar_previzualizare.png)
 
 ### Pasul 5 — Cantitățile numărate în inventarul fizic
 
@@ -142,7 +142,7 @@ După import, lista **Inventariere fizică** arată cantitățile din fișier î
   - diferențele mari sunt explicate înainte de aplicare.
 - Abia apoi apăsați **Aplică tot** (sau **Aplică** pe rând).
 
-![Inventarul fizic, cu cantitățile numărate importate](../../deltatech_import_lines/static/description/12_inventar_cantitati_numarate.png)
+![Inventarul fizic, cu cantitățile numărate importate](../static/description/12_inventar_cantitati_numarate.png)
 
 ### Note de monografie și raportare
 
@@ -205,9 +205,9 @@ de ajustare a inventarului, ca la o numărătoare introdusă manual.
 
 ## 10. Capturi de ecran
 
-Modulul nu are capturi proprii: ecranele lui sunt capturate de testul modulului de bază, în
+Modulul nu are un test de capturi propriu: ecranele lui sunt capturate de testul modulului de bază, în
 `deltatech_import_lines/static/description/`, **generate automat** din `deltatech_import_lines/tests/test_screenshots.py`
-(mixinul `ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „Demo
+(copiate aici, în `static/description/`, ca fișa să le găsească în propriul modul; mixinul `ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „Demo
 Import SRL" în RON:
 
 1. `08_receptie_loturi.png` — previzualizarea pe recepție, cu loturile;
