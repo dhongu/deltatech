@@ -4,6 +4,7 @@ Tests for creating/viewing Purchase Orders directly from Sale Orders.
 
 from odoo import Command
 from odoo.exceptions import UserError
+from odoo.tests import Form, new_test_user
 from odoo.tests.common import TransactionCase
 
 
@@ -116,3 +117,25 @@ class TestSalePurchaseOrder(TransactionCase):
         # When only one PO exists, open its form directly
         self.assertEqual(action.get("res_id"), po.id)
         self.assertIn("form", (action.get("view_mode") or ""))
+
+    def test_sale_form_without_purchase_access(self):
+        """A salesman without purchase rights can open the sale order form (#3518)."""
+        salesman = new_test_user(
+            self.env,
+            login="salesman_no_purchase",
+            groups="base.group_user,sales_team.group_sale_salesman",
+        )
+        self.assertFalse(salesman.has_group("purchase.group_purchase_user"))
+        so = self._create_sale_order([(self.product_buy, 1)])
+        # "Own documents only" record rule: the salesman must own the order
+        so.user_id = salesman
+        so_as_salesman = so.with_user(salesman)
+
+        # The RFQ fields and stat button are not exposed to this user
+        arch = so_as_salesman.get_views([(False, "form")])["views"]["form"]["arch"]
+        self.assertNotIn("rfq_count", arch)
+        self.assertNotIn("action_view_rfq", arch)
+
+        # Opening the form must not raise AccessError
+        with Form(so_as_salesman) as form:
+            self.assertEqual(form.partner_id, self.partner)
