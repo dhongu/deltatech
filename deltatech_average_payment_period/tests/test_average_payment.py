@@ -196,3 +196,46 @@ class TestAveragePaymentPeriod(common.TransactionCase):
         self.assertTrue(inv_line.full_reconcile_id)
         self.assertEqual(inv_line.full_payment_date, entry.date)
         self.assertEqual(inv_line.payment_days, 12)
+
+    def test_unreconcile_resets_plain_payment_days(self):
+        """AVGPAY-001: undoing the reconciliation also clears Plain payment days."""
+        invoice = self._paid_invoice(500.0, 7)
+        self.env.flush_all()
+        line = invoice.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable")
+        line.invalidate_recordset()
+        self.assertEqual(line.payment_days_simple, 7.0)
+        line.remove_move_reconcile()
+        self.env.flush_all()
+        line.invalidate_recordset()
+        self.assertEqual(line.payment_days_simple, 0.0)
+
+    def test_instalments_keep_latest_payment_date(self):
+        """An invoice paid in instalments keeps the date of the payment that closes it."""
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner.id,
+                "journal_id": self.journal_sale.id,
+                "invoice_date": fields.Date.today(),
+                "invoice_line_ids": [
+                    (0, 0, {"name": "Test product", "quantity": 1, "price_unit": 300.0, "tax_ids": []})
+                ],
+            }
+        )
+        invoice.action_post()
+        for amount, days in ((100.0, 5), (200.0, 12)):
+            self.env["account.payment.register"].with_context(
+                active_model="account.move", active_ids=invoice.ids
+            ).create(
+                {
+                    "journal_id": self.journal_bank.id,
+                    "amount": amount,
+                    "payment_date": fields.Date.add(invoice.invoice_date, days=days),
+                }
+            )._create_payments()
+        self.env.flush_all()
+        line = invoice.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable")
+        line.invalidate_recordset()
+        self.assertTrue(line.full_reconcile_id)
+        self.assertEqual(line.full_payment_date, fields.Date.add(invoice.invoice_date, days=12))
+        self.assertEqual(line.payment_days, 12)
