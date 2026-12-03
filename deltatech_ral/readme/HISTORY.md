@@ -1,3 +1,10 @@
+## 20.0.1.0.9 (2026-12-03)
+
+- Fix: changing the product on a draft manufacturing order now clears the RAL
+  pigment deduced for the previous product when the new product has no
+  matching color, so the old pigment is no longer used for the generic
+  `RAL 0000` component. An explicit `ral_id` given at creation is kept (#3547).
+
 ## 20.0.1.0.8 (2026-11-03)
 
 - Description and banner rewritten from the code: the lot is not created at
