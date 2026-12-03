@@ -1,3 +1,9 @@
+## 20.0.2.0.15 (2026-12-03)
+
+- Fix (port of 19.0.2.0.15): *deltatech_sale_payment* is now a dependency. The Unpaid
+  Orders action filters on `payment_status`, defined there, and failed with an
+  unknown field error when the module was installed alone.
+
 ## 20.0.2.0.14 (2026-11-06)
 
 - Port of 19.0.2.0.13: an order whose transfers were all cancelled, with nothing
