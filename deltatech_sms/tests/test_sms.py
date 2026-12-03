@@ -97,12 +97,81 @@ class TestDeltatechSms(TransactionCase):
 
         api = SmsApi(self.env)
         api.env = FakeEnv()
-        res = api._contact_iap("/dummy", params)
+        res = api._contact_iap("/api/sms/3/send", params)
         # Expect two results with mapped states
         self.assertEqual(len(res), 2)
         states = {r["uuid"]: r["state"] for r in res}
         self.assertEqual(states["u1"], "success")
         self.assertEqual(states["u2"], "server_error")
+        reasons = {r["uuid"]: r.get("failure_reason") for r in res}
+        self.assertEqual(reasons["u2"], "ERR")
+        self.assertNotIn("error", res[1])
+
+    def test_smsapi_contact_iap_other_endpoint_delegates(self):
+        import importlib
+
+        from odoo.addons.sms.tools.sms_api import SmsApi as BaseSmsApi
+
+        SmsApi = importlib.import_module("odoo.addons.deltatech_sms.models.sms_api").SmsApi
+        with patch.object(BaseSmsApi, "_contact_iap", return_value={"ok": 1}) as sup:
+            res = SmsApi(self.env)._contact_iap("/api/sms/1/account/create", {"x": 1})
+        self.assertEqual(res, {"ok": 1})
+        sup.assert_called_once()
+
+    def test_smsapi_two_numbers_first_fails(self):
+        import importlib
+
+        SmsApi = importlib.import_module("odoo.addons.deltatech_sms.models.sms_api").SmsApi
+        params = {
+            "messages": [{"content": "Hi", "numbers": [{"number": "+1", "uuid": "u1"}, {"number": "+2", "uuid": "u2"}]}]
+        }
+        account_model = type(self.env["iap.account"])
+        calls = []
+
+        def fake_send(rec, number, content):
+            calls.append((number, content))
+            return {"status": 500, "message": b"fail"} if number == "+1" else {"status": 200, "message": "OK"}
+
+        with (
+            patch.object(account_model, "send_sms", fake_send),
+            patch.object(account_model, "get", return_value=self.env["iap.account"]),
+        ):
+            res = SmsApi(self.env)._contact_iap("/api/sms/3/send", params)
+        self.assertEqual(calls, [("+1", "Hi"), ("+2", "Hi")])
+        self.assertEqual(res[0]["failure_reason"], "fail")
+        self.assertEqual(res[1]["state"], "success")
+
+    def test_smsapi_bytes_reason_is_decoded(self):
+        import importlib
+
+        SmsApi = importlib.import_module("odoo.addons.deltatech_sms.models.sms_api").SmsApi
+        params = {"messages": [{"content": "Hi", "numbers": [{"number": "+1", "uuid": "u1"}]}]}
+        with (
+            patch.object(type(self.env["iap.account"]), "send_sms", return_value={"status": 500, "message": b"fail"}),
+            patch.object(type(self.env["iap.account"]), "get", return_value=self.env["iap.account"]),
+        ):
+            res = SmsApi(self.env)._contact_iap("/api/sms/3/send", params)
+        self.assertEqual(res[0]["failure_reason"], "fail")
+
+    def test_failure_reason_reaches_notification(self):
+        partner = self.env["res.partner"].create({"name": "T", "phone": "+40111111111"})
+        msg = self.env["mail.message"].create({"model": "res.partner", "res_id": partner.id, "body": "x"})
+        notif = self.env["mail.notification"].create(
+            {
+                "mail_message_id": msg.id,
+                "res_partner_id": partner.id,
+                "notification_type": "sms",
+                "sms_id_int": self.sms2.id,
+                "notification_status": "ready",
+            }
+        )
+        tracker = self.env["sms.tracker"].create({"sms_uuid": self.sms2.uuid, "mail_notification_id": notif.id})
+        self.assertTrue(tracker)
+        results = [{"uuid": self.sms2.uuid, "state": "server_error", "failure_reason": "Refused by provider"}]
+        with self._patch_send_batch(results=results):
+            self.sms2._send()
+        self.assertEqual(notif.notification_status, "exception")
+        self.assertEqual(notif.failure_reason, "Refused by provider")
 
     def test_iap_send_sms_4pay_success_and_unidecode(self):
         # Use a non-persisted record to avoid required fields on iap.account
@@ -218,3 +287,22 @@ class TestDeltatechSms(TransactionCase):
             self.assertEqual(res.get("status"), 500)
             self.assertEqual(res.get("data"), False)
             self.assertEqual(res.get("message"), b"fail")
+
+    def test_iap_send_sms_wapi_non_json_error(self):
+        account = self.env["iap.account"].new({"sms_provider": "wapi", "sms_secret": "s", "sms_gateway": "D"})
+
+        class Resp:
+            status_code = 502
+            content = b"<html>Bad Gateway</html>"
+
+            def json(self):
+                raise ValueError("no json")
+
+        import importlib
+
+        iap_mod = importlib.import_module("odoo.addons.deltatech_sms.models.iap")
+        with patch.object(iap_mod, "requests") as preq:
+            preq.post.return_value = Resp()
+            res = account.send_sms("+40999", "Hello")
+        self.assertEqual(res["status"], 500)
+        self.assertEqual(res["message"], b"<html>Bad Gateway</html>")

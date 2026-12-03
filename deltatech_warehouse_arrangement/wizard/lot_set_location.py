@@ -31,6 +31,12 @@ class LotChangeLocation(models.TransientModel):
             if self.lot_scanned:
                 # search for location
                 rack_id = self.env["warehouse.location.rack"].search([("barcode", "=", barcode)])
+                if len(rack_id) > 1:
+                    raise UserError(
+                        self.env._(
+                            "Several locations with barcode %(barcode)s were found, fix the duplicate", barcode=barcode
+                        )
+                    )
                 if not rack_id:
                     raise UserError(self.env._("Location %(barcode)s not found", barcode=barcode))
                 else:
@@ -40,17 +46,40 @@ class LotChangeLocation(models.TransientModel):
                 raise UserError(self.env._("Lot/serial %(barcode)s not found", barcode=barcode))
 
     def do_change(self):
-        if self.lot_id and self.rack_id:
-            values = {
-                "loc_storehouse_id": self.rack_id.section_id.shelf_id.zone_id.storehouse_id.id,
-                "loc_zone_id": self.rack_id.section_id.shelf_id.zone_id.id,
-                "loc_shelf_id": self.rack_id.section_id.shelf_id.id,
-                "loc_section_id": self.rack_id.section_id.id,
-                "loc_rack_id": self.rack_id.id,
-            }
-            self.lot_id.write(values)
+        if not (self.lot_id and self.rack_id):
+            raise UserError(self.env._("Scan a lot and a rack before applying"))
+        values = {
+            "loc_storehouse_id": self.rack_id.section_id.shelf_id.zone_id.storehouse_id.id,
+            "loc_zone_id": self.rack_id.section_id.shelf_id.zone_id.id,
+            "loc_shelf_id": self.rack_id.section_id.shelf_id.id,
+            "loc_section_id": self.rack_id.section_id.id,
+            "loc_rack_id": self.rack_id.id,
+        }
+        self.lot_id.write(values)
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "type": "success",
+                "message": self.env._(
+                    "Lot %(lot)s moved to %(rack)s", lot=self.lot_id.name, rack=self.rack_id.display_name
+                ),
+                "next": self._reopen_action(),
+            },
+        }
 
     def reset(self):
         self.rack_id = False
         self.lot_id = False
         self.lot_scanned = False
+        return self._reopen_action()
+
+    def _reopen_action(self):
+        # the dialog closes after a button; reopen a fresh wizard for the next scan
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": self._name,
+            "view_mode": "form",
+            "target": "new",
+            "name": self.env._("Change Lot Location"),
+        }

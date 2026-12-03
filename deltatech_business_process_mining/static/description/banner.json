@@ -1,0 +1,6 @@
+{
+  "title": "Business Process Mining",
+  "summary": "See how your processes really run, against the reference flow",
+  "icon": "trend",
+  "features": ["Process map and variants", "Bottlenecks with top driver", "Conformance and SLA breaches"]
+}

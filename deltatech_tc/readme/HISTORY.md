@@ -1,3 +1,14 @@
+## 19.0.1.3.0 (2026-12-02)
+
+- **A repeated error keeps one job**: when a job fails with the same error as an earlier job in
+  error (same station, job type, callback and error text), the earlier jobs are deleted and the
+  latest one shows **Repeats** and **First error**. A device that can not be reached no longer
+  leaves one job in error per run. A different error stays a separate job.
+  `deltatech_tc.group_errors = 0` turns grouping off.
+- **Jobs in error are kept 7 days** (was 90): a repeated error now lives on in its latest job,
+  so the history is short. Set `deltatech_tc.error_ttl_days` to keep them longer.
+- The migration groups the jobs already in error the same way.
+
 ## 19.0.1.2.7 (2026-11-15)
 
 - The heartbeat answer (`/tc/heartbeat`) carries `lang`, the language of the station company's

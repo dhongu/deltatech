@@ -135,7 +135,11 @@ ORDER BY
     date_start
 )
 SELECT
-    vehicle_id AS id,
+    row_number() OVER (ORDER BY all_costs.vehicle_id, all_costs.date_start, all_costs.cost_type,
+                       all_costs.cost_type_id) AS id,
+    all_costs.*
+FROM (
+SELECT
     company_id,
     vehicle_id,
     name,
@@ -152,7 +156,6 @@ FROM
     service_costs sc
 UNION ALL (
     SELECT
-        vehicle_id AS id,
         company_id,
         vehicle_id,
         name,
@@ -167,6 +170,7 @@ UNION ALL (
         0 as price
     FROM
         contract_costs cc)
+) all_costs
 """
         drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(SQL("""CREATE or REPLACE VIEW %s as (%s)""", SQL.identifier(self._table), SQL(query)))

@@ -1,3 +1,13 @@
+## 19.0.1.0.6 (2026-12-03)
+
+- [DOC] Consultant sheet (`FISA_CONSULTANT.md`), usage guide with screenshots, demo GIF and screenshot test; description limitations updated after the import fixes.
+
+## 19.0.1.0.5 (2026-12-03)
+
+- [FIX] Import on an order with duplicate products no longer raises `Expected singleton`: the first matching line is updated (#3937).
+- [FIX] Rows skipped at import (unknown product, product not on the order) are reported as warnings instead of disappearing silently (#3937).
+- [FIX] The `order_id` column accepts the order number, not only the database id (#3937).
+
 ## 19.0.1.0.4 (2026-11-03)
 
 - Description and banner rewritten after the code: the lines open from the **Order lines**

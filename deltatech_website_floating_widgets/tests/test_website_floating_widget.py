@@ -1,6 +1,8 @@
 # © 2024 Deltatech
 # See README.rst file on addons root folder for license details
 
+from odoo.exceptions import AccessError
+from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -55,3 +57,31 @@ class TestWebsiteFloatingWidget(TransactionCase):
 
         widget.icon = "fa-envelope"
         self.assertIn("fa-envelope", widget.icon_preview)
+
+
+@tagged("post_install", "-at_install")
+class TestWebsiteFloatingWidgetAccess(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.widget = cls.env["website.floating.widget"].create({"name": "W", "link": "https://example.com"})
+        cls.internal = new_test_user(cls.env, login="fw_internal", groups="base.group_user")
+        cls.designer = new_test_user(
+            cls.env, login="fw_designer", groups="base.group_user,website.group_website_designer"
+        )
+
+    def test_internal_user_read_only(self):
+        widget = self.widget.with_user(self.internal)
+        self.assertEqual(widget.name, "W")
+        with self.assertRaises(AccessError):
+            widget.write({"link": "https://evil.example"})
+        with self.assertRaises(AccessError):
+            widget.unlink()
+        with self.assertRaises(AccessError):
+            self.env["website.floating.widget"].with_user(self.internal).create({"name": "X"})
+
+    def test_designer_can_manage(self):
+        Widget = self.env["website.floating.widget"].with_user(self.designer)
+        new = Widget.create({"name": "D", "link": "https://example.com"})
+        new.write({"link": "https://example.org"})
+        new.unlink()

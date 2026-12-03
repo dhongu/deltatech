@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -47,15 +49,14 @@
        data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
        style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
-  <li class="nav-item mx-1 mb-2">
-    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
-       data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
-       style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
-  </li>
 </ul>
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Manage multiple alternative codes per product and find any item by any of its codes.
 This module is useful when the same product is known under different references &#8212; supplier
 codes, manufacturer part numbers, legacy codes, or customer-specific identifiers &#8212; and your
@@ -64,20 +65,21 @@ team needs to locate it regardless of which code they have at hand.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Adds a dedicated <strong>Alternative</strong> tab on the product form where you can record any number
   of extra codes, reorder them, and optionally hide individual codes from the combined
   display.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Exposes a computed <strong>Alternative Code</strong> field (visible in the product list and on
-  documents) that concatenates all visible codes for quick reference.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Extends product search so that typing an alternative code returns the matching product,
-  on both product templates and their variants. The search is opt-in and tunable from
-  Settings.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>Surfaces the alternative code column on <strong>Sales Order</strong>, <strong>Purchase Order</strong>, and
+  order and transfer lines) that concatenates all visible codes for quick reference.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Extends product search so that typing an alternative code returns the matching product,
+  on both product templates and their variants. The search is opt-in and tunable (result
+  limit, minimum length) from the Inventory settings.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>Surfaces the alternative code column on <strong>Sales Order</strong>, <strong>Purchase Order</strong>, and
   <strong>Stock Move</strong> lines, keeping the code visible throughout the order-to-delivery flow.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Adds a free-text <strong>Used For</strong> field on the product to note what the item can be used for,
   aiding identification and cross-selling.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div>A daily scheduled action (inactive by default) splits codes entered on one line and separated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">;</code> or <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">,</code>
   into one alternative record per code, without creating codes the product already has.
   Spaces are kept as part of the code (OEM numbers such as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">366 200 05 01</code>).
-  Activate it in <strong>Settings &gt; Technical &gt; Scheduled Actions</strong> when needed.</div></div></li></ul>
+  Activate it in <strong>Settings &gt; Technical &gt; Automation &gt; Scheduled Actions</strong> when needed.</div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-configure" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-cogs" style="margin-right:6px;" aria-hidden="true"></span>Configuration</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Alternative Search <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Settings</span></h2>
-<p>Navigate to <strong>Settings &gt; Inventory</strong> (the setting is injected after the <em>Units of Measure</em>
-section) to configure the alternative-code search behaviour:</p>
+<p>Navigate to <strong>Inventory &gt; Configuration &gt; Settings</strong>, section <strong>Products</strong> (the settings are added
+after <em>Units of Measure &amp; Packagings</em>), to configure the alternative-code search and the product
+selection list:</p>
 <table class="table table-bordered" style="font-size:14px;">
 <thead>
 <tr>
@@ -95,21 +97,31 @@ section) to configure the alternative-code search behaviour:</p>
 <td>When enabled, product name-search queries also scan alternative codes.</td>
 </tr>
 <tr>
-<td><strong>Alternative Limit</strong></td>
+<td><strong>Alternative Limit</strong> (shown when <em>Alternative Search</em> is ticked)</td>
 <td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative.limit</code></td>
 <td>10</td>
-<td>Maximum number of extra results returned from the alternative-code search.</td>
+<td>Maximum number of products added to a selection list by alternative code; 0 means no limit.</td>
 </tr>
 <tr>
-<td><strong>Minimum Length</strong></td>
+<td><strong>Minimum Length</strong> (shown when <em>Alternative Search</em> is ticked)</td>
 <td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative.length_min</code></td>
 <td>3</td>
-<td>Minimum number of characters the user must type before the alternative search is triggered.</td>
+<td>Minimum number of characters typed before the alternative codes are searched. A shorter text cannot use the trigram index and would scan the whole table.</td>
+</tr>
+<tr>
+<td><strong>Code Before Name</strong></td>
+<td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative.dropdown_code_first</code></td>
+<td>disabled</td>
+<td>The product selection list shows <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[code] name</code> instead of the name with the code muted on the right.</td>
+</tr>
+<tr>
+<td><strong>Show Stock in Dropdown</strong></td>
+<td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative.dropdown_show_qty</code></td>
+<td>disabled</td>
+<td>The product selection list shows, muted on the right, the quantity on hand of storable products.</td>
 </tr>
 </tbody>
 </table>
-<p>| <strong>Code Before Name</strong> | <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative.dropdown_code_first</code> | disabled | The product selection list shows <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[code] name</code> instead of the name with the code muted on the right. |
-| <strong>Show Stock in Dropdown</strong> | <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative.dropdown_show_qty</code> | disabled | The product selection list shows, muted on the right, the quantity on hand of storable products. |</p>
 <p>These values are stored as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ir.config_parameter</code> system parameters and can also be
 set directly via <strong>Settings &gt; Technical &gt; Parameters &gt; System Parameters</strong> if needed.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Large Databases (Index on Alternative <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Codes)</span></h2>
@@ -188,129 +200,147 @@ ALTER INDEX product_alternative_name_unaccent_gin RENAME TO product_alternative_
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Search and Display <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Options</span></h2>
+<ol>
+<li>Go to <strong>Inventory &gt; Configuration &gt; Settings</strong> and scroll to the <strong>Products</strong> section.</li>
+<li>Tick <strong>Alternative Search</strong> so that typing an alternative code in a product field finds the
+   product. Below it, <strong>Alternative Limit</strong> caps the products added by alternative code (0 = no
+   cap) and <strong>Minimum Length</strong> is the number of characters from which the alternative codes are
+   searched.</li>
+<li>Optionally tick <strong>Code Before Name</strong> (the product selection list shows <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[code] name</code>) and
+   <strong>Show Stock in Dropdown</strong> (the list shows the quantity on hand of storable products).</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Inventory settings, Products section: Alternative Search ticked with Alternative Limit 10 and Minimum Length 3, Code Before Name and Show Stock in Dropdown ticked, all highlighted" src="en/01_setari_cautare_alternativa.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Inventory settings, Products section: Alternative Search ticked with Alternative Limit 10 and Minimum Length 3, Code Before Name and Show Stock in Dropdown ticked, all highlighted</span>
+  </div>
+</div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Adding Alternative Codes to a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Product</span></h2>
 <ol>
-<li>Open <strong>Inventory &gt; Products &gt; Products</strong> (or <strong>Sales &gt; Products &gt; Products</strong>).</li>
-<li>Select or create the product you want to enrich.</li>
-<li>Go to the <strong>Alternative</strong> tab on the product form.</li>
-<li>Click <strong>Add a line</strong> and enter the alternative code in the <strong>Code</strong> column.</li>
-<li>Repeat for every additional code. Use the drag handle to reorder them.</li>
-<li>Tick <strong>Hide</strong> on any code you do not want included in the combined <strong>Alternative Code</strong>
-   display field.</li>
-<li>Save. The <strong>Alternative Code</strong> field (visible in the General Information section and in
-   the product list) is automatically updated.</li>
+<li>Open <strong>Inventory &gt; Products &gt; Products</strong> (or <strong>Sales &gt; Products &gt; Products</strong>) and select the
+   product.</li>
+<li>Go to the <strong>Alternative</strong> tab and click <strong>Add a line</strong>. Enter one code per line in the
+   <strong>Code</strong> column.</li>
+<li>Drag the handle to reorder the codes.</li>
+<li>Tick <strong>Hide</strong> on a code you do not want displayed (for example an old code). A hidden code is
+   still searchable.</li>
+<li>Save.</li>
 </ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Searching by Alternative <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Code</span></h2>
-<p>Once <strong>Alternative Search</strong> is enabled in Settings:</p>
-<ol>
-<li>Open any product selection field &#8212; on a Sales Order line, Purchase Order line, Stock
-   Move, or the product list itself.</li>
-<li>Type part of an alternative code (at least the number of characters set in
-   <strong>Minimum Length</strong>).</li>
-<li>The matching product appears in the dropdown alongside any products whose name matches
-   the same text.</li>
-</ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Alternative Code on Sales and Purchase <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Orders</span></h2>
-<p>The <strong>Alternative Code</strong> column is available (optional, hidden by default) on Sales Order
-and Purchase Order lines. To show it:</p>
-<ol>
-<li>Open a Sales Order (<strong>Sales &gt; Orders &gt; Orders</strong>) or Purchase Order
-   (<strong>Purchase &gt; Orders &gt; Purchase Orders</strong>).</li>
-<li>In the order lines list, click the optional-columns button (the settings icon on the
-   right of the column headers).</li>
-<li>Tick <strong>Alternative Code</strong> to display the column.</li>
-</ol>
-<p>The column is read-only and reflects the concatenated visible codes of the selected
-product.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form, Alternative tab: four codes, the last one hidden" src="en/02_produs_tab_alternative.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form, Alternative tab: four codes, the last one hidden</span>
+  </div>
 </div>
-<div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
-<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.2.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
-<ul>
-<li>The module is listed on Odoo Apps as <em>Alternative Product Codes</em> (was <em>Products Alternative</em>),
-  the same title as its thumbnail and page header. The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_alternative</code>
-  does not change, so existing installations and dependencies are not affected.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.2.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-15)</span></h2>
-<p><strong>Added</strong></p>
-<ul>
-<li><em>Code Before Name</em> option: the product selection list shows the classic <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[code] name</code>
-  again, instead of the Odoo 19 layout with the internal reference muted after the name.</li>
-<li><em>Show Stock in Dropdown</em> option: the muted part of the product selection list shows the
-  quantity on hand of storable products, with the unit of measure. Product names elsewhere
-  (documents, reports, lists) are not affected.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-11)</span></h2>
-<ul>
-<li>Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-05)</span></h2>
-<p><strong>Fixed</strong></p>
-<ul>
-<li>The read access to product alternatives that applied to everyone, with no group, is now
-  granted explicitly to internal, portal and public users. Behavior is unchanged (the website
-  product page still shows the alternatives to visitors), but Odoo no longer logs the
-  deprecated <em>rule has no group</em> warning at install and upgrade.</li>
-<li>The sale order form inheritance matches the kanban and the first text block with
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">hasclass()</code> instead of an exact <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">@class</code> comparison, which Odoo flags as error-prone.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-01)</span></h2>
-<ul>
-<li>Searching a product by alternative code (<em>Search by alternative code</em>
-  option) now keeps the selector's domain: a product hidden from the field by
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_ok</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">purchase_ok</code>, category or company no longer comes back through
-  its alternative code. The alternative code is now one more condition of the
-  product search, so record rules apply as well (ALTERNATIVE-001).</li>
-<li>Variants found by alternative code are shown with their full name
-  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[code] Name</code>), like the other results, instead of the bare name.</li>
-<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">name_search</code> with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">limit=None</code> no longer raises <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">TypeError</code>.</li>
-<li>Negative operators (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">not ilike</code>...) no longer add products by alternative
-  code.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
-<ul>
-<li>Own module icon, instead of the generic gears it had.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-26)</span></h2>
-<ul>
-<li>The index on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product.alternative.name</code> is now a trigram (GIN) index
-  instead of btree. Product search runs <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ilike '%code%'</code>, which the btree
-  index could not serve (sequential scan: 169 ms against 4.6 ms with GIN on
-  1.36 million codes), and btree rejects values over ~2,700 bytes. The
-  existing btree index is replaced when the module is updated. On large
-  databases, see <em>Large Databases</em> in the configuration notes.</li>
-<li>Removed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">index=True</code> from the computed, non-stored <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative_code</code> field,
-  where it had no effect.</li>
-<li>Added an index on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product.alternative.product_tmpl_id</code>. Reading the codes
-  of a product (the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative_ids</code> list, the computed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">alternative_code</code>)
-  scanned the whole table: 40 ms against under 1 ms on 1.36 million codes.</li>
-<li>Configuration notes: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ALTER FUNCTION public.unaccent(text) IMMUTABLE</code> is no
-  longer recommended, because <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">pg_dump</code> does not keep it and the restore fails
-  on the indexes that use <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">unaccent</code>. They now describe the managed-hosting setup
-  (extension in its own schema, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">IMMUTABLE</code> wrapper in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">public</code>), with a
-  script for self-hosted databases, and how to reuse the index that 18.0
-  created (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_alternative_name_unaccent_gin</code>).</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-26)</span></h2>
-<ul>
-<li>Ported from 18.0: the daily <em>Alternative: Split multi-code records</em> cron and
-  the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product.alternative.split_multi_codes()</code> method, which split a record
-  holding several codes on one line (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">A; B, C</code>) into one record per code. The
-  first code stays on the original record; the others inherit its product,
-  sequence and hide flag.</li>
-<li>The cron is inactive by default on new installations. Activate it in
-  <em>Settings &gt; Technical &gt; Scheduled Actions</em> when needed.</li>
-<li>Codes are split only on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">;</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">,</code>. Spaces are never a delimiter, because
-  many OEM part numbers contain them (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">366 200 05 01</code>).</li>
-<li>A single code surrounded by stray delimiters (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">12345,</code>) is cleaned up in
-  place.</li>
-<li>New compared to 18.0: codes the product already has, or that repeat on the
-  same line, are no longer created again. The batch size can be passed as
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">split_multi_codes(limit=...)</code> (default 5000).</li>
-<li>On databases migrated from 18.0 the existing cron record (same XML id) is
-  reused and keeps its current active/inactive state (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">noupdate</code>). It had
-  stopped working because the method was missing on 19.0.</li>
-</ul>
+<p>On the <strong>General Information</strong> tab, <strong>Alternative Code</strong> shows the visible codes joined with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">;</code>.
+<strong>Used For</strong> is a free text field, for example the compatible machines.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form, General Information tab: Alternative Code and Used For highlighted" src="en/03_produs_cod_alternativ.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form, General Information tab: Alternative Code and Used For highlighted</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Searching by Alternative <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Code</span></h2>
+<p>In the product list, the <strong>Alternative Code</strong> column shows the codes of each product. Type a code
+in the search bar and choose <strong>Search Alternatives for: &#8230;</strong>. The search bar also searches <strong>Used
+For</strong> and <strong>Vendor Code</strong> (the vendor's product code).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product list with the Alternative Code column and the search options for W 712" src="en/04_lista_produse_cautare_cod.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product list with the Alternative Code column and the search options for W 712</span>
+  </div>
+</div>
+<p>With <strong>Alternative Search</strong> enabled, type an alternative code in the product field of a sales
+order, a purchase order, a transfer or any other product field: the product with that code is
+proposed together with the products found by name and internal reference. The field's own
+restrictions still apply (for example, a product that cannot be sold is not proposed on a sales
+order).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Request for quotation: OC 90 typed on a new line finds [FU-1001] Filtru ulei motor, with its stock" src="en/05_comanda_achizitie_cautare_cod.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Request for quotation: OC 90 typed on a new line finds [FU-1001] Filtru ulei motor, with its stock</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Alternative Code on Orders and <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Transfers</span></h2>
+<p>The <strong>Alternative Code</strong> column is available, hidden by default, on sales order lines, purchase
+order lines and transfer operations. To show it, click the optional columns button on the right
+of the column headers and tick <strong>Alternative Code</strong>. The column is read-only and shows the visible
+codes of the product.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales order with the Alternative Code column shown on the lines" src="en/06_comanda_vanzare_coloana_cod.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales order with the Alternative Code column shown on the lines</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt, Operations tab, with the Alternative Code column shown" src="en/07_receptie_coloana_cod.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt, Operations tab, with the Alternative Code column shown</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Splitting Codes Entered on One <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Line</span></h2>
+<p>Codes imported on one line and separated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">;</code> or <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">,</code> (for example
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">GDB1330; 0 986 424 795, 8DB 355 019-311</code>) are split into one line per code by the scheduled
+action <strong>Alternative: Split multi-code records</strong>. It is inactive after installation.</p>
+<ol>
+<li>Activate the developer mode and go to <strong>Settings &gt; Technical &gt; Automation &gt; Scheduled
+   Actions</strong>.</li>
+<li>Open <strong>Alternative: Split multi-code records</strong> and switch on <strong>Active</strong>, or click <strong>Run
+   Manually</strong> for a single run.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Scheduled action Alternative: Split multi-code records, with Active and Run Manually highlighted" src="en/08_actiune_planificata_separare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Scheduled action Alternative: Split multi-code records, with Active and Run Manually highlighted</span>
+  </div>
+</div>
+<p>The first code stays on the original line; the others become new lines with the same sequence and
+<strong>Hide</strong> flag. Spaces inside a code are kept, and a code the product already has is not created
+again.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Alternative tab after the split: three separate codes" src="en/09_produs_coduri_separate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Alternative tab after the split: three separate codes</span>
+  </div>
+</div>
 </div>
 </div>
 
@@ -330,18 +360,19 @@ product.</p>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
@@ -388,6 +419,26 @@ product.</p>
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Bring back Odoo 17 discount policy</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/19.0/deltatech_document_weight" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">DW</span>
+              <img src="https://apps.odoocdn.com/apps/assets/19.0/deltatech_document_weight/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Document Weight</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Net and gross weight and volume per line and in total on quotations and invoices</p>
         </div>
       </a>
     </div>
@@ -488,26 +539,6 @@ product.</p>
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Print product labels for the products of a price change document</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/deltatech_pricelist" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">PC</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/deltatech_pricelist/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Pricelist Currency Extension</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Keep product sales prices in a company-wide currency other than the accounting currency</p>
         </div>
       </a>
     </div>

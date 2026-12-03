@@ -14,7 +14,7 @@ class SaleOrder(models.Model):
 
     @api.onchange("phase_id")
     def onchange_phase_id(self):
-        if self.phase_id.invoiced and self.invoice_status == "invoiced":
+        if self.phase_id.invoiced and self.invoice_status != "invoiced":
             raise UserError(self.env._("The order was not invoiced"))
 
     def action_confirm(self):
@@ -76,7 +76,7 @@ class SaleOrder(models.Model):
                 if phase.action_id:
                     # acțiunea se rulează în mediul comenzii (al apelantului), nu în cel sudo al fazei
                     action = order.env["ir.actions.server"].browse(phase.action_id.id)
-                    action.with_context(active_id=order.id, active_model="sale.order").run()
+                    action.with_context(active_id=order.id, active_ids=order.ids, active_model="sale.order").run()
                 if phase.confirmed and order.state == "draft":
                     order.with_context(skip_phase_update=True).action_confirm()
                 if phase.canceled and order.state != "cancel":

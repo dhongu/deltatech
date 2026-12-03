@@ -4,19 +4,13 @@ from odoo import fields, models
 class SaleReport(models.Model):
     _inherit = "sale.report"
 
-    # Add the new field to the report
-    partner_email = fields.Char(string="Partner Email")
+    # Personal data: readable only by sales managers (personal data protection)
+    partner_email = fields.Char(string="Partner Email", groups="sales_team.group_sale_manager")
 
     def _select_additional_fields(self):
         res = super()._select_additional_fields()
-        res["partner_email"] = " partner.email"
+        res["partner_email"] = "partner.email"
         return res
-
-    # def _select_sale(self):
-    #     # Extend the original _select_sale method to include partner_email
-    #     select_ = super()._select_sale()
-    #     select_ += ", partner.email AS partner_email"
-    #     return select_
 
     def _group_by_sale(self):
         # Extend the original _group_by_sale method to include partner_email

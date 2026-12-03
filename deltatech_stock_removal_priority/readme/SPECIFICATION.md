@@ -6,7 +6,7 @@
 
 #### Field: `removal_priority`
 - Type: `Integer`, `store=True`, computed
-- Depends: `product_id`, `location_id`
+- Depends: `product_id`, `product_id.categ_id`, `location_id`, `location_id.usage`
 
 #### Method: `_compute_removal_priority`
 - Reads `stock.removal_priority.default` from `ir.config_parameter` (default: `999`); converts with `int()`, fallback to `999` on `ValueError`/`TypeError`.

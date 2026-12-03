@@ -21,6 +21,8 @@ class MrpProduction(models.Model):
         else:
             res = False
         # determinare produs RAL in functie de atributul culoare pe care il are produsul selectat
+        # Invalidam pigmentul dedus anterior: daca noul produs nu are potrivire, nu ramane cel vechi.
+        self.ral_id = False
 
         attribute_values_ids = self.product_id.product_template_attribute_value_ids.mapped("product_attribute_value_id")
 
@@ -36,8 +38,10 @@ class MrpProduction(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         res = super().create(vals_list)
-        for mrp in res:
-            mrp._onchange_product_id()
+        for mrp, vals in zip(res, vals_list, strict=True):
+            # un ral_id dat explicit in vals nu se suprascrie cu valoarea dedusa din atribut
+            if not vals.get("ral_id"):
+                mrp._onchange_product_id()
             mrp.onchange_ral_id()
         return res
 

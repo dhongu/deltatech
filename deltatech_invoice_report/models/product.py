@@ -8,6 +8,7 @@ from odoo.tools import SQL
 class ProductInvoiceHistory(models.TransientModel):
     _name = "product.invoice.history"
     _description = "product.invoice.history"
+    _order = "year desc"
 
     template_id = fields.Many2one("product.template")
     year = fields.Char(string="Year")
@@ -117,22 +118,7 @@ class ProductTemplate(models.Model):
         self.refresh_invoice_history()
 
     def action_view_invoice(self):
-        action = self.env["ir.actions.actions"]._for_xml_id("account.action_account_invoice_report_all")
-        products = self.env["product.product"]
-        for template in self:
-            products |= template.product_variant_ids
-        action["context"] = {
-            "group_by": ["date:year"],
-            "measures": ["product_qty", "price_average"],
-            "col_group_by": ["move_type"],
-            "group_by_no_leaf": 1,
-            "search_disable_custom_filters": True,
-        }
-        action["domain"] = [
-            ("move_type", "in", ["out_invoice", "out_refund"]),
-            ("product_id", "in", products.ids),
-        ]
-        return action
+        return self.product_variant_ids._action_view_invoice_analysis()
 
 
 class ProductProduct(models.Model):
@@ -142,15 +128,19 @@ class ProductProduct(models.Model):
         return self.product_tmpl_id.refresh_invoice_history()
 
     def action_view_invoice(self):
+        return self._action_view_invoice_analysis()
+
+    def _action_view_invoice_analysis(self):
+        """Open Invoice Analysis on the sales invoices of these products, by year and move type."""
         action = self.env["ir.actions.actions"]._for_xml_id("account.action_account_invoice_report_all")
         action["context"] = {
-            "group_by": ["date:year"],
-            "measures": ["product_qty", "price_average"],
-            "col_group_by": ["move_type"],
-            "group_by_no_leaf": 1,
+            "search_default_current": 1,
+            "group_by": ["invoice_date:year"],
+            "pivot_measures": ["quantity", "price_subtotal"],
+            "pivot_column_groupby": ["move_type"],
+            "graph_measure": "quantity",
             "search_disable_custom_filters": True,
         }
-
         action["domain"] = [
             ("move_type", "in", ["out_invoice", "out_refund"]),
             ("product_id", "in", self.ids),

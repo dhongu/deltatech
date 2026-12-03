@@ -1,3 +1,14 @@
+## 19.0.1.0.11 (2026-12-02)
+
+- Fixed (#3528): the scheduled action now sends only for the companies with *Email feedback after
+  sale* enabled, and each invoice uses the *Email Template Request Feedback* of its company (the
+  module template remains the fallback).
+- Fixed (#3527): the template subject, sender, recipient and language use the `{{ ... }}` syntax of
+  Odoo 19, so they are rendered instead of kept as literal `${...}` text.
+- Sending ported to Odoo 19 (`message_post_with_source` instead of the removed
+  `xmlid_to_res_id` / `message_post_with_template`), needed to use the company template (#3525).
+- Tests for the company filter, the company template and the rendered template fields.
+
 ## 19.0.1.0.10 (2026-11-18)
 
 - Consultant sheet (FISA_CONSULTANT.md) and usage page (USAGE.md), with screenshots in Romanian and

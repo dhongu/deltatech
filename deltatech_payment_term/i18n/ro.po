@@ -6,10 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-02 04:17+0000\n"
+"POT-Creation-Date: 2026-12-01 17:09+0000\n"
 "PO-Revision-Date: 2026-10-02 04:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -29,17 +30,17 @@ msgstr "Avans"
 #. module: deltatech_payment_term
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_term.view_account_payment_term_rate_wizard_form
 msgid "Apply"
-msgstr ""
+msgstr "Aplică"
 
 #. module: deltatech_payment_term
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_term.view_account_payment_term_rate_wizard_form
 msgid "Cancel"
-msgstr ""
+msgstr "Anulează"
 
 #. module: deltatech_payment_term
 #: model:ir.model,name:deltatech_payment_term.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #. module: deltatech_payment_term
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_term.view_payment_term_form
@@ -49,12 +50,12 @@ msgstr "Generare rate"
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__day_of_the_month
@@ -63,6 +64,7 @@ msgstr "Ziua din lună"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_move__display_name
+#: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_line__display_name
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__display_name
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_res_partner__display_name
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_sale_order__display_name
@@ -70,17 +72,23 @@ msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: deltatech_payment_term
+#: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_line__nb_months
+msgid "Extra Months"
+msgstr "Luni în plus"
+
+#. module: deltatech_payment_term
 #: model:ir.model.fields.selection,name:deltatech_payment_term.selection__account_payment_term_rate_wizard__value__fixed
 msgid "Fixed Amount"
-msgstr ""
+msgstr "Sumă fixă"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_move__id
+#: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_line__id
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__id
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_res_partner__id
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_sale_order__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_bank_statement_line__in_rates
@@ -96,12 +104,12 @@ msgstr "Notă contabilă"
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare făcută de"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultima actualizare pe"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__name
@@ -119,18 +127,23 @@ msgstr "Număr de rate"
 #: model:ir.model,name:deltatech_payment_term.model_account_payment_term_rate_wizard
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_term.view_account_payment_term_rate_wizard_form
 msgid "Payment Term Rate Wizard"
-msgstr ""
+msgstr "Asistent generare rate"
+
+#. module: deltatech_payment_term
+#: model:ir.model,name:deltatech_payment_term.model_account_payment_term_line
+msgid "Payment Terms Line"
+msgstr "Linie termen de plată"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields.selection,name:deltatech_payment_term.selection__account_payment_term_rate_wizard__value__percent
 msgid "Percent"
-msgstr ""
+msgstr "Procent"
 
 #. module: deltatech_payment_term
 #. odoo-python
 #: code:addons/deltatech_payment_term/wizard/payment_term.py:0
 msgid "Percentages for Advance must be between 0 and 100."
-msgstr ""
+msgstr "Procentul avansului trebuie să fie între 0 și 100."
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__rate_value
@@ -141,7 +154,7 @@ msgstr "Valoare rată"
 #. odoo-python
 #: code:addons/deltatech_payment_term/wizard/payment_term.py:0
 msgid "Rate must be greater than 1"
-msgstr ""
+msgstr "Numărul de rate trebuie să fie cel puțin 1"
 
 #. module: deltatech_payment_term
 #: model:ir.actions.act_window,name:deltatech_payment_term.action_account_moves_sale
@@ -162,16 +175,27 @@ msgstr "Comandă de vânzare"
 #: model:ir.model.fields,help:deltatech_payment_term.field_account_payment_term_rate_wizard__value
 msgid "Select here the kind of valuation related to this payment terms line."
 msgstr ""
+"Alegeți aici felul valorii pentru liniile termenului de plată: procent din "
+"total sau sumă fixă."
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__term_id
 msgid "Term"
-msgstr ""
+msgstr "Termen"
 
 #. module: deltatech_payment_term
 #: model:ir.model.fields,field_description:deltatech_payment_term.field_account_payment_term_rate_wizard__value
 msgid "Type"
 msgstr "Tip"
+
+#. module: deltatech_payment_term
+#: model:ir.model.fields,help:deltatech_payment_term.field_account_payment_term_line__nb_months
+msgid ""
+"With 'Days end of month on the', the due date moves this many more months "
+"(the rate is due on the selected day of the month)."
+msgstr ""
+"Cu „Zile la sfârșitul lunii în data de”, scadența se mută cu încă atâtea "
+"luni (rata e scadentă în ziua aleasă a lunii)."
 
 #. module: deltatech_payment_term
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_term.view_account_payment_term_rate_wizard_form

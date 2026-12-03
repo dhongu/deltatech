@@ -19,9 +19,9 @@ Sale Team Access Control
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_team/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_team
-    :alt: 5 automated tests · 100% code coverage
+    :alt: 7 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -58,6 +58,14 @@ the same user still applies.
 
 Changelog
 =========
+
+19.0.1.0.6 (2026-11-30)
+-----------------------
+
+- Fix: the *User: All Documents* group no longer replaces its implied
+  groups with *Team Manager*; it only adds *Team Manager* to them. On
+  existing databases, the update restores the standard implied group
+  *User: Own Documents Only*.
 
 19.0.1.0.5 (2026-11-11)
 -----------------------
@@ -96,6 +104,14 @@ Authors
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+
+Current maintainer:
+
+|maintainer-dhongu| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_team>`_ project on GitHub.
 

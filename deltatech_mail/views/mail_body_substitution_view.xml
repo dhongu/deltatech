@@ -10,6 +10,19 @@
                 </list>
             </field>
         </record>
+        <record id="mail_body_substitution_form" model="ir.ui.view">
+            <field name="name">email.body.substitution.form</field>
+            <field name="model">mail.body.substitution</field>
+            <field name="arch" type="xml">
+                <form string="Body Substitution">
+                    <group>
+                        <field name="name" />
+                        <field name="body_part" />
+                        <field name="substitution" />
+                    </group>
+                </form>
+            </field>
+        </record>
         <record id="action_mail_body_substitution" model="ir.actions.act_window">
             <field name="name">Body Substitution</field>
             <field name="res_model">mail.body.substitution</field>

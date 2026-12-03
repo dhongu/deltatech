@@ -19,9 +19,9 @@ Purchase Price
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_price/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-28%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_price
-    :alt: 21 automated tests · 91% code coverage
+    :alt: 28 automated tests · 91% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -151,6 +151,30 @@ rule can use **Last Purchase Price** as its base price.
 Changelog
 =========
 
+19.0.1.2.16 (2026-11-20)
+------------------------
+
+- **Fix: the upgrade no longer fails when the template still has a
+  numeric ``last_purchase_price``** (#3587). The migration to 19.0.1.2.6
+  assigned the numeric template price to the company-dependent
+  (``jsonb``) column of the variants, which raised a type error, or a
+  missing-column error when the column did not exist yet. The column is
+  now created if missing, the value is written under the company key
+  (every company for a shared template), a value already migrated is
+  kept, and all active variants of a multi-variant template receive the
+  price instead of losing it.
+
+19.0.1.2.15 (2026-11-12)
+------------------------
+
+- **Change: editing the price on a vendor line
+  (``product.supplierinfo``) no longer updates the last purchase price
+  of the product.** The last purchase price is now changed only by a
+  manual edit on the product or by a receipt, not as a side effect of
+  creating or changing a vendor price. Removed the
+  ``update_last_purchase_price`` method and the ``from_po_confirmation``
+  context key it needed.
+
 19.0.1.2.14 (2026-11-06)
 ------------------------
 
@@ -238,10 +262,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_purchase_price>`_ project on GitHub.
 

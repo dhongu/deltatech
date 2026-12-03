@@ -19,9 +19,9 @@ Sale Order Phases
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_stage/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2076%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_stage
-    :alt: 10 automated tests · 76% code coverage
+    :alt: 12 automated tests · 79% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -93,6 +93,15 @@ further phase changes:
 
 Changelog
 =========
+
+19.0.1.2.10 (2026-11-13)
+------------------------
+
+- Fix: posting an invoice linked to a sale order no longer raises
+  ``AccessError`` on ``sale.order.phase`` for users without sales rights
+  (e.g. accountants); only reading the phases and writing ``phase_id``
+  use elevated rights; the phase server action, confirmation and
+  cancellation still run with the current user's rights.
 
 19.0.1.2.9 (2026-10-22)
 -----------------------
