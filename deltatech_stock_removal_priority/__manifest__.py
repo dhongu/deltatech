@@ -5,7 +5,7 @@
     "images": ["static/description/main_screenshot.png"],
     "name": "Stock Removal Location by Priority",
     "summary": "Pick stock from locations in a configurable priority order",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.4",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",
@@ -16,4 +16,5 @@
     "installable": True,
     "application": False,
     "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
 }

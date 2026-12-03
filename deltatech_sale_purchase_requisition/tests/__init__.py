@@ -4,3 +4,4 @@
 
 
 from . import test_sale_purchase_requisition
+from . import test_screenshots

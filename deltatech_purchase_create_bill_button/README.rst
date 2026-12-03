@@ -22,9 +22,9 @@ Purchase Create Bill Button
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_create_bill_button/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_create_bill_button
-    :alt: 8 automated tests · 100% code coverage
+    :alt: 12 automated tests · 95% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -47,6 +47,12 @@ the Requests for Quotation list (the default dashboard list) lost it.
 This module restores it there as well, so several purchase orders can be
 selected and billed in one go — including returns, which Odoo converts
 automatically into a vendor credit note when the total is negative.
+
+Bills created this way contain only the lines that still have a quantity
+to bill: a product left in backorder after a partial receipt is no
+longer copied to the bill with quantity 0, and sections left without
+lines are removed. If nothing is left to bill, a clear message is shown
+instead of an empty bill.
 
 **Table of contents**
 
@@ -101,6 +107,16 @@ fields stay empty.
 |Generated bill with Reference and Payment Reference taken from the
 order|
 
+Only the lines that still have a quantity to bill are copied to the
+bill. If a product was left in backorder after a partial receipt, it
+does not show up with quantity 0: it will be billed when it is received.
+A section (and the notes under it) is kept only if at least one billed
+product line remains under it. When several orders are selected from the
+list, an order with nothing to bill is skipped instead of producing an
+empty bill. If none of the selected orders has a quantity left to bill,
+no bill is created and the message "There is nothing to bill: no
+quantity left to invoice on the selected orders." is shown.
+
 As with any bill generated from purchases, review the amounts, taxes and
 accounts on the lines before confirming it.
 
@@ -110,6 +126,15 @@ accounts on the lines before confirming it.
 
 Changelog
 =========
+
+19.0.1.1.5 (2026-11-13)
+-----------------------
+
+- "Create Bills" no longer brings the lines with nothing to invoice (for
+  example a product left in backorder after a partial receipt, which
+  arrived with quantity 0). Sections left without lines are removed too.
+  If no order has a quantity to invoice, a clear message is shown
+  instead of an empty bill.
 
 19.0.1.1.4 (2026-10-17)
 -----------------------

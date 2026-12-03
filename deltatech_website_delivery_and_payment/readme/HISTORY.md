@@ -1,3 +1,18 @@
+## 19.0.2.1.13 (2026-12-03)
+
+- Consultant sheet and USAGE: the refusal at transaction creation ("This payment method is not available for
+  your order."), the server-side check in the automatic behaviour, a verification step and the new error message; Romanian translation of the refusal message.
+
+## 19.0.2.1.12 (2026-12-03)
+
+- Fix: the provider restrictions (value limit, restricted partner tags, providers allowed by the carrier) are
+  now enforced when the transaction is created (`/shop/payment/transaction/<order_id>`), not only when the
+  list of providers is displayed. A request with the id of an excluded provider is refused.
+
+## 19.0.2.1.11 (2026-11-24)
+
+- The demo GIF is kept only in English (`static/description/en/demo.gif`), the language of the Apps Store page; the Romanian copy is removed.
+
 ## 19.0.2.1.10 (2026-11-20)
 
 - Description: delivery methods read only the tags of the customer's company; payment providers read the tags of

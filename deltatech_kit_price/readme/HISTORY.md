@@ -4,6 +4,12 @@
 
 # Changelog
 
+## 19.0.0.0.5 (2026-12-03)
+
+- Fix: the template-level fallback for the kit bill no longer picks a bill
+  dedicated to another variant of the same template; only bills without a
+  specific variant are used (#3394).
+
 ## 19.0.0.0.4 (2026-10-22)
 
 - Listed on Odoo Apps as *Kit Price on Sale Orders* (was *Kit Price*). The technical name `deltatech_kit_price` does not change.

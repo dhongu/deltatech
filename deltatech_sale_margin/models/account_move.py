@@ -60,6 +60,18 @@ class AccountInvoiceLine(models.Model):
     #     return super(AccountInvoiceLine, self).create(vals_list)
 
     def get_purchase_price(self):
+        """Cost of the line: from the delivery, else (fallback) the refund rule or the product cost."""
+        self.ensure_one()
+        purchase_price = self._get_delivery_purchase_price()
+        if not purchase_price:
+            if self.move_id.move_type == "out_refund":
+                purchase_price = self._get_refund_purchase_price_from_invoice()
+            else:
+                purchase_price = self.product_id.standard_price
+        return purchase_price
+
+    def _get_delivery_purchase_price(self):
+        """Unit cost taken from the done stock moves of the line, 0.0 when there is none."""
         self.ensure_one()
         purchase_price = 0.0
         pickings = self.env["stock.picking"]
@@ -121,11 +133,6 @@ class AccountInvoiceLine(models.Model):
             # if price_unit_list:
             #     purchase_price = abs(sum(price_unit_list)) / len(price_unit_list)
 
-        if not purchase_price:
-            if self.move_id.move_type == "out_refund":
-                purchase_price = self._get_refund_purchase_price_from_invoice()
-            else:
-                purchase_price = self.product_id.standard_price
         return purchase_price
 
     def _get_refund_purchase_price_from_invoice(self):
@@ -168,11 +175,13 @@ class AccountInvoiceLine(models.Model):
           stored (possibly set by hand) is the best value there is.
         """
         self.ensure_one()
-        purchase_price = self.get_purchase_price()
+        purchase_price = self._get_delivery_purchase_price()
         if purchase_price:
             return purchase_price
         if self.move_id.move_type == "out_refund":
-            return 0.0
+            return self._get_refund_purchase_price_from_invoice()
+        # no delivery cost: do not fall back on the current product cost, it would overwrite
+        # a cost corrected by hand
         return None
 
     def get_bom_price(self, moves, bom):

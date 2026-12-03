@@ -147,8 +147,8 @@ class TestTcQueue(TransactionCase):
         now = fields.Datetime.now()
         old_done = self._job(state="done", done_at=now - timedelta(days=31))
         new_done = self._job(state="done", done_at=now - timedelta(days=5))
-        old_error = self._job(state="error", done_at=now - timedelta(days=91))
-        new_error = self._job(state="error", done_at=now - timedelta(days=31))
+        old_error = self._job(state="error", done_at=now - timedelta(days=8))
+        new_error = self._job(state="error", done_at=now - timedelta(days=5))
         pending = self._job()
         claimed = self._job(state="claimed", claimed_at=now - timedelta(days=200))
         self.Job._gc_jobs()
@@ -183,3 +183,57 @@ class TestTcQueue(TransactionCase):
     def test_cron_is_installed(self):
         cron = self.env.ref("deltatech_tc.ir_cron_deltatech_tc_gc_jobs")
         self.assertEqual(cron.code, "model._gc_jobs()")
+
+    # ------------------------------------------------------------------
+    # repeated errors
+    # ------------------------------------------------------------------
+    def _http_fail(self, error, station=None, when=None):
+        job = self._job(
+            "http_request",
+            station=station,
+            payload=json.dumps({"url": "http://192.168.1.50/x", "method": "GET"}),
+            callback_model="res.partner",
+            callback_res_id=0,
+            callback_method="_tc_on_response",
+        )
+        job._store_result("error", error=error)
+        if when:
+            # backdate the failure, keeping an earlier first occurrence already absorbed
+            job.write({"done_at": when, "first_error_at": min(when, job.first_error_at)})
+        return job
+
+    def test_repeated_error_keeps_latest_job_with_count_and_first_occurrence(self):
+        now = fields.Datetime.now()
+        first = self._http_fail("Connection refused", when=now - timedelta(minutes=2))
+        self._http_fail("Connection  refused\n", when=now - timedelta(minutes=1))
+        last = self._http_fail("Connection refused")
+        jobs = self.Job.search([("station_id", "=", self.station.id), ("state", "=", "error")])
+        self.assertEqual(jobs, last, "Only the latest job of a repeated error is kept.")
+        self.assertEqual(last.error_repeat_count, 3)
+        self.assertEqual(last.first_error_at, now - timedelta(minutes=2))
+        self.assertFalse(first.exists())
+
+    def test_other_error_or_station_stays_apart(self):
+        refused = self._http_fail("Connection refused")
+        timeout = self._http_fail("Timeout")
+        foreign = self._http_fail("Connection refused", station=self.other)
+        ping = self._job()
+        ping._store_result("error", error="Connection refused")
+        jobs = refused | timeout | foreign | ping
+        self.assertEqual(jobs.exists(), jobs)
+        self.assertEqual(jobs.mapped("error_repeat_count"), [1, 1, 1, 1])
+        self.assertTrue(refused.first_error_at)
+
+    def test_grouping_can_be_turned_off(self):
+        self._set_param("group_errors", "0")
+        a = self._http_fail("Connection refused")
+        b = self._http_fail("Connection refused")
+        self.assertEqual((a | b).exists(), a | b)
+        self.assertEqual(b.error_repeat_count, 1)
+
+    def test_retry_resets_repeat_count(self):
+        self._http_fail("Connection refused")
+        job = self._http_fail("Connection refused")
+        job.action_retry()
+        self.assertEqual(job.error_repeat_count, 1)
+        self.assertFalse(job.first_error_at)

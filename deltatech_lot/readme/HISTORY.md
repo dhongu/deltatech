@@ -1,3 +1,14 @@
+## 19.0.1.0.5 (2026-12-03)
+
+- Fix: the lot name generated at validation uses the lot sequence of the product (custom
+  prefix) instead of the generic sequence.
+- Fix: no lot number is consumed for a line that already has a lot, or on operation types that
+  do not create lots (no more gaps in the numbering).
+- Fix: the location field is no longer added a second time to the lot form; the standard
+  field, visible to stock managers only, is used, so operators cannot relocate stock from the lot form.
+- Removed dead code (`_default_lot_name`, `onchange_location_id`).
+  Refs #3952.
+
 ## 19.0.1.0.4 (2026-10-22)
 
 - Listed on Odoo Apps as *Lot Generation & Selection* (was *Generate/Select lot*). The technical name `deltatech_lot` does not change.

@@ -1,5 +1,23 @@
 # Changelog
 
+## 19.0.3.12.7 (2026-12-03)
+
+- Fix: the 19.0.3.0.0 migration from partners to employees now works per deduction company: the
+  employee is searched and created in the company of the deduction and the update only touches the
+  deductions of that company, instead of giving one employee to the deductions of all companies
+  that share a work contact (#3385).
+
+## 19.0.3.12.6 (2026-11-28)
+
+- The totals of an expenses deduction (**Total Amount**, **Vouchers Amount**, **Total Diem** and
+  **Difference**) now depend on the tax and subtotal amounts of the lines, so editing the amount of an
+  existing line no longer leaves stale totals in the cache of the same transaction.
+
+## 19.0.3.12.5 (2026-11-26)
+
+- Moving a **supplier payment allocation** to a line of a done or cancelled deduction is refused, as
+  on create: the destination deduction is now checked as well as the source one (#3975).
+
 ## 19.0.3.12.4 (2026-11-20)
 
 - An expense entered with the **gross receipt amount** and a single percentage tax excluded from price

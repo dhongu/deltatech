@@ -19,9 +19,9 @@ Report Packaging
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_report_packaging
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-29%20automated%20tests%20%C2%B7%2098%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-29%20automated%20tests%20%C2%B7%2099%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_report_packaging
-    :alt: 29 automated tests · 98% code coverage
+    :alt: 29 automated tests · 99% code coverage
 
 |badge1| |badge2| |badge3| |badge_tests|
 
@@ -162,16 +162,19 @@ Authors
 Maintainers
 -----------
 
-.. |maintainer-cojocariudaniel1| image:: https://github.com/cojocariudaniel1.png?size=40px
-    :target: https://github.com/cojocariudaniel1
-    :alt: cojocariudaniel1
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
+.. |maintainer-cojocariudaniel1| image:: https://github.com/cojocariudaniel1.png?size=40px
+    :target: https://github.com/cojocariudaniel1
+    :alt: cojocariudaniel1
 
 Current maintainers:
 
-|maintainer-cojocariudaniel1| |maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| |maintainer-cojocariudaniel1| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_report_packaging>`_ project on GitHub.
 

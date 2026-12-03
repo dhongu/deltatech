@@ -114,6 +114,36 @@ class TestProductInvoiceHistory(TransactionCase):
         self.assertEqual(history_record.qty_in, 10.0)
         self.assertEqual(history_record.qty_out, 5.0)
 
+    def _assert_action_groups_by_year(self, action):
+        """The grouping and the measures of the action exist on the report and the read works."""
+        context = action["context"]
+        report = self.env["account.invoice.report"]
+        for field_name in context["pivot_measures"] + [context["graph_measure"]]:
+            self.assertIn(field_name, report._fields)
+        groups = report.with_context(**context)._read_group(
+            action["domain"], groupby=context["group_by"] + context["pivot_column_groupby"], aggregates=["quantity:sum"]
+        )
+        self.assertTrue(groups)
+        self.assertEqual(sum(quantity for _year, _move_type, quantity in groups), 5.0)
+
+    def test_action_view_invoice_filters_posted(self):
+        """The action opens with the standard "Invoiced" filter, so drafts are left out."""
+        draft = self.invoice_out.copy()
+        self.assertEqual(draft.state, "draft")
+        action = self.product.action_view_invoice()
+        self.assertEqual(action["context"]["search_default_current"], 1)
+        search_view = self.env.ref("account.view_account_invoice_report_search")
+        self.assertIn('name="current"', search_view.arch)
+        domain = action["domain"] + [("state", "not in", ("draft", "cancel"))]
+        quantity = sum(self.env["account.invoice.report"].search(domain).mapped("quantity"))
+        self.assertEqual(quantity, 5.0)
+
+    def test_action_view_invoice_buttons_in_forms(self):
+        for view_ref in ("product.product_template_form_view", "product.product_normal_form_view"):
+            model = "product.template" if "template" in view_ref else "product.product"
+            arch = self.env[model].get_view(self.env.ref(view_ref).id)["arch"]
+            self.assertIn('name="action_view_invoice"', arch)
+
     def test_action_view_invoice_template(self):
         # Test action_view_invoice method on product template
         action = self.product_template.action_view_invoice()
@@ -124,9 +154,7 @@ class TestProductInvoiceHistory(TransactionCase):
                 ("product_id", "in", self.product_template.product_variant_ids.ids),
             ],
         )
-        self.assertIn("context", action)
-        self.assertIn("group_by", action["context"])
-        self.assertIn("measures", action["context"])
+        self._assert_action_groups_by_year(action)
 
     def test_action_view_invoice_product(self):
         # Test action_view_invoice method on product product
@@ -135,9 +163,7 @@ class TestProductInvoiceHistory(TransactionCase):
             action["domain"],
             [("move_type", "in", ["out_invoice", "out_refund"]), ("product_id", "in", self.product.ids)],
         )
-        self.assertIn("context", action)
-        self.assertIn("group_by", action["context"])
-        self.assertIn("measures", action["context"])
+        self._assert_action_groups_by_year(action)
 
 
 @tagged("post_install", "-at_install")

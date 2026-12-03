@@ -31,8 +31,10 @@ which does the heavy work and writes the answer back in your database.
 This module holds what all those services share; each service module
 adds only its own fields, buttons and the way it writes the answer.
 
-- **One account per service**: *Settings > Technical > Terrabit
-  Services* lists the services installed, with their credits left.
+- **One account per service**: *Settings > Terrabit Credits > Services
+  and Credits* lists the services installed, with their credits left
+  (also in developer mode, under *Settings > Technical > Terrabit
+  Services*).
 - **Activation in one click**: the **Activate** button registers the
   database at the Terrabit server; the account token comes back by
   itself, with the trial credits of the service. Nothing to copy or
@@ -40,6 +42,12 @@ adds only its own fields, buttons and the way it writes the answer.
 - **Buy and check credits**: **Buy Credits** opens the credit page of
   your account on the Terrabit server; **Refresh Credits** asks the
   credits left, which are also updated with every answer.
+- **Credit usage**: *Settings > Terrabit Credits > Credit Usage* lists
+  each charged answer with the credits used and the credits left after
+  it, with a total, a graph and a pivot by service and month; the
+  **Credit Usage** button of a service opens its own. The Terrabit
+  server sends the cost with each answer; requests answered before this
+  version have no cost.
 - **Requests you can follow**: *Terrabit Services > Requests* shows each
   request, its status and the error, if any. A request without answer
   after 10 minutes is sent once more.
@@ -59,7 +67,10 @@ For developers: a service module creates an ``x_iap_online_service``
 record (``x_code``, ``x_server``) and, optionally, an *apply* server
 action (``x_apply_action_id``) that receives the answer in the context
 key ``iap_answer``; its documents create ``x_iap_online_request``
-records with ``x_kind = 'request'``.
+records with ``x_kind = 'request'``. A record created with
+``x_state = 'done'`` is not sent: it records a charge the server
+reported otherwise (``x_cost``, ``x_balance_after``), shown in **Credit
+Usage**.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -74,95 +85,188 @@ records with ``x_kind = 'request'``.
 Usage
 =====
 
-The screens of this module are for administrators, in developer mode
-(*Settings > Technical*). Install it together with a Terrabit service
-module (e.g. ``l10n_ro_anaf_partner_online``), which creates the service
-record.
+The screens of this module are for administrators, in *Settings >
+Terrabit Credits*, without the developer mode. Install it together with
+a Terrabit service module (e.g. ``l10n_ro_anaf_partner_online``), which
+creates the service record.
 
-1. **Open the menu**: activate the developer mode, then go to *Settings
-   > Technical > Terrabit Services*. It has two entries: **Services**
-   and **Requests**.
+1.  **Open the menu**: in *Settings*, the **Terrabit Credits** menu (1)
+    has two entries (2): **Services and Credits** and **Credit Usage**.
+    In developer mode, the same services and the full list of requests
+    are also under *Settings > Technical > Terrabit Services*.
 
-   |Technical menu of Settings scrolled to the Terrabit Services
-   section, with the Services and Requests entries highlighted|
+    |Settings app with the Terrabit Credits menu open in the top bar (1)
+    and its dropdown with Services and Credits and Credit Usage (2)|
 
-2. **Check the service**: *Terrabit Services > Services* lists one line
-   per installed service, with its **Service Code** and **Credits
-   Left**.
+2.  **Check the service**: *Terrabit Credits > Services and Credits*
+    lists one line per installed service, with its **Service Code** and
+    **Credits Left**.
 
-   |Terrabit Services list with one line: the ANAF Partner Data service,
-   the code anaf_partner_online and the credits left|
+    |Terrabit Services list with two lines; the TEST ANAF Partner Data
+    line, with the code anaf_partner_online and 4.860 credits left, is
+    highlighted|
 
-3. **Activate the service**: open it and click **Activate**, the only
-   button of a service not yet active. The database is registered at the
-   Terrabit server and an activation request (``register``) appears in
-   *Requests*; a few seconds later the account token comes back by
-   itself, with the trial credits. Nothing to copy or paste.
+3.  **Activate the service**: open it and click **Activate**, the only
+    button of a service not yet active. The database is registered at
+    the Terrabit server and an activation request (``register``) appears
+    in *Requests*; a few seconds later the account token comes back by
+    itself, with the trial credits. Nothing to copy or paste.
 
-   |Form of the ANAF Partner Data service not yet active: only the
-   Activate button in the header, highlighted (1), then Service Code
-   anaf_partner_online, the Server URL and Credits Left at 0.00|
+    |Form of a TEST ANAF Partner Data service not yet active: only the
+    Activate button in the header, highlighted, then Service Code
+    anaf_partner_online, the Server URL and Credits Left at 0.000|
 
-4. **Use the active service**: right after the click, the header shows
-   **Activate Again**, **Refresh Credits** and **Buy Credits**. Check in
-   *Requests* that the activation is *Done* before using them; if it is
-   in error, click **Activate Again**.
+4.  **Use the active service**: right after the click, the header shows
+    **Activate Again**, **Refresh Credits** and **Buy Credits**. Check
+    in *Requests* that the activation is *Done* before using them; if it
+    is in error, click **Activate Again**. The **Credit Usage** button,
+    at the top, opens the credit usage of the service (step 11).
 
-   |Form of the active ANAF Partner Data service: Activate Again,
-   Refresh Credits (1) and Buy Credits (2) in the header, then Service
-   Code, Server URL and Credits Left (3)|
+    |Form of the active TEST ANAF Partner Data service: the Credit Usage
+    button at the top; Activate Again, Refresh Credits (1) and Buy
+    Credits (2) in the header, then Service Code, Server URL and Credits
+    Left 4.860 (3)|
 
-5. **Refresh the credits**: **Refresh Credits** asks the server for the
-   credits left; a notification confirms the request and **Credits
-   Left** is updated in a few seconds. The credits are also updated with
-   every answer of the service.
+5.  **Refresh the credits**: **Refresh Credits** asks the server for the
+    credits left; a notification confirms the request and **Credits
+    Left** is updated in a few seconds. The credits are also updated
+    with every answer of the service.
 
-   |Service form after Refresh Credits, with the Terrabit notification:
-   Request sent: the credits are updated in a few seconds|
+    |TEST ANAF Partner Data service form after Refresh Credits, with the
+    Terrabit notification highlighted: Request sent: the credits are
+    updated in a few seconds|
 
-6. **Buy credits**: **Buy Credits** opens, in a new browser tab, the
-   credit page of your account on the Terrabit server. After the
-   purchase, click **Refresh Credits**.
+6.  **Buy credits**: **Buy Credits** opens, in a new browser tab, the
+    credit page of your account on the Terrabit server. After the
+    purchase, click **Refresh Credits**.
 
-   |Credit page of the Terrabit server: Buy credits for ANAF Partner
-   (Odoo Online) and the Your account box with the credits of the
-   account|
+    |Credit page of the Terrabit server: Buy credits for ANAF Partner
+    (Odoo Online) and the Your account box with the credits of the
+    account|
 
-7. **Follow the requests**: *Terrabit Services > Requests* lists the
-   requests, newest first, with their **Request Type**, **Status** and
-   **Error**. Requests in error are red, requests still waiting are
-   blue; the **Errors** and **Waiting** filters narrow the list. A
-   request without answer 10 minutes after its creation is sent once
-   more, automatically.
+7.  **Follow the requests**: in developer mode, *Settings > Technical >
+    Terrabit Services > Requests* lists all the requests, newest first,
+    with their **Request Type**, **Status**, **Error** and **Credits
+    Used**. Requests in error are red, requests still waiting are blue;
+    the **Errors** and **Waiting** filters narrow the list. A request
+    without answer 10 minutes after its creation is sent once more,
+    automatically.
 
-   |Terrabit Requests list, newest first, with credit (balance) and
-   partner lookup (request) requests: the lines with the Error status
-   are red and their Invalid CUI errors are highlighted|
+    |Terrabit Requests list, newest first, with a credit (balance)
+    request and partner lookup (request) requests: the lines with the
+    Error status are red and their Invalid CUI errors are highlighted
+    (1, 2); the last column, Credits Used, shows 0.020 for the answered
+    requests and 0.000 for those in error|
 
-8. **Read a request in error**: open it to see the service, the input,
-   the document it was sent from (**Document Model**, **Document ID**),
-   the **Status** and the **Error**. Fix the data on that document and
-   send the request again from the service module.
+8.  **Read a request in error**: open it to see the service, the input,
+    the document it was sent from (**Document Model**, **Document ID**),
+    the **Status**, the **Error**, **Credits Used** and **Credits Left
+    After**. A request refused by the server uses no credits. Fix the
+    data on that document and send the request again from the service
+    module.
 
-   |Read-only form of an ANAF Partner Data request with Input 1234567 on
-   res.partner 7: Status Error (1) and Error Invalid CUI (2)
-   highlighted|
+    |Read-only form of a TEST ANAF Partner Data request with Input
+    1234567 on res.partner 3: Status Error (1), Error Invalid CUI (2)
+    and Credits Used 0.000 (3) highlighted, then Credits Left After
+    4.920|
 
-Only administrators read the services (account token) and the requests
-(callback URL); other users create requests from the buttons of the
-service modules, without reading them.
+9.  **Check the credit usage**: *Settings > Terrabit Credits > Credit
+    Usage* lists, with the **Charged** filter set by default (1), each
+    answer the server charged, with its **Credits Used** and the total
+    at the bottom of the column (2); 1 credit = 1 EUR. Activations,
+    credit refreshes and refused requests cost nothing and are not
+    listed. Filter by **Date** or **Service**, or group by **Service**
+    or **Month**; the optional **Credits Left After** column shows the
+    credits left after each answer. The server sends the cost with each
+    answer: requests answered before version 19.0.1.1.0 have no cost.
 
-.. |Technical menu of Settings scrolled to the Terrabit Services section, with the Services and Requests entries highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/01_meniu_servicii.png
-.. |Terrabit Services list with one line: the ANAF Partner Data service, the code anaf_partner_online and the credits left| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/02_lista_servicii.png
-.. |Form of the ANAF Partner Data service not yet active: only the Activate button in the header, highlighted (1), then Service Code anaf_partner_online, the Server URL and Credits Left at 0.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/03_activare_serviciu.png
-.. |Form of the active ANAF Partner Data service: Activate Again, Refresh Credits (1) and Buy Credits (2) in the header, then Service Code, Server URL and Credits Left (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/04_formular_serviciu.png
-.. |Service form after Refresh Credits, with the Terrabit notification: Request sent: the credits are updated in a few seconds| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/05_actualizare_credite.png
+    |Credit Usage list with the Charged filter highlighted (1): 17
+    requests of the TEST ANAF Partner Data service from September to
+    November 2026, each with 0.020 credits used, and the total 0.340 at
+    the bottom of the column highlighted (2)|
+
+10. **See the usage by month**: switch to the **Graph** or **Pivot**
+    view (top right). The graph shows the credits used per month, one
+    color per service; the pivot has the months in rows, the services in
+    columns and the totals.
+
+    |Credit Usage graph with the Charged filter: bars for September,
+    October and November 2026 for the TEST ANAF Partner Data service,
+    with 0.08, 0.14 and 0.12 credits|
+
+    |Credit Usage pivot with the Charged filter: September, October and
+    November 2026 in rows, the TEST ANAF Partner Data service in column,
+    with Credits Used 0.08, 0.14, 0.12 and the total 0.34|
+
+11. **Credit usage of one service**: on the service form, the **Credit
+    Usage** button opens the same list with the **Service** and
+    **Charged** filters, with the total, the graph and the pivot.
+
+    |Form of the TEST ANAF Partner Data service with the Credit Usage
+    button at the top highlighted|
+
+Only administrators see the *Terrabit Credits* menu and read the
+services (account token) and the requests (callback URL); other users
+create requests from the buttons of the service modules, without reading
+them.
+
+.. |Settings app with the Terrabit Credits menu open in the top bar (1) and its dropdown with Services and Credits and Credit Usage (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/01_meniu_servicii.png
+.. |Terrabit Services list with two lines; the TEST ANAF Partner Data line, with the code anaf_partner_online and 4.860 credits left, is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/02_lista_servicii.png
+.. |Form of a TEST ANAF Partner Data service not yet active: only the Activate button in the header, highlighted, then Service Code anaf_partner_online, the Server URL and Credits Left at 0.000| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/03_activare_serviciu.png
+.. |Form of the active TEST ANAF Partner Data service: the Credit Usage button at the top; Activate Again, Refresh Credits (1) and Buy Credits (2) in the header, then Service Code, Server URL and Credits Left 4.860 (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/04_formular_serviciu.png
+.. |TEST ANAF Partner Data service form after Refresh Credits, with the Terrabit notification highlighted: Request sent: the credits are updated in a few seconds| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/05_actualizare_credite.png
 .. |Credit page of the Terrabit server: Buy credits for ANAF Partner (Odoo Online) and the Your account box with the credits of the account| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/06_cumparare_credite.png
-.. |Terrabit Requests list, newest first, with credit (balance) and partner lookup (request) requests: the lines with the Error status are red and their Invalid CUI errors are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/07_lista_cereri.png
-.. |Read-only form of an ANAF Partner Data request with Input 1234567 on res.partner 7: Status Error (1) and Error Invalid CUI (2) highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/08_cerere_eroare.png
+.. |Terrabit Requests list, newest first, with a credit (balance) request and partner lookup (request) requests: the lines with the Error status are red and their Invalid CUI errors are highlighted (1, 2); the last column, Credits Used, shows 0.020 for the answered requests and 0.000 for those in error| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/07_lista_cereri.png
+.. |Read-only form of a TEST ANAF Partner Data request with Input 1234567 on res.partner 3: Status Error (1), Error Invalid CUI (2) and Credits Used 0.000 (3) highlighted, then Credits Left After 4.920| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/08_cerere_eroare.png
+.. |Credit Usage list with the Charged filter highlighted (1): 17 requests of the TEST ANAF Partner Data service from September to November 2026, each with 0.020 credits used, and the total 0.340 at the bottom of the column highlighted (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/09_consum_credite_lista.png
+.. |Credit Usage graph with the Charged filter: bars for September, October and November 2026 for the TEST ANAF Partner Data service, with 0.08, 0.14 and 0.12 credits| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/10_consum_credite_grafic.png
+.. |Credit Usage pivot with the Charged filter: September, October and November 2026 in rows, the TEST ANAF Partner Data service in column, with Credits Used 0.08, 0.14, 0.12 and the total 0.34| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/11_consum_credite_pivot.png
+.. |Form of the TEST ANAF Partner Data service with the Credit Usage button at the top highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_iap_online/static/description/en/12_buton_consum_credite.png
 
 Changelog
 =========
+
+19.0.1.2.1 (2026-11-16)
+-----------------------
+
+- Empty ``__init__.py`` restored: the OCA tools (manifestoo,
+  oca-checks-odoo-module) do not recognize a module without it, so the
+  CI of the suites that depend on this module failed. The module still
+  has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: ``"online": true`` in
+  ``static/description/banner.json`` (the banner no longer infers it
+  from the missing ``.py`` files).
+
+19.0.1.2.0
+==========
+
+- A request created with a status (*Done*) is not sent to the server: a
+  service module records with it a charge the server reported otherwise
+  (e.g. the ANAF authorization of ``l10n_ro_anaf_token_online``), so it
+  shows in **Credit Usage**.
+
+19.0.1.1.0
+==========
+
+- **Credit Usage**: each request keeps the credits it used and the
+  credits left after it, as the Terrabit server answers them; a list, a
+  graph and a pivot by service and month, with a total.
+- **Settings > Terrabit Credits**: the services with their credits left
+  and the credit usage, for the administrator, without the developer
+  mode.
+- **Credit Usage** button on the service form.
+
+19.0.1.0.2
+==========
+
+- Apps Store banner: the "IAP" label shows that the module works with
+  IAP credits.
+
+19.0.1.0.1
+==========
+
+- **Credits Left** shows 3 decimals: 1 credit = 1 EUR and an answer may
+  cost 0.001 credits (one AWB), which showed as 0.00.
 
 19.0.1.0.0
 ==========

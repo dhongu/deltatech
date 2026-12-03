@@ -1,3 +1,11 @@
+## 19.0.1.5.3 (2026-12-03)
+
+- The automatic import from an attached XML now runs in a savepoint: when the import fails
+  (for example the receipt is refused by Valuation Guard), the order lines and vendor prices
+  changed so far are rolled back instead of staying half applied. The error is logged, noted
+  in the chatter and a review activity is scheduled; attaching the XML is not blocked.
+  Refs #3863.
+
 ## 19.0.1.5.2 (2026-11-20)
 
 - Packaging: the dependency `deltatech_account_ubl_import` is taken from this repository

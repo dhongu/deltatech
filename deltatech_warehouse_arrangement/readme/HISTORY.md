@@ -1,3 +1,23 @@
+## 19.0.0.1.10 (2026-12-02)
+
+- Fix the Change lot wizard: the menu action now opens it in a dialog (`target="new"`), so the **Apply** and **Reset**
+  buttons are shown and the lot arrangement can be changed from the screen. After **Apply** a confirmation is shown
+  and a fresh wizard opens for the next scan; **Reset** clears the scan. The technical "Barcode Scanned" field is
+  hidden with `d-none` (the scanner widget stays mounted, so scanning keeps working). Refs #3949.
+- Complete the Romanian translation (`i18n/ro.po`) for the wizard, location levels and rack labels. Refs #3949.
+- Change lot wizard: **Apply** without a scanned lot or rack now shows an error instead of closing silently.
+- Refresh the Change lot screenshots (RO and EN) to show the dialog with the Apply/Reset buttons.
+- Consultant sheet and usage guide: removed the "Odoo 19: Apply/Reset missing" note, now obsolete (#4371).
+
+## 19.0.0.1.9 (2026-11-30)
+
+- Fix the duplicate rack barcode crash in the lot change location wizard: rack barcodes are now unique
+  (a duplicate is rejected on save) and, for duplicates already stored, scanning the code shows a clear error
+  instead of "Expected singleton".
+- Fix the storehouse on stock quants: it now follows the lot (like zone, shelf, section and rack), so moving a lot
+  to a rack of another storehouse updates the stock report and the grouping by storehouse; quants without a lot keep
+  the product storehouse. Existing quants are recomputed on update.
+
 ## 19.0.0.1.8 (2026-10-04)
 
 - Fix the full name of storehouses: it showed only the stock location name, without the storehouse name.

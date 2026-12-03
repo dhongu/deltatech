@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.vehicle.fitment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block name="catalog_setting_container" position="inside">
+                <setting
+                    id="vehicle_ro_term_setting"
+                    help="The word used in the Romanian interface of the vehicle fitment modules"
+                >
+                    <field name="vehicle_ro_term" widget="radio" />
+                </setting>
+            </block>
+        </field>
+    </record>
+</odoo>

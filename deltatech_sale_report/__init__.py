@@ -1,5 +1,5 @@
-# ©  2008-2021 Deltatech
-#              Dorin Hongu <dhongu(@)gmail(.)com
+# ©  2026 Terrabit
+#              Voicu Stefa
 # See README.rst file on addons root folder for license details
 
 

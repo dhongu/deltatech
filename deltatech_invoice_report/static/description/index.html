@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -56,18 +58,23 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Extends the standard Odoo invoice analysis report and the product form with
 purchase/sales history data, making it easy to see how much of each product
 was bought or sold in any given year without leaving the product record.</p>
 <p><strong>&#10024; Key features:</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-users" style="" aria-hidden="true"></span></span><div>Adds <strong>Region</strong> (partner state) and <strong>Default Supplier</strong> fields to
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.invoice.report</code>, so invoice analysis can be grouped or filtered by
-  customer region or primary supplier.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>Adds a <strong>History</strong> tab on the product template form showing yearly quantities
-  invoiced (qty in from purchase invoices, qty out from sales invoices).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>A <strong>Refresh</strong> button on the History tab recomputes the history on demand for
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>Adds <strong>Region</strong> (state of the invoiced partner) and <strong>Default Supplier</strong> (among
+  the vendors of the product, the oldest partner record) to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.invoice.report</code>, so the invoice
+  analysis can be grouped by customer region or by product supplier.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>Adds a <strong>History</strong> tab on the product form showing yearly net quantities
+  invoiced (qty in from vendor bills, qty out from customer invoices, credit
+  notes subtracted, in the product unit of measure).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>A <strong>Refresh</strong> button on the History tab recomputes the history on demand for
   the current product using an optimised raw SQL query.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div>A daily <strong>cron job</strong> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Update Product Invoice History by Year</code>) keeps the
-  history table up to date automatically across all products.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>A <strong>View Invoices</strong> button on both the product template and product variant
-  form opens the Invoice Analysis report pre-filtered and grouped by year and
-  move type for that product.</div></div></li></ul>
+  history table up to date automatically across all products.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>An <strong>Invoiced</strong> smart button on both the product template and product variant
+  form opens the Invoice Analysis report on the sales invoices and credit notes
+  of that product, grouped by year and document type.</div></div></li></ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Business <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">context</span></h2>
 <p>Purchasing and sales teams often need a quick answer to "how much of this
 product did we buy or sell last year?" without running a dedicated report.
@@ -93,8 +100,8 @@ Refresh button. The source of truth remains the posted <code class="border round
 Year</strong> is created under <strong>Settings &gt; Technical &gt; Automation &gt; Scheduled
 Actions</strong>. It is active by default and runs every day.</p>
 <ul>
-<li>To change the frequency, open the scheduled action and adjust <strong>Interval</strong> and
-  <strong>Interval Unit</strong>.</li>
+<li>To change the frequency, open the scheduled action and adjust <strong>Execute Every</strong>
+  (number and unit).</li>
 <li>To disable automatic refresh, set the action to inactive; users can still
   refresh individual products manually via the <strong>Refresh</strong> button on the
   History tab.</li>
@@ -110,38 +117,117 @@ available immediately after installation, trigger the cron manually:</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Viewing invoice history on a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Viewing the invoiced history on a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
 <ol>
-<li>Go to <strong>Inventory</strong> (or <strong>Sales</strong> / <strong>Purchase</strong>) and open any product.</li>
-<li>Click the <strong>History</strong> tab.</li>
-<li>The table shows one row per year with <strong>Qty In</strong> (purchase invoices) and
-   <strong>Qty Out</strong> (sales invoices) totals for that product.</li>
-<li>Click the <strong>Refresh</strong> button (circular arrow icon) to recompute the history
-   immediately from all posted invoices for this product.</li>
+<li>Open a product, for example from <strong>Invoicing &gt; Customers &gt; Products</strong> (or from
+   <strong>Sales</strong>, <strong>Purchase</strong> or <strong>Inventory</strong>), and click the <strong>History</strong> tab.</li>
+<li>The table shows one row per year, most recent first:<ul>
+<li><strong>Qty In</strong>: quantities on vendor bills, minus vendor credit notes;</li>
+<li><strong>Qty Out</strong>: quantities on customer invoices, minus customer credit notes.</li>
+</ul>
+</li>
 </ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Opening the Invoice Analysis report for a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
+<p>Quantities are converted to the unit of measure of the product and include all
+   its variants. The rows are read-only.
+3. Click <strong>Refresh</strong> under the table to rebuild the history of this product
+   immediately from all posted invoices; otherwise the daily scheduled action
+   refreshes it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and the Refresh button under the table are highlighted" src="en/01_produs_istoric.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and the Refresh button under the table are highlighted</span>
+  </div>
+</div>
+<p>These are invoiced quantities, not stock quantities: they can differ from
+receipts and deliveries (uninvoiced receipts, invoices issued before delivery).</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Opening the Invoice Analysis for a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
 <ol>
-<li>From the product form, click the <strong>View Invoices</strong> button (available on both
-   the product template and the product variant form).</li>
-<li>The <strong>Invoice Analysis</strong> report opens pre-filtered to the selected product
-   and pre-grouped by year, with move type as a column group.</li>
+<li>On the product form, click the <strong>Invoiced</strong> smart button (also available on
+   the product variant form, where it shows only that variant).</li>
+<li>The <strong>Invoices Analysis</strong> opens with the <strong>Invoiced</strong> filter (posted
+   documents only) on the customer invoices and credit notes of the product,
+   grouped by year. Switch to the <strong>Pivot</strong> view: the columns split
+   <strong>Customer Invoice</strong> and <strong>Customer Credit Note</strong>, with <strong>Product Quantity</strong>
+   and <strong>Untaxed Amount</strong>; credit notes are negative.</li>
 </ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Using the extended Invoice Analysis <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">report</span></h2>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoices Analysis pivot opened from the product, with the Invoiced filter: years 2024 to 2026 in rows, Customer Invoice and Customer Credit Note in columns; in 2026, 600 bags invoiced, -10 on the credit note, 590 net for 106,200.00 untaxed" src="en/02_analiza_produs.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoices Analysis pivot opened from the product, with the Invoiced filter: years 2024 to 2026 in rows, Customer Invoice and Customer Credit Note in columns; in 2026, 600 bags invoiced, -10 on the credit note, 590 net for 106,200.00 untaxed</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Grouping the Invoice Analysis by <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">region</span></h2>
 <ol>
-<li>Go to <strong>Accounting &gt; Reporting &gt; Invoice Analysis</strong>
-   (or use the standard Invoice Analysis menu).</li>
-<li>Use the new <strong>Region</strong> group-by filter to aggregate invoices by the customer
-   or supplier's state/region.</li>
-<li>The <strong>Default Supplier</strong> column is available in the pivot/graph view to
-   identify the primary supplier assigned to each product.</li>
+<li>Go to <strong>Invoicing &gt; Reporting &gt; Management &gt; Invoice Analysis</strong> and switch to
+   the <strong>Pivot</strong> view.</li>
+<li>The analysis opens with the <strong>Invoiced</strong> and <strong>Customers</strong> filters on and
+   grouped by month: remove only the monthly grouping (keep <strong>Customers</strong>),
+   then choose <strong>Group By &gt; Region</strong>.</li>
+<li>Each row is the state of the customer company (the commercial partner of
+   the invoice); partners without a state are
+   grouped under <strong>None</strong>.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoices Analysis pivot with the Invoiced and Customers filters, grouped by Region: Cluj, Ia&#537;i and Timi&#537; in rows, product categories in columns, 472,390.00 untaxed in total" src="en/03_analiza_judet.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoices Analysis pivot with the Invoiced and Customers filters, grouped by Region: Cluj, Ia&#537;i and Timi&#537; in rows, product categories in columns, 472,390.00 untaxed in total</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Grouping the Invoice Analysis by default <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">supplier</span></h2>
+<ol>
+<li>In the same analysis, choose <strong>Group By &gt; Custom Group &gt; Default Supplier</strong>.</li>
+<li>Sales are split by the vendor set on the product. When a product has several
+   vendors, the module takes the oldest partner record among them, not the
+   order of the list and not the vendor of each actual purchase.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoices Analysis pivot with the Invoiced and Customers filters, grouped by Default Supplier: Agro Furnizor SRL 252,890.00 and Semin&#539;e Vest SRL 219,500.00" src="en/04_analiza_furnizor.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoices Analysis pivot with the Invoiced and Customers filters, grouped by Default Supplier: Agro Furnizor SRL 252,890.00 and Semin&#539;e Vest SRL 219,500.00</span>
+  </div>
+</div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Automatic daily <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">refresh</span></h2>
-<p>The cron job <strong>Update Product Invoice History by Year</strong> runs once per day and
-recomputes the history table for all products. No manual action is required for
-routine updates.</p>
+<p>The scheduled action <strong>Update Product Invoice History by Year</strong> (<strong>Settings &gt;
+Technical &gt; Automation &gt; Scheduled Actions</strong>, in developer mode) runs once per
+day and rebuilds the history of all products. Use <strong>Run Manually</strong> to build it
+right after installation or after an invoice import.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Scheduled action Update Product Invoice History by Year: model Product, executed every 1 day, active, with the Run Manually button highlighted" src="en/05_actiune_programata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Scheduled action Update Product Invoice History by Year: model Product, executed every 1 day, active, with the Run Manually button highlighted</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-02)</span></h2>
+<ul>
+<li>Fix: the <strong>Invoiced</strong> smart button (described as "View Invoices") was missing from the product
+  form, and its action grouped on fields that no longer exist; it now opens the Invoice Analysis
+  on the sales of the product, by year and document type.</li>
+<li>Fix: the History tab is read-only and lists the most recent year first.</li>
+<li>Docs: consultant sheet (RO) with screenshots, English usage screenshots and demo GIF.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-14)</span></h2>
 <ul>
 <li>Fix: the invoice history subtracts credit notes (customer and vendor) instead of adding them, and
@@ -171,7 +257,7 @@ routine updates.</p>
 <div class="row text-center mt-4 mb-1 g-3">
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">600+</div>
+      <img src="https://www.terrabit.ro/theme_terrabit/apps-count.svg" width="140" height="44" alt="800+" loading="lazy" style="display:block;margin:-4px auto;border:none;"/>
       <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Modules published on Odoo Apps</div>
     </div>
   </div>
@@ -184,18 +270,19 @@ routine updates.</p>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 600+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

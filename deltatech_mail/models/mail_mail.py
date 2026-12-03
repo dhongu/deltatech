@@ -28,7 +28,7 @@ class MailMail(models.Model):
         email_from = self.email_from
         if tools.str2bool(self.env["ir.config_parameter"].sudo().get_param("mail.use_company_email", "False"), False):
             author = self.author_id
-            company = author.company_id or author.user_ids[:1].company_id or self.env.company
+            company = author.company_id or author.user_ids[:1].company_id or self.env.user.company_id
             if company.email:
                 email_from = tools.formataddr((company.name, company.email))
             else:

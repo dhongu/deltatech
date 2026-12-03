@@ -681,6 +681,15 @@ class TestExpenses(TransactionCase):
         self.assertAlmostEqual(voucher.amount_tax, 21.0, places=2)
         self.assertAlmostEqual(voucher.amount_total, 121.0, places=2)
 
+    def test_totals_follow_line_amount_edit_in_same_env(self):
+        """Totalurile citite înainte de editarea unei linii se recalculează fără invalidare manuală."""
+        deduction = self._new_deduction(100.0)
+        line = self._new_line(deduction, 100.0)
+        self.assertAlmostEqual(deduction.difference, 0.0, places=2)
+        line.amount = 200.0
+        self.assertAlmostEqual(deduction.amount_vouchers, 200.0, places=2)
+        self.assertAlmostEqual(deduction.difference, 100.0, places=2)
+
     def test_receipt_rounding_preserves_gross_and_does_not_pay_a_difference(self):
         deduction = self._new_deduction(199.85)
         line = self._new_line(deduction, 199.85, self.tax_21)
@@ -964,6 +973,26 @@ class TestExpenses(TransactionCase):
         expense_line = self._new_line(deduction, 10.0)
         with self.assertRaises(ValidationError):
             self._allocate(expense_line, bill, 10.0)
+
+    def test_allocation_move_to_locked_deduction_is_refused(self):
+        """EXPENSES-001: o alocare nu poate fi mutată pe o linie dintr-un decont finalizat/anulat."""
+        accountant = self._expenses_user(
+            "expenses_3975_accountant",
+            ["deltatech_expenses.group_expenses_accounting", "account.group_account_invoice"],
+        )
+        bill = self._bill(100.0)
+        open_line = self._new_line(self._new_deduction(100.0), 100.0, type="supplier_payment")
+        allocation = self._allocate(open_line, bill, 50.0)
+        for state in ("done", "cancel"):
+            locked = self._new_deduction(100.0)
+            locked_line = self._new_line(locked, 100.0, type="supplier_payment")
+            locked.sudo().write({"state": state})
+            with self.assertRaises(UserError):
+                allocation.with_user(accountant).write({"line_id": locked_line.id})
+            self.assertEqual(allocation.line_id, open_line)
+        free_line = self._new_line(self._new_deduction(100.0), 100.0, type="supplier_payment")
+        allocation.with_user(accountant).write({"line_id": free_line.id})
+        self.assertEqual(allocation.line_id, free_line)
 
     def test_supplier_payment_allocation_rejects_refund(self):
         """O rambursare de la furnizor (in_refund) nu poate fi stinsă de o plată din avans."""
@@ -2106,3 +2135,43 @@ class TestExpenses(TransactionCase):
         self.assertFalse(approver.has_group("account.group_account_readonly"))
         deduction.invalidate_recordset(["employee_balance"])
         self.assertAlmostEqual(deduction.with_user(approver).employee_balance, -60.0)
+
+    def test_migration_employee_per_deduction_company(self):
+        """EXPENSES-003: migrarea mapează angajatul pe compania decontului."""
+        import importlib.util
+        from pathlib import Path
+
+        company2 = self.env["res.company"].create({"name": "Second company"})
+        partner = self.env["res.partner"].create({"name": "Shared Contact"})
+        emp1 = self.env["hr.employee"].create(
+            {"name": "Emp Co1", "work_contact_id": partner.id, "company_id": self.company.id}
+        )
+        vals = {
+            "date_advance": fields.Date.today(),
+            "employee_id": emp1.id,
+            "journal_id": self.cash_journal.id,
+            "expense_journal_id": self.adv_journal.id,
+            "journal_diem_id": self.diary_journal.id,
+            "account_diem_id": self.acc_exp.id,
+        }
+        ded1 = self.env["deltatech.expenses.deduction"].create(vals)
+        ded2 = self.env["deltatech.expenses.deduction"].create(vals)
+        self.env.cr.execute("ALTER TABLE deltatech_expenses_deduction ADD COLUMN x_old_partner_id integer")
+        self.env.cr.execute(
+            "UPDATE deltatech_expenses_deduction SET company_id = %s WHERE id = %s", (company2.id, ded2.id)
+        )
+        self.env.cr.execute(
+            "UPDATE deltatech_expenses_deduction SET x_old_partner_id = %s WHERE id IN %s",
+            (partner.id, tuple((ded1 | ded2).ids)),
+        )
+        path = Path(__file__).parent.parent / "migrations" / "19.0.3.0.0" / "post-migration.py"
+        spec = importlib.util.spec_from_file_location("expenses_post_migration", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.migrate(self.env.cr, "19.0.2.0.0")
+
+        (ded1 | ded2).invalidate_recordset()
+        self.assertEqual(ded1.employee_id, emp1)
+        self.assertNotEqual(ded2.employee_id, emp1)
+        self.assertEqual(ded2.employee_id.company_id, company2)
+        self.assertEqual(ded2.employee_id.work_contact_id, partner)

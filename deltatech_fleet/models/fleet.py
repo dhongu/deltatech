@@ -175,6 +175,11 @@ class FleetReservoirLevel(models.Model):
         level = 0.0
         if not vehicle_id:
             return level
+        # the SQL below ignores record rules: check the access to the vehicle explicitly
+        vehicle = self.env["fleet.vehicle"].browse(vehicle_id).exists()
+        if not vehicle:
+            return level
+        vehicle.check_access("read")
 
         self._flush_level_sources()
 
@@ -213,6 +218,7 @@ class FleetReservoirLevel(models.Model):
         level = 0.0
         if not vehicle:
             return level
+        vehicle.check_access("read")
 
         vehicle_id = vehicle.id
         self._flush_level_sources()

@@ -250,3 +250,50 @@ class TestPurchaseOrderReceptionType(TransactionCase):
         (confirmed | new_note).button_confirm()
         self.assertEqual(new_note.state, "purchase")
         self.assertEqual(rfq_order.order_line.product_qty, 5)
+
+    def test_forced_quantities_message_keeps_line_breaks(self):
+        """RECEPTION-007: mesajul cantitatilor fortate are randuri HTML, nu `<br />` afisat literal."""
+        self._order("rfq_only", 2, self.product.uom_id, state="sent")
+        reception_order = self._order("note", 5, self.product.uom_id)
+        reception_order.ignore_quantities = True
+        reception_order.button_confirm()
+        body = reception_order.message_ids.filtered(lambda m: "TEST_PRODUCT" in (m.body or "")).body
+        self.assertIn("<br>", body)
+        self.assertNotIn("&lt;br", body)
+
+    def test_wizard_sets_date_sent(self):
+        """RECEPTION-008: RFQ-ul creat de wizard are Date sent."""
+        order = self._order("normal", 4, self.product.uom_id)
+        before = {o.id for o in self.PurchaseOrder.search([("reception_type", "=", "rfq_only")])}
+        self.ReceptionNoteCreate.create({}).with_context(active_ids=order.ids).do_create_reception_note()
+        rfq = self.PurchaseOrder.search([("reception_type", "=", "rfq_only"), ("id", "not in", list(before))])
+        self.assertTrue(rfq.date_sent)
+
+    def test_wizard_without_active_ids(self):
+        """RECEPTION-005: fara active_ids apare un UserError, nu UnboundLocalError."""
+        with self.assertRaises(UserError):
+            self.ReceptionNoteCreate.create({}).do_create_reception_note()
+
+    def test_cancel_note_gives_quantity_back(self):
+        """RECEPTION-006: anularea notei confirmate returneaza cantitatea in RFQ."""
+        rfq_order = self._order("rfq_only", 5, self.product.uom_id, state="sent")
+        note = self._order("note", 5, self.product.uom_id)
+        note.button_confirm()
+        self.assertTrue(rfq_order.is_empty)
+        note.button_cancel()
+        self.assertEqual(rfq_order.order_line.product_qty, 5)
+        self.assertFalse(rfq_order.is_empty)
+        self.assertFalse(note.consumption_ids)
+        note.button_draft()
+        note.button_confirm()
+        self.assertEqual(rfq_order.order_line.product_qty, 0)
+
+    def test_cancel_note_with_validated_receipt_is_refused(self):
+        """RECEPTION-006: dupa validarea receptiei nota nu se mai anuleaza (marfa ar fi asteptata din nou)."""
+        rfq_order = self._order("rfq_only", 5, self.product.uom_id, state="sent")
+        note = self._order("note", 5, self.product.uom_id)
+        note.button_confirm()
+        note.picking_ids.write({"state": "done"})
+        with self.assertRaises(UserError):
+            note.button_cancel()
+        self.assertEqual(rfq_order.order_line.product_qty, 0)

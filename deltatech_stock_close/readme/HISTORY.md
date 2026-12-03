@@ -1,3 +1,9 @@
+## 19.0.1.1.5 (2026-11-30)
+
+- The storage sheet with **Only active** now raises an explicit error when the SQL of the base report
+  no longer contains the expected location predicates, instead of silently ignoring the filter
+  (dhongu/deltatech#3965).
+
 ## 19.0.1.1.4 (2026-10-23)
 
 - Tests: the backdated test receipts flush the pending ORM values before the raw SQL
