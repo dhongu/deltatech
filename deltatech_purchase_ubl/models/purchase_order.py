@@ -104,16 +104,18 @@ class PurchaseOrder(models.Model):
                     # receipt); posting the message is not blocked, but the failure is logged
                     # and flagged on the order for review.
                     _logger.warning("UBL auto-import of %s on %s failed: %s", attachment.name, order.display_name, err)
-                    order.message_post(
-                        body=self.env._(
-                            "Automatic UBL import of %(file)s failed and was rolled back: %(error)s",
-                            file=attachment.name,
-                            error=str(err),
-                        ),
-                        message_type="notification",
-                    )
                     summary = self.env._("SPV import needs review")
+                    # the note is posted once, together with the activity: a reprocessed message
+                    # must not repeat it in the chatter
                     if not order.activity_ids.filtered(lambda a: a.summary == summary):
+                        order.message_post(
+                            body=self.env._(
+                                "Automatic UBL import of %(file)s failed and was rolled back: %(error)s",
+                                file=attachment.name,
+                                error=str(err),
+                            ),
+                            message_type="notification",
+                        )
                         order.activity_schedule(
                             "mail.mail_activity_data_todo",
                             summary=summary,

@@ -314,6 +314,11 @@ class TestProcessAttachmentsForPost(TransactionCase):
             po._process_attachments_for_post([], [att.id], {})
         self.assertEqual(line.product_qty, 1.0)
         self.assertEqual(line.price_unit, 5.0)
+        # reprocessing the same message does not repeat the failure note
+        with patch.object(wizard_cls, "action_import", autospec=True, side_effect=_partial_then_fail):
+            po._process_attachments_for_post([], [att.id], {})
+        notes = po.message_ids.filtered(lambda m: "rolled back" in (m.body or ""))
+        self.assertEqual(len(notes), 1)
         self.assertTrue(
             po.activity_ids.filtered(lambda a: a.summary == "SPV import needs review"),
             "A failed import must be flagged for review",
