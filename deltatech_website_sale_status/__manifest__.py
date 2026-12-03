@@ -5,7 +5,7 @@
     "name": "eCommerce Sale Order status",
     "category": "Website",
     "summary": "Order stage from stock and courier status, in the back office and the customer portal",
-    "version": "20.0.2.0.15",
+    "version": "20.0.2.0.16",
     "license": "OPL-1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
@@ -23,7 +23,8 @@
     ],
     "qweb": ["static/src/xml/*.xml"],
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "full",
     "installable": True,
-    "development_status": "Mature",
+    "development_status": "Production/Stable",
     "maintainers": ["dhongu"],
 }
