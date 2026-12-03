@@ -137,3 +137,11 @@ class TestRal(TransactionCase):
         production.product_id = other
         production._onchange_product_id()
         self.assertFalse(production.ral_id, "Pigmentul produsului anterior nu trebuie păstrat")
+
+    def test_07_create_keeps_explicit_ral(self):
+        """ral_id dat explicit la create se păstrează chiar dacă produsul nu are potrivire"""
+        other = self.env["product.product"].create({"name": "No color product 2", "is_storable": True})
+        production = self.env["mrp.production"].create(
+            {"product_id": other.id, "product_qty": 1.0, "ral_id": self.product_ral_red.id}
+        )
+        self.assertEqual(production.ral_id, self.product_ral_red)
