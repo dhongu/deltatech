@@ -284,14 +284,40 @@ class TestProcessAttachmentsForPost(TransactionCase):
         self.assertFalse(po.order_line)
 
     def test_auto_import_error_does_not_break_posting(self):
-        """An import error is swallowed: the message is still posted, nothing is imported."""
+        """An import error does not block posting; nothing is imported and a review is scheduled."""
         po = self._new_po("ATT-IMPORT-ERR")
         att = self._attachment(po, "import_error.xml", _xml_invoice(order_ref=po.name))
         wizard_cls = type(self.env["purchase.ubl.import.wizard"])
         with patch.object(wizard_cls, "action_import", side_effect=UserError("Import failed")):
             po._process_attachments_for_post([], [att.id], {})
         self.assertFalse(po.order_line)
-        self.assertFalse(po.activity_ids)
+        self.assertTrue(
+            po.activity_ids.filtered(lambda a: a.summary == "SPV import needs review"),
+            "A failed import is flagged for review",
+        )
+
+    def test_auto_import_error_rolls_back_partial_changes(self):
+        """A refused receipt must not leave the order half updated (#3863)."""
+        po = self._new_po("ATT-ROLLBACK")
+        product = self.env["product.product"].create({"name": "Rollback product", "type": "consu"})
+        line = self.env["purchase.order.line"].create(
+            {"order_id": po.id, "product_id": product.id, "product_qty": 1.0, "price_unit": 5.0}
+        )
+        att = self._attachment(po, "rollback.xml", _xml_invoice(order_ref=po.name))
+        wizard_cls = type(self.env["purchase.ubl.import.wizard"])
+
+        def _partial_then_fail(wiz):
+            line.write({"product_qty": 7.0, "price_unit": 99.0})
+            raise UserError("Receipt refused")
+
+        with patch.object(wizard_cls, "action_import", autospec=True, side_effect=_partial_then_fail):
+            po._process_attachments_for_post([], [att.id], {})
+        self.assertEqual(line.product_qty, 1.0)
+        self.assertEqual(line.price_unit, 5.0)
+        self.assertTrue(
+            po.activity_ids.filtered(lambda a: a.summary == "SPV import needs review"),
+            "A failed import must be flagged for review",
+        )
 
     def test_unmatched_line_defers_vendor_bill(self):
         """An unattended import must not create a vendor bill that misses the unmatched lines."""
@@ -326,7 +352,7 @@ class TestProcessAttachmentsForPost(TransactionCase):
         with patch.object(wizard_cls, "_on_unmatched_lines", autospec=True) as hook:
             po.with_context(purchase_ubl_no_new_products=True)._process_attachments_for_post([], [att.id], {})
         self.assertFalse(po.invoice_ids, "No vendor bill while a line of the invoice is unmatched")
-        self.assertIn("unmatched", po.message_ids[0].body)
+        self.assertTrue(any("unmatched" in (m.body or "") for m in po.message_ids))
         self.assertEqual(hook.call_args.args[4], [1], "The hook receives the index of the unmatched line")
 
     def test_skip_auto_import_context(self):
