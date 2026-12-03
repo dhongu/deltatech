@@ -9,3 +9,4 @@ from . import test_seller_default_price
 from . import test_trade_markup_stale
 from . import test_migration_last_purchase_price
 from . import test_screenshots
+from . import test_receipt_seller_uom

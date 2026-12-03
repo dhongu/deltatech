@@ -1,3 +1,11 @@
+## 20.0.1.2.15 (2026-12-03)
+
+- **Fix: the receipt no longer overwrites the vendor price with a price in the wrong unit.**
+  When "Update product price" is on, the price of the receipt (expressed in the product unit)
+  is converted to the unit of the vendor price before it is written, as already done on order
+  confirmation and bill posting. A vendor price of 120 per dozen is no longer replaced by 10.
+  Refs #3588. Port of 19.0.1.2.17.
+
 ## 20.0.1.2.14 (2026-11-20)
 
 - **Fix: the upgrade no longer fails when the template still has a numeric
