@@ -43,7 +43,9 @@ class StockMove(models.Model):
                             company,
                             self.date,
                         )
-                        # seller_price_unit = price_unit
+                        # the price is expressed in the product UoM, the vendor price in its own UoM
+                        seller_uom = seller.uom_id or self.product_id.uom_id
+                        seller_price_unit = self.product_id.uom_id._compute_price(seller_price_unit, seller_uom)
                         if update_product_price:
                             seller.write({"price": seller_price_unit})
 
