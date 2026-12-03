@@ -146,6 +146,9 @@ reaprovizionare.
 - [ ] Filtrul **Below Minimum** apare în lista de produse, după **Vânzări** / **Achiziții**.
 - [ ] Cu demo-ul, **Below Minimum** arată doar hârtia A4.
 - [ ] Un produs cu **Total Minimum** 0 nu apare niciodată în filtru.
+- [ ] Cu două companii, un produs comun cu stoc doar în a doua companie apare în **Below Minimum** când
+      în selectorul de companii e aleasă doar prima, și dispare când e aleasă și a doua; rezultatul
+      filtrului e același cu stocul afișat pe produs.
 - [ ] **Generate Reordering Report** apare în **Acțiuni** după bifarea produselor din listă.
 - [ ] Raportul are, pentru hârtie, 20 la **Under Quantity** (cu roșu) și 170 la **Required
       Quantity** (cu verde).
