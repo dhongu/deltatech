@@ -43,9 +43,9 @@ class TestLotSequence(TransactionCase):
         self.assertEqual(sequence.prefix, "PFX-")
         picking = self._picking(self.product)
         picking.button_validate()
-        self.assertTrue(
-            picking.move_line_ids.lot_name.startswith("PFX-") or picking.move_line_ids.lot_id.name.startswith("PFX-")
-        )
+        self.assertEqual(picking.state, "done")
+        # after validation the lot is created from the generated name
+        self.assertEqual(picking.move_line_ids.lot_id.name[:4], "PFX-")
 
     def test_line_with_lot_does_not_consume_number(self):
         sequence = self.env["ir.sequence"].search([("code", "=", "stock.lot.serial")], limit=1)
