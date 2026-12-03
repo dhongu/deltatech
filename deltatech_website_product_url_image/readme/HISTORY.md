@@ -1,3 +1,8 @@
+## 19.0.1.0.9 (2026-12-03)
+
+- Consultant sheet and usage steps updated: import without ID column and new products or extra images
+  now load the image from the URL at creation (sections 6, 7 and 8, `USAGE.md`).
+
 ## 19.0.1.0.8 (2026-12-03)
 
 - Fix: an image URL in *Image File Name* (and in the name of a `product.image`) now loads the image when the
