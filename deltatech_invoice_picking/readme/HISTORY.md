@@ -1,3 +1,9 @@
+## 19.0.1.0.22 (2026-12-03)
+
+- Consultant sheet: step 12 (partial delivery with a backorder, 6 of 10 chairs), a check and a manual note
+  that To invoice is set only after the actual validation, not when the backorder wizard opens; RO and
+  EN screenshots.
+
 ## 19.0.1.0.21 (2026-12-03)
 
 - Fixed: the To invoice flag was set before a partial delivery was validated (backorder wizard) and copied onto the backorder; it is now set only on done transfers and is not copied (#3915).
