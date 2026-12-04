@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template
+        id="show_pallet_price"
+        inherit_id="website_sale.product"
+        active="True"
+        customize_show="True"
+        name="Show Pallet Price"
+        priority="10"
+    >
+        <xpath expr="//div[@id='product_details']" position="inside">
+            <t t-if="product.pallet_qty_min">
+                <!-- sudo: the pallet product is usually not published, public users cannot read its price -->
+                <t t-set="pallet_template" t-value="product.sudo()" />
+                <hr />
+                <p class="text-muted">
+                    When buying <span
+                        t-field="product.pallet_qty_min"
+                        t-options="{'widget': 'float', 'decimal_precision': 'Product Unit', 'min_precision': 0}"
+                    /> units,
+                    the price is <span
+                        t-field="pallet_template.pallet_price"
+                        t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"
+                    />
+                </p>
+            </t>
+        </xpath>
+    </template>
+</odoo>
