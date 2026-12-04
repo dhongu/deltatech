@@ -16,17 +16,21 @@ Transfer Numbering on Demand
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_picking_number
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_picking_number/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_picking_number
     :alt: 4 automated tests · 90% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Give transfers a second, official number only when you decide to: an
 operation type can carry an extra "request" sequence, and the **Allocate
 number** button on the transfer takes the next number from it. Drafts,
-cancelled and test transfers no longer consume numbers from the official
-series, so the numbered documents stay consecutive and without gaps.
+test transfers and transfers cancelled before being numbered no longer
+consume numbers from the official series, so the numbered documents stay
+consecutive (use a *No gap* sequence for the official series).
 
 - **Second sequence per operation type**: the *Sequence on Request*
   field on the operation type, next to the standard reference sequence,
@@ -37,8 +41,6 @@ series, so the numbered documents stay consecutive and without gaps.
   field of the transfer.
 - **Allocated only once**: a transfer that already has a request number,
   or whose operation type has no request sequence, is left unchanged.
-- **Several transfers at once**: the action works on a set of transfers
-  and each one gets its own number.
 - **Protected numbering**: a transfer with an allocated number cannot be
   deleted, so no number disappears from the series.
 
@@ -50,19 +52,88 @@ series, so the numbered documents stay consecutive and without gaps.
 Usage
 =====
 
-1. Go to *Inventory > Configuration > Operation Types*, open an
-   operation type and set *Sequence on Request* to the sequence of the
-   official series.
-2. Create a transfer with that operation type; it receives the usual
-   draft reference.
-3. When the document has to be numbered, click **Allocate number**: the
-   transfer gets the next number of the request sequence as its
-   reference.
-4. A transfer with an allocated number can no longer be deleted; cancel
-   it instead.
+Setting the Official Series
+---------------------------
+
+1. Go to *Inventory > Configuration > Operations Types*, open an
+   operation type (for example *Delivery Orders*) and set *Sequence on
+   Request* to the sequence of the official series. The standard
+   sequence of the operation type (*Sequence Prefix*) keeps giving the
+   working reference of the transfers. Give the official sequence the
+   *No gap* implementation: a *Standard* sequence takes its numbers from
+   a database sequence that is not rolled back, so a failed operation
+   after the allocation would leave a gap in the series. Creating or
+   editing a sequence requires the *Administration / Settings* access
+   right.
+
+|Delivery Orders operation type, General tab: the highlighted Sequence
+on Request field holds the official series sequence, above Sequence
+Prefix OUT|
+
+Numbering a Transfer
+--------------------
+
+2. Create or open a transfer with that operation type; it has the usual
+   working reference, for example ``WH/OUT/00037``, and the **Allocate
+   number** button in its header.
+
+|Ready delivery with the working reference WH/OUT/… and the Allocate
+number button, both highlighted|
+
+3. When the document has to be numbered (usually before validating and
+   printing it), click **Allocate number**: the transfer gets the next
+   number of the request sequence as its reference. The state of the
+   transfer does not change. A transfer is numbered only once: a second
+   click, or a click on a transfer whose operation type has no request
+   sequence, changes nothing.
+
+|The same delivery after Allocate number: the highlighted reference is
+now AVZ-000004, the state is still Ready|
+
+4. In *Inventory > Operations > Transfers > Deliveries*, sorted by
+   *Reference*, the numbered transfers show consecutive official
+   numbers, while drafts keep their working reference and consume no
+   official number.
+
+|Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the
+Done, Cancelled and Ready states, and a draft that keeps the working
+reference WH/OUT/…|
+
+Numbered Transfers Cannot Be Deleted
+------------------------------------
+
+5. A transfer with an allocated number can no longer be deleted, even
+   when cancelled: cancel it instead, so it stays in the list with its
+   number.
+
+|Cancelled delivery AVZ-000003 with the Invalid Operation dialog: The
+document AVZ-000003 has been numbered|
+
+Known Limitation
+----------------
+
+A backorder, a return or a duplicate of a numbered transfer inherits the
+allocated number of the original transfer: **Allocate number** does not
+give it a number of its own, and it cannot be deleted. Avoid partial
+validations with backorders on operation types that use an official
+series.
+
+.. |Delivery Orders operation type, General tab: the highlighted Sequence on Request field holds the official series sequence, above Sequence Prefix OUT| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/01_tip_operatie_secventa_la_cerere.png
+.. |Ready delivery with the working reference WH/OUT/… and the Allocate number button, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/02_livrare_inainte_de_numerotare.png
+.. |The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the state is still Ready| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/03_livrare_cu_numar_alocat.png
+.. |Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/…| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/04_lista_livrari_numerotate.png
+.. |Cancelled delivery AVZ-000003 with the Invalid Operation dialog: The document AVZ-000003 has been numbered| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/05_stergere_refuzata.png
 
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-04)
+-----------------------
+
+- Romanian translation of the button, field and error message aligned
+  with the interface.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.1 (2026-10-22)
 -----------------------
