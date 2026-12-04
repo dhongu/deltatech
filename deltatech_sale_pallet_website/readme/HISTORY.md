@@ -1,3 +1,10 @@
+## 20.0.1.0.4 (2026-12-04)
+
+- Migration to 20.0.
+- Product page: the pallet quantity is formatted with the unit-of-measure precision
+  (*When buying 100 units*, not *100.0 units*), and the pallet price no longer fails
+  for visitors when the pallet product is not published.
+
 ## 19.0.1.0.4 (2026-11-03)
 
 - Description and banner rewritten from the code: the shop follows the

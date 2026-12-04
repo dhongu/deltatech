@@ -22,6 +22,8 @@ class TestWebsiteCartPallet(WebsiteSaleCommon):
             pallet_product_id=cls.pallet.id,
             pallet_qty_min=10,
         )
+        # 20.0: WebsiteSaleCommon no longer provides `empty_cart`
+        cls.empty_cart = cls.env["sale.order"].create({"partner_id": cls.partner.id, "website_id": cls.website.id})
 
     def _pallet_line(self, cart):
         return cart.order_line.filtered(lambda sol: sol.product_id == self.pallet)
