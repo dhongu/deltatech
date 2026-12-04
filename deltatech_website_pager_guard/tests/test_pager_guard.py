@@ -81,7 +81,7 @@ class TestPagerGuard(HttpCase):
 
         On 18.0 it answered 200 and the guard was what refused its ``/page/2``.
         19.0 added ``empty_public_categories_rule``
-        (``website_sale/security/ir_rules.xml``), an ``ir.rule`` hiding
+        (on 20.0 a domain row of ``website_sale/security/ir.access.csv``), a rule hiding
         categories with ``has_published_products = False`` from public and
         portal users, so the record converter cannot resolve the slug and
         ``handle_params_access_error`` turns that into a 404.

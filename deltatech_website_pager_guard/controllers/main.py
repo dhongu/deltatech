@@ -5,8 +5,8 @@
 from werkzeug.exceptions import NotFound
 
 from odoo.exceptions import AccessError, UserError
-from odoo.http import request, route
-from odoo.tools.query import Query
+from odoo.http import route
+from odoo.models import Query
 
 from odoo.addons.website_sale.controllers.main import WebsiteSale
 
@@ -36,23 +36,35 @@ class WebsiteSalePagerGuard(WebsiteSale):
         # Compile the clause with the ORM's own parser on a throwaway query:
         # it accepts exactly what the real search would, without touching
         # the database.
-        template = request.env["product.template"]
+        template = self.env["product.template"]
         try:
-            template._order_to_sql(order, Query(request.env, template._table, template._table_sql))
+            template._order_to_sql(Query(template).table, order)
         except (ValueError, UserError, AccessError):
             return False
         return True
 
     # Bare ``@route()``: ``_generate_routing_rules`` walks the MRO ancestors
     # first and ``update()``s each ``original_routing`` into the merged one, so
-    # every key we omit is inherited from ``WebsiteSale.shop``. On 19.0 that
-    # covers more than the four URLs and ``auth``/``website``/``sitemap``: core
+    # every key we omit is inherited from ``WebsiteSale.shop``. On 20.0 that
+    # covers more than the shop URLs (including the nested
+    # category routes added in 20.0) and ``auth``/``website``/``sitemap``: core
     # also declares ``list_as_website_content`` and
     # ``handle_params_access_error``, which a restated decorator would silently
     # drop. The decorator itself is still required: without it Odoo logs a
     # warning and applies ``route()`` on our behalf.
     @route()
-    def shop(self, page=0, category=None, search="", min_price=0.0, max_price=0.0, tags="", **post):
+    def shop(
+        self,
+        page=0,
+        category=None,
+        search="",
+        min_price=0.0,
+        max_price=0.0,
+        tags="",
+        on_sale=None,
+        in_stock=None,
+        **post,
+    ):
         response = super().shop(
             page=page,
             category=category,
@@ -60,6 +72,8 @@ class WebsiteSalePagerGuard(WebsiteSale):
             min_price=min_price,
             max_price=max_price,
             tags=tags,
+            on_sale=on_sale,
+            in_stock=in_stock,
             **post,
         )
 
