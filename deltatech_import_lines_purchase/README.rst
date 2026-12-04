@@ -16,11 +16,14 @@ Import Lines in Purchase Orders
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_purchase
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_import_lines_purchase/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_import_lines_purchase
     :alt: 3 automated tests · 84% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Adds an **Import Lines** button on requests for quotation (draft and
 sent purchase orders) that loads the order lines from a file with the
@@ -31,8 +34,9 @@ wizard of ``deltatech_import_lines``.
   of the order vendor (or of its company), in the order company.
 - Only products that can be purchased are matched.
 - The unit price comes from the vendor pricelist, as for a line added by
-  hand, unless the file has a **Unit Price** or **Discount** column
-  mapped.
+  hand, unless the row has a price in a column mapped on **Unit Price**.
+  A **Discount (%)** column only sets the discount; the discount of the
+  vendor pricelist line is not applied to the imported lines.
 
 Installed automatically when both Purchase and
 ``deltatech_import_lines`` are installed.
@@ -45,15 +49,88 @@ Installed automatically when both Purchase and
 Usage
 =====
 
-1. Open a request for quotation and click **Import Lines**.
-2. Select the vendor file. Choose **Vendor Product Code** in **Match
-   Product By** when the file holds the vendor codes.
-3. Map the columns, click **Preview**, check the rows, then **Import**.
-4. Save the mapping **Only For This Partner** to have it proposed for
-   the next files of the same vendor.
+1. Make sure the codes of the vendor are on the products: in **Purchase
+   → Configuration → Vendor Pricelists** (or in the **Purchase** tab of
+   the product), fill the **Vendor Product Code** on the line of the
+   vendor.
+
+   |Vendor pricelist line of the product DA-03: the vendor and its
+   Vendor Product Code F-7710 highlighted, the unit price 820.00|
+
+2. Go to **Purchase → Orders → Requests for Quotation**, open the
+   request of the vendor and click **Import Lines**. The button is shown
+   only on requests for quotation (draft and sent).
+
+   |Request for quotation of the vendor, still without lines, with the
+   Import Lines button highlighted in the header|
+
+3. In the **File** step, select the vendor file and choose **Vendor
+   Product Code** in **Match Product By** when the file holds the vendor
+   codes, then click **Next**. The codes are looked up in the vendor
+   pricelist of the order vendor (or of the contacts of its company), in
+   the order company. This option is accepted only on requests for
+   quotation.
+
+   |Import Lines wizard, File step: the vendor file loaded and Match
+   Product By set to Vendor Product Code|
+
+4. In the **Columns** step, set **Import As** on the columns that are
+   not recognised by their title (**Product** and **Quantity** are
+   required). A name column is mapped on **Description** by itself:
+   clear its **Import As** to keep the standard line description. Map a
+   price column on **Unit Price** only when the prices of the file must
+   be used. Fill **Mapping Name**, tick **Only For This Partner** and
+   click **Save Mapping** to have the columns and the match option
+   proposed for the next files of the same vendor, then click
+   **Preview**.
+
+   |Columns step: the code column mapped on Product, the quantity and
+   price columns recognised, the name column cleared, and the mapping
+   saved only for this partner|
+
+5. Check the preview: a code of another vendor, or a product that cannot
+   be purchased, is **Product not found**. Tick **Skip Rows With
+   Errors** and click **Import**, or close the wizard, fix the file and
+   start **Import Lines** again: **Back** only returns to the
+   **Columns** step and reads the same file.
+
+   |Preview: the code of another vendor Product not found in red, the
+   two codes of the vendor matched and OK, one with the price from the
+   file|
+
+6. The valid rows become order lines: the unit price comes from the
+   vendor pricelist, as for a line added by hand, unless the row has a
+   price in a column mapped on **Unit Price**; a **Discount (%)** column
+   only sets the discount. The discount of the vendor pricelist line is
+   not applied to imported lines: put it in the file when the vendor
+   grants one.
+
+   |Request for quotation with the imported lines: one at the vendor
+   pricelist price, one at the price from the file|
+
+7. Saved mappings are listed in **Purchase → Configuration → Import Line
+   Mappings**; the mapping keeps the vendor, the match option and the
+   columns.
+
+   |Saved mapping of the vendor: document type Purchase Order, the
+   vendor, Match Product By Vendor Product Code and the mapped columns|
+
+.. |Vendor pricelist line of the product DA-03: the vendor and its Vendor Product Code F-7710 highlighted, the unit price 820.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/01_cod_produs_furnizor.png
+.. |Request for quotation of the vendor, still without lines, with the Import Lines button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/02_cerere_oferta_buton_import.png
+.. |Import Lines wizard, File step: the vendor file loaded and Match Product By set to Vendor Product Code| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/03_asistent_cod_furnizor.png
+.. |Columns step: the code column mapped on Product, the quantity and price columns recognised, the name column cleared, and the mapping saved only for this partner| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/04_asistent_coloane.png
+.. |Preview: the code of another vendor Product not found in red, the two codes of the vendor matched and OK, one with the price from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/05_asistent_previzualizare.png
+.. |Request for quotation with the imported lines: one at the vendor pricelist price, one at the price from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/06_cerere_oferta_linii_importate.png
+.. |Saved mapping of the vendor: document type Purchase Order, the vendor, Match Product By Vendor Product Code and the mapped columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/07_mapare_furnizor.png
 
 Changelog
 =========
+
+19.0.1.0.1 (2026-12-04)
+-----------------------
+
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.0 (2026-10-26)
 -----------------------
