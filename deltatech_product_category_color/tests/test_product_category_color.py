@@ -98,10 +98,13 @@ class TestStockPicking(TransactionCase):
         move.product_id.categ_id = self.product_category_2
         self.assertEqual(self.stock_picking.categ_ids, self.product_category_2)
 
+    def _get_arch(self, model, xmlid, view_type):
+        arch = self.env[model].get_view(self.env.ref(xmlid).id, view_type)["arch"]
+        # some installed modules (e.g. l10n_ro_config) post-process the arch with etree.tostring(), which returns bytes
+        return arch.decode() if isinstance(arch, bytes) else arch
+
     def test_kanban_view_loads(self):
-        arch = self.env["stock.picking"].get_view(self.env.ref("stock.stock_picking_kanban").id, "kanban")["arch"]
+        arch = self._get_arch("stock.picking", "stock.stock_picking_kanban", "kanban")
         self.assertIn('name="categ_ids"', arch)
-        arch = self.env["product.category"].get_view(self.env.ref("product.product_category_form_view").id, "form")[
-            "arch"
-        ]
+        arch = self._get_arch("product.category", "product.product_category_form_view", "form")
         self.assertIn('name="color"', arch)
