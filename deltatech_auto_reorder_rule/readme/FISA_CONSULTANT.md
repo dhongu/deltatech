@@ -57,9 +57,16 @@ Date minime pentru demo:
    Rules** (este bifat implicit la depozitele noi). Câmpul apare în secțiunea **Resupply**, vizibilă doar
    când sunt activate depozitele multiple sau locațiile multiple (**Inventory → Configuration →
    Settings**).
+
+   ![Formularul depozitului Depozit central, tabul Configurație depozit: în secțiunea Reaprovizionarea, sub Cumpără pentru reaprovizionare, bifa Generare reguli de reaprovizionare este activă și evidențiată (1)](../static/description/01_depozit_generare_reguli.png)
+
 3. **Inventory → Configuration → Routes**, deschideți ruta dorită (de exemplu *Buy*) și bifați **Use This
    for Auto Rules**, în zona în care se alege unde se aplică ruta (lângă **Sales Order Lines**). Marcați o
-   singură rută; fără rută marcată, regulile se creează fără rută.
+   singură rută; fără rută marcată, regulile se creează fără rută. Meniul **Routes** apare doar cu
+   **Multi-Step Routes** activat în setările Inventarului.
+
+   ![Formularul rutei Cumpără: la Aplicabil la sunt bifate Depozite (Depozit central, Depozit Cluj) și Folosește pentru reguli automate, evidențiată (1); jos, regulile Cumpără spre WH/Stock și CJ/Stock](../static/description/02_ruta_reguli_automate.png)
+
 4. Opțional, pentru a opri crearea automată la salvarea produsului fără a dezinstala modulul:
    **Settings → Technical → System Parameters**, cheia `deltatech_auto_reorder_rule.dont_auto_create_rule`
    cu valoarea `True`. Acțiunile manuale rămân disponibile.
@@ -68,8 +75,11 @@ Date minime pentru demo:
 
 ### Pasul 1 — Crearea automată la un produs nou
 
-**Inventory → Products → Products → New**. Completați numele, bifați **Track Inventory** (produs
-stocabil) și salvați.
+**Inventory → Products → Products → New**. Completați numele, verificați că **Track Inventory** (produs
+stocabil) este bifat și salvați. Din meniul Inventar, bifa este pusă implicit la produsele noi de tip
+*Goods*.
+
+![Formularul produsului salvat Bandă de mascare 48 mm, tip Bunuri, cu Urmărește stocul activ, evidențiat (1); în bara de butoane, butonul Reguli reaprovizionare arată 2, evidențiat (2)](../static/description/03_produs_nou_stocabil.png)
 
 Ce se întâmplă: pentru fiecare depozit cu **Generate Reorder Rules**, al companiei produsului (sau al
 companiei active, la produsele comune mai multor companii), se creează o regulă pe locația de stoc a
@@ -78,6 +88,11 @@ Fiecare depozit se verifică separat: dacă produsul are deja o regulă pe loca�
 (activă sau arhivată), acolo nu se mai creează alta, dar depozitele fără regulă o primesc.
 
 Dacă produsul **nu** are bifat **Track Inventory**, nu se creează nicio regulă.
+
+Apăsați butonul **Reorder Rules** din bara produsului: se deschide lista regulilor produsului, câte una
+pe locația de stoc a fiecărui depozit activat.
+
+![Lista Reguli reaprovizionare filtrată pe produsul BM-48: două rânduri, pe locațiile CJ/Stock și WH/Stock, ambele cu ruta Cumpără, declanșare Manual, Min 0 și Maxim 0; sunt evidențiate coloanele Locație, Declanșați, Min, Maxim și Rută](../static/description/04_reguli_produs_nou.png)
 
 ### Pasul 2 — Crearea în masă pentru produsele existente
 
@@ -88,6 +103,8 @@ Ce se întâmplă: aceeași regulă ca la pasul 1 se creează pentru fiecare var
 selectate, în fiecare depozit activat în care varianta nu are încă regulă. Așa se completează și
 regulile unui depozit activat mai târziu; regulile existente rămân neschimbate și nu apar dubluri.
 Produsele nestocate sunt sărite fără mesaj.
+
+![Lista Produse cu Trafalet 25 cm și Vopsea lavabilă albă 15 L selectate (2 selectat); meniul Acțiuni este deschis și ultima intrare, Creează regulă, este evidențiată (1)](../static/description/05_lista_produse_creeaza_regula.png)
 
 ### Pasul 3 — Reguli cu cantități proprii (asistent)
 
@@ -106,12 +123,25 @@ Rules** a acelei companii sau o rută fără companie. Puteți alege deci și lo
 permise. Spre deosebire de pașii 1–2, asistentul nu verifică dacă există deja o regulă: alegeți locații
 fără regulă, ca să nu apară reguli duble.
 
+![Fereastra Detalii reguli reaprovizionare peste formularul produsului Vopsea lavabilă albă 15 L: Cantitate minimă 20,00 (1), Cantitate maximă 60,00 (2), Declanșator Manual, Locații stoc WH/Stock/Raft A (3) și butonul Creează reguli (4)](../static/description/06_asistent_reguli.png)
+
 ### Pasul 4 — Verificarea regulilor create
 
-**Inventory → Operations → Replenishment**. Găsiți pe ecran produsele noi: fiecare apare cu câte un rând
-pe locația de stoc a fiecărui depozit activat, cu **Min** și **Max** 0 și **Trigger** *Manual* (sau
-valorile din asistent). Verificați că ruta afișată este cea marcată la configurare și că nu apar rânduri
-pentru produsele nestocate. Abia apoi completați cantitățile minime și maxime reale, direct în listă.
+**Inventory → Operations → Replenishment**.
+
+1. **Găsiți pe ecran** — ecranul se deschide cu filtrul implicit **To Reorder**, care ascunde regulile
+   fără cantitate de comandat, deci și pe cele create automat (min/max 0). Scoateți filtrul din bara de
+   căutare (×). Coloanele **Route** și **Trigger** sunt opționale: le afișați din pictograma ⚙ din
+   dreapta antetului listei. Fiecare produs stocabil apare acum cu câte un rând pe locația de stoc a
+   fiecărui depozit activat, plus rândurile create din asistent.
+2. **Verificați** — regulile automate au **Min** și **Max** 0 și **Trigger** *Manual*; cele din asistent
+   au cantitățile alese (în exemplu, 20 și 60 pe *WH/Stock/Raft A*); ruta este cea marcată la configurare
+   (*Buy*); nu apare niciun rând pentru produsele nestocate.
+3. **Treceți mai departe** — completați cantitățile minime și maxime reale direct în listă. Abia
+   atunci regulile propun cantități de comandat (butonul **Order** sau, cu **Trigger** *Automatic*,
+   planificatorul).
+
+![Ecranul Reaprovizionare fără filtre: șapte reguli, câte una pe CJ/Stock și WH/Stock pentru BM-48, VL-15 și TR-25, toate cu ruta Cumpără, Manual, Min 0 și Maxim 0, plus regula din asistent pe WH/Stock/Raft A cu Min 20,00 și Maxim 60,00; sunt evidențiate coloanele Locație, Min, Maxim și Rută](../static/description/07_reaprovizionare.png)
 
 ### Note de monografie și raportare
 
@@ -152,6 +182,8 @@ crearea regulilor pentru produsele existente (acțiunea **Create rule**) și pen
   declanșarea alese; pe un produs fără **Track Inventory** nu creează nicio regulă.
 - [ ] Cu locații din două companii permise, asistentul pune pe fiecare regulă compania locației și ruta
   pentru regulile automate a acelei companii.
+- [ ] În **Replenishment**, după scoaterea filtrului **To Reorder**, apar toate regulile create, cu ruta
+  marcată, și niciun rând pentru produsele nestocate.
 - [ ] Cu parametrul `deltatech_auto_reorder_rule.dont_auto_create_rule` = `True`, produsul nou nu mai
   primește regulă, dar **Create rule** funcționează.
 
@@ -162,14 +194,33 @@ crearea regulilor pentru produsele existente (acțiunea **Create rule**) și pen
 | `You can not create a kit-type bill of materials for products that have at least one reordering rule.` | Produsul are o regulă creată înainte de versiunea 20.0.0.1.11 (din **Create rule**) sau 20.0.0.1.12 (din asistent), ori adăugată de mână | Ștergeți regula din **Replenishment** sau debifați **Track Inventory** înainte de a crea regula |
 | `The minimum quantity must be less than or equal to the maximum quantity.` | În asistent, **Minimum Quantity** e mai mare decât **Maximum Quantity** | Corectați cantitățile |
 | Produsul nou nu are regulă | Depozitul nu are **Generate Reorder Rules**, produsul nu e stocabil sau parametrul de sistem oprește crearea | Verificați depozitul, bifa **Track Inventory** și parametrul |
+| Regulile nu apar în **Replenishment** | Filtrul implicit **To Reorder** ascunde regulile cu min/max 0 | Scoateți filtrul din bara de căutare |
+| Regulile automate dispar după deschiderea **Replenishment** | Produsele au fost create de utilizatorul sistem (OdooBot), de exemplu dintr-o acțiune programată sau un import automat: Odoo șterge la deschiderea ecranului regulile manuale create de el care nu au nimic de comandat | Rulați **Create rule** din lista de produse ca utilizator obișnuit sau completați min/max înainte de a deschide ecranul |
 
 ## 10. Capturi de ecran
 
-Fișa este doar text: modulul nu are capturi ale fluxului în `static/description/` (acolo sunt doar
-iconița, bannerul și imaginea principală pentru Odoo Apps) și nici test `tests/test_screenshots.py`.
-Dacă se doresc capturi, ele se generează cu skill-ul `fisa-screenshots` (formularul depozitului,
-formularul rutei, acțiunea **Create rule**, asistentul **Order Rules Details**, ecranul
-**Replenishment**) și se leagă apoi în pașii din secțiunea 6.
+Capturile sunt în `static/description/`, generate automat din `tests/test_screenshots.py` (mixinul
+`ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „Demo
+Distribuție SRL" în RON, cu două depozite (Depozit central, Depozit Cluj) și ruta *Cumpără* marcată.
+Aceleași ecrane, în engleză, sunt în `static/description/en/` pentru `readme/USAGE.md`.
+
+| Nr. | Fișier | Ce arată |
+|---|---|---|
+| 1 | `01_depozit_generare_reguli.png` | Depozitul, cu bifa **Generate Reorder Rules** în secțiunea de reaprovizionare |
+| 2 | `02_ruta_reguli_automate.png` | Ruta *Buy*, cu bifa **Use This for Auto Rules** |
+| 3 | `03_produs_nou_stocabil.png` | Produsul nou salvat, stocabil, cu butonul **Reorder Rules** = 2 |
+| 4 | `04_reguli_produs_nou.png` | Cele două reguli create automat, câte una pe fiecare depozit |
+| 5 | `05_lista_produse_creeaza_regula.png` | Lista de produse cu două produse selectate și **Actions → Create rule** |
+| 6 | `06_asistent_reguli.png` | Asistentul **Order Rules Details** completat |
+| 7 | `07_reaprovizionare.png` | Ecranul **Replenishment** fără filtre, cu toate regulile create |
+
+Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_auto_reorder_rule,l10n_ro,deltatech_doc_screenshots \
+    --test-tags=/deltatech_auto_reorder_rule:TestAutoReorderRuleScreenshots --stop-after-init \
+    --http-port=8987 --gevent-port=8988
+```
 
 ## 11. Observații pentru manual
 
@@ -178,6 +229,10 @@ formularul rutei, acțiunea **Create rule**, asistentul **Order Rules Details**,
   menționat, altfel utilizatorul nu o găsește.
 - Regulile automate sunt doar un punct de plecare (min/max 0, manual); manualul trebuie să spună clar că
   aprovizionarea nu pornește până nu se completează cantitățile.
+- În **Replenishment**, regulile automate se văd doar după ce se scoate filtrul **To Reorder**; de
+  menționat lângă pasul de verificare.
+- Produsele create automat de utilizatorul sistem (acțiuni programate, conectori) își pot pierde regulile
+  la deschiderea ecranului **Replenishment**; manualul trebuie să spună cum se refac (**Create rule**).
 
 ---
 
