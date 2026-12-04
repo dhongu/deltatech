@@ -17,14 +17,14 @@ eCommerce Attribute Values
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_attributes
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attributes/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_sale_attributes/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes
-    :alt: 10 automated tests · 83% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_attributes/tests
+    :alt: 13 automated tests
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -44,6 +44,11 @@ so the customer cannot choose them in the variant selector. In the back
 office the values remain available on the products, sales orders and
 variants.
 
+**Hidden from the specifications and the comparison.** The
+*Specifications* table of the product page and the product comparison
+page leave the hidden values out as well; an attribute whose only value
+on the product is hidden is not listed in the table.
+
 **Where to configure it.** *Website > eCommerce > Products > Attributes*
 (or *Sales > Configuration > Products > Attributes*), open the attribute
 and set *Visibility* on the values to hide. The menu is available when
@@ -53,9 +58,6 @@ Limitations
 -----------
 
 - The attribute filters in the shop sidebar still list the hidden
-  values.
-- The *Specifications* table on the product page and the product
-  comparison page (``website_sale_comparison``) still list the hidden
   values.
 - The shop page override computes a list of visible values
   (``value_ids``) that no standard template reads, so it has no effect
@@ -92,26 +94,37 @@ Usage
    |Product page in the shop: the Color selector (1) with only Black and
    White|
 
-4. Limitation: the **Specifications** table further down the product
-   page (and the product comparison page) still lists all the values of
-   the product, the hidden one included.
+4. The **Specifications** table further down the product page (and the
+   product comparison page) leaves the hidden value out too: the Color
+   row lists only Black and White.
 
    |Specifications section of the product page: the Color row (1) with
-   Black, White, Red|
+   Black and White only|
 
 5. Limitation: the attribute filters of the shop product list still show
    the hidden value.
 
    |Shop category page: the Color filter still lists Red (1)|
 
-.. |Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/01_atribut_vizibilitate_valori.png
-.. |Product form, tab Attributes & Variants: the Color line with Black, White and Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/02_produs_variante_backend.png
-.. |Product page in the shop: the Color selector (1) with only Black and White| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/03_pagina_produs_fara_valoare.png
-.. |Specifications section of the product page: the Color row (1) with Black, White, Red| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_limitare.png
-.. |Shop category page: the Color filter still lists Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/05_filtre_magazin_limitare.png
+.. |Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/01_atribut_vizibilitate_valori.png
+.. |Product form, tab Attributes & Variants: the Color line with Black, White and Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/02_produs_variante_backend.png
+.. |Product page in the shop: the Color selector (1) with only Black and White| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/03_pagina_produs_fara_valoare.png
+.. |Specifications section of the product page: the Color row (1) with Black and White only| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_limitare.png
+.. |Shop category page: the Color filter still lists Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/05_filtre_magazin_limitare.png
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-04)
+-----------------------
+
+- Migration to 20.0.
+- The *Specifications* table of the product page and the product
+  comparison page leave the hidden values out too
+  (dhongu/deltatech#4534).
+- The shop override passes on the redirect of a category given as a
+  query parameter (20.0 redirects it to the nested category URL) instead
+  of failing on it.
 
 19.0.1.0.6 (2026-11-03)
 -----------------------
@@ -177,6 +190,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_attributes>`_ project on GitHub.
 
 You are welcome to contribute.

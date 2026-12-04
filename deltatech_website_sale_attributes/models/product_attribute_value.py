@@ -11,3 +11,7 @@ class ProductAttributeValue(models.Model):
     visibility = fields.Selection(
         selection=[("visible", "Visible"), ("hidden", "Hidden")], default="visible", index=True
     )
+
+    def _is_website_visible(self):
+        self.ensure_one()
+        return self.visibility != "hidden"

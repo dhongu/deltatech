@@ -6,8 +6,8 @@
 # demo (EN, pagina de Apps).
 #
 # Fluxul: atributul „Culoare" cu valoarea „Roșu" ascunsă, produsul cu toate cele trei culori în
-# backend, pagina produsului din magazin fără „Roșu", apoi limitările: tabelul Specificații și
-# filtrele din magazin arată încă valoarea ascunsă.
+# backend, pagina produsului din magazin fără „Roșu", tabelul Specificații fără „Roșu", apoi
+# limitarea: filtrele din magazin arată încă valoarea ascunsă.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_website_sale_attributes,deltatech_doc_screenshots \
@@ -32,7 +32,7 @@ LIST_OVERFLOW_JS = """async () => {
     document.querySelectorAll('.o_list_renderer, .o_field_x2many, .o_list_table, tbody, tr, td')
         .forEach((e) => { e.style.overflow = 'visible'; });
 }"""
-# pagina produsului: aduce în ecran tabelul Specificații (website_sale_comparison)
+# pagina produsului: aduce în ecran tabelul Specificații
 SCROLL_SPECS_JS = """async () => {
     const el = document.querySelector("#product_full_spec");
     if (el) { el.scrollIntoView({block: "center"}); }
@@ -51,7 +51,7 @@ class TestAttributeValuesScreenshots(ScreenshotCase or object):
         super().setUpClass()
         cls.prepare_ro_company()
         env = cls.env
-        cls.website = env["website"].get_current_website()
+        cls.website = env.ref("base.default_website")
         lang_ro = env.ref("base.lang_ro")
         lang_en = env.ref("base.lang_en")
         cls.website.write(
@@ -113,7 +113,7 @@ class TestAttributeValuesScreenshots(ScreenshotCase or object):
         return f"action={action.id}&menu_id={menu.id}&id={self.attribute.id}&model=product.attribute&view_type=form"
 
     def _shots(self):
-        category_path = f"/shop/category/{self.env['ir.http']._slug(self.category)}"
+        category_path = self.category.website_url
         url = self.product.website_url
         menu_id = self.env.ref("website.menu_website_configuration").id
         return [
@@ -142,7 +142,7 @@ class TestAttributeValuesScreenshots(ScreenshotCase or object):
                 "settle": 2500,
                 "highlight": [VARIANTS],
             },
-            # 4. limitare: tabelul Specificații de pe pagina produsului arată toate valorile
+            # 4. tabelul Specificații de pe pagina produsului, fără valoarea ascunsă
             {
                 "path": {"ro_RO": url, "en_US": f"/en{url}"},
                 "name": "04_specificatii_limitare.png",

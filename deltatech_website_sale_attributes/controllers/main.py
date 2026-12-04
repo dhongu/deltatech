@@ -1,5 +1,4 @@
 from odoo import fields, http
-from odoo.http import request
 
 from odoo.addons.website_sale.controllers.main import WebsiteSale
 
@@ -20,10 +19,14 @@ class WebsiteSaleAttribute(WebsiteSale):
         # (``odoo/http.py``), so keyword forwarding is both correct and immune
         # to any further signature change.
         response = super().shop(category=category, search=search, **kwargs)
+        # 20.0: a category given as a query parameter (or without its parents in the path) is
+        # redirected to its nested URL; the redirect has no qcontext to complete.
+        if not hasattr(response, "qcontext"):
+            return response
 
         if category and search:
             # Folosim domeniul construit de WebsiteSale pentru product.template
-            website = request.env["website"].get_current_website()
+            website = self.env.website
             website_domain = website.website_domain()
 
             # Traducem domeniul pentru modelul product.template.attribute.value
@@ -57,12 +60,12 @@ class WebsiteSaleAttribute(WebsiteSale):
             )
 
             # Obținem valorile distincte prin _read_group (evită materializarea tuturor produselor)
-            groups = request.env["product.template.attribute.value"]._read_group(
+            groups = self.env["product.template.attribute.value"]._read_group(
                 domain=ptav_domain,
                 groupby=["product_attribute_value_id"],
                 aggregates=[],
             )
-            value_ids = request.env["product.attribute.value"].browse([g[0].id for g in groups if g[0]])
+            value_ids = self.env["product.attribute.value"].browse([g[0].id for g in groups if g[0]])
 
             if category:
                 # se ascund restul de categorii (păstrăm logica existentă)
@@ -70,7 +73,7 @@ class WebsiteSaleAttribute(WebsiteSale):
                 response.qcontext.update(categories=categories)
         else:
             domain = [("visibility", "=", "visible")]
-            value_ids = request.env["product.attribute.value"].search(domain)
+            value_ids = self.env["product.attribute.value"].search(domain)
 
         response.qcontext.update(value_ids=value_ids)
         return response

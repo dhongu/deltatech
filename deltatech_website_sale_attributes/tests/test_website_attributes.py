@@ -3,6 +3,8 @@
 # See README.rst file on addons root folder for license details
 
 
+import re
+
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
 
@@ -13,7 +15,7 @@ class TestStockWebsiteAAttribute(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
 
-        current_website = cls.env["website"].get_current_website()
+        current_website = cls.env.ref("base.default_website")
         cls.current_website = current_website
 
         # Test data: one attribute with two values (one visible, one hidden), and a product using both
@@ -146,3 +148,28 @@ class TestStockWebsiteAAttribute(HttpCase):
         filtered = recs.with_context(website_id=self.current_website.id)._only_active()
         self.assertIn(self.ptav_visible, filtered, "Visible PTAV should remain after _only_active()")
         self.assertNotIn(self.ptav_hidden, filtered, "Hidden PTAV should be filtered out by _only_active()")
+
+    def test_specifications_without_hidden_value(self):
+        # dhongu/deltatech#4534: the Specifications table of the product page left the
+        # hidden values in
+        html = self.url_open(self.product.website_url).text
+        match = re.search(r'id="product_full_spec"(.*?)</section>', html, re.S)
+        self.assertTrue(match, "No Specifications table on the product page")
+        self.assertIn(">Visible<", match.group(1))
+        self.assertNotIn(">Hidden<", match.group(1))
+
+    def test_specifications_single_hidden_value(self):
+        # a line left with only its hidden value is not listed at all
+        line = self.product.attribute_line_ids
+        self.assertEqual(list(line._prepare_single_value_for_display()), [])
+        line.value_ids = [(6, 0, self.value_visible.ids)]
+        self.assertEqual(list(line._prepare_single_value_for_display()), [self.attribute])
+        line.value_ids = [(6, 0, self.value_hidden.ids)]
+        self.assertEqual(list(line._prepare_single_value_for_display()), [])
+
+    def test_comparison_without_hidden_value(self):
+        # dhongu/deltatech#4534: the product comparison page left the hidden values in
+        variant = self.product.product_variant_ids[:1]
+        categories = variant._prepare_categories_for_display()
+        values = categories[self.attribute.category_id][self.attribute][variant]
+        self.assertEqual(values, self.value_visible)

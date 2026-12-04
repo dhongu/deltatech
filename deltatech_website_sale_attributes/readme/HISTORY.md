@@ -1,3 +1,11 @@
+## 20.0.1.1.0 (2026-12-04)
+
+- Migration to 20.0.
+- The *Specifications* table of the product page and the product comparison page leave the hidden
+  values out too (dhongu/deltatech#4534).
+- The shop override passes on the redirect of a category given as a query parameter (20.0 redirects
+  it to the nested category URL) instead of failing on it.
+
 ## 19.0.1.0.6 (2026-11-03)
 
 - Description rewritten after the code: the module adds a *Visibility* (Visible / Hidden) field on

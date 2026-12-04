@@ -23,6 +23,10 @@ class ProductTemplateAttributeValue(models.Model):
                 rec.product_attribute_value_id and rec.product_attribute_value_id.visibility == "visible"
             )
 
+    def _is_website_visible(self):
+        self.ensure_one()
+        return self.product_attribute_value_id._is_website_visible()
+
     def _only_active(self):
         res = super()._only_active()
         if self.env.context.get("website_id") and res:

@@ -10,6 +10,10 @@ this module removes single values from the variant selector of the product page.
 of the active values of its attribute lines, so the customer cannot choose them in the variant
 selector. In the back office the values remain available on the products, sales orders and variants.
 
+**Hidden from the specifications and the comparison.** The *Specifications* table of the product
+page and the product comparison page leave the hidden values out as well; an attribute whose only
+value on the product is hidden is not listed in the table.
+
 **Where to configure it.** *Website > eCommerce > Products > Attributes* (or *Sales > Configuration >
 Products > Attributes*), open the attribute and set *Visibility* on the values to hide. The menu is
 available when *Variants* is enabled in the settings.
@@ -17,7 +21,5 @@ available when *Variants* is enabled in the settings.
 ## Limitations
 
 - The attribute filters in the shop sidebar still list the hidden values.
-- The *Specifications* table on the product page and the product comparison page
-  (`website_sale_comparison`) still list the hidden values.
 - The shop page override computes a list of visible values (`value_ids`) that no standard template
   reads, so it has no effect on the shop page by itself.
