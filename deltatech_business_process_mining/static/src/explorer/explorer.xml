@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_business_process_mining.Explorer">
+        <div class="o_action o_bpm_explorer h-100 overflow-auto p-3">
+            <t t-if="this.state.data and !this.state.data.process">
+                <div class="alert alert-info">
+                    No process is configured for mining yet. Set a case model and event rules on a business process.
+                </div>
+            </t>
+            <t t-if="this.state.data and this.state.data.process">
+                <!-- Filters -->
+                <div class="o_bpm_filters d-flex flex-wrap align-items-end gap-2 mb-3">
+                    <div>
+                        <label class="form-label small mb-0">Process</label>
+                        <select class="form-select form-select-sm" t-on-change="this.onProcessChange">
+                            <t t-foreach="this.data.processes" t-as="proc" t-key="proc.id">
+                                <option
+                                    t-att-value="proc.id"
+                                    t-att-selected="proc.id === this.data.process.id"
+                                    t-out="proc.name"
+                                />
+                            </t>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label small mb-0">Start from</label>
+                        <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            t-att-value="this.state.filters.date_from"
+                            t-on-change="(ev) => this.onFilterChange('date_from', ev)"
+                        />
+                    </div>
+                    <div>
+                        <label class="form-label small mb-0">Start to</label>
+                        <input
+                            type="date"
+                            class="form-control form-control-sm"
+                            t-att-value="this.state.filters.date_to"
+                            t-on-change="(ev) => this.onFilterChange('date_to', ev)"
+                        />
+                    </div>
+                    <div>
+                        <label class="form-label small mb-0">Cases</label>
+                        <select
+                            class="form-select form-select-sm"
+                            t-on-change="(ev) => this.onFilterChange('state', ev)"
+                        >
+                            <option value="all" t-att-selected="this.state.filters.state === 'all'">All</option>
+                            <option value="open" t-att-selected="this.state.filters.state === 'open'">Open</option>
+                            <option value="closed" t-att-selected="this.state.filters.state === 'closed'">Closed</option>
+                        </select>
+                    </div>
+                    <t t-foreach="this.data.filter_options" t-as="attr" t-key="attr.id">
+                        <div t-if="attr.type === 'categorical'">
+                            <label class="form-label small mb-0" t-out="attr.name" />
+                            <select
+                                class="form-select form-select-sm"
+                                t-on-change="(ev) => this.onAttributeChange(attr, ev, 0)"
+                            >
+                                <option value="">All</option>
+                                <t t-foreach="attr.values" t-as="val" t-key="val">
+                                    <option t-att-value="val" t-att-selected="this.attrValue(attr) === val" t-out="val" />
+                                </t>
+                            </select>
+                        </div>
+                        <div t-else="">
+                            <label class="form-label small mb-0" t-out="attr.name" />
+                            <div class="d-flex gap-1">
+                                <input
+                                    type="number"
+                                    class="form-control form-control-sm o_bpm_num"
+                                    placeholder="min"
+                                    t-att-value="this.attrValue(attr, 0)"
+                                    t-on-change="(ev) => this.onAttributeChange(attr, ev, 0)"
+                                />
+                                <input
+                                    type="number"
+                                    class="form-control form-control-sm o_bpm_num"
+                                    placeholder="max"
+                                    t-att-value="this.attrValue(attr, 1)"
+                                    t-on-change="(ev) => this.onAttributeChange(attr, ev, 1)"
+                                />
+                            </div>
+                        </div>
+                    </t>
+                    <div class="form-check ms-1 mb-1">
+                        <input
+                            type="checkbox"
+                            class="form-check-input"
+                            id="bpm_sla_only"
+                            t-att-checked="this.state.filters.sla_only"
+                            t-on-change="(ev) => this.onFilterChange('sla_only', ev)"
+                        />
+                        <label class="form-check-label small" for="bpm_sla_only">Only SLA breached</label>
+                    </div>
+                    <button class="btn btn-link btn-sm" t-on-click="this.resetFilters">Reset</button>
+                    <span t-if="this.state.filters.variant_id" class="badge text-bg-info">Variant filter active</span>
+                    <span t-if="this.state.loading" class="text-muted small"><i class="oi oi-spin" data-icon="progress_activity" /></span>
+                </div>
+
+                <!-- KPIs -->
+                <div class="row g-2 mb-3 o_bpm_kpis">
+                    <div class="col-6 col-lg-4">
+                        <div class="card p-2">
+                            <div class="small text-muted">Cases</div>
+                            <div class="fs-4 fw-bold" t-out="this.kpi.cases" />
+                            <div class="small text-muted"><t t-out="this.kpi.open" /> open · <t t-out="this.kpi.closed" /> closed</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="card p-2">
+                            <div class="small text-muted">Median throughput</div>
+                            <div class="fs-4 fw-bold" t-out="this.formatDays(this.kpi.median_days)" />
+                            <div class="small text-muted">closed cases</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="card p-2">
+                            <div class="small text-muted">Average throughput</div>
+                            <div class="fs-4 fw-bold" t-out="this.formatDays(this.kpi.average_days)" />
+                            <div class="small text-muted">closed cases</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="card p-2">
+                            <div class="small text-muted">Conformant</div>
+                            <div class="fs-4 fw-bold text-success"><t t-out="this.kpi.conformant_pct" /> %</div>
+                            <div class="small text-muted">follow the reference flow</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="card p-2">
+                            <div class="small text-muted">SLA breached</div>
+                            <div class="fs-4 fw-bold text-danger"><t t-out="this.kpi.sla_breached_pct" /> %</div>
+                            <div class="small text-muted">of cases</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <div class="card p-2">
+                            <div class="small text-muted">Rework rate</div>
+                            <div class="fs-4 fw-bold text-warning"><t t-out="this.kpi.rework_pct" /> %</div>
+                            <div class="small text-muted">cases with a repeated step</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3">
+                    <t
+                        t-foreach="this.tabs"
+                        t-as="tab"
+                        t-key="tab[0]"
+                    >
+                        <li class="nav-item">
+                            <a
+                                href="#"
+                                t-att-class="'nav-link' + (this.state.tab === tab[0] ? ' active' : '')"
+                                t-on-click.prevent="() => this.setTab(tab[0])"
+                                t-out="tab[1]"
+                            />
+                        </li>
+                    </t>
+                </ul>
+
+                <!-- Map -->
+                <div t-if="this.state.tab === 'map'" class="o_bpm_map">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="btn-group btn-group-sm">
+                            <button
+                                t-att-class="'btn ' + (this.state.mapMode === 'frequency' ? 'btn-primary' : 'btn-outline-secondary')"
+                                t-on-click="() => this.setMapMode('frequency')"
+                            >Frequency</button>
+                            <button
+                                t-att-class="'btn ' + (this.state.mapMode === 'duration' ? 'btn-primary' : 'btn-outline-secondary')"
+                                t-on-click="() => this.setMapMode('duration')"
+                            >Median duration</button>
+                        </div>
+                        <span class="small">Show top</span>
+                        <input
+                            type="range"
+                            min="1"
+                            max="100"
+                            t-att-value="this.state.topPct"
+                            t-on-input="this.onTopPct"
+                            class="form-range o_bpm_range"
+                        />
+                        <span class="small"><t t-out="this.state.topPct" /> % paths (<t t-out="this.visibleEdges.length" />/<t
+                                t-out="this.data.map.edges.length"
+                            />)</span>
+                        <span class="small ms-auto"><span class="o_bpm_dot" style="background:hsl(130,60%,42%)" /> fast <span
+                                class="o_bpm_dot ms-2"
+                                style="background:hsl(0,60%,42%)"
+                            /> slow</span>
+                    </div>
+                    <t t-set="layout" t-value="this.mapLayout" />
+                    <div t-if="layout" class="o_bpm_svg_wrap border rounded">
+                        <svg
+                            t-att-viewBox="'0 0 ' + layout.width + ' ' + layout.height"
+                            width="100%"
+                            t-att-style="'max-width:' + layout.width + 'px'"
+                            class="o_bpm_svg d-block mx-auto"
+                        >
+                            <defs>
+                                <marker
+                                    id="bpm_arrow"
+                                    viewBox="0 0 10 10"
+                                    refX="9"
+                                    refY="5"
+                                    markerWidth="9"
+                                    markerHeight="9"
+                                    markerUnits="userSpaceOnUse"
+                                    orient="auto-start-reverse"
+                                >
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#777" />
+                                </marker>
+                            </defs>
+                            <t t-foreach="layout.edges" t-as="edge" t-key="edge.key">
+                                <path
+                                    t-att-d="edge.d"
+                                    fill="none"
+                                    t-att-stroke="edge.color"
+                                    t-att-stroke-width="edge.width"
+                                    marker-end="url(#bpm_arrow)"
+                                />
+                                <text
+                                    t-att-x="edge.lx"
+                                    t-att-y="edge.ly"
+                                    class="o_bpm_edge_label"
+                                    text-anchor="middle"
+                                    t-out="edge.label"
+                                />
+                            </t>
+                            <circle t-att-cx="layout.start.x" t-att-cy="layout.start.y" r="18" class="o_bpm_terminal" />
+                            <text
+                                t-att-x="layout.start.x"
+                                t-att-y="layout.start.y + 4"
+                                text-anchor="middle"
+                                class="o_bpm_terminal_label"
+                            >Start</text>
+                            <circle t-att-cx="layout.end.x" t-att-cy="layout.end.y" r="18" class="o_bpm_terminal" />
+                            <text
+                                t-att-x="layout.end.x"
+                                t-att-y="layout.end.y + 4"
+                                text-anchor="middle"
+                                class="o_bpm_terminal_label"
+                            >End</text>
+                            <t t-foreach="layout.nodes" t-as="node" t-key="node.id">
+                                <rect
+                                    t-att-x="node.x"
+                                    t-att-y="node.y"
+                                    width="190"
+                                    height="42"
+                                    rx="6"
+                                    class="o_bpm_node"
+                                />
+                                <text
+                                    t-att-x="node.cx"
+                                    t-att-y="node.cy - 4"
+                                    text-anchor="middle"
+                                    class="o_bpm_node_title"
+                                    t-out="node.name"
+                                />
+                                <text
+                                    t-att-x="node.cx"
+                                    t-att-y="node.cy + 12"
+                                    text-anchor="middle"
+                                    class="o_bpm_node_sub"
+                                ><t t-out="node.count" /> × · <t t-out="node.cases" /> cases</text>
+                                <text
+                                    t-if="node.loopLabel"
+                                    t-att-x="node.x + 196"
+                                    t-att-y="node.cy + 4"
+                                    class="o_bpm_loop"
+                                    t-out="node.loopLabel"
+                                />
+                            </t>
+                        </svg>
+                    </div>
+                    <div t-else="" class="text-muted">No events for the selected filters.</div>
+                </div>
+
+                <!-- Variants -->
+                <div t-if="this.state.tab === 'variants'">
+                    <p class="small text-muted"><t t-out="this.data.variants.length" /> variants. Click a variant to show only its cases on the map.</p>
+                    <table class="table table-sm table-hover">
+                        <thead>
+                            <tr><th>#</th><th>Path</th><th class="text-end">Cases</th><th class="text-end">Share</th><th
+                                    class="text-end"
+                                >Median</th><th class="text-end">Average</th></tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="this.data.variants" t-as="variant" t-key="variant.id">
+                                <tr
+                                    t-att-class="'o_bpm_click' + (this.state.filters.variant_id === variant.id ? ' table-info' : '')"
+                                    t-on-click="() => this.selectVariant(variant)"
+                                >
+                                    <td t-out="variant_index + 1" />
+                                    <td class="small" t-out="variant.name" />
+                                    <td class="text-end" t-out="variant.cases" />
+                                    <td class="text-end">
+                                        <div class="o_bpm_share"><div
+                                                class="o_bpm_share_bar"
+                                                t-att-style="'width:' + variant.share + '%'"
+                                            /></div>
+                                        <t t-out="variant.share" /> %
+                                    </td>
+                                    <td class="text-end" t-out="this.formatDays(variant.median_days)" />
+                                    <td class="text-end" t-out="this.formatDays(variant.average_days)" />
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Bottlenecks -->
+                <div t-if="this.state.tab === 'bottlenecks'">
+                    <p class="small text-muted">Transitions ranked by total waiting time (cases × median). The driver is the attribute value adding the most waiting time.</p>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>Transition</th><th class="text-end">Cases</th><th class="text-end">Median</th><th
+                                    class="text-end"
+                                >P90</th><th class="text-end">Total waiting</th><th>Top driver</th></tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="this.data.bottlenecks" t-as="item" t-key="item_index">
+                                <tr>
+                                    <td t-out="this.transitionName(item)" />
+                                    <td class="text-end" t-out="item.cases" />
+                                    <td class="text-end" t-out="this.formatDuration(item.median)" />
+                                    <td class="text-end" t-out="this.formatDuration(item.p90)" />
+                                    <td class="text-end fw-bold" t-out="this.formatDuration(item.waiting)" />
+                                    <td class="small">
+                                        <t t-if="item.driver">
+                                            <t t-out="item.driver.attribute" />: <b t-out="item.driver.value" />
+                                            <span class="badge text-bg-danger ms-1">+<t t-out="item.driver.pct" />%</span>
+                                            <span class="text-muted">(<t t-out="item.driver.cases" /> cases, median <t
+                                                    t-out="this.formatDuration(item.driver.median)"
+                                                />)</span>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Conformance -->
+                <div t-if="this.state.tab === 'conformance'" class="row">
+                    <div class="col-lg-5">
+                        <h6>Deviation types</h6>
+                        <table class="table table-sm">
+                            <thead><tr><th>Deviation</th><th class="text-end">Cases</th><th
+                                        class="text-end"
+                                    >Share</th><th /></tr></thead>
+                            <tbody>
+                                <t t-foreach="this.data.conformance.types" t-as="type" t-key="type.field">
+                                    <tr>
+                                        <td t-out="type.name" />
+                                        <td class="text-end" t-out="type.cases" />
+                                        <td class="text-end"><t t-out="type.share" /> %</td>
+                                        <td><a href="#" t-on-click.prevent="() => this.openDeviationType(type)">View cases</a></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p class="small text-muted">Reference flow: <t t-out="this.data.reference_flow" /></p>
+                    </div>
+                    <div class="col-lg-7">
+                        <h6>Most frequent deviations</h6>
+                        <table class="table table-sm table-hover">
+                            <tbody>
+                                <t t-foreach="this.data.conformance.deviations" t-as="dev" t-key="dev.name">
+                                    <tr class="o_bpm_click" t-on-click="() => this.openDeviation(dev)">
+                                        <td t-out="dev.name" />
+                                        <td class="text-end" t-out="dev.cases" />
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SLA -->
+                <div t-if="this.state.tab === 'sla'">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr><th>SLA</th><th>From → To</th><th class="text-end">Limit</th><th
+                                    class="text-end"
+                                >Measured</th><th class="text-end">Breached</th><th
+                                    class="text-end"
+                                >Median</th><th /></tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="this.data.sla.slas" t-as="sla" t-key="sla.id">
+                                <tr>
+                                    <td t-out="sla.name" />
+                                    <td><t t-out="sla.from" /> → <t t-out="sla.to" /></td>
+                                    <td class="text-end" t-out="this.formatDays(sla.limit_days)" />
+                                    <td class="text-end" t-out="sla.measured" />
+                                    <td class="text-end"><b t-out="sla.breached" /> (<t t-out="sla.breached_pct" /> %)</td>
+                                    <td class="text-end" t-out="this.formatDays(sla.median_days)" />
+                                    <td><a href="#" t-on-click.prevent="() => this.openSla(sla)">View cases</a></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <div class="row">
+                        <div class="col-lg-5">
+                            <h6>Breaches per week</h6>
+                            <t t-set="chart" t-value="this.slaChart" />
+                            <svg
+                                t-if="chart"
+                                t-att-viewBox="'0 0 ' + chart.W + ' ' + chart.H"
+                                width="100%"
+                                t-att-style="'max-width:' + chart.W + 'px'"
+                                class="o_bpm_chart d-block"
+                            >
+                                <t t-foreach="chart.bars" t-as="bar" t-key="bar.key">
+                                    <rect t-att-x="bar.x" t-att-y="bar.yw" t-att-width="bar.w" t-att-height="bar.hw" class="o_bpm_ok" />
+                                    <rect t-att-x="bar.x" t-att-y="bar.yb" t-att-width="bar.w" t-att-height="bar.hb" class="o_bpm_bad" />
+                                </t>
+                                <text t-att-x="chart.pad - 4" t-att-y="chart.pad" text-anchor="end" class="o_bpm_axis" t-out="chart.max" />
+                            </svg>
+                            <div class="small"><span class="o_bpm_dot o_bpm_bad_bg" /> Breached <span
+                                    class="o_bpm_dot o_bpm_ok_bg ms-2"
+                                /> Within SLA</div>
+                        </div>
+                        <div class="col-lg-7">
+                            <h6>Breached cases</h6>
+                            <table class="table table-sm table-hover">
+                                <thead><tr><th>Case</th><th>SLA</th><th class="text-end">Elapsed</th><th>Responsible</th><th
+                                        >Status</th></tr></thead>
+                                <tbody>
+                                    <t t-foreach="this.data.sla.breached_cases" t-as="row" t-key="row_index">
+                                        <tr class="o_bpm_click" t-on-click="() => this.openCase(row.case_id)">
+                                            <td t-out="row.name" />
+                                            <td t-out="row.sla" />
+                                            <td class="text-end text-danger" t-out="this.formatDays(row.elapsed_days)" />
+                                            <td t-out="row.user" />
+                                            <td>
+                                                <span t-if="row.state === 'open'" class="badge text-bg-warning">Open</span>
+                                                <span t-else="" class="badge text-bg-secondary">Closed</span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend -->
+                <div t-if="this.state.tab === 'trend'">
+                    <h6>Weekly median throughput time (closed cases, by week of last event)</h6>
+                    <t t-set="trend" t-value="this.trendChart" />
+                    <svg
+                                t-if="trend"
+                                t-att-viewBox="'0 0 ' + trend.W + ' ' + trend.H"
+                                width="100%"
+                                t-att-style="'max-width:' + trend.W + 'px'"
+                                class="o_bpm_chart d-block"
+                            >
+                        <t t-foreach="trend.bars" t-as="bar" t-key="bar.key">
+                            <rect t-att-x="bar.x" t-att-y="bar.y" t-att-width="bar.w" t-att-height="bar.h" class="o_bpm_count" />
+                            <text t-att-x="bar.lx" t-att-y="trend.H - trend.pad + 14" text-anchor="middle" class="o_bpm_axis" t-out="bar.label" />
+                        </t>
+                        <polyline t-att-points="trend.points" class="o_bpm_line" />
+                        <text t-att-x="trend.pad - 4" t-att-y="trend.pad" text-anchor="end" class="o_bpm_axis"><t
+                                t-out="trend.maxMed"
+                            /> d</text>
+                        <text t-att-x="trend.W - trend.pad + 4" t-att-y="trend.pad" class="o_bpm_axis" t-out="trend.maxCnt" />
+                    </svg>
+                    <div t-else="" class="text-muted">No closed cases for the selected filters.</div>
+                    <div class="small"><span class="o_bpm_dot o_bpm_line_bg" /> Median throughput (days) <span
+                            class="o_bpm_dot o_bpm_count_bg ms-2"
+                        /> Closed cases</div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
