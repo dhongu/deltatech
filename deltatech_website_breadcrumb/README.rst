@@ -14,14 +14,14 @@ eCommerce Category Breadcrumb
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_breadcrumb
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_breadcrumb
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_breadcrumb/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_breadcrumb/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_breadcrumb
-    :alt: 7 automated tests · 75% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_breadcrumb/tests
+    :alt: 7 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -87,14 +87,22 @@ Usage
    |Product page with the setting unchecked: breadcrumb ending with
    Cables (1), the name in the page title (2)|
 
-.. |Website settings, section eCommerce: Product Name in Breadcrumb (1), checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/01_setari_fir_navigare.png
-.. |Product form, tab Sales, group eCommerce Shop: Categories (1) with the category Electronics / TV accessories / Cables| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/02_produs_categorii_magazin.png
-.. |Product page: breadcrumb Products / Electronics / TV accessories / Cables / HDMI cable 2 m (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/03_pagina_produs_fir_complet.png
-.. |Product page of a product without category: breadcrumb Products / Gift card 100 lei (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/04_produs_fara_categorie.png
-.. |Product page with the setting unchecked: breadcrumb ending with Cables (1), the name in the page title (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/05_fir_fara_nume_produs.png
+.. |Website settings, section eCommerce: Product Name in Breadcrumb (1), checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_breadcrumb/static/description/en/01_setari_fir_navigare.png
+.. |Product form, tab Sales, group eCommerce Shop: Categories (1) with the category Electronics / TV accessories / Cables| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_breadcrumb/static/description/en/02_produs_categorii_magazin.png
+.. |Product page: breadcrumb Products / Electronics / TV accessories / Cables / HDMI cable 2 m (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_breadcrumb/static/description/en/03_pagina_produs_fir_complet.png
+.. |Product page of a product without category: breadcrumb Products / Gift card 100 lei (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_breadcrumb/static/description/en/04_produs_fara_categorie.png
+.. |Product page with the setting unchecked: breadcrumb ending with Cables (1), the name in the page title (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_breadcrumb/static/description/en/05_fir_fara_nume_produs.png
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-04)
+-----------------------
+
+- Migration to 20.0: the breadcrumb links use the nested category URLs
+  of 20.0 (``category.website_url``) and keep the classes of the
+  standard breadcrumb (``o_wsale_breadcrumb m-0 p-0``); the product name
+  is rendered with ``t-field``.
 
 19.0.1.1.0 (2026-10-21)
 -----------------------
@@ -146,6 +154,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_breadcrumb>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_breadcrumb>`_ project on GitHub.
 
 You are welcome to contribute.

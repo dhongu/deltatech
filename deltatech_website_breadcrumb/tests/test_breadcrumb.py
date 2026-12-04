@@ -12,7 +12,7 @@ class TestWebsiteBreadcrumb(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env.ref("base.default_website")
         Category = cls.env["product.public.category"]
         cls.parent = Category.create({"name": "TB Breadcrumb Parent"})
         cls.child = Category.create({"name": "TB Breadcrumb Child", "parent_id": cls.parent.id})
@@ -25,7 +25,7 @@ class TestWebsiteBreadcrumb(HttpCase):
 
     def _breadcrumb(self, product):
         html = self.url_open(product.website_url).text
-        match = re.search(r'<ol class="breadcrumb">(.*?)</ol>', html, re.S)
+        match = re.search(r'<ol class="o_wsale_breadcrumb breadcrumb[^"]*">(.*?)</ol>', html, re.S)
         self.assertTrue(match, "No breadcrumb on the product page")
         return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", match.group(1))).strip()
 

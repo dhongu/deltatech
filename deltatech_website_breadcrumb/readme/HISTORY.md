@@ -1,3 +1,9 @@
+## 20.0.1.1.0 (2026-12-04)
+
+- Migration to 20.0: the breadcrumb links use the nested category URLs of 20.0
+  (`category.website_url`) and keep the classes of the standard breadcrumb
+  (`o_wsale_breadcrumb m-0 p-0`); the product name is rendered with `t-field`.
+
 ## 19.0.1.1.0 (2026-10-21)
 
 - *Product Name in Breadcrumb* website setting (on by default): off, the

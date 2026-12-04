@@ -16,7 +16,7 @@ class ProductTemplate(models.Model):
         subcategories). An empty record when the product has no category."""
         self.ensure_one()
         categories = self.public_categ_ids
-        website = self.env["website"].get_current_website()
+        website = self.env.website
         available = categories.filtered(lambda category: not category.website_id or category.website_id == website)
         if "tb_menu_hidden" in categories._fields:
 

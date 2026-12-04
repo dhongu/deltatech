@@ -41,7 +41,7 @@ class TestBreadcrumbScreenshots(ScreenshotCase or object):
             raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         cls.prepare_ro_company()
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env.ref("base.default_website")
         lang_ro = cls.env.ref("base.lang_ro")
         lang_en = cls.env.ref("base.lang_en")
         # magazinul în română, cu engleza ca a doua limbă (capturile EN pentru USAGE.md)
@@ -162,7 +162,7 @@ class TestBreadcrumbScreenshots(ScreenshotCase or object):
 
     def _gif_steps(self):
         return [
-            {"path": f"/en/shop/category/{self.env['ir.http']._slug(self.cat_cable)}", "wait": "#products_grid"},
+            {"path": f"/en{self.cat_cable.website_url}", "wait": "#products_grid"},
             {"caption": "A customer opens a product from the shop"},
             {"click": "#products_grid a:has-text('HDMI cable 2 m')", "wait_after": "#product_detail", "hold": 800},
             {"caption": "The breadcrumb shows its whole category path"},
