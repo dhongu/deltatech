@@ -16,11 +16,14 @@ eCommerce Pager Guard
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_pager_guard
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_pager_guard/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_pager_guard
-    :alt: 8 automated tests · 100% code coverage
+    :alt: 11 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Makes the shop return **404** for listing pages that do not exist.
 
@@ -61,6 +64,43 @@ when it is invalid, before any product is searched.
 
 .. contents::
    :local:
+
+Usage
+=====
+
+The module has no settings: once installed, the shop refuses the listing
+pages that do not exist.
+
+1. The last real page of a listing is served as usual. Here the category
+   holds 9 products at 4 per page, so page 3 is the last one and the
+   pager shows 1, 2, 3.
+
+   |Shop category page 3 answered with 200 OK (1): one product left and
+   the pager 1, 2, 3 (2) with page 3 active|
+
+2. The page after the last one (``/page/4``) answers **404** with the
+   website's *page not found* screen, instead of the content of page 3
+   with a ``200`` that crawlers would keep following.
+
+   |The address of page 4 answered with 404 Not Found (1) and the
+   website page-not-found title (2)|
+
+3. An invalid sort order in the address (for example
+   ``/shop?order=1034054500``, sent by crawlers) also answers **404**,
+   instead of a server error (``500``). The sort options offered by the
+   shop keep working.
+
+   |The shop address with an invalid order parameter answered with 404
+   Not Found (1) and the page-not-found title (2)|
+
+There is no fixed page limit: the requested page is compared with the
+real page count of each listing (category, search, filters, products per
+page). The response code can be checked with the browser developer tools
+(**Network** tab) or with ``curl -I <url>``.
+
+.. |Shop category page 3 answered with 200 OK (1): one product left and the pager 1, 2, 3 (2) with page 3 active| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_pager_guard/static/description/en/01_ultima_pagina_reala.png
+.. |The address of page 4 answered with 404 Not Found (1) and the website page-not-found title (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_pager_guard/static/description/en/02_pagina_inexistenta_404.png
+.. |The shop address with an invalid order parameter answered with 404 Not Found (1) and the page-not-found title (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_pager_guard/static/description/en/03_sortare_invalida_404.png
 
 Changelog
 =========

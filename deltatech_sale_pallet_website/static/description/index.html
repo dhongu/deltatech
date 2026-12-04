@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 7 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:73%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Products sold in bulk, such as bricks or tiles, are delivered on pallets that
 the customer pays for. The <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_pallet</code> module adds the pallet
 lines on backend sales orders; this module brings the same logic to the
@@ -59,8 +68,9 @@ price is ...</em>, where the price is the minimum pallet quantity at the sales
 price plus the price of the pallet product.</p>
 <p><strong>Pallet lines in the cart.</strong> Each time a product is added to the cart or its
 quantity is changed, the pallet lines are recalculated: one line per pallet
-product, with the number of full pallets needed by all the cart lines that
-use that pallet. A quantity below one full pallet adds no pallet. When the
+product, with the full pallets of each cart line that uses that pallet,
+added up. Each line counts only its full pallets, so a quantity below one
+full pallet adds no pallet. When the
 last product that needs a pallet is removed from the cart, its pallet line is
 removed too.</p>
 <p><strong>Delivery price includes the pallets.</strong> The pallet lines are updated before
@@ -76,6 +86,58 @@ pallets into account.</p>
 </ul>
 <p>Products without a pallet product and a minimum quantity are sold in the shop
 as usual. The <strong>Pallet</strong> flag on product categories is not used by the shop.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>On the product (<em>Website &gt; eCommerce &gt; Products &gt; Products</em>), tab <strong>Inventory</strong>, section <strong>Palletizing</strong>,
+   set the <strong>Pallet Product</strong> (the product that represents the pallet, sold at its own sales
+   price) and the <strong>Pallet Qty Min</strong> (the quantity that fills one pallet). The <strong>Pallet Price</strong> is
+   computed: the pallet quantity at the sales price plus the price of the pallet (here
+   100 &#215; 2.50 + 45.00 = 295.00).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form, tab Inventory, section Palletizing: Pallet Product (1) EURO pallet, Pallet Qty Min (2) 100.00 and the computed Pallet Price (3) 295.00" src="en/01_produs_paletizare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form, tab Inventory, section Palletizing: Pallet Product (1) EURO pallet, Pallet Qty Min (2) 100.00 and the computed Pallet Price (3) 295.00</span>
+  </div>
+</div>
+<ol start="2">
+<li>On the product page of the shop, at the bottom of the product details, the customer sees the price of a full
+   pallet: <em>When buying 100.0 units, the price is 295.00 lei</em>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100.0 units, the price is 295.00 lei (1)" src="en/02_magazin_pret_palet.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100.0 units, the price is 295.00 lei (1)</span>
+  </div>
+</div>
+<ol start="3">
+<li>When the product is added to the cart, the pallet line is added automatically with the number of
+   full pallets: 250 bricks at 100 per pallet give 2 pallets (rounded down). The line is updated on
+   every quantity change and removed with the last product that needs it; the delivery price and
+   the cart quantity include the pallets.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Order summary of the cart: the solid brick line (1) with quantity 250 and 625.00 lei, the EURO pallet line (2) with quantity 2 and 90.00 lei, total 715.00 lei" src="en/03_cos_linie_palet.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Order summary of the cart: the solid brick line (1) with quantity 250 and 625.00 lei, the EURO pallet line (2) with quantity 2 and 90.00 lei, total 715.00 lei</span>
+  </div>
+</div>
+<p>Products without a <strong>Pallet Product</strong> or a <strong>Pallet Qty Min</strong> are sold in the shop as usual. Each
+cart line counts its own full pallets: two lines of 60 units at 100 per pallet add no pallet.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
