@@ -19,11 +19,14 @@ Products Category User Group
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_category_group
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_category_group/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_category_group
     :alt: 9 automated tests · 97% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 In a warehouse where each team handles its own product families, the
 transfers ready to be processed should go to the people of the right
@@ -42,10 +45,11 @@ are processed; the others are left as they are.
 
 **Balanced assignment**: for each transfer, the module collects the user
 groups of the categories of its products, up to three parent levels, and
-takes their members that are active internal users with the Inventory
-**User** right and allowed in the company of the transfer. Among them, a
-user without any Ready transfer is chosen first; otherwise the one with
-the fewest Ready transfers in that company.
+takes their members, direct or through a group that implies them, that
+are active internal users with the Inventory **User** right and allowed
+in the company of the transfer. Among them, a user without any Ready
+transfer is chosen first; otherwise the one with the fewest Ready
+transfers in that company.
 
 The button is visible to Inventory **Administrator** users. The
 ``responsible_determination`` method can also be called from custom
@@ -56,16 +60,77 @@ Limitations
 
 - The assignment is not automatic: it runs only from the **Responsible**
   button or from code that calls it.
-- Only the direct members of the group are taken into account, not the
-  users who get it through an implied group.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Create the team group (*Settings > Users & Companies > Groups*, in
+   developer mode) and add its members in the **Users** tab. They need
+   the Inventory **User** right and access to the company of the
+   transfers.
+
+   |Form of the group Echipa vopsele, Users tab: the direct members Ana
+   Popescu and Mihai Ionescu (1)|
+
+2. Optionally, add the team group to the **Implied Groups** of another
+   group, in its **Inherited** tab. The members of that group get the
+   team group too and are candidates like the direct members.
+
+   |Form of the group Șefi de tură, Inherited tab: Echipa vopsele in
+   Implied Groups (1)|
+
+3. Set the team on the product category (*Inventory > Configuration >
+   Products > Product Categories*), in the **User Group** field. The
+   groups of the category and of up to three parent levels are combined:
+   a subcategory group does not replace the parent group.
+
+   |Product category Vopsele with User Group set to Echipa vopsele (1)|
+
+4. Open a transfers list (for example *Inventory > Operations >
+   Transfers > Deliveries*), show the optional **Responsible** column,
+   select the **Ready** transfers without a responsible and click
+   **Responsible**. The button is shown only to Inventory
+   **Administrator** users, after a selection.
+
+   |Deliveries list with three Ready transfers selected, an empty
+   Responsible column (2) and the Responsible button (1)|
+
+5. Each transfer gets a member of the team: first a member without Ready
+   transfers in that company, otherwise the one with the fewest.
+   Transfers that are not Ready or already have a responsible are left
+   as they are.
+
+   |The same list after the click: one delivery each for Ana Popescu,
+   Mihai Ionescu and Elena Dumitru (1)|
+
+.. |Form of the group Echipa vopsele, Users tab: the direct members Ana Popescu and Mihai Ionescu (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category_group/static/description/en/01_grup_echipa_membri.png
+.. |Form of the group Șefi de tură, Inherited tab: Echipa vopsele in Implied Groups (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category_group/static/description/en/02_grup_sefi_include_echipa.png
+.. |Product category Vopsele with User Group set to Echipa vopsele (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category_group/static/description/en/03_categorie_grup_utilizatori.png
+.. |Deliveries list with three Ready transfers selected, an empty Responsible column (2) and the Responsible button (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category_group/static/description/en/04_transferuri_buton_responsabil.png
+.. |The same list after the click: one delivery each for Ana Popescu, Mihai Ionescu and Elena Dumitru (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category_group/static/description/en/05_responsabili_alocati.png
+
 Changelog
 =========
+
+19.0.1.0.11 (2026-11-26)
+------------------------
+
+- ``responsible_determination``: the candidates are now all the users
+  who effectively have the category group, including those who get it
+  through a group that implies it (``all_user_ids`` instead of
+  ``user_ids``); before, only the users added directly to the group were
+  considered, so a transfer could stay unassigned. The existing filters
+  (active, internal, Inventory user, company) are unchanged. Test added.
+  Fixes #3509.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``), ``readme/USAGE.md``
+  and screenshots (RO and EN) generated by
+  ``tests/test_screenshots.py``; the description no longer says that
+  only the direct members of the group are candidates.
 
 19.0.1.0.10 (2026-11-03)
 ------------------------
