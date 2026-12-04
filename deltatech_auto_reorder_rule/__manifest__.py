@@ -5,7 +5,7 @@
     "name": "Auto Reorder Rules",
     "category": "Stock",
     "summary": "Auto create reorder rule",
-    "version": "18.0.0.1.6",
+    "version": "18.0.0.1.7",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
