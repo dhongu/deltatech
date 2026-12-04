@@ -26,7 +26,7 @@ except ImportError:
     ScreenshotCase = None
 
 OPEN_VEHICLE_TAB = (
-    "(() => { const tab = document.querySelector(\".o_notebook_headers a[name='vehicle_fitment']\");"
+    "(() => { const tab = document.querySelector(\".o_notebook_headers .nav-link[name='vehicle_fitment']\");"
     " if (tab) { tab.click(); } })()"
 )
 
