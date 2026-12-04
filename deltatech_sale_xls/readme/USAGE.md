@@ -19,8 +19,9 @@ How the rows are matched:
 
 - **Order without lines:** every row becomes a new line.
 - **Order with lines:** every row updates the existing line with the same product. The product is recognized by the internal reference in square brackets (`[CODE] Name`, as in the export) or, failing that, by its exact name.
-- **Same product on two lines of the order:** the first line is updated, with no error.
-- **Same product several times in the file:** all rows target the same line, so the values of the last row are kept.
+- **Rows with an ID:** when the file has the **External ID** column (`id`, from an import-compatible export) or `.id`, the row updates exactly that line. These lines are taken first.
+- **Same product on several lines of the order:** a row without an ID looks among the lines with that product that no other row has taken. When only one is left, the row gets it; when several are left, the **Description** (`name`) column picks the line with the same description.
+- **Rows that cannot be matched safely:** the import stops with an **error** on the **Product** column and changes nothing, instead of updating an arbitrary line. This happens when the product is on several lines and the row has no ID or description to pick one, when the file has more rows for a product than the order has lines with it, when the same line ID is on two rows, or when the row's ID is not a line of the order (a line deleted after the export, or a file from another order).
 - **Skipped rows:** a product that is not found, or is not on an order that already has lines, cannot be loaded. These rows are listed as warnings on the import screen (`Product not found: ...`, `Product not on the order: ...`); review them after the import.
 - **Order Reference column:** when the import does not start from the **Order lines** button, the order is read from the first row of the file; the column accepts the order number (for example `S00042`) or its database id.
 
