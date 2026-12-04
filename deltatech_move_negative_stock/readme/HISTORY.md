@@ -1,3 +1,9 @@
+## 19.0.1.1.6 (2026-12-04)
+
+- Romanian translation of the e-mail template (subject and body) aligned with 19.0.
+- Configuration notes use the Odoo 19 labels; outdated images removed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.1.5 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in

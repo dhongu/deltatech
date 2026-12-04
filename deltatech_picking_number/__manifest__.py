@@ -3,7 +3,7 @@
 {
     "name": "Transfer Numbering on Demand",
     "summary": "Allocate official transfer numbers on demand from a second sequence",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",
@@ -13,4 +13,5 @@
     "images": ["images/main_screenshot.png"],
     "development_status": "Mature",
     "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
 }

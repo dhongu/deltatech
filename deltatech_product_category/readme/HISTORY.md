@@ -1,3 +1,8 @@
+## 19.0.1.0.3 (2026-12-04)
+
+- Description: the duplicated Romanian feature list is removed; default company on new products documented.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.0.2 (2026-10-30)
 
 - Own module icon in the flat style of the other modules.

@@ -1,3 +1,8 @@
+## 19.0.2.0.5 (2026-12-04)
+
+- Romanian translation: "draft" is "ciornă", Journal Entry is "Notă contabilă".
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.2.0.4 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in

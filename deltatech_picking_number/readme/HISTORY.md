@@ -1,3 +1,8 @@
+## 19.0.1.0.2 (2026-12-04)
+
+- Romanian translation of the button, field and error message aligned with the interface.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.0.1 (2026-10-22)
 
 - Listed on Odoo Apps as *Transfer Numbering on Demand* (was *Picking Number*). The technical name `deltatech_picking_number` does not change.

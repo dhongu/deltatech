@@ -1,4 +1,4 @@
-Never ship half a kit: when a product sold as a kit (a Bill of Materials of type
+Never ship a kit with a component missing: when a product sold as a kit (a Bill of Materials of type
 **Kit**) is marked as restricted, the delivery cannot be validated unless its
 components are present in the same transfer in the proportions of the Bill of
 Materials.
@@ -15,7 +15,8 @@ Materials.
   component.
 - **Partial deliveries allowed**: a transfer may deliver fewer sets than
   ordered (for example 1 of 2), as long as the components stay in proportion.
-- **Sales deliveries only**: the check applies to transfer lines generated from
-  a sales order line; other transfers are not affected.
+- **Sales transfers only**: the check applies to transfer lines linked to a
+  sales order line, that is deliveries and customer returns of the kit; other
+  transfers are not affected.
 - **Clear blocking message**: when several transfers are validated together,
   the errors of all of them are shown in one message and none is validated.

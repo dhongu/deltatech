@@ -18,26 +18,26 @@ msgstr ""
 #. module: deltatech_picking_number
 #: model_terms:ir.ui.view,arch_db:deltatech_picking_number.view_picking_form
 msgid "Allocate number"
-msgstr "Număr alocat"
+msgstr "Alocă număr"
 
 #. module: deltatech_picking_number
 #: model:ir.model,name:deltatech_picking_number.model_stock_picking_type
 msgid "Picking Type"
-msgstr "Tip ridicare"
+msgstr "Tip de transfer"
 
 #. module: deltatech_picking_number
 #: model:ir.model.fields,field_description:deltatech_picking_number.field_stock_picking__request_number
 msgid "Request Number"
-msgstr "Număr solicitat"
+msgstr "Număr alocat"
 
 #. module: deltatech_picking_number
 #: model:ir.model.fields,field_description:deltatech_picking_number.field_stock_picking_type__request_sequence_id
 msgid "Sequence on Request"
-msgstr "Gama de numere la cerere"
+msgstr "Secvență la cerere"
 
 #. module: deltatech_picking_number
-#: code:addons/deltatech_picking_number/models/stock.py:31
-#, python-format
+#. odoo-python
+#: code:addons/deltatech_picking_number/models/stock.py:0
 msgid "The document %s has been numbered"
 msgstr "Documentul %s a fost numerotat"
 
