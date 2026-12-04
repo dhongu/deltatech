@@ -66,10 +66,11 @@ class TestWishlistScreenshots(ScreenshotCase or object):
         website = env["website"].search([("company_id", "=", company.id)], limit=1)
         warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
         warehouse.name = company.name
-        cls.has_purchase = "purchase.order" in env and env.ref(
-            "purchase_stock.route_warehouse0_buy", raise_if_not_found=False
-        )
-        vendor = env["res.partner"].create({"name": "Furnizor Mobilier SRL", "is_company": True})
+        # în 20 ruta Buy ține de depozit („Buy to Resupply”), nu se mai leagă pe produs
+        cls.has_purchase = "purchase.order" in env and "buy_to_resupply" in warehouse._fields
+        if cls.has_purchase:
+            warehouse.buy_to_resupply = True
+        vendor = env["res.partner"].create({"name": "Furnizor Mobilier SRL"})
         # TVA 21% la achiziție: baza de test nu are planul de conturi RO
         tax_group = env["account.tax.group"].create({"name": "TVA 21%", "company_id": company.id})
         purchase_tax = env["account.tax"].create(
@@ -97,7 +98,6 @@ class TestWishlistScreenshots(ScreenshotCase or object):
             if cls.has_purchase:
                 vals.update(
                     {
-                        "route_ids": [Command.link(cls.has_purchase.id)],
                         "supplier_taxes_id": [Command.set(purchase_tax.ids)],
                         "seller_ids": [Command.create({"partner_id": vendor.id, "price": round(price * 0.6, 2)})],
                     }
