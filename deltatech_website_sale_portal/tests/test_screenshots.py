@@ -46,7 +46,7 @@ class TestPortalSearchScreenshots(ScreenshotCase or object):
         super().setUpClass()
         company = cls.prepare_ro_company(name="Demo Magazin SRL")
         env = cls.env
-        website = env["website"].get_current_website()
+        website = env.ref("base.default_website")
         lang_ro = env.ref("base.lang_ro")
         lang_en = env.ref("base.lang_en")
         website.write(

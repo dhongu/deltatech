@@ -16,8 +16,8 @@ class CustomerPortal(portal.CustomerPortal):
         sortings = super()._get_sale_searchbar_sortings()
         sortings.update(
             {
-                "name": {"label": request.env._("Order Name"), "order": "name"},
-                "client_order_ref": {"label": request.env._("Client Reference"), "order": "client_order_ref"},
+                "name": {"label": self.env._("Order Name"), "order": "name"},
+                "client_order_ref": {"label": self.env._("Client Reference"), "order": "client_order_ref"},
             }
         )
         return sortings
@@ -63,30 +63,23 @@ class CustomerPortal(portal.CustomerPortal):
                     link["url"] = "{}{}{}".format(link["url"], "&" if "?" in link["url"] else "?", query)
         return values
 
-    @http.route()
-    def portal_my_quotes(self, page=1, date_begin=None, date_end=None, sortby=None, **kw):
-        result = super().portal_my_quotes(page=page, date_begin=date_begin, date_end=date_end, sortby=sortby, **kw)
-
-        searchbar_inputs = {
-            "client_order_ref": {"label": request.env._("Search in Client Reference"), "input": "client_order_ref"},
-            "name": {"label": request.env._("Search in Name"), "input": "name"},
-            "all": {"label": request.env._("Search in All"), "input": "all"},
+    def _get_sale_searchbar_inputs(self):
+        return {
+            "client_order_ref": {"label": self.env._("Search in Client Reference"), "input": "client_order_ref"},
+            "name": {"label": self.env._("Search in Name"), "input": "name"},
+            "all": {"label": self.env._("Search in All"), "input": "all"},
         }
 
-        result.qcontext["searchbar_inputs"] = searchbar_inputs
+    @http.route()
+    def portal_my_quotes(self, **kwargs):
+        result = super().portal_my_quotes(**kwargs)
+        result.qcontext["searchbar_inputs"] = self._get_sale_searchbar_inputs()
         result.qcontext["search_in"] = request.params.get("search_in", "all")
         return result
 
     @http.route()
-    def portal_my_orders(self, page=1, date_begin=None, date_end=None, sortby=None, **kw):
-        result = super().portal_my_orders(page=page, date_begin=date_begin, date_end=date_end, sortby=sortby, **kw)
-
-        searchbar_inputs = {
-            "client_order_ref": {"label": request.env._("Search in Client Reference"), "input": "client_order_ref"},
-            "name": {"label": request.env._("Search in Name"), "input": "name"},
-            "all": {"label": request.env._("Search in All"), "input": "all"},
-        }
-
-        result.qcontext["searchbar_inputs"] = searchbar_inputs
+    def portal_my_orders(self, **kwargs):
+        result = super().portal_my_orders(**kwargs)
+        result.qcontext["searchbar_inputs"] = self._get_sale_searchbar_inputs()
         result.qcontext["search_in"] = request.params.get("search_in", "all")
         return result

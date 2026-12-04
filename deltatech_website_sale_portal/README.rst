@@ -14,14 +14,14 @@ Portal Order Search
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_portal
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_portal
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_portal/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_sale_portal/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_portal
-    :alt: 5 automated tests · 93% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_portal/tests
+    :alt: 5 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -96,15 +96,20 @@ Usage
    |Portal Quotations list: the Reference column (1) and the search box
    (2)|
 
-.. |Sales order, tab Other Info: Customer Reference (1) set to PO-2026-0415| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_portal/static/description/en/01_comanda_referinta_client.png
-.. |Portal Sales Orders list: the Reference column (1) and the search box (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_portal/static/description/en/02_portal_comenzi_referinta.png
-.. |Search box options: Search in Client Reference, Search in Name and Search in All (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_portal/static/description/en/03_portal_optiuni_cautare.png
-.. |Search result for PO-2026: the search box (1) keeps the text, the list shows only the matching orders| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_portal/static/description/en/04_portal_rezultat_cautare.png
-.. |Sort By menu (1): Order Date, Order Name and Client Reference| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_portal/static/description/en/05_portal_sortare.png
-.. |Portal Quotations list: the Reference column (1) and the search box (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_portal/static/description/en/06_portal_oferte_referinta.png
+.. |Sales order, tab Other Info: Customer Reference (1) set to PO-2026-0415| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_portal/static/description/en/01_comanda_referinta_client.png
+.. |Portal Sales Orders list: the Reference column (1) and the search box (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_portal/static/description/en/02_portal_comenzi_referinta.png
+.. |Search box options: Search in Client Reference, Search in Name and Search in All (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_portal/static/description/en/03_portal_optiuni_cautare.png
+.. |Search result for PO-2026: the search box (1) keeps the text, the list shows only the matching orders| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_portal/static/description/en/04_portal_rezultat_cautare.png
+.. |Sort By menu (1): Order Date, Order Name and Client Reference| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_portal/static/description/en/05_portal_sortare.png
+.. |Portal Quotations list: the Reference column (1) and the search box (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_portal/static/description/en/06_portal_oferte_referinta.png
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-04)
+-----------------------
+
+- Migration to 20.0.
 
 19.0.1.0.6 (2026-11-11)
 -----------------------
@@ -179,6 +184,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_portal>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_portal>`_ project on GitHub.
 
 You are welcome to contribute.
