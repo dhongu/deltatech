@@ -16,4 +16,5 @@
     "qweb": ["static/src/xml/*.xml"],
     "development_status": "Mature",
     "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
 }

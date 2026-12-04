@@ -16,11 +16,14 @@ Product Attribute Search
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_attribute_search
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_attribute_search/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_attribute_search
-    :alt: 13 automated tests · 92% code coverage
+    :alt: 16 automated tests · 92% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 On a product with variants, what tells two variants apart on screen is
 the attribute values in their name — ``Apples (Gala Mast, 70/75 mm)``.
@@ -30,17 +33,22 @@ field on a sales or purchase order line therefore returns nothing, and
 the operator has to open **Search more…** and scroll a list ordered by
 database id.
 
-This module makes the values searchable, on every product field and in
-every search view.
+This module makes the values searchable on every field that picks a
+product variant (purchase order lines, stock moves, the *Product
+Variant* column of sales order lines) and in the list filters that look
+up a product, such as the *Product* filter of the order lists. On a
+sales order, the default *Product* column picks the product template:
+typing a value finds the template that carries it, and the variant is
+then chosen in the product configurator.
 
 Key business benefits:
 
 - **Fewer wrong lines.** The operator finds the variant by the words
   printed on the goods — variety, size, grade — instead of picking from
   a list where only the position differs.
-- **Same list in sales and purchasing.** A variant found by attribute is
-  found the same way wherever the product field appears, so the two
-  departments stop seeing different results for the same query.
+- **Same list wherever a variant is picked.** A variant found by
+  attribute is found the same way on every variant field, so purchasing
+  and the warehouse stop seeing different results for the same query.
 - **Words can be mixed.** Every word typed has to match somewhere — the
   name, the reference or one of the values — so ``apples gala 80``
   narrows down in one go, without any single field holding all three
@@ -48,8 +56,9 @@ Key business benefits:
 - **Noisy attributes can be left out.** An attribute whose values are
   too generic to search on (a grade named ``1/5``, a colour named ``2``)
   can be excluded, so it does not flood the results.
-- **No cost on searches that already worked.** Standard Odoo answers
-  first; the extra lookup runs only when it left the page unfilled.
+- **No cost on searches that already worked.** On the product field of
+  an order line, standard Odoo answers first and the extra lookup runs
+  only when it left the page unfilled.
 
 **Table of contents**
 
@@ -62,11 +71,13 @@ Configuration
 Nothing has to be configured — every attribute is searchable once the
 module is installed.
 
-To leave one out, go to **Inventory → Configuration → Attributes**, open
-the attribute and clear **Searchable**. Use it for attributes whose
-values are short or numeric enough to match almost anything (a quality
-grade named ``1/5``, a size named ``2``), which would otherwise push the
-variants you are looking for out of the result page.
+To leave one out, go to **Purchase → Configuration → Products →
+Attributes** (or the same menu under *Sales* or *Inventory*; it is shown
+once *Variants* is enabled in the settings), open the attribute and
+clear **Searchable**. Use it for attributes whose values are short or
+numeric enough to match almost anything (a quality grade named ``1/5``,
+a size named ``2``), which would otherwise push the variants you are
+looking for out of the result page.
 
 The flag is per attribute, not per value, and it changes only what the
 search looks at — the values keep working everywhere else.
@@ -74,8 +85,12 @@ search looks at — the values keep working everywhere else.
 Usage
 =====
 
-Type whatever identifies the goods into any product field — a sales
-order line, a purchase order line, a stock move, a search view.
+Type whatever identifies the goods into any field that picks a product
+variant — a purchase order line, a stock move, the *Product Variant*
+column of a sales order line, or the *Product* filter of an order list.
+On a sales order, the default *Product* column picks the template:
+typing a value finds the template carrying it, and the variant is chosen
+in the product configurator.
 
 - ``gala`` → every variant carrying the value *Gala Mast*, across all
   templates that use it.
@@ -84,9 +99,47 @@ order line, a purchase order line, a stock move, a search view.
 - ``GALA-13`` → still matches the internal reference first, exactly as
   before.
 
-The words can come in any order and a prefix is enough: ``ga`` matches
-*Gala Mast*. Words are ANDed, so adding one always narrows the result,
-never widens it.
+The words can come in any order and part of a value is enough: ``ga``
+matches *Gala Mast*. Words are ANDed, so adding one always narrows the
+result, never widens it.
+
+1. Every attribute is searchable by default. Open one in *Purchase →
+   Configuration → Products → Attributes* (or the same menu under
+   *Sales* or *Inventory*): the **Searchable** box is checked.
+
+   |Attribute form of Variety: the Searchable label (1), its box
+   checked; the attribute values are Gala Mast and Idared|
+
+2. On a request for quotation, click **Add a product** and type a value
+   in the **Product** field, here the size ``70/75``. Both apple
+   variants of that size are found, and so are the pears: they come in a
+   single size, so the value is not in their name, yet they carry it.
+
+   |Purchase order line: 70/75 typed in the Product field; the
+   suggestions (1) list Apples (Gala Mast, 70/75 mm), Apples (Idared,
+   70/75 mm) and Pears|
+
+3. Mix words to narrow it down: ``apples gala 80`` leaves the single
+   variant that matches all three.
+
+   |Purchase order line: apples gala 80 typed in the Product field; the
+   suggestions (1) list only Apples (Gala Mast, 80/85 mm)|
+
+4. Clear **Searchable** on an attribute whose values are too generic to
+   search on, such as a quality grade named ``I`` or ``II``. Its values
+   stop matching; the other attributes keep working.
+
+   |Attribute form of Quality grade: the Searchable label (1), its box
+   cleared; the values are I and II|
+
+The search box of the *Product Variants* list is not changed: its
+*Product* field still looks at the name, the internal reference and the
+barcode; use its *Attribute Values* field to filter on values.
+
+.. |Attribute form of Variety: the Searchable label (1), its box checked; the attribute values are Gala Mast and Idared| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/01_atribut_cautabil.png
+.. |Purchase order line: 70/75 typed in the Product field; the suggestions (1) list Apples (Gala Mast, 70/75 mm), Apples (Idared, 70/75 mm) and Pears| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/02_cautare_dupa_valoare.png
+.. |Purchase order line: apples gala 80 typed in the Product field; the suggestions (1) list only Apples (Gala Mast, 80/85 mm)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/03_cautare_cuvinte_amestecate.png
+.. |Attribute form of Quality grade: the Searchable label (1), its box cleared; the values are I and II| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/04_atribut_necautabil.png
 
 Changelog
 =========

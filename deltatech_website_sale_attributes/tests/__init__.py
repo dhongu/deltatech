@@ -4,3 +4,4 @@
 
 from . import test_website_attributes
 from . import test_shop_signature
+from . import test_screenshots

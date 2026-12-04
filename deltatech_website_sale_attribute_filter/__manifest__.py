@@ -21,4 +21,5 @@
     "installable": True,
     "development_status": "Beta",
     "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,23 +53,101 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Hides chosen attribute values from the online shop while keeping them on the products in the back
-office.</p>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Hides chosen attribute values from the variant selector of the online shop while keeping them on the
+products in the back office.</p>
 <p><strong>Visibility per attribute value.</strong> Each value of a product attribute gets a <em>Visibility</em> field,
-<em>Visible</em> (default) or <em>Hidden</em>, shown in the values list of the attribute form. Odoo has the same
-choice for a whole attribute; this one works on single values.</p>
-<p><strong>Hidden on the product page.</strong> When the shop shows a product, the hidden values are left out of the
-active values of its attribute lines, so the customer cannot choose them in the variant selector. In
-the back office the values remain available on the products, sales orders and variants.</p>
+<em>Visible</em> (default) or <em>Hidden</em>, shown in the values list of the attribute form. Odoo's own
+<em>eCommerce Filter</em> option on an attribute only removes the whole attribute from the shop filters;
+this module removes single values from the variant selector of the product page.</p>
+<p><strong>Hidden from the variant selector.</strong> When the shop shows a product, the hidden values are left out
+of the active values of its attribute lines, so the customer cannot choose them in the variant
+selector. In the back office the values remain available on the products, sales orders and variants.</p>
 <p><strong>Where to configure it.</strong> <em>Website &gt; eCommerce &gt; Products &gt; Attributes</em> (or <em>Sales &gt; Configuration &gt;
 Products &gt; Attributes</em>), open the attribute and set <em>Visibility</em> on the values to hide. The menu is
 available when <em>Variants</em> is enabled in the settings.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul>
-<li>The attribute filters in the shop sidebar still list the hidden values.</li>
-<li>The shop page override computes a list of visible values (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">value_ids</code>) that no standard template
-  reads, so it has no effect on the shop page by itself.</li>
-</ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>The attribute filters in the shop sidebar still list the hidden values.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The <em>Specifications</em> table on the product page and the product comparison page
+  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_sale_comparison</code>) still list the hidden values.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>The shop page override computes a list of visible values (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">value_ids</code>) that no standard template
+  reads, so it has no effect on the shop page by itself.</div></div></li></ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Go to <em>Website &gt; eCommerce &gt; Products &gt; Attributes</em> (or <em>Sales &gt; Configuration &gt; Products &gt;
+   Attributes</em>; the menu needs <strong>Variants</strong> enabled in the settings) and open the attribute. In the
+   <strong>Attribute Values</strong> tab, set <strong>Visibility</strong> to <strong>Hidden</strong> on the values to keep out of the shop,
+   then save. New values are <strong>Visible</strong> by default.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)" src="en/01_atribut_vizibilitate_valori.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)</span>
+  </div>
+</div>
+<ol start="2">
+<li>The hidden value stays on the products in the back office: here the <strong>Color</strong> line of the product
+   (tab <strong>Attributes &amp; Variants</strong>) still has Black, White and Red, so the red variant can still be
+   sold from a sales order.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form, tab Attributes &amp; Variants: the Color line with Black, White and Red (1)" src="en/02_produs_variante_backend.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form, tab Attributes &amp; Variants: the Color line with Black, White and Red (1)</span>
+  </div>
+</div>
+<ol start="3">
+<li>On the product page of the shop, the hidden value is left out of the variant selector: only Black
+   and White can be chosen.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product page in the shop: the Color selector (1) with only Black and White" src="en/03_pagina_produs_fara_valoare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product page in the shop: the Color selector (1) with only Black and White</span>
+  </div>
+</div>
+<ol start="4">
+<li>Limitation: the <strong>Specifications</strong> table further down the product page (and the product
+   comparison page) still lists all the values of the product, the hidden one included.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Specifications section of the product page: the Color row (1) with Black, White, Red" src="en/04_specificatii_limitare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Specifications section of the product page: the Color row (1) with Black, White, Red</span>
+  </div>
+</div>
+<ol start="5">
+<li>Limitation: the attribute filters of the shop product list still show the hidden value.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Shop category page: the Color filter still lists Red (1)" src="en/05_filtre_magazin_limitare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Shop category page: the Color filter still lists Red (1)</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
