@@ -1,3 +1,9 @@
+## 19.0.0.1.12 (2026-12-04)
+
+- Screenshots for every step of the usage guide and an animated demo. The guide
+  now says that Replenishment hides the automatic rules (Min/Max 0) behind its
+  default *To Reorder* filter.
+
 ## 19.0.0.1.11 (2026-10-22)
 
 - Listed on Odoo Apps as *Auto Reorder Rules* (was *Auto Reorder Rule*). The technical name `deltatech_auto_reorder_rule` does not change.
