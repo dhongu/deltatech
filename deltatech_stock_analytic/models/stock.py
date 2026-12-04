@@ -47,7 +47,7 @@ class StockMove(models.Model):
                 # iar `_get_price_unit` întoarce direct prețul unitar.
                 price_unit = move._get_price_unit() or move.product_id.standard_price
             # price_unit este pe UM produsului, cantitatea mișcării e în UM mișcării
-            product_qty = move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id)
+            product_qty = move.uom_id._compute_quantity(move.quantity, move.product_id.uom_id)
             amount = product_qty * price_unit
             note = html2plaintext(move.picking_id.note or "").strip()
             if note:
@@ -64,7 +64,7 @@ class StockMove(models.Model):
                 "amount": amount,
                 "unit_amount": move.quantity,
                 "product_id": move.product_id.id,
-                "product_uom_id": move.product_uom.id,
+                "product_uom_id": move.uom_id.id,
             }
             analytic_dest_values = {
                 "name": move.product_id.name,
@@ -75,7 +75,7 @@ class StockMove(models.Model):
                 "amount": -amount,
                 "unit_amount": move.quantity,
                 "product_id": move.product_id.id,
-                "product_uom_id": move.product_uom.id,
+                "product_uom_id": move.uom_id.id,
             }
             lines = AnalyticLine.create([analytic_source_values, analytic_dest_values])
             move.location_analytic_line_ids = [(6, 0, lines.ids)]

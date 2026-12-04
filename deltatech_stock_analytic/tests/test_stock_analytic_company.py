@@ -42,7 +42,7 @@ class TestStockAnalyticCompany(TransactionCase):
                 {
                     "company_id": company_b.id,
                     "product_id": product.id,
-                    "product_uom": product.uom_id.id,
+                    "uom_id": product.uom_id.id,
                     "product_uom_qty": 2,
                     "quantity": 2,
                     "price_unit": price_unit,

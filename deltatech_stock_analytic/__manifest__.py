@@ -5,7 +5,7 @@
     "name": "Stock Move Analytic",
     "category": "Project",
     "summary": "Create analytic lines from stock moves",
-    "version": "19.0.1.0.6",
+    "version": "20.0.1.0.6",
     "license": "LGPL-3",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",

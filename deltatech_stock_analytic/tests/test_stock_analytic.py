@@ -89,7 +89,7 @@ class TestStockMoveAnalytics(TransactionCase):
             {
                 "product_id": self.product.id,
                 "product_uom_qty": 10,
-                "product_uom": self.product.uom_id.id,
+                "uom_id": self.product.uom_id.id,
                 "picking_id": self.picking.id,
                 "location_id": self.location_source.id,
                 "location_dest_id": self.location_dest.id,
@@ -163,7 +163,7 @@ class TestStockMoveAnalytics(TransactionCase):
             {
                 "product_id": product2.id,
                 "product_uom_qty": 5,
-                "product_uom": product2.uom_id.id,
+                "uom_id": product2.uom_id.id,
                 "picking_id": self.picking.id,
                 "location_id": self.location_source.id,
                 "location_dest_id": self.location_dest.id,
@@ -178,7 +178,7 @@ class TestStockMoveAnalytics(TransactionCase):
     def test_amount_converted_to_product_uom(self):
         """STOCKANALYTIC-001: valoarea se calculează pe cantitatea în UM produsului."""
         dozen = self.env.ref("uom.product_uom_dozen")
-        self.move.write({"product_uom_qty": 1, "product_uom": dozen.id})
+        self.move.write({"product_uom_qty": 1, "uom_id": dozen.id})
         self._validate_picking(self.picking)
         self.assertEqual(self.move.state, "done")
         lines = self._analytic_lines()
