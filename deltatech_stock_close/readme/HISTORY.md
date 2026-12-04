@@ -1,3 +1,13 @@
+## 19.0.1.1.6 (2026-12-04)
+
+- Retired (`installable: False`). The Valuation Active flag comes from the
+  `stock.valuation.layer` era, where closed layers were archived after an opening balance was
+  posted. Since Odoo 19 the valuation lives on the stock move and closing creates no opening
+  balance, so the *Only active* storage sheet drops the history from the initial stock and no
+  longer matches the real stock or the 3xx balance. The filter was also injected with `replace`
+  into the SQL of the OCA report. Use the period filter of the storage sheet
+  (`l10n_ro_stock_sheet`) instead.
+
 ## 19.0.1.1.5 (2026-11-30)
 
 - The storage sheet with **Only active** now raises an explicit error when the SQL of the base report
