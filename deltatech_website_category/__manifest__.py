@@ -19,4 +19,5 @@
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Alpha",
     "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }
