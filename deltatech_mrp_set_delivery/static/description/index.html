@@ -53,7 +53,11 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Never ship half a kit: when a product sold as a kit (a Bill of Materials of type
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Never ship a kit with a component missing: when a product sold as a kit (a Bill of Materials of type
 <strong>Kit</strong>) is marked as restricted, the delivery cannot be validated unless its
 components are present in the same transfer in the proportions of the Bill of
 Materials.</p>
@@ -65,36 +69,111 @@ Materials.</p>
   the Bill of Materials ratio against the first component, compared with the
   rounding of the unit of measure; a mismatch stops validation and names the
   component.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Partial deliveries allowed</span><div>a transfer may deliver fewer sets than
-  ordered (for example 1 of 2), as long as the components stay in proportion.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Sales deliveries only</span><div>the check applies to transfer lines generated from
-  a sales order line; other transfers are not affected.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Clear blocking message</span><div>when several transfers are validated together,
+  ordered (for example 1 of 2), as long as the components stay in proportion.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Sales transfers only</span><div>the check applies to transfer lines linked to a
+  sales order line, that is deliveries and customer returns of the kit; other
+  transfers are not affected.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Clear blocking message</span><div>when several transfers are validated together,
   the errors of all of them are shown in one message and none is validated.</div></div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
 <li>Go to <strong>Manufacturing &gt; Products &gt; Bills of Materials</strong> and open the Bill of
-   Materials of the product sold as a set.</li>
-<li>Set <strong>BoM Type</strong> to <strong>Kit</strong> and tick <strong>Restrict Incomplete Delivery</strong> (the
-   option is shown only for kits). Save.</li>
-<li>Create and confirm a sales order for the kit product. The delivery order
-   contains one line for each component.</li>
-<li>
-<p>On the delivery order, set the quantities of the components and click
-   <strong>Validate</strong>:</p>
-<ul>
-<li>if every component is present and the quantities follow the Bill of
- Materials ratio, the delivery is validated as usual;</li>
-<li>if a component is missing, or its quantity breaks the ratio, Odoo shows
- a "Set delivery restriction" message and the delivery stays open.</li>
-</ul>
-</li>
-<li>
-<p>Correct the quantities (or deliver fewer complete sets) and validate again.</p>
-</li>
+   Materials of the product sold as a set. Set <strong>BoM Type</strong> to <strong>Kit</strong> and tick
+   <strong>Restrict Incomplete Delivery</strong> (the option is shown only for kits). Save.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Kit Bill of Materials with BoM Type set to Kit and Restrict Incomplete Delivery ticked; the components are one table and four chairs" src="en/01_lista_materiale_kit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Kit Bill of Materials with BoM Type set to Kit and Restrict Incomplete Delivery ticked; the components are one table and four chairs</span>
+  </div>
+</div>
+<ol start="2">
+<li>Create and confirm a sales order for the kit product. The <strong>Delivery</strong> button
+   opens the delivery order generated for it.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmed sales order for 2 garden sets, with the Delivery button highlighted" src="en/02_comanda_vanzare_set.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmed sales order for 2 garden sets, with the Delivery button highlighted</span>
+  </div>
+</div>
+<ol start="3">
+<li>The delivery order contains one line for each component, not the kit itself.
+   Set the <strong>Quantity</strong> you actually prepared on each line and click <strong>Validate</strong>.
+   In the example, only 6 chairs were found for 2 sets (8 needed).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery order with 2 tables and only 6 of 8 chairs prepared; the Quantity column and the Validate button are highlighted" src="en/03_livrare_componente.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery order with 2 tables and only 6 of 8 chairs prepared; the Quantity column and the Validate button are highlighted</span>
+  </div>
+</div>
+<ol start="4">
+<li>The first component of the kit gives the number of sets delivered; every other
+   component must follow the Bill of Materials ratio. If a component is missing,
+   or its quantity breaks the ratio, Odoo shows a "Set delivery restriction"
+   message and the delivery stays <strong>Ready</strong>. Click <strong>Close</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invalid Operation dialog: Set delivery restriction, quantity mismatch for the chairs in the delivery for the garden set" src="en/04_validare_refuzata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invalid Operation dialog: Set delivery restriction, quantity mismatch for the chairs in the delivery for the garden set</span>
+  </div>
+</div>
+<ol start="5">
+<li>Deliver fewer sets, but complete ones (here 1 table and 4 chairs), and click
+   <strong>Validate</strong> again. The check passes and Odoo asks whether to create a
+   backorder: click <strong>Create Backorder</strong> to keep the second set for later.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Create Backorder? dialog after validating one complete set, with the Create Backorder button highlighted" src="en/05_set_complet_restanta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Create Backorder? dialog after validating one complete set, with the Create Backorder button highlighted</span>
+  </div>
+</div>
+<ol start="6">
+<li>The delivery is <strong>Done</strong> with one complete set; the backorder holds the rest
+   and is checked the same way when it is validated.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Done delivery with 1 table and 4 chairs, one complete garden set" src="en/06_livrare_efectuata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Done delivery with 1 table and 4 chairs, one complete garden set</span>
+  </div>
+</div>
+<p>When several deliveries are validated together, the errors of all of them are
+shown in one message and none of them is validated.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>Block Incomplete Kit Deliveries</em> (was <em>Deltatech restrict incomplete set deliveries</em>), with the same title on the Apps banner.

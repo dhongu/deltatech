@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,15 +53,124 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Product category per company (field "Company" on the category form, visible in multi-company)</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Setting "Share product category to all companies" (Settings &gt; Companies, debug mode): unchecked, it activates the multi-company record rule on product categories</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div>
-<p>The standard categories ("All", "Goods", "Expenses", "Services") remain without a company</p>
-</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>
-<p>Categorii de produse pentru fiecare companie</p>
-</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div>Categoriile standard ("All", "Goods", "Expenses", "Services") trebuie s&#259; r&#259;m&#226;n&#259; f&#259;r&#259; companie</div></div></li></ul>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Keeps the product categories of each company apart in a multi-company
+database.</p>
+<p>Features:</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Company</span><div>field on the product category form (visible to the users
+  with access to several companies). A new category gets the current
+  company; an empty company makes the category shared by all companies.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Setting <strong>Share product category to all companies</strong> (Settings &gt; General
+  Settings &gt; Companies, in debug mode). Ticked (the default), every
+  company sees all the categories. Unticked, it activates the
+  multi-company record rule: each company sees only its own categories
+  and the shared ones.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Saving the settings puts the standard categories ("All", "Goods",
+  "Expenses", "Services") back without a company, so they stay shared.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>A new product gets the current company by default; clear its
+  <strong>Company</strong> field to share it with all companies.</div></div></li></ul>
+<p>On installation, the existing categories get the current company of the
+installing user, as the default value of the new field. Review them
+before unticking the setting.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Activate the debug mode and open <strong>Settings &gt; General Settings</strong>. In
+   the <strong>Companies</strong> block, untick <strong>Share product category to all
+   companies</strong> and click <strong>Save</strong>. Ticked (the default), every company
+   sees all the categories; unticked, each company sees only its own
+   categories and the shared ones. Each save puts the standard categories
+   (Goods, Expenses, Services, and All in databases migrated from 18.0)
+   back without a company.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="General Settings in debug mode, Companies block: the Share product category to all companies checkbox, unticked, and the Save button highlighted" src="en/01_setare_partajare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">General Settings in debug mode, Companies block: the Share product category to all companies checkbox, unticked, and the Save button highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>Open <strong>Inventory &gt; Configuration &gt; Categories</strong> and set the
+   <strong>Company</strong> of each category, under <strong>Parent Category</strong>. A new category
+   gets the current company; leave the field empty for a category shared
+   by all companies.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Category form Materii prime mobilier: empty Parent Category and the Company field, highlighted, set to Demo Mobilier SRL" src="en/02_categorie_companie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Category form Materii prime mobilier: empty Parent Category and the Company field, highlighted, set to Demo Mobilier SRL</span>
+  </div>
+</div>
+<ol start="3">
+<li>With the first company active (company switcher, top right), the list
+   shows the shared categories and the categories of that company, not
+   those of the other company.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without M&#259;rfuri distribu&#539;ie" src="en/03_categorii_companie_a.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without M&#259;rfuri distribu&#539;ie</span>
+  </div>
+</div>
+<ol start="4">
+<li>Switch to the second company: its own category appears, the first
+   company's categories are hidden. With both companies ticked in the
+   switcher, the list shows the categories of both.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Categories list with Demo Distribu&#539;ie SRL active: Expenses, Goods, M&#259;rfuri distribu&#539;ie and Services, without Materii prime mobilier and the demo categories" src="en/04_categorii_companie_b.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Categories list with Demo Distribu&#539;ie SRL active: Expenses, Goods, M&#259;rfuri distribu&#539;ie and Services, without Materii prime mobilier and the demo categories</span>
+  </div>
+</div>
+<ol start="5">
+<li>A new product (<strong>Inventory &gt; Products &gt; Products &gt; New</strong>) gets the
+   current company in the <strong>Company</strong> field of the <strong>General
+   Information</strong> tab, and its <strong>Category</strong> can be chosen only among the
+   categories of the companies active in the switcher and the shared ones. Clear <strong>Company</strong> before saving a
+   product shared by all companies.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="New product form, General Information tab: the Category and Company fields highlighted, Company filled by default with Demo Mobilier SRL" src="en/05_produs_companie_implicita.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">New product form, General Information tab: the Category and Company fields highlighted, Company filled by default with Demo Mobilier SRL</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Before unticking the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">setting</span></h2>
+<p>On installation, the existing categories (the standard ones included) get
+the current company of the installing user. While the setting stays
+ticked this makes no difference. Before unticking it, open the categories
+that must stay shared and clear their <strong>Company</strong>; the standard categories
+are cleared when the settings are saved.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>Description: the duplicated Romanian feature list is removed; default company on new products documented.</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-30)</span></h2>
 <ul>
 <li>Own module icon in the flat style of the other modules.</li>

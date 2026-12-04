@@ -4,7 +4,7 @@
 {
     "name": "Replenish Negative Stock",
     "summary": "Refill negative stock from another location in one click",
-    "version": "19.0.1.1.5",
+    "version": "19.0.1.1.6",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",
@@ -21,4 +21,5 @@
     "installable": True,
     "development_status": "Production/Stable",
     "maintainers": ["dhongu", "VoicuStefan2001", "danila12"],
+    "consultant_sheet": "full",
 }

@@ -1,28 +1,17 @@
-Warehouse Access
-================
+Decide who may validate the transfers of each warehouse: a warehouse can carry a list of
+authorized users, and only those users can click **Validate** on its transfers. Other stock users
+keep working with the transfers (they can see, prepare and edit them), but the transfers are
+validated only by the people responsible for that warehouse.
 
-This module provides more granular control over warehouse operations by restricting access to specific users.
-
-Features
-========
-
-1.  **User-Based Warehouse Restriction**:
-    *   Adds a dedicated **Users** tab in the Warehouse configuration view.
-    *   Allows administrators to define a list of authorized users for each warehouse.
-
-2.  **Validation Security**:
-    *   Prevents unauthorized users from validating stock pickings associated with a restricted warehouse.
-    *   Raises a clear `Access Error` if a user attempts to validate a picking without the necessary permissions.
-
-3.  **Flexible Access Rules**:
-    *   If no users are specified in the **Users** tab of a warehouse, the default Odoo access rights apply (everyone with stock permissions can access it).
-    *   Once at least one user is added, access is strictly limited to the defined list.
-
-Usage
-=====
-
-1.  Navigate to **Inventory > Configuration > Warehouses**.
-2.  Open the desired warehouse record.
-3.  Go to the **Users** tab (available in developer mode or for users with appropriate technical rights).
-4.  Add the users who should have permission to validate operations for this warehouse.
-5.  Save the changes.
+- **Users per warehouse**: a **Users** tab on the warehouse form lists the users allowed to
+  validate its transfers. The tab is shown in developer mode, on databases with several
+  warehouses or with multi-step routes enabled.
+- **Validation check**: when a user who is not in the list clicks **Validate** on a transfer whose
+  operation type belongs to that warehouse, the validation is refused with an access error that
+  names the user and the warehouse.
+- **Only validation is restricted**: viewing, creating, editing, confirming and cancelling
+  transfers follow the standard Odoo access rights.
+- **Validate button only**: stock moves done without the **Validate** button of a transfer
+  (Point of Sale sessions, manufacturing orders, scrap, inventory adjustments) are not checked.
+- **Opt-in per warehouse**: a warehouse with an empty **Users** list is not restricted; everyone
+  with inventory rights can validate its transfers.

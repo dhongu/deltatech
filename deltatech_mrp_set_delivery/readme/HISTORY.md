@@ -1,3 +1,7 @@
+## 19.0.1.0.2 (2026-12-04)
+
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.0.1 (2026-10-22)
 
 - Listed on Odoo Apps as *Block Incomplete Kit Deliveries* (was *Deltatech restrict incomplete set deliveries*), with the same title on the Apps banner.

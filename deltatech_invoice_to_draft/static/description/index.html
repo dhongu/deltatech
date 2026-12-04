@@ -40,39 +40,108 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
-    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
-       data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
-       style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
 </ul>
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
-<ul>
-<li>The button "Reset To Draft" on the invoice will be visible only for those in the group "Can reset account move to
-  draft"</li>
-<li>Adds the button "Cancel Entry" that brings an invoice back to draft state then cancels it.</li>
-</ul>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
 </div>
-<div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
-<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>The button "Reset to Draft" on invoices and journal entries is visible only to the users in the group
+  "Can reset account move to draft". The group is technical: it is granted from the user form, in developer
+  mode, and no user has it after installation.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-exchange" style="" aria-hidden="true"></span></span><div>A remote call (XML-RPC, JSON-RPC, external API) that resets a posted entry to draft or cancels it is refused
+  for users outside the group. Server-side flows that reset an entry as part of another operation (payment back
+  to draft, bank reconciliation, POS session closing) are not affected.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Adds the button "Cancel Entry" on posted entries, for the same users, that brings the entry back to draft and
+  then cancels it in a single step.</div></div></li></ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Activate the developer mode, then go to <strong>Settings &#8594; Users &amp; Companies &#8594; Users</strong>, open the user, tab
+   <strong>Access Rights</strong>, section <strong>Extra Rights</strong>, and check <strong>Can reset account move to draft</strong>. No user has this
+   right after installation.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="User form in developer mode, Extra Rights section, with Can reset account move to draft checked" src="en/01_drept_utilizator.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">User form in developer mode, Extra Rights section, with Can reset account move to draft checked</span>
+  </div>
+</div>
+<ol start="2">
+<li>A user without the right opens a posted invoice: the buttons <strong>Reset to Draft</strong> and <strong>Cancel Entry</strong> are not
+   shown. To correct the invoice, this user issues a credit note or asks an authorized user.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Posted customer invoice opened by a user without the right, without Reset to Draft" src="en/02_factura_fara_drept.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Posted customer invoice opened by a user without the right, without Reset to Draft</span>
+  </div>
+</div>
+<ol start="3">
+<li>A user with the right sees <strong>Reset to Draft</strong> and the <strong>Cancel Entry</strong> button added by the module.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The same posted invoice opened by an authorized user, with Reset to Draft and Cancel Entry highlighted" src="en/03_factura_cu_drept.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The same posted invoice opened by an authorized user, with Reset to Draft and Cancel Entry highlighted</span>
+  </div>
+</div>
+<ol start="4">
+<li><strong>Reset to Draft</strong> brings the entry back to draft, with the same number, so it can be corrected and confirmed
+   again.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoice reset to draft, with the Confirm button available again" src="en/04_factura_in_ciorna.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoice reset to draft, with the Confirm button available again</span>
+  </div>
+</div>
+<ol start="5">
+<li><strong>Cancel Entry</strong> resets a posted entry to draft and cancels it in a single step. The entry keeps its number
+   and its reconciliations with payments are removed.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoice in the Cancelled state after Cancel Entry" src="en/05_factura_anulata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoice in the Cancelled state after Cancel Entry</span>
+  </div>
+</div>
+<p>The restriction applies to all journal entries (customer and vendor invoices, credit notes, miscellaneous
+entries). A remote call (XML-RPC, JSON-RPC, external API) by a user without the right is refused with the
+message <em>Your user is not allowed to reset journal entries to draft.</em> Server-side flows that reset an entry as
+part of another operation (payment back to draft, bank reconciliation, POS session closing) are not affected.</p>
+<p>Limits:</p>
 <ul>
-<li>Development status raised from Beta to Production/Stable: the module has been in
-  production use at customers for a long time.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-07)</span></h2>
-<ul>
-<li>Fix (DRAFTACCESS-001): the <em>Can reset account move to draft</em> group was enforced only by hiding the
-  <em>Reset to Draft</em> button. A remote call of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">button_draft</code> (or <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">button_cancel</code> on a posted entry) and the
-  <em>Cancel Entry</em> button now raise an access error for users outside the group. Server-side flows that
-  reset an entry as part of another operation (payment back to draft, bank reconciliation, POS session
-  closing) and the superuser are not affected.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
-<ul>
-<li>Own module icon, instead of the generic gears it had.</li>
+<li>The lock dates and the secured (hashed) journals of the standard Odoo still apply. With the Romanian
+  e-Factura module (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_edi</code>), the <strong>Reset to Draft</strong> and <strong>Cancel Entry</strong> buttons are hidden on a customer
+  invoice sent to or validated by the SPV, even for users with this right.</li>
+<li>For an invoice already sent to the customer, the correction is a credit note, not a reset to draft.</li>
 </ul>
 </div>
 </div>
@@ -211,7 +280,7 @@
               <span class="d-block" style="font-size:13px;color:#3d4752;">Accounting</span>
             </span>
           </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery form invoice</p>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery from invoice</p>
         </div>
       </a>
     </div>

@@ -16,11 +16,14 @@ Replenish Negative Stock
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_move_negative_stock
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_move_negative_stock/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_move_negative_stock
     :alt: 4 automated tests · 92% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 When a location sells or consumes more than it holds, such as a showroom
 or a shop floor, its stock goes negative and someone has to work out
@@ -53,64 +56,85 @@ Configuration
 =============
 
 1. Optionally, create an internal operation type for the replenishment,
-   in *Inventory > Configuration > Operation Types*, with the warehouse
-   stock as **Default Source Location** and the location to refill (for
-   example a showroom) as **Default Destination Location**. The
-   transfers then open with the right locations already set.
+   in *Inventory > Configuration > Operations Types*, with the warehouse
+   stock as **Source Location** and the location to refill (for example
+   a showroom) as **Destination Location**. The transfers then open with
+   the right locations already set.
 
-|Replenishment operation type|
+|To Showroom operation type with WH/Stoc as Source Location and
+WH/Showroom as Destination Location|
 
 2. For the daily email, open *Inventory > Configuration > Locations*,
    choose an internal location and set its **Manager**. Locations
    without a manager are skipped.
 
+|Showroom location with the Manager field filled in|
+
 3. The **Send negative stock** scheduled action runs once a day. Its
    frequency can be changed among the scheduled actions, under *Settings
    > Technical* (developer mode).
 
-.. |Replenishment operation type| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/op-type.png
+.. |To Showroom operation type with WH/Stoc as Source Location and WH/Showroom as Destination Location| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/00_tip_operatie_reaprovizionare.png
+.. |Showroom location with the Manager field filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/01_locatie_responsabil.png
 
 Usage
 =====
 
-A location ends up with negative stock, for example after sales from the
-showroom:
+1. A location ends up with negative stock, for example after sales from
+   the showroom. In *Inventory > Operations > Adjustments > Physical
+   Inventory*, the **On Hand** column shows the negative quantities of
+   the showroom and the stock available in the warehouse.
 
-|Location with negative stock|
+|Physical Inventory with negative quantities on WH/Showroom and stock on
+WH/Stoc; the On Hand column is highlighted|
 
-1. Create an internal transfer, with the location to refill as
-   **Destination Location** and the location to take the goods from as
-   **Source Location**.
+2. Create an internal transfer (*Inventory > Operations > Transfers >
+   Internal*), with the location to take the goods from as **Source
+   Location** and the location to refill as **Destination Location**.
+   While the transfer is in **Draft**, the **Get negative products**
+   button is shown.
 
-|Internal transfer to refill the location|
+|Draft internal transfer from WH/Stoc to WH/Showroom, with the Get
+negative products button highlighted|
 
-2. While the transfer is in **Draft**, click **Get negative products**.
+3. Click **Get negative products**. A line is added for every product
+   with negative stock in the destination location, with the **Demand**
+   that brings it back to zero, taken from the source location. Adjust
+   the lines if needed, then mark the transfer as to do and validate it
+   as usual.
 
-|Get negative products button|
-
-3. A line is added for every product with negative stock in the
-   destination location, with the quantity that brings it back to zero.
-
-|Lines added for the negative products|
-
-4. Adjust the lines if needed, then confirm and validate the transfer as
-   usual.
+|Internal transfer with one line per negative product: 3 lamps, 2 chairs
+and 12 carpet tiles|
 
 Each click adds the lines again, so click once per transfer. The button
 looks at the destination location itself, not at its sub-locations.
 
-The daily email goes to the manager of each internal location that has
-negative stock, with the subject *"Negative stock for location
-WH/Stock/Showroom"* and one line per product: reference, name, negative
-quantity and unit of measure.
+4. Once a day, the **Send negative stock** scheduled action emails the
+   manager of each internal location that has negative stock, in the
+   location or its sub-locations. The subject is *"Negative stock for
+   location WH/Showroom"*, with one line per product: reference, name,
+   negative quantity and unit of measure. Locations without a manager,
+   or without negative stock, get no email.
 
-.. |Location with negative stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/negative-stock.png
-.. |Internal transfer to refill the location| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/picking1.png
-.. |Get negative products button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/picking2.png
-.. |Lines added for the negative products| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/picking3.png
+|Daily email to the location manager listing the products with negative
+stock in WH/Showroom|
+
+.. |Physical Inventory with negative quantities on WH/Showroom and stock on WH/Stoc; the On Hand column is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/02_stoc_negativ.png
+.. |Draft internal transfer from WH/Stoc to WH/Showroom, with the Get negative products button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/03_transfer_ciorna.png
+.. |Internal transfer with one line per negative product: 3 lamps, 2 chairs and 12 carpet tiles| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/04_linii_adaugate.png
+.. |Daily email to the location manager listing the products with negative stock in WH/Showroom| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/05_email_stoc_negativ.png
 
 Changelog
 =========
+
+19.0.1.1.6 (2026-12-04)
+-----------------------
+
+- Romanian translation of the e-mail template (subject and body) aligned
+  with 19.0.
+- Configuration notes use the Odoo 19 labels; outdated images removed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.1.5 (2026-10-16)
 -----------------------
