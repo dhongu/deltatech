@@ -64,7 +64,7 @@
                                     <field name="transaction_id" />
                                     <field name="source_name" />
                                     <field name="source_model" optional="hide" />
-                                    <button name="action_open_source" type="object" icon="fa-external-link" />
+                                    <button name="action_open_source" type="object" icon="open_in_new" />
                                 </list>
                             </field>
                         </page>

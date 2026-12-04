@@ -8,7 +8,7 @@
                 <field name="process_id" optional="hide" />
                 <field name="name" />
                 <field name="case_count" />
-                <button name="action_view_cases" type="object" string="Cases" icon="fa-list" />
+                <button name="action_view_cases" type="object" string="Cases" icon="format_list_bulleted" />
             </list>
         </field>
     </record>

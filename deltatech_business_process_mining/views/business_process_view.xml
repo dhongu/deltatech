@@ -10,7 +10,7 @@
                     name="action_mining_view_cases"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-folder-open"
+                    icon="folder_open" icon_class="oi-filled"
                     invisible="not case_model_id"
                 >
                     <field name="mining_case_count" widget="statinfo" string="Cases" />
@@ -19,7 +19,7 @@
                     name="action_mining_view_variants"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-random"
+                    icon="shuffle"
                     invisible="not case_model_id"
                 >
                     <field name="mining_variant_count" widget="statinfo" string="Variants" />
@@ -28,7 +28,7 @@
                     name="action_mining_view_events"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-bolt"
+                    icon="flash_on"
                     invisible="not case_model_id"
                 >
                     <field name="mining_event_count" widget="statinfo" string="Events" />

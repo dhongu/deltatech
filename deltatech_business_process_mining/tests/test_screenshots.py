@@ -140,7 +140,7 @@ class TestProcessMiningScreenshots(ScreenshotCase or object):
         ro = env.ref("base.ro")
         partners = env["res.partner"].create(
             [
-                {"name": name, "is_company": True, "country_id": ro.id}
+                {"name": name, "country_id": ro.id}
                 for name in ("Mobila Nord SRL", "Ferma Verde SRL", "Construct Est SRL", "Agro Sud SRL")
             ]
         )

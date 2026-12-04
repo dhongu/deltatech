@@ -81,7 +81,7 @@ class TestProcessMining(TransactionCase):
                 "project_id": project.id,
                 "area_id": cls.area.id,
                 "case_model_id": cls.partner_model.id,
-                "case_domain": "[('is_company', '=', True), ('ref', '=like', 'TPM%')]",
+                "case_domain": "[('parent_id', '=', False), ('ref', '=like', 'TPM%')]",
                 "end_transaction_ids": [(6, 0, cls.t_closed.ids)],
             }
         )
@@ -159,7 +159,6 @@ class TestProcessMining(TransactionCase):
             {
                 "name": f"Company {ref}",
                 "ref": ref,
-                "is_company": True,
                 "user_id": (user or self.user_a).id,
                 "country_id": (country or self.ro).id,
                 "color": color,
@@ -234,7 +233,7 @@ class TestProcessMining(TransactionCase):
     def test_ca2_cases_and_events(self):
         """CA2: one case per matching record, start = first event, events in order."""
         company = self._full_case("TPM10")
-        self.env["res.partner"].create({"name": "Not a case", "is_company": True, "ref": "XXX"})
+        self.env["res.partner"].create({"name": "Not a case", "ref": "XXX"})
         self.process.action_mining_extract()
         case = self._case(company)
         self.assertEqual(len(case), 1)

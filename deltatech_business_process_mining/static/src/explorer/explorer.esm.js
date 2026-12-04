@@ -1,11 +1,12 @@
 /* ©  2026 Terrabit
  * See README.rst file on addons root folder for license details */
 
-import {Component, onWillStart, useState} from "@odoo/owl";
+import {Component, onWillStart, proxy, usePlugin, useProps} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {loadJS} from "@web/core/assets";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
+import {ActionPlugin, standardActionServiceProps} from "@web/webclient/actions/action_plugin";
 
 const DAGRE_URL = "/deltatech_business_process_mining/static/lib/dagre/dagre.min.js";
 const NODE_W = 190;
@@ -51,13 +52,13 @@ function speedColor(ratio) {
 
 export class ProcessMiningExplorer extends Component {
     static template = "deltatech_business_process_mining.Explorer";
-    static props = ["*"];
+    props = useProps({...standardActionServiceProps});
 
     setup() {
         this.orm = useService("orm");
-        this.action = useService("action");
+        this.action = usePlugin(ActionPlugin);
         const ctx = (this.props.action && this.props.action.context) || {};
-        this.state = useState({
+        this.state = proxy({
             tab: "map",
             mapMode: "frequency",
             topPct: 100,

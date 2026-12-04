@@ -6,16 +6,14 @@
     "name": "Business Process Mining",
     "summary": "Discover how documented business processes really run: process map, variants, "
     "bottlenecks, conformance and SLA from Odoo document history",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "consultant_sheet": "full",
     "category": "Generic Modules/Other",
-    "depends": ["deltatech_business_process"],
+    "depends": ["deltatech_business_process", "mail_tracking"],
     "data": [
-        "security/security.xml",
-        "security/ir.model.access.csv",
         "views/business_transaction_view.xml",
         "views/business_process_step_view.xml",
         "views/business_process_case_view.xml",
@@ -23,6 +21,7 @@
         "views/business_process_view.xml",
         "views/menu.xml",
         "data/ir_cron_data.xml",
+        "security/ir.access.csv",
     ],
     "assets": {
         "web.assets_backend": [
