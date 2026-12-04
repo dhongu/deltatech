@@ -3,7 +3,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Shop Attribute Filters",
-    "version": "19.0.0.1.2",
+    "version": "19.0.0.1.3",
     "category": "Website",
     "summary": "Filter attribute values based on displayed products",
     "author": "Terrabit, Voicu Stefan",

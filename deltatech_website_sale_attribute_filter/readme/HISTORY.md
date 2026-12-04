@@ -1,3 +1,11 @@
+## 19.0.0.1.3 (2026-12-04)
+
+- Upgrade from 18.0: the old 18.0 views (`products_attributes`, `o_wsale_offcanvas`,
+  `o_wsale_offcanvas_color_attribute`) are removed before the 19.0 templates are loaded.
+  The old color view still inherited `website_sale.filter_color_attributes` and rewrote its
+  `t-foreach`, so the upgrade stopped with *Element `//t[@t-foreach='a.value_ids']` cannot be
+  located in parent view*.
+
 ## 19.0.0.1.2 (2026-10-22)
 
 - Listed on Odoo Apps as *Shop Attribute Filters* (was *Website Sale Attribute Filter*). The technical name `deltatech_website_sale_attribute_filter` does not change.
