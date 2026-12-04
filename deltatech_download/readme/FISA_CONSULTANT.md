@@ -51,7 +51,7 @@ Date minime pentru demo:
 
 1. Instalați modulul. Nu e nevoie de altă configurare: de acum, rapoartele PDF se deschid în tab nou.
 2. Permiteți ferestrele pop-up pentru adresa Odoo în browser. Dacă browserul blochează tabul nou, PDF-ul
-   nu apare, dar nici nu se afișează vreo eroare.
+   se descarcă standard, ca fișier, în loc să se deschidă în tab.
 3. Opțional, pentru rapoartele care trebuie descărcate ca fișier, urmați pașii 3 și 4.
 
 ## 6. Flux de utilizare
@@ -134,15 +134,16 @@ browser.
   PDF implicit).
 - [ ] Un alt raport, fără bifă (de exemplu **PDF fără plată**), se deschide în continuare în tab nou.
 - [ ] Pe telefon sau tabletă, raportul se descarcă standard.
-- [ ] Cu ferestrele pop-up blocate, tipărirea nu afișează eroare; după permiterea pop-up-urilor, tabul se
-  deschide.
+- [ ] Cu ferestrele pop-up blocate, tipărirea nu afișează eroare și raportul se descarcă standard; după
+  permiterea pop-up-urilor, tabul se deschide.
+- [ ] Tipărirea dintr-un asistent care se închide la tipărire închide asistentul o singură dată, fără
+  erori în consola browserului.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Nu se deschide nimic la tipărire, fără mesaj | Browserul blochează ferestrele pop-up pentru adresa Odoo | Permiteți pop-up-urile pentru adresa Odoo (pictograma din bara de adrese) și tipăriți din nou |
-| Raportul se descarcă în loc să se deschidă în tab | Raportul are **Descărcare directă** bifată, sau tipărirea se face de pe mobil | Debifați opțiunea pe raport; pe mobil, comportamentul standard este intenționat |
+| Raportul se descarcă în loc să se deschidă în tab | Raportul are **Descărcare directă** bifată, tipărirea se face de pe mobil, sau browserul blochează ferestrele pop-up pentru adresa Odoo | Debifați opțiunea pe raport; pe mobil, comportamentul standard este intenționat; pentru pop-up-uri, permiteți-le pentru adresa Odoo (pictograma din bara de adrese) și tipăriți din nou |
 | Tabul nou e gol sau cere descărcarea fișierului | Browserul nu are un vizualizator PDF activ | Activați vizualizatorul PDF integrat al browserului |
 | Opțiunea **Descărcare directă** nu se vede | Meniul **Setări → Tehnic** apare doar în modul dezvoltator | Activați modul dezvoltator și redeschideți raportul |
 
@@ -171,8 +172,9 @@ odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_download,deltatech_doc_screen
 
 - Mesajul principal pentru utilizatori: **PDF-ul se deschide în tab nou**; de acolo se tipărește sau se
   salvează din vizualizatorul browserului.
-- Prima tipărire poate fi blocată de browser ca pop-up. Manualul trebuie să arate cum se permit
-  pop-up-urile pentru adresa Odoo.
+- Prima tipărire poate fi blocată de browser ca pop-up; atunci raportul se descarcă standard, ca fișier.
+  Manualul trebuie să arate cum se permit pop-up-urile pentru adresa Odoo, ca raportul să se deschidă în
+  tab.
 - **Descărcare directă** este o setare tehnică, făcută o singură dată de administrator, nu de utilizatori.
 - Butonul **Remove from the 'Print' menu** din formularul raportului (fără traducere în Odoo) scoate
   raportul din meniul **Tipăriți**; nu are legătură cu această opțiune.
