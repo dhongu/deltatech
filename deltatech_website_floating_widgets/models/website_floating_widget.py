@@ -10,35 +10,38 @@ class WebsiteFloatingWidget(models.Model):
     _order = "sequence"
 
     name = fields.Char(string="Name", required=True)
+    # Odoo 20 dropped Font Awesome: the keys are Material Symbols names or
+    # brand icons of the Odoo UI font (``oi_*``), rendered as
+    # ``<i class="oi" data-icon="..."/>``.
     icon = fields.Selection(
         [
-            ("fa-phone", "Phone"),
-            ("fa-envelope", "Email"),
-            ("fa-whatsapp", "WhatsApp"),
-            ("fa-facebook", "Facebook"),
-            ("fa-instagram", "Instagram"),
-            ("fa-twitter", "Twitter"),
-            ("fa-linkedin", "LinkedIn"),
-            ("fa-tiktok", "TikTok"),
-            ("fa-info", "Info"),
-            ("fa-question", "Question"),
-            ("fa-exclamation", "Exclamation"),
-            ("fa-map-marker", "Map Marker"),
-            ("fa-globe", "Globe"),
-            ("fa-comment", "Comment"),
-            ("fa-comments", "Comments"),
-            ("fa-user", "User"),
-            ("fa-search", "Search"),
-            ("fa-external-link", "External Link"),
-            ("fa-at", "At"),
-            ("fa-link", "Link"),
-            ("fa-share-alt", "Share"),
+            ("phone", "Phone"),
+            ("mail", "Email"),
+            ("oi_whatsapp", "WhatsApp"),
+            ("oi_facebook", "Facebook"),
+            ("oi_instagram", "Instagram"),
+            ("oi_x", "X (Twitter)"),
+            ("oi_linkedin", "LinkedIn"),
+            ("oi_tiktok", "TikTok"),
+            ("info", "Info"),
+            ("question_mark", "Question"),
+            ("priority_high", "Exclamation"),
+            ("location_on", "Map Marker"),
+            ("public", "Globe"),
+            ("chat_bubble", "Comment"),
+            ("forum", "Comments"),
+            ("person", "User"),
+            ("search", "Search"),
+            ("open_in_new", "External Link"),
+            ("alternate_email", "At"),
+            ("link", "Link"),
+            ("share", "Share"),
         ],
         string="Icon",
         required=True,
-        default="fa-info",
+        default="info",
     )
-    icon_preview = fields.Html(string="Preview", compute="_compute_icon_preview")
+    icon_preview = fields.Html(string="Preview", compute="_compute_icon_preview", sanitize=False)
     link = fields.Char(string="Link", required=True)
     new_tab = fields.Boolean(string="Open in new tab", default=False)
     type = fields.Selection(
@@ -73,6 +76,6 @@ class WebsiteFloatingWidget(models.Model):
     def _compute_icon_preview(self):
         for record in self:
             if record.icon:
-                record.icon_preview = f'<i class="fa {record.icon}" style="font-size: 24px;"></i>'
+                record.icon_preview = f'<i class="oi" data-icon="{record.icon}" style="--oi-font-size: 24px;"></i>'
             else:
                 record.icon_preview = False

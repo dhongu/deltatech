@@ -2,7 +2,7 @@
 # See README.rst file on addons root folder for license details
 {
     "name": "Website Floating Widgets",
-    "version": "19.0.0.0.5",
+    "version": "20.0.0.0.5",
     "category": "Website",
     "summary": "Floating widgets on the right side of the website",
     "author": "Terrabit, Voicu Stefan",
@@ -10,7 +10,7 @@
     "license": "OPL-1",
     "depends": ["website"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/website_floating_widget_views.xml",
         "views/website_templates.xml",
     ],

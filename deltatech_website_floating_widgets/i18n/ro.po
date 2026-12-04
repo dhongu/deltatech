@@ -22,7 +22,7 @@ msgid "Active"
 msgstr "Activ"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-at
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__alternate_email
 msgid "At"
 msgstr "Arond"
 
@@ -42,12 +42,12 @@ msgid "Circle"
 msgstr "Cerc"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-comment
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__chat_bubble
 msgid "Comment"
 msgstr "Comentariu"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-comments
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__forum
 msgid "Comments"
 msgstr "Comentarii"
 
@@ -82,23 +82,23 @@ msgid "Display on Mobile"
 msgstr "Afișat pe mobil"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-envelope
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__mail
 #: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__email
 msgid "Email"
 msgstr "E-mail"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-exclamation
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__priority_high
 msgid "Exclamation"
 msgstr "Semn de exclamare"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-external-link
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__open_in_new
 msgid "External Link"
 msgstr "Legătură externă"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-facebook
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_facebook
 msgid "Facebook"
 msgstr "Facebook"
 
@@ -109,7 +109,7 @@ msgid "Floating Widgets"
 msgstr "Butoane flotante"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-globe
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__public
 msgid "Globe"
 msgstr "Glob"
 
@@ -124,12 +124,12 @@ msgid "Icon"
 msgstr "Pictogramă"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-info
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__info
 msgid "Info"
 msgstr "Informații"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-instagram
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_instagram
 msgid "Instagram"
 msgstr "Instagram"
 
@@ -145,17 +145,17 @@ msgstr "Ultima actualizare în"
 
 #. module: deltatech_website_floating_widgets
 #: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__link
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-link
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__link
 msgid "Link"
 msgstr "Legătură"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-linkedin
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_linkedin
 msgid "LinkedIn"
 msgstr "LinkedIn"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-map-marker
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__location_on
 msgid "Map Marker"
 msgstr "Marcaj hartă"
 
@@ -170,7 +170,7 @@ msgid "Open in new tab"
 msgstr "Deschide în fila nouă"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-phone
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__phone
 #: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__phone
 msgid "Phone"
 msgstr "Telefon"
@@ -181,7 +181,7 @@ msgid "Preview"
 msgstr "Previzualizare"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-question
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__question_mark
 msgid "Question"
 msgstr "Întrebare"
 
@@ -191,7 +191,7 @@ msgid "Rounded"
 msgstr "Rotunjit"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-search
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__search
 msgid "Search"
 msgstr "Căutare"
 
@@ -201,7 +201,7 @@ msgid "Sequence"
 msgstr "Secvență"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-share-alt
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__share
 msgid "Share"
 msgstr "Distribuie"
 
@@ -216,14 +216,14 @@ msgid "Text Color"
 msgstr "Culoare text"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-tiktok
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_tiktok
 msgid "TikTok"
 msgstr "TikTok"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-twitter
-msgid "Twitter"
-msgstr "Twitter"
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_x
+msgid "X (Twitter)"
+msgstr "X (Twitter)"
 
 #. module: deltatech_website_floating_widgets
 #: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__type
@@ -236,7 +236,7 @@ msgid "URL"
 msgstr "URL"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-user
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__person
 msgid "User"
 msgstr "Utilizator"
 
@@ -246,6 +246,6 @@ msgid "Website Floating Widget"
 msgstr "Buton flotant website"
 
 #. module: deltatech_website_floating_widgets
-#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__fa-whatsapp
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_whatsapp
 msgid "WhatsApp"
 msgstr "WhatsApp"

@@ -20,7 +20,7 @@ class TestWebsiteFloatingWidget(TransactionCase):
                 "link": "https://example.com",
             }
         )
-        self.assertEqual(widget.icon, "fa-info")
+        self.assertEqual(widget.icon, "info")
         self.assertEqual(widget.type, "url")
         self.assertEqual(widget.button_shape, "circle")
         self.assertTrue(widget.active)
@@ -48,15 +48,15 @@ class TestWebsiteFloatingWidget(TransactionCase):
         widget = self.Widget.create(
             {
                 "name": "Preview Widget",
-                "icon": "fa-phone",
+                "icon": "phone",
                 "link": "123456789",
             }
         )
-        self.assertIn("fa-phone", widget.icon_preview)
-        self.assertIn('style="font-size: 24px;"', widget.icon_preview)
+        self.assertIn("phone", widget.icon_preview)
+        self.assertIn('style="--oi-font-size: 24px;"', widget.icon_preview)
 
-        widget.icon = "fa-envelope"
-        self.assertIn("fa-envelope", widget.icon_preview)
+        widget.icon = "mail"
+        self.assertIn("mail", widget.icon_preview)
 
 
 @tagged("post_install", "-at_install")

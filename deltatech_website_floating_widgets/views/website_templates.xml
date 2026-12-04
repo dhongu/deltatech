@@ -16,7 +16,7 @@
                         t-attf-class="s_floating_widget_item shape_#{widget.button_shape} #{not widget.display_on_desktop and 'd-lg-none' or ''} #{not widget.display_on_mobile and 'd-none d-lg-flex' or 'd-flex'}"
                         t-attf-style="background-color: #{widget.background_color}; color: #{widget.text_color};"
                     >
-                        <i t-attf-class="fa #{widget.icon}" />
+                        <i class="oi" t-att-data-icon="widget.icon" />
                     </a>
                 </t>
             </div>

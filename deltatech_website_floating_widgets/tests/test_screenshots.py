@@ -43,7 +43,7 @@ class TestFloatingWidgetsScreenshots(ScreenshotCase or object):
         cls.phone = Widget.create(
             {
                 "name": "Call",
-                "icon": "fa-phone",
+                "icon": "phone",
                 "type": "phone",
                 "link": "+40264123456",
                 "sequence": 10,
@@ -53,7 +53,7 @@ class TestFloatingWidgetsScreenshots(ScreenshotCase or object):
         Widget.create(
             {
                 "name": "WhatsApp",
-                "icon": "fa-whatsapp",
+                "icon": "oi_whatsapp",
                 "type": "url",
                 "link": "https://wa.me/40722123456",
                 "new_tab": True,
@@ -65,7 +65,7 @@ class TestFloatingWidgetsScreenshots(ScreenshotCase or object):
         Widget.create(
             {
                 "name": "E-mail",
-                "icon": "fa-envelope",
+                "icon": "mail",
                 "type": "email",
                 "link": "contact@exemplu.ro",
                 "sequence": 30,
