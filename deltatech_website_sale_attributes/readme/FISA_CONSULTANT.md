@@ -106,7 +106,7 @@ produs).
    comparare a produselor nu mai listează valoarea ascunsă (produsul rămas fără valoare arată „-”).
    Un atribut care are pe produs o singură valoare, ascunsă, nu mai apare deloc în tabel.
 
-![Secțiunea Specificații de pe pagina produsului Husă silicon: rândul Culoare (1) cu Negru și Alb, fără valoarea ascunsă](../static/description/04_specificatii_limitare.png)
+![Secțiunea Specificații de pe pagina produsului Husă silicon: rândul Culoare (1) cu Negru și Alb, fără valoarea ascunsă](../static/description/04_specificatii_fara_valoare.png)
 
 ### Pasul 5 — Limitare: filtrele din lista magazinului
 
@@ -182,7 +182,7 @@ vizitator. Regenerare:
 | `01_atribut_vizibilitate_valori.png` | Atributul **Culoare**, cu **Roșu** pe **Ascuns** |
 | `02_produs_variante_backend.png` | Produsul în backend, cu toate cele trei culori |
 | `03_pagina_produs_fara_valoare.png` | Pagina produsului din magazin, fără **Roșu** |
-| `04_specificatii_limitare.png` | Tabelul **Specificații** de pe pagina produsului, fără **Roșu** |
+| `04_specificatii_fara_valoare.png` | Tabelul **Specificații** de pe pagina produsului, fără **Roșu** |
 | `05_filtre_magazin_limitare.png` | Filtrele din lista magazinului, care arată încă **Roșu** |
 
 Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din aceleași shot-uri, în

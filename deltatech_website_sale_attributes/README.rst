@@ -109,7 +109,7 @@ Usage
 .. |Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/01_atribut_vizibilitate_valori.png
 .. |Product form, tab Attributes & Variants: the Color line with Black, White and Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/02_produs_variante_backend.png
 .. |Product page in the shop: the Color selector (1) with only Black and White| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/03_pagina_produs_fara_valoare.png
-.. |Specifications section of the product page: the Color row (1) with Black and White only| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_limitare.png
+.. |Specifications section of the product page: the Color row (1) with Black and White only| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_fara_valoare.png
 .. |Shop category page: the Color filter still lists Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attributes/static/description/en/05_filtre_magazin_limitare.png
 
 Changelog

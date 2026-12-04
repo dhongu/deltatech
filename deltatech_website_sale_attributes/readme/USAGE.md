@@ -19,7 +19,7 @@
 4. The **Specifications** table further down the product page (and the product comparison page)
    leaves the hidden value out too: the Color row lists only Black and White.
 
-   ![Specifications section of the product page: the Color row (1) with Black and White only](static/description/en/04_specificatii_limitare.png)
+   ![Specifications section of the product page: the Color row (1) with Black and White only](static/description/en/04_specificatii_fara_valoare.png)
 
 5. Limitation: the attribute filters of the shop product list still show the hidden value.
 

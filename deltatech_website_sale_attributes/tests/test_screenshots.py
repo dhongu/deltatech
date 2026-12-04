@@ -145,7 +145,7 @@ class TestAttributeValuesScreenshots(ScreenshotCase or object):
             # 4. tabelul Specificații de pe pagina produsului, fără valoarea ascunsă
             {
                 "path": {"ro_RO": url, "en_US": f"/en{url}"},
-                "name": "04_specificatii_limitare.png",
+                "name": "04_specificatii_fara_valoare.png",
                 "wait": "#product_detail",
                 "settle": 2500,
                 "eval": SCROLL_SPECS_JS,
