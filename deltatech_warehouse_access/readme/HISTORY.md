@@ -1,3 +1,8 @@
+## 19.0.1.0.3 (2026-12-04)
+
+- Description: only the Validate button is restricted; the Users tab needs developer mode.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 # 19.0.1.0.2
 
 - Own module icon, instead of the generic gears it had.
