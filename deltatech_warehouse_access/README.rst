@@ -16,60 +16,104 @@ Warehouse Access
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_warehouse_access
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_warehouse_access/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_warehouse_access
     :alt: 3 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
-Warehouse Access
-================
+Decide who may validate the transfers of each warehouse: a warehouse can
+carry a list of authorized users, and only those users can click
+**Validate** on its transfers. Other stock users keep working with the
+transfers (they can see, prepare and edit them), but the transfers are
+validated only by the people responsible for that warehouse.
 
-This module provides more granular control over warehouse operations by
-restricting access to specific users.
-
-Features
-========
-
-1. **User-Based Warehouse Restriction**:
-
-   - Adds a dedicated **Users** tab in the Warehouse configuration view.
-   - Allows administrators to define a list of authorized users for each
-     warehouse.
-
-2. **Validation Security**:
-
-   - Prevents unauthorized users from validating stock pickings
-     associated with a restricted warehouse.
-   - Raises a clear ``Access Error`` if a user attempts to validate a
-     picking without the necessary permissions.
-
-3. **Flexible Access Rules**:
-
-   - If no users are specified in the **Users** tab of a warehouse, the
-     default Odoo access rights apply (everyone with stock permissions
-     can access it).
-   - Once at least one user is added, access is strictly limited to the
-     defined list.
-
-Usage
-=====
-
-1. Navigate to **Inventory > Configuration > Warehouses**.
-2. Open the desired warehouse record.
-3. Go to the **Users** tab (available in developer mode or for users
-   with appropriate technical rights).
-4. Add the users who should have permission to validate operations for
-   this warehouse.
-5. Save the changes.
+- **Users per warehouse**: a **Users** tab on the warehouse form lists
+  the users allowed to validate its transfers. The tab is shown in
+  developer mode, on databases with several warehouses or with
+  multi-step routes enabled.
+- **Validation check**: when a user who is not in the list clicks
+  **Validate** on a transfer whose operation type belongs to that
+  warehouse, the validation is refused with an access error that names
+  the user and the warehouse.
+- **Only validation is restricted**: viewing, creating, editing,
+  confirming and cancelling transfers follow the standard Odoo access
+  rights.
+- **Validate button only**: stock moves done without the **Validate**
+  button of a transfer (Point of Sale sessions, manufacturing orders,
+  scrap, inventory adjustments) are not checked.
+- **Opt-in per warehouse**: a warehouse with an empty **Users** list is
+  not restricted; everyone with inventory rights can validate its
+  transfers.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Choosing the Users of a Warehouse
+---------------------------------
+
+The **Users** tab is shown in developer mode, on the warehouse form of a
+database with at least two warehouses or with *Multi-Step Routes*
+enabled.
+
+1. Activate the developer mode.
+2. Go to *Inventory > Configuration > Warehouses* and open the
+   warehouse.
+3. Open the **Users** tab and, with **Add User**, pick the internal
+   users allowed to validate the transfers of this warehouse. Add the
+   inventory administrators too if they have to validate: the check
+   applies to every user.
+4. Save the warehouse.
+
+|Depozit central warehouse in developer mode: the highlighted Users tab
+lists Administrator and Ana Ionescu, with the Add User button|
+
+A warehouse with an empty **Users** list is not restricted.
+
+Validating Transfers
+--------------------
+
+The warehouse of a transfer is the warehouse of its operation type. When
+a user who is not in the list clicks **Validate**, the validation is
+refused with an **Access Error** and the transfer stays unchanged.
+
+|Delivery of Depozit central opened by Mihai Pop, who is not in the
+list: the Access Error dialog says the user has no access to the Depozit
+central warehouse|
+
+A user from the list validates the transfer as usual.
+
+|The same kind of delivery validated by Ana Ionescu, who is in the list:
+the highlighted status bar shows Done|
+
+Only the validation is restricted: the other users can still see,
+create, edit, confirm and cancel the transfers of the warehouse. Stock
+moves done without the **Validate** button of a transfer (Point of Sale
+sessions, manufacturing orders, scrap, inventory adjustments) are not
+checked.
+
+.. |Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/01_depozit_tab_utilizatori.png
+.. |Delivery of Depozit central opened by Mihai Pop, who is not in the list: the Access Error dialog says the user has no access to the Depozit central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/02_validare_refuzata.png
+.. |The same kind of delivery validated by Ana Ionescu, who is in the list: the highlighted status bar shows Done| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/03_validare_permisa.png
+
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-04)
+-----------------------
+
+- Description: only the Validate button is restricted; the Users tab
+  needs developer mode.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.2
 ==========
