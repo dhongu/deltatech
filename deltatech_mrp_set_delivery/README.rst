@@ -16,16 +16,19 @@ Block Incomplete Kit Deliveries
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_mrp_set_delivery
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_mrp_set_delivery/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_mrp_set_delivery
     :alt: 5 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
-Never ship half a kit: when a product sold as a kit (a Bill of Materials
-of type **Kit**) is marked as restricted, the delivery cannot be
-validated unless its components are present in the same transfer in the
-proportions of the Bill of Materials.
+Never ship a kit with a component missing: when a product sold as a kit
+(a Bill of Materials of type **Kit**) is marked as restricted, the
+delivery cannot be validated unless its components are present in the
+same transfer in the proportions of the Bill of Materials.
 
 - **Enabled per Bill of Materials**: the **Restrict Incomplete
   Delivery** option appears on Bills of Materials of type Kit; kits
@@ -40,8 +43,9 @@ proportions of the Bill of Materials.
 - **Partial deliveries allowed**: a transfer may deliver fewer sets than
   ordered (for example 1 of 2), as long as the components stay in
   proportion.
-- **Sales deliveries only**: the check applies to transfer lines
-  generated from a sales order line; other transfers are not affected.
+- **Sales transfers only**: the check applies to transfer lines linked
+  to a sales order line, that is deliveries and customer returns of the
+  kit; other transfers are not affected.
 - **Clear blocking message**: when several transfers are validated
   together, the errors of all of them are shown in one message and none
   is validated.
@@ -55,28 +59,67 @@ Usage
 =====
 
 1. Go to **Manufacturing > Products > Bills of Materials** and open the
-   Bill of Materials of the product sold as a set.
+   Bill of Materials of the product sold as a set. Set **BoM Type** to
+   **Kit** and tick **Restrict Incomplete Delivery** (the option is
+   shown only for kits). Save.
 
-2. Set **BoM Type** to **Kit** and tick **Restrict Incomplete Delivery**
-   (the option is shown only for kits). Save.
+|Kit Bill of Materials with BoM Type set to Kit and Restrict Incomplete
+Delivery ticked; the components are one table and four chairs|
 
-3. Create and confirm a sales order for the kit product. The delivery
-   order contains one line for each component.
+2. Create and confirm a sales order for the kit product. The
+   **Delivery** button opens the delivery order generated for it.
 
-4. On the delivery order, set the quantities of the components and click
-   **Validate**:
+|Confirmed sales order for 2 garden sets, with the Delivery button
+highlighted|
 
-   - if every component is present and the quantities follow the Bill of
-     Materials ratio, the delivery is validated as usual;
-   - if a component is missing, or its quantity breaks the ratio, Odoo
-     shows a "Set delivery restriction" message and the delivery stays
-     open.
+3. The delivery order contains one line for each component, not the kit
+   itself. Set the **Quantity** you actually prepared on each line and
+   click **Validate**. In the example, only 6 chairs were found for 2
+   sets (8 needed).
 
-5. Correct the quantities (or deliver fewer complete sets) and validate
-   again.
+|Delivery order with 2 tables and only 6 of 8 chairs prepared; the
+Quantity column and the Validate button are highlighted|
+
+4. The first component of the kit gives the number of sets delivered;
+   every other component must follow the Bill of Materials ratio. If a
+   component is missing, or its quantity breaks the ratio, Odoo shows a
+   "Set delivery restriction" message and the delivery stays **Ready**.
+   Click **Close**.
+
+|Invalid Operation dialog: Set delivery restriction, quantity mismatch
+for the chairs in the delivery for the garden set|
+
+5. Deliver fewer sets, but complete ones (here 1 table and 4 chairs),
+   and click **Validate** again. The check passes and Odoo asks whether
+   to create a backorder: click **Create Backorder** to keep the second
+   set for later.
+
+|Create Backorder? dialog after validating one complete set, with the
+Create Backorder button highlighted|
+
+6. The delivery is **Done** with one complete set; the backorder holds
+   the rest and is checked the same way when it is validated.
+
+|Done delivery with 1 table and 4 chairs, one complete garden set|
+
+When several deliveries are validated together, the errors of all of
+them are shown in one message and none of them is validated.
+
+.. |Kit Bill of Materials with BoM Type set to Kit and Restrict Incomplete Delivery ticked; the components are one table and four chairs| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/01_lista_materiale_kit.png
+.. |Confirmed sales order for 2 garden sets, with the Delivery button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/02_comanda_vanzare_set.png
+.. |Delivery order with 2 tables and only 6 of 8 chairs prepared; the Quantity column and the Validate button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/03_livrare_componente.png
+.. |Invalid Operation dialog: Set delivery restriction, quantity mismatch for the chairs in the delivery for the garden set| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/04_validare_refuzata.png
+.. |Create Backorder? dialog after validating one complete set, with the Create Backorder button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/05_set_complet_restanta.png
+.. |Done delivery with 1 table and 4 chairs, one complete garden set| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/06_livrare_efectuata.png
 
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-04)
+-----------------------
+
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.1 (2026-10-22)
 -----------------------

@@ -16,29 +16,104 @@ Purchase Price History
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_purchase_price_history
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_price_history/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_price_history
     :alt: 1 automated test · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features:
 
-- Minimum, maximum and average purchase prices from tha last 12 months
-  are displayed in the Purchase tab of the product template
-- The values are stored and computed by cron job (planned action)
-- The values are computed from suppliers bills, and are always in the
-  company's currency
-- not recommended for multi-company environments (due to multiple
-  company currencies)
+- Minimum, maximum and average purchase prices from the last 12 months
+  are displayed in the Purchase tab of the product form.
+- The values are stored and computed daily by a scheduled action, which
+  can also be run manually.
+- The values are computed from the product lines of posted vendor bills,
+  by accounting date: the line amount without taxes, after discount,
+  divided by the quantity. Vendor credit notes are not taken into
+  account.
+- The values are per product, not per variant: all the variants of a
+  product are computed together.
+- The values are always in the company's currency.
+- The average is the simple average of the bill lines, not weighted by
+  the quantity.
+- Not recommended for multi-company environments: the bills of all
+  companies are computed together.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Post the vendor bills as usual (**Invoicing → Vendors → Bills**).
+   Only posted vendor bills with an accounting date in the last 12
+   months are used; drafts, cancelled bills and vendor credit notes are
+   ignored.
+
+   |Vendor bills list with four posted bills, one of them older than 12
+   months|
+
+2. For each product line, the price is the line amount in the company
+   currency (after discount, without taxes) divided by the quantity.
+
+   |Posted vendor bill with the Quantity and Price of the product line
+   highlighted|
+
+3. The scheduled action **Get purchase price history** recomputes the
+   values every day for all products. To update them right away,
+   activate the developer mode, go to **Settings → Technical →
+   Automation → Scheduled Actions**, open the action and click **Run
+   Manually**.
+
+   |Scheduled action Get purchase price history with the Run Manually
+   button highlighted|
+
+4. Open the product (**Purchase → Products → Products**), tab
+   **Purchase**: **Minimum purchase price**, **Maximum purchase price**
+   and **Average purchase price** are shown under the vendor bills
+   settings. In the example, the bills of the last 12 months have the
+   prices 28, 30 and 32: minimum 28, maximum 32, average 30. The bill of
+   14 months ago, at 22, is not used.
+
+   |Product form, Purchase tab, with the minimum, maximum and average
+   purchase prices highlighted|
+
+Limits:
+
+- The average is the simple average of the bill lines, not weighted by
+  the quantity.
+- The price is per unit of measure of the bill line: if a product is
+  billed in different units (unit and box), the values mix them.
+- The values are per product, not per variant: all the variants of a
+  product are computed together.
+- A product without vendor bills in the last 12 months keeps the last
+  computed values.
+- The Purchase tab of the product is shown only to the users of the
+  Purchase app.
+- Not recommended for multi-company databases: the bills of all
+  companies are computed together.
+
+.. |Vendor bills list with four posted bills, one of them older than 12 months| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/01_facturi_furnizor.png
+.. |Posted vendor bill with the Quantity and Price of the product line highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/02_factura_furnizor.png
+.. |Scheduled action Get purchase price history with the Run Manually button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/03_actiune_programata.png
+.. |Product form, Purchase tab, with the minimum, maximum and average purchase prices highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/04_produs_preturi_achizitie.png
+
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-04)
+-----------------------
+
+- Description rewritten after the code: simple average, vendor credit
+  notes excluded, values per product.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.1 (2026-10-23)
 -----------------------
