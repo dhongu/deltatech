@@ -8,7 +8,7 @@ the same way.
 
 The report opens right away in a new browser tab, in the browser's PDF viewer, ready to read, print or
 save. Nothing is added to the downloads folder. Allow pop-ups for the Odoo address in the browser: if the
-new tab is blocked, no error is shown.
+new tab is blocked, the report falls back to the standard download.
 
 ![Invoice INV/2026/00001 as it opens in the new tab, with the company header, the customer, the invoice line and the total](static/description/en/02_raport_tab_nou.png)
 
