@@ -1,3 +1,12 @@
+## 19.0.2.10.12 (2026-12-02)
+
+- *Confirm Inventory* keeps the lot, owner and package of each quant on the generated inventory
+  lines, so a product with several lots in the same location is confirmed instead of failing with
+  the duplicate-line error (Refs #3673).
+- Saving the Rack/Row/Shelf/Case position without the `warehouse` context no longer silently
+  loses it: the warehouse is taken from the `location` in the context (also a sublocation), then
+  from the current company warehouse, otherwise a clear error is raised (Refs #3581).
+
 ## 19.0.2.10.11 (2026-11-18)
 
 - New setting *Kanban stock by warehouse sequence* (*Inventory > Configuration > Settings*,

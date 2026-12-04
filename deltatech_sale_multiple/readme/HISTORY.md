@@ -1,3 +1,16 @@
+## 19.0.1.1.7 (2026-12-03)
+
+- [DOC] Consultant sheet: values given at creation of a product with several variants do not reach the variants (they are set on each variant afterwards), matching the code (#3950).
+
+## 19.0.1.1.6 (2026-12-03)
+
+- Consultant sheet (`readme/FISA_CONSULTANT.md`), screenshots and demo GIF added; `readme/USAGE.md` written.
+  Documentation only: no functional change.
+
+## 19.0.1.1.5 (2026-12-03)
+
+- [FIX] *Qty Multiple* and *Qty Minim* filled when the product is first created were lost (back to 1 and 0); they now reach the variant (#3950).
+
 ## 19.0.1.1.4 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in

@@ -4,7 +4,7 @@
 {
     "name": "Sale Return Cause",
     "summary": "Record and analyze the reasons for sale returns",
-    "version": "19.0.0.0.12",
+    "version": "19.0.0.0.13",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Sales",
@@ -23,4 +23,5 @@
     "installable": True,
     "development_status": "Production/Stable",
     "maintainers": ["VoicuStefan2001", "dhongu"],
+    "consultant_sheet": "full",
 }

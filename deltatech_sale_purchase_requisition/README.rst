@@ -1,6 +1,6 @@
-=================================================
-Sale → Purchase RFQ (Alternative Purchase Orders)
-=================================================
+===================
+Sale → Purchase RFQ
+===================
 
 ..
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -16,11 +16,14 @@ Sale → Purchase RFQ (Alternative Purchase Orders)
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_purchase_requisition
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_purchase_requisition/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_purchase_requisition
     :alt: 4 automated tests · 92% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Starts requests for quotation to vendors straight from a sales
 quotation, so the buyer can price the products before the quotation goes
@@ -43,8 +46,10 @@ vendors, so the same quotation can be priced by several vendors.
 from. An *RFQs* smart button on the quotation shows how many there are
 and opens them, or opens the RFQ directly when there is only one.
 
-**Access.** The button is shown to users with purchase rights
-(*Purchase*: *User* or *Administrator*).
+**Access.** The *Create RFQ* and *RFQs* buttons are shown only to users
+with purchase rights (*Purchase*: *User* or *Administrator*).
+Salespeople without purchase rights open the quotation normally, without
+them.
 
 No purchase agreement is created and the *Purchase Agreements* module is
 not needed.
@@ -54,8 +59,75 @@ not needed.
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open a quotation in *Sales > Orders > Quotations*. While it is in the
+   *Quotation* or *Quotation Sent* state, the header shows the *Create
+   RFQ* button. Once at least one RFQ is linked to the quotation, the
+   *RFQs* smart button shows how many there are.
+
+   |Quotation of the customer Agro Prod SRL with the Echipamente and
+   Servicii sections, with the Create RFQ button and the RFQs smart
+   button showing 2 highlighted|
+
+2. Click *Create RFQ*. A new request for quotation opens, not saved yet,
+   with the quotation lines whose product has *Purchase* ticked and a
+   quantity above zero, with their description, unit of measure and
+   quantity, and the quotation number as source. Sections, notes and
+   products that cannot be purchased are skipped. Pick the *Vendor*: the
+   unit price is then computed by the standard purchase rules (the
+   product's vendor prices, if any). Check the prices and save. Click
+   *Create RFQ* again to ask another vendor.
+
+   |New request for quotation started from the quotation, with the empty
+   Vendor field highlighted and the two purchasable lines at a unit
+   price of 0.00|
+
+3. Click the *RFQs* smart button on the quotation. With one RFQ it opens
+   directly; with several, the list shows them, each with the quotation
+   number in the *Source* column. Open the chosen RFQ and go on with the
+   standard purchase flow (*Send RFQ*, *Confirm Order*).
+
+   |Purchase Orders list with two RFQs for the vendors Volt Trade SRL
+   and Solar Distribution SRL, both with the quotation number as Source|
+
+4. If no line of the quotation can be purchased, a message explains it
+   and no RFQ is opened.
+
+   |Invalid Operation message on a quotation with only a service line:
+   no eligible line for purchase|
+
+5. Salespeople without purchase rights open the quotation normally,
+   without the *Create RFQ* and *RFQs* buttons.
+
+   |The same quotation opened by a salesperson without purchase rights:
+   no Create RFQ button and no RFQs smart button|
+
+.. |Quotation of the customer Agro Prod SRL with the Echipamente and Servicii sections, with the Create RFQ button and the RFQs smart button showing 2 highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_purchase_requisition/static/description/en/01_oferta_buton_creeaza_cdo.png
+.. |New request for quotation started from the quotation, with the empty Vendor field highlighted and the two purchasable lines at a unit price of 0.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_purchase_requisition/static/description/en/02_cerere_oferta_precompletata.png
+.. |Purchase Orders list with two RFQs for the vendors Volt Trade SRL and Solar Distribution SRL, both with the quotation number as Source| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_purchase_requisition/static/description/en/03_lista_cdo_legate.png
+.. |Invalid Operation message on a quotation with only a service line: no eligible line for purchase| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_purchase_requisition/static/description/en/04_blocaj_fara_linii_eligibile.png
+.. |The same quotation opened by a salesperson without purchase rights: no Create RFQ button and no RFQs smart button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_purchase_requisition/static/description/en/05_oferta_fara_drepturi_achizitii.png
+
 Changelog
 =========
+
+19.0.1.1.4 (2026-12-03)
+-----------------------
+
+- The RFQ fields and the *RFQs* smart button are restricted to purchase
+  users, so salesmen without purchase rights can open the sale order
+  form without an access error (#3518).
+- Consultant sheet (readme/FISA_CONSULTANT.md) and usage guide
+  (readme/USAGE.md), with screenshots in Romanian and English generated
+  by tests/test_screenshots.py.
+- Module name without "(Alternative Purchase Orders)": the RFQs are
+  independent purchase orders linked to the quotation, not Odoo
+  alternative purchase orders.
+- Romanian translation: "ofertă" instead of "cotație", and the
+  no-eligible-line message names the *Achiziții* checkbox instead of the
+  technical field.
 
 19.0.1.1.3 (2026-11-03)
 -----------------------

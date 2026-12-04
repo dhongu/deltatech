@@ -71,7 +71,8 @@ System parameters (**Settings → Technical → System Parameters**), all option
 | `deltatech_tc.claim_timeout_minutes` | 15 | A claimed job without result after this long counts as lost. `0` turns recovery off |
 | `deltatech_tc.max_attempts` | 3 | Offers of a retry-safe job before it fails |
 | `deltatech_tc.done_ttl_days` | 30 | Finished jobs older than this are deleted by the daily cleanup (`0` = keep) |
-| `deltatech_tc.error_ttl_days` | 90 | Same for jobs in error |
+| `deltatech_tc.error_ttl_days` | 7 | Same for jobs in error (90 before 19.0.1.3.0) |
+| `deltatech_tc.group_errors` | 1 | A repeated error (same station, job type, callback and error text) keeps only its latest job, with **Repeats** and **First error**. `0` keeps every job |
 | `deltatech_tc.pending_ttl_hours` | 0 | Pending jobs no station picked up expire after this long. `0` = never |
 
 Keep the claim timeout above the longest job you run (a DUKIntegrator validation, a slow

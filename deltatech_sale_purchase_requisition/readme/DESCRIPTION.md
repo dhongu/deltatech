@@ -15,6 +15,8 @@ button can be used again for other vendors, so the same quotation can be priced 
 the quotation shows how many there are and opens them, or opens the RFQ directly when there is only
 one.
 
-**Access.** The button is shown to users with purchase rights (*Purchase*: *User* or *Administrator*).
+**Access.** The *Create RFQ* and *RFQs* buttons are shown only to users with purchase rights (*Purchase*:
+*User* or *Administrator*). Salespeople without purchase rights open the quotation normally, without
+them.
 
 No purchase agreement is created and the *Purchase Agreements* module is not needed.

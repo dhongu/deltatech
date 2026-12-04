@@ -1,3 +1,9 @@
+## 19.0.1.0.6 (2026-12-02)
+
+- The totals of a map sheet (distance, norm consumption, liters, amount) are recomputed when an existing route or fuel log is edited, not only when lines are added or removed (#3680).
+- `fleet.reservoir.level.get_level` and `get_level_to` check read access to the vehicle before running SQL, so a user cannot read the fuel level of a vehicle from a company they cannot access (#3681).
+- The cost report gives every row its own id (`row_number()` over the combined result), so a vehicle with several months and cost types no longer shares one id (#3682).
+
 ## 19.0.1.0.5 (2026-11-01)
 
 - The cost per km report includes the costs changed in the same transaction:

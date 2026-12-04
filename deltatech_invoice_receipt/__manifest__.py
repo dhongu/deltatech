@@ -6,7 +6,7 @@
 {
     "name": "Invoice Receipt",
     "summary": "Create the purchase order and the receipt from the vendor bill",
-    "version": "19.0.2.0.5",
+    "version": "19.0.2.0.7",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",

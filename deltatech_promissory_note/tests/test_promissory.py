@@ -3,7 +3,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo.exceptions import UserError
+from odoo.exceptions import ValidationError
 from odoo.tests import Form, new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
@@ -75,5 +75,82 @@ class TestPromissoryNote(TransactionCase):
         self.assertNotIn(not_notified.partner_id, notification.partner_ids)
 
     def test_amount_must_be_positive(self):
-        with self.assertRaises(UserError):
+        with self.assertRaises(ValidationError):
             self._new_note("customer", self.partner_a).amount = 0
+
+    def test_action_cashed_on_several_notes(self):
+        """Cashing several notes at once works and notifies for each last note."""
+        notified = new_test_user(
+            self.env, login="test_bo_multi", groups="base.group_user,deltatech_promissory_note.bo_notifications"
+        )
+        notes = self._new_note("customer", self.partner_a) | self._new_note("vendor", self.partner_b)
+        notes.action_cashed()
+        self.assertEqual(notes.mapped("state"), ["cashed", "cashed"])
+        for note in notes:
+            messages = note.message_ids.filtered(lambda message: "BO - the last" in (message.subject or ""))
+            self.assertEqual(messages.partner_ids, notified.partner_id)
+
+    def test_cashed_fills_amount_and_date_and_posts_once(self):
+        """Set cashed fills the cashed data and posts a single notification, even with several recipients."""
+        users = [
+            new_test_user(
+                self.env, login=f"test_bo_n{i}", groups="base.group_user,deltatech_promissory_note.bo_notifications"
+            )
+            for i in range(2)
+        ]
+        note = self._new_note("customer", self.partner_a)
+        note.action_cashed()
+        self.assertEqual(note.cashed_amount, 1000)
+        self.assertTrue(note.cashed_date)
+        notification = note.message_ids.filtered(lambda message: "BO - the last" in (message.subject or ""))
+        self.assertEqual(len(notification), 1)
+        for user in users:
+            self.assertIn(user.partner_id, notification.partner_ids)
+        self.assertNotIn("1000.0", notification.body)
+
+    def test_cashed_keeps_given_cashed_amount(self):
+        note = self._new_note("customer", self.partner_a)
+        note.cashed_amount = 900
+        note.action_cashed()
+        self.assertEqual(note.cashed_amount, 900)
+
+    def test_cancelled_back_to_not_cashed(self):
+        note = self._new_note("customer", self.partner_a)
+        note.action_cancel()
+        note.action_not_cashed()
+        self.assertEqual(note.state, "not_cashed")
+        self.assertFalse(note.cashed_date)
+
+    def test_onchange_beneficiary_fills_bank(self):
+        """Choosing the beneficiary fills its bank data; clearing it clears them."""
+        partner_bank = self.env["res.partner.bank"].create(
+            {"partner_id": self.partner_b.id, "acc_number": "RO49AAAA1B31007593840000", "bank_id": self.bank.id}
+        )
+        form = Form(self.env["promissory.note"])
+        form.type = "customer"
+        form.beneficiary_id = self.partner_b
+        self.assertEqual(form.acc_beneficiary, partner_bank.acc_number)
+        self.assertEqual(form.bank_beneficiary_id, self.bank)
+        form.beneficiary_id = self.partner_a
+        self.assertFalse(form.acc_beneficiary)
+        self.assertFalse(form.bank_beneficiary_id)
+
+    def test_search_view_has_not_cashed_filter(self):
+        """The action default filter exists in the search view."""
+        view = self.env["promissory.note"].get_views([(False, "search")])["views"]["search"]
+        self.assertIn('name="not_cashed"', view["arch"])
+        self.assertIn(
+            "search_default_not_cashed", self.env.ref("deltatech_promissory_note.action_promissory_note").context
+        )
+
+    def test_reports_are_not_empty(self):
+        notes = self._new_note("customer", self.partner_a) | self._new_note("vendor", self.partner_b)
+        for xmlid in ("action_report_promissory_note", "action_report_promissory_note_content"):
+            report = self.env.ref(f"deltatech_promissory_note.{xmlid}")
+            html = report._render_qweb_html(report.report_name, notes.ids)[0].decode()
+            self.assertIn("TestA", html)
+            self.assertIn("TestB", html)
+            self.assertIn("1,000.00", html)
+
+    def test_company_default(self):
+        self.assertEqual(self._new_note("customer", self.partner_a).company_id, self.env.company)

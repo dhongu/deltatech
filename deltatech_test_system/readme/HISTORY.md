@@ -1,3 +1,8 @@
+# 19.0.0.0.13 (2026-12-03)
+
+- Neutralizing the database now needs the *Confirm Neutralization* checkbox; without it the settings are not saved and the neutralization scripts are not run.
+- The *Uninstall* link of the module kanban card is shown only for installed modules, as on the form (#4090).
+
 # 19.0.0.0.12 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.

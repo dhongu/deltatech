@@ -6,7 +6,8 @@
 # pylint: disable=prefer-env-translation
 # Clasă/funcție fără acces la `env` (client API, helper la nivel de modul): `_()` ia limba din
 # cererea HTTP curentă. Trecerea la `env._` ar cere transmiterea lui `env` în constructor.
-from odoo import _, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 
 def get_location_type(model):
@@ -159,6 +160,12 @@ class WarehouseLocationRack(models.Model):
     section_id = fields.Many2one("warehouse.location.section", string="Section")
     full_name = fields.Char(compute="_compute_full_name")
     barcode = fields.Char()
+
+    @api.constrains("barcode")
+    def _check_barcode_unique(self):
+        for rec in self:
+            if rec.barcode and self.search_count([("barcode", "=", rec.barcode), ("id", "!=", rec.id)], limit=1):
+                raise ValidationError(self.env._("The rack barcode %(barcode)s is already used", barcode=rec.barcode))
 
     def _compute_full_name(self):
         for rec in self:

@@ -85,3 +85,39 @@ class TestKitPrice(TransactionCase):
         # Expected price in EUR = 50.0 * 0.5 = 25.0
 
         self.assertAlmostEqual(sale_order_line.purchase_price, 25.0)
+
+    def test_kit_fallback_ignores_other_variant_bom(self):
+        """KITPRICE-001: fallback-ul pe template nu alege BoM-ul altei variante."""
+        color = self.env["product.attribute"].create(
+            {
+                "name": "Size",
+                "value_ids": [(0, 0, {"name": "S"}), (0, 0, {"name": "L"})],
+            }
+        )
+        tmpl = self.env["product.template"].create(
+            {
+                "name": "Variant Kit",
+                "type": "consu",
+                "attribute_line_ids": [(0, 0, {"attribute_id": color.id, "value_ids": [(6, 0, color.value_ids.ids)]})],
+            }
+        )
+        var_s, var_l = tmpl.product_variant_ids
+        self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": tmpl.id,
+                "product_id": var_l.id,
+                "type": "phantom",
+                "bom_line_ids": [(0, 0, {"product_id": self.component_a.id, "product_qty": 1})],
+            }
+        )
+        order = self.env["sale.order"].create({"partner_id": self.partner.id})
+        line = self.env["sale.order.line"].create({"order_id": order.id, "product_id": var_s.id, "product_uom_qty": 1})
+        self.assertFalse(line.get_available_phantom_bom_id())
+        generic = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": tmpl.id,
+                "type": "phantom",
+                "bom_line_ids": [(0, 0, {"product_id": self.component_b.id, "product_qty": 1})],
+            }
+        )
+        self.assertEqual(line.get_available_phantom_bom_id(), generic)

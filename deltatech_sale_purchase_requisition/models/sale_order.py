@@ -9,8 +9,18 @@ from odoo.exceptions import UserError
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
-    rfq_ids = fields.One2many("purchase.order", "quote_id", string="RFQ", readonly=True)
-    rfq_count = fields.Integer(string="RFQ Count", compute="_compute_rfq_count")
+    rfq_ids = fields.One2many(
+        "purchase.order",
+        "quote_id",
+        string="RFQ",
+        readonly=True,
+        groups="purchase.group_purchase_user",
+    )
+    rfq_count = fields.Integer(
+        string="RFQ Count",
+        compute="_compute_rfq_count",
+        groups="purchase.group_purchase_user",
+    )
 
     def _compute_rfq_count(self):
         for order in self:

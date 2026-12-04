@@ -22,9 +22,9 @@ Purchase Add Extra Line
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_add_extra_line/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_add_extra_line
-    :alt: 14 automated tests · 92% code coverage
+    :alt: 17 automated tests · 95% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -59,7 +59,20 @@ Key Features
      main line. To go back to the computed price, delete the extra line
      — it is regenerated automatically.
 
-3. **Procurement Efficiency**:
+3. **Quantity in the Unit of the Product**:
+
+   - The quantity of the extra line is the quantity of the main line
+     converted into the unit of measure of its product (20 boxes of 12
+     give 240 extra units), multiplied by the configured multiplier.
+
+4. **Received and Billed with the Main Line**:
+
+   - A service extra line (a deposit, a fee, a stamp) has no receipt of
+     its own: it is received and billed together with its main line,
+     whatever its own control policy. A partial receipt bills only the
+     extra quantity of the received products.
+
+5. **Procurement Efficiency**:
 
    - Reduces manual entry errors and ensures that all mandatory
      supplementary costs or items are included in every relevant
@@ -195,6 +208,24 @@ this point the extra line is no longer synchronized.
 
 Changelog
 =========
+
+19.0.1.7.0 (2026-11-28)
+-----------------------
+
+- [IMP] a service extra line (deposit, fee, stamp) is received and
+  billed together with its main line: its received quantity follows the
+  received quantity of the main line (new method *Main Line*), and its
+  quantity to bill follows what the main line has billed and has still
+  to bill, whatever the control policy of the extra product. An extra
+  line with goods keeps its own receipts. The lines created before the
+  update keep their previous behavior.
+- [IMP] the quantity of the extra line is computed in the unit of
+  measure of the main product: 20 boxes of 12 give 240 extra units. A
+  price in percent of the main line is computed per unit of the product
+  as well, so its total does not change. A change of the unit of measure
+  of the main line updates the extra line.
+- New technical field ``extra_main_line_id``: the main line of an extra
+  line.
 
 19.0.1.6.0 (2026-11-01)
 -----------------------

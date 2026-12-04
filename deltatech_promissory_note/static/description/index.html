@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
+  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -56,8 +58,8 @@
 accounts and banks, the amount and currency, the due date, the agreement and, optionally, the
 invoice it belongs to. The type of the note fills in the company on the right side: the company is
 the beneficiary of a customer note and the issuer of a vendor note.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>the notes are listed by due date, with totals for the amount and the cashed amount;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>the state changes with a button: <em>Not Cashed</em> &#8594; <em>Cashed</em>, or <em>Cancelled</em>; the state history is
-  kept in the chatter;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>when the last note of an agreement is cashed, the users of the <em>Primeste atentionari BO</em> group
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>the notes are listed by due date, with totals for the amount and the cashed amount;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>the state changes with a button: <em>Not Cashed</em> &#8594; <em>Cashed</em>, or <em>Cancelled</em>; the state history is
+  kept in the chatter;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>when the last note of an agreement is cashed, the users of the <em>Primeste atentionari BO</em> group
   are notified in the chatter.</div></div></li></ul>
 <p>The module keeps the register only: it does not create journal entries and does not reconcile the
 linked invoice.</p>
@@ -67,7 +69,10 @@ linked invoice.</p>
 <ol>
 <li>Open <em>Invoicing &gt; Accounting &gt; Promissory Notes</em> (with Odoo Enterprise: <em>Accounting &gt; Accounting &gt;
    Promissory Notes</em>). The notes are listed by <strong>Due Date</strong>, with their <strong>Status</strong> and the totals of
-   <strong>Amount</strong> and <strong>Cashed Amount</strong>.</li>
+   <strong>Amount</strong> and <strong>Cashed Amount</strong>. The menu opens the list with the <strong>Not Cashed</strong> filter on;
+   remove it, or pick <strong>Cashed</strong> / <strong>Cancelled</strong>, to see the other notes. Further filters
+   (<strong>Customer</strong>, <strong>Vendor</strong>) and groupings (Status, Type, Issuer, Beneficiary, Due Date) are
+   available.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -111,9 +116,13 @@ linked invoice.</p>
   </div>
 </div>
 <ol start="4">
-<li>When the note is cashed, fill in <strong>Cashed Amount</strong> and <strong>Cashed Date</strong> and press <strong>Set Cashed</strong>.
-   If <strong>Last note</strong> is ticked, the users of the <em>Primeste atentionari BO</em> group receive a message in
-   the chatter. <strong>Set Not Cashed</strong> reverts a cashed note; <strong>Cancel</strong> cancels a note that is not cashed.</li>
+<li>When the note is cashed, press <strong>Set Cashed</strong>. <strong>Cashed Amount</strong> and <strong>Cashed Date</strong> are filled in
+   with the note amount and today's date when empty; values you entered are kept. If <strong>Last note</strong>
+   is ticked, a single message is posted in the chatter for all the users of the <em>Receives BO
+   notifications</em> group, with the due date and the amount formatted in the user's language and
+   currency. <strong>Set Not Cashed</strong> reverts a cashed or cancelled note and clears the cashed amount and
+   date; <strong>Cancel</strong> cancels a note that is not cashed. Once a note is cashed or cancelled, most
+   fields (including <strong>Type</strong> and <strong>Agreement</strong>) are read-only.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -126,11 +135,38 @@ linked invoice.</p>
   </div>
 </div>
 <p>The module does not create journal entries: the accounting of the notes is done separately. The
-two reports in the <strong>Print</strong> menu (<em>Promissory Note Bill</em>, <em>Promissory Note Content</em>) print an
-empty page in this version.</p>
+two reports in the <strong>Print</strong> menu print the data of each selected note (<em>Promissory Note Bill</em>)
+and the list of the selected notes with totals per currency (<em>Promissory Notes Inventory</em>). In a
+multi-company database the notes are visible only to the users with access to their <strong>Company</strong>.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-30)</span></h2>
+<ul>
+<li>The <em>Promissory Note Bill</em> and <em>Promissory Notes Inventory</em> reports no longer print an empty
+  page: the bill shows the data of each selected note, the inventory lists the selected notes
+  with totals per currency.</li>
+<li>Fixed the onchange of the beneficiary: it tested the issuer, so the beneficiary account and
+  bank stayed empty. Clearing the issuer or the beneficiary now also clears the bank.</li>
+<li>The search view has the <em>Not Cashed</em> filter set by default by the menu action, plus <em>Cashed</em>,
+  <em>Cancelled</em>, type filters and grouping.</li>
+<li><em>Set cashed</em> posts a single notification on the note for all the users of the group (it posted
+  one identical message per user); the due date and the amount are formatted with the user's
+  language and currency. It also fills <em>Cashed amount</em> (the note amount) and <em>Cashed date</em>
+  (today) when they are empty.</li>
+<li>A cancelled note can be set back to <em>Not cashed</em> (the cashed amount and date are cleared).
+  <em>Type</em> and <em>Agreement</em> are read-only once the note is no longer <em>Not cashed</em>.</li>
+<li>New field <em>Company</em> (multi-company rule). The group is now named <em>Receives BO notifications</em>
+  (translatable); Romanian translation for the <em>BO Cashed</em> subtype; <em>Cashed amount</em> is no longer
+  labelled "RON" in Romanian, as notes can be in any currency.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-30)</span></h2>
+<ul>
+<li><em>Set cashed</em> works on several notes selected at once: the notification is now built
+  from each note (it used to fail with <em>Expected singleton</em> after the state was already
+  written).</li>
+<li>The check on the amount (greater than 0) raises a validation error instead of a user error.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>Promissory Notes</em> (was <em>Promissory Note</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_promissory_note</code> does not change.</li>
@@ -175,25 +211,26 @@ empty page in this version.</p>
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

@@ -6,7 +6,7 @@
 {
     "name": "Product Lists",
     "summary": "Define reusable product lists based on a domain filter",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.0.5",
     "category": "Sale",
     "author": "Terrabit, Dorin Hongu",
     "license": "LGPL-3",

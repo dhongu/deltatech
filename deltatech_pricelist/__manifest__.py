@@ -6,7 +6,7 @@
 {
     "name": "Pricelist Currency Extension",
     "summary": "Keep product sales prices in a company-wide currency other than the accounting currency",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.4",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Sales",
@@ -20,6 +20,7 @@
         "views/pricelist_view.xml",
         "views/product_view.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "images": ["images/main_screenshot.png"],
     "development_status": "Mature",
     "maintainers": ["dhongu"],

@@ -244,3 +244,26 @@ class TestProductImageDedup(TransactionCase):
         self.assertEqual(len(preview), 2)
         self.assertIn(f"(#{first.id})", preview[0])
         self.assertIn("1 more", preview[1])
+
+    def test_search_by_product_names(self):
+        first = self.create_image("red 1", self.product_a, self.red)
+        self.create_image("red 2", self.product_b, self.red)
+        self.create_image("blue 1", self.product_a, self.blue)
+        self.create_image("blue 2", self.product_a, self.blue)
+        self.env.flush_all()
+        groups = self.env["deltatech.product.image.duplicate"]
+        found = groups.search([("product_names", "ilike", "Dedup Product B")])
+        self.assertEqual(found.mapped("image_checksum"), [first.image_checksum])
+        found = groups.search([("product_names", "ilike", "Dedup Product A")])
+        self.assertEqual(len(found), 2)
+
+    def test_checksum_sync_after_in_place_rewrite(self):
+        image = self.create_image("red", self.product_a, self.red)
+        att = (
+            self.env["ir.attachment"]
+            .sudo()
+            .search([("res_model", "=", "product.image"), ("res_id", "=", image.id), ("res_field", "=", "image_1920")])
+        )
+        att.write({"raw": base64.b64decode(self.blue)})
+        image._dedup_sync_checksum()
+        self.assertEqual(image.image_checksum, att.checksum)

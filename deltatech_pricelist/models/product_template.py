@@ -10,4 +10,10 @@ class ProductTemplate(models.Model):
     def _compute_currency_id(self):
         main_company = self.env["res.company"]._get_main_company()
         for template in self:
-            template.currency_id = template.company_id.sudo().price_currency_id.id or main_company.price_currency_id.id
+            company = template.company_id.sudo()
+            template.currency_id = (
+                company.price_currency_id
+                or company.currency_id
+                or main_company.price_currency_id
+                or main_company.currency_id
+            )

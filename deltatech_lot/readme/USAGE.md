@@ -25,8 +25,9 @@
 
    ![List of lots: 0000001 on WH/Stock/Raft A1, 0000002 on WH/Stock/Raft B2 and VOP-2509-07, spread over two shelves, with an empty Location (1)](static/description/en/05_lista_loturi_locatie.png)
 
-6. The lot form shows the same **Location**. Changing it moves the stock of the lot when it is all in
-   one location.
+6. Stock managers see the standard **Location** field in the **Inventory** group of the lot form
+   (the module adds no field of its own). Changing it moves the stock of the lot when it is all in
+   one location; operators cannot do it from the lot form.
 
    ![Lot 0000001 with Location WH/Stock/Raft A1 (1)](static/description/en/06_fisa_lot_locatie.png)
 
@@ -36,5 +37,6 @@
    ![The list of lots filtered by Location: Raft A1 (1), showing only lot 0000001](static/description/en/07_cautare_loturi_locatie.png)
 
 Lot numbers are generated only on receipts and dropships, only for products tracked by lots (not by
-serial numbers), and always from the general **Serial Numbers** sequence, not from the custom prefix
-set on the product.
+serial numbers), from the lot sequence of the product when it has a custom prefix, otherwise from the general
+**Serial Numbers** sequence. A line that already has a lot, or an operation type that does not
+**Create New**, never consumes a number.

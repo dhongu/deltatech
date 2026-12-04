@@ -1,3 +1,10 @@
+## Public holidays
+
+The working days skip the weekends and the public holidays of the company:
+the time off with no resource, entered for each year (see Configuration).
+
+![Resource Time Off list with the 16 Romanian public holidays of 2026, from New Year to the second day of Christmas, with no resource and no working schedule](static/description/en/01_sarbatori_legale.png)
+
 ## Counting a payment term in working days
 
 1. Go to **Accounting > Configuration > Payment Terms** and open or create a
@@ -14,10 +21,10 @@
 4. Save. The new due dates apply to the invoices and bills created or reset to
    draft from now on; posted invoices keep their due dates.
 
-![Payment term with a line in working days, a line in calendar days and the option to move to the next working day](https://apps.odoocdn.com/apps/assets/19.0/deltatech_payment_term_working_days/working_days_payment_term.png)
+![Payment term with a first line counted in Working Days, a second one in Calendar Days, Move to the Next Working Day ticked and the Preview for April 9, 2026 with the installments due on April 16 and May 11, 2026](static/description/en/02_termen_zile_lucratoare.png)
 
 The **Preview** on the right shows the due dates computed with the company
-calendar for the example date.
+calendar for the example date (today by default; April 9, 2026 in the screenshot).
 
 ## Examples
 
@@ -33,9 +40,15 @@ With a Monday-to-Friday schedule and the 2026 Romanian public holidays:
 An invoice of Thursday 09.04.2026 with the term above: the first installment
 (3 working days) skips Good Friday, Easter and Easter Monday and falls due on
 16.04.2026; the second one (30 calendar days, Saturday 09.05.2026) moves to
-Monday 11.05.2026. The printed invoice lists both due dates.
+Monday 11.05.2026. On the **Journal Items** tab of the invoice, show the
+optional **Due Date** column: each receivable line carries the due date of its
+installment.
 
-![Printed invoice with the installments and their due dates](https://apps.odoocdn.com/apps/assets/19.0/deltatech_payment_term_working_days/working_days_invoice_due_dates.png)
+![Invoice of April 9 on the Journal Items tab: the income on 704000, the VAT on 442700 and the two receivable lines of 605.00 lei, highlighted, due on Apr 16 and May 11](static/description/en/04_factura_scadente.png)
+
+The printed invoice lists both installments with their due dates.
+
+![Printed invoice, in the language of the Romanian customer, with the installments due on 16.04.2026 and 11.05.2026](static/description/en/05_factura_tiparita.png)
 
 ## Legal ceiling
 
@@ -44,4 +57,4 @@ invoice date, a warning is shown on the payment term. The overdue days, and the
 late payment interest, are still counted in calendar days from the day after
 the (moved) due date.
 
-![Warning on a payment term of 45 working days](https://apps.odoocdn.com/apps/assets/19.0/deltatech_payment_term_working_days/working_days_legal_warning.png)
+![Payment term of 45 working days with the yellow warning that a line counted in working days may exceed 60 calendar days after the invoice date](static/description/en/03_avertisment_plafon_legal.png)

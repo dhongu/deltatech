@@ -19,9 +19,9 @@ Custom Invoice Exchange Rate
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_account_edit_currency_rate/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_account_edit_currency_rate/tests
-    :alt: 11 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_account_edit_currency_rate
+    :alt: 11 automated tests · 97% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -60,6 +60,13 @@ Usage
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-11-11)
+-----------------------
+
+- Tests no longer require ``l10n_ro`` (the module only depends on
+  ``account``), so they run in CI instead of being skipped. Coverage of
+  the module goes from about 58% to about 96%.
 
 19.0.1.0.3 (2026-10-22)
 -----------------------

@@ -14,6 +14,8 @@
                 <field name="claimed_at" optional="hide"/>
                 <field name="done_at" optional="show"/>
                 <field name="attempt_count" optional="hide"/>
+                <field name="error_repeat_count" optional="show" invisible="state != 'error'"/>
+                <field name="first_error_at" optional="hide" invisible="state != 'error'"/>
                 <field name="state" widget="badge"/>
             </list>
         </field>
@@ -58,6 +60,12 @@
                             <field name="result" widget="text"/>
                         </page>
                         <page string="Error" invisible="not error">
+                            <group invisible="state != 'error'">
+                                <group>
+                                    <field name="error_repeat_count"/>
+                                    <field name="first_error_at"/>
+                                </group>
+                            </group>
                             <field name="error" widget="text"/>
                         </page>
                     </notebook>
