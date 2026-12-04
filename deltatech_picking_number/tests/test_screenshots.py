@@ -112,7 +112,8 @@ class TestPickingNumberScreenshots(ScreenshotCase or object):
         brush = product("Pensulă 50 mm", "PS-50", 100)
 
         def partner(name, city):
-            return env["res.partner"].create({"name": name, "is_company": True, "city": city, "lang": "ro_RO"})
+            # în 20 `is_company` e calculat (entitate comercială + CUI): nu se mai scrie direct
+            return env["res.partner"].create({"name": name, "city": city, "lang": "ro_RO"})
 
         def delivery(customer, origin, lines):
             picking = env["stock.picking"].create(
