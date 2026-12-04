@@ -75,13 +75,9 @@ class TestPosInvoice(TransactionCase):
             }
         )
 
-        # Pregătim liniile de factură
-        invoice_lines_vals = pos_order._prepare_invoice_lines("out_invoice")
-
-        # Căutăm linia de produs în values (ignorăm eventualele note)
-        product_line = next(
-            l for l in invoice_lines_vals if isinstance(l, tuple) and l[2].get("product_id") == self.product.id
-        )
+        # În 20 liniile de factură (și cele ale închiderii sesiunii) pleacă din base lines
+        base_lines = pos_order.lines._prepare_base_lines_for_taxes_computation()
+        product_line = next(line for line in base_lines if line["product_id"] == self.product)
 
         # Prețul unitar ar trebui să fie adaptat la 1000 (fără TVA)
-        self.assertAlmostEqual(product_line[2]["price_unit"], 1000.0, places=2)
+        self.assertAlmostEqual(product_line["price_unit"], 1000.0, places=2)

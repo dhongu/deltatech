@@ -27,12 +27,15 @@ class TestPosChangeReconcile(TestPoSCommon):
         order_id = self.env["pos.order"].sync_from_ui([order_data])["pos.order"][0]["id"]
         return self.env["pos.order"].browse(order_id)
 
-    def _assert_invoice_paid(self, invoice, payment_moves):
-        self.assertEqual(invoice.payment_state, "paid")
+    def _assert_invoice_paid(self, invoice):
+        # În 20 plățile POS intră direct în factură (nu mai există mișcări de plată separate):
+        # creanța facturii se închide în aceeași notă contabilă.
+        self.assertEqual(invoice.state, "posted")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         self.assertTrue(invoice.currency_id.is_zero(invoice.amount_residual))
-        credit_line = payment_moves.line_ids.filtered(lambda line: line.balance < 0)
-        invoice_line = invoice.line_ids.filtered(lambda line: line.account_id == self.receivable_account)
-        self.assertIn(credit_line, invoice_line.matched_credit_ids.credit_move_id)
+        receivable = invoice.line_ids.filtered(lambda line: line.account_id == self.receivable_account)
+        self.assertTrue(receivable)
+        self.assertTrue(invoice.currency_id.is_zero(sum(receivable.mapped("amount_residual"))))
 
     def test_invoice_paid_with_cash_change(self):
         self.open_new_session()
@@ -42,20 +45,13 @@ class TestPosChangeReconcile(TestPoSCommon):
             [{"amount": -1.5, "is_change": True}, {"amount": 300.0, "is_change": False}],
         )
         invoice = order.account_move
-        payment_moves = order.payment_ids.account_move_id
-        self.assertEqual(len(payment_moves), 1)
-        self.assertEqual(payment_moves.amount_total, 298.5)
-        self._assert_invoice_paid(invoice, payment_moves)
+        self.assertEqual(invoice.amount_total, 298.5)
+        self._assert_invoice_paid(invoice)
 
-        self.pos_session.post_closing_cash_details(self.pos_session.cash_register_balance_end_real)
-        self.pos_session.close_session_from_ui()
+        cash_total = sum(order.payment_ids.filtered(lambda p: p.payment_method_id == self.cash_pm1).mapped("amount"))
+        self.pos_session.close_session_from_ui({self.cash_pm1.id: cash_total})
         self.assertEqual(self.pos_session.state, "closed")
-        self._assert_invoice_paid(invoice, payment_moves)
-        debit_line = payment_moves.line_ids.filtered(lambda line: line.balance > 0)
-        self.assertTrue(debit_line.reconciled)
-        self.assertEqual(
-            debit_line.full_reconcile_id.reconciled_line_ids.move_id - payment_moves, self.pos_session.move_id
-        )
+        self._assert_invoice_paid(invoice)
 
     def test_invoice_paid_without_change(self):
         """Fără rest selecția era deja corectă; rămâne neschimbată."""
@@ -68,4 +64,4 @@ class TestPosChangeReconcile(TestPoSCommon):
         )
         order_id = self.env["pos.order"].sync_from_ui([order_data])["pos.order"][0]["id"]
         order = self.env["pos.order"].browse(order_id)
-        self._assert_invoice_paid(order.account_move, order.payment_ids.account_move_id)
+        self._assert_invoice_paid(order.account_move)
