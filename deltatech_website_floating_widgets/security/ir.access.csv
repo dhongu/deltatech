@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_website_floating_widget,website.floating.widget,website.floating.widget,base.group_user,r,
+access_website_floating_widget_designer,website.floating.widget designer,website.floating.widget,website.group_website_designer,crud,
+access_website_floating_widget_public,website.floating.widget,website.floating.widget,base.group_public,r,
+access_website_floating_widget_portal,website.floating.widget,website.floating.widget,base.group_portal,r,
