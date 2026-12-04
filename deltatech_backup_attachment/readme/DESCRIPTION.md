@@ -7,10 +7,14 @@ to specific records, or stored on a particular field.
 
 - Export attachments filtered by any Odoo domain expression (MIME type, related model, field name, etc.).
 - All matching files are bundled into a single downloadable ZIP archive.
-- The ZIP preserves the internal storage path of each file (`store_fname`), making it
-  suitable for off-system backups or migration scenarios.
-- Only files physically present on disk (`store_fname` set and path exists) are included,
-  avoiding broken references.
+- Works with every attachment storage: files kept in the filestore and files stored in the
+  database (`ir_attachment.location = db`) are both exported.
+- Filestore files keep their internal storage path (`store_fname`) in the ZIP, making it
+  suitable for off-system backups or migration scenarios; database-stored files are placed
+  under `db/<id>_<name>`.
+- The result screen shows how many attachments were exported and how many URL attachments were
+  skipped, and lists the attachments whose content could not be read (for example, a file lost
+  from the filestore), so an incomplete backup never goes unnoticed.
 
 **📝 Example domains:**
 

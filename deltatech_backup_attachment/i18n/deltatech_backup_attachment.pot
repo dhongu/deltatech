@@ -56,6 +56,8 @@ msgid "Export Complete"
 msgstr ""
 
 #. module: deltatech_backup_attachment
+#. odoo-python
+#: code:addons/deltatech_backup_attachment/wizard/export_attachment.py:0
 #: model:ir.actions.act_window,name:deltatech_backup_attachment.action_export_attachment
 #: model:ir.model,name:deltatech_backup_attachment.model_export_attachment
 #: model:ir.ui.menu,name:deltatech_backup_attachment.menu_export_attachment
@@ -106,4 +108,34 @@ msgstr ""
 #. module: deltatech_backup_attachment
 #: model_terms:ir.ui.view,arch_db:deltatech_backup_attachment.view_export_attachment_form
 msgid "or"
+msgstr ""
+
+#. module: deltatech_backup_attachment
+#: model:ir.model.fields,field_description:deltatech_backup_attachment.field_export_attachment__missing_info
+msgid "Attachments without content"
+msgstr ""
+
+#. module: deltatech_backup_attachment
+#: model_terms:ir.ui.view,arch_db:deltatech_backup_attachment.view_export_attachment_form
+msgid "Attachments without readable content (not included in the archive):"
+msgstr ""
+
+#. module: deltatech_backup_attachment
+#: model:ir.model.fields,field_description:deltatech_backup_attachment.field_export_attachment__exported_count
+msgid "Exported attachments"
+msgstr ""
+
+#. module: deltatech_backup_attachment
+#: model_terms:ir.ui.view,arch_db:deltatech_backup_attachment.view_export_attachment_form
+msgid "Exported attachments:"
+msgstr ""
+
+#. module: deltatech_backup_attachment
+#: model:ir.model.fields,field_description:deltatech_backup_attachment.field_export_attachment__skipped_url_count
+msgid "Skipped URL attachments"
+msgstr ""
+
+#. module: deltatech_backup_attachment
+#: model_terms:ir.ui.view,arch_db:deltatech_backup_attachment.view_export_attachment_form
+msgid "URL attachments skipped (no binary content):"
 msgstr ""
