@@ -80,7 +80,8 @@ class TestPhoneValidationScreenshots(ScreenshotCase or object):
             raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         cls.prepare_ro_company()
-        cls.website = cls.env["website"].get_current_website()
+        # în 20.0 get_current_website() nu mai există; site-ul implicit e în base
+        cls.website = cls.env.ref("base.default_website")
         lang_ro = cls.env.ref("base.lang_ro")
         lang_en = cls.env.ref("base.lang_en")
         # magazinul în română, cu engleza ca a doua limbă (capturile EN pentru USAGE.md)

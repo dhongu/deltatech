@@ -14,16 +14,13 @@ Website Phone Validation
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_phone_validation
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_phone_validation
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_phone_validation/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_phone_validation/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_phone_validation
-    :alt: 6 automated tests · 89% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Phone numbers typed on a website checkout come in many formats, and
 wrong ones are found only when someone calls. This module checks the
@@ -94,10 +91,10 @@ prefix, while a local number of another country is refused. The same
 check applies to the address form of the customer portal (*My Account*).
 Contacts created or edited in the backend are not checked.
 
-.. |Checkout New address form for a customer in Romania: the Phone field (1) holds the local number 0722 123 456 and the Confirm button (2) is in the order summary| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_phone_validation/static/description/en/01_adresa_numar_local.png
-.. |The same form after Confirm with 0722 12: the red message The phone number is not valid (1) and the Phone field (2) marked as invalid| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_phone_validation/static/description/en/02_numar_invalid.png
-.. |Address step after saving: the Delivery address list (1), with the new address of Ion Popescu, Cluj-Napoca, selected first| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_phone_validation/static/description/en/03_adresa_salvata.png
-.. |Edit address form: the Phone field (1) shows +40 722 123 456, the number rewritten in the international format| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_phone_validation/static/description/en/04_numar_format_international.png
+.. |Checkout New address form for a customer in Romania: the Phone field (1) holds the local number 0722 123 456 and the Confirm button (2) is in the order summary| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_phone_validation/static/description/en/01_adresa_numar_local.png
+.. |The same form after Confirm with 0722 12: the red message The phone number is not valid (1) and the Phone field (2) marked as invalid| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_phone_validation/static/description/en/02_numar_invalid.png
+.. |Address step after saving: the Delivery address list (1), with the new address of Ion Popescu, Cluj-Napoca, selected first| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_phone_validation/static/description/en/03_adresa_salvata.png
+.. |Edit address form: the Phone field (1) shows +40 722 123 456, the number rewritten in the international format| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_phone_validation/static/description/en/04_numar_format_international.png
 
 Changelog
 =========
@@ -162,6 +159,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_phone_validation>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_phone_validation>`_ project on GitHub.
 
 You are welcome to contribute.
