@@ -1,3 +1,7 @@
+## 20.0.1.0.6 (2026-12-04)
+
+- Migration to Odoo 20: the unit of the stock move is `uom_id` (was `product_uom`).
+
 ## 19.0.1.0.6 (2026-12-03)
 
 - Fix: the location analytic lines are created in the company of the stock move, not in

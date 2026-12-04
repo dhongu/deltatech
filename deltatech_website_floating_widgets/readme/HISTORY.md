@@ -1,3 +1,9 @@
+## 20.0.0.0.5 (2026-12-04)
+
+- Migration to Odoo 20: Font Awesome is gone from the website; the icons are Material Symbols
+  and Odoo UI brand icons (`<i class="oi" data-icon="..."/>`). The icon keys change and a
+  pre-migration script maps the stored Font Awesome values.
+
 ## 19.0.0.0.5 (2026-12-03)
 
 - Add the consultant sheet (`FISA_CONSULTANT.md`) with screenshots, the usage guide, the demo GIF and the

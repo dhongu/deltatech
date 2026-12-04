@@ -1,3 +1,8 @@
+## 20.0.1.2.2 (2026-12-04)
+
+- Migration to Odoo 20: settings read with `get_str`, `_rec_names_search` as tuples, Material
+  Symbols icons on the smart buttons.
+
 ## 19.0.1.2.2 (2026-11-29)
 
 - Moved from `terrabit-solutions/bitshop` to `dhongu/deltatech`, with its git history, so that

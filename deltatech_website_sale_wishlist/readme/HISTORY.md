@@ -1,3 +1,8 @@
+## 20.0.1.0.3 (2026-12-04)
+
+- Migration to Odoo 20: `website_sale_wishlist` is merged into `website_sale`, which the module
+  now depends on.
+
 ## 19.0.1.0.3 (2026-11-26)
 
 - Fix: the quantity on hand of a wishlist item now follows the stock context (warehouse, location, company) and is refreshed when the product or its stock moves change, instead of reusing a value computed for another context (#3505).

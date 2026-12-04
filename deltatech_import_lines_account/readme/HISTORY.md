@@ -1,3 +1,8 @@
+## 20.0.1.0.0 (2026-12-04)
+
+- Migration to Odoo 20: binary fields hold bytes (`file.content`, `BinaryBytes`) and the
+  attachments are written through `raw`.
+
 ## 19.0.1.0.0 (2026-12-01)
 
 - New module: import journal entries, invoices (customer, vendor, credit

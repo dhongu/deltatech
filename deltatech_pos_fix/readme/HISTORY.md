@@ -1,3 +1,10 @@
+## 20.0.1.0.6 (2026-12-04)
+
+- Migration to Odoo 20: the server-side price adaptation hooks into
+  `pos.order.line._prepare_base_lines_for_taxes_computation()` (now on the recordset).
+- Tests follow the Odoo 20 flow: the payments of an invoiced POS order are lines of the invoice
+  itself, and the price adaptation is checked on the base lines.
+
 ## 19.0.1.0.6 (2026-12-01)
 
 - Removed the override of `pos.payment._get_receivable_lines_for_invoice_reconciliation` added in

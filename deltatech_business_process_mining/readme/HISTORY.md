@@ -1,3 +1,8 @@
+## 20.0.1.0.0 (2026-12-04)
+
+- Migration to Odoo 20: multi-company rules as global `ir.access` restrictions, the process
+  explorer on Owl 3, `mail_tracking` added to the dependencies (`mail.tracking.value` lives there).
+
 ## 19.0.1.0.0 (2026-11-30)
 
 - Initial version: event rules on transactions, case extraction (full and hourly incremental),
