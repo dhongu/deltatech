@@ -2,7 +2,6 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
-import base64
 import io
 from datetime import date
 
@@ -11,6 +10,7 @@ import openpyxl
 from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import tagged
+from odoo.tools.binary import BinaryBytes
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -96,8 +96,8 @@ class TestImportLinesAccount(AccountTestInvoicingCommon):
                 book.active.append(row)
             buffer = io.BytesIO()
             book.save(buffer)
-            return base64.b64encode(buffer.getvalue())
-        return base64.b64encode("\n".join(";".join(str(v) for v in row) for row in rows).encode())
+            return BinaryBytes(buffer.getvalue())
+        return BinaryBytes("\n".join(";".join(str(v) for v in row) for row in rows).encode())
 
     def _wizard(self, import_type, rows, file_type="xlsx", **vals):
         values = {
@@ -333,7 +333,7 @@ class TestImportLinesAccount(AccountTestInvoicingCommon):
             wizard = self.env["import.lines.account.wizard"].create({"import_type": import_type})
             action = wizard.action_download_template()
             attachment = self.env["ir.attachment"].browse(int(action["url"].split("/")[3].split("?")[0]))
-            wizard.write({"file": attachment.datas, "file_name": attachment.name})
+            wizard.write({"file": attachment.raw, "file_name": attachment.name})
             wizard.action_load()
             self.assertTrue(all(wizard.column_ids.mapped("target")), import_type)
 

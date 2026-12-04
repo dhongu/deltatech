@@ -6,7 +6,7 @@
     "name": "Import Journal Entries, Invoices and Opening Balances from Excel",
     "summary": "Import journal entries excel, import invoices excel, opening balance import: "
     "XLSX/CSV with column mapping, dry run, VAT grids and lock dates",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",
@@ -17,7 +17,7 @@
     "currency": "EUR",
     "consultant_sheet": "full",
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/import_lines_mapping_view.xml",
         "wizard/import_lines_account_wizard_view.xml",
     ],

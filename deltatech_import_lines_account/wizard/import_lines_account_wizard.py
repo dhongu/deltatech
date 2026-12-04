@@ -2,7 +2,6 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
-import base64
 import io
 import re
 from collections import defaultdict
@@ -312,7 +311,7 @@ class ImportLinesAccountWizard(models.TransientModel):
         attachment = self.env["ir.attachment"].create(
             {
                 "name": f"import_{type_name}_template.xlsx",
-                "datas": base64.b64encode(buffer.getvalue()),
+                "raw": buffer.getvalue(),
                 "res_model": self._name,
                 "res_id": self.id,
                 "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -330,7 +329,7 @@ class ImportLinesAccountWizard(models.TransientModel):
         # sudo: the reader of the framework deletes its base_import record, which no group may delete;
         # it only parses the bytes of this file
         reader = self.env["import.lines.wizard"].sudo()
-        return reader._read_rows(base64.b64decode(self.file), self.file_name, self.separator)
+        return reader._read_rows(self.file.content, self.file_name, self.separator)
 
     def _split_header(self, rows):
         if self.has_header and rows:
@@ -1265,7 +1264,7 @@ class ImportLinesAccountWizard(models.TransientModel):
             [
                 {
                     "name": self.file_name or "import",
-                    "datas": self.file,
+                    "raw": self.file.content,
                     "res_model": "account.move",
                     "res_id": move.id,
                 }

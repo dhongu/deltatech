@@ -13,7 +13,6 @@
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_import_lines_account,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
-import base64
 import io
 import json
 import unittest
@@ -22,6 +21,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import fields
 from odoo.tests import tagged
+from odoo.tools.binary import BinaryBytes
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -94,8 +94,8 @@ class TestImportLinesAccountScreenshots(AccountTestInvoicingCommon, ScreenshotCa
         # cu alte conturi într-o notă, deci se trece pe un tip de bilanț (vezi readme/CONFIGURE.md)
         cls.acc["891000"].account_type = "equity"
 
-        cls.customer = env["res.partner"].create({"name": "Client Exemplu SRL", "ref": "CL-01", "is_company": True})
-        cls.vendor = env["res.partner"].create({"name": "Furnizor Exemplu SRL", "ref": "FZ-01", "is_company": True})
+        cls.customer = env["res.partner"].create({"name": "Client Exemplu SRL", "ref": "CL-01"})
+        cls.vendor = env["res.partner"].create({"name": "Furnizor Exemplu SRL", "ref": "FZ-01"})
         cls.misc = env["account.journal"].search(
             [("type", "=", "general"), ("code", "=", "MISC"), ("company_id", "=", company.id)], limit=1
         )
@@ -118,7 +118,7 @@ class TestImportLinesAccountScreenshots(AccountTestInvoicingCommon, ScreenshotCa
             book.active.append(row)
         buffer = io.BytesIO()
         book.save(buffer)
-        return base64.b64encode(buffer.getvalue())
+        return BinaryBytes(buffer.getvalue())
 
     def _entry_rows(self):
         d = self.doc_date.strftime("%d.%m.%Y")
