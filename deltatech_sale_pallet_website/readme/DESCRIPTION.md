@@ -11,8 +11,9 @@ price plus the price of the pallet product.
 
 **Pallet lines in the cart.** Each time a product is added to the cart or its
 quantity is changed, the pallet lines are recalculated: one line per pallet
-product, with the number of full pallets needed by all the cart lines that
-use that pallet. A quantity below one full pallet adds no pallet. When the
+product, with the full pallets of each cart line that uses that pallet,
+added up. Each line counts only its full pallets, so a quantity below one
+full pallet adds no pallet. When the
 last product that needs a pallet is removed from the cart, its pallet line is
 removed too.
 
