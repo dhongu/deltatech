@@ -5,4 +5,4 @@ Phone numbers typed on a website checkout come in many formats, and wrong ones a
 - **Invalid numbers**: A number that cannot be read for that country is reported as invalid, with the message *The phone number is not valid:* followed by the reason.
 - **Any address type**: The check applies to the phone number of every address submitted this way, whatever its type.
 
-The module depends on *eCommerce* (`website_sale`) and `phone_validation`, and needs the Python library `phonenumbers` on the server. It overrides only the address validation of the website checkout and acts only on the phone field.
+The module depends on *eCommerce* (`website_sale`) and `phone_validation`, and needs the Python library `phonenumbers` on the server. It overrides only the address validation used by the website checkout and by the address form of the customer portal, and acts only on the phone field.
