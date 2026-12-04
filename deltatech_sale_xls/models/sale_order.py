@@ -207,6 +207,7 @@ class SaleOrderLine(models.Model):
         if product_index == -1:
             # without a product column the rows without ID cannot be matched: left to the standard load
             return errors
+        # ``row`` is the position in the file: the list is copied, so ``data.remove`` does not shift it
         for row, record in enumerate(list(data)):
             if explicit_line_id(record):
                 continue

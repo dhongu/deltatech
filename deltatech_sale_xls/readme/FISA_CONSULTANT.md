@@ -145,7 +145,12 @@ o regulă proprie de preț la import, un modul specific clientului poate suprasc
 - [ ] Pe o comandă cu linii, un produs inexistent sau absent de pe comandă apare ca avertisment la import, nu dispare.
 - [ ] Pe o comandă cu același produs pe două linii, un fișier cu două rânduri pentru acel produs și coloana **Descriere** actualizează câte o linie fiecare.
 - [ ] Pe o comandă cu același produs pe două linii, un singur rând fără ID sau descriere dă eroare de import și nu modifică liniile.
+- [ ] Un fișier exportat cu coloana **ID extern** actualizează exact liniile din export, chiar dacă produsul e pe mai multe linii.
+- [ ] Același ID extern pe două rânduri dă eroarea „Line … is on several rows of the file" și nu modifică liniile.
+- [ ] Un rând cu ID-ul unei linii șterse după export sau al unei linii din altă comandă dă eroarea „The ID of this row is not a line of order …".
+- [ ] Un fișier cu mai multe rânduri pentru un produs decât linii are comanda dă eroarea „The file has more rows for product …".
 - [ ] Într-o comandă goală, toate rândurile devin linii noi.
+- [ ] Într-o comandă goală, un fișier cu coloana **Order Reference** completată cu altă comandă încarcă totuși liniile în comanda curentă.
 - [ ] Importul fără butonul **Order lines**, cu numărul comenzii în coloana **Order Reference**, încarcă liniile în comanda corectă.
 
 ## 9. Mesaje de eroare frecvente

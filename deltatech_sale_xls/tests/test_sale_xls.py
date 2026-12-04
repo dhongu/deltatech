@@ -263,6 +263,17 @@ class TestSaleXls(TransactionCase):
         self.assertEqual(errors[0]["rows"], {"from": 1, "to": 1})
         self.assertEqual(order.order_line.product_uom_qty, 1.0)
 
+    def test_load_error_row_after_skipped_rows(self):
+        """Rows dropped before an ambiguous row do not shift the row reported by the error."""
+        order = self._create_order([self.product_a, self.product_a])
+        fields = ["product_id", "product_uom_qty"]
+        data = [["[XLSB] XLS Product B", "3"], ["[NOPE] Unknown", "2"], ["[XLSA] XLS Product A", "7"]]
+        result = self._import(order, fields, data)
+        errors = self._errors(result)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(errors[0]["rows"], {"from": 2, "to": 2})
+        self.assertEqual(errors[0]["record"], 2)
+
     def test_parse_import_data(self):
         """The override only delegates to super; BaseModel has no such method (base_import defines it
         on base_import.import), so calling it on sale.order.line raises AttributeError."""
