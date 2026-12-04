@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 16 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 13 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:92%;background-color:#57B952;"></div>
       </div>
@@ -74,15 +74,15 @@ filters that look up a product, such as the <em>Product</em> filter of the order
 the default <em>Product</em> column picks the product template: typing a value finds the template that
 carries it, and the variant is then chosen in the product configurator.</p>
 <p>Key business benefits:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Fewer wrong lines.</span><div>The operator finds the variant by the words printed on the
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Fewer wrong lines.</span><div>The operator finds the variant by the words printed on the
   goods &#8212; variety, size, grade &#8212; instead of picking from a list where only the position
-  differs.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Same list wherever a variant is picked.</span><div>A variant found by attribute is found the same
+  differs.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Same list wherever a variant is picked.</span><div>A variant found by attribute is found the same
   way on every variant field, so purchasing and the warehouse stop seeing different results for
-  the same query.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Words can be mixed.</span><div>Every word typed has to match somewhere &#8212; the name, the
+  the same query.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Words can be mixed.</span><div>Every word typed has to match somewhere &#8212; the name, the
   reference or one of the values &#8212; so <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">apples gala 80</code> narrows down in one go, without
-  any single field holding all three words.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Noisy attributes can be left out.</span><div>An attribute whose values are too generic to
+  any single field holding all three words.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Noisy attributes can be left out.</span><div>An attribute whose values are too generic to
   search on (a grade named <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">1/5</code>, a colour named <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">2</code>) can be excluded, so it does not
-  flood the results.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">No cost on searches that already worked.</span><div>On the product field of an order line,
+  flood the results.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">No cost on searches that already worked.</span><div>On the product field of an order line,
   standard Odoo answers first and the extra lookup runs only when it left the page unfilled.</div></div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-configure" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -243,7 +243,7 @@ name, the internal reference and the barcode; use its <em>Attribute Values</em> 
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
