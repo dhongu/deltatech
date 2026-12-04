@@ -20,10 +20,10 @@
             <form>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_models" type="object" class="oe_stat_button" icon="fa-car">
+                        <button name="action_view_models" type="object" class="oe_stat_button" icon="directions_car">
                             <field name="model_count" widget="statinfo" string="Models" />
                         </button>
-                        <button name="action_view_products" type="object" class="oe_stat_button" icon="fa-cubes">
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="inventory_2">
                             <field name="product_count" widget="statinfo" string="Parts" />
                         </button>
                     </div>

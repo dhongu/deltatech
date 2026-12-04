@@ -28,7 +28,7 @@ class IrModuleModule(models.Model):
 
     @api.model
     def _vehicle_ro_term(self):
-        return self.env["ir.config_parameter"].sudo().get_param(RO_TERM_PARAM, "utilaj")
+        return self.env["ir.config_parameter"].sudo().get_str(RO_TERM_PARAM, "utilaj")
 
     @api.model
     def _vehicle_ro_term_modules(self, modules=None):

@@ -9,7 +9,7 @@ class VehicleSeries(models.Model):
     _name = "vehicle.series"
     _description = "Vehicle Series"
     _order = "brand_id, sequence, name"
-    _rec_names_search = ["name", "brand_id.name"]
+    _rec_names_search = ("name", "brand_id.name")
 
     name = fields.Char(
         required=True, index="trigram", help="Series or generation, e.g. 6000 - 30, Lexion 400, Golf VIII"

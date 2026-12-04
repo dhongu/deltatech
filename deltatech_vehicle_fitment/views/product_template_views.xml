@@ -10,7 +10,7 @@
                     name="action_view_vehicle_fitments"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-car"
+                    icon="directions_car"
                     invisible="not vehicle_fitment_count"
                 >
                     <field name="vehicle_fitment_count" widget="statinfo" string="Vehicles" />

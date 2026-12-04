@@ -10,7 +10,7 @@ class VehicleModel(models.Model):
     _description = "Vehicle Model"
     _order = "brand_id, series_id, sequence, name"
     _rec_name = "complete_name"
-    _rec_names_search = ["complete_name"]
+    _rec_names_search = ("complete_name",)
 
     name = fields.Char(required=True, help="Model as the customer knows it, e.g. 6230PR, Axial-Flow 7120, 308 III")
     complete_name = fields.Char(compute="_compute_complete_name", store=True, index="trigram")
