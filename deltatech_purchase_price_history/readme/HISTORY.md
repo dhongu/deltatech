@@ -1,3 +1,8 @@
+## 19.0.1.0.2 (2026-12-04)
+
+- Description rewritten after the code: simple average, vendor credit notes excluded, values per product.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.0.1 (2026-10-23)
 
 - New module icon and main image for the Odoo Apps Store (banner).
