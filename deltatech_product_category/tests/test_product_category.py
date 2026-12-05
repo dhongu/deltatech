@@ -71,4 +71,4 @@ class TestProductCategory(TransactionCase):
         settings = self.env["res.config.settings"].create({"company_share_product_category": False})
         settings.set_values()
         self.assertFalse(goods.company_id, "The standard categories must stay without a company")
-        self.assertTrue(self.env.ref("deltatech_product_category.product_category_comp_rule").active)
+        self.assertTrue(self.env.ref("product.product_category_comp_rule").active)

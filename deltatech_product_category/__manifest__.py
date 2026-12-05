@@ -6,7 +6,7 @@
 {
     "name": "Product Category per Company",
     "summary": "Products Category",
-    "version": "19.0.1.0.3",
+    "version": "20.0.1.0.3",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Sales",
@@ -18,6 +18,7 @@
         "security/product_security.xml",
     ],
     "images": ["images/main_screenshot.png"],
+    "uninstall_hook": "uninstall_hook",
     "installable": True,
     "development_status": "Mature",
     "maintainers": ["dhongu", "VoicuStefan2001"],

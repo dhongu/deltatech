@@ -1,3 +1,11 @@
+## 20.0.1.0.3 (2026-12-04)
+
+- Migration to Odoo 20: the company on the product category and its multi-company access
+  (`product.product_category_comp_rule`) are standard. The module keeps the default company on
+  new categories and products, and the setting now toggles the standard access (disabled at
+  install, as the categories were shared by default in 19.0; enabled again at uninstall).
+  The state of the setting is carried over from 19.0 by a migration script.
+
 ## 19.0.1.0.3 (2026-12-04)
 
 - Description: the duplicated Romanian feature list is removed; default company on new products documented.

@@ -2,6 +2,9 @@
 
 from odoo import api, fields, models
 
+# Odoo 20 has its own multi-company access on product.category; the setting toggles it
+COMP_RULE = "product.product_category_comp_rule"
+
 SHARED_CATEGORIES = (
     "product.product_category_all",
     "product.product_category_goods",
@@ -24,7 +27,7 @@ class ResConfigSettings(models.TransientModel):
     @api.model
     def get_values(self):
         res = super().get_values()
-        category_rule = self.env.ref("deltatech_product_category.product_category_comp_rule")
+        category_rule = self.env.ref(COMP_RULE)
         res.update(
             company_share_product_category=not bool(category_rule.active),
         )
@@ -33,7 +36,7 @@ class ResConfigSettings(models.TransientModel):
 
     def set_values(self):
         res = super().set_values()
-        category_rule = self.env.ref("deltatech_product_category.product_category_comp_rule")
+        category_rule = self.env.ref(COMP_RULE)
         category_rule.write({"active": not bool(self.company_share_product_category)})
         # the standard categories stay shared: "All" (databases migrated from 18.0)
         # and "Goods" / "Expenses" / "Services" (new in 19.0)
