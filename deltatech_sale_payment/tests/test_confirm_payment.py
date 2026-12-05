@@ -146,8 +146,21 @@ class TestSaleConfirmPayment(AccountTestInvoicingCommon):
         tx_done = self._create_transaction(order, order.amount_total, "done")
         wizard = self._wizard(order, provider_id=self.provider)
         self.assertEqual(wizard.amount, 0.0)
-        wizard.do_confirm()
+        with self.assertRaises(UserError):
+            wizard.do_confirm()
         self.assertEqual(order.transaction_ids, tx_done)
+
+    def test_zero_amount_on_pending_transaction_is_refused(self):
+        """SALEPAY-009: a zero amount must not wipe the amount of the pending transaction."""
+        order = self._create_order()
+        tx = self._create_transaction(order, order.amount_total, "pending")
+        wizard = self._wizard(order, amount=0.0)
+        with self.assertRaises(UserError):
+            wizard.do_confirm()
+        with self.assertRaises(UserError):
+            wizard.do_add_payment()
+        self.assertEqual(tx.amount, order.amount_total)
+        self.assertEqual(tx.state, "pending")
 
     def test_update_refuses_a_confirmed_transaction(self):
         order = self._create_order()
