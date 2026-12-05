@@ -1,3 +1,10 @@
+## 19.0.1.0.4 (2026-12-05)
+
+- Fixed PURSTOCK-001: a duplicated replenishment order kept the replenishment flag, so the copy
+  (a manual order) received the next replenishment lines. The flag is no longer copied.
+- At installation, the draft orders that already hold replenishment lines are flagged, so the
+  replenishment keeps completing them instead of opening new orders (#4547).
+
 ## 19.0.1.0.3 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
