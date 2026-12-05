@@ -14,16 +14,13 @@ Transfer Numbering on Demand
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_picking_number
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_picking_number
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_picking_number/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_picking_number/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_picking_number
-    :alt: 4 automated tests · 90% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Give transfers a second, official number only when you decide to: an
 operation type can carry an extra "request" sequence, and the **Allocate
@@ -118,11 +115,11 @@ give it a number of its own, and it cannot be deleted. Avoid partial
 validations with backorders on operation types that use an official
 series.
 
-.. |Delivery Orders operation type, General tab: the highlighted Sequence on Request field holds the official series sequence, above Sequence Prefix OUT| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/01_tip_operatie_secventa_la_cerere.png
-.. |Ready delivery with the working reference WH/OUT/… and the Allocate number button, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/02_livrare_inainte_de_numerotare.png
-.. |The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the state is still Ready| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/03_livrare_cu_numar_alocat.png
-.. |Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/…| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/04_lista_livrari_numerotate.png
-.. |Cancelled delivery AVZ-000003 with the Invalid Operation dialog: The document AVZ-000003 has been numbered| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_number/static/description/en/05_stergere_refuzata.png
+.. |Delivery Orders operation type, General tab: the highlighted Sequence on Request field holds the official series sequence, above Sequence Prefix OUT| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_number/static/description/en/01_tip_operatie_secventa_la_cerere.png
+.. |Ready delivery with the working reference WH/OUT/… and the Allocate number button, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_number/static/description/en/02_livrare_inainte_de_numerotare.png
+.. |The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the state is still Ready| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_number/static/description/en/03_livrare_cu_numar_alocat.png
+.. |Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/…| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_number/static/description/en/04_lista_livrari_numerotate.png
+.. |Cancelled delivery AVZ-000003 with the Invalid Operation dialog: The document AVZ-000003 has been numbered| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_number/static/description/en/05_stergere_refuzata.png
 
 Changelog
 =========
@@ -180,6 +177,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_picking_number>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_picking_number>`_ project on GitHub.
 
 You are welcome to contribute.

@@ -14,16 +14,13 @@ Block Incomplete Kit Deliveries
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_mrp_set_delivery
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_set_delivery
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_mrp_set_delivery/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_mrp_set_delivery/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_mrp_set_delivery
-    :alt: 5 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Never ship a kit with a component missing: when a product sold as a kit
 (a Bill of Materials of type **Kit**) is marked as restricted, the
@@ -105,12 +102,12 @@ Create Backorder button highlighted|
 When several deliveries are validated together, the errors of all of
 them are shown in one message and none of them is validated.
 
-.. |Kit Bill of Materials with BoM Type set to Kit and Restrict Incomplete Delivery ticked; the components are one table and four chairs| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/01_lista_materiale_kit.png
-.. |Confirmed sales order for 2 garden sets, with the Delivery button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/02_comanda_vanzare_set.png
-.. |Delivery order with 2 tables and only 6 of 8 chairs prepared; the Quantity column and the Validate button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/03_livrare_componente.png
-.. |Invalid Operation dialog: Set delivery restriction, quantity mismatch for the chairs in the delivery for the garden set| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/04_validare_refuzata.png
-.. |Create Backorder? dialog after validating one complete set, with the Create Backorder button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/05_set_complet_restanta.png
-.. |Done delivery with 1 table and 4 chairs, one complete garden set| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_mrp_set_delivery/static/description/en/06_livrare_efectuata.png
+.. |Kit Bill of Materials with BoM Type set to Kit and Restrict Incomplete Delivery ticked; the components are one table and four chairs| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_set_delivery/static/description/en/01_lista_materiale_kit.png
+.. |Confirmed sales order for 2 garden sets, with the Delivery button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_set_delivery/static/description/en/02_comanda_vanzare_set.png
+.. |Delivery order with 2 tables and only 6 of 8 chairs prepared; the Quantity column and the Validate button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_set_delivery/static/description/en/03_livrare_componente.png
+.. |Invalid Operation dialog: Set delivery restriction, quantity mismatch for the chairs in the delivery for the garden set| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_set_delivery/static/description/en/04_validare_refuzata.png
+.. |Create Backorder? dialog after validating one complete set, with the Create Backorder button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_set_delivery/static/description/en/05_set_complet_restanta.png
+.. |Done delivery with 1 table and 4 chairs, one complete garden set| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_set_delivery/static/description/en/06_livrare_efectuata.png
 
 Changelog
 =========
@@ -174,6 +171,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-danila12| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_mrp_set_delivery>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_set_delivery>`_ project on GitHub.
 
 You are welcome to contribute.

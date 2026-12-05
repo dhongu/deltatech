@@ -14,16 +14,13 @@ Import Lines in Manufacturing Orders
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_mrp
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_mrp
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_import_lines_mrp/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_import_lines_mrp/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_import_lines_mrp
-    :alt: 2 automated tests · 92% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Adds an **Import Components** button on draft and confirmed
 manufacturing orders that adds component moves from a file with the
@@ -101,12 +98,12 @@ Usage
 The units of measure are matched by their name in the language of the
 user who imports the file.
 
-.. |Draft manufacturing order for 4.00 Units of Dulap arhivă, with an empty Components tab and the Import Components button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_mrp/static/description/en/01_comanda_buton_import.png
-.. |Import Lines wizard, File step: the file lista_debitare.xlsx, Header Row ticked, Match Product By Internal Reference and the Next button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_mrp/static/description/en/02_asistent_fisier.png
-.. |Columns step: Cod imported as Product, Denumire with an empty Import As, Cantitate as Quantity and U.M. as Unit of Measure| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_mrp/static/description/en/03_asistent_coloane.png
-.. |Preview: PAL-18 24.00 Units, CANT-2 36.50 Units and BAL-01 2.00 Dozens OK; SRV-DEB Product not found and DA-03 Not allowed, in red; Rows with errors, imported only when skipped: 2| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_mrp/static/description/en/04_asistent_previzualizare.png
-.. |Components tab of the draft order: Placă PAL 18 mm 24.00 Units, Cant ABS 2 mm 36.50 Units and Balama aplicată 2.00 Dozens| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_mrp/static/description/en/05_componente_importate.png
-.. |Confirmed manufacturing order with the imported component Mâner aluminiu, 8.00 Units to consume, and Component Status Not Available| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_mrp/static/description/en/06_comanda_confirmata.png
+.. |Draft manufacturing order for 4.00 Units of Dulap arhivă, with an empty Components tab and the Import Components button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_mrp/static/description/en/01_comanda_buton_import.png
+.. |Import Lines wizard, File step: the file lista_debitare.xlsx, Header Row ticked, Match Product By Internal Reference and the Next button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_mrp/static/description/en/02_asistent_fisier.png
+.. |Columns step: Cod imported as Product, Denumire with an empty Import As, Cantitate as Quantity and U.M. as Unit of Measure| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_mrp/static/description/en/03_asistent_coloane.png
+.. |Preview: PAL-18 24.00 Units, CANT-2 36.50 Units and BAL-01 2.00 Dozens OK; SRV-DEB Product not found and DA-03 Not allowed, in red; Rows with errors, imported only when skipped: 2| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_mrp/static/description/en/04_asistent_previzualizare.png
+.. |Components tab of the draft order: Placă PAL 18 mm 24.00 Units, Cant ABS 2 mm 36.50 Units and Balama aplicată 2.00 Dozens| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_mrp/static/description/en/05_componente_importate.png
+.. |Confirmed manufacturing order with the imported component Mâner aluminiu, 8.00 Units to consume, and Component Status Not Available| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_mrp/static/description/en/06_comanda_confirmata.png
 
 Changelog
 =========
@@ -150,6 +147,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_mrp>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_mrp>`_ project on GitHub.
 
 You are welcome to contribute.

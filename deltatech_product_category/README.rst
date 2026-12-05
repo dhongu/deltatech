@@ -14,16 +14,13 @@ Product Category per Company
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_category
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_category
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_category/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_category/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_category
-    :alt: 3 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Keeps the product categories of each company apart in a multi-company
 database.
@@ -110,14 +107,25 @@ ticked this makes no difference. Before unticking it, open the
 categories that must stay shared and clear their **Company**; the
 standard categories are cleared when the settings are saved.
 
-.. |General Settings in debug mode, Companies block: the Share product category to all companies checkbox, unticked, and the Save button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/01_setare_partajare.png
-.. |Category form Materii prime mobilier: empty Parent Category and the Company field, highlighted, set to Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/02_categorie_companie.png
-.. |Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/03_categorii_companie_a.png
-.. |Categories list with Demo Distribuție SRL active: Expenses, Goods, Mărfuri distribuție and Services, without Materii prime mobilier and the demo categories| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/04_categorii_companie_b.png
-.. |New product form, General Information tab: the Category and Company fields highlighted, Company filled by default with Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/05_produs_companie_implicita.png
+.. |General Settings in debug mode, Companies block: the Share product category to all companies checkbox, unticked, and the Save button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_category/static/description/en/01_setare_partajare.png
+.. |Category form Materii prime mobilier: empty Parent Category and the Company field, highlighted, set to Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_category/static/description/en/02_categorie_companie.png
+.. |Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_category/static/description/en/03_categorii_companie_a.png
+.. |Categories list with Demo Distribuție SRL active: Expenses, Goods, Mărfuri distribuție and Services, without Materii prime mobilier and the demo categories| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_category/static/description/en/04_categorii_companie_b.png
+.. |New product form, General Information tab: the Category and Company fields highlighted, Company filled by default with Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_category/static/description/en/05_produs_companie_implicita.png
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20: the company on the product category and its
+  multi-company access (``product.product_category_comp_rule``) are
+  standard. The module keeps the default company on new categories and
+  products, and the setting now toggles the standard access (disabled at
+  install, as the categories were shared by default in 19.0; enabled
+  again at uninstall). The state of the setting is carried over from
+  19.0 by a migration script.
 
 19.0.1.0.3 (2026-12-04)
 -----------------------
@@ -180,6 +188,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_category>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_category>`_ project on GitHub.
 
 You are welcome to contribute.

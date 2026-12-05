@@ -14,16 +14,13 @@ Warehouse Access
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_warehouse_access
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_warehouse_access
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_warehouse_access/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_warehouse_access/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_warehouse_access
-    :alt: 3 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Decide who may validate the transfers of each warehouse: a warehouse can
 carry a list of authorized users, and only those users can click
@@ -100,9 +97,9 @@ moves done without the **Validate** button of a transfer (Point of Sale
 sessions, manufacturing orders, scrap, inventory adjustments) are not
 checked.
 
-.. |Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/01_depozit_tab_utilizatori.png
-.. |Delivery of Depozit central opened by Mihai Pop, who is not in the list: the Access Error dialog says the user has no access to the Depozit central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/02_validare_refuzata.png
-.. |The same kind of delivery validated by Ana Ionescu, who is in the list: the highlighted status bar shows Done| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/03_validare_permisa.png
+.. |Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_warehouse_access/static/description/en/01_depozit_tab_utilizatori.png
+.. |Delivery of Depozit central opened by Mihai Pop, who is not in the list: the Access Error dialog says the user has no access to the Depozit central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_warehouse_access/static/description/en/02_validare_refuzata.png
+.. |The same kind of delivery validated by Ana Ionescu, who is in the list: the highlighted status bar shows Done| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_warehouse_access/static/description/en/03_validare_permisa.png
 
 Changelog
 =========
@@ -167,6 +164,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_warehouse_access>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_warehouse_access>`_ project on GitHub.
 
 You are welcome to contribute.

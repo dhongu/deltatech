@@ -14,16 +14,13 @@ Replenish Negative Stock
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_move_negative_stock
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_move_negative_stock
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_move_negative_stock/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_move_negative_stock/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_move_negative_stock
-    :alt: 4 automated tests · 92% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 When a location sells or consumes more than it holds, such as a showroom
 or a shop floor, its stock goes negative and someone has to work out
@@ -74,8 +71,8 @@ WH/Showroom as Destination Location|
    frequency can be changed among the scheduled actions, under *Settings
    > Technical* (developer mode).
 
-.. |To Showroom operation type with WH/Stoc as Source Location and WH/Showroom as Destination Location| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/00_tip_operatie_reaprovizionare.png
-.. |Showroom location with the Manager field filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/01_locatie_responsabil.png
+.. |To Showroom operation type with WH/Stoc as Source Location and WH/Showroom as Destination Location| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_move_negative_stock/static/description/en/00_tip_operatie_reaprovizionare.png
+.. |Showroom location with the Manager field filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_move_negative_stock/static/description/en/01_locatie_responsabil.png
 
 Usage
 =====
@@ -119,13 +116,19 @@ looks at the destination location itself, not at its sub-locations.
 |Daily email to the location manager listing the products with negative
 stock in WH/Showroom|
 
-.. |Physical Inventory with negative quantities on WH/Showroom and stock on WH/Stoc; the On Hand column is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/02_stoc_negativ.png
-.. |Draft internal transfer from WH/Stoc to WH/Showroom, with the Get negative products button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/03_transfer_ciorna.png
-.. |Internal transfer with one line per negative product: 3 lamps, 2 chairs and 12 carpet tiles| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/04_linii_adaugate.png
-.. |Daily email to the location manager listing the products with negative stock in WH/Showroom| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_move_negative_stock/static/description/en/05_email_stoc_negativ.png
+.. |Physical Inventory with negative quantities on WH/Showroom and stock on WH/Stoc; the On Hand column is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_move_negative_stock/static/description/en/02_stoc_negativ.png
+.. |Draft internal transfer from WH/Stoc to WH/Showroom, with the Get negative products button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_move_negative_stock/static/description/en/03_transfer_ciorna.png
+.. |Internal transfer with one line per negative product: 3 lamps, 2 chairs and 12 carpet tiles| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_move_negative_stock/static/description/en/04_linii_adaugate.png
+.. |Daily email to the location manager listing the products with negative stock in WH/Showroom| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_move_negative_stock/static/description/en/05_email_stoc_negativ.png
 
 Changelog
 =========
+
+20.0.1.1.6 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20: the unit of the replenishing stock move is
+  ``uom_id`` (was ``product_uom``).
 
 19.0.1.1.6 (2026-12-04)
 -----------------------
@@ -200,6 +203,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| |maintainer-danila12| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_move_negative_stock>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_move_negative_stock>`_ project on GitHub.
 
 You are welcome to contribute.
