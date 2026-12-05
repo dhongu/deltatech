@@ -4,7 +4,6 @@
 
 from odoo import models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare
 
 
 class StockPicking(models.Model):
@@ -67,9 +66,7 @@ class StockPicking(models.Model):
             # check if other lines are correct
             for bom_move in bom_moves[1:]:
                 picking_qty_expected = bom_move.bom_line_id.product_qty * picking_factor
-                if float_compare(
-                    picking_qty_expected, bom_move.quantity, precision_rounding=bom_move.product_uom.rounding
-                ):
+                if bom_move.uom_id.compare(picking_qty_expected, bom_move.quantity):
                     return self.env._(
                         "Set delivery restriction: quantity mismatch for product %(product)s "
                         "in picking %(picking)s for set %(set)s",

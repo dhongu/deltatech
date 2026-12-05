@@ -92,8 +92,15 @@ class TestSetDeliveryScreenshots(ScreenshotCase or object):
             }
         )
 
+        # în 20.0 is_company e calculat (entitate comercială + CUI): firma se marchează prin CUI
         customer = env["res.partner"].create(
-            {"name": "Pensiunea Valea Verde SRL", "is_company": True, "city": "Sibiu", "lang": "ro_RO"}
+            {
+                "name": "Pensiunea Valea Verde SRL",
+                "vat": "RO18547290",
+                "country_id": env.ref("base.ro").id,
+                "city": "Sibiu",
+                "lang": "ro_RO",
+            }
         )
 
         def sale(table_qty, chair_qty):

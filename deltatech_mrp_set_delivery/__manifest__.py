@@ -3,7 +3,7 @@
 {
     "name": "Block Incomplete Kit Deliveries",
     "summary": "Block the validation of deliveries that contain incomplete kits",
-    "version": "19.0.1.0.2",
+    "version": "20.0.1.0.2",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Manufacturing",
