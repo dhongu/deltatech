@@ -3,7 +3,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo import _, models
+from odoo import models
 from odoo.tools import float_compare
 
 
@@ -37,59 +37,54 @@ class SaleOrder(models.Model):
                 group_id = False
 
             picking = self.env["stock.picking"]
+            # All quantities below are in the product unit (product.uom_id) and are computed once
+            # per product, before any transfer move is created (the new moves raise the forecast).
+            # The shortage comes from the forecast of the order warehouse: after confirmation it
+            # already includes the delivery of this order and the commitments of other orders, so
+            # stock reserved for other deliveries is not counted as cover and the quantities of
+            # this order are not counted twice. At the source only the free stock can be taken.
+            products = order.order_line.product_id.filtered("is_storable")
+            dest_products = products.with_context(warehouse_id=order.warehouse_id.id)
+            source_products = products.with_context(warehouse_id=warehouse.id)
+            shortage = {product.id: max(-product.virtual_available, 0.0) for product in dest_products}
+            source_free = {product.id: max(product.free_qty, 0.0) for product in source_products}
             for line in order.order_line:
-                if line.product_id.type != "product":
+                product = line.product_id
+                if not product.is_storable:
                     continue
 
-                product = line.product_id.with_context(warehouse=order.warehouse_id.id)
-                product_qty = line.product_uom._compute_quantity(line.product_uom_qty, line.product_id.uom_id)
+                product_uom = product.uom_id
+                product_qty = line.product_uom._compute_quantity(line.product_uom_qty, product_uom)
+                qty = min(product_qty, shortage[product.id], source_free[product.id])
+                if float_compare(qty, 0.0, precision_digits=precision) <= 0:
+                    continue
+                shortage[product.id] -= qty
+                source_free[product.id] -= qty
 
-                qty_available = product.qty_available
-                if qty_available < 0:
-                    qty_available = 0
-
-                if (
-                    float_compare(
-                        product.virtual_available,
-                        product_qty,
-                        precision_digits=precision,
+                if not picking:
+                    picking = self.env["stock.picking"].create(
+                        {
+                            "partner_id": order.partner_id.id,
+                            "location_id": location_source.id,
+                            "location_dest_id": location_dest.id,
+                            "picking_type_id": pick_type.id,
+                            "origin": order.name,
+                        }
                     )
-                    == -1
-                ):
-                    demand = line.product_uom_qty - qty_available
-                    if demand <= 0:
-                        continue
-                    qty_available = line.product_id.with_context(warehouse=warehouse.id).qty_available
-                    if qty_available > 0:
-                        if not picking:
-                            picking = self.env["stock.picking"].create(
-                                {
-                                    "partner_id": order.partner_id.id,
-                                    "location_id": location_source.id,
-                                    "location_dest_id": location_dest.id,
-                                    "picking_type_id": pick_type.id,
-                                    "origin": order.name,
-                                }
-                            )
 
-                        if demand < qty_available:
-                            qty = demand
-                        else:
-                            qty = qty_available
-
-                        self.env["stock.move"].create(
-                            {
-                                "state": "confirmed",
-                                "product_id": line.product_id.id,
-                                "picking_id": picking.id,
-                                "product_uom": line.product_uom.id,
-                                "product_uom_qty": qty,
-                                "name": product.name,
-                                "location_id": location_source.id,
-                                "location_dest_id": location_dest.id,
-                                "group_id": group_id,
-                            }
-                        )
+                move_vals = {
+                    "state": "confirmed",
+                    "product_id": product.id,
+                    "picking_id": picking.id,
+                    "product_uom": product_uom.id,
+                    "product_uom_qty": qty,
+                    "name": product.display_name,
+                    "location_id": location_source.id,
+                    "location_dest_id": location_dest.id,
+                }
+                if group_id:
+                    move_vals["group_id"] = group_id
+                self.env["stock.move"].create(move_vals)
 
             if picking:
                 picking.message_post_with_source(
@@ -99,7 +94,7 @@ class SaleOrder(models.Model):
                 )
                 picking.action_assign()
 
-                message = _("Transfer document %s was generated") % picking.name
+                message = self.env._("Transfer document %s was generated", picking.name)
                 order.message_post(body=message)
 
                 # order.picking_ids.message_post(body=message)
