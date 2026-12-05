@@ -1,3 +1,8 @@
+## 19.0.1.0.5 (2026-12-05)
+
+- Fixed SALETRANSFER-002: the *Auto Confirm Transfer* option was missing from the warehouse form,
+  so the automatic validation of the transfer could not be turned on from the interface (#4548).
+
 ## 19.0.1.0.4 (2026-12-04)
 
 - Fixed: stock reserved for other orders was counted as available in the sale warehouse. With 10

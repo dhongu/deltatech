@@ -5,7 +5,7 @@
 {
     "name": "Sale Prepare Transfer",
     "summary": "Create inter-warehouse transfers on order confirmation when stock is missing",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.0.5",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Sales",

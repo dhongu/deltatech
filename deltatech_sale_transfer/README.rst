@@ -19,26 +19,33 @@ Sale Prepare Transfer
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_transfer
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_transfer/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_transfer
     :alt: 2 automated tests · 72% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 An order may need more of a product than its warehouse holds, while
 another warehouse of the company has some. On confirmation, this module
 prepares a transfer from the other warehouse for the missing quantity.
 
 - **Check on confirmation**: Confirming a sales order checks each
-  storable product line against the stock of the order's warehouse.
-  Services and other non-storable products are ignored.
+  storable product line against the forecasted stock of the order's
+  warehouse, so stock already reserved for other orders does not count
+  as available and planned receipts do. Services and other non-storable
+  products are ignored.
 - **Transfer for the shortfall**: One transfer per order moves the
   missing quantity from the other warehouse to the order's warehouse,
-  for no more than the other warehouse holds, and is reserved at once.
+  for no more than the free (unreserved) stock of the other warehouse,
+  and is reserved at once.
 - **Type and grouping**: *Type auto transfer* on the other warehouse
   sets the operation type (its internal type when empty). *Group
-  Transfer With Delivery* on the order's warehouse groups the transfer
-  with the order's delivery.
+  Transfer With Delivery* on the order's warehouse links the transfer to
+  the order's delivery through the same stock reference (the transfer
+  still does not appear on the order's Delivery button).
 - **Traceability**: The transfer gets a note linking to the order, and
   the order gets a message naming the transfer.
 - **Automatic validation**: When *Auto Confirm Transfer* is on for the
@@ -55,8 +62,98 @@ not show *Auto Confirm Transfer*.
 .. contents::
    :local:
 
+Usage
+=====
+
+Configuration
+-------------
+
+Activate the developer mode: the fields of the module are on the
+warehouse form, in the **Technical Information** tab.
+
+1. Open **Inventory → Configuration → Warehouses** and the warehouse the
+   goods come from. In **Type auto transfer**, pick the operation type
+   used for the transfers (when empty, the **Internal Type** of the
+   warehouse is used).
+
+   |Warehouse form of Depozit Cluj, Technical Information tab: Type auto
+   transfer highlighted, set to Depozit Cluj: Aprovizionare comenzi|
+
+2. On the warehouse of the orders, **Group Transfer With Delivery**
+   links the transfer to the sales order through the same stock
+   reference as the delivery. Either way, the transfer does not appear
+   on the **Delivery** button of the order: find it by its **Source
+   Document**.
+
+   |Warehouse form of Depozit București, Technical Information tab: the
+   Group Transfer With Delivery checkbox highlighted with an orange
+   frame, unchecked|
+
+The source is always the first other warehouse of the company.
+
+Usage
+-----
+
+1. Open the sales order in **Sales → Orders → Orders**. The forecast
+   icon next to **Quantity** is red for the products the order's
+   warehouse cannot cover. Click **Confirm**.
+
+   |Quotation S00002 with 5 cables, 60 switches and 50 sockets: the
+   quantities highlighted, with a red forecast icon for the cable and
+   the sockets; the Confirm button highlighted|
+
+2. On confirmation, the module creates one internal transfer from the
+   other warehouse for the missing quantities and posts *Transfer
+   document … was generated* on the order.
+
+   |Sales order S00002 confirmed: the chatter message Transfer document
+   CLJ/APC/00001 was generated highlighted|
+
+3. Find the transfer in **Inventory → Operations → Transfers →
+   Internal**, by **Source Document**. It holds only the missing
+   quantities: here 5 cables, because the 10 in stock are reserved for
+   another order, and 30 sockets (50 ordered − 20 in stock). Each line
+   is capped by the free stock of the source warehouse. The transfer is
+   **Ready**; validate it when the goods leave.
+
+   |Transfer CLJ/APC/00001, Ready, from CLJ/Stock to BUC/Stock with
+   Source Document S00002: Demand 5.00 for the cable and 30.00 for the
+   sockets highlighted|
+
+The shortage is taken from the forecasted stock of the order's warehouse
+after confirmation: stock reserved for other orders is not counted as
+available, and planned receipts (e.g. a confirmed purchase) reduce the
+transferred quantity. Cancelling the order does not cancel the transfer:
+cancel it manually in the source warehouse.
+
+.. |Warehouse form of Depozit Cluj, Technical Information tab: Type auto transfer highlighted, set to Depozit Cluj: Aprovizionare comenzi| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_transfer/static/description/en/01_depozit_sursa_tip_transfer.png
+.. |Warehouse form of Depozit București, Technical Information tab: the Group Transfer With Delivery checkbox highlighted with an orange frame, unchecked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_transfer/static/description/en/02_depozit_comanda_grupare.png
+.. |Quotation S00002 with 5 cables, 60 switches and 50 sockets: the quantities highlighted, with a red forecast icon for the cable and the sockets; the Confirm button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_transfer/static/description/en/03_comanda_ciorna_stoc_insuficient.png
+.. |Sales order S00002 confirmed: the chatter message Transfer document CLJ/APC/00001 was generated highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_transfer/static/description/en/04_comanda_confirmata_mesaj_transfer.png
+.. |Transfer CLJ/APC/00001, Ready, from CLJ/Stock to BUC/Stock with Source Document S00002: Demand 5.00 for the cable and 30.00 for the sockets highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_transfer/static/description/en/05_transfer_generat.png
+
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-05)
+-----------------------
+
+- Fixed SALETRANSFER-002: the *Auto Confirm Transfer* option was missing
+  from the warehouse form, so the automatic validation of the transfer
+  could not be turned on from the interface (#4548).
+
+19.0.1.0.4 (2026-12-04)
+-----------------------
+
+- Fixed: stock reserved for other orders was counted as available in the
+  sale warehouse. With 10 units all reserved for another delivery, a new
+  order for 5 units found no shortage and created no transfer. The
+  shortage is now taken from the forecast of the sale warehouse after
+  confirmation (it includes the delivery of the order itself and the
+  commitments of other orders), and the source warehouse only gives its
+  free stock (before: its physical stock, including reservations).
+  Planned receipts in the sale warehouse (e.g. a confirmed purchase) now
+  count as cover and reduce the transferred quantity (#3519).
 
 19.0.1.0.3 (2026-11-11)
 -----------------------
