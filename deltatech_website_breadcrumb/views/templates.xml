@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="product" inherit_id="website_sale.product">
+        <xpath expr="//ol[hasclass('breadcrumb')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//ol[hasclass('breadcrumb')]" position="before">
+            <t t-call="deltatech_website_breadcrumb.breadcrumb" />
+        </xpath>
+    </template>
+
+
+    <!--
+        Breadcrumb of the product page: Products, the categories down to the category of
+        the product (one shown in the category menu when there is one), then the product
+        name, unless switched off in the website settings (the page title shows it).
+        The whole trail is shown on every screen size.
+    -->
+    <template id="breadcrumb">
+        <ol class="o_wsale_breadcrumb breadcrumb m-0 p-0">
+            <t t-set="breadcrumb_category" t-value="product._breadcrumb_category()" />
+            <li class="breadcrumb-item">
+                <a t-att-href="keep(shop_path or '/shop')">Products</a>
+            </li>
+            <li t-foreach="breadcrumb_category.parents_and_self" t-as="cat" class="breadcrumb-item">
+                <a t-att-href="keep(cat.website_url)" t-field="cat.name" />
+            </li>
+            <li t-if="website.breadcrumb_show_product_name" class="breadcrumb-item active">
+                <span t-field="product.name" />
+            </li>
+        </ol>
+    </template>
+
+</odoo>
