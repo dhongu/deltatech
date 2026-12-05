@@ -96,7 +96,8 @@ class TestImportLinesMrpScreenshots(ScreenshotCase or object):
             book.active.append(row)
         buffer = io.BytesIO()
         book.save(buffer)
-        return base64.b64encode(buffer.getvalue())
+        # în 20 un câmp Binary primește base64 doar ca str (bytes ridică TypeError)
+        return base64.b64encode(buffer.getvalue()).decode()
 
     def _rows(self, lang):
         # unitatea de măsură se caută după numele ei în limba utilizatorului

@@ -5,7 +5,7 @@
 {
     "name": "Import Lines in Manufacturing Orders",
     "summary": "Load manufacturing order components from an XLSX, XLS, CSV or TXT file",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Manufacturing/Manufacturing",
