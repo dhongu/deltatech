@@ -84,7 +84,8 @@ Date minime pentru demo (cele din capturi), pe compania **Demo Distribuție SRL*
    (**Inventar → Configurare → Tipuri operații** → **Nou**, **Tip operație** = **Transfer intern**),
    ca să le găsiți ușor după prefix.
 4. Activați modul dezvoltator (**Setări → Activare mod dezvoltator**): câmpurile modulului stau pe
-   depozit, în tabul **Informații tehnice**, vizibil doar în acest mod (pașii 1 și 2).
+   depozit, în tabul **Informații tehnice**, vizibil doar în acest mod (pașii 1 și 2): **Tip
+   transfer automat**, **Grupează transferul cu livrarea** și **Confirmare automată transfer**.
 
 **Atenție:** modulul ia ca sursă **primul** dintre celelalte depozite ale companiei (în ordinea din
 lista de depozite). Cu mai mult de două depozite, sursa nu se poate alege pe comandă.
@@ -97,6 +98,12 @@ Deschideți **Inventar → Configurare → Depozite** și depozitul din care vin
 Cluj*), tabul **Informații tehnice**. În câmpul adăugat de modul **Tip transfer automat** alegeți
 tipul de operație cu care se creează transferurile (aici *Depozit Cluj: Aprovizionare comenzi*).
 Dacă îl lăsați gol, se folosește **Tip intern** al depozitului (*Transferuri interne*).
+
+Tot aici, bifa **Confirmare automată transfer** validează transferul chiar la confirmarea comenzii,
+fără intervenția depozitului sursă: marfa trece imediat în depozitul comenzii. Dacă transferul nu se
+poate rezerva complet, confirmarea comenzii se oprește cu mesajul *Nu toate produsele sunt
+disponibile.* (secțiunea 9). În capturile fișei bifa e nepusă: transferul rămâne de validat manual
+(pasul 5).
 
 Locația sursă a transferului e locația sursă implicită a **Tip intern** din depozitul sursă (aici
 *CLJ/Stock*), iar destinația e locația destinație implicită a **Tip intern** din depozitul comenzii
@@ -191,8 +198,10 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Pe depozit, în modul dezvoltator, tabul **Informații tehnice** are **Tip transfer automat** și
-      **Grupează transferul cu livrarea**.
+- [ ] Pe depozit, în modul dezvoltator, tabul **Informații tehnice** are **Tip transfer automat**,
+      **Grupează transferul cu livrarea** și **Confirmare automată transfer**.
+- [ ] Cu **Confirmare automată transfer** bifat pe depozitul sursă, transferul creat la confirmarea
+      comenzii e deja **Efectuat**, iar marfa e în depozitul comenzii.
 - [ ] O comandă cu toate produsele acoperite de stocul prognozat al depozitului nu creează transfer.
 - [ ] O comandă cu lipsă creează un singur transfer intern, din depozitul sursă în depozitul
       comenzii, cu **Document sursă** = numărul comenzii, și mesajul *Documentul de transfer … a fost
@@ -217,7 +226,7 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| *Nu toate produsele sunt disponibile.* | Validarea automată a transferului e activă pe depozitul sursă, iar transferul nu se poate rezerva complet; confirmarea comenzii se oprește | Verificați stocul liber din depozitul sursă sau cereți administratorului să debifeze **Confirmare automată transfer** pe depozitul sursă (câmp tehnic, care nu apare pe formular: se modifică prin export/import pe **Depozite**) |
+| *Nu toate produsele sunt disponibile.* | Validarea automată a transferului e activă pe depozitul sursă, iar transferul nu se poate rezerva complet; confirmarea comenzii se oprește | Verificați stocul liber din depozitul sursă sau debifați **Confirmare automată transfer** pe depozitul sursă (**Inventar → Configurare → Depozite**, tabul **Informații tehnice**, în modul dezvoltator) |
 | Nu se creează transfer, deși produsul „lipsește” | Stocul prognozat al depozitului comenzii acoperă comanda (inclusiv recepții planificate), sau depozitul sursă nu are stoc liber | Verificați prognoza produsului în depozitul comenzii și stocul liber din depozitul sursă |
 | Transferul vine din alt depozit decât cel așteptat | Cu mai mult de două depozite, sursa e primul dintre celelalte depozite ale companiei | Ordonați depozitele în listă sau folosiți modulul doar cu două depozite |
 
@@ -266,9 +275,8 @@ la confirmare: modificările ulterioare ale comenzii nu ajung pe transfer.
   sunt considerate acoperire și micșorează transferul, chiar dacă sosesc după data livrării.
 - Dacă depozitul sursă nu are destul stoc liber, transferul cere doar cât e liber; restul lipsei nu
   se semnalează separat.
-- Validarea automată a transferului (**Confirmare automată transfer**) nu apare pe formularul
-  depozitului în această versiune; se activează doar tehnic. Cu ea activă, un transfer care nu se
-  poate rezerva complet oprește confirmarea comenzii.
+- Cu **Confirmare automată transfer** activă pe depozitul sursă, un transfer care nu se poate
+  rezerva complet oprește confirmarea comenzii.
 - Transferul nu apare pe butonul **Livrare** al comenzii, nici cu **Grupează transferul cu
   livrarea** bifat; se găsește după **Document sursă**.
 - La anularea comenzii, transferul generat **nu** se anulează automat (Odoo anulează doar livrarea).
