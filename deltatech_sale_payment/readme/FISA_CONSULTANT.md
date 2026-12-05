@@ -144,7 +144,9 @@ sunt precompletate cu datele ei. Altfel, **Valoare** propune **restul de încasa
 minus **Încasare**) și completați procesatorul.
 
 Fereastra nu modifică niciodată o tranzacție deja **confirmată**: pe o comandă încasată parțial adaugă o
-tranzacție nouă pentru rest, iar pe una încasată integral propune 0 și nu face nimic. O comandă cu o
+tranzacție nouă pentru rest, iar pe una încasată integral propune 0. Cu **Valoare** 0, **Confirmă** și
+**Adaugă** sunt refuzate cu mesajul „Introduceți suma încasată.”: nu se înregistrează nimic, iar o
+tranzacție **În așteptare** își păstrează suma și starea. O comandă cu o
 plată cu cardul **autorizată** este refuzată: autorizarea se capturează sau se anulează din procesator.
 
 Verificați înainte de a confirma:
@@ -295,6 +297,8 @@ procesatorilor.
 - [ ] **Adaugă** (fără confirmare): tranzacția rămâne **În așteptare**, starea comenzii nu devine
       Efectuată.
 - [ ] O valoare negativă în fereastră e refuzată („Valoarea trebuie să fie pozitivă").
+- [ ] **Valoare** 0 e refuzată la **Confirmă** și la **Adaugă** („Introduceți suma încasată.”); o
+      tranzacție **În așteptare** își păstrează suma și starea.
 - [ ] Un vânzător cu **Numai documente proprii**, **fără** drept de Facturare, confirmă încasarea pe
       comanda lui; pe comanda altui vânzător primește eroare de acces.
 - [ ] **Dată încasare** completată în fereastră apare în nota din istoricul comenzii.
@@ -333,7 +337,7 @@ procesatorilor.
 | „Procesatorul de plată … aparține altei companii decât comanda …" | Utilizatorul are mai multe companii active și a ales în fereastră procesatorul altei companii | Alegeți procesatorul companiei comenzii sau al unei companii-mamă (pe comanda unei sucursale) |
 | „Metoda de plată … nu este disponibilă pentru procesatorul …" | În fereastră s-a ales o metodă de plată care nu aparține procesatorului (ex. Card pe Transfer bancar) | Alegeți o metodă a procesatorului sau lăsați câmpul gol |
 | „Tranzacția … nu aparține comenzii …" | Apare doar din integrări sau cod personalizat, care trimit ferestrei o tranzacție a altei comenzi | Corectați integrarea; din formularul comenzii mesajul nu apare |
-| Pe o comandă **Efectuată**, fereastra propune **Valoare 0** | Comanda e încasată integral; fereastra propune doar restul de încasat | Nimic de confirmat. O încasare suplimentară se completează manual și se adaugă ca tranzacție nouă |
+| „Introduceți suma încasată." | **Confirmă** sau **Adaugă** cu **Valoare** 0 (de exemplu pe o comandă **Efectuată**, unde fereastra propune 0, fiindcă nu mai e nimic de încasat) | Completați suma primită; dacă comanda e deja încasată integral, închideți fereastra. O încasare suplimentară se completează manual și se adaugă ca tranzacție nouă |
 | „Comanda are o plată autorizată (…). Capturați-o sau anulați-o din procesatorul de plată." | Comanda are o plată cu cardul **Autorizată**, încă necapturată | Capturați sau anulați plata din procesator; fereastra nu o înlocuiește |
 | „Tranzacția … nu mai așteaptă plata." | Tranzacția preluată de fereastră a fost confirmată sau anulată între timp (de procesator sau de alt utilizator) | Închideți și redeschideți fereastra: propune restul de încasat |
 | **Încasare** pare prea mică la o comandă plătită cu cardul și completată cu plată pe factură | Se ia maximul dintre facturi și tranzacții, nu suma lor, cât timp decontarea cardului nu e reconciliată | Reconciliați decontarea procesatorului pe factură |
