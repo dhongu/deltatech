@@ -195,8 +195,8 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Arătați aceeași categorie cu și fără modul: diferența se vede cel mai bine la atributele folosite de
   mai multe familii de produse (culoare, mărime).
 - Menționați că filtrele țin cont de tot rezultatul, nu doar de pagina curentă.
-- Explicați că după alegerea unei valori lista se restrânge; pentru o a doua valoare din același
-  atribut, clientul deselectează întâi prima.
+- Explicați că după alegerea unei valori lista celorlalte atribute se restrânge, iar în atributul
+  filtrat rămân vizibile toate valorile disponibile, deci clientul poate bifa și o a doua valoare.
 - Recomandați verificarea pe mobil: panoul de filtre rămâne deschis între selecții.
 
 ---

@@ -32,7 +32,7 @@ SELECT_AND_OPEN_ACTIONS_JS = """async () => {
     };
     await waitFor(".o_data_row");
     const rows = [...document.querySelectorAll(".o_data_row")];
-    // categoriile arhivate apar fără nume în listă: atunci se ia primul rând
+    // rândul după nume; dacă nu se găsește, primul rând al listei
     const row = rows.find((r) => r.innerText.includes("%(row)s")) || rows[0];
     row.querySelector(".o_list_record_selector input").click();
     await sleep(800);
@@ -100,7 +100,9 @@ class TestWebsiteCategoryScreenshots(ScreenshotCase or object):
         # coloana de categorii din stânga, în varianta pliabilă (arborele încărcat la cerere)
         cls.env.ref("website_sale.products_categories").active = True
         cls.env.ref("website_sale.option_collapse_products_categories").active = True
-        cls.env["product.template"].search([("is_published", "=", True)]).is_published = False
+        # produsele existente (și cele nepublicate, pe care administratorul le vede în magazin)
+        # nu intră în capturi
+        cls.env["product.template"].search([("sale_ok", "=", True)]).write({"is_published": False, "sale_ok": False})
         # categoriile existente nu intră în capturi
         cls.env["product.public.category"].search([]).active = False
 

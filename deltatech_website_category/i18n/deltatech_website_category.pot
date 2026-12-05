@@ -37,16 +37,6 @@ msgid ""
 msgstr ""
 
 #. module: deltatech_website_category
-#: model:ir.model.fields,help:deltatech_website_category.field_product_public_category__website_url
-msgid "The full URL to access the document through the website."
-msgstr ""
-
-#. module: deltatech_website_category
 #: model:ir.model,name:deltatech_website_category.model_product_public_category
 msgid "Website Product Category"
-msgstr ""
-
-#. module: deltatech_website_category
-#: model:ir.model.fields,field_description:deltatech_website_category.field_product_public_category__website_url
-msgid "Website URL"
 msgstr ""
