@@ -82,7 +82,7 @@ class TestAttributeSearchScreenshots(ScreenshotCase or object):
         # Pere: un singur calibru, deci valoarea nu apare în numele variantei
         cls.pears = cls._template("Pere", "Pears", [(cls.size, cls.size.value_ids[:1])])
         Attribute.flush_model()
-        cls.vendor = cls.env["res.partner"].create({"name": "Livada Verde SRL", "is_company": True})
+        cls.vendor = cls.env["res.partner"].create({"name": "Livada Verde SRL"})
         cls.rfq = cls.env["purchase.order"].create({"partner_id": cls.vendor.id})
 
     @classmethod

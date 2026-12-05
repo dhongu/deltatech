@@ -14,14 +14,14 @@ Product Attribute Search
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_attribute_search
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_attribute_search
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_attribute_search/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_attribute_search/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_attribute_search
-    :alt: 16 automated tests · 92% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_attribute_search/tests
+    :alt: 16 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -136,13 +136,18 @@ The search box of the *Product Variants* list is not changed: its
 *Product* field still looks at the name, the internal reference and the
 barcode; use its *Attribute Values* field to filter on values.
 
-.. |Attribute form of Variety: the Searchable label (1), its box checked; the attribute values are Gala Mast and Idared| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/01_atribut_cautabil.png
-.. |Purchase order line: 70/75 typed in the Product field; the suggestions (1) list Apples (Gala Mast, 70/75 mm), Apples (Idared, 70/75 mm) and Pears| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/02_cautare_dupa_valoare.png
-.. |Purchase order line: apples gala 80 typed in the Product field; the suggestions (1) list only Apples (Gala Mast, 80/85 mm)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/03_cautare_cuvinte_amestecate.png
-.. |Attribute form of Quality grade: the Searchable label (1), its box cleared; the values are I and II| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_attribute_search/static/description/en/04_atribut_necautabil.png
+.. |Attribute form of Variety: the Searchable label (1), its box checked; the attribute values are Gala Mast and Idared| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_attribute_search/static/description/en/01_atribut_cautabil.png
+.. |Purchase order line: 70/75 typed in the Product field; the suggestions (1) list Apples (Gala Mast, 70/75 mm), Apples (Idared, 70/75 mm) and Pears| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_attribute_search/static/description/en/02_cautare_dupa_valoare.png
+.. |Purchase order line: apples gala 80 typed in the Product field; the suggestions (1) list only Apples (Gala Mast, 80/85 mm)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_attribute_search/static/description/en/03_cautare_cuvinte_amestecate.png
+.. |Attribute form of Quality grade: the Searchable label (1), its box cleared; the values are I and II| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_attribute_search/static/description/en/04_atribut_necautabil.png
 
 Changelog
 =========
+
+20.0.1.0.2 (2026-12-04)
+=======================
+
+- Migration to Odoo 20, no change in behaviour.
 
 19.0.1.0.2
 ==========
@@ -220,6 +225,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_attribute_search>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_attribute_search>`_ project on GitHub.
 
 You are welcome to contribute.
