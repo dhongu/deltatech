@@ -53,6 +53,16 @@ replenishment even after a buyer adds lines by hand.
 Changelog
 =========
 
+20.0.1.0.4 (2026-12-05)
+-----------------------
+
+- Fixed PURSTOCK-001: a duplicated replenishment order kept the
+  replenishment flag, so the copy (a manual order) received the next
+  replenishment lines. The flag is no longer copied.
+- At installation, the draft orders that already hold replenishment
+  lines are flagged, so the replenishment keeps completing them instead
+  of opening new orders (#4547).
+
 20.0.1.0.3 (2026-11-11)
 -----------------------
 
