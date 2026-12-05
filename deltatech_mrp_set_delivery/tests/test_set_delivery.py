@@ -9,6 +9,14 @@ from odoo.addons.base.tests.common import BaseCommon
 
 @tagged("post_install", "-at_install")
 class TestSetDelivery(BaseCommon):
+    # On 20.0 BaseCommon runs the tests as an independent user with these groups
+    _test_user_groups = (
+        "base.group_user",
+        "sales_team.group_sale_manager",
+        "stock.group_stock_manager",
+        "mrp.group_mrp_manager",
+    )
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
