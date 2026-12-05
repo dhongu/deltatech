@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_sale_payment
+#. odoo-python
+#: code:addons/deltatech_sale_payment/wizard/sale_confirm_payment.py:0
+msgid "Enter the amount received."
+msgstr ""
+
+#. module: deltatech_sale_payment
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_payment.view_sale_confirm_payment_form
 msgid "Add"
 msgstr ""
@@ -243,7 +249,7 @@ msgstr ""
 #. module: deltatech_sale_payment
 #. odoo-python
 #: code:addons/deltatech_sale_payment/wizard/sale_confirm_payment.py:0
-msgid "Then amount must be positive"
+msgid "The amount must be positive"
 msgstr ""
 
 #. module: deltatech_sale_payment

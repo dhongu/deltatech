@@ -209,6 +209,15 @@ Go to **Sales → Orders → Orders**.
 Changelog
 =========
 
+19.0.1.3.8 (2026-12-05)
+-----------------------
+
+- Fixed SALEPAY-009: *Confirm* or *Add* with the amount 0 closed the
+  wizard without any message and without recording anything; on a
+  transaction waiting for the payment it also replaced its amount with
+  0. The wizard now asks for the amount (#4553).
+- Corrected message: "The amount must be positive".
+
 19.0.1.3.7 (2026-11-11)
 -----------------------
 
