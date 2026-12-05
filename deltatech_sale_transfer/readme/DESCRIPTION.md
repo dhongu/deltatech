@@ -6,4 +6,4 @@ An order may need more of a product than its warehouse holds, while another ware
 - **Traceability**: The transfer gets a note linking to the order, and the order gets a message naming the transfer.
 - **Automatic validation**: When *Auto Confirm Transfer* is on for the other warehouse (the `confirm_transfer` context key overrides it), the transfer is validated at once. If its products cannot all be reserved, an error stops the order confirmation.
 
-It depends on `sale_stock`. Only the first other warehouse of the company is used as the source. The warehouse form of this version does not show *Auto Confirm Transfer*.
+It depends on `sale_stock`. Only the first other warehouse of the company is used as the source. The warehouse fields are in the *Technical Information* tab, visible in developer mode.

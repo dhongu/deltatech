@@ -54,8 +54,8 @@ prepares a transfer from the other warehouse for the missing quantity.
   reserved, an error stops the order confirmation.
 
 It depends on ``sale_stock``. Only the first other warehouse of the
-company is used as the source. The warehouse form of this version does
-not show *Auto Confirm Transfer*.
+company is used as the source. The warehouse fields are in the
+*Technical Information* tab, visible in developer mode.
 
 **Table of contents**
 
@@ -134,6 +134,13 @@ cancel it manually in the source warehouse.
 
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-05)
+-----------------------
+
+- Apps Store description: *Auto Confirm Transfer* is on the warehouse
+  form since 19.0.1.0.5; the sentence saying the form does not show it
+  is removed. No change in behavior.
 
 19.0.1.0.5 (2026-12-05)
 -----------------------

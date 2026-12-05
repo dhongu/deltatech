@@ -1,3 +1,8 @@
+## 19.0.1.0.6 (2026-12-05)
+
+- Apps Store description: *Auto Confirm Transfer* is on the warehouse form since 19.0.1.0.5; the
+  sentence saying the form does not show it is removed. No change in behavior.
+
 ## 19.0.1.0.5 (2026-12-05)
 
 - Fixed SALETRANSFER-002: the *Auto Confirm Transfer* option was missing from the warehouse form,
