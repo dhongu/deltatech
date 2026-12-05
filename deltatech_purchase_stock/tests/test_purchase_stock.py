@@ -5,6 +5,8 @@
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
+from odoo.addons.deltatech_purchase_stock import post_init_hook
+
 
 @tagged("post_install", "-at_install")
 class TestPurchaseStock(TransactionCase):
@@ -89,3 +91,28 @@ class TestPurchaseStock(TransactionCase):
         self.assertEqual(len(replenishment_orders), 1)
         self.assertTrue(replenishment_orders.from_replenishment)
         self.assertEqual(replenishment_orders.order_line.product_id, self.product)
+
+    def test_duplicated_replenishment_order_is_manual(self):
+        """PURSTOCK-001: a copy of a replenishment order is a manual order."""
+        self._replenish(self.product, 5.0)
+        order = self._vendor_orders()
+        copy = order.copy()
+        self.assertFalse(copy.from_replenishment)
+
+        other_product = self._new_product("Other Replenished Product", 20.0)
+        self._replenish(other_product, 3.0)
+        self.assertNotIn(other_product, copy.order_line.product_id, "The copy must stay untouched")
+        self.assertIn(other_product, order.order_line.product_id)
+
+    def test_post_init_hook_flags_existing_draft_orders(self):
+        """PURSTOCK-001: the draft replenishment orders found at installation keep being used."""
+        self._replenish(self.product, 5.0)
+        order = self._vendor_orders()
+        manual_order = self._new_manual_order()
+        # as before the installation of the module
+        order.from_replenishment = False
+
+        post_init_hook(self.env)
+
+        self.assertTrue(order.from_replenishment)
+        self.assertFalse(manual_order.from_replenishment)
