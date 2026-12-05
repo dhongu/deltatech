@@ -28,7 +28,7 @@ class StockPicking(models.Model):
                     "picking_type_id": self.picking_type_id.id,
                     "company_id": self.company_id.id,
                     "product_id": quant.product_id.id,
-                    "product_uom": quant.product_id.uom_id.id,
+                    "uom_id": quant.product_id.uom_id.id,
                     "product_uom_qty": -1 * quant.quantity,
                     "date": self.scheduled_date,
                     "location_id": self.location_id.id,

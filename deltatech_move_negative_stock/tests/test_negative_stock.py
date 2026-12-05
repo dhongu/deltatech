@@ -87,7 +87,7 @@ class TestStockPicking(TransactionCase):
         move = picking.move_ids.filtered(lambda m: m.product_id == self.product)
         self.assertEqual(len(move), 1)
         self.assertEqual(move.product_uom_qty, 5)
-        self.assertEqual(move.product_uom, self.product.uom_id)
+        self.assertEqual(move.uom_id, self.product.uom_id)
         self.assertEqual(move.location_id, self.location_src)
         self.assertEqual(move.location_dest_id, self.location_dest)
         self.assertEqual(move.state, "draft")

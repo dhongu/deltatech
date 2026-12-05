@@ -1,3 +1,7 @@
+## 20.0.1.1.6 (2026-12-04)
+
+- Migration to Odoo 20: the unit of the replenishing stock move is `uom_id` (was `product_uom`).
+
 ## 19.0.1.1.6 (2026-12-04)
 
 - Romanian translation of the e-mail template (subject and body) aligned with 19.0.
