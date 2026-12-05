@@ -110,9 +110,8 @@ class TestWarehouseAccessScreenshots(ScreenshotCase or object):
 
         paint = product("Vopsea lavabilă albă 15 L", "VL-15", 100)
         roller = product("Trafalet 25 cm", "TR-25", 100)
-        customer = env["res.partner"].create(
-            {"name": "Magazin Casa Verde SRL", "is_company": True, "city": "Cluj-Napoca", "lang": "ro_RO"}
-        )
+        # în 20 `is_company` e calculat (entitate comercială + CUI): nu se mai scrie direct
+        customer = env["res.partner"].create({"name": "Magazin Casa Verde SRL", "city": "Cluj-Napoca", "lang": "ro_RO"})
 
         def delivery(origin):
             picking = env["stock.picking"].create(
