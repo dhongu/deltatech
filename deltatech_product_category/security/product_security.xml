@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!--
+        Odoo 20 ships its own multi-company access on product.category
+        (product.product_category_comp_rule, active). As in 19.0, the categories
+        stay shared until the setting "Share product category to all companies"
+        is unticked: the standard access is disabled at install and the setting
+        toggles it. The uninstall hook enables it again.
+    -->
+    <record id="product.product_category_comp_rule" model="ir.access">
+        <field name="active" eval="False" />
+    </record>
+</odoo>
