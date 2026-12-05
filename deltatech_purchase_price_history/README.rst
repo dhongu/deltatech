@@ -14,14 +14,14 @@ Purchase Price History
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_purchase_price_history
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_purchase_price_history
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_price_history/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_purchase_price_history/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_price_history
-    :alt: 1 automated test · 100% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_purchase_price_history/tests
+    :alt: 4 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -99,10 +99,10 @@ Limits:
 - Not recommended for multi-company databases: the bills of all
   companies are computed together.
 
-.. |Vendor bills list with four posted bills, one of them older than 12 months| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/01_facturi_furnizor.png
-.. |Posted vendor bill with the Quantity and Price of the product line highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/02_factura_furnizor.png
-.. |Scheduled action Get purchase price history with the Run Manually button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/03_actiune_programata.png
-.. |Product form, Purchase tab, with the minimum, maximum and average purchase prices highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/04_produs_preturi_achizitie.png
+.. |Vendor bills list with four posted bills, one of them older than 12 months| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_price_history/static/description/en/01_facturi_furnizor.png
+.. |Posted vendor bill with the Quantity and Price of the product line highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_price_history/static/description/en/02_factura_furnizor.png
+.. |Scheduled action Get purchase price history with the Run Manually button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_price_history/static/description/en/03_actiune_programata.png
+.. |Product form, Purchase tab, with the minimum, maximum and average purchase prices highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_price_history/static/description/en/04_produs_preturi_achizitie.png
 
 Changelog
 =========
@@ -165,6 +165,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-danila12| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_purchase_price_history>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_purchase_price_history>`_ project on GitHub.
 
 You are welcome to contribute.

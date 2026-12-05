@@ -5,7 +5,7 @@
 # (fișă) și EN (USAGE.md), plus GIF-ul demo EN.
 #
 # Rulare:
-#   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_purchase_price_history,l10n_ro_doc_screenshots \
+#   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_purchase_price_history,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
 import unittest
 
@@ -17,9 +17,12 @@ from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 try:
-    from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
 except ImportError:
-    ScreenshotCase = None
+    try:
+        from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    except ImportError:
+        ScreenshotCase = None
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
@@ -30,7 +33,7 @@ class TestPurchasePriceHistoryScreenshots(AccountTestInvoicingCommon, Screenshot
     @AccountTestInvoicingCommon.setup_country("ro")
     def setUpClass(cls):
         if ScreenshotCase is None:
-            raise unittest.SkipTest("l10n_ro_doc_screenshots indisponibil")
+            raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         cls.prepare_ro_company(name="Demo Construct SRL")
         env = cls.env
@@ -40,7 +43,10 @@ class TestPurchasePriceHistoryScreenshots(AccountTestInvoicingCommon, Screenshot
         for xmlid in ("purchase.group_purchase_manager",):
             admin.group_ids = [(4, env.ref(xmlid).id)]
 
-        cls.vendor = env["res.partner"].create({"name": "Beta Materiale SRL", "is_company": True})
+        # Odoo 20: is_company e calculat (entitate comercială + CUI) — firma se marchează prin CUI
+        cls.vendor = env["res.partner"].create(
+            {"name": "Beta Materiale SRL", "vat": "RO18547290", "country_id": env.ref("base.ro").id}
+        )
         cls.product = env["product.product"].create(
             {"name": "Ciment Portland 40 kg", "type": "consu", "purchase_ok": True, "standard_price": 25}
         )
@@ -135,7 +141,7 @@ class TestPurchasePriceHistoryScreenshots(AccountTestInvoicingCommon, Screenshot
                 "wait": ".o_form_view",
             },
             {"caption": "A daily job reads the bills of the last 12 months"},
-            {"click": "a.nav-link:has-text('Purchase')", "hold": 1500},
+            {"click": "button.nav-link:has-text('Purchase')", "hold": 1500},
             {"caption": "Minimum, maximum and average price on the product"},
             {"move": "div[name='avg_purchase_price']", "hold": 2500},
             {"caption": "", "hide_cursor": True, "hold": 600},
