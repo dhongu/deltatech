@@ -14,14 +14,14 @@ Shop Attribute Filters
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attribute_filter
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_attribute_filter
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attribute_filter/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_sale_attribute_filter/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attribute_filter
-    :alt: 5 automated tests · 87% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_attribute_filter/tests
+    :alt: 7 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -29,7 +29,9 @@ Features:
 
 - Dynamically filters product attribute values on the website shop page
   based on the products currently found (the current category, search
-  and selected filters, across all result pages).
+  and selected filters — other attributes, tags, price, on sale / in
+  stock — across all result pages). Odoo 20 itself only narrows the
+  values to the category and the search.
 - Ensures that only relevant attribute values (those used by the
   products found) are shown in the filter sidebar and off-canvas menu;
   values that no product found uses, including values no product uses at
@@ -44,10 +46,9 @@ Features:
   - Image attributes
 
 - Automatically updates filters when searching or navigating categories.
-- Preserves the filter UI state (expanded attribute accordions, open
-  mobile off-canvas panel, scroll position) across the page reload
-  triggered on each selection, so the customer does not have to reopen
-  the filters every time.
+- Faceted narrowing: for an attribute that is already filtered, only its
+  own selection is ignored, so several values of the same attribute can
+  be combined; the selected values always stay visible.
 - Optimized for performance by efficiently identifying active attribute
   values from the product template attribute lines.
 - Compatible with Odoo's standard eCommerce layout and responsive
@@ -85,24 +86,40 @@ of the shop show only the values used by the products found.
    only red and blue, sizes S and M|
 
 4. After a search, the filters show only the values of the products
-   found. When a value is selected, the page reloads and the expanded
-   filter sections, the mobile filters panel and the scroll position are
-   kept.
+   found. When a value is selected, the list is updated in place and the
+   filters of the other attributes narrow to the products left.
 
    |Search results for hooded: the search box (1) and the filters (2)
    with only black and white, sizes L and XL|
 
 The values are computed from all the products found (every result page),
-after the filters already selected: once a value is selected, values
-used only by the products it excludes are no longer listed.
+after the filters already selected. For an attribute that is already
+filtered, only its own selection is ignored, so a second value of the
+same attribute (a second colour, for instance) can still be ticked.
 
-.. |Attribute form of Colour: Display Type Color (1) and five values (2), Red, Blue, Black, White and Green; Green still has the Add to products button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/01_atribut_valori.png
-.. |Shop, All products: the filters (1) show four colours and the sizes S, M, L, XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/02_magazin_toate_produsele.png
-.. |Category T-shirts: the active category (1) and the filters (2) with only red and blue, sizes S and M| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/03_categorie_valori_filtrate.png
-.. |Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/04_cautare_valori_filtrate.png
+.. |Attribute form of Colour: Display Type Color (1) and five values (2), Red, Blue, Black, White and Green; Green still has the Add to products button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attribute_filter/static/description/en/01_atribut_valori.png
+.. |Shop, All products: the filters (1) show four colours and the sizes S, M, L, XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attribute_filter/static/description/en/02_magazin_toate_produsele.png
+.. |Category T-shirts: the active category (1) and the filters (2) with only red and blue, sizes S and M| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attribute_filter/static/description/en/03_categorie_valori_filtrate.png
+.. |Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_attribute_filter/static/description/en/04_cautare_valori_filtrate.png
 
 Changelog
 =========
+
+20.0.0.1.2 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20. Core now lists, per attribute, only the values
+  of the products matching the category and the search
+  (``pavs_per_attribute``); the module narrows them further with the
+  other selected filters, through ``_get_additional_shop_values``
+  instead of overriding ``shop`` and the ``filter_*`` templates.
+- Faceted narrowing: an attribute that is already filtered ignores its
+  own selection, so several values of the same attribute can be ticked
+  (fixes dhongu/deltatech#4536).
+- The interaction that kept the expanded filters, the mobile panel and
+  the scroll position across the page reload is removed: in Odoo 20
+  selecting a filter no longer reloads the page and core restores that
+  state itself.
 
 19.0.0.1.2 (2026-10-22)
 -----------------------
@@ -156,6 +173,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attribute_filter>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_attribute_filter>`_ project on GitHub.
 
 You are welcome to contribute.

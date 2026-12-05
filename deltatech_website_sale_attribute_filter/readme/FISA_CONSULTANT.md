@@ -11,15 +11,20 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 
 ## 1. Scop business
 
-În magazinul online Odoo, filtrele din stânga listei de produse (culoare, mărime etc.) arată toate
-valorile definite pe atribut, indiferent dacă vreun produs din pagina curentă le are. Într-o categorie
-de tricouri, clientul vede și culorile hanoracelor, iar la alegerea lor obține o listă goală.
+În Odoo 20, filtrele din stânga listei de produse (culoare, mărime etc.) arată doar valorile folosite
+de produsele din categoria deschisă sau din rezultatul căutării, dar ignoră filtrele deja alese: după
+ce clientul alege culoarea *Roșu*, filtrul de mărime arată în continuare și mărimile pe care nu le are
+niciun produs roșu, iar la alegerea lor obține o listă goală.
 
-Modulul `deltatech_website_sale_attribute_filter` restrânge valorile afișate în filtre la cele folosite
-de produsele găsite: în categoria deschisă, în rezultatul căutării și după filtrele deja alese (pe toate
-paginile rezultatului, nu doar pe pagina curentă). Valorile pe care nu le are niciun produs găsit nu mai
-apar. În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
-filtre desfăcute, panoul de filtre de pe mobil și poziția de derulare.
+Modulul `deltatech_website_sale_attribute_filter` restrânge valorile afișate în filtre și după filtrele
+deja alese (alte atribute, etichete, preț, *La reducere* / *În stoc*), pe toate paginile rezultatului,
+nu doar pe pagina curentă. La atributul pe care clientul l-a filtrat deja, modulul ignoră doar selecția
+acelui atribut, așa că se pot bifa mai multe valori ale aceluiași atribut (de exemplu două culori).
+Valorile alese rămân mereu vizibile, ca să poată fi debifate.
+
+Din Odoo 20, alegerea unei valori nu mai reîncarcă pagina (lista se actualizează pe loc), iar Odoo
+păstrează singur secțiunile de filtre desfăcute, panoul de filtre de pe mobil și poziția de derulare;
+mecanismul propriu al modulului din 19.0 pentru acestea a fost scos.
 
 ## 2. Bază legală și context
 
@@ -59,9 +64,12 @@ Ce arată filtrele, cu și fără modul:
 
 | Pagina | Culoare | Mărime | Fără modul |
 |---|---|---|---|
-| Toate produsele | Roșu, Albastru, Negru, Alb | S, M, L, XL | toate cele 5 culori și 5 mărimi |
-| Categoria Tricouri | Roșu, Albastru | S, M | toate cele 5 culori și 5 mărimi |
-| Căutarea `hanorac` | Negru, Alb | L, XL | toate cele 5 culori și 5 mărimi |
+| Toate produsele | Roșu, Albastru, Negru, Alb | S, M, L, XL | la fel (standard în Odoo 20) |
+| Categoria Tricouri | Roșu, Albastru | S, M | la fel (standard în Odoo 20) |
+| Căutarea `hanorac` | Negru, Alb | L, XL | la fel (standard în Odoo 20) |
+| Tricouri, cu *Roșu* bifat | Roșu, Albastru (se poate bifa a doua culoare) | S, M | Mărime: S, M |
+| Tricouri, cu *Mărime M* bifat | Roșu, Albastru | S, M | Culoare: Roșu, Albastru |
+| Toate produsele, cu *Albastru* bifat | Roșu, Albastru, Negru, Alb | S, M | Mărime: S, M, L, XL |
 
 Modulul nu adaugă câmpuri și nu are setări.
 
@@ -114,8 +122,8 @@ Modulul nu adaugă câmpuri și nu are setări.
 1. **Găsiți pe ecran** textul căutat (1) și filtrele (2).
 2. **Verificați** că filtrele arată doar valorile produsului găsit: **Culoare** *Negru* și *Alb*,
    **Mărime** *L* și *XL*.
-3. Alegeți o valoare din filtre: pagina se reîncarcă, iar secțiunile de filtre desfăcute, panoul de
-   filtre de pe mobil (dacă era deschis) și poziția de derulare rămân cum erau.
+3. Alegeți o valoare din filtre: lista se actualizează pe loc, iar filtrele celorlalte atribute se
+   restrâng la valorile produselor rămase; în atributul filtrat se poate bifa și o a doua valoare.
 
 ![Rezultatele căutării pentru hanorac: caseta de căutare (1) cu textul hanorac; filtrele (2) Culoare doar cu negru și alb, Mărime doar cu L și XL; în dreapta, Hanorac cu glugă](../static/description/04_cautare_valori_filtrate.png)
 
@@ -132,7 +140,7 @@ contabilă asociată.
 | `product` (Produse) | Atributele, valorile și liniile de atribute ale produselor, din care se află valorile folosite |
 
 **Ce e automat:** calculul valorilor folosite de produsele găsite (categorie, căutare, filtre alese),
-ascunderea celorlalte, păstrarea stării filtrelor la reîncărcarea paginii.
+ascunderea celorlalte; la atributul filtrat se ignoră propria selecție.
 
 **Ce rămâne manual:** definirea atributelor și a valorilor, alegerea tipului de afișare, publicarea
 produselor.
@@ -146,10 +154,9 @@ produselor.
       nu doar de pe pagina curentă.
 - [ ] Restrângerea funcționează pentru fiecare tip de afișare folosit (Culoare, Radio, Multi-bifă,
       Pastile, Selectează, Imagine) și în panoul de filtre de pe mobil.
-- [ ] Cu filtrele în varianta pliabilă (opțiune a editorului site-ului), o secțiune desfăcută rămâne
-      desfăcută după alegerea unei valori; pe mobil, panoul de filtre se redeschide singur.
-- [ ] Comportament actual, semnalat pentru corectare (vezi secțiunea 9): după alegerea unei valori,
-      lista se restrânge la valorile produselor rămase.
+- [ ] După alegerea unei valori, filtrele celorlalte atribute arată doar valorile produselor rămase.
+- [ ] În atributul filtrat se pot bifa mai multe valori (de exemplu două culori); valorile bifate rămân
+      vizibile.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -159,7 +166,6 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 |---|---|---|
 | Un atribut nu apare deloc în filtre | Atributul are **Filtru pentru magazinul online** = *Ascuns* sau niciun produs găsit nu îl folosește | Setați *Vizibil* pe atribut; verificați produsele |
 | O valoare existentă lipsește din filtre | Niciun produs găsit nu are valoarea pe linia lui de atribute | Adăugați valoarea pe produs (tabul **Atribute și variante**) |
-| După alegerea unei culori, celelalte culori dispar din filtru și nu se mai poate bifa a doua | Lista de valori se calculează după produsele rămase după filtrare, deci valorile produselor excluse nu mai apar | Deselectați valoarea aleasă (sau reveniți la categorie) și alegeți alta; comportament semnalat pentru corectare |
 | Filtrele nu apar deloc | Filtrele de atribute sunt dezactivate pe pagina **Magazin** | Activați-le din editorul site-ului, pe pagina **Magazin** |
 
 ## 10. Capturi de ecran

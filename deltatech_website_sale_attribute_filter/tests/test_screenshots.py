@@ -39,7 +39,7 @@ class TestAttributeFilterScreenshots(ScreenshotCase or object):
         cls.env.ref("base.group_user").write(
             {"implied_ids": [Command.link(cls.env.ref("product.group_product_variant").id)]}
         )
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env["website"].search([], limit=1)
         lang_ro = cls.env.ref("base.lang_ro")
         lang_en = cls.env.ref("base.lang_en")
         cls.website.write(

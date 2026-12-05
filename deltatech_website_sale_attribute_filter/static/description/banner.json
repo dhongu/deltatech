@@ -5,6 +5,6 @@
   "features": [
     "Filters by visible products only",
     "Works with all attribute display types",
-    "Keeps filter state after page reload"
+    "Tick several values of one attribute"
   ]
 }

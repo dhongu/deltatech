@@ -16,10 +16,10 @@ values used by the products found.
    ![Category T-shirts: the active category (1) and the filters (2) with only red and blue, sizes S and M](static/description/en/03_categorie_valori_filtrate.png)
 
 4. After a search, the filters show only the values of the products found. When a value is selected,
-   the page reloads and the expanded filter sections, the mobile filters panel and the scroll position
-   are kept.
+   the list is updated in place and the filters of the other attributes narrow to the products left.
 
    ![Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL](static/description/en/04_cautare_valori_filtrate.png)
 
 The values are computed from all the products found (every result page), after the filters already
-selected: once a value is selected, values used only by the products it excludes are no longer listed.
+selected. For an attribute that is already filtered, only its own selection is ignored, so a second
+value of the same attribute (a second colour, for instance) can still be ticked.
