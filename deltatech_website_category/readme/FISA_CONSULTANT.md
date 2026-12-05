@@ -26,7 +26,7 @@ ramuri pliate se încarcă abia când vizitatorul o deschide. Vizual, nimic nu s
 Modulul nu are temei legal: este o îmbunătățire a administrării catalogului online, fără efect asupra
 documentelor contabile sau fiscale. Context pentru consultant:
 
-- Categoriile eCommerce (*Site web → Comerț electronic → Produse → Categorii din magazinul online*)
+- Categoriile eCommerce (*Pagină web → eCommerce → Produse → Categorii*, lista **eCommerce Categorii**)
   sunt diferite de categoriile interne de produs (folosite în contabilitate și stoc); modulul atinge
   doar categoriile eCommerce.
 - Arhivarea ascunde categoria, nu și produsele: un produs care are și alte categorii rămâne vizibil în
@@ -39,7 +39,7 @@ documentelor contabile sau fiscale. Context pentru consultant:
 
 | Rol | Ce face |
 |---|---|
-| Administrator magazin online (*Site web / Editor și Designer* sau *Vânzări / Administrator*) | Arhivează și restaurează categoriile eCommerce |
+| Administrator magazin online (*Pagină web / Editor și Designer* împreună cu *Vânzări / Utilizator*, pentru meniul eCommerce, sau *Vânzări / Administrator*) | Arhivează și restaurează categoriile eCommerce |
 | Vizitator / client al magazinului | Navighează în arborele de categorii; nu mai vede categoriile arhivate |
 
 **Roluri recomandate la testare:** un administrator pentru lista de categorii; o fereastră privată a
@@ -75,7 +75,7 @@ Câmpul adăugat de modul, pe categoria eCommerce:
 
 ### Pasul 1 — Arhivați o categorie care nu mai e necesară
 
-**Meniu:** *Site web → Comerț electronic → Produse → Categorii din magazinul online*.
+**Meniu:** *Pagină web → eCommerce → Produse → Categorii* (lista **eCommerce Categorii**).
 
 1. Bifați rândul categoriei **Promoții Black Friday**.
 2. Deschideți meniul **Acțiuni** (rotița) din bara de sus și alegeți **Arhivează**; confirmați în
@@ -83,7 +83,7 @@ Câmpul adăugat de modul, pe categoria eCommerce:
 3. Categoria dispare din listă și din meniul de categorii al magazinului. Produsele ei rămân în
    celelalte categorii. Comanda există doar în listă: formularul categoriei nu are **Arhivează**.
 
-![Lista Categorii din magazinul online: rândul Promoții Black Friday bifat (1); meniul Acțiuni deschis, cu comanda Arhivează (2)](../static/description/01_categorii_arhivare.png)
+![Lista eCommerce Categorii: rândul Promoții Black Friday bifat (1); meniul Acțiuni deschis, cu comanda Arhivează (2)](../static/description/01_categorii_arhivare.png)
 
 ### Pasul 2 — Afișați categoriile arhivate
 
@@ -101,15 +101,14 @@ Câmpul adăugat de modul, pe categoria eCommerce:
 **Meniu:** lista filtrată de la pasul 2.
 
 1. **Găsiți pe ecran** rândurile rămase: sunt doar categoriile arhivate (aici una, **Colecția vară
-   2025**). **Atenție:** în listă, coloana **Nume afișat** apare goală pentru categoriile arhivate;
-   deschideți rândul ca să vedeți numele în formular.
+   2025**). Coloana **Nume afișat** arată numele și pentru categoriile arhivate; la o subcategorie
+   arhivată apare calea completă a părinților (ex. *Încălțăminte / Sandale*, dacă Sandale ar fi
+   arhivată), chiar dacă și părintele e arhivat. Aici, Colecția vară 2025 e de prim nivel, deci
+   apare fără cale.
 2. Bifați rândul, deschideți **Acțiuni** și alegeți **Dezarhivează**.
 3. Categoria reapare în listă și în magazin, cu produsele ei.
 
-![Lista filtrată: un singur rând, categoria arhivată, bifat (1) și cu numele gol în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
-
-> Din 20.0 categoria arhivată își păstrează numele (cu calea părinților) în coloana **Nume afișat**;
-> captura de mai sus e încă din 19.0.
+![Lista filtrată: un singur rând, categoria arhivată Colecția vară 2025, bifat (1) și cu numele afișat în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
 
 ### Pasul 4 — Verificați meniul de categorii din magazin
 
@@ -130,7 +129,7 @@ ramurii, fără săgeată vizibilă în tema standard).
 1. **Verificați** că sub **Încălțăminte** apar **Sneakers** și **Sandale**. Ele sunt aduse de la server
    abia acum; o a doua deschidere a aceleiași ramuri nu le mai cere din nou.
 2. Linkurile subcategoriilor se comportă ca linkurile standard din Odoo 20: duc la adresa completă a
-   categoriei (cu calea părinților), păstrează căutarea și sortarea și resetează filtrele.
+   categoriei (cu calea părinților), păstrează sortarea și resetează filtrele.
 
 ![Lista Categorii cu ramura Încălțăminte deschisă: zona de deschidere (1) din dreapta numelui și subcategoriile încărcate (2), Sneakers și Sandale](../static/description/05_magazin_ramura_deschisa.png)
 
@@ -147,7 +146,7 @@ contabilă asociată.
 | `product` (Produse) | Produsele asociate categoriilor eCommerce; legătura rămâne și după arhivare |
 
 **Ce e automat:** ascunderea categoriilor arhivate în magazin, încărcarea subcategoriilor la deschiderea
-unei ramuri, păstrarea sortării și filtrelor în linkurile încărcate.
+unei ramuri, linkuri încărcate care păstrează sortarea și resetează filtrele, ca în Odoo standard.
 
 **Ce rămâne manual:** arhivarea și restaurarea categoriilor; afișarea celor arhivate prin filtru
 personalizat.
@@ -159,6 +158,8 @@ personalizat.
 - [ ] Produsele categoriei arhivate rămân vizibile în celelalte categorii și în **Toate produsele**.
 - [ ] Filtrul personalizat **Activ** nu este setat arată doar categoriile arhivate; după
       **Dezarhivează**, categoria revine în magazin.
+- [ ] În lista filtrată, categoriile arhivate apar cu numele complet (cu calea părinților), nu cu
+      rândul gol.
 - [ ] Cu lista de categorii pliabilă, sursa paginii **Magazin** nu conține subcategoriile ramurilor
       pliate; la deschiderea unei ramuri, subcategoriile apar.
 - [ ] Pe pagina unei categorii, ramura care duce la ea este deschisă și completă de la început.

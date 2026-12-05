@@ -16,30 +16,111 @@ Sale Pallet
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sale_pallet
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_pallet/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_pallet
-    :alt: 2 automated tests · 86% code coverage
+    :alt: 9 automated tests · 86% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
+
+Adds the pallets required by the goods to the quotations and sales
+orders, automatically.
 
 Features:
 
-- create a product category with the "Pallet" option enabled
-- select the pallet product and put in the the above category
-- select a min quantity for a pallet
-- when creating a sale order with a product that requires pallets, if
-  you reach the min qty for a pallet, the system will automatically add
-  a pallet product to the order
-- the system will increase the quantity of required pallets when you
-  reach the next multiple of the min qty for a pallet
+- on the product, set the **Pallet Product** (the product that
+  represents the pallet, sold at its own price) and the **Pallet Qty
+  Min** (the quantity that fills one pallet); the computed **Pallet
+  Price** shows the price of a full pallet: the pallet quantity at the
+  product sales price plus the pallet sales price
+- when the order lines change, the pallet line is added or updated with
+  the number of **full pallets** (rounded down, counted on each line and
+  summed for the lines that share the same pallet); below one full
+  pallet no pallet is added
+- removing the last product that needs a pallet also removes the pallet
+  line added automatically for it (on a confirmed order its quantity is
+  set to 0); pallet lines added by hand are kept
+- on customer invoices, the **Show pallets status** button opens the
+  sales analysis of the customer's pallets (products of the categories
+  marked **Pallet**): quantities delivered and invoiced, by unit price
+
+The quantity is compared to the pallet quantity as entered on the line,
+without unit of measure conversion. Pallets are computed in the order
+form; for the eCommerce cart, install ``deltatech_sale_pallet_website``.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Mark the product category of the pallets with **Pallet** (*Inventory
+   > Configuration > Products > Product Categories*). The flag tells the
+   invoice button which products are pallets; it does not trigger the
+   pallet lines.
+
+   |Product category Pallets with the Pallet checkbox (1) enabled|
+
+2. On the product (*Sales > Products > Products*), tab **Inventory**,
+   section **Palletizing**, set the **Pallet Product** and the **Pallet
+   Qty Min** (the quantity that fills one pallet). The **Pallet Price**
+   is computed: the pallet quantity at the sales price plus the price of
+   the pallet (here 100 × 2.50 + 45.00 = 295.00), without taxes and
+   pricelist.
+
+   |Product form, tab Inventory, section Palletizing: Pallet Product (1)
+   EURO pallet, Pallet Qty Min (2) 100.00 and the computed Pallet Price
+   (3) 295.00|
+
+3. On a quotation (*Sales > Orders > Quotations*), add the product: the
+   pallet line is added by itself with the number of full pallets. 250
+   bricks at 100 per pallet give 2 pallets (rounded down). The pallet
+   line follows every quantity change and is removed with the last
+   product that needs it; on a confirmed order it stays with quantity 0.
+
+   |Quotation lines: the solid brick with quantity 250.00 (1) and the
+   EURO pallet with quantity 2.00 (2), total 715.00 lei|
+
+4. On the customer invoice, click **Show pallets status**.
+
+   |Posted customer invoice with the solid brick and EURO pallet lines;
+   the Show pallets status button (1) at the top|
+
+5. The sales analysis opens as a pivot table with the pallets of the
+   customer's confirmed orders: quantity delivered, quantity invoiced
+   and unit price.
+
+   |Sales Analysis pivot: EURO pallet at 45, Qty Delivered 3.00, Qty
+   Invoiced 1.00, Unit Price 45.00 lei|
+
+Pallets are counted on each order line: two lines of 60 units at 100 per
+pallet add no pallet. The line quantity is not converted to the product
+unit of measure. Products without a **Pallet Product** or a **Pallet Qty
+Min** are sold as usual.
+
+.. |Product category Pallets with the Pallet checkbox (1) enabled| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet/static/description/en/01_categorie_palet.png
+.. |Product form, tab Inventory, section Palletizing: Pallet Product (1) EURO pallet, Pallet Qty Min (2) 100.00 and the computed Pallet Price (3) 295.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet/static/description/en/02_produs_paletizare.png
+.. |Quotation lines: the solid brick with quantity 250.00 (1) and the EURO pallet with quantity 2.00 (2), total 715.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet/static/description/en/03_comanda_linie_palet.png
+.. |Posted customer invoice with the solid brick and EURO pallet lines; the Show pallets status button (1) at the top| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet/static/description/en/04_factura_buton_paleti.png
+.. |Sales Analysis pivot: EURO pallet at 45, Qty Delivered 3.00, Qty Invoiced 1.00, Unit Price 45.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet/static/description/en/05_situatie_paleti.png
+
 Changelog
 =========
+
+20.0.1.0.14
+===========
+
+- Forward-port from 19.0 (#3556): pallets are now added to the quotation
+  also when ``deltatech_sale_add_extra_line`` is installed; removing the
+  last product that needs pallets also removes the pallet line added
+  automatically for it (on a confirmed order its quantity is set to 0),
+  pallet lines added by hand are kept; the product "Pallet Price" is
+  refreshed when the product price, the pallet product, its price or the
+  minimum quantity per pallet changes.
 
 20.0.1.0.13
 ===========

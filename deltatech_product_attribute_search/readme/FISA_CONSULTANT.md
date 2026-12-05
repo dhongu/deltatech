@@ -83,6 +83,8 @@ Atribute*), deschideți atributul **Soi**.
 1. **Găsiți pe ecran** bifa **Căutabil**, sub **Creare variantă**.
 2. **Verificați** că este bifată: valorile atributului (*Gala Mast*, *Idared*) vor fi găsite la
    căutarea produselor.
+3. Pentru o privire de ansamblu, în lista **Atribute** afișați coloana opțională **Căutabil** (meniul
+   de coloane din dreapta antetului listei): vedeți dintr-o dată ce atribute sunt incluse în căutare.
 
 ![Formularul atributului Soi: tip de afișare Radio, creare variantă Imediat, eticheta Căutabil (1), cu bifa activă; în tabul Valori atribute, valorile Gala Mast și Idared](../static/description/01_atribut_cautabil.png)
 
@@ -115,7 +117,8 @@ tabul **Produse**, **Adaugă un produs**.
 
 **Meniu:** *Achiziții → Configurare → Produse → Atribute*, deschideți atributul **Clasă calitate**.
 
-1. **Găsiți pe ecran** bifa **Căutabil**.
+1. **Găsiți pe ecran** bifa **Căutabil**. (Coloana opțională **Căutabil** din lista **Atribute** doar
+   arată starea; bifa se schimbă din formularul atributului.)
 2. Debifați-o pentru atributele ale căror valori (aici *I* și *II*) s-ar potrivi cu aproape orice
    text tastat și ar împinge variantele căutate în afara listei. Salvați (iconița nor) sau ieșiți din
    formular, unde Odoo salvează automat.
