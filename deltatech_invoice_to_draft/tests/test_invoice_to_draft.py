@@ -96,3 +96,15 @@ class TestInvoiceToDraft(AccountTestInvoicingCommon):
         # direct server-side call (not a remote request), e.g. from another module
         self.invoice.button_draft()
         self.assertEqual(self.invoice.state, "draft")
+
+    def test_reset_selected_to_draft_without_group_refused(self):
+        """Odoo 20 list/kanban "Reset to Draft" action follows the same permission."""
+        self.env.user.group_ids -= self.group_reset
+        with self.assertRaises(AccessError):
+            self.invoice.action_reset_selected_to_draft()
+        self.assertEqual(self.invoice.state, "posted")
+
+    def test_reset_selected_to_draft_with_group_allowed(self):
+        self.env.user.group_ids |= self.group_reset
+        self.invoice.action_reset_selected_to_draft()
+        self.assertEqual(self.invoice.state, "draft")

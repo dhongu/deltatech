@@ -14,14 +14,14 @@ Invoice to Draft
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_invoice_to_draft
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_to_draft
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_invoice_to_draft/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_invoice_to_draft/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_invoice_to_draft
-    :alt: 9 automated tests · 100% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_to_draft/tests
+    :alt: 14 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -98,11 +98,11 @@ Limits:
 - For an invoice already sent to the customer, the correction is a
   credit note, not a reset to draft.
 
-.. |User form in developer mode, Extra Rights section, with Can reset account move to draft checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_to_draft/static/description/en/01_drept_utilizator.png
-.. |Posted customer invoice opened by a user without the right, without Reset to Draft| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_to_draft/static/description/en/02_factura_fara_drept.png
-.. |The same posted invoice opened by an authorized user, with Reset to Draft and Cancel Entry highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_to_draft/static/description/en/03_factura_cu_drept.png
-.. |Invoice reset to draft, with the Confirm button available again| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_to_draft/static/description/en/04_factura_in_ciorna.png
-.. |Invoice in the Cancelled state after Cancel Entry| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_to_draft/static/description/en/05_factura_anulata.png
+.. |User form in developer mode, Extra Rights section, with Can reset account move to draft checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_to_draft/static/description/en/01_drept_utilizator.png
+.. |Posted customer invoice opened by a user without the right, without Reset to Draft| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_to_draft/static/description/en/02_factura_fara_drept.png
+.. |The same posted invoice opened by an authorized user, with Reset to Draft and Cancel Entry highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_to_draft/static/description/en/03_factura_cu_drept.png
+.. |Invoice reset to draft, with the Confirm button available again| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_to_draft/static/description/en/04_factura_in_ciorna.png
+.. |Invoice in the Cancelled state after Cancel Entry| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_to_draft/static/description/en/05_factura_anulata.png
 
 Changelog
 =========
@@ -168,6 +168,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_invoice_to_draft>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_to_draft>`_ project on GitHub.
 
 You are welcome to contribute.

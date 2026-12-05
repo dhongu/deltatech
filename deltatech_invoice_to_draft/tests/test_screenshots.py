@@ -5,7 +5,7 @@
 # (fișă) și EN (USAGE.md), plus GIF-ul demo EN.
 #
 # Rulare:
-#   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_invoice_to_draft,l10n_ro_doc_screenshots \
+#   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_invoice_to_draft,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
 import unittest
 
@@ -15,9 +15,12 @@ from odoo.tests import new_test_user, tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 try:
-    from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
 except ImportError:
-    ScreenshotCase = None
+    try:
+        from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    except ImportError:
+        ScreenshotCase = None
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
@@ -28,7 +31,7 @@ class TestInvoiceToDraftScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
     @AccountTestInvoicingCommon.setup_country("ro")
     def setUpClass(cls):
         if ScreenshotCase is None:
-            raise unittest.SkipTest("l10n_ro_doc_screenshots indisponibil")
+            raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         cls.prepare_ro_company(name="Demo Contab SRL")
         env = cls.env
@@ -54,7 +57,10 @@ class TestInvoiceToDraftScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
             company_ids=[(6, 0, company.ids)],
         )
 
-        cls.client = env["res.partner"].create({"name": "Alfa Distribuție SRL", "is_company": True})
+        # Odoo 20: is_company e calculat (entitate comercială + CUI) — firma se marchează prin CUI
+        cls.client = env["res.partner"].create(
+            {"name": "Alfa Distribuție SRL", "vat": "RO18547290", "country_id": env.ref("base.ro").id}
+        )
         product = env["product.product"]
         cls.paint = product.create({"name": "Vopsea lavabilă 15 L", "list_price": 120})
         cls.brush = product.create({"name": "Pensulă plată 50 mm", "list_price": 10})

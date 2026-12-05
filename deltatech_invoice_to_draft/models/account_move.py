@@ -8,7 +8,7 @@ from odoo import models
 from odoo.exceptions import AccessError
 
 # Modules whose functions dispatch a public model method called remotely: the web client
-# (call_kw / call_button), XML-RPC / JSON-RPC (execute_kw) and the Odoo 19 /json/2 API.
+# (call_kw / call_button), XML-RPC / JSON-RPC (execute_kw) and the /json/2 API.
 _RPC_DISPATCH_MODULES = ("odoo.service.model", "odoo.addons.rpc.controllers.json2")
 # Public methods that reset a posted move as their own action: called remotely, they are
 # the user's request to reset, so the frames below them do not count as an internal caller.
@@ -49,6 +49,13 @@ class AccountMove(models.Model):
         if _is_rpc_entry_point():
             self._check_reset_to_draft_access()
         return super().button_draft()
+
+    def action_reset_selected_to_draft(self):
+        # Odoo 20: "Reset to Draft" server action on the list / kanban views of journal
+        # entries (account.accountant_reset_to_draft_entries_action). It calls button_draft
+        # from server code, so the RPC check in button_draft does not see it.
+        self._check_reset_to_draft_access()
+        return super().action_reset_selected_to_draft()
 
     def button_draft_cancel(self):
         self._check_reset_to_draft_access()

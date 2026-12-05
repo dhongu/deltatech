@@ -6,7 +6,7 @@
 {
     "name": "Invoice to Draft",
     "summary": "Restricted access to reset account move to draft",
-    "version": "19.0.2.0.5",
+    "version": "20.0.2.0.5",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
