@@ -55,7 +55,7 @@ class PurchaseOrder(models.Model):
     def _import_lines_prepare_line(self, row):
         vals = {"product_id": row["product"].id, "product_qty": row["quantity"]}
         if row["uom"]:
-            vals["product_uom_id"] = row["uom"].id
+            vals["uom_id"] = row["uom"].id
         if "price_unit" in row:
             vals["price_unit"] = row["price_unit"]
         if "discount" in row:

@@ -14,16 +14,13 @@ Import Lines in Purchase Orders
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_purchase
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_purchase
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_import_lines_purchase/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_import_lines_purchase/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_import_lines_purchase
-    :alt: 3 automated tests · 84% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Adds an **Import Lines** button on requests for quotation (draft and
 sent purchase orders) that loads the order lines from a file with the
@@ -115,13 +112,13 @@ Usage
    |Saved mapping of the vendor: document type Purchase Order, the
    vendor, Match Product By Vendor Product Code and the mapped columns|
 
-.. |Vendor pricelist line of the product DA-03: the vendor and its Vendor Product Code F-7710 highlighted, the unit price 820.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/01_cod_produs_furnizor.png
-.. |Request for quotation of the vendor, still without lines, with the Import Lines button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/02_cerere_oferta_buton_import.png
-.. |Import Lines wizard, File step: the vendor file loaded and Match Product By set to Vendor Product Code| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/03_asistent_cod_furnizor.png
-.. |Columns step: the code column mapped on Product, the quantity and price columns recognised, the name column cleared, and the mapping saved only for this partner| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/04_asistent_coloane.png
-.. |Preview: the code of another vendor Product not found in red, the two codes of the vendor matched and OK, one with the price from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/05_asistent_previzualizare.png
-.. |Request for quotation with the imported lines: one at the vendor pricelist price, one at the price from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/06_cerere_oferta_linii_importate.png
-.. |Saved mapping of the vendor: document type Purchase Order, the vendor, Match Product By Vendor Product Code and the mapped columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_purchase/static/description/en/07_mapare_furnizor.png
+.. |Vendor pricelist line of the product DA-03: the vendor and its Vendor Product Code F-7710 highlighted, the unit price 820.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/01_cod_produs_furnizor.png
+.. |Request for quotation of the vendor, still without lines, with the Import Lines button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/02_cerere_oferta_buton_import.png
+.. |Import Lines wizard, File step: the vendor file loaded and Match Product By set to Vendor Product Code| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/03_asistent_cod_furnizor.png
+.. |Columns step: the code column mapped on Product, the quantity and price columns recognised, the name column cleared, and the mapping saved only for this partner| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/04_asistent_coloane.png
+.. |Preview: the code of another vendor Product not found in red, the two codes of the vendor matched and OK, one with the price from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/05_asistent_previzualizare.png
+.. |Request for quotation with the imported lines: one at the vendor pricelist price, one at the price from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/06_cerere_oferta_linii_importate.png
+.. |Saved mapping of the vendor: document type Purchase Order, the vendor, Match Product By Vendor Product Code and the mapped columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_purchase/static/description/en/07_mapare_furnizor.png
 
 Changelog
 =========
@@ -166,6 +163,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_purchase>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_purchase>`_ project on GitHub.
 
 You are welcome to contribute.

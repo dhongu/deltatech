@@ -13,8 +13,8 @@ class TestImportLinesPurchase(ImportLinesCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.vendor = cls.env["res.partner"].create({"name": "Import Vendor", "is_company": True})
-        cls.other_vendor = cls.env["res.partner"].create({"name": "Other Vendor", "is_company": True})
+        cls.vendor = cls.env["res.partner"].create({"name": "Import Vendor"})
+        cls.other_vendor = cls.env["res.partner"].create({"name": "Other Vendor"})
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Import Screw",

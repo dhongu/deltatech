@@ -12,13 +12,13 @@
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_import_lines_purchase,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
-import base64
 import io
 import json
 import unittest
 
 from odoo import Command
 from odoo.tests import tagged
+from odoo.tools.binary import BinaryBytes
 
 try:
     from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
@@ -70,15 +70,12 @@ class TestImportLinesPurchaseScreenshots(ScreenshotCase or object):
         # GIF-ul apasă Următorul/Previzualizare în browser, ca utilizator obișnuit: cititorul de fișiere al
         # asistentului șterge înregistrarea base_import.import, pe care niciun grup nu are voie s-o șteargă
         # (AccessError în interfață). Până la corectarea în deltatech_import_lines, dreptul se dă doar în test.
-        env["ir.model.access"].create(
+        env["ir.access"].create(
             {
                 "name": "fise_screenshots: base_import.import unlink",
                 "model_id": env.ref("base_import.model_base_import_import").id,
                 "group_id": env.ref("base.group_user").id,
-                "perm_read": True,
-                "perm_write": True,
-                "perm_create": True,
-                "perm_unlink": True,
+                "operation": "crud",
             }
         )
         cls.ron = env.ref("base.RON")
@@ -90,8 +87,8 @@ class TestImportLinesPurchaseScreenshots(ScreenshotCase or object):
             {"name": "TVA 21%", "amount": 21.0, "type_tax_use": "purchase", "tax_group_id": tax_group.id}
         )
         taxes = {"supplier_taxes_id": [Command.set(purchase_tax.ids)]}
-        cls.vendor = env["res.partner"].create({"name": "Furnizor Exemplu SRL", "is_company": True})
-        cls.other_vendor = env["res.partner"].create({"name": "Alt Furnizor SRL", "is_company": True})
+        cls.vendor = env["res.partner"].create({"name": "Furnizor Exemplu SRL"})
+        cls.other_vendor = env["res.partner"].create({"name": "Alt Furnizor SRL"})
         product = env["product.product"]
         cls.cabinet = product.create(
             {
@@ -148,7 +145,7 @@ class TestImportLinesPurchaseScreenshots(ScreenshotCase or object):
             book.active.append(row)
         buffer = io.BytesIO()
         book.save(buffer)
-        return base64.b64encode(buffer.getvalue())
+        return BinaryBytes(buffer.getvalue())
 
     @staticmethod
     def _rows(lang="ro_RO"):
