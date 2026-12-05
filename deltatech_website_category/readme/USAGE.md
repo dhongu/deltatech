@@ -11,8 +11,7 @@
    ![Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)](static/description/en/02_filtru_categorii_arhivate.png)
 
 3. Check the archived category, open **Actions** and choose **Unarchive**: it is back in the list and
-   in the shop. Archived categories show an empty *Display Name* in the list; open the row to see the
-   name.
+   in the shop. Archived categories keep their full name (with the parent path) in the list.
 
    ![Filtered list with one archived category checked (1), its name column empty, and the Actions menu showing Unarchive (2)](static/description/en/03_categorii_dezarhivare.png)
 

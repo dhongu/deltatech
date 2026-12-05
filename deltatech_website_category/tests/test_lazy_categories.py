@@ -118,3 +118,20 @@ class TestLazyCategories(HttpCase):
 
         self.assertIn("TB Child Category", body)
         self.assertNotIn("data-lazy-category", body)
+
+    def test_fetched_links_use_nested_category_url(self):
+        """Since 20.0 the category links come from core's nested ``website_url``."""
+        response = self.url_open(f"/shop/category_children/{self.root.id}")
+
+        self.assertIn(self.child.website_url, response.text)
+        self.assertIn(self.env["ir.http"]._slug(self.root), self.child.website_url)
+
+    def test_archived_category_keeps_display_name(self):
+        """An archived category keeps a readable name (dhongu/deltatech#4535)."""
+        self.child.active = False
+        self.env.invalidate_all()
+
+        self.assertEqual(self.child.display_name, "TB Root Category / TB Child Category")
+        self.assertEqual(self.grandchild.display_name, "TB Root Category / TB Child Category / TB Grandchild Category")
+        # the archived branch is hidden from the shop sidebar
+        self.assertNotIn("TB Child Category", self.url_open("/shop").text)

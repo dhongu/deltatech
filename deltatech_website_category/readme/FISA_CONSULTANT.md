@@ -108,6 +108,9 @@ Câmpul adăugat de modul, pe categoria eCommerce:
 
 ![Lista filtrată: un singur rând, categoria arhivată, bifat (1) și cu numele gol în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
 
+> Din 20.0 categoria arhivată își păstrează numele (cu calea părinților) în coloana **Nume afișat**;
+> captura de mai sus e încă din 19.0.
+
 ### Pasul 4 — Verificați meniul de categorii din magazin
 
 **Meniu:** magazinul online, *Magazin*.
@@ -126,7 +129,8 @@ ramurii, fără săgeată vizibilă în tema standard).
 
 1. **Verificați** că sub **Încălțăminte** apar **Sneakers** și **Sandale**. Ele sunt aduse de la server
    abia acum; o a doua deschidere a aceleiași ramuri nu le mai cere din nou.
-2. Linkurile subcategoriilor păstrează sortarea și filtrele paginii curente, ca linkurile standard.
+2. Linkurile subcategoriilor se comportă ca linkurile standard din Odoo 20: duc la adresa completă a
+   categoriei (cu calea părinților), păstrează căutarea și sortarea și resetează filtrele.
 
 ![Lista Categorii cu ramura Încălțăminte deschisă: zona de deschidere (1) din dreapta numelui și subcategoriile încărcate (2), Sneakers și Sandale](../static/description/05_magazin_ramura_deschisa.png)
 
@@ -167,7 +171,6 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 | Ce vede operatorul | Cauză | Remediere |
 |---|---|---|
 | Nu găsiți categoriile arhivate în listă | Lista nu are filtru gata făcut pentru ele | **Filtru personalizat**: **Activ** nu este setat |
-| Categoria arhivată apare cu numele gol în listă | Numele afișat (cu calea părinților) se construiește doar din categoriile active | Deschideți rândul pentru a vedea numele; comportament semnalat pentru corectare |
 | Subcategoriile unei categorii arhivate nu mai apar în meniul magazinului | Arborele pornește de la categoriile de prim nivel active; ramura arhivată cade cu tot cu copii | Mutați subcategoriile sub alt părinte sau dezarhivați părintele |
 | Ramura se deschide goală (nu apar subcategoriile) | Încărcarea de la server a eșuat (ex. conexiune întreruptă) | Închideți și redeschideți ramura; încărcarea se reia la următoarea deschidere |
 | Arborele nu e pliabil | Opțiunea **Restrânge categoria recursiv** nu este bifată | Bifați-o în editorul site-ului, pe pagina **Magazin**, la **Categorii** |
@@ -201,7 +204,6 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Explicați pașii filtrului personalizat pentru categoriile arhivate; nu există un filtru gata făcut.
 - Menționați că încărcarea la cerere nu cere nicio acțiune: e vizibilă doar ca o pagină mai rapidă pe
   cataloagele mari.
-- Atenționați că, până la corectare, categoriile arhivate apar fără nume în listă.
 
 ---
 

@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
 
-    <template id="categorie_link" inherit_id="website_sale.categorie_link">
-        <xpath expr="//a" position="attributes">
-            <attribute name="t-attf-onclick">location.href='#{keep(c.website_url)}';</attribute>
-        </xpath>
-    </template>
+    <!-- The 19.0 `categorie_link` override (onclick to `website_url`) is gone:
+         in 20.0 core builds the category link itself from `website_url`. -->
 
     <!--
         Render only the branch the visitor is looking at.

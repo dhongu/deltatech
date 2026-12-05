@@ -36,7 +36,7 @@ SELECT_AND_OPEN_ACTIONS_JS = """async () => {
     const row = rows.find((r) => r.innerText.includes("%(row)s")) || rows[0];
     row.querySelector(".o_list_record_selector input").click();
     await sleep(800);
-    (await waitFor(".o_cp_action_menus .fa-cog")).closest("button").click();
+    (await waitFor(".o_cp_action_menus button")).click();
     await waitFor(".o-dropdown--menu .o-dropdown-item");
     await sleep(400);
 }"""
@@ -87,7 +87,7 @@ class TestWebsiteCategoryScreenshots(ScreenshotCase or object):
             raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         cls.prepare_ro_company()
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env["website"].search([], limit=1)
         lang_ro = cls.env.ref("base.lang_ro")
         lang_en = cls.env.ref("base.lang_en")
         cls.website.write(

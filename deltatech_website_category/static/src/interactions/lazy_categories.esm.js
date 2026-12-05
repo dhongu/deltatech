@@ -1,5 +1,7 @@
 import {Interaction} from "@web/public/interaction";
+import {markup} from "@odoo/owl";
 import {registry} from "@web/core/registry";
+import {setElementContent} from "@web/core/utils/html";
 
 /**
  * Fill collapsed sidebar branches on first expand.
@@ -47,7 +49,8 @@ export class DeltatechLazyCategories extends Interaction {
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status}`);
             }
-            list.innerHTML = await this.waitFor(response.text());
+            // Server-rendered QWeb fragment of our own endpoint (escaped there).
+            setElementContent(list, markup(await this.waitFor(response.text())));
         } catch {
             // Leave the branch empty rather than breaking the page; clearing the
             // flag lets the next expand try again.
@@ -61,11 +64,18 @@ export class DeltatechLazyCategories extends Interaction {
      * @returns {String} empty when the page is the unfiltered shop
      */
     getActiveCategoryId() {
+        // Core renders the category of the page on the products header; it
+        // also survives the AJAX reload of the shop (filters, ribbons).
+        const fromHeader = document.querySelector("#o_wsale_products_header")?.dataset.categoryId;
+        if (fromHeader && fromHeader !== "false") {
+            return fromHeader;
+        }
         const fromQuery = new URLSearchParams(window.location.search).get("category");
         if (fromQuery) {
             return fromQuery;
         }
-        // /shop/category/<slug>-<id> — the id is the trailing number of the slug.
+        // /shop/category/<parent-slug>/.../<slug>-<id> — the id is the trailing
+        // number of the last slug.
         const match = window.location.pathname.match(/\/shop\/category\/.*?(\d+)\/?$/);
         return match ? match[1] : "";
     }

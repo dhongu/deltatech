@@ -14,14 +14,14 @@ eCommerce Product Category
     :target: https://odoo-community.org/page/development-status
     :alt: Alpha
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_category
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_category
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_category/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_category/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_category
-    :alt: 11 automated tests · 83% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_category/tests
+    :alt: 13 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -79,8 +79,7 @@ Usage
 
 3. Check the archived category, open **Actions** and choose
    **Unarchive**: it is back in the list and in the shop. Archived
-   categories show an empty *Display Name* in the list; open the row to
-   see the name.
+   categories keep their full name (with the parent path) in the list.
 
    |Filtered list with one archived category checked (1), its name
    column empty, and the Actions menu showing Unarchive (2)|
@@ -102,14 +101,30 @@ Usage
    |Categories list with the Footwear branch expanded: the expand area
    (1) and the subcategories loaded on demand (2), Sneakers and Sandals|
 
-.. |eCommerce Categories list: the Black Friday deals row is checked (1) and the Actions menu shows Archive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/01_categorii_arhivare.png
-.. |Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/02_filtru_categorii_arhivate.png
-.. |Filtered list with one archived category checked (1), its name column empty, and the Actions menu showing Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
-.. |Shop page: the Categories list (1) with All Products, Clothing, Footwear and Summer 2025 collection, without Black Friday deals; branches collapsed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/04_magazin_arbore_categorii.png
-.. |Categories list with the Footwear branch expanded: the expand area (1) and the subcategories loaded on demand (2), Sneakers and Sandals| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/05_magazin_ramura_deschisa.png
+.. |eCommerce Categories list: the Black Friday deals row is checked (1) and the Actions menu shows Archive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/01_categorii_arhivare.png
+.. |Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/02_filtru_categorii_arhivate.png
+.. |Filtered list with one archived category checked (1), its name column empty, and the Actions menu showing Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
+.. |Shop page: the Categories list (1) with All Products, Clothing, Footwear and Summer 2025 collection, without Black Friday deals; branches collapsed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/04_magazin_arbore_categorii.png
+.. |Categories list with the Footwear branch expanded: the expand area (1) and the subcategories loaded on demand (2), Sneakers and Sandals| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/05_magazin_ramura_deschisa.png
 
 Changelog
 =========
+
+20.0.1.1.2 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20. ``website_url`` and the category link are core
+  now (nested URLs ``/shop/category/<parent>/<child>``), so the module's
+  field and its ``categorie_link`` override are dropped; the lazy branch
+  endpoint passes ``reset_filters`` and the session attribute filters
+  like core, and checks the website itself
+  (``can_access_from_current_website`` is gone in 20).
+- The lazy tree interaction reads the current category from the products
+  header, which also works with the nested URLs and after the AJAX
+  reload of the shop.
+- An archived category keeps its own name and the parent path in its
+  display name, and its children keep the archived parent in theirs
+  (fixes dhongu/deltatech#4535).
 
 19.0.1.1.2 (2026-09-29)
 -----------------------
@@ -185,6 +200,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_category>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_category>`_ project on GitHub.
 
 You are welcome to contribute.

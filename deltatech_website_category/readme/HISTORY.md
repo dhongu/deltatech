@@ -1,3 +1,14 @@
+## 20.0.1.1.2 (2026-12-04)
+
+- Migration to Odoo 20. `website_url` and the category link are core now (nested URLs
+  `/shop/category/<parent>/<child>`), so the module's field and its `categorie_link` override are
+  dropped; the lazy branch endpoint passes `reset_filters` and the session attribute filters like core,
+  and checks the website itself (`can_access_from_current_website` is gone in 20).
+- The lazy tree interaction reads the current category from the products header, which also works
+  with the nested URLs and after the AJAX reload of the shop.
+- An archived category keeps its own name and the parent path in its display name, and its children
+  keep the archived parent in theirs (fixes dhongu/deltatech#4535).
+
 ## 19.0.1.1.2 (2026-09-29)
 
 - Own module icon, instead of the generic gears it had.
