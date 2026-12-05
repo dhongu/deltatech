@@ -14,16 +14,13 @@ Import Lines in Sale Orders
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_sale
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_sale
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_import_lines_sale/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_import_lines_sale/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_import_lines_sale
-    :alt: 9 automated tests · 94% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Adds an **Import Lines** button on quotations (draft and sent sale
 orders) that loads the order lines from a file with the wizard of
@@ -108,12 +105,12 @@ Usage
    |Saved mapping of the customer: document type Sales Order, the
    partner, the header and match options and the mapped columns|
 
-.. |Quotation of the customer, still without lines, with the Import Lines button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_sale/static/description/en/01_oferta_buton_import.png
-.. |Import Lines wizard, File step: the customer file loaded, Match Product By set to Internal Reference and the Next button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_sale/static/description/en/02_asistent_fisier.png
-.. |Columns step: the file columns mapped on Product, Quantity, Unit Price, Discount and Unit of Measure, the name column cleared, and the mapping saved only for this partner| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_sale/static/description/en/03_asistent_coloane.png
-.. |Preview: one row Product not found and one row Invalid unit of measure in red, the valid rows OK, Skip Rows With Errors and the Import button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_sale/static/description/en/04_asistent_previzualizare.png
-.. |Quotation with the imported lines: one line at the pricelist price and one line with the price and the discount from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_sale/static/description/en/05_oferta_linii_importate.png
-.. |Saved mapping of the customer: document type Sales Order, the partner, the header and match options and the mapped columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_import_lines_sale/static/description/en/06_mapare_client.png
+.. |Quotation of the customer, still without lines, with the Import Lines button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_sale/static/description/en/01_oferta_buton_import.png
+.. |Import Lines wizard, File step: the customer file loaded, Match Product By set to Internal Reference and the Next button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_sale/static/description/en/02_asistent_fisier.png
+.. |Columns step: the file columns mapped on Product, Quantity, Unit Price, Discount and Unit of Measure, the name column cleared, and the mapping saved only for this partner| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_sale/static/description/en/03_asistent_coloane.png
+.. |Preview: one row Product not found and one row Invalid unit of measure in red, the valid rows OK, Skip Rows With Errors and the Import button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_sale/static/description/en/04_asistent_previzualizare.png
+.. |Quotation with the imported lines: one line at the pricelist price and one line with the price and the discount from the file| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_sale/static/description/en/05_oferta_linii_importate.png
+.. |Saved mapping of the customer: document type Sales Order, the partner, the header and match options and the mapped columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_import_lines_sale/static/description/en/06_mapare_client.png
 
 Changelog
 =========
@@ -157,6 +154,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_import_lines_sale>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_sale>`_ project on GitHub.
 
 You are welcome to contribute.

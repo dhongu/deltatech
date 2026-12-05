@@ -12,13 +12,13 @@
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_import_lines_sale,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
-import base64
 import io
 import json
 import unittest
 
 from odoo import Command
 from odoo.tests import tagged
+from odoo.tools.binary import BinaryBytes
 
 try:
     from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
@@ -71,15 +71,12 @@ class TestImportLinesSaleScreenshots(ScreenshotCase or object):
         # GIF-ul apasă Următorul/Previzualizare în browser, ca utilizator obișnuit: cititorul de fișiere al
         # asistentului șterge înregistrarea base_import.import, pe care niciun grup nu are voie s-o șteargă
         # (AccessError în interfață). Până la corectarea în deltatech_import_lines, dreptul se dă doar în test.
-        env["ir.model.access"].create(
+        env["ir.access"].create(
             {
                 "name": "fise_screenshots: base_import.import unlink",
                 "model_id": env.ref("base_import.model_base_import_import").id,
                 "group_id": env.ref("base.group_user").id,
-                "perm_read": True,
-                "perm_write": True,
-                "perm_create": True,
-                "perm_unlink": True,
+                "operation": "crud",
             }
         )
         cls.ron = env.ref("base.RON")
@@ -93,7 +90,7 @@ class TestImportLinesSaleScreenshots(ScreenshotCase or object):
         )
         taxes = {"taxes_id": [Command.set(sale_tax.ids)]}
         cls.customer = env["res.partner"].create(
-            {"name": "Client Exemplu SRL", "is_company": True, "property_product_pricelist": pricelist.id}
+            {"name": "Client Exemplu SRL", "property_product_pricelist": pricelist.id}
         )
         product = env["product.product"]
         cls.chair = product.create({"name": "Scaun birou", "default_code": "SC-01", "list_price": 450.0, **taxes})
@@ -111,7 +108,7 @@ class TestImportLinesSaleScreenshots(ScreenshotCase or object):
             book.active.append(row)
         buffer = io.BytesIO()
         book.save(buffer)
-        return base64.b64encode(buffer.getvalue())
+        return BinaryBytes(buffer.getvalue())
 
     @staticmethod
     def _rows(lang="ro_RO"):
