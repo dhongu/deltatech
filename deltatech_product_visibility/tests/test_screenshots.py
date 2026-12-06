@@ -73,7 +73,7 @@ def _image(color, shape="box"):
         draw.rectangle((140, 180, 370, 330), fill=color)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
-    return base64.b64encode(buf.getvalue())
+    return base64.b64encode(buf.getvalue()).decode()
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
@@ -244,15 +244,18 @@ class TestProductVisibilityScreenshots(ScreenshotCase or object):
             {"goto": url, "wait": "div[name='website_visibility_badge']"},
             {"caption": "Each product gets a website visibility score", "move": "div[name='website_visibility_badge']"},
             {"hold": 1500},
-            {"caption": "The breakdown shows what is missing", "click": "a.nav-link:has-text('Vizibilitate website')"},
+            {
+                "caption": "The breakdown shows what is missing",
+                "click": "button.nav-link:has-text('Vizibilitate website')",
+            },
             {"hold": 2500},
-            {"caption": "The shelf has no website category yet", "click": "a.nav-link[name='sales']"},
+            {"caption": "The shelf has no website category yet", "click": "button.nav-link[name='website_sale']"},
             {"type": "Mobilier", "into": "div[name='public_categ_ids'] input"},
             {"wait": ".o-autocomplete--dropdown-menu", "click": ".o-autocomplete--dropdown-item:first-child"},
             {"hold": 800},
             {
                 "caption": "Once added, the score moves up to Good",
-                "click": "a.nav-link:has-text('Vizibilitate website')",
+                "click": "button.nav-link:has-text('Vizibilitate website')",
             },
             {"hold": 2500},
             {"caption": "", "hide_cursor": True, "hold": 600},
