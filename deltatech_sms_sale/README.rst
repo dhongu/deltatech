@@ -19,11 +19,14 @@ SMS on Sale Order Confirmation
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sms_sale
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sms_sale/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sms_sale
     :alt: 4 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Customers like to hear straight away that their order went through. This
 module sends them an SMS when a sales order is confirmed and when its
@@ -35,9 +38,13 @@ confirmation e-mail is sent, using SMS templates you can edit.
   number.
 - **Post SMS**: Each time Odoo sends the order confirmation e-mail, the
   message chosen under *SMS Sale Order Post* goes out the same way. The
-  settings call this posting the order (help text: from website).
-- **Default texts**: Both default templates begin with the company name
-  and state that the order number has been confirmed or posted.
+  settings call this posting the order. Odoo sends that e-mail when the
+  customer confirms online (signature or payment), so such an order gets
+  both messages: the post SMS first, then the confirmation SMS.
+- **Default texts**: Both default templates are in English, begin with
+  the company name and state that the order number has been confirmed or
+  posted. Edit them, and their translations, to match your customers'
+  language; the message goes out in the language of the customer.
 - **Company settings**: Both options sit in the sales settings, are set
   per company and are on by default. A template is required while its
   option is on.
@@ -54,8 +61,91 @@ immediately, not queued.
 .. contents::
    :local:
 
+Usage
+=====
+
+Turning the SMS On
+------------------
+
+1. Go to **Sales > Configuration > Settings**, section **Product
+   Catalog**.
+2. **SMS Sale Order Post** and **SMS Sale Order Confirm** are ticked by
+   default. Each one needs an **SMS Template**; the list only offers
+   templates that apply to **Sales Order**. Untick the message you do
+   not want and click **Save**. The options are set per company.
+
+|Sales settings, Product Catalog section: SMS Sale Order Post and SMS
+Sale Order Confirm ticked and highlighted, each with its SMS Template
+filled in|
+
+Adapting the Text
+-----------------
+
+Open the template with the arrow next to it (or, in developer mode,
+**Settings > Technical > Phone / SMS > SMS Templates**). In the
+**Content** tab, write the message; order fields go between double
+braces, for example ``{{ object.name }}`` for the order number. The
+message goes out in the language of the customer: write each language's
+text with the interface in that language. Without accents, one SMS holds
+160 characters. Because of the braces, the counter under the text always
+shows UNICODE and more parts than the message really uses; check the
+real length with **Preview**.
+
+|SMS template form: Applies to Sales Order and, in the Content tab, the
+confirmation text with the company name and the order number between
+double braces, both highlighted|
+
+Confirming an Order
+-------------------
+
+1. Make sure the customer has a **Phone** on the contact.
+2. Open the quotation and click **Confirm**. The SMS leaves at once; a
+   customer without a phone gets none.
+
+|Quotation in the Quotation stage: the Confirm button and the Customer
+field highlighted|
+
+3. The SMS shows in the chatter of the order, marked **SMS**, with the
+   exact text sent, in the customer's language (Romanian in these
+   screenshots).
+
+|Confirmed sales order: in the chatter, the SMS message with the
+confirmation text sent to the customer, highlighted|
+
+When the customer confirms online (signature or payment), Odoo also
+sends the order confirmation e-mail, so the customer gets the post SMS,
+the e-mail and the confirmation SMS.
+
+|Order confirmed online: in the chatter, the post SMS, the confirmation
+e-mail and the confirmation SMS, with both SMS highlighted|
+
+Messages Not Sent
+-----------------
+
+Sent messages are cleaned up automatically. Those that failed stay in
+**Settings > Technical > Phone / SMS > SMS** (developer mode) with their
+**Failure Type**, for example **Insufficient Credit** or **Wrong Number
+Format**. Fix the cause, then use **Retry**.
+
+|SMS list: a message to +40733987654 for Andrei Stoica, Failure Type
+Insufficient Credit, SMS Status Error, with Retry and Cancel|
+
+.. |Sales settings, Product Catalog section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/01_setari_sms_comanda.png
+.. |SMS template form: Applies to Sales Order and, in the Content tab, the confirmation text with the company name and the order number between double braces, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/02_sablon_sms_confirmare.png
+.. |Quotation in the Quotation stage: the Confirm button and the Customer field highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/03_oferta_de_confirmat.png
+.. |Confirmed sales order: in the chatter, the SMS message with the confirmation text sent to the customer, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/04_comanda_sms_confirmare.png
+.. |Order confirmed online: in the chatter, the post SMS, the confirmation e-mail and the confirmation SMS, with both SMS highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/05_comanda_online_doua_sms.png
+.. |SMS list: a message to +40733987654 for Andrei Stoica, Failure Type Insufficient Credit, SMS Status Error, with Retry and Cancel| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/06_lista_sms_eroare.png
+
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-06)
+-----------------------
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.3 (2026-11-11)
 -----------------------
