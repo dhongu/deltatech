@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,7 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Sale Catalog Website Categories &amp; Image <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Zoom</span></h2>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module improves the <strong>product catalog opened from a Sales Order</strong> (the
 "Catalog" button on a quotation / sales order). The changes apply <strong>only to the
 Sales catalog</strong> &#8212; the Purchase catalog keeps the standard behaviour.</p>
@@ -57,10 +65,12 @@ Sales catalog</strong> &#8212; the Purchase catalog keeps the standard behaviour
 <li><strong>Website categories in the left panel</strong>: the search panel shows the <em>website</em>
   categories (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">public_categ_ids</code>) as a hierarchical tree instead of the internal
   product categories. Selecting a parent category also lists the products of its
-  sub-categories (cascading filter).</li>
+  sub-categories (cascading filter). Only the categories that hold saleable
+  products (and their parents) are listed; the order sections panel of the
+  standard catalog is kept.</li>
 <li><strong>Full-size product image on click</strong>: clicking a product image in the catalog
-  opens it at full resolution in a dialog, so you can inspect the product while
-  adding it to the order.</li>
+  opens it at full size in a dialog, so you can inspect the product while
+  adding it to the order; the click does not add the product.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Technical <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">notes:</span></h2>
 <ul>
@@ -73,6 +83,92 @@ Sales catalog</strong> &#8212; the Purchase catalog keeps the standard behaviour
   applies the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">child_of</code> operator so the hierarchy cascades.</li>
 </ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Before You <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Start</span></h2>
+<p>The catalog uses the <strong>website categories</strong> of the products, the ones your customers see in the online shop:</p>
+<ol>
+<li>Build the category tree in <strong>Website &gt; eCommerce &gt; Products &gt; eCommerce Categories</strong>, with a parent on each
+   sub-category.</li>
+<li>On each product, in the <strong>Sales</strong> tab, group <strong>Extra Info</strong>, fill in <strong>Categories</strong>. A product without a website
+   category is listed only under <strong>All</strong>.</li>
+</ol>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Opening the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Catalog</span></h2>
+<p>Open a quotation in <strong>Sales &gt; Orders &gt; Quotations</strong> and, in the <strong>Order Lines</strong> tab, click <strong>Catalog</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation for Birou Plus SRL with no lines yet: the Catalog button under the order lines, next to Add a product, Add a section and Add a note, highlighted" src="en/01_comanda_buton_catalog.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation for Birou Plus SRL with no lines yet: the Catalog button under the order lines, next to Add a product, Add a section and Add a note, highlighted</span>
+  </div>
+</div>
+<p>The left panel keeps the standard <strong>Sections</strong> of the order and shows the <strong>Website Category</strong> tree, starting with
+<strong>All</strong>. Only categories with saleable products (and their parents) are listed; the internal product categories are no
+longer shown.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales catalog: in the left panel, Sections with No Section 0 and, highlighted, Website Category with All, Mobilier de birou, Iluminat and Depozitare; on the right, 8 products with their price in lei and an Add button" src="en/02_catalog_categorii_site.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales catalog: in the left panel, Sections with No Section 0 and, highlighted, Website Category with All, Mobilier de birou, Iluminat and Depozitare; on the right, 8 products with their price in lei and an Add button</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Filtering by <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Category</span></h2>
+<p>Click a category. A parent category also lists the products of all its sub-categories; pick a sub-category for a
+shorter list, or <strong>All</strong> to see every product again. The filter works together with the search bar.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Catalog filtered on the parent category Mobilier de birou, highlighted and unfolded with its sub-categories Birouri and Scaune; 5 products shown, 1-5 / 5" src="en/03_catalog_categorie_parinte.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Catalog filtered on the parent category Mobilier de birou, highlighted and unfolded with its sub-categories Birouri and Scaune; 5 products shown, 1-5 / 5</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Full-Size Product <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Image</span></h2>
+<p>Click the product image on a card to open it full size in a dialog. The click does not add the product to the order.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product dialog over the catalog, showing the enlarged image of a corner desk" src="en/04_catalog_imagine_marita.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product dialog over the catalog, showing the enlarged image of a corner desk</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Adding <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Products</span></h2>
+<p>Adding works as in the standard catalog: click the card or <strong>Add</strong>, change the quantity with <strong>-</strong> / <strong>+</strong>, remove a
+line with <strong>Remove</strong>, then click <strong>Back to Quotation</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Catalog of a quotation with two products: the cards Birou reglabil with quantity 2 and Scaun ergonomic with quantity 4 highlighted, and the Back to Quotation button highlighted" src="en/05_catalog_cantitati.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Catalog of a quotation with two products: the cards Birou reglabil with quantity 2 and Scaun ergonomic with quantity 4 highlighted, and the Back to Quotation button highlighted</span>
+  </div>
+</div>
+<p>The products and quantities chosen in the catalog are now lines of the quotation.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation with the lines Birou reglabil, quantity 2, and Scaun ergonomic, quantity 4: the quantities and the line amounts highlighted, for a total of 7,260.00 lei" src="en/06_comanda_linii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation with the lines Birou reglabil, quantity 2, and Scaun ergonomic, quantity 4: the quantities and the line amounts highlighted, for a total of 7,260.00 lei</span>
+  </div>
+</div>
+<p>The Purchase catalog is not changed: it keeps the internal product categories.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
@@ -80,6 +176,8 @@ Sales catalog</strong> &#8212; the Purchase catalog keeps the standard behaviour
 <li>Fix: the Sales product catalog opened from an order failed with an OwlError
   (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">setSelectedSection is not a function</code>); the catalog search model now extends the one of
   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account</code>, which keeps the order sections panel working.</li>
+<li>Romanian translation (the module had none).</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
