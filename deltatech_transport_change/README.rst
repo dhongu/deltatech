@@ -19,11 +19,14 @@ Transport Change
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_transport_change
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_transport_change/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-61%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_transport_change
     :alt: 61 automated tests · 79% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Configuration data set up by hand in a development or test database
 (stages, tags, parameters, master data of any model) has to be entered
@@ -69,6 +72,9 @@ Limitations
 -----------
 
 - The export format is CSV only.
+- The file is named after the model (``data/<model>.csv``): two
+  configurations of the same model on the same repository write the same
+  file, and only the last one is kept.
 - Only HTTPS with a user name and token works. The **SSH Key**
   credential type, the **SSH Private Key** field and the **Local Path**
   field are stored but not used.
@@ -82,8 +88,111 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+Turn on developer mode first: the menus are under **Settings > Technical
+> Transport** and only Settings administrators can open them. The Python
+package ``GitPython`` must be installed on the server.
+
+1. Register the Git repository
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Go to **Settings > Technical > Transport > Repositories** and create a
+repository:
+
+- **Module Code**: the folder of the target Odoo module inside the
+  repository (letters, digits and underscores only); the folder must
+  contain a ``__manifest__.py``;
+- **Git URL**: the HTTPS address of the repository;
+- **Branch**: the branch the changes are pushed to (it is created on the
+  first push if it does not exist);
+- **Credential Type**: **HTTPS** (a new repository defaults to **SSH
+  Key**, which is not used), with **Git Username** and a token with
+  write access in **Git Token / Password**.
+
+|Repository form: Module Code, Git URL, Branch, Credential Type HTTPS
+and the masked token highlighted|
+
+2. Define what to export
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Go to **Settings > Technical > Transport > Configurations** and create a
+configuration: pick the **Model**, the **Fields** to export (only fields
+of that model are offered), an optional **Domain** to filter the
+records, and the **Git Repository**.
+
+|Configuration form: Model Partner Tags, the Color, Name and Category
+fields, the domain Name contains Distribuitori with 3 records, the Git
+repository and the Generate File button highlighted|
+
+3. Export
+~~~~~~~~~
+
+Click **Generate File**. The repository is cloned in a temporary folder,
+the CSV is written to ``<module>/data/<model>.csv``, added to the
+``data`` list of the module's ``__manifest__.py``, the module version is
+increased, and the change is committed and pushed to the branch. A
+notification confirms the result: **Exports completed**, or **Exports
+failed** when the clone or the push did not succeed.
+
+|The Exports completed notification after Generate File|
+
+4. Check the result
+~~~~~~~~~~~~~~~~~~~
+
+The form is not reloaded after the export: open the configuration again.
+**Last Export** shows when the push reached the repository, and the
+chatter holds the generated CSV and the result of the push (**[Git]
+Commit & push succeeded on ...** or **[Git] Push failed on ...** /
+**[Git] Repository clone failed: ...**).
+
+|Configuration reopened: Last Export filled in, and in the chatter the
+attached CSV and the commit and push message|
+
+The CSV starts with the External ID column; relational fields are
+written as ``field/id`` columns with the external IDs of the related
+records:
+
+.. code:: text
+
+   id,color,name,parent_id/id
+   __export__.res_partner_category_43_8345ea89,1,Distribuitori,
+   __export__.res_partner_category_44_c2e8a9dc,4,Distribuitori zona Vest,__export__.res_partner_category_43_8345ea89
+
+Update the configuration module on the target database to load the data:
+the records are matched by their external IDs, so existing ones are
+updated instead of duplicated.
+
+5. Export several configurations at once
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the list of configurations, select them and use **Actions > Export
+CSV**. The configurations of one repository go into a single commit,
+with a single version bump. No notification is shown and the list is not
+reloaded: reload the page and check **Last Export** and the chatter of
+each configuration before running the export again (each run makes
+another commit and another version bump). Use **Export CSV**, not the
+standard **Export**, which only downloads a file.
+
+|Configurations list with two rows selected and the Actions menu open on
+Export CSV|
+
+.. |Repository form: Module Code, Git URL, Branch, Credential Type HTTPS and the masked token highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/01_depozit_git.png
+.. |Configuration form: Model Partner Tags, the Color, Name and Category fields, the domain Name contains Distribuitori with 3 records, the Git repository and the Generate File button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/02_configurare_export.png
+.. |The Exports completed notification after Generate File| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/03_rezultat_export.png
+.. |Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
+.. |Configurations list with two rows selected and the Actions menu open on Export CSV| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/05_export_din_lista.png
+
 Changelog
 =========
+
+19.0.0.1.10 (2026-12-06)
+------------------------
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.0.1.9 (2026-11-03)
 -----------------------

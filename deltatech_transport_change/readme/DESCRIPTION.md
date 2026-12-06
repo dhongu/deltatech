@@ -36,6 +36,9 @@ installed on the server.
 ## Limitations
 
 - The export format is CSV only.
+- The file is named after the model (`data/<model>.csv`): two configurations of the
+  same model on the same repository write the same file, and only the last one is
+  kept.
 - Only HTTPS with a user name and token works. The **SSH Key** credential type, the
   **SSH Private Key** field and the **Local Path** field are stored but not used.
 - A configuration cannot be exported without a repository: there is no plain download
