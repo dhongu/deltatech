@@ -16,11 +16,14 @@ RPC Audit Log
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_rpc_audit
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_rpc_audit/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2078%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_rpc_audit
     :alt: 10 automated tests · 78% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module logs external RPC calls, so you can audit which integration
 calls which model and method, and from where. It covers both the legacy
@@ -34,9 +37,14 @@ to say so.
 
 For each call it logs the client IP, database, user id, model, method
 and a trimmed representation of the arguments, under the logger
-``odoo.rpc.audit``. Credentials are never logged. Lines from the modern
-endpoint carry an extra ``via=json2``, so the two can be told apart
-during a migration while a single grep still finds every call.
+``odoo.rpc.audit``. On the legacy endpoints the positional arguments are
+logged (only the first one for the old ``execute`` method; the keyword
+arguments of ``execute_kw`` are not); on ``/json/2`` all of them are.
+The caller's credentials (password, API key) are never logged; the
+arguments of the call are, so data an integration passes as an argument
+ends up in the log. Lines from the modern endpoint carry an extra
+``via=json2``, so the two can be told apart during a migration while a
+single grep still finds every call.
 
 Calls to ``/json/2/ir.cron/acquire_job`` are skipped: on Odoo.sh that is
 the platform driving the scheduler in a tight loop, and logging it would
@@ -51,7 +59,11 @@ the line as ``xff=...``, never used to decide whether a call is skipped.
 
 The module can be turned on/off without uninstalling it, via the
 config-file key ``rpc_audit_enabled`` (self-hosted) or the System
-Parameter ``rpc_audit.enabled`` (works on Odoo.sh, no rebuild). When the
+Parameter ``rpc_audit.enabled`` (works on Odoo.sh, no rebuild). The
+System Parameters apply to the calls that carry a database (ORM calls
+and ``/json/2``); the ``common`` and ``db`` service calls (authenticate,
+version, database operations) follow only the config-file keys. System
+Parameters are re-read at most once a minute. When the
 ``odoo.rpc.audit`` logger is muted above INFO, the module does no work
 at all.
 
@@ -70,30 +82,96 @@ is not affected, since it uses a different endpoint.
 .. contents::
    :local:
 
+Usage
+=====
+
+The module works right after installation: the audit is on, no address
+is ignored, and every external call is written at the ``INFO`` level
+under the logger ``odoo.rpc.audit``. It has no screens of its own; the
+result is in the server log.
+
+1. Read the audit lines
+-----------------------
+
+Open the server log (on Odoo.sh: **Logs > odoo.log**; on a self-hosted
+server: the log file) and filter on ``odoo.rpc.audit``. Each external
+call gives one line:
+
+.. code:: text
+
+   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=search_count args=[[['is_company', '=', True]]]
+   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=read args=[[1], ['name']] xff='203.0.113.7'
+   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 service=common method=authenticate
+
+- ``ip``: the client address resolved by the server; ``db``, ``uid``:
+  database and user id; ``model``, ``method``: what was called;
+  ``args``: the arguments, cut at 500 characters.
+- On ``/xmlrpc`` and ``/jsonrpc`` only the positional arguments are
+  logged: the keyword arguments of ``execute_kw`` (such as ``fields`` or
+  ``limit``) are not, and the old ``execute`` method shows only its
+  first argument.
+- Calls on ``/json/2/<model>/<method>`` carry an extra ``via=json2``.
+  Lines without it come from the deprecated ``/xmlrpc``, ``/xmlrpc/2``
+  or ``/jsonrpc`` endpoints: those are the integrations still to be
+  moved to ``/json/2``.
+- An ``X-Forwarded-For`` header sent by the caller is only appended as
+  ``xff=...``.
+- Service calls (authenticate, version, database operations) show only
+  ``service`` and ``method``.
+
+2. Ignore noisy addresses
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+With developer mode on, go to **Settings > Technical > Parameters >
+System Parameters** and create the key ``rpc_audit.ignore_ips`` with a
+comma-separated list of addresses (health checks, monitoring). On a
+self-hosted server the config-file key ``rpc_audit_ignore_ips`` works
+too; both lists are merged.
+
+3. Turn the audit off without uninstalling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Set the System Parameter ``rpc_audit.enabled`` to ``False`` (works on
+Odoo.sh, no rebuild), or the config-file key
+``rpc_audit_enabled = False``. Either one turns it off.
+
+System Parameters are re-read at most once a minute, and they apply to
+calls that carry a database (ORM calls and ``/json/2``); the ``common``
+and ``db`` service calls follow only the config-file keys.
+
+Behind a reverse proxy, run the server with ``proxy_mode`` (always on
+for Odoo.sh), or every call is logged with the proxy address.
+
 Changelog
 =========
 
+19.0.1.2.6 (2026-12-06)
+-----------------------
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO) and usage for the Apps Store.
+
 19.0.1.2.5 (2026-10-16)
-=======================
+-----------------------
 
 - Development status raised from Beta to Production/Stable: the module
   has been in production use at customers for a long time.
 
 19.0.1.2.4 (2026-10-09)
-=======================
+-----------------------
 
 - Apps Store banner (banner.json).
 
 19.0.1.2.3
-==========
+----------
 
 - Own module icon, instead of the generic gears it had.
 
 History
-=======
+-------
 
 19.0.1.2.2 (2026-09-25)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Security: the client IP is now ``remote_addr``, no longer the first
   entry of ``X-Forwarded-For``. That entry is set by the caller (nginx
@@ -107,7 +185,7 @@ History
   as information only; it is never used to skip a call.
 
 19.0.1.2.1 (2026-08-25)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Fix: coerce a ``None`` XML-RPC result to ``False`` before marshalling.
   A handful of ORM methods (e.g. ``account.move.line.reconcile()`` when
@@ -118,7 +196,7 @@ History
   instead of returning a normal result.
 
 19.0.1.2.0 (2026-08-14)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Add: the modern ``/json/2/<model>/<method>`` endpoint is audited too.
   The legacy endpoints are deprecated in Odoo 19, so integrations will
@@ -138,7 +216,7 @@ History
   the logging is added.
 
 19.0.1.1.0 (2026-06-30)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Port to Odoo 19. The core RPC controller moved out of ``base`` into
   the dedicated ``rpc`` module and was split into ``XMLRPC`` /
@@ -147,7 +225,7 @@ History
   instead of ``base``. Behaviour is unchanged.
 
 18.0.1.1.0 (2026-06-29)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Add an on/off switch, so the module can stay installed but idle:
 
@@ -161,7 +239,7 @@ History
   guard.
 
 18.0.1.0.0 (2026-06-29)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Initial release.
 - Logs XML-RPC (``/xmlrpc/<service>``, ``/xmlrpc/2/<service>``) and
