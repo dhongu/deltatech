@@ -13,6 +13,7 @@ class TestPaymentTermRestrict(TransactionCase):
         cls.partner = cls.env["res.partner"].create({"name": "Test Partner"})
         cls.term = cls.env.ref("account.account_payment_term_30days")
         base_groups = [
+            cls.env.ref("base.group_partner_manager").id,
             cls.env.ref("sales_team.group_sale_salesman_all_leads").id,
             cls.env.ref("account.group_account_invoice").id,
         ]
@@ -64,3 +65,9 @@ class TestPaymentTermRestrict(TransactionCase):
         form = Form(self.partner.with_user(self.user_restricted))
         with self.assertRaises(AssertionError):
             form.property_payment_term_id = self.term
+
+    def test_partner_allowed(self):
+        form = Form(self.partner.with_user(self.user_allowed))
+        form.property_payment_term_id = self.term
+        form.save()
+        self.assertEqual(self.partner.property_payment_term_id, self.term)

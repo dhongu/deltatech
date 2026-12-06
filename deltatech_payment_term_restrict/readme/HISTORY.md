@@ -8,3 +8,4 @@
 - Romanian translation; the editable payment term on the partner keeps the *Payment Terms* label.
 - Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store; Apps Store banner
   refreshed for 19.0.
+- Tests: a user in the group can change the payment term on the partner.
