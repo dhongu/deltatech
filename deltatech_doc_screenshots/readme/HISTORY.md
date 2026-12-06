@@ -1,3 +1,11 @@
+## 19.0.1.5.2 (2026-12-06)
+
+- `highlight`: the outline and the numbered badge are now drawn in a layer attached to `body`
+  (maximum `z-index`), positioned from `getBoundingClientRect` and followed on every frame,
+  instead of inside the highlighted element. They are no longer clipped by containers with
+  `overflow` (status bar, lists, scrollable content), covered by neighbouring rows or lost on an
+  OWL re-render, and they also work on `<input>` elements. The badge stays in the top-left corner.
+
 ## 19.0.1.5.1 (2026-11-24)
 
 - The demo GIF is kept only in English (`static/description/en/demo.gif`), the language of the Apps Store page; the Romanian copy is removed.
