@@ -16,11 +16,14 @@ Product Catalog
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_catalog
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_catalog/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_catalog
     :alt: 2 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Sales teams often need a printed catalog of the products on offer, with
 a picture and a code for each item. This module prints selected
@@ -49,8 +52,88 @@ limited to a group. Prices and stock are not printed.
 .. contents::
    :local:
 
+Usage
+=====
+
+Before printing
+---------------
+
+The catalog prints the data of the current company in the header and
+footer: set the logo, address, phone, email, website and tax ID in
+**Settings > Users & Companies > Companies**.
+
+On each product, the card shows the main image, the **Internal
+Reference**, the name and the codes of the **Alternative** tab. Tick
+**Hide** on a code to keep it out of the catalog.
+
+|Product form on the Alternative tab: the code MUG-350 is shown, the
+code ZX-0001 is ticked Hide and stays out of the catalog|
+
+Printing a catalog from products
+--------------------------------
+
+1. Go to **Website > eCommerce > Products > Products** (or any product
+   list, such as **Sales > Products > Products**). The eCommerce list
+   starts with the **Published** filter; remove it to include
+   unpublished products.
+2. Select the products.
+3. Click **Print > Product Catalog**. The PDF has one card per selected
+   product.
+
+|Product list with five products selected and the Print menu open on
+Product Catalog|
+
+Check the PDF before sending it:
+
+- the header shows the company logo and address, followed by the
+  *Company* block;
+- each card shows the image, the internal reference, the name and the
+  visible alternative codes; an underscore (``_``) replaces a missing
+  reference or an empty code list;
+- long names are cut at the width of the card and the alternative codes
+  after 20 characters;
+- the footer shows the phone, email, website, tax ID, the company report
+  footer and the page number;
+- no prices and no stock are printed.
+
+|Printed catalog: company header, five product cards with image,
+internal reference, name and alternative codes, and the company footer|
+
+Printing a catalog from eCommerce categories
+--------------------------------------------
+
+1. Go to **Website > eCommerce > Products > eCommerce Categories**.
+2. Select one or more categories.
+3. Click **Print > Product Catalog**.
+
+|eCommerce Categories list with the Bucătărie category selected and the
+Print menu open on Product Catalog|
+
+The catalog contains every active product of the selected categories
+**and of their sub-categories**, sorted by name (favorite products
+first). Unpublished products are included; archived products are not. A
+product in several selected categories is printed once. To print only
+what is visible on the website, print from the product list with the
+**Published** filter.
+
+|Catalog printed from the Bucătărie category: four cards, including the
+unpublished teapot of the Servire ceai sub-category; the garden hose of
+another category is left out|
+
+.. |Product form on the Alternative tab: the code MUG-350 is shown, the code ZX-0001 is ticked Hide and stays out of the catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/01_produs_coduri_alternative.png
+.. |Product list with five products selected and the Print menu open on Product Catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/02_produse_tiparire_catalog.png
+.. |Printed catalog: company header, five product cards with image, internal reference, name and alternative codes, and the company footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/03_catalog_produse.png
+.. |eCommerce Categories list with the Bucătărie category selected and the Print menu open on Product Catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/04_categorii_tiparire_catalog.png
+.. |Catalog printed from the Bucătărie category: four cards, including the unpublished teapot of the Servire ceai sub-category; the garden hose of another category is left out| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/05_catalog_categorie.png
+
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-06)
+-----------------------
+
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.2 (2026-11-11)
 -----------------------
