@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_stock_replenishment_explanation_user,stock.replenishment.explanation.user,stock.replenishment.explanation,stock.group_stock_user,crud,
