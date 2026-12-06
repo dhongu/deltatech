@@ -159,11 +159,22 @@ class ProductPublicCategory(models.Model):
         another website, and for visitors categories without published products, are
         left out, as in the shop.
         """
-        limit = max(1, min(int(limit or 12), MAX_GRID_CATEGORIES))
+        try:
+            limit = int(limit or 12)
+        except (TypeError, ValueError):
+            limit = 12
+        limit = max(1, min(limit, MAX_GRID_CATEGORIES))
         domain = self._get_available_category_domain(website.id)
         if not category_ids:
             return self.search(domain & Domain("parent_id", "=", False), limit=limit)
-        category_ids = [int(category_id) for category_id in category_ids]
+        # the ids come from a public route: keep only integers, ignore the rest
+        category_ids = [
+            category_id
+            for category_id in category_ids
+            if isinstance(category_id, int) and not isinstance(category_id, bool)
+        ]
+        if not category_ids:
+            return self.browse()
         categories = self.search(domain & Domain("id", "in", category_ids))
         return categories.sorted(lambda category: category_ids.index(category.id))[:limit]
 

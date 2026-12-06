@@ -57,6 +57,12 @@ class TestCategoryIconGrid(HttpCase):
         self.assertLessEqual(len(Category._get_icon_grid_categories(self.website, limit=0)), 12)
         self.assertLessEqual(len(Category._get_icon_grid_categories(self.website, limit=1000)), 48)
 
+    def test_invalid_input_is_ignored(self):
+        Category = self.env["product.public.category"]
+        self.assertEqual(Category._get_icon_grid_categories(self.website, [None, "x", True]), Category)
+        chosen = Category._get_icon_grid_categories(self.website, [None, self.seeds.id], limit="abc")
+        self.assertEqual(chosen.ids, [self.seeds.id])
+
     def test_rendered_grid(self):
         html = self._grid(category_ids=[self.tractors.id, self.seeds.id])
         slug = self.env["ir.http"]._slug

@@ -13,6 +13,8 @@
   longer does it), so the automatic category menu follows; the sample icons of
   the empty block use Odoo icons instead of Font Awesome; the block moves to the
   eCommerce group of the editor (Odoo 20 has no Catalog group).
+- Category Icon Grid route: category ids that are not integers and a limit that
+  is not a number are ignored instead of raising an error.
 
 ## 19.0.1.4.0 (2026-10-22)
 
