@@ -15,7 +15,10 @@
                 <field
                     name="invoice_payment_term_id"
                     groups="deltatech_payment_term_restrict.group_payment_term"
-                    context="{'example_date': invoice_date, 'example_amount': tax_totals['amount_total']}"
+                    context="{'example_date': invoice_date, 'example_amount': tax_totals['total_amount_currency']}"
+                    placeholder="Payment Terms"
+                    options="{'no_quick_create': True}"
+                    readonly="state in ['cancel', 'posted']"
                 />
             </field>
             <field name="invoice_date_due" position="attributes">
@@ -27,6 +30,8 @@
                     name="invoice_date_due"
                     groups="deltatech_payment_term_restrict.group_payment_term"
                     force_save="1"
+                    placeholder="Date"
+                    invisible="invoice_payment_term_id"
                 />
             </field>
         </field>
