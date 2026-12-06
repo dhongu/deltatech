@@ -116,8 +116,16 @@ class TestTransferProductScreenshots(ScreenshotCase or object):
             {"product_id": cls.old_tile.id, "location_id": cls.stock.id, "inventory_quantity": 10}
         )
         quant.action_apply_inventory()
+        # notele contabile (06/07) cer contabilitatea de stoc RO; fără l10n_ro_stock_account se sar
+        ro_stock_account = env["ir.module.module"].search_count(
+            [("name", "=", "l10n_ro_stock_account"), ("state", "=", "installed")]
+        )
         cls.ro_accounting = bool(
-            "l10n_ro_accounting" in company._fields and company.l10n_ro_accounting and company.chart_template
+            ro_stock_account
+            and "account_move_id" in env["stock.move"]._fields
+            and "l10n_ro_accounting" in company._fields
+            and company.l10n_ro_accounting
+            and company.chart_template
         )
         env.flush_all()
 

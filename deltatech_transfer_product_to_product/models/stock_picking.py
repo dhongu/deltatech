@@ -23,13 +23,13 @@ class StockPicking(models.Model):
         """
         # executed quantity, not demand: without a backorder the done move keeps its original demand
         done_qty = sum(
-            move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id)
+            move.uom_id._compute_quantity(move.quantity, move.product_id.uom_id)
             for move in self.move_ids.filtered(lambda m: m.state == "done")
         )
         if not done_qty:
             return
         target_move = target.move_ids.filtered(lambda m: m.state not in ("done", "cancel"))[:1]
-        target_qty = target_move.product_id.uom_id._compute_quantity(done_qty, target_move.product_uom)
+        target_qty = target_move.product_id.uom_id._compute_quantity(done_qty, target_move.uom_id)
         target_move.quantity = min(target_qty, target_move.product_uom_qty)
         target_move.picked = True
         no_backorder = self.env.context.get("cancel_backorder")

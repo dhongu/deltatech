@@ -69,7 +69,7 @@ class InvoiceWizard(models.TransientModel):
             {
                 "product_id": self.from_product_id.id,
                 "product_uom_qty": self.quantity,
-                "product_uom": self.from_product_id.uom_id.id,
+                "uom_id": self.from_product_id.uom_id.id,
                 "picking_id": picking_id.id,
                 "location_id": self.location_adjustment.id,
                 "location_dest_id": self.location_id.id,
@@ -87,7 +87,7 @@ class InvoiceWizard(models.TransientModel):
             {
                 "product_id": self.to_product_id.id,
                 "product_uom_qty": self.quantity,
-                "product_uom": self.to_product_id.uom_id.id,
+                "uom_id": self.to_product_id.uom_id.id,
                 "picking_id": picking_id2.id,
                 "location_id": self.location_id.id,
                 "location_dest_id": self.location_adjustment.id,
