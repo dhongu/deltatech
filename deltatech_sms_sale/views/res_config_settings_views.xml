@@ -5,67 +5,55 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="sale.res_config_settings_view_form" />
         <field name="arch" type="xml">
-            <xpath expr="//setting[@id='email_template']" position="after">
-                <div class="col-12 col-lg-6 o_setting_box" id="sale_post_sms">
-                    <div class="o_setting_left_pane">
-                        <field name="sale_order_sms_post" />
-                    </div>
-                    <div class="o_setting_right_pane">
-                        <label for='sale_order_sms_post' string="SMS Sale Order Post" />
-                        <span
-                            class="fa fa-lg fa-building-o"
-                            title="Values set here are company-specific."
-                            groups="base.group_multi_company"
-                        />
-                        <div class="text-muted">Send an automatic SMS Text Message when the Sale Order is posted.</div>
-                        <div class="content-group">
-                            <div class="row mt16" invisible="sale_order_sms_post==False">
-                                <label
-                                    for="sale_order_sms_post_template_id"
-                                    string="SMS Template"
-                                    class="col-lg-4 o_light_label"
-                                />
-                                <field
-                                    name="sale_order_sms_post_template_id"
-                                    class="oe_inline"
-                                    required="sale_order_sms_post==True"
-                                    context="{'default_model': 'sale.order'}"
-                                />
-                            </div>
+            <!-- 20.0: setting-ul `email_template` (ancora din 19.0) nu mai există; opțiunile SMS
+                 stau în blocul „Quotations & Orders”, lângă confirmarea online a comenzii -->
+            <xpath expr="//block[@name='quotation_order_setting_container']" position="inside">
+                <setting
+                    id="sale_post_sms"
+                    string="SMS Sale Order Post"
+                    company_dependent="1"
+                    help="Send an automatic SMS Text Message when the Sale Order is posted."
+                >
+                    <field name="sale_order_sms_post" />
+                    <div class="content-group">
+                        <div class="row mt16" invisible="not sale_order_sms_post">
+                            <label
+                                for="sale_order_sms_post_template_id"
+                                string="SMS Template"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                name="sale_order_sms_post_template_id"
+                                class="oe_inline"
+                                required="sale_order_sms_post"
+                                context="{'default_model': 'sale.order'}"
+                            />
                         </div>
                     </div>
-                </div>
-                <div class="col-12 col-lg-6 o_setting_box" id="sale_confirmation_sms">
-                    <div class="o_setting_left_pane">
-                        <field name="sale_order_sms_confirm" />
-                    </div>
-                    <div class="o_setting_right_pane">
-                        <label for='sale_order_sms_confirm' string="SMS Sale Order Confirm" />
-                        <span
-                            class="fa fa-lg fa-building-o"
-                            title="Values set here are company-specific."
-                            groups="base.group_multi_company"
-                        />
-                        <div class="text-muted">
-                            Send an automatic SMS Text Message when the Sale Order is confirmed.
-                        </div>
-                        <div class="content-group">
-                            <div class="row mt16" invisible="sale_order_sms_confirm==False">
-                                <label
-                                    for="sale_order_sms_confirm_template_id"
-                                    string="SMS Template"
-                                    class="col-lg-4 o_light_label"
-                                />
-                                <field
-                                    name="sale_order_sms_confirm_template_id"
-                                    class="oe_inline"
-                                    required="sale_order_sms_confirm==True"
-                                    context="{'default_model': 'sale.order'}"
-                                />
-                            </div>
+                </setting>
+                <setting
+                    id="sale_confirmation_sms"
+                    string="SMS Sale Order Confirm"
+                    company_dependent="1"
+                    help="Send an automatic SMS Text Message when the Sale Order is confirmed."
+                >
+                    <field name="sale_order_sms_confirm" />
+                    <div class="content-group">
+                        <div class="row mt16" invisible="not sale_order_sms_confirm">
+                            <label
+                                for="sale_order_sms_confirm_template_id"
+                                string="SMS Template"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field
+                                name="sale_order_sms_confirm_template_id"
+                                class="oe_inline"
+                                required="sale_order_sms_confirm"
+                                context="{'default_model': 'sale.order'}"
+                            />
                         </div>
                     </div>
-                </div>
+                </setting>
             </xpath>
         </field>
     </record>

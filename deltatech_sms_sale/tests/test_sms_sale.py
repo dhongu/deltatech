@@ -1,10 +1,28 @@
+from unittest.mock import patch
+
 from odoo.exceptions import AccessError
-from odoo.tests import TransactionCase
+from odoo.tests import TransactionCase, new_test_user
+
+from odoo.addons.sms.tools.sms_api import SmsApi
 
 
 class TestSaleOrderSmsNotifications(TransactionCase):
     def setUp(self):
         super().setUp()
+        # niciun SMS real: gateway-ul IAP e înlocuit cu un mock care răspunde „trimis"
+        self.sent_sms = []
+
+        def _fake_send_sms_batch(api, messages, delivery_reports_url=False):
+            results = []
+            for message in messages:
+                for number in message["numbers"]:
+                    self.sent_sms.append({"number": number["number"], "body": message["content"]})
+                    results.append({"uuid": number["uuid"], "state": "success"})
+            return results
+
+        patcher = patch.object(SmsApi, "_send_sms_batch", _fake_send_sms_batch)
+        patcher.start()
+        self.addCleanup(patcher.stop)
         self.company = self.env.ref("base.main_company")  # Assuming main_company is your company record
 
         # Create a partner with a phone number for testing
@@ -101,8 +119,9 @@ class TestSaleOrderSmsNotifications(TransactionCase):
             # If current user doesn't have access rights, ignore this test
             self.skipTest("Current user does not have access rights to send SMS")
 
-        # Check if SMS was sent (You might need to implement a mock SMS service for this)
-        # Assert that the SMS was sent to the partner's phone number
+        self.assertEqual(len(self.sent_sms), 1, "One confirmation SMS should be sent")
+        self.assertIn(sale_order.name, self.sent_sms[0]["body"])
+        self.assertIn("confirmed", self.sent_sms[0]["body"])
 
     def test_sms_notifications_on_post(self):
         """Test SMS notifications when a sale order is posted"""
@@ -125,5 +144,37 @@ class TestSaleOrderSmsNotifications(TransactionCase):
             # If current user doesn't have access rights, ignore this test
             self.skipTest("Current user does not have access rights to send SMS")
 
-        # Check if SMS was sent (You might need to implement a mock SMS service for this)
-        # Assert that the SMS was sent to the partner's phone number
+        self.assertEqual(len(self.sent_sms), 1, "One post SMS should be sent")
+        self.assertIn(sale_order.name, self.sent_sms[0]["body"])
+        self.assertIn("posted", self.sent_sms[0]["body"])
+
+    def test_no_sms_when_disabled(self):
+        """No SMS when the option is off or the customer has no phone"""
+        self.company.write({"sale_order_sms_confirm": False})
+        self.sale_order.action_confirm()
+        self.assertFalse(self.sent_sms)
+
+        self.company.write({"sale_order_sms_confirm": True})
+        self.partner.phone = False
+        order = self.sale_order.copy()
+        order.action_confirm()
+        self.assertFalse(self.sent_sms)
+
+    def test_sale_manager_sms_template_access(self):
+        """Sales Administrator: reads all SMS templates, manages only the sale order ones"""
+        manager = new_test_user(self.env, login="sms_sale_manager", groups="sales_team.group_sale_manager")
+        self.assertFalse(manager.has_group("base.group_system"))
+        sale_model = self.env["ir.model"]._get("sale.order")
+        partner_model = self.env["ir.model"]._get("res.partner")
+        Template = self.env["sms.template"].with_user(manager)
+
+        other = self.env["sms.template"].create({"name": "Partner SMS", "model_id": partner_model.id, "body": "Hi"})
+        self.assertEqual(other.with_user(manager).name, "Partner SMS")
+
+        template = Template.create({"name": "Order SMS", "model_id": sale_model.id, "body": "Hi"})
+        template.write({"body": "Hello"})
+        template.unlink()
+
+        company_model = self.env["ir.model"]._get("res.company")
+        with self.assertRaises(AccessError):
+            Template.create({"name": "Company SMS", "model_id": company_model.id, "body": "Hi"})
