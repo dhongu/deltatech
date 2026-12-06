@@ -1,11 +1,11 @@
 ## Turning the SMS On
 
-1. Go to **Sales > Configuration > Settings**, section **Product Catalog**.
+1. Go to **Sales > Configuration > Settings**, section **Quotations & Orders**, next to the online order confirmation options.
 2. **SMS Sale Order Post** and **SMS Sale Order Confirm** are ticked by default. Each one needs an **SMS Template**;
    the list only offers templates that apply to **Sales Order**. Untick the message you do not want and click
    **Save**. The options are set per company.
 
-![Sales settings, Product Catalog section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in](static/description/en/01_setari_sms_comanda.png)
+![Sales settings, Quotations & Orders section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in](static/description/en/01_setari_sms_comanda.png)
 
 ## Adapting the Text
 

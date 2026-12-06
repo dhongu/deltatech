@@ -67,7 +67,7 @@ Modulul nu folosește conturi contabile și nu generează note contabile. Datele
 
 ### Pasul 1 — Activarea SMS-urilor în setările Vânzări
 
-Deschideți **Vânzări → Configurare → Setări**, secțiunea **Catalog produse**. Modulul adaugă două opțiuni, valabile
+Deschideți **Vânzări → Configurare → Setări**, secțiunea **Oferte și Comenzi**, lângă confirmarea online a comenzii. Modulul adaugă două opțiuni, valabile
 pentru compania curentă:
 
 - **SMS plasare comandă vânzare** — SMS trimis odată cu e-mailul de confirmare a comenzii;
@@ -76,7 +76,7 @@ pentru compania curentă:
 Fiecare opțiune bifată cere un **Șablon SMS** (câmp obligatoriu cât timp opțiunea e bifată); lista arată doar șabloanele
 pentru **Comandă de vânzare**. Debifați opțiunea pe care nu o doriți și apăsați **Salvează**.
 
-![Setările Vânzări, secțiunea Catalog produse: opțiunile SMS plasare comandă vânzare și SMS Confirmare comandă vânzare, ambele bifate și evidențiate, fiecare cu câmpul Șablon SMS completat](../static/description/01_setari_sms_comanda.png)
+![Setările Vânzări, secțiunea Oferte și Comenzi: opțiunile SMS plasare comandă vânzare și SMS Confirmare comandă vânzare, ambele bifate și evidențiate, fiecare cu câmpul Șablon SMS completat](../static/description/01_setari_sms_comanda.png)
 
 ### Pasul 2 — Textul șablonului SMS
 
