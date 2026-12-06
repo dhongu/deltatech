@@ -14,16 +14,13 @@ RPC Audit Log
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_rpc_audit
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_rpc_audit
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_rpc_audit/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_rpc_audit/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2078%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_rpc_audit
-    :alt: 10 automated tests · 78% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 This module logs external RPC calls, so you can audit which integration
 calls which model and method, and from where. It covers both the legacy
@@ -144,6 +141,12 @@ for Odoo.sh), or every call is logged with the proxy address.
 
 Changelog
 =========
+
+20.0.1.2.6 (2026-12-06)
+-----------------------
+
+- Migrated to Odoo 20.0 (``dispatch_rpc`` imported from
+  ``odoo.http.router``).
 
 19.0.1.2.6 (2026-12-06)
 -----------------------
@@ -285,6 +288,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_rpc_audit>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_rpc_audit>`_ project on GitHub.
 
 You are welcome to contribute.

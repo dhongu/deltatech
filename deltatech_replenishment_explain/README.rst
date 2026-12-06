@@ -14,16 +14,13 @@ Replenishment Explain
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_replenishment_explain
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_replenishment_explain
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_replenishment_explain/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_replenishment_explain/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-26%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_replenishment_explain
-    :alt: 26 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Explains, in a read-only dialog, how a reordering rule
 (``stock.warehouse.orderpoint``) reached its **forecast** and
@@ -159,13 +156,13 @@ highlighted in the header|
 The dialog is read-only: it changes nothing on the rule and creates no
 orders.
 
-.. |Replenishment list with the VL-15 rule ticked and the Actions menu open on Why this replenishment?| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/01_reaprovizionare_actiune.png
-.. |Why this replenishment? dialog: To order now 60.00 Units and the forecast / Min / Max chart with the horizon timeline| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/02_explicatie_sumar.png
-.. |Sections 1 and 2: on hand 8, receipts 6, demand 10, forecast 4; target 60, raw need 56, rounded to the 'Bax 6 buc' multiple: 60| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/03_explicatie_prognoza_cantitate.png
-.. |Sections 3 and 4: lead horizon date 12/24/2026; findings Demand beyond the horizon is invisible and Rounded up to a multiple| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/04_explicatie_orizont_riscuri.png
-.. |Forecast report of VL-15: On Hand 8, incoming 6, outgoing 25, forecasted -11, with the receipt and the deliveries| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/05_raport_prognoza.png
-.. |Explanation for TR-25: No Vendor Found + 365 day(s), lead horizon one year away and the No vendor found finding| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/06_explicatie_fara_furnizor.png
-.. |Reordering rule form with the Why this replenishment? button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/07_regula_buton_explicatie.png
+.. |Replenishment list with the VL-15 rule ticked and the Actions menu open on Why this replenishment?| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/01_reaprovizionare_actiune.png
+.. |Why this replenishment? dialog: To order now 60.00 Units and the forecast / Min / Max chart with the horizon timeline| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/02_explicatie_sumar.png
+.. |Sections 1 and 2: on hand 8, receipts 6, demand 10, forecast 4; target 60, raw need 56, rounded to the 'Bax 6 buc' multiple: 60| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/03_explicatie_prognoza_cantitate.png
+.. |Sections 3 and 4: lead horizon date 12/24/2026; findings Demand beyond the horizon is invisible and Rounded up to a multiple| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/04_explicatie_orizont_riscuri.png
+.. |Forecast report of VL-15: On Hand 8, incoming 6, outgoing 25, forecasted -11, with the receipt and the deliveries| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/05_raport_prognoza.png
+.. |Explanation for TR-25: No Vendor Found + 365 day(s), lead horizon one year away and the No vendor found finding| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/06_explicatie_fara_furnizor.png
+.. |Reordering rule form with the Why this replenishment? button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_replenishment_explain/static/description/en/07_regula_buton_explicatie.png
 
 Changelog
 =========
@@ -266,6 +263,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_replenishment_explain>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_replenishment_explain>`_ project on GitHub.
 
 You are welcome to contribute.

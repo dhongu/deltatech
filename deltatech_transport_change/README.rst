@@ -17,16 +17,13 @@ Transport Change
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_transport_change
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_transport_change
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_transport_change/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_transport_change/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-61%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_transport_change
-    :alt: 61 automated tests · 79% code coverage
 
-|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 Configuration data set up by hand in a development or test database
 (stages, tags, parameters, master data of any model) has to be entered
@@ -178,11 +175,11 @@ standard **Export**, which only downloads a file.
 |Configurations list with two rows selected and the Actions menu open on
 Export CSV|
 
-.. |Repository form: Module Code, Git URL, Branch, Credential Type HTTPS and the masked token highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/01_depozit_git.png
-.. |Configuration form: Model Partner Tags, the Color, Name and Category fields, the domain Name contains Distribuitori with 3 records, the Git repository and the Generate File button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/02_configurare_export.png
-.. |The Exports completed notification after Generate File| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/03_rezultat_export.png
-.. |Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
-.. |Configurations list with two rows selected and the Actions menu open on Export CSV| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/05_export_din_lista.png
+.. |Repository form: Module Code, Git URL, Branch, Credential Type HTTPS and the masked token highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transport_change/static/description/en/01_depozit_git.png
+.. |Configuration form: Model Partner Tags, the Color, Name and Category fields, the domain Name contains Distribuitori with 3 records, the Git repository and the Generate File button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transport_change/static/description/en/02_configurare_export.png
+.. |The Exports completed notification after Generate File| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transport_change/static/description/en/03_rezultat_export.png
+.. |Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
+.. |Configurations list with two rows selected and the Actions menu open on Export CSV| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transport_change/static/description/en/05_export_din_lista.png
 
 Changelog
 =========
@@ -276,6 +273,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_transport_change>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_transport_change>`_ project on GitHub.
 
 You are welcome to contribute.

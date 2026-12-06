@@ -14,16 +14,13 @@ Product Website Visibility Score
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_visibility
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_visibility
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_visibility/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_visibility/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_visibility/tests
-    :alt: 5 automated tests
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Product Website Visibility Score
 ================================
@@ -267,13 +264,13 @@ average.
 Nivel vizibilitate: the Invizibil group with the extension cable and the
 Slab group with the shelf|
 
-.. |Criterii vizibilitate produs list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/01_criterii_vizibilitate.png
-.. |Criteria list with all rows selected and the Actions menu open on Recalculează scorurile de vizibilitate| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/02_recalculare_scoruri.png
-.. |Product form of Raft metalic 5 polițe: the Vizibilitate field shows 58% · Slab in orange and the Nepublicat tag| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/03_produs_indicator.png
-.. |Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows for SEO 0/25, Categorie publică 0/12 and Cod produs 0/5, five green tags under Îndeplinit| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/04_produs_defalcare.png
-.. |Vizibilitate website tab of Lampă de birou LED: score 100 %, level Optim, all eight criteria met| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/05_produs_optim.png
-.. |Product list with the Scor vizibilitate and Nivel vizibilitate columns: Cablu prelungitor 10 % Invizibil, Lampă de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/06_lista_coloane_vizibilitate.png
-.. |Product list filtered on Vizibilitate: necesită atenție and grouped by Nivel vizibilitate: the Invizibil group with the extension cable and the Slab group with the shelf| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/07_filtru_necesita_atentie.png
+.. |Criterii vizibilitate produs list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/01_criterii_vizibilitate.png
+.. |Criteria list with all rows selected and the Actions menu open on Recalculează scorurile de vizibilitate| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/02_recalculare_scoruri.png
+.. |Product form of Raft metalic 5 polițe: the Vizibilitate field shows 58% · Slab in orange and the Nepublicat tag| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/03_produs_indicator.png
+.. |Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows for SEO 0/25, Categorie publică 0/12 and Cod produs 0/5, five green tags under Îndeplinit| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/04_produs_defalcare.png
+.. |Vizibilitate website tab of Lampă de birou LED: score 100 %, level Optim, all eight criteria met| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/05_produs_optim.png
+.. |Product list with the Scor vizibilitate and Nivel vizibilitate columns: Cablu prelungitor 10 % Invizibil, Lampă de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/06_lista_coloane_vizibilitate.png
+.. |Product list filtered on Vizibilitate: necesită atenție and grouped by Nivel vizibilitate: the Invizibil group with the extension cable and the Slab group with the shelf| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_visibility/static/description/en/07_filtru_necesita_atentie.png
 
 Changelog
 =========
@@ -332,6 +329,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_visibility>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_visibility>`_ project on GitHub.
 
 You are welcome to contribute.

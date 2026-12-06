@@ -17,16 +17,13 @@ SMS on Sale Order Confirmation
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sms_sale
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sms_sale
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sms_sale/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sms_sale/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sms_sale
-    :alt: 4 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 Customers like to hear straight away that their order went through. This
 module sends them an SMS when a sales order is confirmed and when its
@@ -130,12 +127,12 @@ Format**. Fix the cause, then use **Retry**.
 |SMS list: a message to +40733987654 for Andrei Stoica, Failure Type
 Insufficient Credit, SMS Status Error, with Retry and Cancel|
 
-.. |Sales settings, Product Catalog section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/01_setari_sms_comanda.png
-.. |SMS template form: Applies to Sales Order and, in the Content tab, the confirmation text with the company name and the order number between double braces, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/02_sablon_sms_confirmare.png
-.. |Quotation in the Quotation stage: the Confirm button and the Customer field highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/03_oferta_de_confirmat.png
-.. |Confirmed sales order: in the chatter, the SMS message with the confirmation text sent to the customer, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/04_comanda_sms_confirmare.png
-.. |Order confirmed online: in the chatter, the post SMS, the confirmation e-mail and the confirmation SMS, with both SMS highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/05_comanda_online_doua_sms.png
-.. |SMS list: a message to +40733987654 for Andrei Stoica, Failure Type Insufficient Credit, SMS Status Error, with Retry and Cancel| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/06_lista_sms_eroare.png
+.. |Sales settings, Product Catalog section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/01_setari_sms_comanda.png
+.. |SMS template form: Applies to Sales Order and, in the Content tab, the confirmation text with the company name and the order number between double braces, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/02_sablon_sms_confirmare.png
+.. |Quotation in the Quotation stage: the Confirm button and the Customer field highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/03_oferta_de_confirmat.png
+.. |Confirmed sales order: in the chatter, the SMS message with the confirmation text sent to the customer, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/04_comanda_sms_confirmare.png
+.. |Order confirmed online: in the chatter, the post SMS, the confirmation e-mail and the confirmation SMS, with both SMS highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/05_comanda_online_doua_sms.png
+.. |SMS list: a message to +40733987654 for Andrei Stoica, Failure Type Insufficient Credit, SMS Status Error, with Retry and Cancel| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/06_lista_sms_eroare.png
 
 Changelog
 =========
@@ -191,6 +188,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_sms_sale>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_sms_sale>`_ project on GitHub.
 
 You are welcome to contribute.

@@ -17,16 +17,13 @@ POS Stock in Other Shops
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_stock_shops
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_pos_stock_shops
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_pos_stock_shops/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_pos_stock_shops/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_pos_stock_shops
-    :alt: 10 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 "Do you have it in the other shop?" — answered at the till, without
 calling the other shop.
@@ -149,14 +146,26 @@ Usage
    loaded with the session; Magazin Centru 3 Units, Magazin Nord 0
    Units, Magazin Sud 5 Units|
 
-.. |Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/01_setari_alte_magazine.png
-.. |Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/02_pos_badge_alte_magazine.png
-.. |The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/03_pos_filtru_alte_magazine.png
-.. |Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/04_pos_info_stoc_magazine.png
-.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
+.. |Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_stock_shops/static/description/en/01_setari_alte_magazine.png
+.. |Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_stock_shops/static/description/en/02_pos_badge_alte_magazine.png
+.. |The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_stock_shops/static/description/en/03_pos_filtru_alte_magazine.png
+.. |Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_stock_shops/static/description/en/04_pos_info_stoc_magazine.png
+.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-06)
+-----------------------
+
+- Migrated to Odoo 20.0.
+- The shop of a register is its ``warehouse_id`` (core module
+  ``pos_stock``, through ``deltatech_pos_stock``), the same warehouse
+  whose stock the badge shows.
+- Quantities rounded with the unit of measure API of 20.0 (``uom.round``
+  / ``uom.is_zero``).
+- Offline popup and templates written for Owl 3 (``useProps``, ``this.``
+  in templates).
 
 19.0.1.0.1 (2026-12-06)
 -----------------------
@@ -201,6 +210,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_stock_shops>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_pos_stock_shops>`_ project on GitHub.
 
 You are welcome to contribute.

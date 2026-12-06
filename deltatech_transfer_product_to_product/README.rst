@@ -14,16 +14,13 @@ Transfer Product to Product
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_transfer_product_to_product
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_transfer_product_to_product
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_transfer_product_to_product/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_transfer_product_to_product/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_transfer_product_to_product
-    :alt: 6 automated tests · 72% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Moves a quantity of stock from one product to another in the same stock
 location, in one step: for example a product recoded (old code → new
@@ -134,14 +131,14 @@ buttons highlighted|
 - The destination product cannot be tracked by lots or serial numbers.
 - The quantity is not converted between units of measure.
 
-.. |Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/01_meniu_transfer.png
-.. |Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/02_asistent_completat.png
-.. |Transfers list with the two done internal transfers, in opposite directions| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/03_transferuri_efectuate.png
-.. |Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
-.. |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/05_transfer_intrare.png
-.. |Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/06_nota_iesire.png
-.. |Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/07_nota_intrare.png
-.. |Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/08_confirmare_backorder.png
+.. |Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/01_meniu_transfer.png
+.. |Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/02_asistent_completat.png
+.. |Transfers list with the two done internal transfers, in opposite directions| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/03_transferuri_efectuate.png
+.. |Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
+.. |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/05_transfer_intrare.png
+.. |Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/06_nota_iesire.png
+.. |Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/07_nota_intrare.png
+.. |Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_transfer_product_to_product/static/description/en/08_confirmare_backorder.png
 
 Changelog
 =========
@@ -214,6 +211,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_transfer_product_to_product>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_transfer_product_to_product>`_ project on GitHub.
 
 You are welcome to contribute.

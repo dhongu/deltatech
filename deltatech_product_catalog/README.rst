@@ -14,16 +14,13 @@ Product Catalog
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_catalog
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_catalog
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_catalog/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_catalog/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_catalog
-    :alt: 2 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Sales teams often need a printed catalog of the products on offer, with
 a picture and a code for each item. This module prints selected
@@ -120,11 +117,11 @@ what is visible on the website, print from the product list with the
 unpublished teapot of the Servire ceai sub-category; the garden hose of
 another category is left out|
 
-.. |Product form on the Alternative tab: the code MUG-350 is shown, the code ZX-0001 is ticked Hide and stays out of the catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/01_produs_coduri_alternative.png
-.. |Product list with five products selected and the Print menu open on Product Catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/02_produse_tiparire_catalog.png
-.. |Printed catalog: company header, five product cards with image, internal reference, name and alternative codes, and the company footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/03_catalog_produse.png
-.. |eCommerce Categories list with the Bucătărie category selected and the Print menu open on Product Catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/04_categorii_tiparire_catalog.png
-.. |Catalog printed from the Bucătărie category: four cards, including the unpublished teapot of the Servire ceai sub-category; the garden hose of another category is left out| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_catalog/static/description/en/05_catalog_categorie.png
+.. |Product form on the Alternative tab: the code MUG-350 is shown, the code ZX-0001 is ticked Hide and stays out of the catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_catalog/static/description/en/01_produs_coduri_alternative.png
+.. |Product list with five products selected and the Print menu open on Product Catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_catalog/static/description/en/02_produse_tiparire_catalog.png
+.. |Printed catalog: company header, five product cards with image, internal reference, name and alternative codes, and the company footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_catalog/static/description/en/03_catalog_produse.png
+.. |eCommerce Categories list with the Bucătărie category selected and the Print menu open on Product Catalog| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_catalog/static/description/en/04_categorii_tiparire_catalog.png
+.. |Catalog printed from the Bucătărie category: four cards, including the unpublished teapot of the Servire ceai sub-category; the garden hose of another category is left out| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_product_catalog/static/description/en/05_catalog_categorie.png
 
 Changelog
 =========
@@ -175,6 +172,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_catalog>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_product_catalog>`_ project on GitHub.
 
 You are welcome to contribute.
