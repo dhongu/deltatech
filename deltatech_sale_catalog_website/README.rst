@@ -16,14 +16,17 @@ Sales Catalog by Website Category
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_catalog_website
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_catalog_website/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_catalog_website
     :alt: 6 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
-Sale Catalog Website Categories & Image Zoom
-============================================
+Sales Catalog by Website Category
+=================================
 
 This module improves the **product catalog opened from a Sales Order**
 (the "Catalog" button on a quotation / sales order). The changes apply
@@ -37,10 +40,13 @@ Key Features:
   *website* categories (``public_categ_ids``) as a hierarchical tree
   instead of the internal product categories. Selecting a parent
   category also lists the products of its sub-categories (cascading
-  filter).
+  filter). Only the categories that hold saleable products (and their
+  parents) are listed; the order sections panel of the standard catalog
+  is kept.
 - **Full-size product image on click**: clicking a product image in the
-  catalog opens it at full resolution in a dialog, so you can inspect
-  the product while adding it to the order.
+  catalog opens it at full size in a dialog, so you can inspect the
+  product while adding it to the order; the click does not add the
+  product.
 
 Technical notes:
 ----------------
@@ -59,8 +65,102 @@ Technical notes:
 .. contents::
    :local:
 
+Usage
+=====
+
+Before You Start
+----------------
+
+The catalog uses the **website categories** of the products, the ones
+your customers see in the online shop:
+
+1. Build the category tree in **Website > eCommerce > Products >
+   eCommerce Categories**, with a parent on each sub-category.
+2. On each product, in the **Sales** tab, group **Extra Info**, fill in
+   **Categories**. A product without a website category is listed only
+   under **All**.
+
+Opening the Catalog
+-------------------
+
+Open a quotation in **Sales > Orders > Quotations** and, in the **Order
+Lines** tab, click **Catalog**.
+
+|Quotation for Birou Plus SRL with no lines yet: the Catalog button
+under the order lines, next to Add a product, Add a section and Add a
+note, highlighted|
+
+The left panel keeps the standard **Sections** of the order and shows
+the **Website Category** tree, starting with **All**. Only categories
+with saleable products (and their parents) are listed; the internal
+product categories are no longer shown.
+
+|Sales catalog: in the left panel, Sections with No Section 0 and,
+highlighted, Website Category with All, Mobilier de birou, Iluminat and
+Depozitare; on the right, 8 products with their price in lei and an Add
+button|
+
+Filtering by Category
+---------------------
+
+Click a category. A parent category also lists the products of all its
+sub-categories; pick a sub-category for a shorter list, or **All** to
+see every product again. The filter works together with the search bar.
+
+|Catalog filtered on the parent category Mobilier de birou, highlighted
+and unfolded with its sub-categories Birouri and Scaune; 5 products
+shown, 1-5 / 5|
+
+Full-Size Product Image
+-----------------------
+
+Click the product image on a card to open it full size in a dialog. The
+click does not add the product to the order.
+
+|Product dialog over the catalog, showing the enlarged image of a corner
+desk|
+
+Adding Products
+---------------
+
+Adding works as in the standard catalog: click the card or **Add**,
+change the quantity with **-** / **+**, remove a line with **Remove**,
+then click **Back to Quotation**.
+
+|Catalog of a quotation with two products: the cards Birou reglabil with
+quantity 2 and Scaun ergonomic with quantity 4 highlighted, and the Back
+to Quotation button highlighted|
+
+The products and quantities chosen in the catalog are now lines of the
+quotation.
+
+|Quotation with the lines Birou reglabil, quantity 2, and Scaun
+ergonomic, quantity 4: the quantities and the line amounts highlighted,
+for a total of 7,260.00 lei|
+
+The Purchase catalog is not changed: it keeps the internal product
+categories.
+
+.. |Quotation for Birou Plus SRL with no lines yet: the Catalog button under the order lines, next to Add a product, Add a section and Add a note, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/01_comanda_buton_catalog.png
+.. |Sales catalog: in the left panel, Sections with No Section 0 and, highlighted, Website Category with All, Mobilier de birou, Iluminat and Depozitare; on the right, 8 products with their price in lei and an Add button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/02_catalog_categorii_site.png
+.. |Catalog filtered on the parent category Mobilier de birou, highlighted and unfolded with its sub-categories Birouri and Scaune; 5 products shown, 1-5 / 5| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/03_catalog_categorie_parinte.png
+.. |Product dialog over the catalog, showing the enlarged image of a corner desk| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/04_catalog_imagine_marita.png
+.. |Catalog of a quotation with two products: the cards Birou reglabil with quantity 2 and Scaun ergonomic with quantity 4 highlighted, and the Back to Quotation button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/05_catalog_cantitati.png
+.. |Quotation with the lines Birou reglabil, quantity 2, and Scaun ergonomic, quantity 4: the quantities and the line amounts highlighted, for a total of 7,260.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/06_comanda_linii.png
+
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-06)
+-----------------------
+
+- Fix: the Sales product catalog opened from an order failed with an
+  OwlError (``setSelectedSection is not a function``); the catalog
+  search model now extends the one of ``account``, which keeps the order
+  sections panel working.
+- Romanian translation (the module had none).
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.4 (2026-10-22)
 -----------------------
