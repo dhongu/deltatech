@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "POS Stock in Other Shops",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Point of Sale",
     "summary": "Show the stock of the other shops in the POS, on the product card and offline",
     "author": "Terrabit, Dorin Hongu",
@@ -29,4 +29,5 @@
     "license": "LGPL-3",
     "development_status": "Beta",
     "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
 }

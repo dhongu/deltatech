@@ -19,11 +19,14 @@ POS Stock in Other Shops
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_stock_shops
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_pos_stock_shops/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_pos_stock_shops
     :alt: 10 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 "Do you have it in the other shop?" — answered at the till, without
 calling the other shop.
@@ -42,8 +45,9 @@ This module extends ``deltatech_pos_stock`` with the stock of the
   central warehouse or a transit location does not show up as something
   the cashier can hand over.
 - **Works offline**: the figures travel with the session. When the
-  server cannot be reached, the product info button opens a popup with
-  the stock per shop, built from the session data.
+  server cannot be reached, the product info (*Info* in the actions of
+  the order line, or a long press on the card) opens a popup with the
+  stock per shop, built from the session data.
 - **Kept up to date**: a sale, a receipt or a transfer in another shop
   is pushed to the open registers on the channel already used by
   ``deltatech_pos_stock``.
@@ -87,14 +91,36 @@ Configuration
 3. Optionally choose the *Shops*. Left empty, the warehouses of the
    other points of sale of the company are used. The warehouse of the
    register itself is never listed as another shop.
-4. Reopen the POS session so the stock of the other shops is loaded.
+4. Reload the POS page if a session is already open: the stock of the
+   other shops is loaded when the register opens.
 
 Usage
 =====
 
-1. Open the POS. Products that the other shops have show a second, light
-   blue figure on the badge: the total of the other shops (``+12``).
-2. Use the buttons above the product list:
+1. Go to *Point of Sale > Configuration > Settings*, pick the register
+   in the *Point of Sale* field at the top and, in the *Product Stock*
+   block, tick *Show the stock of the other shops* (it appears once
+   *Show stock* is ticked). Leave *Shops* empty to use the warehouses of
+   the other registers of the company, or choose the shops yourself; the
+   warehouse of the register itself is never listed. Save, and reload
+   the register page if a session is already open.
+
+   |Product Stock block of the Point of Sale settings: Show the stock of
+   the other shops ticked and the Shops field left empty, with the hint
+   The other points of sale|
+
+2. Open the register. Products that the other shops have show a second,
+   light blue figure on the badge: the total of the other shops
+   (``+12``). A warehouse without a register, such as the central
+   warehouse, is not counted unless it is chosen in *Shops*. The figures
+   follow stock moves in any shop, live.
+
+   |Product cards with the stock here and, below it, the total of the
+   other shops: the coffee shows 25 and +12, the chocolate 0 and +10;
+   the filter buttons All products, In stock here and In other shops
+   above the list|
+
+3. Use the buttons above the product list:
 
    - *In stock here* keeps the products this shop can sell right away;
    - *In other shops* keeps the products at least one other shop has,
@@ -102,12 +128,42 @@ Usage
    - tap the active button again, or *All products*, to take the filter
      off.
 
-3. Tap the info button of a product to see the quantity per shop.
-   Without network, a smaller popup opens with the figures loaded with
-   the session.
+   Both filters leave out the products that do not track inventory.
+
+   |The In other shops filter active: only the coffee, the chocolate
+   (none here, +10 elsewhere) and the honey remain|
+
+4. To see the quantity per shop, open the product info: long press the
+   product card, or select the order line and use *Info* in the actions
+   (the ⋮ button). The *Inventory* section lists this shop first, then
+   the other shops only, without the central warehouse.
+
+   |Product info of the coffee: the Inventory section lists Magazin
+   Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and
+   forecasted, without the central warehouse|
+
+5. Without network, the same action opens a smaller popup with the
+   quantity per shop, built from the figures loaded with the session.
+
+   |Offline popup for the honey: Offline, the figures are the ones
+   loaded with the session; Magazin Centru 3 Units, Magazin Nord 0
+   Units, Magazin Sud 5 Units|
+
+.. |Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/01_setari_alte_magazine.png
+.. |Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/02_pos_badge_alte_magazine.png
+.. |The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/03_pos_filtru_alte_magazine.png
+.. |Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/04_pos_info_stoc_magazine.png
+.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
 
 Changelog
 =========
+
+19.0.1.0.1 (2026-12-06)
+-----------------------
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.0 (2026-10-16)
 -----------------------

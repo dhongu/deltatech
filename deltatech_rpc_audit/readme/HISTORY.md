@@ -1,3 +1,8 @@
+# 19.0.1.2.6 (2026-12-06)
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO) and usage for the Apps Store.
+
 # 19.0.1.2.5 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in

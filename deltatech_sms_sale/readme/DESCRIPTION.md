@@ -1,8 +1,8 @@
 Customers like to hear straight away that their order went through. This module sends them an SMS when a sales order is confirmed and when its confirmation e-mail is sent, using SMS templates you can edit.
 
 - **Confirmation SMS**: When a sales order is confirmed, the customer receives the message of the *SMS Template* chosen under *SMS Sale Order Confirm*, if that option is on and the customer has a phone number.
-- **Post SMS**: Each time Odoo sends the order confirmation e-mail, the message chosen under *SMS Sale Order Post* goes out the same way. The settings call this posting the order (help text: from website).
-- **Default texts**: Both default templates begin with the company name and state that the order number has been confirmed or posted.
+- **Post SMS**: Each time Odoo sends the order confirmation e-mail, the message chosen under *SMS Sale Order Post* goes out the same way. The settings call this posting the order. Odoo sends that e-mail when the customer confirms online (signature or payment), so such an order gets both messages: the post SMS first, then the confirmation SMS.
+- **Default texts**: Both default templates are in English, begin with the company name and state that the order number has been confirmed or posted. Edit them, and their translations, to match your customers' language; the message goes out in the language of the customer.
 - **Company settings**: Both options sit in the sales settings, are set per company and are on by default. A template is required while its option is on.
 - **Template rights**: Sales managers can create, edit and delete the SMS templates of sales orders, and only those.
 

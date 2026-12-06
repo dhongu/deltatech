@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 10 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 13 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:93%;background-color:#57B952;"></div>
       </div>
@@ -58,6 +58,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">"Do you have it in the other shop?" &#8212; answered at the till, without calling the other shop.</p>
 <p>This module extends <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_pos_stock</code> with the stock of the <strong>other shops</strong> of the company,
 loaded with the POS session.</p>
@@ -67,7 +71,8 @@ loaded with the POS session.</p>
   on the active filter takes it off. The filter stays reachable when the list is empty.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Product info popup</span><div>the standard popup lists every warehouse of the company. It is limited
   to this shop and the chosen shops, so the central warehouse or a transit location does not show
   up as something the cashier can hand over.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Works offline</span><div>the figures travel with the session. When the server cannot be reached, the
-  product info button opens a popup with the stock per shop, built from the session data.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Kept up to date</span><div>a sale, a receipt or a transfer in another shop is pushed to the open
+  product info (<em>Info</em> in the actions of the order line, or a long press on the card) opens a popup
+  with the stock per shop, built from the session data.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Kept up to date</span><div>a sale, a receipt or a transfer in another shop is pushed to the open
   registers on the channel already used by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_pos_stock</code>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">One query</span><div>the stock of all the shops is read with a single grouped query on the quants,
   not one query per shop.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Same figure as the badge</span><div>on hand or available (on hand minus reservations), following the
   <em>Quantity shown</em> setting of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_pos_stock</code>.</div></div></div></li></ul>
@@ -85,14 +90,46 @@ the card and in a filter, limits it to the shops, and keeps it available offline
 <li>In the <em>Product Stock</em> block, tick <em>Show stock</em>, then <em>Show the stock of the other shops</em>.</li>
 <li>Optionally choose the <em>Shops</em>. Left empty, the warehouses of the other points of sale of the
    company are used. The warehouse of the register itself is never listed as another shop.</li>
-<li>Reopen the POS session so the stock of the other shops is loaded.</li>
+<li>Reload the POS page if a session is already open: the stock of the other shops is loaded when
+   the register opens.</li>
 </ol>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
-<li>Open the POS. Products that the other shops have show a second, light blue figure on the badge:
-   the total of the other shops (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">+12</code>).</li>
+<li>Go to <em>Point of Sale &gt; Configuration &gt; Settings</em>, pick the register in the <em>Point of Sale</em>
+   field at the top and, in the <em>Product Stock</em> block, tick <em>Show the stock of the other shops</em>
+   (it appears once <em>Show stock</em> is ticked). Leave <em>Shops</em> empty to use the warehouses of the
+   other registers of the company, or choose the shops yourself; the warehouse of the register
+   itself is never listed. Save, and reload the register page if a session is already open.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale" src="en/01_setari_alte_magazine.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale</span>
+  </div>
+</div>
+<ol start="2">
+<li>Open the register. Products that the other shops have show a second, light blue figure on the
+   badge: the total of the other shops (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">+12</code>). A warehouse without a register, such as the
+   central warehouse, is not counted unless it is chosen in <em>Shops</em>. The figures follow stock
+   moves in any shop, live.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list" src="en/02_pos_badge_alte_magazine.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list</span>
+  </div>
+</div>
+<ol start="3">
 <li>Use the buttons above the product list:<ul>
 <li><em>In stock here</em> keeps the products this shop can sell right away;</li>
 <li><em>In other shops</em> keeps the products at least one other shop has, including those that are
@@ -100,12 +137,55 @@ the card and in a filter, limits it to the shops, and keeps it available offline
 <li>tap the active button again, or <em>All products</em>, to take the filter off.</li>
 </ul>
 </li>
-<li>Tap the info button of a product to see the quantity per shop. Without network, a smaller
-   popup opens with the figures loaded with the session.</li>
 </ol>
+<p>Both filters leave out the products that do not track inventory.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain" src="en/03_pos_filtru_alte_magazine.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain</span>
+  </div>
+</div>
+<ol start="4">
+<li>To see the quantity per shop, open the product info: long press the product card, or select
+   the order line and use <em>Info</em> in the actions (the &#8942; button). The <em>Inventory</em> section lists this
+   shop first, then the other shops only, without the central warehouse.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse" src="en/04_pos_info_stoc_magazine.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse</span>
+  </div>
+</div>
+<ol start="5">
+<li>Without network, the same action opens a smaller popup with the quantity per shop, built from
+   the figures loaded with the session.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units" src="en/05_pos_stoc_fara_conexiune.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
+<ul>
+<li>Description corrected after the code where it differed.</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
 <ul>
 <li>New module: the stock of the other shops in the POS &#8212; on the product card, as a filter of the

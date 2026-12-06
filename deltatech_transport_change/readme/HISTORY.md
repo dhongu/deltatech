@@ -1,3 +1,8 @@
+## 19.0.0.1.10 (2026-12-06)
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.0.1.9 (2026-11-03)
 
 - Description and banner rewritten after the code: the export is CSV only (no XML),

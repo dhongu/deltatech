@@ -16,11 +16,14 @@ Product Website Visibility Score
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_visibility
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_visibility/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_visibility/tests
     :alt: 5 automated tests
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Product Website Visibility Score
 ================================
@@ -57,7 +60,8 @@ Key Features
   enable from the optional-columns menu).
 - Search filters "Vizibilitate: necesită atenție" and "Vizibilitate:
   invizibil", and group-by visibility level to triage the whole catalog.
-- Fully configurable criteria and weights — no code required.
+- Configurable weights, names, order and active state for the eight
+  built-in criteria — no code required (new criteria need code).
 
 How the score works
 -------------------
@@ -77,7 +81,8 @@ Default criteria and weights (total 100):
 +------------------------------+--------------------------------+--------+
 | Public category              | ``public_categ_ids``           | 12     |
 +------------------------------+--------------------------------+--------+
-| Image gallery (≥ 2 images)   | ``product_template_image_ids`` | 10     |
+| Image gallery (≥ 2 extra     | ``product_template_image_ids`` | 10     |
+| images besides the main one) |                                |        |
 +------------------------------+--------------------------------+--------+
 | eCommerce description        | ``description_ecommerce``      | 10     |
 | (short)                      |                                |        |
@@ -87,8 +92,9 @@ Default criteria and weights (total 100):
 | Internal reference (SKU)     | ``default_code``               | 5      |
 +------------------------------+--------------------------------+--------+
 
-Levels: **Invisible** 0–39 (red), **Weak** 40–69 (orange), **Good**
-70–89 (green), **Optimal** 90–100 (dark green).
+Levels (labels shown in Romanian): *Invizibil* (Invisible) 0–39 (red),
+*Slab* (Weak) 40–69 (orange), *Bun* (Good) 70–89 (green on the form,
+teal in the list), *Optim* (Optimal) 90–100 (dark green).
 
 The score recomputes automatically whenever a source field changes
 (stored compute with dependencies — no scheduled job needed).
@@ -96,14 +102,17 @@ The score recomputes automatically whenever a source field changes
 Configuration
 -------------
 
-Criteria live under *Sales → Configuration → Vizibilitate produs*. Each
-criterion has a fixed code (mapped to the check in code), an editable
-weight, a sequence and an active flag — deactivate a criterion or change
-its weight to fit your catalog.
+Criteria live under *Sales → Configuration → Vizibilitate produs*. The
+menu needs the Sales app (``sale_management``) and the Sales
+Administrator role. Each criterion has a fixed code (mapped to the check
+in code), a weight, a sequence and an active flag. Only Settings
+administrators can change them: deactivate a criterion or change its
+weight to fit your catalog.
 
-After changing weights, run **Recalculează scorurile de vizibilitate**
-(available as a server action on the criteria model) to re-evaluate all
-existing products; new edits recompute on the fly.
+After changing weights, select at least one criterion in the list and
+run **Actions → Recalculează scorurile de vizibilitate**. It
+re-evaluates all existing products, archived ones included, whatever
+rows are selected; new edits recompute on the fly.
 
 Usage
 -----
@@ -137,8 +146,144 @@ OPL-1
 .. contents::
    :local:
 
+Usage
+=====
+
+The labels of this module (criteria, levels, filters, the *Vizibilitate
+website* tab) are in Romanian, also when the user interface is in
+English. They are quoted below as they appear.
+
+Criteria and weights
+--------------------
+
+Go to **Sales > Configuration > Vizibilitate produs** (the Sales app
+must be installed; the menu is shown to Sales Administrators). The list
+shows each criterion with its **Name**, **Code**, **Weight** (the points
+it is worth) and **Active** switch, with the total under **Weight**. A
+Settings administrator can change the weights in the list, reorder the
+criteria and switch them off. Weights cannot be negative. The score is
+computed against the total of the active criteria, so it stays between 0
+and 100.
+
+|Criterii vizibilitate produs list: eight active criteria worth 25, 18,
+15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns
+are highlighted|
+
+Changing a weight does not recompute the existing products. Select at
+least one criterion and click **Actions > Recalculează scorurile de
+vizibilitate**: all products are recomputed, archived ones included.
+
+|Criteria list with all rows selected and the Actions menu open on
+Recalculează scorurile de vizibilitate|
+
+The score on the product
+------------------------
+
+Open a product (**Sales > Products > Products**). On the **General
+Information** tab, the **Vizibilitate** field shows the score, the level
+in its color and, next to it, *Publicat* or *Nepublicat* (published or
+not). Publishing is not part of the score.
+
+|Product form of Raft metalic 5 polițe: the Vizibilitate field shows 58%
+· Slab in orange and the Nepublicat tag|
+
+The **Vizibilitate website** tab shows the **Scor vizibilitate** bar and
+the **Nivel vizibilitate**, then:
+
+- **Ce reduce vizibilitatea** - one red row per missing criterion, with
+  the points lost (``0 / 25``);
+- **Îndeplinit** - one green tag per criterion met, with the points
+  earned (``+18``).
+
+Fill in what is missing on the product, starting with the criteria worth
+the most points. The score changes as soon as a checked field changes,
+already in the form. For example, adding the *Mobilier birou* category
+on the **Sales** tab (**Categories**) takes the shelf from 58% (Slab) to
+70% (Bun).
+
+|Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows
+for SEO 0/25, Categorie publică 0/12 and Cod produs 0/5, five green tags
+under Îndeplinit|
+
+A product that meets every criterion has 100 % and the level *Optim*.
+
+|Vizibilitate website tab of Lampă de birou LED: score 100 %, level
+Optim, all eight criteria met|
+
+What each default criterion checks:
+
++-----------------------+-------------------------------------+--------+
+| Criterion             | Met when                            | Points |
++=======================+=====================================+========+
+| SEO complet           | the SEO title, description and      | 25     |
+|                       | keywords are all set (website       |        |
+|                       | editor, **Optimize SEO**)           |        |
++-----------------------+-------------------------------------+--------+
+| Imagine principală    | the product has an image            | 18     |
++-----------------------+-------------------------------------+--------+
+| Descriere website     | the description of the product page | 15     |
+|                       | on the website is not empty         |        |
++-----------------------+-------------------------------------+--------+
+| Categorie publică     | the product has at least one        | 12     |
+|                       | eCommerce category                  |        |
++-----------------------+-------------------------------------+--------+
+| Galerie de imagini    | the product has at least two extra  | 10     |
+|                       | images (**eCommerce Media**)        |        |
++-----------------------+-------------------------------------+--------+
+| Descriere eCommerce   | the eCommerce description is not    | 10     |
+|                       | empty                               |        |
++-----------------------+-------------------------------------+--------+
+| Preț de vânzare setat | the sales price is above zero       | 5      |
++-----------------------+-------------------------------------+--------+
+| Cod produs (SKU)      | the **Internal Reference** is set   | 5      |
++-----------------------+-------------------------------------+--------+
+
+Levels: *Invizibil* 0-39 (red), *Slab* 40-69 (orange), *Bun* 70-89
+(green on the form, teal in the list), *Optim* 90-100 (dark green).
+
+On a product with several variants the *Cod produs (SKU)* criterion is
+never met, as the Internal Reference is set on the variants; the
+*Vizibilitate website* tab also shows on the variant form, with the
+score of the product.
+
+Finding the products to improve
+-------------------------------
+
+In the product list, open the optional columns selector at the end of
+the header and tick **Scor vizibilitate** and **Nivel vizibilitate**
+(hidden by default).
+
+|Product list with the Scor vizibilitate and Nivel vizibilitate columns:
+Cablu prelungitor 10 % Invizibil, Lampă de birou LED 100 % Optim, Raft
+metalic 58 % Slab, Scaun ergonomic 75 % Bun|
+
+In the search, use the filter **Vizibilitate: necesită atenție** (levels
+Invizibil and Slab) or **Vizibilitate: invizibil**, and group by **Nivel
+vizibilitate**. Start with the *Invizibil* group. The figure on the
+group row under *Scor vizibilitate* is the sum of the scores, not an
+average.
+
+|Product list filtered on Vizibilitate: necesită atenție and grouped by
+Nivel vizibilitate: the Invizibil group with the extension cable and the
+Slab group with the shelf|
+
+.. |Criterii vizibilitate produs list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/01_criterii_vizibilitate.png
+.. |Criteria list with all rows selected and the Actions menu open on Recalculează scorurile de vizibilitate| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/02_recalculare_scoruri.png
+.. |Product form of Raft metalic 5 polițe: the Vizibilitate field shows 58% · Slab in orange and the Nepublicat tag| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/03_produs_indicator.png
+.. |Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows for SEO 0/25, Categorie publică 0/12 and Cod produs 0/5, five green tags under Îndeplinit| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/04_produs_defalcare.png
+.. |Vizibilitate website tab of Lampă de birou LED: score 100 %, level Optim, all eight criteria met| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/05_produs_optim.png
+.. |Product list with the Scor vizibilitate and Nivel vizibilitate columns: Cablu prelungitor 10 % Invizibil, Lampă de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/06_lista_coloane_vizibilitate.png
+.. |Product list filtered on Vizibilitate: necesită atenție and grouped by Nivel vizibilitate: the Invizibil group with the extension cable and the Slab group with the shelf| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_visibility/static/description/en/07_filtru_necesita_atentie.png
+
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-06)
+-----------------------
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.0.4 (2026-10-17)
 -----------------------

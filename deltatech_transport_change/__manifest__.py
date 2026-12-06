@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Transport Change",
-    "version": "19.0.0.1.9",
+    "version": "19.0.0.1.10",
     "license": "LGPL-3",
     "maintainers": ["dhongu"],
     "category": "Technical",
@@ -22,4 +22,6 @@
     ],
     "installable": True,
     "application": False,
+    "development_status": "Beta",
+    "consultant_sheet": "full",
 }
