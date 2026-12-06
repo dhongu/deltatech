@@ -16,19 +16,24 @@ Replenishment Explain
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_replenishment_explain
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_replenishment_explain/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-26%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_replenishment_explain
     :alt: 26 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Explains, in a read-only dialog, how a reordering rule
 (``stock.warehouse.orderpoint``) reached its **forecast** and
 **to-order** quantity, and flags where it may under- or over-order
 because of visibility and horizon limits.
 
-Open it from the **Replenishment** report (Action ▸ *Why this
-replenishment?*) or from the **Reordering Rules** form header.
+Open it from the **Replenishment** screen (select a rule, then Actions ▸
+*Why this replenishment?*) or from the **Reordering Rules** form header.
+The dialog only explains: it changes nothing on the rule and creates no
+orders.
 
 It reconstructs Odoo's own computation with live numbers:
 
@@ -37,24 +42,140 @@ It reconstructs Odoo's own computation with live numbers:
 - the order-quantity math (``max(Min, Max) − forecast``, rounded up to
   the replenishment multiple);
 - the lead-time + Replenishment Horizon breakdown that fixes the
-  lead-horizon date;
+  lead-horizon date.
 
 A visual summary sits at the top of the dialog: an SVG **quantity bar**
 (forecast vs Min / Max, with the to-order gap) and a **horizon
 timeline** (today → lead time → lead-horizon date).
 
-It surfaces risk findings such as: demand scheduled **beyond the
-horizon** (invisible to the forecast), **no vendor found** (silent +365
-days), a **potential stockout** even when nothing is ordered (deadline
-set), rounding inflation, manual overrides and snoozes.
+It surfaces risk findings such as: **no supply route** for the product,
+demand scheduled **beyond the horizon** (invisible to the forecast),
+**no vendor found** (silent +365 days), a **potential stockout** even
+when nothing is ordered (deadline set), rounding inflation, manual
+overrides and snoozes.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+**Open the explanation**
+
+Go to **Inventory → Operations → Replenishment**, tick the row of a
+reordering rule, open the **Actions** menu and choose **Why this
+replenishment?**. The same action is available in any list of reordering
+rules and as a button in the header of the reordering rule form. With
+several rows ticked, only the first one is explained.
+
+|Replenishment list with the VL-15 rule ticked and the Actions menu open
+on Why this replenishment?|
+
+**Read the summary**
+
+The dialog shows the product, location, warehouse and trigger, then **To
+order now** with the quantity Odoo proposes. The chart below compares
+the forecast (blue) with Min and Max, shows the quantity to order
+(orange) and a timeline from today to the lead horizon date.
+
+|Why this replenishment? dialog: To order now 60.00 Units and the
+forecast / Min / Max chart with the horizon timeline|
+
+**Follow the computation**
+
+- **1 · How the forecast was built**: On hand (now) + Scheduled receipts
+  − Scheduled demand up to the lead horizon (± In progress for RFQs /
+  MOs without stock moves yet) = Forecast.
+- **2 · Why this quantity**: when the forecast is below Min, the rule
+  orders up to max(Min, Max); the raw need is rounded up to the rule's
+  **Multiple**, if any.
+
+|Sections 1 and 2: on hand 8, receipts 6, demand 10, forecast 4; target
+60, raw need 56, rounded to the 'Bax 6 buc' multiple: 60|
+
+- **3 · Lead time & horizon**: today plus each delay computed by Odoo
+  (Time Horizon, Vendor Lead Time, Days to Purchase...) gives the **Lead
+  horizon date**.
+- **4 · Where it may lose**: the findings, coloured by severity.
+
+|Sections 3 and 4: lead horizon date 12/24/2026; findings Demand beyond
+the horizon is invisible and Rounded up to a multiple|
+
++----------------------------------+----------------------------------+
+| Finding                          | When it appears                  |
++==================================+==================================+
+| No supply route / rule           | No stock rule resolves for the   |
+|                                  | product at this location         |
++----------------------------------+----------------------------------+
+| No vendor found                  | Buy route without a vendor: Odoo |
+|                                  | adds 365 days to the lead time   |
++----------------------------------+----------------------------------+
+| Demand beyond the horizon is     | Demand is scheduled after the    |
+| invisible                        | lead horizon date and is not in  |
+|                                  | the forecast                     |
++----------------------------------+----------------------------------+
+| Potential stockout despite no    | The forecast is at or above Min, |
+| order                            | but the rule has a deadline      |
++----------------------------------+----------------------------------+
+| Rounded up to a multiple         | The Multiple increased the       |
+|                                  | quantity over the raw need       |
++----------------------------------+----------------------------------+
+| Manual quantity override         | A manual To Order quantity       |
+|                                  | replaces the computed one        |
++----------------------------------+----------------------------------+
+| Snoozed                          | The rule is snoozed until a      |
+|                                  | future date                      |
++----------------------------------+----------------------------------+
+
+**Check the documents**
+
+**Open Forecast Report** opens the standard forecast report of the
+product for the rule's warehouse, with the receipts and deliveries
+behind the numbers. Its **Forecasted** total covers the whole period, so
+it can differ from the forecast up to the lead horizon.
+
+|Forecast report of VL-15: On Hand 8, incoming 6, outgoing 25,
+forecasted -11, with the receipt and the deliveries|
+
+**Product without a vendor**
+
+For a product on the Buy route without a vendor, section 3 shows **No
+Vendor Found + 365 day(s)** and section 4 the red **No vendor found**
+finding. Set a vendor on the product to fix it.
+
+|Explanation for TR-25: No Vendor Found + 365 day(s), lead horizon one
+year away and the No vendor found finding|
+
+**From the reordering rule form**
+
+The **Why this replenishment?** button in the form header opens the same
+dialog.
+
+|Reordering rule form with the Why this replenishment? button
+highlighted in the header|
+
+The dialog is read-only: it changes nothing on the rule and creates no
+orders.
+
+.. |Replenishment list with the VL-15 rule ticked and the Actions menu open on Why this replenishment?| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/01_reaprovizionare_actiune.png
+.. |Why this replenishment? dialog: To order now 60.00 Units and the forecast / Min / Max chart with the horizon timeline| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/02_explicatie_sumar.png
+.. |Sections 1 and 2: on hand 8, receipts 6, demand 10, forecast 4; target 60, raw need 56, rounded to the 'Bax 6 buc' multiple: 60| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/03_explicatie_prognoza_cantitate.png
+.. |Sections 3 and 4: lead horizon date 12/24/2026; findings Demand beyond the horizon is invisible and Rounded up to a multiple| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/04_explicatie_orizont_riscuri.png
+.. |Forecast report of VL-15: On Hand 8, incoming 6, outgoing 25, forecasted -11, with the receipt and the deliveries| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/05_raport_prognoza.png
+.. |Explanation for TR-25: No Vendor Found + 365 day(s), lead horizon one year away and the No vendor found finding| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/06_explicatie_fara_furnizor.png
+.. |Reordering rule form with the Why this replenishment? button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_replenishment_explain/static/description/en/07_regula_buton_explicatie.png
+
 Changelog
 =========
+
+19.0.1.1.8 (2026-12-06)
+-----------------------
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.1.1.7 (2026-10-25)
 -----------------------

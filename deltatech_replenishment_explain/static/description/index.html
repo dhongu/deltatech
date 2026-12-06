@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 26 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 29 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,21 +53,173 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Explains, in a read-only dialog, how a reordering rule (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.warehouse.orderpoint</code>)
 reached its <strong>forecast</strong> and <strong>to-order</strong> quantity, and flags where it may under- or
 over-order because of visibility and horizon limits.</p>
-<p>Open it from the <strong>Replenishment</strong> report (Action &#9656; <em>Why this replenishment?</em>) or from
-the <strong>Reordering Rules</strong> form header.</p>
+<p>Open it from the <strong>Replenishment</strong> screen (select a rule, then Actions &#9656; <em>Why this
+replenishment?</em>) or from the <strong>Reordering Rules</strong> form header. The dialog only explains: it
+changes nothing on the rule and creates no orders.</p>
 <p>It reconstructs Odoo's own computation with live numbers:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div>the forecast build-up (on hand + scheduled receipts &#8722; scheduled demand, up to the lead horizon);</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>the order-quantity math (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">max(Min, Max) &#8722; forecast</code>, rounded up to the replenishment multiple);</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>the lead-time + Replenishment Horizon breakdown that fixes the lead-horizon date;</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div>the forecast build-up (on hand + scheduled receipts &#8722; scheduled demand, up to the lead horizon);</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>the order-quantity math (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">max(Min, Max) &#8722; forecast</code>, rounded up to the replenishment multiple);</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>the lead-time + Replenishment Horizon breakdown that fixes the lead-horizon date.</div></div></li></ul>
 <p>A visual summary sits at the top of the dialog: an SVG <strong>quantity bar</strong> (forecast vs Min / Max,
 with the to-order gap) and a <strong>horizon timeline</strong> (today &#8594; lead time &#8594; lead-horizon date).</p>
-<p>It surfaces risk findings such as: demand scheduled <strong>beyond the horizon</strong> (invisible to the
-forecast), <strong>no vendor found</strong> (silent +365 days), a <strong>potential stockout</strong> even when nothing is
+<p>It surfaces risk findings such as: <strong>no supply route</strong> for the product, demand scheduled
+<strong>beyond the horizon</strong> (invisible to the forecast), <strong>no vendor found</strong> (silent +365 days), a <strong>potential stockout</strong> even when nothing is
 ordered (deadline set), rounding inflation, manual overrides and snoozes.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Open the explanation</strong></p>
+<p>Go to <strong>Inventory &#8594; Operations &#8594; Replenishment</strong>, tick the row of a reordering rule, open the
+<strong>Actions</strong> menu and choose <strong>Why this replenishment?</strong>. The same action is available in any list
+of reordering rules and as a button in the header of the reordering rule form. With several rows
+ticked, only the first one is explained.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Replenishment list with the VL-15 rule ticked and the Actions menu open on Why this replenishment?" src="en/01_reaprovizionare_actiune.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Replenishment list with the VL-15 rule ticked and the Actions menu open on Why this replenishment?</span>
+  </div>
+</div>
+<p><strong>Read the summary</strong></p>
+<p>The dialog shows the product, location, warehouse and trigger, then <strong>To order now</strong> with the
+quantity Odoo proposes. The chart below compares the forecast (blue) with Min and Max, shows the
+quantity to order (orange) and a timeline from today to the lead horizon date.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Why this replenishment? dialog: To order now 60.00 Units and the forecast / Min / Max chart with the horizon timeline" src="en/02_explicatie_sumar.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Why this replenishment? dialog: To order now 60.00 Units and the forecast / Min / Max chart with the horizon timeline</span>
+  </div>
+</div>
+<p><strong>Follow the computation</strong></p>
+<ul>
+<li><strong>1 &#183; How the forecast was built</strong>: On hand (now) + Scheduled receipts &#8722; Scheduled demand up to
+  the lead horizon (&#177; In progress for RFQs / MOs without stock moves yet) = Forecast.</li>
+<li><strong>2 &#183; Why this quantity</strong>: when the forecast is below Min, the rule orders up to max(Min, Max);
+  the raw need is rounded up to the rule's <strong>Multiple</strong>, if any.</li>
+</ul>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sections 1 and 2: on hand 8, receipts 6, demand 10, forecast 4; target 60, raw need 56, rounded to the 'Bax 6 buc' multiple: 60" src="en/03_explicatie_prognoza_cantitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sections 1 and 2: on hand 8, receipts 6, demand 10, forecast 4; target 60, raw need 56, rounded to the 'Bax 6 buc' multiple: 60</span>
+  </div>
+</div>
+<ul>
+<li><strong>3 &#183; Lead time &amp; horizon</strong>: today plus each delay computed by Odoo (Time Horizon, Vendor Lead
+  Time, Days to Purchase...) gives the <strong>Lead horizon date</strong>.</li>
+<li><strong>4 &#183; Where it may lose</strong>: the findings, coloured by severity.</li>
+</ul>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sections 3 and 4: lead horizon date 12/24/2026; findings Demand beyond the horizon is invisible and Rounded up to a multiple" src="en/04_explicatie_orizont_riscuri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sections 3 and 4: lead horizon date 12/24/2026; findings Demand beyond the horizon is invisible and Rounded up to a multiple</span>
+  </div>
+</div>
+<table class="table table-bordered" style="font-size:14px;">
+<thead>
+<tr>
+<th>Finding</th>
+<th>When it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No supply route / rule</td>
+<td>No stock rule resolves for the product at this location</td>
+</tr>
+<tr>
+<td>No vendor found</td>
+<td>Buy route without a vendor: Odoo adds 365 days to the lead time</td>
+</tr>
+<tr>
+<td>Demand beyond the horizon is invisible</td>
+<td>Demand is scheduled after the lead horizon date and is not in the forecast</td>
+</tr>
+<tr>
+<td>Potential stockout despite no order</td>
+<td>The forecast is at or above Min, but the rule has a deadline</td>
+</tr>
+<tr>
+<td>Rounded up to a multiple</td>
+<td>The Multiple increased the quantity over the raw need</td>
+</tr>
+<tr>
+<td>Manual quantity override</td>
+<td>A manual To Order quantity replaces the computed one</td>
+</tr>
+<tr>
+<td>Snoozed</td>
+<td>The rule is snoozed until a future date</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check the documents</strong></p>
+<p><strong>Open Forecast Report</strong> opens the standard forecast report of the product for the rule's
+warehouse, with the receipts and deliveries behind the numbers. Its <strong>Forecasted</strong> total covers
+the whole period, so it can differ from the forecast up to the lead horizon.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Forecast report of VL-15: On Hand 8, incoming 6, outgoing 25, forecasted -11, with the receipt and the deliveries" src="en/05_raport_prognoza.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Forecast report of VL-15: On Hand 8, incoming 6, outgoing 25, forecasted -11, with the receipt and the deliveries</span>
+  </div>
+</div>
+<p><strong>Product without a vendor</strong></p>
+<p>For a product on the Buy route without a vendor, section 3 shows <strong>No Vendor Found + 365 day(s)</strong>
+and section 4 the red <strong>No vendor found</strong> finding. Set a vendor on the product to fix it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Explanation for TR-25: No Vendor Found + 365 day(s), lead horizon one year away and the No vendor found finding" src="en/06_explicatie_fara_furnizor.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Explanation for TR-25: No Vendor Found + 365 day(s), lead horizon one year away and the No vendor found finding</span>
+  </div>
+</div>
+<p><strong>From the reordering rule form</strong></p>
+<p>The <strong>Why this replenishment?</strong> button in the form header opens the same dialog.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Reordering rule form with the Why this replenishment? button highlighted in the header" src="en/07_regula_buton_explicatie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Reordering rule form with the Why this replenishment? button highlighted in the header</span>
+  </div>
+</div>
+<p>The dialog is read-only: it changes nothing on the rule and creates no orders.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
+<ul>
+<li>Description corrected after the code where it differed.</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-25)</span></h2>
 <ul>
 <li>Tests: no longer fail when deltatech_auto_reorder_rule is installed in the same
