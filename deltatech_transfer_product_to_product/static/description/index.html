@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 6 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 9 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:72%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,17 +53,154 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
-<blockquote>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Moves a quantity of stock from one product to another in the same stock location, in one step:
+for example a product recoded (old code &#8594; new code), goods regraded or relabelled, or a receipt
+booked on the wrong product.</p>
+<p>The <strong>Transfer Product to Product</strong> wizard (Inventory &#9656; Operations &#9656; Adjustments) asks for the
+product that leaves the stock, the stock location, the product that replaces it and the quantity,
+then creates and validates two internal transfers through the inventory adjustment location:</p>
 <ul>
-<li>Adds the menu item "Transfer Product to Product" this button opens a wizard where you can select 2 products a
-  location and a quantity and makes 2 internal moves between the location and inventory adjustment location so it
-  removes X quantity of the source product (A) from stock and adds X quantity of the destination product (B).</li>
+<li>the first takes the quantity of the source product out of the stock location;</li>
+<li>the second adds the same quantity of the destination product to that location, for the
+  quantity actually taken out.</li>
 </ul>
-</blockquote>
+<p>Before confirming, the wizard warns when the two products have a different cost. When the source
+product is only partly available, the standard backorder confirmation applies to both transfers.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Prerequisite:</strong> enable <strong>Storage Locations</strong> in <strong>Inventory &#8594; Configuration &#8594; Settings</strong>, so the
+warehouse's <strong>Internal Transfers</strong> operation type is active.</p>
+<p><strong>Open the wizard</strong></p>
+<p>Go to <strong>Inventory &#8594; Operations &#8594; Adjustments &#8594; Transfer Product to Product</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments" src="en/01_meniu_transfer.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments</span>
+  </div>
+</div>
+<p><strong>Fill in and confirm</strong></p>
+<ul>
+<li><strong>From Product</strong>: the product whose quantity leaves the stock;</li>
+<li><strong>Adjustment Location</strong>: the stock location where the swap happens; it fills in <strong>Operation Type</strong>
+  with the warehouse's first active internal operation type;</li>
+<li><strong>To Product</strong>: the product that receives the quantity;</li>
+<li><strong>Quantity</strong>: the same figure is removed from the first product and added to the second, each in
+  its own unit of measure.</li>
+</ul>
+<p><strong>Adjusting Location</strong> is filled in with the inventory adjustment location of the source product.
+A red banner warns when the two products have a different cost (green when it is the same); it
+does not block. Click <strong>Confirm</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button" src="en/02_asistent_completat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button</span>
+  </div>
+</div>
+<p><strong>Check the two transfers</strong></p>
+<p>Two internal transfers are created and validated: the source product goes from the stock location
+to <em>Inventory adjustment</em>, the destination product from <em>Inventory adjustment</em> to the stock
+location, for the quantity actually taken out.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Transfers list with the two done internal transfers, in opposite directions" src="en/03_transferuri_efectuate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Transfers list with the two done internal transfers, in opposite directions</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00" src="en/04_transfer_iesire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00" src="en/05_transfer_intrare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00</span>
+  </div>
+</div>
+<p><strong>Accounting</strong></p>
+<p>The journal entries are those of the stock valuation for moves to and from the inventory
+adjustment location. With the Romanian stock accounting (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_stock_account</code>), the outgoing
+transfer books 607 / 371 at the cost of the source product and the incoming one reverses 607 / 371
+(negative amounts) at the cost of the destination product, in the <strong>Inventory Valuation</strong> journal.
+A cost difference therefore changes the stock value.
+Confirm only with aligned costs: when the destination product has no stock yet, set its cost to the
+cost of the source product first; when it already has stock, changing its cost revalues that stock,
+so agree the treatment with your accountant. A real impairment is booked separately.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00" src="en/06_nota_iesire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00" src="en/07_nota_intrare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00</span>
+  </div>
+</div>
+<p><strong>Source product only partly available</strong></p>
+<p>The standard <strong>Create Backorder?</strong> dialog opens. <strong>Create Backorder</strong> validates both transfers for
+the available quantity and keeps the rest in a backorder on each side; <strong>No Backorder</strong> validates
+both for the available quantity only; <strong>Discard</strong> leaves both transfers open, to be cancelled
+manually.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted" src="en/08_confirmare_backorder.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted</span>
+  </div>
+</div>
+<p><strong>Limitations</strong></p>
+<ul>
+<li>The destination product cannot be tracked by lots or serial numbers.</li>
+<li>The quantity is not converted between units of measure.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
+<ul>
+<li>Romanian translation of the wizard (the module had none).</li>
+<li>Description corrected after the code where it differed.</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>Fix PRODUCTTRANSFER-002: the wizard now reserves the source product explicitly before validation, so it also works with operation types set to manual or by-date reservation, instead of failing with a zero-quantity transfer error.</li>

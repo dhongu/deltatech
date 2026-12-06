@@ -1,3 +1,8 @@
+## 19.0.1.0.5 (2026-12-06)
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.0.4 (2026-10-17)
 
 - Visibility criteria no longer accept negative weights, so the product score stays between 0 and 100.

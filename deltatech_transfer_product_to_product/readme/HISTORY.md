@@ -1,3 +1,9 @@
+## 19.0.0.0.6 (2026-12-06)
+
+- Romanian translation of the wizard (the module had none).
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.0.0.5 (2026-10-17)
 
 - Fix PRODUCTTRANSFER-002: the wizard now reserves the source product explicitly before validation, so it also works with operation types set to manual or by-date reservation, instead of failing with a zero-quantity transfer error.
