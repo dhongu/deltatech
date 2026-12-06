@@ -64,16 +64,16 @@ Usage
 Turning the SMS On
 ------------------
 
-1. Go to **Sales > Configuration > Settings**, section **Product
-   Catalog**.
+1. Go to **Sales > Configuration > Settings**, section **Quotations &
+   Orders**, next to the online order confirmation options.
 2. **SMS Sale Order Post** and **SMS Sale Order Confirm** are ticked by
    default. Each one needs an **SMS Template**; the list only offers
    templates that apply to **Sales Order**. Untick the message you do
    not want and click **Save**. The options are set per company.
 
-|Sales settings, Product Catalog section: SMS Sale Order Post and SMS
-Sale Order Confirm ticked and highlighted, each with its SMS Template
-filled in|
+|Sales settings, Quotations & Orders section: SMS Sale Order Post and
+SMS Sale Order Confirm ticked and highlighted, each with its SMS
+Template filled in|
 
 Adapting the Text
 -----------------
@@ -127,7 +127,7 @@ Format**. Fix the cause, then use **Retry**.
 |SMS list: a message to +40733987654 for Andrei Stoica, Failure Type
 Insufficient Credit, SMS Status Error, with Retry and Cancel|
 
-.. |Sales settings, Product Catalog section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/01_setari_sms_comanda.png
+.. |Sales settings, Quotations & Orders section: SMS Sale Order Post and SMS Sale Order Confirm ticked and highlighted, each with its SMS Template filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/01_setari_sms_comanda.png
 .. |SMS template form: Applies to Sales Order and, in the Content tab, the confirmation text with the company name and the order number between double braces, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/02_sablon_sms_confirmare.png
 .. |Quotation in the Quotation stage: the Confirm button and the Customer field highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/03_oferta_de_confirmat.png
 .. |Confirmed sales order: in the chatter, the SMS message with the confirmation text sent to the customer, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sms_sale/static/description/en/04_comanda_sms_confirmare.png
@@ -136,6 +136,15 @@ Insufficient Credit, SMS Status Error, with Retry and Cancel|
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-06)
+-----------------------
+
+- Migration to 20.0. The SMS options are in the *Quotations & Orders*
+  block of the Sales settings.
+- No SMS is sent while modules are being installed (demo orders
+  confirmed during installation blocked the installation on the IAP
+  account lookup).
 
 19.0.1.0.4 (2026-12-06)
 -----------------------
