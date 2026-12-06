@@ -1,0 +1,33 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_payment_term_restrict
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 16:52+0000\n"
+"PO-Revision-Date: 2026-12-06 16:52+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_payment_term_restrict
+#: model:res.groups,name:deltatech_payment_term_restrict.group_payment_term
+msgid "Can modify payment terms"
+msgstr "Poate modifica termenele de plată"
+
+#. module: deltatech_payment_term_restrict
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_term_restrict.view_invoice_payment_term
+msgid "Date"
+msgstr "Dată"
+
+#. module: deltatech_payment_term_restrict
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_term_restrict.view_invoice_payment_term
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_term_restrict.view_partner_property_form_term
+msgid "Payment Terms"
+msgstr "Termene plată"

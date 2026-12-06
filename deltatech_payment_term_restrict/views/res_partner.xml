@@ -14,6 +14,7 @@
                 <field name="property_payment_term_id" position="after">
                     <field
                     name="property_payment_term_id"
+                    string="Payment Terms"
                     options="{'no_open': True, 'no_create': True}"
                     groups="deltatech_payment_term_restrict.group_payment_term"
                 />
