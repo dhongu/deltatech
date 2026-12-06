@@ -62,6 +62,14 @@ Technical notes:
 Changelog
 =========
 
+19.0.1.0.5 (2026-12-06)
+-----------------------
+
+- Fix: the Sales product catalog opened from an order failed with an
+  OwlError (``setSelectedSection is not a function``); the catalog
+  search model now extends the one of ``account``, which keeps the order
+  sections panel working.
+
 19.0.1.0.4 (2026-10-22)
 -----------------------
 
