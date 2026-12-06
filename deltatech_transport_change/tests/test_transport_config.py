@@ -250,6 +250,7 @@ class TestTransportConfigMultiExport(TransactionCase):
             f.write('{"name": "Multi Test", "version": "19.0.0.0.1", "data": []}\n')
 
         self.repo = git.Repo.init(self.temp_dir)
+        self.addCleanup(self.repo.close)
         self.repo.git.add(A=True)
         self.repo.index.commit("init")
         self.repo.create_head(self.target_branch)

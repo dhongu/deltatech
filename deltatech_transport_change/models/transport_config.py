@@ -19,7 +19,7 @@ class TransportConfig(models.Model):
 
     name = fields.Char(required=True)
     model_id = fields.Many2one("ir.model", string="Model")
-    model_name = fields.Char(related="model_id.model", readonly=True)
+    model_name = fields.Char(related="model_id.model", string="Model Technical Name", readonly=True)
     field_ids = fields.Many2many(
         "ir.model.fields",
         string="Fields",
@@ -108,7 +108,9 @@ class TransportConfig(models.Model):
                         cfg.message_post(body=f"[Git] Push failed on {branch}: {e}")
                     failed_groups += 1
             finally:
-                # Cleanup temp clone
+                # Close the GitPython repo (persistent `git cat-file` processes), then remove the clone
+                with contextlib.suppress(Exception):
+                    repo_obj.close()
                 with contextlib.suppress(Exception):
                     import shutil
 

@@ -220,8 +220,12 @@ msgstr ""
 
 #. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_id
-#: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_name
 msgid "Model"
+msgstr ""
+
+#. module: deltatech_transport_change
+#: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_name
+msgid "Model Technical Name"
 msgstr ""
 
 #. module: deltatech_transport_change

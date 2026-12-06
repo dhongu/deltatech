@@ -221,9 +221,13 @@ msgstr "Mesaje"
 
 #. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_id
-#: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_name
 msgid "Model"
 msgstr "Model"
+
+#. module: deltatech_transport_change
+#: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_name
+msgid "Model Technical Name"
+msgstr "Nume tehnic model"
 
 #. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_repo__module_name

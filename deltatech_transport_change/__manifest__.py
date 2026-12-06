@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Transport Change",
-    "version": "19.0.0.1.10",
+    "version": "20.0.0.1.10",
     "license": "LGPL-3",
     "maintainers": ["dhongu"],
     "category": "Technical",
@@ -16,7 +16,7 @@
         "python": ["GitPython"],
     },
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/transport_config_views.xml",
         "views/transport_repo_views.xml",
     ],

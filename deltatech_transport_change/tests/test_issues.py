@@ -12,6 +12,7 @@ from unittest.mock import patch
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tools import mute_logger
 
 try:
     import git
@@ -137,9 +138,10 @@ class TestRejectedPush(TransactionCase):
     def test_rejected_tracked_push_raises(self):
         clone = self._stale_clone()
         self.assertIsNotNone(clone.head.reference.tracking_branch())
-        with self.assertRaises(UserError):
+        # GitPython logs the rejected push lines as a WARNING; the test expects the rejection
+        with self.assertRaises(UserError), mute_logger("git.remote"):
             self.repo_rec._commit_and_push(clone, "Transport export")
-        remote_files = git.Repo(self.bare_dir).git.ls_tree("-r", "--name-only", self.branch).split()
+        remote_files = self._remote_files()
         self.assertNotIn("export.csv", remote_files)
 
     def test_successful_tracked_push(self):
@@ -148,8 +150,15 @@ class TestRejectedPush(TransactionCase):
         with open(os.path.join(clone.working_tree_dir, "export.csv"), "w", encoding="utf-8") as f:
             f.write("id,name\n")
         self.repo_rec._commit_and_push(clone, "Transport export")
-        remote_files = git.Repo(self.bare_dir).git.ls_tree("-r", "--name-only", self.branch).split()
+        remote_files = self._remote_files()
         self.assertIn("export.csv", remote_files)
+
+    def _remote_files(self):
+        remote = git.Repo(self.bare_dir)
+        try:
+            return remote.git.ls_tree("-r", "--name-only", self.branch).split()
+        finally:
+            remote.close()
 
     def _config_for_export(self):
         model = self.env["ir.model"]._get("res.partner.category")

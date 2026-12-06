@@ -74,6 +74,7 @@ class TransportRepo(models.Model):
         if self.credential_type != "https" or not self.username or not self.password:
             raise UserError("Repository must be configured for HTTPS with username and token (password).")
         tmp_dir = tempfile.mkdtemp(prefix="odoo_transport_clone_")
+        repo_obj = None
         try:
             cred_url = self._credentialized_url(self.repo_url)
             _logger.info("[Transport] Cloning %s branch %s into %s", self.repo_url, self.repo_branch, tmp_dir)
@@ -108,6 +109,8 @@ class TransportRepo(models.Model):
                         new_head.checkout()
             return tmp_dir, repo_obj
         except Exception:
+            if repo_obj is not None:
+                repo_obj.close()
             shutil.rmtree(tmp_dir, ignore_errors=True)
             raise
 
