@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
+    <t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
+        <xpath expr="//t[@id='snippet_specific_options']" position="after">
+            <category_icon_grid_option selector=".s_category_icon_grid" />
+        </xpath>
+    </t>
+
     <t t-name="deltatech_website_category_icon.CategoryIconGridOption">
         <BuilderRow label.translate="Categories">
             <BuilderSelect dataAttributeAction="'mode'">
@@ -11,14 +17,14 @@
             </BuilderSelect>
         </BuilderRow>
         <BuilderRow
-            t-if="isActiveItem('category_icon_grid_manual_opt')"
+            t-if="this.isActiveItem('category_icon_grid_manual_opt')"
             label.translate="Choose"
             level="1"
             preview="false"
         >
             <BuilderMany2Many
                 model="'product.public.category'"
-                domain="categoryDomain"
+                domain="this.categoryDomain"
                 dataAttributeAction="'categoryIds'"
             />
         </BuilderRow>

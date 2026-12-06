@@ -2,13 +2,13 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
-import base64
 import io
 from unittest.mock import patch
 
 from PIL import Image
 
 from odoo.tests import HttpCase, TransactionCase, tagged
+from odoo.tools import BinaryBytes
 
 ICON = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" fill="#1d5c33"/></svg>'
 PARENT_ICON = '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" fill="#1d5c33"/></svg>'
@@ -17,7 +17,7 @@ PARENT_ICON = '<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48"
 def png(color="green"):
     buffer = io.BytesIO()
     Image.new("RGB", (8, 8), color).save(buffer, format="PNG")
-    return base64.b64encode(buffer.getvalue())
+    return BinaryBytes(buffer.getvalue())
 
 
 @tagged("post_install", "-at_install")
@@ -26,7 +26,7 @@ class TestCategoryVisual(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         Category = cls.env["product.public.category"]
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env.ref("base.default_website")
         cls.svg_and_image = Category.create({"name": "TB Visual Both", "icon_svg": ICON, "image_1920": png()})
         cls.image_only = Category.create({"name": "TB Visual Image", "image_1920": png("red")})
         cls.parent = Category.create({"name": "TB Visual Parent", "icon_svg": PARENT_ICON})
@@ -125,9 +125,9 @@ class TestCategoryVisual(TransactionCase):
     def test_order_clears_cache(self):
         # Renderings cached from shop data (the automatic category menu of
         # deltatech_website_shop_snippets) follow the option: website.write clears them.
-        with patch.object(type(self.env.registry), "clear_cache") as clear_cache:
+        with patch.object(type(self.env.transaction), "invalidate_ormcache") as invalidate:
             self.website.category_icon_order = "image_svg_product"
-        clear_cache.assert_called()
+        invalidate.assert_called()
 
 
 @tagged("post_install", "-at_install")
@@ -138,7 +138,7 @@ class TestCategoryVisualShop(HttpCase):
         cls.env.ref("website_sale.products_categories").active = True
         cls.env.ref("website_sale.products_categories_top").active = True
         Category = cls.env["product.public.category"]
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env.ref("base.default_website")
         cls.root = Category.create({"name": "TB Visual Root", "image_1920": png()})
         cls.sub = Category.create({"name": "TB Visual Sub", "parent_id": cls.root.id})
         cls.product = cls.env["product.template"].create(

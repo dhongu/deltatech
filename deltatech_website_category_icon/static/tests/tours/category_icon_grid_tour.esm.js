@@ -6,7 +6,7 @@ import {
     registerWebsitePreviewTour,
 } from "@website/js/tours/tour_utils";
 
-const snippet = {id: "s_category_icon_grid", name: "Category Icon Grid", groupName: "Catalog"};
+const snippet = {id: "s_category_icon_grid", name: "Category Icon Grid", groupName: "eCommerce"};
 
 registerWebsitePreviewTour(
     "deltatech_website_category_icon.category_icon_grid",

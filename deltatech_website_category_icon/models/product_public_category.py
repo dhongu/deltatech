@@ -118,7 +118,7 @@ class ProductPublicCategory(models.Model):
         "url": str or None}``; ``size`` is the image field used in the URL.
         """
         self.ensure_one()
-        website = website or self.env["website"].get_current_website()
+        website = website or self.env.website
         for step in CATEGORY_ICON_ORDERS.get(website.category_icon_order, CATEGORY_ICON_ORDERS["svg_image"]):
             if step == "svg":
                 svg = self.icon_html or (inherit_svg and self.icon_inherited_html)

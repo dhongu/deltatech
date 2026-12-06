@@ -24,10 +24,10 @@
                 </div>
                 <div class="s_category_icon_grid_items o_not_editable">
                     <div class="s_category_icon_grid_row">
-                        <t t-foreach="['fa-leaf', 'fa-truck', 'fa-cogs', 'fa-tint', 'fa-wrench', 'fa-sun-o']" t-as="sample_icon">
+                        <t t-foreach="['eco', 'local_shipping', 'settings_applications', 'water_drop', 'build', 'light_mode']" t-as="sample_icon">
                             <div class="s_category_icon_grid_item">
                                 <span class="s_category_icon_grid_icon o_category_icon">
-                                    <i t-attf-class="fa #{sample_icon} fa-3x text-primary" />
+                                    <i class="oi oi-3x text-primary" t-att-data-icon="sample_icon" role="presentation" />
                                 </span>
                                 <span class="s_category_icon_grid_name">Category</span>
                             </div>
@@ -45,7 +45,7 @@
                 t-foreach="categories"
                 t-as="category"
                 class="s_category_icon_grid_item"
-                t-att-href="category_url(category)"
+                t-att-href="category.website_url"
                 t-att-data-category-id="category.id"
             >
                 <t t-set="grid_visual" t-value="category.tb_category_visual(website, 'image_256')" />
@@ -64,7 +64,7 @@
 
     <template id="snippets" inherit_id="website.snippets" name="Category Icon Grid Snippet">
         <xpath expr="//t[@t-snippet='website.s_ecomm_categories_showcase']" position="after">
-            <t t-snippet="deltatech_website_category_icon.s_category_icon_grid" string="Category Icon Grid" group="catalog">
+            <t t-snippet="deltatech_website_category_icon.s_category_icon_grid" string="Category Icon Grid" group="ecommerce">
                 <keywords>shop, categories, ecommerce, e-commerce, icons, grid, catalog</keywords>
             </t>
         </xpath>

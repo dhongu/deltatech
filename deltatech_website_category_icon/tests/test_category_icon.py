@@ -103,7 +103,7 @@ class TestCategoryIconShop(HttpCase):
                 "public_categ_ids": [(6, 0, (cls.category | cls.child).ids)],
             }
         )
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env.ref("base.default_website")
 
     def test_icon_in_category_list(self):
         response = self.url_open("/shop")

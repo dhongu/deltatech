@@ -1,3 +1,19 @@
+## 20.0.1.4.0 (2026-12-06)
+
+- Forward-port from 19.0.1.4.0 of the changes 19.0.1.1.0 to 19.0.1.4.0 below:
+  the website options **Category Icons in List** and **Category Icon Order**,
+  the shared helper `tb_category_visual` (used by the filmstrip, the left
+  category list, the block Category Icon Grid and, when installed, the
+  automatic category menu of Website Shop Blocks) and the block **Category Icon
+  Grid**.
+- Odoo 20 adaptations: the block option is declared in `website.BuilderOptions`
+  and registered in `website-options`; the grid links use the category's
+  `website_url`; the current website comes from `env.website`; changing either
+  icon option now clears the ORM cache explicitly (Odoo 20's `website.write` no
+  longer does it), so the automatic category menu follows; the sample icons of
+  the empty block use Odoo icons instead of Font Awesome; the block moves to the
+  eCommerce group of the editor (Odoo 20 has no Catalog group).
+
 ## 19.0.1.4.0 (2026-10-22)
 
 - New website option **Category Icon Order** (Website > Configuration >
@@ -45,12 +61,16 @@
 - `currentColor` icons are documented and tested: they take the color of the
   category link.
 
-## 19.0.1.0.1 (2026-10-17)
+## 20.0.1.0.1 (2026-10-17)
 
 - The icon and the name in the category list now sit in an inner flex span,
   instead of making the link itself a flex box. Themes that restyle the link
   (Agroamat forces `display: block !important` on it) no longer push a long
   name's second line under the icon.
+
+## 20.0.1.0.0 (2026-10-17)
+
+- Ported to Odoo 20.0.
 
 ## 19.0.1.0.0 (2026-10-17)
 

@@ -12,6 +12,6 @@
    Configuration > Settings.
 7. To show the categories with their icons on any page (the home page, a
    landing page), open the page in the website editor and drag the block
-   **Category Icon Grid** from the Catalog group. In its options, choose the
+   **Category Icon Grid** from the eCommerce group. In its options, choose the
    main categories or pick categories by hand, the maximum number and the
    icon size.

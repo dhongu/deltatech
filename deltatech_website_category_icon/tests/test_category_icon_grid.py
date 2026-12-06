@@ -13,7 +13,7 @@ class TestCategoryIconGrid(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         Category = cls.env["product.public.category"]
-        cls.website = cls.env["website"].get_current_website()
+        cls.website = cls.env.ref("base.default_website")
         cls.other_website = cls.env["website"].create({"name": "TB Other Website"})
         # Start from a shop without demo categories, so the main categories are known.
         Category.search([]).write({"sequence": 100})
@@ -75,7 +75,11 @@ class TestCategoryIconGrid(HttpCase):
         self.assertEqual(self._grid(category_ids=[self.empty.id]), "")
 
     def test_snippet_from_editor(self):
-        self.start_tour("/", "deltatech_website_category_icon.category_icon_grid", login="admin")
+        self.start_tour(
+            self.env["website"].get_client_action_url("/", True),
+            "deltatech_website_category_icon.category_icon_grid",
+            login="admin",
+        )
         page = self.env["website"].with_context(website_id=self.website.id).viewref("website.homepage")
         arch = page.arch_db
         self.assertIn('data-snippet="s_category_icon_grid"', arch)

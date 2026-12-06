@@ -25,8 +25,6 @@ class Website(models.Model):
         "of its closest parent that has one.",
     )
 
-    # No cache to clear on a change: website.write clears the registry cache, the
-    # automatic category menu of deltatech_website_shop_snippets included.
     category_icon_order = fields.Selection(
         [
             ("svg_image_product", "SVG, image, first product image"),
@@ -44,3 +42,12 @@ class Website(models.Model):
         "or of its subcategories.\n"
         "None: nothing, the name alone.",
     )
+
+    def write(self, vals):
+        res = super().write(vals)
+        # Renderings cached from shop data (the automatic category menu of
+        # deltatech_website_shop_snippets, in the default ormcache) follow both options;
+        # in Odoo 20 website.write no longer clears that cache by itself.
+        if {"category_icon_levels", "category_icon_order"} & set(vals):
+            self.env.transaction.invalidate_ormcache()
+        return res
