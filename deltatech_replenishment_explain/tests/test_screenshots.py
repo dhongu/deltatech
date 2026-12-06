@@ -95,8 +95,12 @@ class TestReplenishmentExplainScreenshots(ScreenshotCase or object):
         if ScreenshotCase is None:
             raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
+        if "purchase.order" not in cls.env:
+            raise unittest.SkipTest("purchase_stock neinstalat: scenariul are nevoie de ruta Cumpărare")
         company = cls.prepare_ro_company(name="Demo Distribuție SRL")
         env = cls.env
+        # deltatech_auto_reorder_rule (dacă e instalat) creează regula singur la produs nou
+        env["ir.config_parameter"].sudo().set_bool("deltatech_auto_reorder_rule.dont_auto_create_rule", True)
         admin = env.ref("base.user_admin")
         admin.write({"company_ids": [Command.link(company.id)], "company_id": company.id})
         for xmlid in ("stock.group_stock_manager", "uom.group_uom"):
@@ -110,11 +114,13 @@ class TestReplenishmentExplainScreenshots(ScreenshotCase or object):
 
         cls.warehouse = aenv["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
         cls.warehouse.name = "Depozit central"
+        # Odoo 20: ruta Cumpărare ține de depozit („Buy to Resupply”), nu mai e selectabilă pe produs
+        cls.warehouse.buy_to_resupply = True
         stock = cls.warehouse.lot_stock_id
         buy = env.ref("purchase_stock.route_warehouse0_buy")
         unit = env.ref("uom.product_uom_unit")
         cls.box = env["uom.uom"].create({"name": "Bax 6 buc", "relative_factor": 6, "relative_uom_id": unit.id})
-        vendor = aenv["res.partner"].create({"name": "Furnizor Vopsele SRL", "is_company": True})
+        vendor = aenv["res.partner"].create({"name": "Furnizor Vopsele SRL"})
 
         cls.paint = aenv["product.product"].create(
             {
@@ -123,7 +129,6 @@ class TestReplenishmentExplainScreenshots(ScreenshotCase or object):
                 "type": "consu",
                 "is_storable": True,
                 "standard_price": 180.0,
-                "route_ids": [Command.set(buy.ids)],
                 "uom_ids": [Command.set(cls.box.ids)],
                 "seller_ids": [Command.create({"partner_id": vendor.id, "price": 180.0, "delay": 5})],
             }
@@ -135,13 +140,12 @@ class TestReplenishmentExplainScreenshots(ScreenshotCase or object):
                 "type": "consu",
                 "is_storable": True,
                 "standard_price": 25.0,
-                "route_ids": [Command.set(buy.ids)],
             }
         )
         env["stock.quant"]._update_available_quantity(cls.paint, stock, 8)
         env["stock.quant"]._update_available_quantity(cls.roller, stock, 2)
 
-        customer = aenv["res.partner"].create({"name": "Construct Expert SRL", "is_company": True})
+        customer = aenv["res.partner"].create({"name": "Construct Expert SRL"})
         now = fields.Datetime.now()
 
         def picking(picking_type, partner, qty, days):
@@ -155,7 +159,7 @@ class TestReplenishmentExplainScreenshots(ScreenshotCase or object):
                             {
                                 "product_id": cls.paint.id,
                                 "product_uom_qty": qty,
-                                "product_uom": unit.id,
+                                "uom_id": unit.id,
                                 "location_id": picking_type.default_location_src_id.id
                                 or env.ref("stock.stock_location_suppliers").id,
                                 "location_dest_id": picking_type.default_location_dest_id.id

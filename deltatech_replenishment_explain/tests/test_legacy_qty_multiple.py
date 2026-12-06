@@ -14,6 +14,9 @@ class TestReplenishmentExplainLegacyMultiple(TransactionCase):
         if "qty_multiple" not in orderpoint_model._fields:
             self.skipTest("deltatech_stock_orderpoint_multiple is not installed")
 
+        # deltatech_auto_reorder_rule, when installed in the same database, creates a reordering
+        # rule for every new product; this test creates its own, so switch that off.
+        self.env["ir.config_parameter"].sudo().set_bool("deltatech_auto_reorder_rule.dont_auto_create_rule", True)
         warehouse = self.env["stock.warehouse"].search([], limit=1)
         product = self.env["product.product"].create({"name": "Test product legacy qty multiple", "is_storable": True})
         # Negative on-hand qty so forecast < min_qty (0) even with min = max = 0

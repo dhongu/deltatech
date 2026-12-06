@@ -2,7 +2,7 @@ from datetime import datetime, time
 
 from odoo import fields, models
 from odoo.fields import Domain
-from odoo.tools import float_compare, float_is_zero, format_date
+from odoo.tools import format_date
 
 # Move states that still represent an open (not yet done/cancelled) flow, the
 # same set Odoo uses when computing the forecast / deadline on an orderpoint.
@@ -40,7 +40,10 @@ class StockWarehouseOrderpoint(models.Model):
         # Same location domains as the native forecast: a move that stays inside
         # the location subtree is neither supply nor demand, and open moves are
         # matched on their final destination (multi-step routes).
-        _quant_domain, move_in_domain, move_out_domain = self.product_id._get_domain_locations_new(self.location_id.ids)
+        # Odoo 20 returns five domains (quant, move in/out, move in/out done); open moves use the first three.
+        _quant_domain, move_in_domain, move_out_domain, __, __ = self.product_id._get_domain_locations_new(
+            self.location_id.ids
+        )
         common = Domain(
             [
                 ("product_id", "=", self.product_id.id),
@@ -60,7 +63,8 @@ class StockWarehouseOrderpoint(models.Model):
         self.ensure_one()
         op = self
         product = op.product_id
-        rounding = op.product_uom.rounding
+        # Odoo 20: uom.uom has no `rounding`; compare / is_zero use the 'Product Unit' precision.
+        uom = op.uom_id
 
         # --- Lead time + its human-readable breakdown (don't bypass the description) ---
         lead_values = op._get_lead_days_values()
@@ -88,7 +92,7 @@ class StockWarehouseOrderpoint(models.Model):
         target = max(min_qty, max_qty)
 
         # --- Decision + order quantity math (mirror _get_qty_to_order) ---
-        below_min = float_compare(forecast, min_qty, precision_rounding=rounding) < 0
+        below_min = uom.compare(forecast, min_qty) < 0
         raw_to_order = (target - forecast) if below_min else 0.0
         rounded_to_order = op._get_multiple_rounded_qty(raw_to_order) if below_min else 0.0
         multiple = op.replenishment_uom_id or op._get_replenishment_multiple_alternative(raw_to_order)
@@ -129,7 +133,6 @@ class StockWarehouseOrderpoint(models.Model):
             beyond_date=beyond_date,
             lead_horizon_date=lead_horizon_date,
             multiple_name=multiple_name,
-            rounding=rounding,
         )
 
         return {
@@ -154,7 +157,7 @@ class StockWarehouseOrderpoint(models.Model):
             "raw_to_order": fmt(raw_to_order),
             "rounded_to_order": fmt(rounded_to_order),
             "qty_to_order": fmt(op.qty_to_order),
-            "in_progress_zero": float_is_zero(in_progress, precision_rounding=rounding),
+            "in_progress_zero": uom.is_zero(in_progress),
             "below_min": below_min,
             "is_manual_override": bool(op.qty_to_order_manual),
             "multiple_name": multiple_name,
@@ -269,7 +272,7 @@ class StockWarehouseOrderpoint(models.Model):
             )
 
         # Demand scheduled beyond the lead horizon is invisible to the forecast.
-        if not float_is_zero(kw["beyond_qty"], precision_rounding=kw["rounding"]):
+        if not op.uom_id.is_zero(kw["beyond_qty"]):
             detail = self.env._(
                 "%(qty)s %(uom)s of demand is scheduled after the lead horizon (%(date)s) and is NOT counted "
                 "in the forecast. If it falls due before a replenishment arrives, you can stock out. Increase the "
@@ -304,7 +307,7 @@ class StockWarehouseOrderpoint(models.Model):
         # inflated the quantity noticeably.
         if kw["below_min"] and kw["multiple_name"]:
             extra = kw["rounded_to_order"] - kw["raw_to_order"]
-            if float_compare(extra, 0.0, precision_rounding=kw["rounding"]) > 0:
+            if op.uom_id.compare(extra, 0.0) > 0:
                 risks.append(
                     {
                         "level": "info",

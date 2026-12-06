@@ -20,7 +20,7 @@ class TestReplenishmentExplanationLogic(TransactionCase):
         super().setUpClass()
         # deltatech_auto_reorder_rule, when installed in the same database, creates a reordering
         # rule for every new product; the tests create their own, so switch that off.
-        cls.env["ir.config_parameter"].sudo().set_param("deltatech_auto_reorder_rule.dont_auto_create_rule", "True")
+        cls.env["ir.config_parameter"].sudo().set_bool("deltatech_auto_reorder_rule.dont_auto_create_rule", True)
         cls.warehouse = cls.env["stock.warehouse"].create({"name": "WH Replenishment Explain", "code": "WRX"})
         cls.stock_location = cls.warehouse.lot_stock_id
         cls.supplier_location = cls.env["stock.location"].create(
@@ -83,7 +83,7 @@ class TestReplenishmentExplanationLogic(TransactionCase):
         move = self.env["stock.move"].create(
             {
                 "product_id": self.product.id,
-                "product_uom": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "product_uom_qty": qty,
                 "location_id": src.id,
                 "location_dest_id": dest.id,
@@ -107,7 +107,6 @@ class TestReplenishmentExplanationLogic(TransactionCase):
             "beyond_date": False,
             "lead_horizon_date": fields.Date.today(),
             "multiple_name": "",
-            "rounding": 0.01,
         }
         base.update(kw)
         return base
@@ -220,11 +219,11 @@ class TestReplenishmentExplanationLogic(TransactionCase):
         input_move = self.env["stock.move"].create(
             {
                 "product_id": self.product.id,
-                "product_uom": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "product_uom_qty": 8.0,
                 "location_id": self.supplier_location.id,
                 "location_dest_id": self.warehouse.wh_input_stock_loc_id.id,
-                "location_final_id": shelf_b.id,
+                "forecasted_location_id": shelf_b.id,
                 "date": now,
             }
         )

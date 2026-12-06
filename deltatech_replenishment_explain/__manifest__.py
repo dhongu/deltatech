@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Replenishment Explain",
-    "version": "19.0.1.1.8",
+    "version": "20.0.1.1.8",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Inventory",
@@ -10,7 +10,7 @@
     "depends": ["stock"],
     "license": "OPL-1",
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/replenishment_explanation_templates.xml",
         "wizard/stock_replenishment_explanation_views.xml",
         "views/stock_orderpoint_views.xml",

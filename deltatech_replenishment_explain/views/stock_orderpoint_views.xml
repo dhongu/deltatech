@@ -11,7 +11,7 @@
                         name="action_explain_replenishment"
                         string="Why this replenishment?"
                         type="object"
-                        icon="fa-question-circle"
+                        icon="help" icon_class="oi-filled"
                     />
                 </header>
             </xpath>
