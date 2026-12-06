@@ -13,10 +13,12 @@ from unittest.mock import patch
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
+from odoo.tools import mute_logger
 
 from odoo.addons.deltatech_rpc_audit.controllers import rpc
 
 AUDIT_LOGGER = "odoo.rpc.audit"
+XMLRPC_LOGGER = "odoo.addons.rpc.controllers.xmlrpc"
 IGNORED_IP = "10.9.9.9"
 
 
@@ -63,7 +65,8 @@ class TestClientIp(HttpCase):
             (self.env.cr.dbname, self.rpc_user.id, self.api_key, "res.partner", "search_count", [[]]),
             "execute_kw",
         )
-        with patch.object(rpc, "_settings", return_value=(True, {IGNORED_IP})):
+        # The deprecation notice of core is a WARNING, which fails the CI log check.
+        with patch.object(rpc, "_settings", return_value=(True, {IGNORED_IP})), mute_logger(XMLRPC_LOGGER):
             with self.assertLogs(AUDIT_LOGGER, level="INFO") as logs:
                 response = self.url_open(
                     "/xmlrpc/2/object",

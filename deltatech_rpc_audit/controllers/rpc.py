@@ -6,7 +6,8 @@ import time
 import xmlrpc.client
 from collections.abc import Mapping, Sequence
 
-from odoo.http import dispatch_rpc, request, route
+from odoo.http import request, route
+from odoo.http.router import dispatch_rpc
 from odoo.modules.registry import Registry
 from odoo.tools import SQL, config, frozendict
 

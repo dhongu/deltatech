@@ -1,3 +1,7 @@
+# 20.0.1.2.6 (2026-12-06)
+
+- Migrated to Odoo 20.0 (`dispatch_rpc` imported from `odoo.http.router`).
+
 # 19.0.1.2.6 (2026-12-06)
 
 - Description corrected after the code where it differed.
