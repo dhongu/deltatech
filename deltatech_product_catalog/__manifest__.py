@@ -5,7 +5,7 @@
 
 {
     "name": "Product Catalog",
-    "version": "19.0.1.0.3",
+    "version": "20.0.1.0.3",
     "summary": """This module helps to print the catalog of the multi products""",
     "category": "Inventory",
     "author": "Terrabit, Dorin Hongu",

@@ -98,7 +98,7 @@
                                             </t>
                                         </t>
                                         <t t-if="alt_text">
-                                            <span class="card-text" t-esc="alt_text[0:20]" />
+                                            <span class="card-text" t-out="alt_text[0:20]" />
                                         </t>
                                         <t t-else="">
                                             <span class="card-text">_</span>
@@ -163,7 +163,7 @@
                         <span t-field="company.website" />
                     </li>
                     <li t-if="company.vat">
-                        <t t-esc="company.country_id.vat_label or 'TIN'" />
+                        <t t-out="company.country_id.vat_label or 'TIN'" />
                         :
                         <span t-field="company.vat" />
                     </li>

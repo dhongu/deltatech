@@ -65,7 +65,7 @@ def _image(color, shape):
         draw.rectangle((120, 200, 400, 360), fill=color)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
-    return base64.b64encode(buf.getvalue())
+    return base64.b64encode(buf.getvalue()).decode()
 
 
 def _logo():
@@ -81,7 +81,7 @@ def _logo():
         draw.rectangle((x, 26, x + 16, 44), fill=(196, 69, 54) if i % 2 else (90, 90, 90))
     buf = io.BytesIO()
     img.save(buf, format="PNG")
-    return base64.b64encode(buf.getvalue())
+    return base64.b64encode(buf.getvalue()).decode()
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
