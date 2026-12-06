@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 5 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 8 automated tests</div>
       
     </div>
   </div>
@@ -37,6 +37,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -45,6 +50,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Give every product a <strong>0&#8211;100 website visibility score</strong> shown as a colored
 traffic-light indicator, so you can tell at a glance how findable and complete a
 product is in the online catalog &#8212; and exactly what to fix to improve it.</p>
@@ -61,7 +70,8 @@ state is shown next to the indicator as separate information.</p>
   product template, stored for filtering and grouping.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Colored traffic-light indicator on the product form, plus a breakdown page
   listing every criterion, the points it is worth, and whether it is met.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Product list columns (score bar + level badge, hidden by default, enable from
   the optional-columns menu).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Search filters "Vizibilitate: necesit&#259; aten&#539;ie" and "Vizibilitate: invizibil",
-  and group-by visibility level to triage the whole catalog.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Fully configurable criteria and weights &#8212; no code required.</div></div></li></ul>
+  and group-by visibility level to triage the whole catalog.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Configurable weights, names, order and active state for the eight built-in
+  criteria &#8212; no code required (new criteria need code).</div></div></li></ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">How the score <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">works</span></h2>
 <p>The score is the weighted sum of the met criteria, normalized to 0&#8211;100. Default
 criteria and weights (total 100):</p>
@@ -95,7 +105,7 @@ criteria and weights (total 100):</p>
 <td>12</td>
 </tr>
 <tr>
-<td>Image gallery (&#8805; 2 images)</td>
+<td>Image gallery (&#8805; 2 extra images besides the main one)</td>
 <td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_template_image_ids</code></td>
 <td>10</td>
 </tr>
@@ -116,17 +126,21 @@ criteria and weights (total 100):</p>
 </tr>
 </tbody>
 </table>
-<p>Levels: <strong>Invisible</strong> 0&#8211;39 (red), <strong>Weak</strong> 40&#8211;69 (orange), <strong>Good</strong> 70&#8211;89
-(green), <strong>Optimal</strong> 90&#8211;100 (dark green).</p>
+<p>Levels (labels shown in Romanian): <em>Invizibil</em> (Invisible) 0&#8211;39 (red), <em>Slab</em>
+(Weak) 40&#8211;69 (orange), <em>Bun</em> (Good) 70&#8211;89 (green on the form, teal in the list),
+<em>Optim</em> (Optimal) 90&#8211;100 (dark green).</p>
 <p>The score recomputes automatically whenever a source field changes (stored
 compute with dependencies &#8212; no scheduled job needed).</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
-<p>Criteria live under <em>Sales &#8594; Configuration &#8594; Vizibilitate produs</em>. Each criterion
-has a fixed code (mapped to the check in code), an editable weight, a sequence and
-an active flag &#8212; deactivate a criterion or change its weight to fit your catalog.</p>
-<p>After changing weights, run <strong>Recalculeaz&#259; scorurile de vizibilitate</strong> (available
-as a server action on the criteria model) to re-evaluate all existing products;
-new edits recompute on the fly.</p>
+<p>Criteria live under <em>Sales &#8594; Configuration &#8594; Vizibilitate produs</em>. The menu needs
+the Sales app (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_management</code>) and the Sales Administrator role. Each criterion
+has a fixed code (mapped to the check in code), a weight, a sequence and an active
+flag. Only Settings administrators can change them: deactivate a criterion or
+change its weight to fit your catalog.</p>
+<p>After changing weights, select at least one criterion in the list and run
+<strong>Actions &#8594; Recalculeaz&#259; scorurile de vizibilitate</strong>. It re-evaluates all existing
+products, archived ones included, whatever rows are selected; new edits recompute
+on the fly.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
 <li>Open a Product. The colored indicator shows the score, level and publish state.</li>
@@ -142,8 +156,178 @@ new edits recompute on the fly.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">License</span></h2>
 <p>OPL-1</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The labels of this module (criteria, levels, filters, the <em>Vizibilitate website</em> tab) are in
+Romanian, also when the user interface is in English. They are quoted below as they appear.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Criteria and <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">weights</span></h2>
+<p>Go to <strong>Sales &gt; Configuration &gt; Vizibilitate produs</strong> (the Sales app must be installed; the menu
+is shown to Sales Administrators). The list shows each criterion with its <strong>Name</strong>, <strong>Code</strong>,
+<strong>Weight</strong> (the points it is worth) and <strong>Active</strong> switch, with the total under <strong>Weight</strong>.
+A Settings administrator can change the weights in the list, reorder the criteria and switch
+them off. Weights cannot be negative. The score is computed against the total of the active
+criteria, so it stays between 0 and 100.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Criterii vizibilitate produs list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted" src="en/01_criterii_vizibilitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Criterii vizibilitate produs list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted</span>
+  </div>
+</div>
+<p>Changing a weight does not recompute the existing products. Select at least one criterion and
+click <strong>Actions &gt; Recalculeaz&#259; scorurile de vizibilitate</strong>: all products are recomputed,
+archived ones included.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Criteria list with all rows selected and the Actions menu open on Recalculeaz&#259; scorurile de vizibilitate" src="en/02_recalculare_scoruri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Criteria list with all rows selected and the Actions menu open on Recalculeaz&#259; scorurile de vizibilitate</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">The score on the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
+<p>Open a product (<strong>Sales &gt; Products &gt; Products</strong>). On the <strong>General Information</strong> tab, the
+<strong>Vizibilitate</strong> field shows the score, the level in its color and, next to it, <em>Publicat</em> or
+<em>Nepublicat</em> (published or not). Publishing is not part of the score.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form of Raft metalic 5 poli&#539;e: the Vizibilitate field shows 58% &#183; Slab in orange and the Nepublicat tag" src="en/03_produs_indicator.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form of Raft metalic 5 poli&#539;e: the Vizibilitate field shows 58% &#183; Slab in orange and the Nepublicat tag</span>
+  </div>
+</div>
+<p>The <strong>Vizibilitate website</strong> tab shows the <strong>Scor vizibilitate</strong> bar and the <strong>Nivel
+vizibilitate</strong>, then:</p>
+<ul>
+<li><strong>Ce reduce vizibilitatea</strong> - one red row per missing criterion, with the points lost
+  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">0 / 25</code>);</li>
+<li><strong>&#206;ndeplinit</strong> - one green tag per criterion met, with the points earned (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">+18</code>).</li>
+</ul>
+<p>Fill in what is missing on the product, starting with the criteria worth the most points.
+The score changes as soon as a checked field changes, already in the form. For example, adding
+the <em>Mobilier birou</em> category on the <strong>Sales</strong> tab (<strong>Categories</strong>) takes the shelf from 58%
+(Slab) to 70% (Bun).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows for SEO 0/25, Categorie public&#259; 0/12 and Cod produs 0/5, five green tags under &#206;ndeplinit" src="en/04_produs_defalcare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows for SEO 0/25, Categorie public&#259; 0/12 and Cod produs 0/5, five green tags under &#206;ndeplinit</span>
+  </div>
+</div>
+<p>A product that meets every criterion has 100 % and the level <em>Optim</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Vizibilitate website tab of Lamp&#259; de birou LED: score 100 %, level Optim, all eight criteria met" src="en/05_produs_optim.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Vizibilitate website tab of Lamp&#259; de birou LED: score 100 %, level Optim, all eight criteria met</span>
+  </div>
+</div>
+<p>What each default criterion checks:</p>
+<table class="table table-bordered" style="font-size:14px;">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Met when</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEO complet</td>
+<td>the SEO title, description and keywords are all set (website editor, <strong>Optimize SEO</strong>)</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Imagine principal&#259;</td>
+<td>the product has an image</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Descriere website</td>
+<td>the description of the product page on the website is not empty</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Categorie public&#259;</td>
+<td>the product has at least one eCommerce category</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Galerie de imagini</td>
+<td>the product has at least two extra images (<strong>eCommerce Media</strong>)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Descriere eCommerce</td>
+<td>the eCommerce description is not empty</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Pre&#539; de v&#226;nzare setat</td>
+<td>the sales price is above zero</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Cod produs (SKU)</td>
+<td>the <strong>Internal Reference</strong> is set</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Levels: <em>Invizibil</em> 0-39 (red), <em>Slab</em> 40-69 (orange), <em>Bun</em> 70-89 (green on the form, teal in the list), <em>Optim</em> 90-100
+(dark green).</p>
+<p>On a product with several variants the <em>Cod produs (SKU)</em> criterion is never met, as the
+Internal Reference is set on the variants; the <em>Vizibilitate website</em> tab also shows on the
+variant form, with the score of the product.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Finding the products to <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">improve</span></h2>
+<p>In the product list, open the optional columns selector at the end of the header and tick
+<strong>Scor vizibilitate</strong> and <strong>Nivel vizibilitate</strong> (hidden by default).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product list with the Scor vizibilitate and Nivel vizibilitate columns: Cablu prelungitor 10 % Invizibil, Lamp&#259; de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun" src="en/06_lista_coloane_vizibilitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product list with the Scor vizibilitate and Nivel vizibilitate columns: Cablu prelungitor 10 % Invizibil, Lamp&#259; de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun</span>
+  </div>
+</div>
+<p>In the search, use the filter <strong>Vizibilitate: necesit&#259; aten&#539;ie</strong> (levels Invizibil and Slab)
+or <strong>Vizibilitate: invizibil</strong>, and group by <strong>Nivel vizibilitate</strong>. Start with the
+<em>Invizibil</em> group. The figure on the group row under <em>Scor vizibilitate</em> is the sum of the
+scores, not an average.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product list filtered on Vizibilitate: necesit&#259; aten&#539;ie and grouped by Nivel vizibilitate: the Invizibil group with the extension cable and the Slab group with the shelf" src="en/07_filtru_necesita_atentie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product list filtered on Vizibilitate: necesit&#259; aten&#539;ie and grouped by Nivel vizibilitate: the Invizibil group with the extension cable and the Slab group with the shelf</span>
+  </div>
+</div>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
+<ul>
+<li>Description corrected after the code where it differed.</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>Visibility criteria no longer accept negative weights, so the product score stays between 0 and 100.</li>
