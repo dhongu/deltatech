@@ -38,6 +38,22 @@ class TestCategoryIconSanitize(TransactionCase):
         self.assertIn("<circle", self.category.icon_svg)
         self.assertNotIn('xmlns=""', self.category.icon_svg)
 
+    def test_current_color_is_kept(self):
+        # Outline icons drawn with currentColor take the color of the link text.
+        self.category.icon_svg = '<svg viewBox="0 0 64 64"><path d="M8 8h48" stroke="currentColor" fill="none"/></svg>'
+        self.assertIn('stroke="currentColor"', self.category.icon_svg)
+
+    def test_inherited_icon(self):
+        Category = self.env["product.public.category"]
+        self.category.icon_svg = TRACTOR
+        child = Category.create({"name": "TB Child", "parent_id": self.category.id})
+        grandchild = Category.create({"name": "TB Grandchild", "parent_id": child.id})
+        self.assertEqual(str(grandchild.icon_inherited_html), self.category.icon_svg)
+        self.assertFalse(self.category.icon_inherited_html)
+        # The closest parent with an icon wins.
+        child.icon_svg = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="9"/></svg>'
+        self.assertEqual(str(grandchild.icon_inherited_html), child.icon_svg)
+
     def test_create_sanitizes(self):
         category = self.env["product.public.category"].create({"name": "TB Combine", "icon_svg": TRACTOR})
         self.assertIn('aria-hidden="true"', category.icon_svg)
@@ -76,15 +92,18 @@ class TestCategoryIconShop(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.env.ref("website_sale.products_categories").active = True
-        cls.category = cls.env["product.public.category"].create({"name": "TB Icon Category", "icon_svg": TRACTOR})
+        Category = cls.env["product.public.category"]
+        cls.category = Category.create({"name": "TB Icon Category", "icon_svg": TRACTOR})
+        cls.child = Category.create({"name": "TB Icon Child", "parent_id": cls.category.id})
         cls.env["product.template"].create(
             {
                 "name": "TB Icon Product",
                 "is_published": True,
                 "sale_ok": True,
-                "public_categ_ids": [(6, 0, cls.category.ids)],
+                "public_categ_ids": [(6, 0, (cls.category | cls.child).ids)],
             }
         )
+        cls.website = cls.env.ref("base.default_website")
 
     def test_icon_in_category_list(self):
         response = self.url_open("/shop")
@@ -99,3 +118,39 @@ class TestCategoryIconShop(HttpCase):
         )
         self.assertIn('d="M9 35a4 4 0 0 1 4-4h20v13H9z"', response.text)
         self.assertIn("TB Icon Category", response.text)
+
+    def test_icon_levels_in_category_list(self):
+        # The shop renders the category list more than once (sidebar and mobile
+        # off-canvas), so compare counts rather than expect a fixed number.
+        icon = 'class="o_category_icon o_category_icon_sm"'
+        circle = '<circle cx="32" cy="32" r="9"/>'
+        self.assertEqual(self.website.category_icon_levels, "root")
+        roots = self.url_open("/shop").text.count(icon)
+        self.assertGreater(roots, 0)
+
+        # A subcategory's own icon stays out of the list by default.
+        self.child.icon_svg = f'<svg viewBox="0 0 64 64">{circle}</svg>'
+        page = self.url_open("/shop").text
+        self.assertEqual(page.count(icon), roots)
+        self.assertNotRegex(page, rf'o_category_icon_sm">\s*<svg[^>]*>\s*{circle}')
+
+        self.website.category_icon_levels = "all"
+        self.assertEqual(self.url_open("/shop").text.count(icon), 2 * roots)
+
+        # Inherit: the subcategory without an icon shows its parent's.
+        self.child.icon_svg = False
+        self.website.category_icon_levels = "all"
+        self.assertEqual(self.url_open("/shop").text.count(icon), roots)
+        self.website.category_icon_levels = "inherit"
+        self.assertEqual(self.url_open("/shop").text.count(icon), 2 * roots)
+
+    def test_inherited_icon_in_filmstrip(self):
+        # The filmstrip of an opened category lists its subcategories; one without
+        # an icon or an image shows the parent's icon instead of the placeholder.
+        self.env.ref("website_sale.products_categories_top").active = True
+        # all_products: the category page of deltatech_website_sale_category (a page of
+        # subcategories) is skipped when that module is installed.
+        slug = self.env["ir.http"]._slug(self.category)
+        page = self.url_open(f"/shop/category/{slug}?all_products=1").text
+        self.assertIn('name="o_wsale_filmstrip_icon"', page)
+        self.assertNotIn('name="o_wsale_filmstrip_placeholder"', page)
