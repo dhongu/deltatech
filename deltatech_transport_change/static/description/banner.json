@@ -1,0 +1,6 @@
+{
+  "title": "Transport Change",
+  "icon": "gear",
+  "summary": "Transport config changes across envs",
+  "features": ["Export config data to CSV", "Relations as external IDs", "Git commit and push over HTTPS"]
+}
