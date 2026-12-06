@@ -58,9 +58,9 @@ class TestPurchaseTargetScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
         env["product.template"].sudo().search([]).active = False
 
         Partner = env["res.partner"]
-        cls.nord = Partner.create({"name": "Nord Computers SRL", "is_company": True, "is_manufacturer": True})
-        cls.reseller = Partner.create({"name": "IT Distribuție SRL", "is_company": True})
-        cls.customer = Partner.create({"name": "Birotica Plus SRL", "is_company": True})
+        cls.nord = Partner.create({"name": "Nord Computers SRL", "is_manufacturer": True})
+        cls.reseller = Partner.create({"name": "IT Distribuție SRL"})
+        cls.customer = Partner.create({"name": "Birotica Plus SRL"})
 
         Category = env["product.public.category"]
         cls.laptops = Category.create({"name": "Laptopuri"})

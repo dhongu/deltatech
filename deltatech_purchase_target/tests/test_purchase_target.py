@@ -221,3 +221,20 @@ class TestPurchaseTarget(AccountTestInvoicingCommon):
         self.env.flush_all()
         self.target.line_ids.invalidate_recordset()
         self.assertAlmostEqual(self._line("1").purchase_amount, 1100)
+
+    def test_purchase_report_manufacturer(self):
+        order = self.env["purchase.order"].create(
+            {
+                "partner_id": self.manufacturer.id,
+                "order_line": [
+                    Command.create({"product_id": self.paint.id, "product_qty": 3, "price_unit": 100}),
+                    Command.create({"product_id": self.other.id, "product_qty": 1, "price_unit": 50}),
+                ],
+            }
+        )
+        order.button_confirm()
+        self.env.flush_all()
+        groups = self.env["purchase.report"]._read_group(
+            [("order_id", "=", order.id)], ["manufacturer_id"], ["qty_ordered:sum"]
+        )
+        self.assertEqual(dict(groups), {self.manufacturer: 3, self.env["res.partner"]: 1})

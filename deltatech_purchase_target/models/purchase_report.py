@@ -10,8 +10,10 @@ class PurchaseReport(models.Model):
 
     manufacturer_id = fields.Many2one("res.partner", string="Manufacturer", readonly=True)
 
-    def _select(self):
-        return SQL("%s, t.manufacturer_id", super()._select())
+    def _select_list(self, table):
+        return super()._select_list(table) + [
+            SQL("%s AS manufacturer_id", table.product_id.product_tmpl_id.manufacturer_id),
+        ]
 
-    def _group_by(self):
-        return SQL("%s, t.manufacturer_id", super()._group_by())
+    def _groupby_list(self, table):
+        return super()._groupby_list(table) + [table.product_id.product_tmpl_id.manufacturer_id]
