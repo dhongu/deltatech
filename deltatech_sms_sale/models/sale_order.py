@@ -11,8 +11,12 @@ class SaleOrder(models.Model):
 
     # 20.0: garda `threading.current_thread().testing` (moartă din 19.0) a fost scoasă. În teste
     # niciun SMS nu pleacă real: `iap_jsonrpc` refuză apelul, iar testele folosesc un mock IAP.
+    # La instalare (registrul nu e gata) nu se trimite nimic, ca în mail.thread: comenzile confirmate
+    # din datele demo ar cere contul IAP printr-un cursor nou, blocat de tranzacția de instalare.
 
     def _send_order_confirmation_mail(self):
+        if not self.env.registry.ready:
+            return super()._send_order_confirmation_mail()
         sales = self.filtered(lambda o: o.company_id.sale_order_sms_post and o.partner_id.phone)
         for sale in sales:
             # Sudo as the user has not always the right to read this sms template.
@@ -26,6 +30,8 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         res = super().action_confirm()
+        if not self.env.registry.ready:
+            return res
         sales = self.filtered(lambda p: p.company_id.sale_order_sms_confirm and p.partner_id.phone)
         for sale in sales:
             # Sudo as the user has not always the right to read this sms template.

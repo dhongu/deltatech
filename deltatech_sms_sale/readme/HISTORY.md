@@ -1,3 +1,9 @@
+## 20.0.1.0.4 (2026-12-06)
+
+- Migration to 20.0. The SMS options are in the *Quotations & Orders* block of the Sales settings.
+- No SMS is sent while modules are being installed (demo orders confirmed during installation
+  blocked the installation on the IAP account lookup).
+
 ## 19.0.1.0.4 (2026-12-06)
 
 - Description corrected after the code where it differed.
