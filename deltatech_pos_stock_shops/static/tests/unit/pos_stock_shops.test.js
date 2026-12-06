@@ -1,13 +1,14 @@
 import {describe, expect, test} from "@odoo/hoot";
-import {animationFrame, click} from "@odoo/hoot-dom";
+import {animationFrame, click, waitFor} from "@odoo/hoot-dom";
 import {mountWithCleanup, onRpc, patchWithCleanup} from "@web/../tests/web_test_helpers";
 import {ConnectionLostError} from "@web/core/network/rpc";
 import {ProductScreen} from "@point_of_sale/app/screens/product_screen/product_screen";
-import {definePosModels} from "@point_of_sale/../tests/unit/data/generate_model_definitions";
+// The POS test data with the stock fields of pos_stock (picking_type_id, warehouse_id).
+import {definePosStockModels} from "@pos_stock/../tests/unit/data/generate_model_definitions";
 import {mountPosDialog, setupPosEnv} from "@point_of_sale/../tests/unit/utils";
 import {ShopStockPopup} from "@deltatech_pos_stock_shops/js/shop_stock_popup.esm";
 
-definePosModels();
+definePosStockModels();
 
 const SHOP_B = 2;
 const SHOP_C = 3;
@@ -127,6 +128,8 @@ describe("deltatech_pos_stock_shops", () => {
     test("the offline popup lists this shop and every other shop", async () => {
         const {elsewhere} = await setupShops();
         const popup = await mountPosDialog(ShopStockPopup, {productTemplate: elsewhere, close: () => null});
+        // The instance exists before the dialog is in the DOM.
+        await waitFor(".o_pos_shop_stock_popup");
 
         expect(popup.rows.map((row) => [row.name, row.quantity]).slice(1)).toEqual([
             ["Shop B", 4],

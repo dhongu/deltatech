@@ -1,7 +1,8 @@
 /** @odoo-module **/
 
-import {Component} from "@odoo/owl";
+import {Component, t, useProps} from "@odoo/owl";
 import {Dialog} from "@web/core/dialog/dialog";
+import {ProductTemplate} from "@point_of_sale/app/models/product_template";
 import {usePos} from "@point_of_sale/app/hooks/pos_hook";
 import {localStockQuantity, shopStockQuantity} from "./shop_stock_utils.esm";
 
@@ -12,7 +13,10 @@ import {localStockQuantity, shopStockQuantity} from "./shop_stock_utils.esm";
 export class ShopStockPopup extends Component {
     static template = "deltatech_pos_stock_shops.ShopStockPopup";
     static components = {Dialog};
-    static props = ["productTemplate", "close"];
+    props = useProps({
+        productTemplate: t.instanceOf(ProductTemplate),
+        close: t.function(),
+    });
 
     setup() {
         this.pos = usePos();

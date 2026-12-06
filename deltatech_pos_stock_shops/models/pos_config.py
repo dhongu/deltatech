@@ -28,7 +28,7 @@ class PosConfig(models.Model):
         "display_stock",
         "display_shop_stock",
         "stock_shop_warehouse_ids",
-        "picking_type_id.warehouse_id",
+        "warehouse_id",
         "company_id",
     )
     def _compute_stock_shop_list(self):
@@ -41,19 +41,20 @@ class PosConfig(models.Model):
         """The warehouses shown as other shops, without the shop of this register.
 
         Read with sudo: it runs while the session of a cashier loads, and a cashier does not
-        necessarily have access to picking types and warehouses.
+        necessarily have access to warehouses. The shop of a register is its `warehouse_id`
+        (pos_stock), the warehouse whose stock the badge of deltatech_pos_stock shows.
         """
         self.ensure_one()
         config = self.sudo()
         warehouses = self.env["stock.warehouse"].sudo()
         if not (config.display_stock and config.display_shop_stock):
             return warehouses
-        own_warehouse = config.picking_type_id.warehouse_id
+        own_warehouse = config.warehouse_id
         if config.stock_shop_warehouse_ids:
             warehouses = config.stock_shop_warehouse_ids
         else:
             warehouses = config.search(
                 [("company_id", "=", config.company_id.id), ("id", "!=", config._origin.id)]
-            ).picking_type_id.warehouse_id
+            ).warehouse_id
         warehouses = warehouses.filtered(lambda w: w.company_id == config.company_id) - own_warehouse
         return warehouses.sorted(lambda w: (w.sequence, w.name))

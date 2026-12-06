@@ -5,19 +5,19 @@
              list is exactly when the filter has to stay reachable. -->
         <xpath expr="//CategorySelector" position="before">
             <div
-                t-if="pos.config.display_stock and pos.config.stock_shop_list and pos.config.stock_shop_list.length and !pos.scanning"
+                t-if="this.pos.config.display_stock and this.pos.config.stock_shop_list and this.pos.config.stock_shop_list.length and !this.pos.scanning"
                 class="o_pos_shop_stock_filter d-flex gap-1 px-2 pt-2"
                 role="group"
             >
                 <button
-                    t-foreach="pos.shopStockFilterOptions"
+                    t-foreach="this.pos.shopStockFilterOptions"
                     t-as="option"
                     t-key="option.value"
                     type="button"
-                    t-attf-class="btn btn-sm {{ pos.shopStockFilter === option.value ? 'btn-primary' : 'btn-secondary' }}"
+                    t-attf-class="btn btn-sm {{ this.pos.shopStockFilter === option.value ? 'btn-primary' : 'btn-secondary' }}"
                     t-att-data-filter="option.value"
-                    t-on-click="() => pos.setShopStockFilter(option.value)"
-                    t-esc="option.label"
+                    t-on-click="() => this.pos.setShopStockFilter(option.value)"
+                    t-out="option.label"
                 />
             </div>
         </xpath>

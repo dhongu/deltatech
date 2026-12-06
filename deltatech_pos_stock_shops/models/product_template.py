@@ -1,7 +1,6 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
-from odoo.tools import float_is_zero, float_round
 
 
 class ProductTemplate(models.Model):
@@ -58,11 +57,11 @@ class ProductTemplate(models.Model):
             quantities[product.product_tmpl_id.id][warehouse.id] += value
         result = {}
         for template in self.filtered(lambda t: t.id in quantities):
-            rounding = template.uom_id.rounding
+            uom = template.uom_id
             per_shop = {
-                str(warehouse_id): float_round(qty, precision_rounding=rounding)
+                str(warehouse_id): uom.round(qty)
                 for warehouse_id, qty in quantities[template.id].items()
-                if not float_is_zero(qty, precision_rounding=rounding)
+                if not uom.is_zero(qty)
             }
             if per_shop:
                 result[template.id] = per_shop

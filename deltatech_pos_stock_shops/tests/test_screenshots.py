@@ -9,12 +9,12 @@
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
 #       -i l10n_ro,deltatech_pos_stock_shops,deltatech_doc_screenshots \
 #       --test-tags=/deltatech_pos_stock_shops:TestPosStockShopsScreenshots --stop-after-init
-import base64
 import io
 import unittest
 
 from odoo import Command
 from odoo.tests import tagged
+from odoo.tools import BinaryBytes
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -56,7 +56,7 @@ FILTER_OTHER_SHOPS = """
 OPEN_INFO = """
     await click("article[data-product-id='%(tmpl)s']");
     await click('.more-btn');
-    await click('.control-buttons-modal button:has(.fa-info-circle)');
+    await click('.control-buttons-modal button:has([data-icon="info"])');
 """
 
 # What the register does when the server cannot be reached: the data service throws a
@@ -81,7 +81,7 @@ def _picture(colour):
 
     buffer = io.BytesIO()
     Image.new("RGB", (400, 300), colour).save(buffer, format="PNG")
-    return base64.b64encode(buffer.getvalue())
+    return BinaryBytes(buffer.getvalue())
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
@@ -148,7 +148,7 @@ class TestPosStockShopsScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
         for warehouse in (north, south):
             env["pos.config"].create({"name": warehouse.name, "picking_type_id": warehouse.pos_type_id.id})
         card = env["pos.payment.method"].create(
-            {"name": "Card", "journal_id": cls.company_data["default_journal_bank"].id}
+            {"name": "Card", "type": "bank", "journal_id": cls.company_data["default_journal_bank"].id}
         )
         cls.config = env["pos.config"].create(
             {
@@ -269,7 +269,7 @@ class TestPosStockShopsScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
             {"click": ".more-btn", "wait_after": ".control-buttons-modal", "hold": 500},
             {
                 "caption": "The product info lists only the shops",
-                "click": ".control-buttons-modal button:has(.fa-info-circle)",
+                "click": ".control-buttons-modal button:has([data-icon='info'])",
                 "wait_after": ".section-inventory",
                 "hold": 3000,
             },
