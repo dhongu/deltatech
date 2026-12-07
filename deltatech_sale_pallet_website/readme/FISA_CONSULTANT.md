@@ -195,8 +195,9 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 
 - Explicați rotunjirea în jos: clientul plătește doar paleții plini; restul cantității pleacă fără
   palet facturat.
-- Arătați calculul prețului pe palet cu un exemplu numeric și precizați că folosește prețul de
-  vânzare din produs.
+- Arătați calculul prețului pe palet cu un exemplu numeric și precizați că, în magazin, folosește
+  prețul din lista de prețuri a site-ului, cu poziția fiscală și afișarea cu sau fără TVA, ca prețul
+  unitar afișat; doar câmpul **Preț palet** din formularul produsului rămâne prețul de vânzare brut.
 - Precizați că paleții se calculează pe fiecare linie de produs, apoi se adună pe același palet.
 
 ---
