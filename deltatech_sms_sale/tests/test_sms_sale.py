@@ -1,5 +1,12 @@
-from odoo.exceptions import AccessError
+from unittest.mock import patch
+
 from odoo.tests import TransactionCase
+
+from odoo.addons.sms.models.sms_sms import SmsSms
+
+
+class SimulatedFailure(Exception):
+    """Failure raised after the confirmation, to force a rollback."""
 
 
 class TestSaleOrderSmsNotifications(TransactionCase):
@@ -80,37 +87,13 @@ class TestSaleOrderSmsNotifications(TransactionCase):
         )
         self.assertFalse(company.sale_order_sms_post_template_id, "Failed to unset sale_order_sms_post_template_id")
 
-    def test_sms_notifications_on_confirm(self):
-        """Test SMS notifications when a sale order is confirmed"""
-        sale_order = self.sale_order
-
-        # Ensure company settings are enabled
+    def _enable_sms(self):
         self.company.write(
             {
                 "sale_order_sms_confirm": True,
                 "sale_order_sms_confirm_template_id": self.env.ref(
                     "deltatech_sms_sale.sms_template_data_sale_order_confirm"
                 ).id,
-            }
-        )
-
-        # Call action_confirm which should trigger SMS notification
-        try:
-            sale_order.action_confirm()
-        except AccessError:
-            # If current user doesn't have access rights, ignore this test
-            self.skipTest("Current user does not have access rights to send SMS")
-
-        # Check if SMS was sent (You might need to implement a mock SMS service for this)
-        # Assert that the SMS was sent to the partner's phone number
-
-    def test_sms_notifications_on_post(self):
-        """Test SMS notifications when a sale order is posted"""
-        sale_order = self.sale_order
-
-        # Ensure company settings are enabled
-        self.company.write(
-            {
                 "sale_order_sms_post": True,
                 "sale_order_sms_post_template_id": self.env.ref(
                     "deltatech_sms_sale.sms_template_data_sale_order_post"
@@ -118,12 +101,82 @@ class TestSaleOrderSmsNotifications(TransactionCase):
             }
         )
 
-        # Call _send_order_confirmation_mail which should trigger SMS notification
-        try:
-            sale_order._send_order_confirmation_mail()
-        except AccessError:
-            # If current user doesn't have access rights, ignore this test
-            self.skipTest("Current user does not have access rights to send SMS")
+    def _order_sms(self, order):
+        return (
+            self.env["sms.sms"]
+            .sudo()
+            .search([("mail_message_id.res_id", "=", order.id), ("mail_message_id.model", "=", "sale.order")])
+        )
 
-        # Check if SMS was sent (You might need to implement a mock SMS service for this)
-        # Assert that the SMS was sent to the partner's phone number
+    def test_sms_notifications_on_confirm(self):
+        """The confirmation SMS is queued, not sent, inside the order transaction"""
+        self._enable_sms()
+        with patch.object(SmsSms, "_send", autospec=True) as send:
+            self.sale_order.action_confirm()
+        send.assert_not_called()
+        sms = self._order_sms(self.sale_order)
+        self.assertEqual(len(sms), 1)
+        self.assertEqual(sms.state, "outgoing")
+        self.assertEqual(sms.partner_id, self.partner)
+        self.assertTrue(self.sale_order.sms_confirm_queued)
+
+    def test_sms_notifications_on_post(self):
+        """The order-received SMS is queued, not sent"""
+        self._enable_sms()
+        with patch.object(SmsSms, "_send", autospec=True) as send:
+            self.sale_order._send_order_confirmation_mail()
+        send.assert_not_called()
+        sms = self._order_sms(self.sale_order)
+        self.assertEqual(len(sms), 1)
+        self.assertEqual(sms.state, "outgoing")
+        self.assertTrue(self.sale_order.sms_post_queued)
+
+    def test_sms_rollback_leaves_no_sms(self):
+        """A confirmation rolled back after the SMS step leaves nothing to send"""
+        self._enable_sms()
+        with patch.object(SmsSms, "_send", autospec=True) as send:
+            with self.assertRaises(SimulatedFailure), self.env.cr.savepoint():
+                self.sale_order.action_confirm()
+                raise SimulatedFailure()
+        self.env.invalidate_all()
+        send.assert_not_called()
+        self.assertFalse(self._order_sms(self.sale_order))
+        self.assertEqual(self.sale_order.state, "draft")
+        self.assertFalse(self.sale_order.sms_confirm_queued)
+
+        # retry: exactly one SMS
+        self.sale_order.action_confirm()
+        self.assertEqual(len(self._order_sms(self.sale_order)), 1)
+
+    def test_sms_not_duplicated_on_reconfirm(self):
+        """Cancel, reset to draft and confirm again does not queue a second SMS"""
+        self._enable_sms()
+        self.sale_order.action_confirm()
+        self.sale_order._action_cancel()
+        self.sale_order.action_draft()
+        self.sale_order.action_confirm()
+        self.assertEqual(len(self._order_sms(self.sale_order)), 1)
+
+    def test_sms_copy_resets_flag(self):
+        """A duplicated order gets its own confirmation SMS"""
+        self._enable_sms()
+        self.sale_order.action_confirm()
+        new_order = self.sale_order.copy()
+        self.assertFalse(new_order.sms_confirm_queued)
+        new_order.action_confirm()
+        self.assertEqual(len(self._order_sms(new_order)), 1)
+
+    def test_sms_without_template_not_queued(self):
+        """No template configured: nothing is queued (no empty SMS)"""
+        self._enable_sms()
+        self.company.sale_order_sms_confirm_template_id = False
+        self.sale_order.action_confirm()
+        self.assertFalse(self._order_sms(self.sale_order))
+        self.assertFalse(self.sale_order.sms_confirm_queued)
+
+    def test_sms_disabled(self):
+        """SMS disabled in settings: nothing is queued"""
+        self._enable_sms()
+        self.company.sale_order_sms_confirm = False
+        self.sale_order.action_confirm()
+        self.assertFalse(self._order_sms(self.sale_order))

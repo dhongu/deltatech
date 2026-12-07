@@ -99,7 +99,8 @@ spații și conține „n°", caracter care face mesajul Unicode, deci mai scump
 
 Deschideți **Vânzări → Comenzi → Oferte**, alegeți oferta și verificați că **Client**ul are telefon pe contact. Apăsați
 **Confirmă**. Nu există nicio acțiune suplimentară pentru SMS: dacă opțiunea de confirmare e bifată și clientul are
-telefon, SMS-ul pleacă imediat, odată cu confirmarea. Un client fără telefon nu primește SMS, fără niciun mesaj de
+telefon, SMS-ul intră în coada SMS odată cu confirmarea și pleacă în câteva secunde, după ce confirmarea a fost
+salvată. Un client fără telefon nu primește SMS, fără niciun mesaj de
 avertizare.
 
 ![Oferta în stadiul Ofertă: butonul Confirmă evidențiat cu 1 și câmpul Client, Ioana Marinescu din România, evidențiat cu 2](../static/description/03_oferta_de_confirmat.png)
@@ -117,7 +118,7 @@ comenzii, în limba clientului.
 Când clientul confirmă singur oferta, prin semnătura sau plata online din portal / magazin, Odoo trimite și e-mailul de
 confirmare a comenzii. În acest caz pleacă, în ordine: SMS-ul de **plasare**, e-mailul de confirmare și SMS-ul de
 **confirmare** (dacă e-mailurile comenzilor sunt trimise asincron, e-mailul apare în chatter mai târziu; SMS-urile
-pleacă imediat). Același lucru se întâmplă la orice confirmare care trimite e-mailul de confirmare. Dacă nu doriți
+pleacă prin coada SMS, în câteva secunde). Același lucru se întâmplă la orice confirmare care trimite e-mailul de confirmare. Dacă nu doriți
 două SMS-uri pentru aceeași comandă, debifați una dintre opțiuni la Pasul 1.
 
 ![Comanda confirmată online pentru Elena Radu: în chatter, de jos în sus, SMS-ul Am primit comanda dvs., e-mailul de confirmare cu comanda atașată și SMS-ul Comanda dvs. a fost confirmata; cele două SMS-uri sunt evidențiate](../static/description/05_comanda_online_doua_sms.png)
@@ -152,7 +153,10 @@ reîncercarea SMS-urilor în eroare.
 
 Limitări:
 - se folosește doar **Telefon** de pe clientul comenzii (nu adresa de livrare sau persoana de contact);
-- SMS-ul pleacă imediat, în aceeași operație cu confirmarea; nu există coadă sau trimitere programată;
+- SMS-ul intră în coada SMS a Odoo în aceeași operație cu confirmarea și pleacă după ce aceasta e salvată; dacă
+  confirmarea eșuează, nu pleacă niciun SMS;
+- fiecare SMS (plasare, confirmare) se trimite o singură dată pe comandă: o comandă anulată, trecută în ofertă și
+  confirmată din nou nu mai primește încă un SMS de confirmare; o comandă duplicată primește SMS-ul ei;
 - opțiunile sunt per companie; într-o bază multi-companie se configurează pe fiecare companie.
 
 ## 8. Verificări pentru consultant

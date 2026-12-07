@@ -6,4 +6,4 @@ Customers like to hear straight away that their order went through. This module 
 - **Company settings**: Both options sit in the sales settings, are set per company and are on by default. A template is required while its option is on.
 - **Template rights**: Sales managers can create, edit and delete the SMS templates of sales orders, and only those.
 
-The module depends on *Sales*, *Sales Teams* and *SMS*. It has no SMS provider of its own: the customer's phone number and the message text go to the SMS service configured in Odoo, and messages are sent immediately, not queued.
+The module depends on *Sales*, *Sales Teams* and *SMS*. It has no SMS provider of its own: the customer's phone number and the message text go to the SMS service configured in Odoo, and the messages are queued with the order and sent by the Odoo SMS queue right after the order is saved, once per order.
