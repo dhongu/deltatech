@@ -1,11 +1,12 @@
 {
     "name": "Product Image Placeholder",
     "summary": "Serve placeholder image for products without images",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "category": "Website",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
+    "consultant_sheet": "simple",
     "depends": [
         "website_sale",
     ],
