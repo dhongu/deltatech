@@ -18,7 +18,7 @@
                 <field
                     name="expense_ids"
                     nolabel="1"
-                    domain="[('employee_id', '=', employee_id), ('state', 'in', ('submitted', 'approved')), ('account_move_id', '=', False), ('expenses_deduction_id', '=', False)]"
+                    domain="[('employee_id', '=', employee_id), ('state', 'in', ('submitted', 'approved')), ('account_move_id', '=', False), ('expenses_deduction_id', '=', False), ('payment_mode', '=', 'own_account')]"
                 >
                     <list>
                         <field name="date" />
