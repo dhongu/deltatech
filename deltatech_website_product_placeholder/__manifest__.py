@@ -1,9 +1,9 @@
 {
     "name": "Product Image Placeholder",
     "summary": "Serve placeholder image for products without images",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.3",
     "category": "Website",
-    "author": "Terrabit, Deltatech",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "consultant_sheet": "simple",

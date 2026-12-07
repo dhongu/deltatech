@@ -1,3 +1,7 @@
+## 19.0.1.1.5 (2026-12-07)
+
+- Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code changes.
+
 ## 19.0.1.1.4 (2026-11-03)
 
 - Description rewritten after the code: no database index is added on putaway rules,

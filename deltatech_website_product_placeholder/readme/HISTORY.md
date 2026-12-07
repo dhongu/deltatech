@@ -1,3 +1,7 @@
+## 19.0.1.0.3 (2026-12-07)
+
+- Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code changes.
+
 ## 19.0.1.0.2 (2026-10-22)
 
 - Listed on Odoo Apps as *Product Image Placeholder* (was *Website Product Placeholder*). The technical name `deltatech_website_product_placeholder` does not change.
