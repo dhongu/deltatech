@@ -23,9 +23,10 @@ class TestSaleMerge(SaleCommon):
         vals.update(kwargs)
         return self.env["sale.order"].create(vals)
 
-    def _merge(self, orders, **kwargs):
+    def _merge(self, orders, user=None, **kwargs):
+        env = self.env(user=user) if user else self.env
         wizard = (
-            self.env["sale.order.merge"]
+            env["sale.order.merge"]
             .with_context(active_model="sale.order", active_ids=orders.ids)
             .create({"order_ids": [Command.set(orders.ids)], **kwargs})
         )
@@ -115,9 +116,23 @@ class TestSaleMerge(SaleCommon):
             self._merge(so1 | so2)
         self.assertEqual(so1.state, "draft")
 
+    def test_salesman_can_merge(self):
+        """A Sales / User without invoicing rights can run the merge (transaction_ids is restricted)."""
+        so1 = self._order([(self.product, 1)], user_id=self.sale_user.id)
+        so2 = self._order([(self.product, 3)], user_id=self.sale_user.id)
+        self._merge(so1 | so2, user=self.sale_user)
+        self.assertEqual(so2.state, "cancel")
+        self.assertEqual(so1.order_line.product_uom_qty, 4)
+
     def test_online_payment_started_blocked(self):
-        so1 = self._order([(self.product, 1)])
-        so2 = self._order([(self.product, 1)])
+        self._check_online_payment_blocked()
+
+    def test_online_payment_started_blocked_salesman(self):
+        self._check_online_payment_blocked(user=self.sale_user)
+
+    def _check_online_payment_blocked(self, user=None):
+        so1 = self._order([(self.product, 1)], user_id=(user or self.env.user).id)
+        so2 = self._order([(self.product, 1)], user_id=(user or self.env.user).id)
         provider = self.env["payment.provider"].create({"name": "Merge test", "code": "none"})
         method = self.env["payment.method"].create({"name": "Merge method", "code": "mergetest"})
         tx = self.env["payment.transaction"].create(
@@ -132,8 +147,9 @@ class TestSaleMerge(SaleCommon):
             }
         )
         so2.transaction_ids = [Command.set(tx.ids)]
-        with self.assertRaises(UserError):
-            self._merge(so1 | so2)
+        # AccessError is a UserError too: check the message, not only the class
+        with self.assertRaisesRegex(UserError, "online payment started"):
+            self._merge(so1 | so2, user=user)
         self.assertEqual(so1.state, "draft")
 
     def test_different_company_blocked(self):
