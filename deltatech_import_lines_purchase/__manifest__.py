@@ -5,7 +5,7 @@
 {
     "name": "Import Lines in Purchase Orders",
     "summary": "Load purchase order lines from an XLSX, XLS, CSV or TXT file, also by vendor product code",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Purchase",
