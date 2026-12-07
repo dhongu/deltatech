@@ -1,3 +1,10 @@
+## 19.0.1.2.6 (2026-12-07)
+
+- **Fix: no empty badge on non-storable products.** With *Show stock* ticked and *Show price*
+  unticked, products that do not track inventory showed an empty dark badge on their card;
+  the badge is now rendered only when it has a price or a quantity to show
+  ([#4364](https://github.com/dhongu/deltatech/issues/4364)).
+
 ## 19.0.1.2.5 (2026-11-28)
 
 - Romanian translation completed (the Quantity shown setting and the out-of-stock warning).
