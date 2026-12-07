@@ -42,6 +42,16 @@ patch(ProductCard.prototype, {
         const useFreeQty = this.pos?.config?.stock_badge_quantity === "available";
         return (useFreeQty ? product.free_qty : product.qty_available) || 0;
     },
+    get showPriceBadge() {
+        return Boolean(this.pos?.config?.display_price && this.formattedPrice);
+    },
+    get showStockBadge() {
+        return Boolean(this.pos?.config?.display_stock && this.props.product?.is_storable);
+    },
+    get showStockTag() {
+        // The container has a dark background: render it only when one of its children renders.
+        return Boolean(this.props.product) && (this.showPriceBadge || this.showStockBadge);
+    },
     get stockBadgeClass() {
         return this.stockQuantity <= 0 ? "product-qty-out-of-stock" : "";
     },
