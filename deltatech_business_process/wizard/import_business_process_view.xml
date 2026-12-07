@@ -130,7 +130,7 @@
         <field name="state">code</field>
         <field name="code">action = {
             "type": "ir.actions.act_window",
-            "name": "Import from library",
+            "name": env.ref("deltatech_business_process.action_open_process_library_from_project").name,
             "res_model": "business.process.library.import.options",
             "view_mode": "form",
             "target": "new",
@@ -146,7 +146,7 @@
         <field name="state">code</field>
         <field name="code">action = {
             "type": "ir.actions.act_window",
-            "name": "Import from library",
+            "name": env.ref("deltatech_business_process.action_open_process_library_from_process").name,
             "res_model": "business.process.library.import.options",
             "view_mode": "form",
             "target": "new",
