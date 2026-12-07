@@ -49,6 +49,16 @@ msgid "Journal Entry"
 msgstr "Notă contabilă"
 
 #. module: deltatech_logistic_docs
+#. odoo-python
+#: code:addons/deltatech_logistic_docs/models/ir_actions_report.py:0
+msgid ""
+"No original purchase document could be found for any of the selected "
+"purchase documents."
+msgstr ""
+"Nu s-a găsit niciun document original de achiziție pentru documentele de "
+"achiziție selectate."
+
+#. module: deltatech_logistic_docs
 #: model:ir.model.fields,field_description:deltatech_logistic_docs.field_account_bank_statement_line__doc_count
 #: model:ir.model.fields,field_description:deltatech_logistic_docs.field_account_move__doc_count
 #: model:ir.model.fields,field_description:deltatech_logistic_docs.field_account_payment__doc_count
@@ -72,6 +82,16 @@ msgstr "Acțiune raport"
 #: model:ir.model,name:deltatech_logistic_docs.model_sale_order
 msgid "Sales Order"
 msgstr "Comandă de vânzare"
+
+#. module: deltatech_logistic_docs
+#. odoo-python
+#: code:addons/deltatech_logistic_docs/models/ir_actions_report.py:0
+msgid ""
+"There was an error when trying to add the banner to the original PDF.\n"
+"Please make sure the source file is valid."
+msgstr ""
+"A apărut o eroare la adăugarea bannerului pe PDF-ul original.\n"
+"Verificați dacă fișierul sursă este valid."
 
 #. module: deltatech_logistic_docs
 #: model:ir.model,name:deltatech_logistic_docs.model_stock_picking

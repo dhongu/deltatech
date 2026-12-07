@@ -8,10 +8,13 @@
             <xpath expr="field[@name='type']" position="after">
                 <field name="datas" />
             </xpath>
-            <xpath expr="//templates//field[@name='create_date']" position="after">
+            <xpath expr="//templates//field[@name='create_uid']" position="attributes">
+                <attribute name="class" />
+            </xpath>
+            <xpath expr="//templates//field[@name='create_uid']" position="before">
                 <button
                     name="button_download"
-                    class="btn btn-primary fa fa-cloud-download"
+                    class="btn btn-sm btn-primary fa fa-cloud-download ms-auto me-2"
                     type="object"
                     title="Download"
                 />
