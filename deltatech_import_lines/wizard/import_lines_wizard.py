@@ -199,7 +199,9 @@ class ImportLinesWizard(models.TransientModel):
             raise
         except Exception as error:
             raise UserError(self.env._("The file cannot be read: %s", error)) from error
-        reader.unlink()
+        finally:
+            # sudo: base_import.import gives no unlink right to any group; the record only parses this file
+            reader.sudo().unlink()
         return [[str(value).strip() if value is not None else "" for value in row] for row in rows]
 
     def _split_header(self, rows):
