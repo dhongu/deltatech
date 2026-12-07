@@ -3,6 +3,7 @@
 
 import base64
 import io
+from unittest.mock import patch
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
@@ -138,6 +139,19 @@ class TestOriginalVendorBillFallback(AccountTestInvoicingCommon):
 
         self._attach(self.purchase, "supplier_invoice.pdf")
         self.assertIn(action.id, action.get_valid_action_reports("account.move", self.bill.ids))
+
+    def test_print_menu_large_selection_is_not_checked(self):
+        """Above the limit, the action is offered without looking for a document on each bill."""
+        action = self.env.ref("account.action_account_original_vendor_bill")
+        Report = type(self.env["ir.actions.report"])
+        with (
+            patch("odoo.addons.deltatech_logistic_docs.models.ir_actions_report.MENU_CHECK_LIMIT", 0),
+            patch.object(Report, "_get_fallback_original_document") as fallback,
+        ):
+            valid_ids = action.get_valid_action_reports("account.move", self.bill.ids)
+
+        self.assertIn(action.id, valid_ids)
+        fallback.assert_not_called()
 
     def test_order_mailed_to_vendor_is_skipped(self):
         """The purchase order PDF the company e-mailed to the vendor is not its original bill."""

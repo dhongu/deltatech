@@ -25,7 +25,8 @@ bill's own files, then those of its purchase orders, then those of its receipts,
 newest first. XML and other files that cannot be printed are skipped, as are files the
 company's own users sent by message (such as the purchase order mailed to the vendor). The
 report is offered in the Print menu when the bill has a main attachment or when such a
-document is found along the flow.
+document is found along the flow; on a selection of more than 20 bills it is offered
+without this check, to keep the menu fast.
 
 **New files on the right document**: an attachment created from the view opened by
 the button is linked by default to the document the button was clicked on.

@@ -16,6 +16,10 @@ ORIGINAL_VENDOR_BILL = "account.report_original_vendor_bill"
 # Sale orders are left out on purpose: they never hold a vendor's document.
 FALLBACK_SOURCE_MODELS = ("account.move", "purchase.order", "stock.picking")
 
+# Above this many selected bills, the Print menu offers Original Bills without looking
+# for a fallback document on each of them, to keep opening the menu fast.
+MENU_CHECK_LIMIT = 20
+
 
 class IrActionsReport(models.Model):
     _inherit = "ir.actions.report"
@@ -82,7 +86,9 @@ class IrActionsReport(models.Model):
                 .browse(record_ids)
                 .filtered(lambda m: m.move_type in ("in_invoice", "in_refund", "in_receipt"))
             )
-            if any(self._get_fallback_original_document(bill) for bill in bills):
+            # Checking a bill costs a few searches, so on a large selection the action is shown
+            # without checking each one: printing still tells the user when nothing is found.
+            if len(bills) > MENU_CHECK_LIMIT or any(self._get_fallback_original_document(bill) for bill in bills):
                 valid_ids += hidden.ids
         return valid_ids
 

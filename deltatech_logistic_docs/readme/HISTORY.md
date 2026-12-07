@@ -7,6 +7,8 @@
   purchase order mailed to the vendor) are never taken, and a main attachment that cannot
   be printed falls back to the flow. Print → Original Bills is offered on such bills too.
 - Receipts of purchase orders now see the main attachment of the order's bills.
+- On a selection of more than 20 bills, Print → Original Bills is offered without
+  looking for a document on each bill, to keep the menu fast.
 - The Download button on the attachment card no longer covers the date.
 - Consultant sheet (readme/FISA_CONSULTANT.md), USAGE.md and screenshots.
 

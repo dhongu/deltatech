@@ -139,6 +139,7 @@ dacă vreți să tipăriți un anumit fișier.
 - [ ] Pe o factură fără atașament principal, cu PDF pe comandă, **Tipăriți → Facturi Originale** apare și tipărește PDF-ul de pe comandă.
 - [ ] Cu PDF doar pe recepție, se tipărește documentul recepției.
 - [ ] Cu un PDF pe factură și altul pe comandă, se tipărește cel de pe factură.
+- [ ] Pe recepție, **Documente** include PDF-ul setat ca atașament principal pe factura comenzii de achiziție.
 - [ ] Cu numai XML pe factură și fără alte documente, **Facturi Originale** nu apare în meniu.
 - [ ] După **Trimiteți CA**, PDF-ul comenzii trimis furnizorului nu se tipărește ca factură originală; se tipărește PDF-ul furnizorului.
 - [ ] La tipărirea a două facturi, una cu atașament principal și una fără atașament principal, dar cu PDF pe comandă, PDF-ul le conține pe amândouă.
@@ -182,6 +183,8 @@ odoo-bin -c odoo.conf -d <db> -i deltatech_logistic_docs,deltatech_doc_screensho
 - Documentele comenzilor de vânzare nu sunt luate niciodată ca factură originală de furnizor.
 - Ordinea de preferință (factură, comandă, recepție) se aplică doar când factura nu are atașament
   principal tipăribil; un atașament principal PDF sau imagine are mereu prioritate.
+- La o selecție de peste 20 de facturi, **Facturi Originale** apare în meniu fără verificarea fiecărei
+  facturi, ca meniul să se deschidă repede; dacă la tipărire nu se găsește niciun document, apare mesajul de eroare din secțiunea 9.
 - Descărcarea unui fișier `.zplpdf` din butonul **Descarcă** îi schimbă definitiv tipul în date brute.
 
 ---
