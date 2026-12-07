@@ -177,7 +177,7 @@ Limitări:
 |---|---|---|
 | SMS în eroare **Credit insuficient** | Contul IAP de SMS nu are credit | Cumpărați credit, apoi **Reîncearcă** din lista SMS |
 | SMS în eroare **Format greșit de număr** | Telefonul clientului e incomplet sau fără țară | Corectați telefonul / țara pe contact și reîncercați |
-| Clientul nu primește SMS, fără nicio eroare | Clientul nu are **Telefon**, sau opțiunea e debifată | Completați telefonul; verificați Pasul 1 |
+| Clientul nu primește SMS, fără nicio eroare | Clientul nu are **Telefon**, opțiunea e debifată, șablonul SMS al opțiunii lipsește în Setări, sau comanda a primit deja acest SMS (de exemplu, reconfirmată după anulare) | Completați telefonul; verificați opțiunea și șablonul la Pasul 1. SMS-ul nu se trimite a doua oară pentru aceeași comandă |
 | SMS-ul conține text de cod (ex. `${object.name}`) | Textul șablonului folosește sintaxa veche `${...}`, pe care Odoo 19 nu o mai interpretează | Rescrieți textul cu acolade duble `{{ ... }}` (Pasul 2), pentru fiecare limbă |
 | Clientul primește două SMS-uri | Confirmare online, cu e-mail de confirmare: pleacă și SMS-ul de plasare | Debifați una dintre opțiuni dacă nu doriți ambele |
 | Secțiunea Vânzări lipsește din Setări | Aplicația Vânzări (`sale_management`) nu e instalată | Instalați aplicația Vânzări |
