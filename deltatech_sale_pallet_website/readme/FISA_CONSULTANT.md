@@ -95,11 +95,11 @@ produsului).
 
 1. **Găsiți pe ecran** rândul din partea de jos a detaliilor produsului, după termenii și condițiile
    de livrare.
-2. **Verificați** textul *La achiziția de 100.0 unități, prețul este 295,00 lei*: cantitatea de pe
+2. **Verificați** textul *La achiziția de 100 unități, prețul este 295,00 lei*: cantitatea de pe
    palet și **Preț palet** de pe produs. Rândul apare doar la produsele cu **Cantitate minimă palet**
    completată.
 
-![Pagina produsului Cărămidă plină 240×115×63 din magazin: prețul unitar 2,50 lei, butonul Adaugă în coș și, mai jos, după termenii de livrare, rândul La achiziția de 100.0 unități, prețul este 295,00 lei (1)](../static/description/02_magazin_pret_palet.png)
+![Pagina produsului Cărămidă plină 240×115×63 din magazin: prețul unitar 2,50 lei, butonul Adaugă în coș și, mai jos, după termenii de livrare, rândul La achiziția de 100 unități, prețul este 295,00 lei (1)](../static/description/02_magazin_pret_palet.png)
 
 ### Pasul 3 — Paleții se adaugă automat în coș
 
