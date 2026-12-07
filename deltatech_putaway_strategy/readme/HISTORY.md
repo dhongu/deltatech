@@ -1,3 +1,9 @@
+## 19.0.1.1.6 (2026-12-07)
+
+- Consultant sheet with screenshots and a demo GIF; usage in English for Odoo Apps. The
+  description names the menu *Operations Types* and says that the unit conversion is made
+  for the split of a line. No code changes.
+
 ## 19.0.1.1.5 (2026-12-07)
 
 - Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code changes.
