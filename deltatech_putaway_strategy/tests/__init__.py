@@ -6,5 +6,6 @@ from . import (
     test_prefer_existing_stock,
     test_putaway,
     test_putaway_strategy,
+    test_screenshots,
     test_validation,
 )

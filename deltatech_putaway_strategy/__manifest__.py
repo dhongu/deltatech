@@ -1,6 +1,6 @@
 {
     "name": "Putaway Strategy",
-    "version": "20.0.1.1.4",
+    "version": "20.0.1.1.5",
     "summary": "Location capacities and enhanced putaway strategy for Inventory",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
@@ -13,5 +13,6 @@
     ],
     "development_status": "Production/Stable",
     "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
     "images": ["static/description/main_screenshot.png"],
 }
