@@ -95,6 +95,89 @@ class TestOriginalVendorBillFallback(AccountTestInvoicingCommon):
 
         self.assertEqual(streams[self.bill.id]["attachment"], bill_doc)
 
+    def test_fallback_to_receipt_document(self):
+        """With nothing on the bill or the order, the receipt's PDF is printed (last source)."""
+        self.purchase.button_confirm()
+        receipt = self.purchase.picking_ids
+        self.assertTrue(receipt)
+        receipt_doc = self._attach(receipt, "delivery_note.pdf")
+
+        streams = self._streams(self.bill)
+
+        self.assertEqual(streams[self.bill.id]["attachment"], receipt_doc)
+
+    def test_order_document_comes_before_receipt(self):
+        """The purchase order's document wins over the receipt's one."""
+        self.purchase.button_confirm()
+        self._attach(self.purchase.picking_ids, "delivery_note.pdf")
+        po_doc = self._attach(self.purchase, "po_document.pdf")
+
+        streams = self._streams(self.bill)
+
+        self.assertEqual(streams[self.bill.id]["attachment"], po_doc)
+
+    def test_image_document_is_printed(self):
+        """An image on the purchase order is taken and converted to PDF."""
+        png = base64.b64encode(
+            base64.b64decode(
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+            )
+        )
+        image_doc = self._attach(self.purchase, "invoice_photo.png", mimetype="image/png", datas=png)
+
+        streams = self._streams(self.bill)
+
+        self.assertEqual(streams[self.bill.id]["attachment"], image_doc)
+        self.assertTrue(streams[self.bill.id]["stream"].getvalue().startswith(b"%PDF"))
+
+    def test_print_menu_shows_action_with_fallback(self):
+        """Print → Original Bills is offered on a bill without main attachment only when a document is found."""
+        action = self.env.ref("account.action_account_original_vendor_bill")
+
+        self.assertNotIn(action.id, action.get_valid_action_reports("account.move", self.bill.ids))
+
+        self._attach(self.purchase, "supplier_invoice.pdf")
+        self.assertIn(action.id, action.get_valid_action_reports("account.move", self.bill.ids))
+
+    def test_order_mailed_to_vendor_is_skipped(self):
+        """The purchase order PDF the company e-mailed to the vendor is not its original bill."""
+        vendor_doc = self._attach(self.purchase, "vendor_invoice.pdf")
+        sent_order = self._attach(self.purchase, "Purchase Order - P00001.pdf")
+        self.purchase.message_post(
+            body="Purchase order",
+            attachment_ids=sent_order.ids,
+            message_type="comment",
+            subtype_xmlid="mail.mt_comment",
+        )
+
+        streams = self._streams(self.bill)
+
+        self.assertEqual(streams[self.bill.id]["attachment"], vendor_doc)
+
+    def test_vendor_note_attachment_is_kept(self):
+        """A PDF logged as an internal note (e.g. the vendor's file forwarded by a colleague) is still taken."""
+        vendor_doc = self._attach(self.purchase, "vendor_invoice.pdf")
+        self.purchase.message_post(body="Vendor invoice", attachment_ids=vendor_doc.ids, subtype_xmlid="mail.mt_note")
+
+        streams = self._streams(self.bill)
+
+        self.assertEqual(streams[self.bill.id]["attachment"], vendor_doc)
+
+    def test_unprintable_main_attachment_uses_fallback(self):
+        """A main attachment that cannot be printed (e.g. a spreadsheet) does not block the fallback."""
+        sheet = self._attach(
+            self.bill,
+            "details.xlsx",
+            mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            datas=base64.b64encode(b"x"),
+        )
+        self.bill.message_main_attachment_id = sheet
+        po_doc = self._attach(self.purchase, "supplier_invoice.pdf")
+
+        streams = self._streams(self.bill)
+
+        self.assertEqual(streams[self.bill.id]["attachment"], po_doc)
+
     def test_main_attachment_is_kept(self):
         """The main attachment set by the user is still the one printed."""
         main_doc = self._attach(self.bill, "main.pdf")

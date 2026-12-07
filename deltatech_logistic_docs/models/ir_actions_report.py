@@ -30,7 +30,9 @@ class IrActionsReport(models.Model):
         invoices = self.env["account.move"].browse(res_ids)
         collected_streams = OrderedDict()
         for invoice in invoices:
-            attachment = invoice.message_main_attachment_id or self._get_fallback_original_document(invoice)
+            attachment = invoice.message_main_attachment_id
+            if not self._is_printable_attachment(attachment):
+                attachment = self._get_fallback_original_document(invoice)
             attachment = self._prepare_local_attachments(attachment.sudo())
             if not attachment:
                 continue
@@ -67,12 +69,36 @@ class IrActionsReport(models.Model):
             )
         return collected_streams
 
-    def _get_fallback_original_document(self, invoice):
-        """Original document for a bill that has no main attachment.
+    def get_valid_action_reports(self, model, record_ids):
+        # The native action is shown only on bills with a main attachment (its domain);
+        # show it also when the fallback finds a printable document, or the user cannot reach it.
+        valid_ids = super().get_valid_action_reports(model, record_ids)
+        if model != "account.move":
+            return valid_ids
+        hidden = self.filtered(lambda r: r.report_name == ORIGINAL_VENDOR_BILL and r.id not in valid_ids)
+        if hidden:
+            bills = (
+                self.env["account.move"]
+                .browse(record_ids)
+                .filtered(lambda m: m.move_type in ("in_invoice", "in_refund", "in_receipt"))
+            )
+            if any(self._get_fallback_original_document(bill) for bill in bills):
+                valid_ids += hidden.ids
+        return valid_ids
 
-        Only PDF files and images are taken, the formats the report can print. The
-        bill's own attachments come first, then those of its purchase orders, then
-        those of the receipts; within the same source, the newest one wins.
+    @staticmethod
+    def _is_printable_attachment(attachment):
+        mimetype = attachment.mimetype or ""
+        return bool(attachment) and (mimetype.startswith("application/pdf") or mimetype.startswith("image/"))
+
+    def _get_fallback_original_document(self, invoice):
+        """Original document for a bill without a printable main attachment.
+
+        Only PDF files and images are taken, the formats the report can print. Files
+        sent by the company's own users (e.g. the purchase order mailed to the vendor)
+        are not documents of the vendor and are skipped. The bill's own attachments
+        come first, then those of its purchase orders, then those of the receipts;
+        within the same source, the newest one wins.
         """
         Attachment = self.env["ir.attachment"]
         if not invoice.is_invoice():
@@ -85,6 +111,21 @@ class IrActionsReport(models.Model):
             ]
         )
         candidates = Attachment.search(domain, order="create_date desc, id desc")
+        if candidates:
+            sent = (
+                self.env["mail.message"]
+                .sudo()
+                .with_context(active_test=False)
+                .search(
+                    [
+                        ("attachment_ids", "in", candidates.ids),
+                        ("message_type", "=", "comment"),
+                        ("subtype_id", "=", self.env.ref("mail.mt_comment").id),
+                        ("author_id.user_ids.share", "=", False),
+                    ]
+                )
+            )
+            candidates -= sent.attachment_ids
         for model in FALLBACK_SOURCE_MODELS:
             found = candidates.filtered(lambda a, m=model: a.res_model == m)
             if model == "account.move":
