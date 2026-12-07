@@ -1,3 +1,9 @@
+## 19.0.1.0.5 (2026-12-07)
+
+- The order SMS are queued in the order transaction and sent by the SMS queue after the commit, no longer sent directly: a rolled-back confirmation sends no SMS and a retried one does not send it twice.
+- Each SMS (order received, order confirmed) is queued at most once per order; a duplicated order gets its own.
+- No SMS is queued when the template is not set.
+
 ## 19.0.1.0.4 (2026-12-06)
 
 - Description corrected after the code where it differed.

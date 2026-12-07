@@ -18,7 +18,7 @@ trimite automat un SMS clientului comenzii de vânzare, prin serviciul SMS confi
 - la **confirmarea comenzii** (butonul **Confirmă** din backend, semnătura sau plata online) — SMS-ul de confirmare;
 - la trimiterea **e-mailului de confirmare a comenzii** — SMS-ul de „plasare". În Odoo 19 acest e-mail pleacă la
   confirmarea online a comenzii (semnătura sau plata în portal / magazin), deci în acest caz clientul primește
-  **două SMS-uri**: întâi cel de plasare, apoi cel de confirmare.
+  **două SMS-uri**: cel de plasare și cel de confirmare.
 
 Textele vin din două șabloane SMS editabile, alese per companie în setările Vânzări.
 
@@ -99,8 +99,12 @@ spații și conține „n°", caracter care face mesajul Unicode, deci mai scump
 
 Deschideți **Vânzări → Comenzi → Oferte**, alegeți oferta și verificați că **Client**ul are telefon pe contact. Apăsați
 **Confirmă**. Nu există nicio acțiune suplimentară pentru SMS: dacă opțiunea de confirmare e bifată și clientul are
-telefon, SMS-ul pleacă imediat, odată cu confirmarea. Un client fără telefon nu primește SMS, fără niciun mesaj de
-avertizare.
+telefon, SMS-ul intră în coada SMS odată cu confirmarea și pleacă în câteva secunde, după ce confirmarea a fost
+salvată. Un client fără telefon nu primește SMS, fără niciun mesaj de avertizare.
+
+Fiecare comandă primește SMS-ul de confirmare o singură dată: dacă o comandă confirmată este anulată, trecută înapoi în
+ofertă și confirmată din nou, nu mai pleacă un al doilea SMS. O copie a comenzii (**Acțiune → Duplicare**) este o
+comandă nouă și primește la confirmare SMS-ul ei. Aceeași regulă se aplică și SMS-ului de plasare.
 
 ![Oferta în stadiul Ofertă: butonul Confirmă evidențiat cu 1 și câmpul Client, Ioana Marinescu din România, evidențiat cu 2](../static/description/03_oferta_de_confirmat.png)
 
@@ -115,16 +119,19 @@ comenzii, în limba clientului.
 ### Pasul 5 — Confirmarea online: e-mail și două SMS-uri
 
 Când clientul confirmă singur oferta, prin semnătura sau plata online din portal / magazin, Odoo trimite și e-mailul de
-confirmare a comenzii. În acest caz pleacă, în ordine: SMS-ul de **plasare**, e-mailul de confirmare și SMS-ul de
-**confirmare** (dacă e-mailurile comenzilor sunt trimise asincron, e-mailul apare în chatter mai târziu; SMS-urile
-pleacă imediat). Același lucru se întâmplă la orice confirmare care trimite e-mailul de confirmare. Dacă nu doriți
-două SMS-uri pentru aceeași comandă, debifați una dintre opțiuni la Pasul 1.
+confirmare a comenzii. În acest caz, în chatter apar, în ordine: SMS-ul de **plasare**, e-mailul de confirmare și
+SMS-ul de **confirmare** (dacă e-mailurile comenzilor sunt trimise asincron, e-mailul apare în chatter mai târziu).
+Ambele SMS-uri intră în coada SMS și pleacă împreună, în câteva secunde după salvarea confirmării; ordinea în care
+ajung pe telefonul clientului nu este garantată, ordinea sigură este cea din chatter. Același lucru se întâmplă la
+orice confirmare care trimite e-mailul de confirmare. Dacă nu doriți două SMS-uri pentru aceeași comandă, debifați
+una dintre opțiuni la Pasul 1.
 
 ![Comanda confirmată online pentru Elena Radu: în chatter, de jos în sus, SMS-ul Am primit comanda dvs., e-mailul de confirmare cu comanda atașată și SMS-ul Comanda dvs. a fost confirmata; cele două SMS-uri sunt evidențiate](../static/description/05_comanda_online_doua_sms.png)
 
 ### Pasul 6 — SMS-urile netrimise
 
-SMS-urile trimise cu succes nu rămân în lista tehnică de SMS (se curăță automat). Cele cu probleme se văd în modul
+SMS-urile trimise cu succes nu rămân în lista tehnică de SMS (se curăță automat). Cât timp așteaptă în coadă, câteva
+secunde după confirmare, un SMS apare în listă cu starea **În coadă**. Cele cu probleme se văd în modul
 dezvoltator, la **Setări → Tehnic → Telefon / SMS → SMS**: coloanele **Număr**, **Client**, **Tip de eroare** și
 **Stare SMS**. Verificați: numărul e în format internațional corect și tipul erorii (ex. **Credit insuficient** — lipsă
 credit IAP; **Format greșit de număr** — telefon invalid). După remediere, folosiți **Reîncearcă**: SMS-ul intră din nou
@@ -152,7 +159,10 @@ reîncercarea SMS-urilor în eroare.
 
 Limitări:
 - se folosește doar **Telefon** de pe clientul comenzii (nu adresa de livrare sau persoana de contact);
-- SMS-ul pleacă imediat, în aceeași operație cu confirmarea; nu există coadă sau trimitere programată;
+- SMS-ul intră în coada SMS a Odoo în aceeași operație cu confirmarea și pleacă după ce aceasta e salvată; dacă
+  confirmarea eșuează, nu pleacă niciun SMS;
+- fiecare SMS (plasare, confirmare) se trimite o singură dată pe comandă: o comandă anulată, trecută în ofertă și
+  confirmată din nou nu mai primește încă un SMS de confirmare; o comandă duplicată primește SMS-ul ei;
 - opțiunile sunt per companie; într-o bază multi-companie se configurează pe fiecare companie.
 
 ## 8. Verificări pentru consultant
@@ -162,6 +172,9 @@ Limitări:
 - [ ] Textul șabloanelor e adaptat la limba clienților și se previzualizează corect (butonul **Previzualizare**).
 - [ ] Confirmarea unei oferte pentru un client cu telefon pune în chatter un mesaj SMS cu textul de confirmare.
 - [ ] Un client fără telefon: comanda se confirmă, fără SMS.
+- [ ] O comandă confirmată, anulată, trecută în ofertă și confirmată din nou are în chatter un singur SMS de confirmare;
+      o copie a ei (**Acțiune → Duplicare**) primește la confirmare SMS-ul ei.
+- [ ] Cu șablonul opțiunii șters (opțiunea rămasă bifată), confirmarea nu pune niciun SMS în chatter, nici unul gol.
 - [ ] Confirmarea online (semnătură / plată) produce SMS-ul de plasare, e-mailul de confirmare și SMS-ul de confirmare.
 - [ ] Fără credit IAP, SMS-ul apare în **Setări → Tehnic → Telefon / SMS → SMS** cu **Credit insuficient**, iar comanda
       rămâne confirmată.
@@ -173,7 +186,7 @@ Limitări:
 |---|---|---|
 | SMS în eroare **Credit insuficient** | Contul IAP de SMS nu are credit | Cumpărați credit, apoi **Reîncearcă** din lista SMS |
 | SMS în eroare **Format greșit de număr** | Telefonul clientului e incomplet sau fără țară | Corectați telefonul / țara pe contact și reîncercați |
-| Clientul nu primește SMS, fără nicio eroare | Clientul nu are **Telefon**, sau opțiunea e debifată | Completați telefonul; verificați Pasul 1 |
+| Clientul nu primește SMS, fără nicio eroare | Clientul nu are **Telefon**, opțiunea e debifată, șablonul SMS al opțiunii lipsește în Setări, sau comanda a primit deja acest SMS (de exemplu, reconfirmată după anulare) | Completați telefonul; verificați opțiunea și șablonul la Pasul 1. SMS-ul nu se trimite a doua oară pentru aceeași comandă |
 | SMS-ul conține text de cod (ex. `${object.name}`) | Textul șablonului folosește sintaxa veche `${...}`, pe care Odoo 19 nu o mai interpretează | Rescrieți textul cu acolade duble `{{ ... }}` (Pasul 2), pentru fiecare limbă |
 | Clientul primește două SMS-uri | Confirmare online, cu e-mail de confirmare: pleacă și SMS-ul de plasare | Debifați una dintre opțiuni dacă nu doriți ambele |
 | Secțiunea Vânzări lipsește din Setări | Aplicația Vânzări (`sale_management`) nu e instalată | Instalați aplicația Vânzări |
