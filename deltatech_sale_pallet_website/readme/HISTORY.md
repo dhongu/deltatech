@@ -1,3 +1,8 @@
+## 19.0.1.0.5 (2026-12-07)
+
+- The pallet quantity on the product page is formatted like the other numbers
+  of the shop (*When buying 100 units*), instead of the raw float (*100.0*).
+
 ## 19.0.1.0.4 (2026-11-03)
 
 - Description and banner rewritten from the code: the shop follows the
