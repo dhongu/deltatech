@@ -1,8 +1,8 @@
 {
     "name": "Putaway Strategy",
-    "version": "19.0.1.1.4",
+    "version": "19.0.1.1.5",
     "summary": "Location capacities and enhanced putaway strategy for Inventory",
-    "author": "Deltatech, Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "LGPL-3",
     "category": "Inventory/Storage",
