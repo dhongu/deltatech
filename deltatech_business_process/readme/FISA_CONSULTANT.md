@@ -186,6 +186,8 @@ creează un test de acceptanță.
 Butoanele de stare cer grupul **Responsabil proces** (sau **Admin procese**). Utilizatorul final nu
 le vede.
 
+![Procesul în Proiectare, cu butonul de stare Pornire test](screenshots/17_proces_proiectare.png)
+
 ### Pasul 4 — Pornirea testelor
 
 Din lista proceselor, **Acțiuni** (⚙) oferă:
@@ -267,6 +269,8 @@ numește în mesaj. Problemele deschise nu sunt verificate: urmăriți-le în te
 
 Când procesul e **Gata**, **Trecere producție** îl trece în *Producție*. **Resetează la ciornă**
 (din orice stare, în afară de *Ciornă*) și **Abandonează** sunt disponibile pentru corecturi.
+
+![Procesul Gata, cu butonul Trecere producție](screenshots/18_proces_gata_productie.png)
 
 ### Pasul 8 — Rapoarte
 
@@ -384,6 +388,8 @@ compania **Demo Consultanță SRL**, cu datele demo din secțiunea 4.
 | 14 | `14_export_json.png` | Asistentul **Export proces afaceri** |
 | 15 | `15_biblioteca_procese.png` | Biblioteca de procese RO, grupată pe arie |
 | 16 | `16_setari_biblioteca.png` | Setările bibliotecii de procese |
+| 17 | `17_proces_proiectare.png` | Procesul AC01 în *Proiectare*, cu butonul de stare **Pornire test** |
+| 18 | `18_proces_gata_productie.png` | Procesul CT01 *Gata*, cu butonul **Trecere producție** |
 
 Regenerare (captura 15 cere și `l10n_ro_process_library`; fără el se sare doar ea):
 
