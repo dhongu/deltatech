@@ -1,3 +1,11 @@
+## 19.0.1.0.6 (2026-12-07)
+
+- The pallet price on the product page is computed like the unit price shown
+  above it: website pricelist (including quantity rules), fiscal position,
+  tax included or excluded according to the website setting, website currency.
+  It used to show the raw sales price, without taxes or pricelist (#4524).
+  The *Pallet Price* field on the product form does not change.
+
 ## 19.0.1.0.5 (2026-12-07)
 
 - The pallet quantity on the product page is formatted like the other numbers

@@ -17,7 +17,8 @@ de vânzare din backend; `deltatech_sale_pallet_website` aduce aceeași regulă 
 online**:
 
 - pe pagina produsului apare prețul la cumpărarea unui palet întreg (cantitatea de pe un palet la
-  prețul de vânzare, plus prețul paletului);
+  prețul din magazin, plus prețul paletului), pe aceeași bază ca prețul unitar afișat: lista de
+  prețuri a site-ului, cu sau fără TVA după setarea site-ului;
 - în coș, la fiecare adăugare sau modificare de cantitate, se adaugă sau se actualizează automat
   linia de palet, cu numărul de **paleți plini** necesari;
 - prețul livrării și numărul de articole din coș se calculează după actualizarea paleților, deci
@@ -96,8 +97,14 @@ produsului).
 1. **Găsiți pe ecran** rândul din partea de jos a detaliilor produsului, după termenii și condițiile
    de livrare.
 2. **Verificați** textul *La achiziția de 100 unități, prețul este 295,00 lei*: cantitatea de pe
-   palet și **Preț palet** de pe produs. Rândul apare doar la produsele cu **Cantitate minimă palet**
+   palet și prețul ei în magazin. Rândul apare doar la produsele cu **Cantitate minimă palet**
    completată.
+
+Prețul de pe rând se calculează ca prețul unitar afișat deasupra lui, nu din **Preț palet** de pe
+produs: se aplică lista de prețuri a site-ului (inclusiv regulile pe cantitate, la cantitatea de pe
+palet), poziția fiscală, afișarea cu sau fără TVA și moneda site-ului, atât la produs, cât și la
+palet. În exemplul fără taxe și fără reduceri cele două sume coincid (295,00 lei); cu TVA 21% inclus
+în afișare, rândul ar arăta 356,95 lei (295,00 × 1,21).
 
 ![Pagina produsului Cărămidă plină 240×115×63 din magazin: prețul unitar 2,50 lei, butonul Adaugă în coș și, mai jos, după termenii de livrare, rândul La achiziția de 100 unități, prețul este 295,00 lei (1)](../static/description/02_magazin_pret_palet.png)
 
@@ -147,8 +154,10 @@ returnați.
 - [ ] Ștergerea produsului din coș elimină și linia lui de palet.
 - [ ] Cu o metodă de livrare calculată după greutate sau preț, prețul livrării include paleții.
 - [ ] Un produs fără **Produs palet** sau fără **Cantitate minimă palet** se vinde fără paleți.
-- [ ] Pe un site cu prețurile afișate cu TVA, rândul cu prețul pe palet rămâne fără TVA: verificați
-      dacă e acceptabil pentru client.
+- [ ] Pe un site cu prețurile afișate cu TVA, rândul cu prețul pe palet include TVA-ul produsului și
+      al paletului (ex. 295,00 × 1,21 = 356,95 lei).
+- [ ] Cu o listă de prețuri cu reducere pe produs, rândul cu prețul pe palet folosește prețul redus,
+      ca prețul unitar afișat și ca linia din coș.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -158,7 +167,8 @@ Modulul nu afișează mesaje proprii.
 |---|---|---|
 | Rândul cu prețul pe palet nu apare pe pagina produsului | **Cantitate minimă palet** este 0, sau vizualizarea **Show Pallet Price** a fost dezactivată | Completați cantitatea; reactivați vizualizarea (modul dezvoltator, *Setări → Tehnic → Interfață utilizator → Vizualizări*) |
 | Rândul apare, dar în coș nu se adaugă paleți | **Produs palet** necompletat, sau cantitatea din coș este sub un palet întreg | Completați produsul palet; paleții se adaugă doar de la un palet plin |
-| Prețul pe palet diferă de prețul din coș sau de prețul unitar afișat | **Preț palet** folosește prețul de vânzare din produs, fără TVA, nu prețul din lista de prețuri a site-ului și nici prețul cu TVA, chiar dacă site-ul afișează prețurile cu TVA inclus | Explicați clientului; verificați listele de prețuri cu reduceri și modul de afișare a prețurilor |
+| Prețul pe palet din magazin diferă de **Preț palet** din formularul produsului | **Preț palet** din backend este prețul de vânzare brut, fără listă de prețuri și fără TVA; pe site se aplică lista de prețuri și afișarea cu TVA | Comportament normal; în magazin contează prețul de pe pagina produsului |
+| La un produs cu variante, rândul nu se schimbă la alegerea altei variante | Rândul se calculează la încărcarea paginii, pentru varianta afișată inițial | Reîncărcați pagina după alegerea variantei, sau folosiți prețuri egale pe variante |
 | Clientul șterge linia de palet, dar ea revine | Paleții se recalculează la fiecare actualizare a coșului | Comportament normal: paleții sunt obligatorii pentru cantitatea comandată |
 
 ## 10. Capturi de ecran
