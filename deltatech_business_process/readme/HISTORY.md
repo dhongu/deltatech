@@ -1,3 +1,7 @@
+## 19.0.1.9.20 (2026-12-07)
+
+- The title of the "Import from library" dialog is shown in the user's language.
+
 ## 19.0.1.9.19 (2026-10-22)
 
 - Listed on Odoo Apps as *Business Process Management* (was *Business process*). The technical name `deltatech_business_process` does not change.
