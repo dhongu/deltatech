@@ -19,9 +19,9 @@ Modulul pune butonul **Import linii** pe cererea de ofertă. Pe lângă referin�
 numele produsului, produsul se poate căuta după **Cod produs furnizor**: codul trecut în lista de prețuri a
 furnizorului de pe comandă. Achizitorul vede în previzualizare ce coduri nu au fost găsite și abia apoi
 importă. Prețul vine din lista de prețuri a furnizorului, ca la o linie adăugată de mână, dacă rândul nu are
-preț în fișier; o coloană de reducere completează doar reducerea. **Reducerea (%)** trecută pe rândul furnizorului
-nu se preia pe liniile importate (spre deosebire de o linie adăugată de mână): dacă furnizorul are reducere
-negociată, puneți-o în fișier, pe o coloană mapată pe **Discount (%)**. Maparea coloanelor se poate salva pe furnizor.
+preț în fișier. Și **Reducerea (%)** trecută pe rândul furnizorului se preia pe liniile importate, ca la o linie
+adăugată de mână, dacă rândul nu are reducere în fișier, pe o coloană mapată pe **Discount (%)**. Maparea
+coloanelor se poate salva pe furnizor.
 
 Modulul este puntea dintre asistentul generic `deltatech_import_lines` și aplicația **Achiziții**; se
 instalează automat când ambele sunt instalate.
@@ -143,8 +143,8 @@ Titlul **Cod articol** nu e recunoscut singur, așa că achizitorul alege **Prod
 ### Pasul 6 — Liniile importate în cererea de ofertă
 
 Cererea de ofertă are liniile valide: dulapul cu prețul din lista furnizorului (820,00), placa PAL cu prețul din
-fișier (92,50), taxele de achiziție ale produselor. O reducere trecută pe rândul furnizorului nu s-ar fi preluat
-(vezi secțiunea 1). Sub produs, descrierea liniei arată codul și denumirea
+fișier (92,50), taxele de achiziție ale produselor. O reducere trecută pe rândul furnizorului s-ar fi preluat și
+ea, fiindcă fișierul nu are coloană de reducere (vezi secțiunea 1). Sub produs, descrierea liniei arată codul și denumirea
 furnizorului (`[F-7710] Dulap arhivă`), ca la o linie adăugată manual. Confirmarea comenzii rămâne pasul standard
 (**Confirmă comanda**).
 
@@ -198,7 +198,7 @@ categoria produsului; modulul nu îl influențează.
 - [ ] Un cod trecut pe un contact al firmei furnizorului (persoană din firmă) e găsit și el.
 - [ ] Un produs fără bifa **Achiziții** nu e găsit.
 - [ ] Fără coloană de preț, linia are prețul din lista furnizorului; cu coloană, prețul din fișier.
-- [ ] Reducerea de pe rândul furnizorului nu apare pe liniile importate; o coloană **Discount (%)** din fișier o completează.
+- [ ] Reducerea de pe rândul furnizorului apare pe liniile importate, și cu preț în fișier; o coloană **Discount (%)** din fișier o înlocuiește.
 - [ ] Maparea salvată **Doar pentru acest partener** reține și căutarea după **Cod produs furnizor**.
 
 ## 9. Mesaje de eroare frecvente

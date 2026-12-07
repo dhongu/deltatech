@@ -35,8 +35,8 @@ wizard of ``deltatech_import_lines``.
 - Only products that can be purchased are matched.
 - The unit price comes from the vendor pricelist, as for a line added by
   hand, unless the row has a price in a column mapped on **Unit Price**.
-  A **Discount (%)** column only sets the discount; the discount of the
-  vendor pricelist line is not applied to the imported lines.
+  The discount of the vendor pricelist line applies too, unless the row
+  has a discount in a column mapped on **Discount (%)**.
 
 Installed automatically when both Purchase and
 ``deltatech_import_lines`` are installed.
@@ -100,10 +100,9 @@ Usage
 
 6. The valid rows become order lines: the unit price comes from the
    vendor pricelist, as for a line added by hand, unless the row has a
-   price in a column mapped on **Unit Price**; a **Discount (%)** column
-   only sets the discount. The discount of the vendor pricelist line is
-   not applied to imported lines: put it in the file when the vendor
-   grants one.
+   price in a column mapped on **Unit Price**. The discount of the
+   vendor pricelist line applies too, unless the row has a discount in a
+   column mapped on **Discount (%)**.
 
    |Request for quotation with the imported lines: one at the vendor
    pricelist price, one at the price from the file|
@@ -125,6 +124,13 @@ Usage
 
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-07)
+-----------------------
+
+- The discount of the vendor pricelist line applies to imported lines
+  when the file has no discount
+  (`#4526 <https://github.com/dhongu/deltatech/issues/4526>`__).
 
 19.0.1.0.1 (2026-12-04)
 -----------------------
