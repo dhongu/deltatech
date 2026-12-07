@@ -1,3 +1,14 @@
+## 19.0.1.0.5 (2026-12-04)
+
+- Point of Sale Analysis: the VAT and VAT Rate dimensions now use the tax actually
+  applied after the order's fiscal position, instead of the product's original tax.
+  A sale under a fiscal position that maps 21% VAT to an exempt tax was reported under
+  21%. The applied VAT is stored on the POS order line (`vat_tax_id`) and is not
+  rewritten by later changes to the fiscal position; existing lines are computed at
+  upgrade with the fiscal position mapping in force at that moment. A sale whose tax is
+  removed by the fiscal position has no VAT.
+  ([#3520](https://github.com/dhongu/deltatech/issues/3520))
+
 ## 19.0.1.0.4 (2026-10-16)
 
 - Development status raised from Beta to Production/Stable: the module has been in

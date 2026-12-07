@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 9 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -63,14 +68,92 @@ period can be broken down by VAT rate without leaving the pivot views.</p>
 <li><strong>VAT Rate</strong> and <strong>VAT</strong> as filter and group by;</li>
 <li><strong>Receipts without Invoice</strong> / <strong>Receipts with Invoice</strong> filters.</li>
 </ul>
+<p>On receipts, the VAT is the one actually applied to the sale, after the order's fiscal
+position: a receipt sold under a fiscal position that replaces 21% VAT with an exempt
+tax is reported under the exempt rate, not under the product's 21%.</p>
 <p>Only percentage taxes are treated as VAT. Fixed taxes (green tax, deposit return
-scheme) are ignored, so every line keeps exactly one VAT rate and no line is
+scheme) are ignored, so every line keeps at most one VAT rate (none when the line
+has no percentage tax, e.g. when the fiscal position removes it) and no line is
 duplicated in the reports.</p>
 <p>Turnover of a period, without duplication, is the Point of Sale Analysis filtered on
 "Receipts without Invoice" plus the whole Invoice Analysis for customer invoices.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The module has no settings of its own. It adds the VAT rate to the standard Invoices
+Analysis and Point of Sale Orders Analysis reports.</p>
+<p><strong>1. Exempt sales at the register follow the fiscal position</strong></p>
+<p>A sale under a fiscal position that replaces the product's VAT keeps the replacing tax.
+In the Romanian chart of accounts, the tax <em>0% EX G</em> replaces <em>21% G</em> (and the other
+product rates) under the <em>Extra-Community Regime</em> fiscal position.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Tax 0% EX G, type Sales, 0%: Fiscal Position Extra-Community Regime and Replaces 19% G, 21% G, 9% G, 11% G, 5% G and 0% G, both highlighted" src="en/01_taxa_export_inlocuieste_21.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Tax 0% EX G, type Sales, 0%: Fiscal Position Extra-Community Regime and Replaces 19% G, 21% G, 9% G, 11% G, 5% G and 0% G, both highlighted</span>
+  </div>
+</div>
+<p>On the Point of Sale order (<strong>Point of Sale &#8594; Orders &#8594; Orders</strong>), the <strong>Taxes</strong> column
+shows the tax actually applied: <em>0% EX G</em>, not the product's 21%.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Paid Point of Sale order of customer Alpen Kaffee GmbH: Fiscal Position Extra-Community Regime highlighted; the Espressor automat line at 1,200.00 lei with tax 0% EX G highlighted; Taxes 0.00 lei" src="en/02_bon_pos_regim_extracomunitar.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Paid Point of Sale order of customer Alpen Kaffee GmbH: Fiscal Position Extra-Community Regime highlighted; the Espressor automat line at 1,200.00 lei with tax 0% EX G highlighted; Taxes 0.00 lei</span>
+  </div>
+</div>
+<p><strong>2. Point of Sale Orders Analysis by VAT rate</strong></p>
+<p>Open <strong>Point of Sale &#8594; Reporting &#8594; Orders</strong>, switch to the pivot view and group the rows
+by <strong>VAT Rate</strong>. Group the columns by <strong>Invoiced</strong>, or use the <strong>Receipts without
+Invoice</strong> / <strong>Receipts with Invoice</strong> filters. The receipt sold under the fiscal position
+is reported under <em>VAT Exempt</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Orders Analysis pivot: rows VAT 21% and VAT Exempt, columns No and Yes by Invoiced, with Subtotal w/o Tax and Total Price; VAT 21% has 207.00 not invoiced and 138.00 invoiced, VAT Exempt has 1,200.00 not invoiced" src="en/03_analiza_pos_pe_cota_tva.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Orders Analysis pivot: rows VAT 21% and VAT Exempt, columns No and Yes by Invoiced, with Subtotal w/o Tax and Total Price; VAT 21% has 207.00 not invoiced and 138.00 invoiced, VAT Exempt has 1,200.00 not invoiced</span>
+  </div>
+</div>
+<p><strong>3. Invoices Analysis by VAT rate, without duplicating receipts</strong></p>
+<p>Open <strong>Invoicing &#8594; Reporting &#8594; Management &#8594; Invoice Analysis</strong>, switch to the pivot view
+and group the rows by <strong>VAT Rate</strong>. Group the columns by <strong>Fiscal Receipt Invoice</strong>, or use
+the <strong>Invoices for Fiscal Receipts</strong> / <strong>Invoices without Fiscal Receipt</strong> filters. An
+invoice issued for a fiscal receipt is flagged: its value is already in the receipt.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoices Analysis pivot, filters Invoiced and Customers: row VAT 21%, columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for a receipt" src="en/04_analiza_facturi_pe_cota_tva.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoices Analysis pivot, filters Invoiced and Customers: row VAT 21%, columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for a receipt</span>
+  </div>
+</div>
+<p><strong>Turnover of a period, without duplication:</strong> the Orders Analysis filtered on <em>Receipts
+without Invoice</em>, plus the whole Invoices Analysis for customer invoices.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>Point of Sale Analysis: the VAT and VAT Rate dimensions now use the tax actually
+  applied after the order's fiscal position, instead of the product's original tax.
+  A sale under a fiscal position that maps 21% VAT to an exempt tax was reported under
+  21%. The applied VAT is stored on the POS order line (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">vat_tax_id</code>) and is not
+  rewritten by later changes to the fiscal position; existing lines are computed at
+  upgrade with the fiscal position mapping in force at that moment. A sale whose tax is
+  removed by the fiscal position has no VAT.
+  (<a href="https://github.com/dhongu/deltatech/issues/3520">#3520</a>)</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
 <ul>
 <li>Development status raised from Beta to Production/Stable: the module has been in

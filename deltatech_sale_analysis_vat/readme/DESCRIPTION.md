@@ -14,8 +14,13 @@ period can be broken down by VAT rate without leaving the pivot views.
 - **VAT Rate** and **VAT** as filter and group by;
 - **Receipts without Invoice** / **Receipts with Invoice** filters.
 
+On receipts, the VAT is the one actually applied to the sale, after the order's fiscal
+position: a receipt sold under a fiscal position that replaces 21% VAT with an exempt
+tax is reported under the exempt rate, not under the product's 21%.
+
 Only percentage taxes are treated as VAT. Fixed taxes (green tax, deposit return
-scheme) are ignored, so every line keeps exactly one VAT rate and no line is
+scheme) are ignored, so every line keeps at most one VAT rate (none when the line
+has no percentage tax, e.g. when the fiscal position removes it) and no line is
 duplicated in the reports.
 
 Turnover of a period, without duplication, is the Point of Sale Analysis filtered on

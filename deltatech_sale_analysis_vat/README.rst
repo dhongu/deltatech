@@ -16,11 +16,14 @@ Sale Analysis by VAT
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_analysis_vat
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_analysis_vat/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_analysis_vat
-    :alt: 4 automated tests · 100% code coverage
+    :alt: 9 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Adds a VAT dimension to the standard sales analysis reports, so the
 turnover of a period can be broken down by VAT rate without leaving the
@@ -40,9 +43,15 @@ pivot views.
 - **VAT Rate** and **VAT** as filter and group by;
 - **Receipts without Invoice** / **Receipts with Invoice** filters.
 
+On receipts, the VAT is the one actually applied to the sale, after the
+order's fiscal position: a receipt sold under a fiscal position that
+replaces 21% VAT with an exempt tax is reported under the exempt rate,
+not under the product's 21%.
+
 Only percentage taxes are treated as VAT. Fixed taxes (green tax,
-deposit return scheme) are ignored, so every line keeps exactly one VAT
-rate and no line is duplicated in the reports.
+deposit return scheme) are ignored, so every line keeps at most one VAT
+rate (none when the line has no percentage tax, e.g. when the fiscal
+position removes it) and no line is duplicated in the reports.
 
 Turnover of a period, without duplication, is the Point of Sale Analysis
 filtered on "Receipts without Invoice" plus the whole Invoice Analysis
@@ -53,8 +62,80 @@ for customer invoices.
 .. contents::
    :local:
 
+Usage
+=====
+
+The module has no settings of its own. It adds the VAT rate to the
+standard Invoices Analysis and Point of Sale Orders Analysis reports.
+
+**1. Exempt sales at the register follow the fiscal position**
+
+A sale under a fiscal position that replaces the product's VAT keeps the
+replacing tax. In the Romanian chart of accounts, the tax *0% EX G*
+replaces *21% G* (and the other product rates) under the
+*Extra-Community Regime* fiscal position.
+
+|Tax 0% EX G, type Sales, 0%: Fiscal Position Extra-Community Regime and
+Replaces 19% G, 21% G, 9% G, 11% G, 5% G and 0% G, both highlighted|
+
+On the Point of Sale order (**Point of Sale → Orders → Orders**), the
+**Taxes** column shows the tax actually applied: *0% EX G*, not the
+product's 21%.
+
+|Paid Point of Sale order of customer Alpen Kaffee GmbH: Fiscal Position
+Extra-Community Regime highlighted; the Espressor automat line at
+1,200.00 lei with tax 0% EX G highlighted; Taxes 0.00 lei|
+
+**2. Point of Sale Orders Analysis by VAT rate**
+
+Open **Point of Sale → Reporting → Orders**, switch to the pivot view
+and group the rows by **VAT Rate**. Group the columns by **Invoiced**,
+or use the **Receipts without Invoice** / **Receipts with Invoice**
+filters. The receipt sold under the fiscal position is reported under
+*VAT Exempt*.
+
+|Orders Analysis pivot: rows VAT 21% and VAT Exempt, columns No and Yes
+by Invoiced, with Subtotal w/o Tax and Total Price; VAT 21% has 207.00
+not invoiced and 138.00 invoiced, VAT Exempt has 1,200.00 not invoiced|
+
+**3. Invoices Analysis by VAT rate, without duplicating receipts**
+
+Open **Invoicing → Reporting → Management → Invoice Analysis**, switch
+to the pivot view and group the rows by **VAT Rate**. Group the columns
+by **Fiscal Receipt Invoice**, or use the **Invoices for Fiscal
+Receipts** / **Invoices without Fiscal Receipt** filters. An invoice
+issued for a fiscal receipt is flagged: its value is already in the
+receipt.
+
+|Invoices Analysis pivot, filters Invoiced and Customers: row VAT 21%,
+columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and
+Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for
+a receipt|
+
+**Turnover of a period, without duplication:** the Orders Analysis
+filtered on *Receipts without Invoice*, plus the whole Invoices Analysis
+for customer invoices.
+
+.. |Tax 0% EX G, type Sales, 0%: Fiscal Position Extra-Community Regime and Replaces 19% G, 21% G, 9% G, 11% G, 5% G and 0% G, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_analysis_vat/static/description/en/01_taxa_export_inlocuieste_21.png
+.. |Paid Point of Sale order of customer Alpen Kaffee GmbH: Fiscal Position Extra-Community Regime highlighted; the Espressor automat line at 1,200.00 lei with tax 0% EX G highlighted; Taxes 0.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_analysis_vat/static/description/en/02_bon_pos_regim_extracomunitar.png
+.. |Orders Analysis pivot: rows VAT 21% and VAT Exempt, columns No and Yes by Invoiced, with Subtotal w/o Tax and Total Price; VAT 21% has 207.00 not invoiced and 138.00 invoiced, VAT Exempt has 1,200.00 not invoiced| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_analysis_vat/static/description/en/03_analiza_pos_pe_cota_tva.png
+.. |Invoices Analysis pivot, filters Invoiced and Customers: row VAT 21%, columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for a receipt| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_analysis_vat/static/description/en/04_analiza_facturi_pe_cota_tva.png
+
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-04)
+-----------------------
+
+- Point of Sale Analysis: the VAT and VAT Rate dimensions now use the
+  tax actually applied after the order's fiscal position, instead of the
+  product's original tax. A sale under a fiscal position that maps 21%
+  VAT to an exempt tax was reported under 21%. The applied VAT is stored
+  on the POS order line (``vat_tax_id``) and is not rewritten by later
+  changes to the fiscal position; existing lines are computed at upgrade
+  with the fiscal position mapping in force at that moment. A sale whose
+  tax is removed by the fiscal position has no VAT.
+  (`#3520 <https://github.com/dhongu/deltatech/issues/3520>`__)
 
 19.0.1.0.4 (2026-10-16)
 -----------------------
