@@ -17,8 +17,8 @@
                         t-options="{'widget': 'float', 'precision': 0 if product.pallet_qty_min % 1 == 0 else None}"
                     /> units,
                     the price is <span
-                        t-field="product.pallet_price"
-                        t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"
+                        t-out="product._get_website_pallet_price(combination_info)"
+                        t-options="{'widget': 'monetary', 'display_currency': combination_info['currency']}"
                     />
                 </p>
             </t>
