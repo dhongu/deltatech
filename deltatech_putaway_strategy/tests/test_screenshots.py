@@ -74,8 +74,8 @@ class TestPutawayScreenshots(ScreenshotCase or object):
         cls.filter.product_tmpl_id.update_field_translations(
             "name", {"ro_RO": "Filtru ulei hidraulic", "en_US": "Hydraulic oil filter"}
         )
-        cls.supplier = env["res.partner"].create({"name": "Lubrifianți Demo SRL", "is_company": True})
-        cls.customer = env["res.partner"].create({"name": "Utilaje Agricole Demo SRL", "is_company": True})
+        cls.supplier = env["res.partner"].create({"name": "Lubrifianți Demo SRL"})
+        cls.customer = env["res.partner"].create({"name": "Utilaje Agricole Demo SRL"})
 
         env["stock.putaway.rule"].create(
             {"product_id": cls.oil.id, "location_in_id": cls.stock.id, "location_out_id": cls.raft_a1.id}
