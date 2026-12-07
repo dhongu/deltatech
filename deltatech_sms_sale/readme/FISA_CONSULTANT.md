@@ -166,6 +166,9 @@ Limitări:
 - [ ] Textul șabloanelor e adaptat la limba clienților și se previzualizează corect (butonul **Previzualizare**).
 - [ ] Confirmarea unei oferte pentru un client cu telefon pune în chatter un mesaj SMS cu textul de confirmare.
 - [ ] Un client fără telefon: comanda se confirmă, fără SMS.
+- [ ] O comandă confirmată, anulată, trecută în ofertă și confirmată din nou are în chatter un singur SMS de confirmare;
+      o copie a ei (**Acțiune → Duplicare**) primește la confirmare SMS-ul ei.
+- [ ] Cu șablonul opțiunii șters (opțiunea rămasă bifată), confirmarea nu pune niciun SMS în chatter, nici unul gol.
 - [ ] Confirmarea online (semnătură / plată) produce SMS-ul de plasare, e-mailul de confirmare și SMS-ul de confirmare.
 - [ ] Fără credit IAP, SMS-ul apare în **Setări → Tehnic → Telefon / SMS → SMS** cu **Credit insuficient**, iar comanda
       rămâne confirmată.
