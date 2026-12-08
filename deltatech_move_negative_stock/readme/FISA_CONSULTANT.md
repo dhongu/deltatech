@@ -70,6 +70,11 @@ Modulul nu generează note contabile. Datele minime pentru demo (cele din captur
    trebuie să aibă o adresă de e-mail; locațiile fără responsabil sunt sărite.
 5. Acțiunea planificată **Trimite stoc negativ** rulează o dată pe zi. Frecvența se schimbă din
    **Setări → Tehnic → Acțiuni planificate** (în modul dezvoltator).
+6. Șablonul e-mailului (**Setări → Tehnic → Email → Șabloane e-mail**, înregistrarea **Trimite
+   stoc negativ**, în modul dezvoltator) nu se rescrie la actualizarea modulului. La trecerea la
+   versiunea 19.0.1.1.7, șablonul se reîncarcă automat, cu traducerile lui, doar dacă nu a fost
+   modificat; un șablon personalizat își păstrează conținutul și formatul vechi și trebuie ajustat
+   manual.
 
 ## 6. Flux de utilizare
 
@@ -125,10 +130,12 @@ produselor din showroom ajunge la zero.
 Acțiunea planificată **Trimite stoc negativ** trece o dată pe zi prin toate locațiile interne cu
 **Responsabil**. Pentru fiecare locație cu stoc negativ (în ea sau în sublocațiile ei), îi trimite
 responsabilului un e-mail, în limba lui, cu subiectul **Stoc negativ pentru locația …** și câte un
-rând pe produs: codul, denumirea, cantitatea negativă însumată pe locație și sublocații, unitatea
-de măsură. Locațiile fără stoc negativ nu primesc e-mail.
+rând pe produs: codul intern între paranteze drepte și denumirea (un produs fără cod intern apare
+doar cu denumirea), cantitatea negativă însumată pe locație și sublocații, rotunjită la precizia
+unităților de măsură și scrisă după limba responsabilului (ex. -3,00), și unitatea de măsură.
+Locațiile fără stoc negativ nu primesc e-mail.
 
-![E-mailul către Ioana Popescu cu subiectul Stoc negativ pentru locația WH/Showroom și lista Produse cu cantitate negativă, câte un rând cu codul între paranteze drepte lipit de denumire: LB-10 Lampă de birou LED: -3.0 Unități, SE-20 Scaun ergonomic Flex: -2.0 Unități, CM-50 Covor modular 50x50: -12.0 Unități](../static/description/05_email_stoc_negativ.png)
+![E-mailul către Ioana Popescu cu subiectul Stoc negativ pentru locația WH/Showroom și lista Produse cu cantitate negativă, câte un rând cu codul între paranteze drepte urmat de denumire: [LB-10] Lampă de birou LED: -3,00 Unități, [SE-20] Scaun ergonomic Flex: -2,00 Unități, [CM-50] Covor modular 50x50: -12,00 Unități](../static/description/05_email_stoc_negativ.png)
 
 ### Note de monografie și raportare
 
@@ -167,6 +174,8 @@ butonului o singură dată, verificarea liniilor, confirmarea și validarea tran
 - [ ] Rulată manual, acțiunea planificată **Trimite stoc negativ** creează un e-mail pentru fiecare
       locație cu responsabil și stoc negativ, cu cantitățile însumate pe locație și sublocații.
 - [ ] O locație fără responsabil nu blochează acțiunea planificată.
+- [ ] În e-mail, fiecare rând are forma **[cod] denumire: cantitate unitate**, cu cantitatea
+      rotunjită (ex. -3,00 Unități); un produs fără cod intern apare fără paranteze goale.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -213,8 +222,8 @@ Regenerare:
 - Butonul nu verifică dacă locația sursă are stoc suficient: disponibilitatea se vede pe linii
   (eticheta **Disponibil**), iar marfa se rezervă la **Verificați disponibilitatea**, după
   confirmarea transferului.
-- În e-mail, cantitățile apar în formatul brut al șablonului (ex. -3.0), iar un produs fără cod
-  intern apare cu „[]” în fața denumirii.
+- Șablonul e-mailului nu se rescrie la actualizarea modulului: dacă clientul l-a personalizat,
+  formatul rândurilor rămâne cel din versiunea lui (vezi secțiunea 5, punctul 6).
 - La produsele urmărite pe loturi sau pachete, fiecare cantitate negativă separată (lot, pachet)
   produce propria linie; lotul se alege la pregătire.
 - E-mailul se trimite prin coada standard de e-mailuri; fără un server de e-mail de ieșire
