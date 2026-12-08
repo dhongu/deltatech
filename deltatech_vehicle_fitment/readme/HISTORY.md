@@ -1,3 +1,7 @@
+## 20.0.1.2.3 (2026-12-08)
+
+- Redrawn module icon: new side-view car (hood, trunk, two windows, headlight, wheels with rims); colour and accent unchanged.
+
 ## 20.0.1.2.2 (2026-12-04)
 
 - Migration to Odoo 20: settings read with `get_str`, `_rec_names_search` as tuples, Material
