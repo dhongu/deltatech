@@ -107,6 +107,9 @@ Pe ecran verificați:
    ultimele 12 luni (28,00 și 32,00 în exemplu); factura de acum 14 luni, la 22,00, nu apare.
 2. **Media** este media simplă a prețurilor de pe linii, nu media ponderată cu cantitățile: în exemplu
    (28 + 30 + 32) / 3 = 30,00, deși media ponderată ar fi 29,71.
+3. **Compania activă**: valorile afișate sunt cele ale companiei selectate în colțul din dreapta sus,
+   calculate doar din facturile ei. Câmpurile sunt doar de citire: nu se pot modifica de mână, le
+   completează acțiunea planificată.
 
 ![Fișa produsului Ciment Portland 40 kg, tab Achiziții, secțiunea Facturi furnizor: Preț achiziție minim 28,00, Preț achiziție maxim 32,00 și Preț achiziție mediu 30,00, evidențiate cu bulinele 1, 2 și 3](../static/description/04_produs_preturi_achizitie.png)
 
@@ -148,6 +151,7 @@ Modulul nu afișează mesaje de eroare proprii.
 | Situație | Cauză | Remediere |
 |---|---|---|
 | Câmpurile arată 0,00 | acțiunea planificată nu a rulat încă sau produsul nu are facturi postate | rulați acțiunea manual (Pasul 3); verificați că facturile sunt postate |
+| Câmpurile arată 0,00 deși produsul are facturi postate în ultimele 12 luni | facturile sunt ale altei companii decât cea activă; valorile se calculează și se afișează pe companie | comutați pe compania facturilor din colțul din dreapta sus |
 | Tabul **Achiziții** lipsește de pe produs | utilizatorul nu are drept pe Achiziții, produsul nu are bifa **Achiziții** sau este de tip combo | acordați dreptul sau bifați **Achiziții** pe produs |
 | Valorile nu se schimbă după o factură nouă | recalcularea se face o dată pe zi | rulați acțiunea manual |
 
