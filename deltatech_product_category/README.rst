@@ -43,9 +43,9 @@ Features:
 - A new product gets the current company by default; clear its
   **Company** field to share it with all companies.
 
-On installation, the existing categories get the current company of the
-installing user, as the default value of the new field. Review them
-before unticking the setting.
+On installation, the existing categories stay without a company, so they
+stay shared by all companies. Set the company on the categories that
+belong to only one company before unticking the setting.
 
 **Table of contents**
 
@@ -80,16 +80,16 @@ Usage
    those of the other company.
 
    |Categories list with Demo Mobilier SRL active: Expenses, Goods,
-   Services, the demo categories Furniture and Home Construction and
-   Materii prime mobilier, without Mărfuri distribuție|
+   Services, the shared demo categories Furniture and Home Construction
+   and Materii prime mobilier, without Mărfuri distribuție|
 
 4. Switch to the second company: its own category appears, the first
    company's categories are hidden. With both companies ticked in the
    switcher, the list shows the categories of both.
 
    |Categories list with Demo Distribuție SRL active: Expenses, Goods,
-   Mărfuri distribuție and Services, without Materii prime mobilier and
-   the demo categories|
+   Mărfuri distribuție, Services and the shared demo categories
+   Furniture and Home Construction, without Materii prime mobilier|
 
 5. A new product (**Inventory > Products > Products > New**) gets the
    current company in the **Company** field of the **General
@@ -105,19 +105,27 @@ Before unticking the setting
 ----------------------------
 
 On installation, the existing categories (the standard ones included)
-get the current company of the installing user. While the setting stays
-ticked this makes no difference. Before unticking it, open the
-categories that must stay shared and clear their **Company**; the
-standard categories are cleared when the settings are saved.
+stay without a company, so they are shared by all companies. Before
+unticking the setting, open the categories that belong to only one
+company and set their **Company**.
 
 .. |General Settings in debug mode, Companies block: the Share product category to all companies checkbox, unticked, and the Save button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/01_setare_partajare.png
 .. |Category form Materii prime mobilier: empty Parent Category and the Company field, highlighted, set to Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/02_categorie_companie.png
-.. |Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/03_categorii_companie_a.png
-.. |Categories list with Demo Distribuție SRL active: Expenses, Goods, Mărfuri distribuție and Services, without Materii prime mobilier and the demo categories| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/04_categorii_companie_b.png
+.. |Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the shared demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/03_categorii_companie_a.png
+.. |Categories list with Demo Distribuție SRL active: Expenses, Goods, Mărfuri distribuție, Services and the shared demo categories Furniture and Home Construction, without Materii prime mobilier| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/04_categorii_companie_b.png
 .. |New product form, General Information tab: the Category and Company fields highlighted, Company filled by default with Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/05_produs_companie_implicita.png
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-08)
+-----------------------
+
+- Installation keeps the existing product categories without a company
+  (shared), instead of giving them all the company of the installing
+  user (`#4531 <https://github.com/dhongu/deltatech/issues/4531>`__).
+  Databases where the module is already installed are not changed:
+  review the company of their categories before unticking the setting.
 
 19.0.1.0.3 (2026-12-04)
 -----------------------

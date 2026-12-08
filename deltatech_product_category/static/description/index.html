@@ -69,9 +69,9 @@ database.</p>
   and the shared ones.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Saving the settings puts the standard categories ("All", "Goods",
   "Expenses", "Services") back without a company, so they stay shared.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>A new product gets the current company by default; clear its
   <strong>Company</strong> field to share it with all companies.</div></div></li></ul>
-<p>On installation, the existing categories get the current company of the
-installing user, as the default value of the new field. Review them
-before unticking the setting.</p>
+<p>On installation, the existing categories stay without a company, so they
+stay shared by all companies. Set the company on the categories that belong
+to only one company before unticking the setting.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
@@ -117,12 +117,12 @@ before unticking the setting.</p>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without M&#259;rfuri distribu&#539;ie" src="en/03_categorii_companie_a.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the shared demo categories Furniture and Home Construction and Materii prime mobilier, without M&#259;rfuri distribu&#539;ie" src="en/03_categorii_companie_a.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without M&#259;rfuri distribu&#539;ie</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the shared demo categories Furniture and Home Construction and Materii prime mobilier, without M&#259;rfuri distribu&#539;ie</span>
   </div>
 </div>
 <ol start="4">
@@ -132,12 +132,12 @@ before unticking the setting.</p>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Categories list with Demo Distribu&#539;ie SRL active: Expenses, Goods, M&#259;rfuri distribu&#539;ie and Services, without Materii prime mobilier and the demo categories" src="en/04_categorii_companie_b.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Categories list with Demo Distribu&#539;ie SRL active: Expenses, Goods, M&#259;rfuri distribu&#539;ie, Services and the shared demo categories Furniture and Home Construction, without Materii prime mobilier" src="en/04_categorii_companie_b.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Categories list with Demo Distribu&#539;ie SRL active: Expenses, Goods, M&#259;rfuri distribu&#539;ie and Services, without Materii prime mobilier and the demo categories</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Categories list with Demo Distribu&#539;ie SRL active: Expenses, Goods, M&#259;rfuri distribu&#539;ie, Services and the shared demo categories Furniture and Home Construction, without Materii prime mobilier</span>
   </div>
 </div>
 <ol start="5">
@@ -158,14 +158,17 @@ before unticking the setting.</p>
   </div>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Before unticking the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">setting</span></h2>
-<p>On installation, the existing categories (the standard ones included) get
-the current company of the installing user. While the setting stays
-ticked this makes no difference. Before unticking it, open the categories
-that must stay shared and clear their <strong>Company</strong>; the standard categories
-are cleared when the settings are saved.</p>
+<p>On installation, the existing categories (the standard ones included)
+stay without a company, so they are shared by all companies. Before
+unticking the setting, open the categories that belong to only one company
+and set their <strong>Company</strong>.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>Installation keeps the existing product categories without a company (shared), instead of giving them all the company of the installing user (<a href="https://github.com/dhongu/deltatech/issues/4531">#4531</a>). Databases where the module is already installed are not changed: review the company of their categories before unticking the setting.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Description: the duplicated Romanian feature list is removed; default company on new products documented.</li>

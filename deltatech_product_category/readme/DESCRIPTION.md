@@ -16,6 +16,6 @@ Features:
 - A new product gets the current company by default; clear its
   **Company** field to share it with all companies.
 
-On installation, the existing categories get the current company of the
-installing user, as the default value of the new field. Review them
-before unticking the setting.
+On installation, the existing categories stay without a company, so they
+stay shared by all companies. Set the company on the categories that belong
+to only one company before unticking the setting.

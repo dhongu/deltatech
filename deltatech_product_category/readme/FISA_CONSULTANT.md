@@ -57,13 +57,12 @@ Date minime pentru demo:
 
 ## 5. Configurare inițială
 
-1. **Instalați modulul** `deltatech_product_category`. **Atenție:** la instalare, toate categoriile existente
-   (inclusiv cele standard) primesc compania curentă a utilizatorului care instalează, ca valoare implicită a
-   noului câmp. Cât timp setarea rămâne bifată, nu se vede nicio diferență.
+1. **Instalați modulul** `deltatech_product_category`. La instalare, categoriile existente (inclusiv cele
+   standard) rămân fără companie, deci comune tuturor companiilor.
 2. Activați **modul dezvoltator** (setarea modulului apare doar în acest mod).
 3. Înainte de a debifa setarea, deschideți fiecare categorie proprie (lista nu are coloana **Companie**) și
-   goliți câmpul **Companie** pe cele care trebuie să rămână comune. Categoriile standard sunt golite automat
-   la salvarea setărilor.
+   alegeți **Compania** pe cele care aparțin unei singure companii. Categoriile standard sunt readuse fără
+   companie la salvarea setărilor.
 4. Verificați că utilizatorii care întrețin nomenclatorul au acces la toate companiile în care lucrează.
 
 ## 6. Flux de utilizare
@@ -104,8 +103,8 @@ categoriile comune și **Materii prime mobilier**.
 - **Verificați:**
   - categoria proprie (**Materii prime mobilier**) apare;
   - categoriile standard (**Goods**, **Expenses**, **Services**) apar;
-  - categoriile existente la instalare (aici cele demo, **Furniture** și **Home Construction**) apar doar
-    aici, pentru că la instalare au primit compania curentă (vezi secțiunea 5);
+  - categoriile existente la instalare (aici cele demo, **Furniture** și **Home Construction**) apar, fiind
+    fără companie (vezi secțiunea 5);
   - categoria celeilalte companii (**Mărfuri distribuție**) **nu** apare.
 
 ![Lista Categorii cu Demo Mobilier SRL activă în bara de sus: Expenses, Goods, Services, categoriile demo Furniture (cu Office și Outdoor) și Home Construction și Materii prime mobilier, fără Mărfuri distribuție](../static/description/03_categorii_companie_a.png)
@@ -115,12 +114,12 @@ categoriile comune și **Materii prime mobilier**.
 Comutați pe **Demo Distribuție SRL** și deschideți din nou lista.
 
 - **Verificați:** apare **Mărfuri distribuție**, nu apare **Materii prime mobilier**; categoriile standard
-  apar în ambele companii.
+  și cele existente la instalare (**Furniture**, **Home Construction**) apar în ambele companii.
 
 Dacă în selector sunt bifate ambele companii, lista le arată pe amândouă: regula ține cont de toate
 companiile active.
 
-![Lista Categorii cu Demo Distribuție SRL activă în bara de sus: Expenses, Goods, Mărfuri distribuție și Services, fără Materii prime mobilier și fără categoriile demo](../static/description/04_categorii_companie_b.png)
+![Lista Categorii cu Demo Distribuție SRL activă în bara de sus: Expenses, Goods, Mărfuri distribuție, Services și categoriile demo Furniture și Home Construction, fără Materii prime mobilier](../static/description/04_categorii_companie_b.png)
 
 ### Pasul 5 — Compania implicită pe un produs nou
 
@@ -152,8 +151,8 @@ categoriei (conturi de venit, cheltuială și stoc), pe compania documentului.
 - readucerea categoriilor standard la „fără companie” la salvarea setărilor.
 
 **Ce rămâne manual:**
-- revizuirea categoriilor existente la instalare, care primesc toate compania curentă: golirea companiei pe cele comune
-  și alegerea companiei corecte pe celelalte;
+- alegerea companiei pe categoriile existente la instalare care aparțin unei singure companii (după instalare sunt
+  toate comune);
 - golirea câmpului **Companie** pe produsele și categoriile care trebuie să fie comune.
 
 ## 8. Verificări pentru consultant
@@ -164,7 +163,7 @@ categoriei (conturi de venit, cheltuială și stoc), pe compania documentului.
 - [ ] Categoriile **Goods**, **Expenses**, **Services** (și **All**, în bazele migrate din 18.0) sunt fără companie după salvarea setărilor, chiar dacă li s-a pus o companie.
 - [ ] Cu ambele companii bifate în selector, lista arată categoriile amândurora.
 - [ ] O categorie nouă și un produs nou primesc implicit compania curentă.
-- [ ] După instalare, categoriile existente au compania utilizatorului care a instalat modulul; după salvarea setărilor, cele standard sunt din nou fără companie.
+- [ ] După instalare, categoriile existente (inclusiv cele standard) sunt fără companie și se văd în toate companiile.
 - [ ] Cu doar compania A activă în selector, câmpul **Categorie** al unui produs nu propune categoriile companiei B (setarea debifată).
 - [ ] La rebifarea setării, categoriile tuturor companiilor redevin vizibile peste tot.
 
