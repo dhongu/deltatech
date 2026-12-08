@@ -69,3 +69,19 @@ class TestEdiBillOrderLink(TransactionCase):
         self.assertEqual(lines.purchase_line_id, self.order.order_line)
         self.assertEqual(lines.mapped("quantity"), [2.0])
         self.assertEqual(bill.ref, "INV-RECEIVED")
+
+    def test_fully_invoiced_order_keeps_document_lines(self):
+        picking = self.order.picking_ids
+        picking.move_ids.quantity = 2
+        picking.button_validate()
+        first = self._edi_bill("INV-FIRST")
+        first._link_bill_origin_to_purchase_orders()
+        first.invoice_date = "2026-12-07"
+        first.action_post()
+        self.assertEqual(self.order.order_line.qty_to_invoice, 0)
+        second = self._edi_bill("INV-SECOND")
+        second._link_bill_origin_to_purchase_orders()
+        lines = second.invoice_line_ids.filtered(lambda line: line.display_type == "product")
+        self.assertEqual(lines.mapped("quantity"), [2.0])
+        self.assertFalse(lines.purchase_line_id)
+        self.assertEqual(second.ref, "INV-SECOND")
