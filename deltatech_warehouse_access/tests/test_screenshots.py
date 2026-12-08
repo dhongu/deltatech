@@ -24,7 +24,7 @@ try:
 except ImportError:
     ScreenshotCase = None
 
-TAB_LABEL = {"ro_RO": "Utilizatori", "en_US": "Users"}
+USERS_FIELD = "div[name='user_ids']"
 
 # Apasă Validează și așteaptă rezultatul (dialogul de eroare sau starea Efectuat). Ascunde întâi
 # butonul „Alocă număr" adăugat de deltatech_picking_number, dacă e instalat în aceeași bază.
@@ -55,13 +55,9 @@ class TestWarehouseAccessScreenshots(ScreenshotCase or object):
         env = cls.env
         admin = env.ref("base.user_admin")
         admin.write({"company_ids": [Command.link(company.id)], "company_id": company.id})
-        # tabul Utilizatori din depozit e vizibil doar în modul dezvoltator (base.group_no_one, deci
-        # URL cu debug=1) și doar cu mai multe depozite sau rute în mai mulți pași (notebook-ul
-        # standard al formularului are grupurile stock.group_adv_location / group_stock_multi_warehouses)
-        admin.group_ids = [
-            Command.link(env.ref("stock.group_stock_manager").id),
-            Command.link(env.ref("stock.group_stock_multi_warehouses").id),
-        ]
+        # câmpul Utilizatori din antetul depozitului e vizibil pentru Inventar / Administrator,
+        # fără mod dezvoltator și pe o bază cu un singur depozit și rute simple
+        admin.group_ids = [Command.link(env.ref("stock.group_stock_manager").id)]
 
         warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
         warehouse.name = "Depozit central"
@@ -70,7 +66,6 @@ class TestWarehouseAccessScreenshots(ScreenshotCase or object):
         out_type.with_context(lang="en_US").name = "Delivery Orders"
         out_type.with_context(lang="ro_RO").name = "Comenzi de livrare"
         cls.warehouse = warehouse
-        env["stock.warehouse"].create({"name": "Depozit Brașov", "code": "BV", "company_id": company.id})
         stock = warehouse.lot_stock_id
         customers = env.ref("stock.stock_location_customers")
 
@@ -146,10 +141,7 @@ class TestWarehouseAccessScreenshots(ScreenshotCase or object):
     def _warehouse_path(self):
         action = self.env.ref("stock.action_warehouse_form")
         menu = self.env.ref("stock.menu_action_warehouse_form")
-        return (
-            f"/web?debug=1#action={action.id}&menu_id={menu.id}&model=stock.warehouse"
-            f"&view_type=form&id={self.warehouse.id}"
-        )
+        return f"/web#action={action.id}&menu_id={menu.id}&model=stock.warehouse&view_type=form&id={self.warehouse.id}"
 
     def _picking_url(self, picking):
         action = self.env.ref("stock.action_picking_tree_outgoing")
@@ -161,13 +153,9 @@ class TestWarehouseAccessScreenshots(ScreenshotCase or object):
             {
                 "path": self._warehouse_path(),
                 "name": "01_depozit_tab_utilizatori.png",
-                "wait": ".o_form_view .o_notebook",
+                "wait": f".o_form_view {USERS_FIELD}",
                 "timeout": 60000,
-                "click_tab": TAB_LABEL,
-                "highlight": {
-                    key: [f".o_notebook .nav-link:has-text('{label}')", "div[name='user_ids']"]
-                    for key, label in TAB_LABEL.items()
-                },
+                "highlight": [USERS_FIELD],
             },
         ]
 
@@ -207,11 +195,10 @@ class TestWarehouseAccessScreenshots(ScreenshotCase or object):
         self._capture("en_US")
 
     def _gif_steps(self):
-        tab = f".o_notebook .nav-link:has-text('{TAB_LABEL['en_US']}')"
         return [
-            {"path": self._warehouse_path(), "wait": ".o_form_view .o_notebook", "timeout": 60000},
-            {"caption": "Each warehouse can list the users allowed to validate", "click": tab, "hold": 600},
-            {"caption": "Only these users can validate its transfers", "move": "div[name='user_ids']", "hold": 2800},
+            {"path": self._warehouse_path(), "wait": f".o_form_view {USERS_FIELD}", "timeout": 60000},
+            {"caption": "Each warehouse can list the users allowed to validate", "move": USERS_FIELD, "hold": 1400},
+            {"caption": "Only these users can validate its transfers", "move": USERS_FIELD, "hold": 2000},
             {"caption": "", "hide_cursor": True, "hold": 600},
         ]
 
