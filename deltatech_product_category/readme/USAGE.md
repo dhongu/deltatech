@@ -19,13 +19,13 @@
    shows the shared categories and the categories of that company, not
    those of the other company.
 
-   ![Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție](static/description/en/03_categorii_companie_a.png)
+   ![Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the shared demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție](static/description/en/03_categorii_companie_a.png)
 
 4. Switch to the second company: its own category appears, the first
    company's categories are hidden. With both companies ticked in the
    switcher, the list shows the categories of both.
 
-   ![Categories list with Demo Distribuție SRL active: Expenses, Goods, Mărfuri distribuție and Services, without Materii prime mobilier and the demo categories](static/description/en/04_categorii_companie_b.png)
+   ![Categories list with Demo Distribuție SRL active: Expenses, Goods, Mărfuri distribuție, Services and the shared demo categories Furniture and Home Construction, without Materii prime mobilier](static/description/en/04_categorii_companie_b.png)
 
 5. A new product (**Inventory > Products > Products > New**) gets the
    current company in the **Company** field of the **General
@@ -37,8 +37,12 @@
 
 ## Before unticking the setting
 
-On installation, the existing categories (the standard ones included) get
-the current company of the installing user. While the setting stays
-ticked this makes no difference. Before unticking it, open the categories
-that must stay shared and clear their **Company**; the standard categories
-are cleared when the settings are saved.
+On installation, the existing categories (the standard ones included)
+stay without a company, so they are shared by all companies. Before
+unticking the setting, open the categories that belong to only one company
+and set their **Company**.
+
+In databases where the module was installed before 19.0.1.0.4, updating it
+changes nothing: the categories existing at that time kept the company of
+the user who installed the module. There, clear the **Company** of the
+categories that must be shared before unticking the setting.
