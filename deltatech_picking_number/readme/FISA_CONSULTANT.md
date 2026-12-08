@@ -72,6 +72,15 @@ Numerotarea nu generează note contabile. Datele minime pentru demo (cele din ca
    exemplu **Comenzi de livrare**) și alegeți secvența în **Secvență la cerere** (pasul 1 din
    secțiunea 6).
 
+> **Baze deja în producție (actualizare la versiunea 19.0.1.0.3):** până la această versiune,
+> restanțele, retururile și duplicatele unui transfer numerotat preluau numărul alocat al
+> originalului. La actualizarea modulului, migrarea șterge numărul alocat preluat astfel: pe
+> fiecare transfer al cărui număr alocat diferă de referință, numărul alocat se golește. Referințele
+> nu se schimbă, iar transferurile numerotate corect (referința egală cu numărul alocat) rămân
+> neatinse. După actualizare, aceste copii se pot numerota cu **Alocă număr** și se pot șterge cât
+> timp nu au număr. Excepție: un transfer numerotat a cărui referință a fost modificată manual după
+> alocare pierde și el numărul alocat; verificați înainte de actualizare dacă există asemenea cazuri.
+
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Puneți seria oficială pe tipul de operație
@@ -85,7 +94,7 @@ transferurilor.
 ![Formularul tipului de operație Comenzi de livrare, tabul General: câmpul Secvență la cerere, evidențiat, are secvența Avize de însoțire a mărfii; dedesubt Prefix Secvență OUT și Cod de bare WHOUT](../static/description/01_tip_operatie_secventa_la_cerere.png)
 
 > Un tip de operație fără **Secvență la cerere** funcționează ca în Odoo standard: butonul
-> **Alocă număr** apare pe transfer, dar nu face nimic.
+> **Alocă număr** nu apare pe transferurile lui.
 
 ### Pasul 2 — Lucrați transferul cu referința de lucru
 
@@ -95,7 +104,9 @@ exemplu `WH/OUT/00037`. Cât timp transferul nu are număr oficial, poate fi mod
 șters ca în Odoo standard.
 
 În antetul formularului apare butonul **Alocă număr**, înaintea butoanelor standard
-(**Validează**, **Tipăriți**, **Anulează**).
+(**Validează**, **Tipăriți**, **Anulează**). Butonul apare doar cât timp transferul se poate
+numerota: nu are încă număr alocat, nu este anulat, iar tipul lui de operație are **Secvență la
+cerere**.
 
 ![Livrarea WH/OUT/… către Magazin Casa Verde SRL, în starea Pregătit, cu Vopsea lavabilă albă 15 L (10) și Trafalet 25 cm (8), ambele Disponibil; sunt evidențiate referința de lucru WH/OUT/… (1) și butonul Alocă număr (2)](../static/description/02_livrare_inainte_de_numerotare.png)
 
@@ -106,10 +117,10 @@ apăsați **Alocă număr**. Transferul primește următorul număr din **Secven
 devine referința lui: aici `AVZ-000004`. Numărul se păstrează și în câmpul intern **Număr alocat**
 al transferului (nu apare pe formular).
 
-Butonul alocă numărul o singură dată: pe un transfer care are deja număr alocat nu mai face nimic.
+Numărul se alocă o singură dată: după alocare, butonul **Alocă număr** dispare din antet.
 Starea transferului nu se schimbă; validarea se face separat, cu **Validează**.
 
-![Aceeași livrare după Alocă număr: referința, evidențiată, este acum AVZ-000004; starea rămâne Pregătit, liniile sunt neschimbate](../static/description/03_livrare_cu_numar_alocat.png)
+![Aceeași livrare după Alocă număr: referința, evidențiată, este acum AVZ-000004; butonul Alocă număr nu mai apare în antet, starea rămâne Pregătit, liniile sunt neschimbate](../static/description/03_livrare_cu_numar_alocat.png)
 
 ### Pasul 4 — Verificați seria în lista transferurilor
 
@@ -155,24 +166,25 @@ seriei pe tipul de operație, anularea documentelor emise greșit.
 - [ ] Pe tipul de operație, câmpul **Secvență la cerere** este completat cu seria oficială, iar
       secvența are **Implementare: Fără întrerupere**.
 - [ ] Un transfer nou primește referința de lucru din secvența standard, nu din seria oficială.
-- [ ] **Alocă număr** schimbă referința în următorul număr al seriei; a doua apăsare nu schimbă
-      nimic.
-- [ ] Pe un tip de operație fără **Secvență la cerere**, **Alocă număr** nu schimbă referința.
+- [ ] **Alocă număr** schimbă referința în următorul număr al seriei, iar după alocare butonul
+      dispare din antet.
+- [ ] Pe un transfer anulat, butonul **Alocă număr** nu apare.
+- [ ] Pe un tip de operație fără **Secvență la cerere**, butonul **Alocă număr** nu apare.
 - [ ] Ciornele și transferurile șterse înainte de numerotare nu lasă goluri în seria oficială
       (lista **Livrări**, coloana **Referință**).
 - [ ] Un transfer numerotat (inclusiv anulat) nu se poate șterge: apare **Documentul … a fost
       numerotat**.
 - [ ] Numărul se alocă înainte de **Validează**, ca nota contabilă de stoc să poarte numărul oficial.
-- [ ] Restanțele și retururile unui transfer numerotat: vezi secțiunea 11 (moștenesc numărul alocat
-      al originalului).
+- [ ] Restanța (la validarea parțială), returul și duplicatul unui transfer numerotat pornesc fără
+      număr alocat, cu referința de lucru: au butonul **Alocă număr**, primesc la alocare un număr
+      propriu (următorul din serie, nu numărul originalului) și se pot șterge cât timp nu au număr.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Documentul … a fost numerotat | Ștergerea unui transfer care are număr alocat | Anulați transferul (**Anulează**) în loc să-l ștergeți; rămâne în evidență cu numărul lui |
-| (niciun mesaj, referința nu se schimbă la **Alocă număr**) | Tipul de operație nu are **Secvență la cerere**, sau transferul are deja număr alocat | Completați **Secvență la cerere** pe tipul de operație; un transfer se numerotează o singură dată |
-| (niciun mesaj, referința nu se schimbă la **Alocă număr** pe o restanță, un retur sau un duplicat) | Documentul a preluat numărul alocat al transferului original (limitare, vezi secțiunea 11) | Până la corectarea modulului, evitați restanțele pe tipurile de operație cu serie oficială (vezi secțiunea 11) |
+| (butonul **Alocă număr** nu apare pe transfer) | Transferul are deja număr alocat, este anulat, sau tipul lui de operație nu are **Secvență la cerere** | Un transfer se numerotează o singură dată; pentru un tip de operație nou, completați **Secvență la cerere** (pasul 1) |
 
 ## 10. Capturi de ecran
 
@@ -204,14 +216,13 @@ Regenerare:
 - Prezentați cele două referințe: cea **de lucru** (secvența standard, consumată și de ciorne) și
   numărul **oficial** (secvența la cerere, consumat doar la **Alocă număr**).
 - Recomandați alocarea numărului înainte de validare și de tipărirea documentului.
-- Butonul **Alocă număr** apare pe transfer în orice stare (și pe tipurile de operație fără
-  secvență la cerere, unde nu face nimic); instruiți operatorii să-l folosească doar pe documentele
-  care pleacă efectiv.
-- **Limitare de verificat la implementare:** restanțele (create la validarea parțială), retururile
-  și duplicatele unui transfer numerotat preiau numărul alocat al originalului: primesc referința
-  de lucru, dar **Alocă număr** nu le mai dă un număr oficial propriu și nu pot fi șterse (mesajul
-  **Documentul … a fost numerotat**, cu numărul originalului). Până la corectarea modulului,
-  evitați validarea parțială cu restanță pe tipurile de operație cu serie oficială.
+- Butonul **Alocă număr** apare doar pe transferurile care se pot numerota (fără număr alocat,
+  neanulate, pe un tip de operație cu **Secvență la cerere**); instruiți operatorii să-l folosească
+  doar pe documentele care pleacă efectiv.
+- Restanțele (create la validarea parțială), retururile și duplicatele unui transfer numerotat
+  pornesc fără număr oficial, cu referința de lucru, și se numerotează separat cu **Alocă număr**.
+- La actualizarea unei baze în producție la versiunea 19.0.1.0.3, migrarea golește numărul alocat
+  preluat de copiile create înainte (vezi nota din secțiunea 5).
 - Numărul alocat nu se poate schimba sau reda din interfață; o greșeală se corectează anulând
   documentul și emițând unul nou.
 
