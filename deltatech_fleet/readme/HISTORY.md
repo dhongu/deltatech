@@ -1,3 +1,8 @@
+## 20.0.1.0.3 (2026-12-08)
+
+- Complete Romanian translation: map sheets, fuel logs, fuel cards,
+  routes, locations, vehicle fields and the map sheet report.
+
 ## 20.0.1.0.2 (2026-10-22)
 
 - Listed on Odoo Apps as *Fleet Map Sheets & Fuel* (was *Fleet Routes and Map Sheets*). The technical name `deltatech_fleet` does not change.
