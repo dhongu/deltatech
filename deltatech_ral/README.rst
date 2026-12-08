@@ -19,9 +19,9 @@ RAL Pigments
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_ral/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_ral
-    :alt: 5 automated tests · 87% code coverage
+    :alt: 7 automated tests · 87% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -86,6 +86,16 @@ Limitations
 
 Changelog
 =========
+
+19.0.1.0.9 (2026-12-03)
+-----------------------
+
+- Fix: changing the product on a draft manufacturing order now clears
+  the RAL pigment deduced for the previous product when the new product
+  has no matching color, so the old pigment is no longer used for the
+  generic ``RAL 0000`` component. An explicit ``ral_id`` given when the
+  order is created is kept, it is no longer overwritten by the pigment
+  deduced from the color (#3547).
 
 19.0.1.0.8 (2026-11-03)
 -----------------------

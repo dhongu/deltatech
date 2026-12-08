@@ -74,6 +74,12 @@ Usage
 Changelog
 =========
 
+19.0.1.2.6 (2026-12-08)
+-----------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
 19.0.1.2.5 (2026-10-09)
 -----------------------
 

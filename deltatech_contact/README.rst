@@ -19,9 +19,9 @@ Contact Personal Data
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_contact/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_contact/tests
-    :alt: 8 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_contact
+    :alt: 17 automated tests · 86% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -38,15 +38,19 @@ same fields are on the form of a contact added from a company and on the
 quick-create form.
 
 **Birthdate and gender from the CNP.** When a CNP is entered, the
-birthdate is taken from digits 2 to 7 and the gender from the first
-digit. Changing the birthdate rewrites the date digits of the CNP and
-recomputes its check digit.
+birthdate is taken from digits 2 to 7 (century from the first digit: 1-2
+= 1900s, 3-4 = 1800s, 5-6 = 2000s) and the gender from the first digit
+(odd = male, even = female). For foreign residents (first digit 7, 8, 9)
+the century is not known, so only the gender is filled (7, 8) and the
+birthdate stays as entered. A typed CNP is never rewritten. Changing the
+birthdate by hand on a valid CNP rewrites the date digits and recomputes
+the check digit.
 
 **CNP validation.** The CNP must have 13 digits and a valid check digit.
 Saving an existing contact with an invalid CNP stops with the message
-*CNP invalid*. On a new contact, created from the form or by import, an
-invalid CNP is cleared on save, without a message. An empty CNP is
-accepted.
+*CNP invalid*. On a new contact an invalid CNP is also refused; only on
+file import (install mode) is an invalid CNP cleared on save, without a
+message. An empty CNP is accepted.
 
 **Means of transport.** The field **Mean Transport** (for example the
 plate number of a delegate's car) is shown under *Reference* in the
@@ -145,6 +149,30 @@ contact of type **Person** with the address type **Contact**.
 
 Changelog
 =========
+
+19.0.1.4.18 (2026-12-02)
+------------------------
+
+- CNP: a typed CNP is no longer rewritten by the birthdate onchange
+  (wrong check digit is now reported by the *CNP invalid* constraint),
+  dhongu/deltatech#3921.
+- CNP: non-digit input, 8-11 digits or an invalid date no longer raise a
+  server error, dhongu/deltatech#3379, dhongu/deltatech#3922.
+- CNP: correct century (3/4 = 1800s, 5/6 = 2000s) and gender (7 male, 8
+  female, 9 none) from the first digit, dhongu/deltatech#3924.
+- An invalid CNP is cleared on create only in import (install) mode, as
+  documented; otherwise the constraint raises, dhongu/deltatech#3923.
+- The personal data group is visible in the popup of a contact added
+  from a company, dhongu/deltatech#3925.
+
+19.0.1.4.17 (2026-11-28)
+------------------------
+
+- The system parameter ``contact.get_name_only`` works again in Odoo 19:
+  the display name of a contact of type *Contact* is overridden in
+  ``_get_complete_name()`` (the old ``_get_contact_name()`` no longer
+  exists), so the company is no longer shown before the person name
+  (CONTACT-008, dhongu/deltatech#3926).
 
 19.0.1.4.16 (2026-11-24)
 ------------------------

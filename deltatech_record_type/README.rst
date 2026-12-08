@@ -19,9 +19,9 @@ Record Types
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_record_type/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-18%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_record_type
-    :alt: 16 automated tests · 79% code coverage
+    :alt: 18 automated tests · 79% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -241,6 +241,15 @@ expose the type as a dimension through **Custom Group**.
 
 Changelog
 =========
+
+19.0.1.1.23 (2026-12-08)
+------------------------
+
+- On a quotation with an order type, the values set by the type (e.g.
+  salesperson, sales team, warehouse) are kept when the customer is
+  chosen after the type. Before, the standard recomputed them from the
+  customer and the salesperson, so the order could be invoiced on the
+  journal of the type and delivered from another warehouse.
 
 19.0.1.1.22 (2026-10-22)
 ------------------------

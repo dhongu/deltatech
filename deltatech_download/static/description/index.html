@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 1 automated test</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 6 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:84%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">100% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">84% code coverage</div>
     </div>
   </div>
 </div>
@@ -45,6 +45,11 @@
        style="padding:10px 22px;"><span class="fa fa-cogs" style="margin-right:6px;" aria-hidden="true"></span>Configuration</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -68,8 +73,84 @@ new browser tab, ready to read or print, and nothing piles up in the downloads f
 <p>To keep the standard download for a report, activate the developer mode, go to
 <em>Settings &gt; Technical &gt; Actions &gt; Reports</em>, open the report and check <strong>Direct Download</strong>.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Print a document</strong></p>
+<p>Open the document, for example a customer invoice, click the gear icon next to its number, then
+<strong>Print</strong> and choose the report (here <strong>Invoice PDF</strong>). The <strong>Print</strong> button in the invoice header works
+the same way.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Posted customer invoice INV/2026/00001, a consulting line on account 704000 with 21% VAT, total 1,210.00 lei; the gear menu is open, with the Print submenu and Invoice PDF highlighted" src="en/01_meniu_tiparire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Posted customer invoice INV/2026/00001, a consulting line on account 704000 with 21% VAT, total 1,210.00 lei; the gear menu is open, with the Print submenu and Invoice PDF highlighted</span>
+  </div>
+</div>
+<p>The report opens right away in a new browser tab, in the browser's PDF viewer, ready to read, print or
+save. Nothing is added to the downloads folder. Allow pop-ups for the Odoo address in the browser: if the
+new tab is blocked, the report falls back to the standard download.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoice INV/2026/00001 as it opens in the new tab, with the company header, the customer, the invoice line and the total" src="en/02_raport_tab_nou.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoice INV/2026/00001 as it opens in the new tab, with the company header, the customer, the invoice line and the total</span>
+  </div>
+</div>
+<p>On phones and tablets, and for reports printed through an IoT box, the standard Odoo download is kept.</p>
+<p><strong>Keep the standard download for a report</strong></p>
+<p>Activate the developer mode and go to <strong>Settings &gt; Technical &gt; Actions &gt; Reports</strong>. Find the report, for
+example <strong>Invoice PDF</strong> on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.move</code>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Reports list with the Action Name, Model Name, Template Name and Report Type columns; the Invoice PDF row is highlighted" src="en/03_lista_rapoarte.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Reports list with the Action Name, Model Name, Template Name and Report Type columns; the Invoice PDF row is highlighted</span>
+  </div>
+</div>
+<p>Open it, go to the <strong>Advanced Properties</strong> tab, check <strong>Direct Download</strong> and save. The report is
+downloaded as a file again, both from the <strong>Print</strong> menu and from the document buttons that print the
+same report; the other reports keep opening in a new tab. The <strong>Print</strong> button in the invoice header
+prints the default PDF template of the customer or journal (by default <strong>Invoice PDF</strong>), so check
+<strong>Direct Download</strong> on that report.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoice PDF report form, Advanced Properties tab, with Direct Download checked" src="en/04_descarcare_directa.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoice PDF report form, Advanced Properties tab, with Direct Download checked</span>
+  </div>
+</div>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>The PDF handler no longer runs the close callbacks itself: in Odoo 19 the action service already
+  calls <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">onClose</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">act_window_close</code> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">close_on_report_download</code>) when a handler returns a truthy
+  result, so they ran twice (#3514). When the new tab is blocked by the popup blocker, the handler
+  now steps aside and the standard download runs. Covered by a Hoot test
+  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">static/tests/pdf_report_handler.test.js</code>).</li>
+<li>Consultant sheet and usage section updated for the blocked-popup fallback.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-02)</span></h2>
+<ul>
+<li>The Direct Download flag now reaches the PDF handler: it is kept by the action cleaning
+  (Print menu) and added to the dictionary returned by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">report_action</code> (buttons), so a report
+  with Direct Download checked is downloaded instead of opened in a new tab (#3513).</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) and usage section (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code>), with
+  screenshots generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code>.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-06)</span></h2>
 <ul>
 <li>Apps Store description: what the module does and why, with a Configuration section for

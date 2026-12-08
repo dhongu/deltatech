@@ -19,9 +19,9 @@ Mail Substitution
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_mail/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-24%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-27%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_mail
-    :alt: 24 automated tests · 96% code coverage
+    :alt: 27 automated tests · 97% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -98,12 +98,15 @@ company of the database.
    |Body Substitution form: Body Part Echipa Vânzări, Substitution
    Echipa Demo Mesaje SRL –| vanzari@demo-mesaje.ro
 
-5. **Company email as sender**: set the system parameter
-   ``mail.use_company_email`` to ``True`` (**Settings → Technical →
-   Parameters → System Parameters**). Posted messages and queued emails
-   are then sent from the email address of the author's company; an
-   explicit sender (incoming email, template) is kept. The company must
-   have an email address, otherwise posting a message is refused.
+5. **Company email as sender**: tick **Use Company Email** in **Settings
+   → Discuss** (it sets the system parameter ``mail.use_company_email``,
+   also visible under **Settings → Technical → Parameters → System
+   Parameters**). Posted messages are then created with the email
+   address of the author's company as sender; an explicit sender
+   (incoming email, template) is kept on the message. Queued emails are
+   always sent from the author's company address when the option is on,
+   whatever sender they had. The company must have an email address,
+   otherwise posting a message is refused.
 
    |System parameter mail.use_company_email with value True|
 
@@ -120,6 +123,22 @@ the rules; internal users can only read them.
 
 Changelog
 =========
+
+19.0.1.0.9 (2026-12-02)
+-----------------------
+
+- Fix: a plain-text message body that matches no *Body Substitution*
+  rule is no longer declared HTML; it keeps the native escaping. Only a
+  body that was really changed becomes HTML. (#3541)
+- Fix: the settings model was not loaded by the module, so the option
+  had no field. **Use Company Email** is now a checkbox in **Settings →
+  Discuss** (before, only the system parameter existed). (#4093)
+- The posted messages use the same company as the queued emails (the
+  author's company), not the current user's. (#4093)
+- *Body Substitution* has a form view; the documentation states that an
+  explicit sender is kept only on posted messages, while queued emails
+  are always sent from the company address when the option is on.
+  (#4093)
 
 19.0.1.0.8 (2026-11-11)
 -----------------------

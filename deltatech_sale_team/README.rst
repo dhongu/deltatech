@@ -19,9 +19,9 @@ Sale Team Access Control
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_team/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_team
-    :alt: 7 automated tests · 100% code coverage
+    :alt: 10 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -58,6 +58,14 @@ the same user still applies.
 
 Changelog
 =========
+
+19.0.1.0.7 (2026-12-02)
+-----------------------
+
+- Fix: the *Personal Partners* rule now lets a salesperson see the
+  contacts they follow. It used to compare follower subscription ids
+  with the partner id of the user. On existing databases, the update
+  rewrites the rule, which is loaded as no-update data.
 
 19.0.1.0.6 (2026-11-30)
 -----------------------

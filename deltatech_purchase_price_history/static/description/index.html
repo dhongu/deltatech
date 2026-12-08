@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 1 automated test</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 9 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
       </div>
@@ -60,7 +60,8 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-cart" style="" aria-hidden="true"></span></span><div>Minimum, maximum and average purchase prices from the last 12 months are displayed in the Purchase tab of the
   product form.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div>The values are stored and computed daily by a scheduled action, which can also be run manually.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The values are computed from the product lines of posted vendor bills, by accounting date: the line amount
-  without taxes, after discount, divided by the quantity. Vendor credit notes are not taken into account.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The values are per product, not per variant: all the variants of a product are computed together.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div>The values are always in the company's currency.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>The average is the simple average of the bill lines, not weighted by the quantity.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div>Not recommended for multi-company environments: the bills of all companies are computed together.</div></div></li></ul>
+  without taxes, after discount, divided by the quantity converted to the unit of measure of the product.
+  Vendor credit notes and lines with a zero or negative amount are not taken into account.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-cart" style="" aria-hidden="true"></span></span><div>A product without vendor bills in the last 12 months is reset.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The values are per product, not per variant: all the variants of a product are computed together.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div>The values are per company, in the company's currency: each company sees only its own bills.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div>The average is the simple average of the bill lines, not weighted by the quantity.</div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
@@ -80,7 +81,8 @@
 </div>
 <ol start="2">
 <li>For each product line, the price is the line amount in the company currency (after discount, without taxes)
-   divided by the quantity.</li>
+   divided by the quantity converted to the unit of measure of the product. Lines with a zero or negative
+   amount are ignored.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -126,16 +128,22 @@
 <p>Limits:</p>
 <ul>
 <li>The average is the simple average of the bill lines, not weighted by the quantity.</li>
-<li>The price is per unit of measure of the bill line: if a product is billed in different units (unit and box),
-  the values mix them.</li>
 <li>The values are per product, not per variant: all the variants of a product are computed together.</li>
-<li>A product without vendor bills in the last 12 months keeps the last computed values.</li>
 <li>The Purchase tab of the product is shown only to the users of the Purchase app.</li>
-<li>Not recommended for multi-company databases: the bills of all companies are computed together.</li>
+<li>The values are per company: each company sees the prices of its own bills, in its own currency.</li>
 </ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>Products without vendor bills in the last 12 months are reset instead of keeping the old values.</li>
+<li>The unit price is converted to the unit of measure of the product.</li>
+<li>Lines with a zero or negative amount (free items, discount lines) are no longer taken into account.</li>
+<li>The values are per company (company dependent fields, in the company currency).</li>
+<li>The fields are read-only and use the Product Price precision.</li>
+<li>Tests for the excluded bills, the unit of measure conversion, the reset and multi-company.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Description rewritten after the code: simple average, vendor credit notes excluded, values per product.</li>

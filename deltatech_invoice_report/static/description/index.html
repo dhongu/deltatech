@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 10 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 14 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:94%;background-color:#57B952;"></div>
       </div>
@@ -129,17 +129,20 @@ available immediately after installation, trigger the cron manually:</p>
 </ol>
 <p>Quantities are converted to the unit of measure of the product and include all
    its variants. The rows are read-only.
-3. Click <strong>Refresh</strong> under the table to rebuild the history of this product
+3. Next to <strong>Refresh</strong>, <strong>Last computed:</strong> shows when the history of the product
+   was last rebuilt, by <strong>Refresh</strong> or by the scheduled action; invoices posted
+   after that moment are not in the table yet. It is hidden until the first run.
+4. Click <strong>Refresh</strong> under the table to rebuild the history of this product
    immediately from all posted invoices; otherwise the daily scheduled action
    refreshes it.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and the Refresh button under the table are highlighted" src="en/01_produs_istoric.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button, the Refresh button under the table and the Last computed date next to it are highlighted" src="en/01_produs_istoric.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and the Refresh button under the table are highlighted</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button, the Refresh button under the table and the Last computed date next to it are highlighted</span>
   </div>
 </div>
 <p>These are invoiced quantities, not stock quantities: they can differ from
@@ -206,7 +209,8 @@ receipts and deliveries (uninvoiced receipts, invoices issued before delivery).<
 <p>The scheduled action <strong>Update Product Invoice History by Year</strong> (<strong>Settings &gt;
 Technical &gt; Automation &gt; Scheduled Actions</strong>, in developer mode) runs once per
 day and rebuilds the history of all products. Use <strong>Run Manually</strong> to build it
-right after installation or after an invoice import.</p>
+right after installation or after an invoice import. Each run also updates the
+<strong>Last computed</strong> date on the History tab of every product.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Scheduled action Update Product Invoice History by Year: model Product, executed every 1 day, active, with the Run Manually button highlighted" src="en/05_actiune_programata.png"/>
@@ -220,6 +224,15 @@ right after installation or after an invoice import.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.13 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>The History tab shows when the yearly quantities were last computed (by the <strong>Refresh</strong> button or
+  by the nightly cron).</li>
+<li>Clean-up: removed code that was no longer used in 19.0 (the old ORM computation of the history,
+  the region/supplier grouping of the invoice analysis, a fully commented file) and the
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">last_sale_date</code> field, which was never filled; a migration script drops its column
+  (INVOICEHISTORY-002).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-02)</span></h2>
 <ul>
 <li>Fix: the <strong>Invoiced</strong> smart button (described as "View Invoices") was missing from the product
@@ -388,7 +401,7 @@ right after installation or after an invoice import.</p>
               <span class="d-block" style="font-size:13px;color:#3d4752;">Accounting</span>
             </span>
           </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery form invoice</p>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery from invoice</p>
         </div>
       </a>
     </div>

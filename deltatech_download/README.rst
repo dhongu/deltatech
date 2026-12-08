@@ -16,11 +16,14 @@ Download File
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_download
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_download/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_download
-    :alt: 1 automated test · 100% code coverage
+    :alt: 6 automated tests · 84% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 By default, Odoo downloads every PDF report as a file, and the user has
 to open it from the downloads folder to look at it or print it. With
@@ -53,8 +56,80 @@ To keep the standard download for a report, activate the developer mode,
 go to *Settings > Technical > Actions > Reports*, open the report and
 check **Direct Download**.
 
+Usage
+=====
+
+**Print a document**
+
+Open the document, for example a customer invoice, click the gear icon
+next to its number, then **Print** and choose the report (here **Invoice
+PDF**). The **Print** button in the invoice header works the same way.
+
+|Posted customer invoice INV/2026/00001, a consulting line on account
+704000 with 21% VAT, total 1,210.00 lei; the gear menu is open, with the
+Print submenu and Invoice PDF highlighted|
+
+The report opens right away in a new browser tab, in the browser's PDF
+viewer, ready to read, print or save. Nothing is added to the downloads
+folder. Allow pop-ups for the Odoo address in the browser: if the new
+tab is blocked, the report falls back to the standard download.
+
+|Invoice INV/2026/00001 as it opens in the new tab, with the company
+header, the customer, the invoice line and the total|
+
+On phones and tablets, and for reports printed through an IoT box, the
+standard Odoo download is kept.
+
+**Keep the standard download for a report**
+
+Activate the developer mode and go to **Settings > Technical > Actions >
+Reports**. Find the report, for example **Invoice PDF** on
+``account.move``.
+
+|Reports list with the Action Name, Model Name, Template Name and Report
+Type columns; the Invoice PDF row is highlighted|
+
+Open it, go to the **Advanced Properties** tab, check **Direct
+Download** and save. The report is downloaded as a file again, both from
+the **Print** menu and from the document buttons that print the same
+report; the other reports keep opening in a new tab. The **Print**
+button in the invoice header prints the default PDF template of the
+customer or journal (by default **Invoice PDF**), so check **Direct
+Download** on that report.
+
+|Invoice PDF report form, Advanced Properties tab, with Direct Download
+checked|
+
+.. |Posted customer invoice INV/2026/00001, a consulting line on account 704000 with 21% VAT, total 1,210.00 lei; the gear menu is open, with the Print submenu and Invoice PDF highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_download/static/description/en/01_meniu_tiparire.png
+.. |Invoice INV/2026/00001 as it opens in the new tab, with the company header, the customer, the invoice line and the total| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_download/static/description/en/02_raport_tab_nou.png
+.. |Reports list with the Action Name, Model Name, Template Name and Report Type columns; the Invoice PDF row is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_download/static/description/en/03_lista_rapoarte.png
+.. |Invoice PDF report form, Advanced Properties tab, with Direct Download checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_download/static/description/en/04_descarcare_directa.png
+
 Changelog
 =========
+
+19.0.0.1.7 (2026-12-04)
+-----------------------
+
+- The PDF handler no longer runs the close callbacks itself: in Odoo 19
+  the action service already calls ``onClose`` and ``act_window_close``
+  (``close_on_report_download``) when a handler returns a truthy result,
+  so they ran twice (#3514). When the new tab is blocked by the popup
+  blocker, the handler now steps aside and the standard download runs.
+  Covered by a Hoot test (``static/tests/pdf_report_handler.test.js``).
+- Consultant sheet and usage section updated for the blocked-popup
+  fallback.
+
+19.0.0.1.6 (2026-12-02)
+-----------------------
+
+- The Direct Download flag now reaches the PDF handler: it is kept by
+  the action cleaning (Print menu) and added to the dictionary returned
+  by ``report_action`` (buttons), so a report with Direct Download
+  checked is downloaded instead of opened in a new tab (#3513).
+- Consultant sheet (``readme/FISA_CONSULTANT.md``) and usage section
+  (``readme/USAGE.md``), with screenshots generated by
+  ``tests/test_screenshots.py``.
 
 19.0.0.1.5 (2026-10-06)
 -----------------------

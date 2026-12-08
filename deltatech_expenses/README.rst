@@ -19,9 +19,9 @@ Expenses Deduction
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_expenses/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-78%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-79%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_expenses
-    :alt: 78 automated tests · 91% code coverage
+    :alt: 79 automated tests · 91% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -140,6 +140,15 @@ Changelog
 
 Changelog
 =========
+
+19.0.3.12.7 (2026-12-03)
+------------------------
+
+- Fix: the 19.0.3.0.0 migration from partners to employees now works per
+  deduction company: the employee is searched and created in the company
+  of the deduction and the update only touches the deductions of that
+  company, instead of giving one employee to the deductions of all
+  companies that share a work contact (#3385).
 
 19.0.3.12.6 (2026-11-28)
 ------------------------

@@ -16,11 +16,14 @@ Logistic Documents
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_logistic_docs
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2073%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_logistic_docs/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_logistic_docs
-    :alt: 5 automated tests · 73% code coverage
+    :alt: 22 automated tests · 87% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Shipping documents such as CMRs, certificates of origin or signed
 delivery notes are often attached to a different record than the one the
@@ -47,6 +50,18 @@ them in a kanban, list or form view.
   For other journal entries only the entry's own attachments are
   counted.
 
+**Original Bills for bills without a main attachment**: the standard
+**Print → Original Bills** report prints the vendor's document set as
+the bill's main attachment. When the bill has no printable main
+attachment, the report takes a PDF or image found along the flow: first
+the bill's own files, then those of its purchase orders, then those of
+its receipts, the newest first. XML and other files that cannot be
+printed are skipped, as are files the company's own users sent by
+message (such as the purchase order mailed to the vendor). The report is
+offered in the Print menu when the bill has a main attachment or when
+such a document is found along the flow; on a selection of more than 20
+bills it is offered without this check, to keep the menu fast.
+
 **New files on the right document**: an attachment created from the view
 opened by the button is linked by default to the document the button was
 clicked on.
@@ -62,8 +77,95 @@ The module adds no menu and needs no configuration.
 .. contents::
    :local:
 
+Usage
+=====
+
+The module needs no configuration: the **Documents** button appears on
+sales orders, purchase orders, transfers and invoices or bills as soon
+as it is installed.
+
+**See the documents of the whole flow**
+
+1. Open a purchase order (**Purchase → Orders → Purchase Orders**). The
+   **Documents** button counts the files attached to the order, its
+   receipts and its bills.
+
+   |Purchase order P00001 of vendor Ambalaje Carpați SRL with the
+   Documents button highlighted, showing 3 documents|
+
+2. Open the receipt of the order (**Inventory → Operations → Transfers →
+   Receipts**): the same button shows the files of the receipt, the
+   purchase order and its bills.
+
+   |Receipt WH/IN/00001 in Done state with source document P00001 and
+   the Documents button highlighted, showing 3 documents|
+
+3. Open the vendor bill (**Invoicing → Vendors → Bills**): the button
+   gathers the files of the bill, of the purchase orders linked to its
+   lines and of their receipts. Sales orders, deliveries and customer
+   invoices work the same way.
+
+   |Posted vendor bill BILL/2026/12/0001 with reference FZ 1043 and the
+   Documents button highlighted, showing 3 documents|
+
+4. Click **Documents**. The attachments open in a kanban, list or form
+   view, each card with a **Download** button. A file added from this
+   view is attached to the document you started from. Files with the
+   ``.zplpdf`` extension are downloaded as raw data, for label printers.
+
+   |Attachments opened from the bill: eFactura_FZ1043.xml, CMR_55871.pdf
+   and Factura_FZ1043.pdf, each with the Download button highlighted|
+
+**Print the original bill when the bill has no main attachment**
+
+5. On the vendor bill, open the ⚙ menu → **Print** → **Original Bills**.
+   The option is shown when the bill has a main attachment, or when a
+   PDF or image is found along the flow.
+
+   |The bill's gear menu open on Print, with Invoice PDF, Original Bills
+   and PDF without Payment; Original Bills is highlighted|
+
+6. The vendor's document is printed with a banner naming the record it
+   comes from. Without a printable main attachment, only PDF files and
+   images are taken: first the bill's own files, then those of its
+   purchase orders, then those of its receipts, the newest first. XML
+   files such as e-Factura are skipped, and so are files your own users
+   sent by message, such as the purchase order mailed to the vendor with
+   **Send PO**. When several bills are printed together, each bill gets
+   its own document.
+
+   |Original Bills PDF: the vendor's invoice FZ 1043 with the P00001 (FZ
+   1043) banner in the top right corner, taken from the purchase order|
+
+.. |Purchase order P00001 of vendor Ambalaje Carpați SRL with the Documents button highlighted, showing 3 documents| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_logistic_docs/static/description/en/01_comanda_achizitie_documente.png
+.. |Receipt WH/IN/00001 in Done state with source document P00001 and the Documents button highlighted, showing 3 documents| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_logistic_docs/static/description/en/02_receptie_documente.png
+.. |Posted vendor bill BILL/2026/12/0001 with reference FZ 1043 and the Documents button highlighted, showing 3 documents| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_logistic_docs/static/description/en/03_factura_furnizor_documente.png
+.. |Attachments opened from the bill: eFactura_FZ1043.xml, CMR_55871.pdf and Factura_FZ1043.pdf, each with the Download button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_logistic_docs/static/description/en/04_documente_din_flux.png
+.. |The bill's gear menu open on Print, with Invoice PDF, Original Bills and PDF without Payment; Original Bills is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_logistic_docs/static/description/en/05_meniu_facturi_originale.png
+.. |Original Bills PDF: the vendor's invoice FZ 1043 with the P00001 (FZ 1043) banner in the top right corner, taken from the purchase order| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_logistic_docs/static/description/en/06_facturi_originale_pdf.png
+
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-04)
+-----------------------
+
+- Original vendor bill report: a bill without a main attachment now
+  prints the PDF or image found on the bill, its purchase orders or its
+  receipts, in this order (issue #3521). XML and other unprintable files
+  are skipped, and in a batch each bill gets its own document. Files
+  sent by the company's own users (the purchase order mailed to the
+  vendor) are never taken, and a main attachment that cannot be printed
+  falls back to the flow. Print → Original Bills is offered on such
+  bills too.
+- Receipts of purchase orders now see the main attachment of the order's
+  bills.
+- On a selection of more than 20 bills, Print → Original Bills is
+  offered without looking for a document on each bill, to keep the menu
+  fast.
+- The Download button on the attachment card no longer covers the date.
+- Consultant sheet (readme/FISA_CONSULTANT.md), USAGE.md and
+  screenshots.
 
 19.0.1.0.5 (2026-11-03)
 -----------------------

@@ -19,9 +19,9 @@ Kit Price on Sale Orders
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_kit_price/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2073%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_kit_price
-    :alt: 2 automated tests · 73% code coverage
+    :alt: 3 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -77,19 +77,23 @@ Usage
 Changelog
 =========
 
-19.0.0.0.3
-==========
+19.0.0.0.5 (2026-12-03)
+-----------------------
 
-- Own module icon, instead of the generic gears it had.
-
-Changelog
-=========
+- Fix: the template-level fallback for the kit bill no longer picks a
+  bill dedicated to another variant of the same template; only bills
+  without a specific variant are used (#3394).
 
 19.0.0.0.4 (2026-10-22)
 -----------------------
 
 - Listed on Odoo Apps as *Kit Price on Sale Orders* (was *Kit Price*).
   The technical name ``deltatech_kit_price`` does not change.
+
+19.0.0.0.3 (2026-09-29)
+-----------------------
+
+- Own module icon, instead of the generic gears it had.
 
 19.0.0.0.2 (2026-08-15)
 -----------------------

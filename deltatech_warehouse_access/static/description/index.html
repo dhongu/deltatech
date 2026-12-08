@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 3 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 7 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
       </div>
@@ -61,9 +61,9 @@
 authorized users, and only those users can click <strong>Validate</strong> on its transfers. Other stock users
 keep working with the transfers (they can see, prepare and edit them), but the transfers are
 validated only by the people responsible for that warehouse.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Users per warehouse</span><div>a <strong>Users</strong> tab on the warehouse form lists the users allowed to
-  validate its transfers. The tab is shown in developer mode, on databases with several
-  warehouses or with multi-step routes enabled.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Validation check</span><div>when a user who is not in the list clicks <strong>Validate</strong> on a transfer whose
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Users per warehouse</span><div>a <strong>Users</strong> field on the warehouse form lists the users allowed to
+  validate its transfers. It is shown to inventory administrators, on any database, including
+  one with a single warehouse and one-step routes.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Validation check</span><div>when a user who is not in the list clicks <strong>Validate</strong> on a transfer whose
   operation type belongs to that warehouse, the validation is refused with an access error that
   names the user and the warehouse.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Only validation is restricted</span><div>viewing, creating, editing, confirming and cancelling
   transfers follow the standard Odoo access rights.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Validate button only</span><div>stock moves done without the <strong>Validate</strong> button of a transfer
@@ -73,24 +73,23 @@ validated only by the people responsible for that warehouse.</p>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Choosing the Users of a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Warehouse</span></h2>
-<p>The <strong>Users</strong> tab is shown in developer mode, on the warehouse form of a database with at least
-two warehouses or with <em>Multi-Step Routes</em> enabled.</p>
+<p>The <strong>Users</strong> field is shown on the warehouse form to inventory administrators
+(<em>Inventory / Administrator</em>).</p>
 <ol>
-<li>Activate the developer mode.</li>
 <li>Go to <em>Inventory &gt; Configuration &gt; Warehouses</em> and open the warehouse.</li>
-<li>Open the <strong>Users</strong> tab and, with <strong>Add User</strong>, pick the internal users allowed to validate the
+<li>In the <strong>Users</strong> field, under <strong>Short Name</strong>, pick the internal users allowed to validate the
    transfers of this warehouse. Add the inventory administrators too if they have to validate:
    the check applies to every user.</li>
 <li>Save the warehouse.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button" src="en/01_depozit_tab_utilizatori.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Depozit central warehouse: the highlighted Users field lists Administrator and Ana Ionescu" src="en/01_depozit_tab_utilizatori.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Depozit central warehouse: the highlighted Users field lists Administrator and Ana Ionescu</span>
   </div>
 </div>
 <p>A warehouse with an empty <strong>Users</strong> list is not restricted.</p>
@@ -126,6 +125,14 @@ checked.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>Fix: the <strong>Users</strong> list moved from a tab of the warehouse notebook to a field under
+  <strong>Short Name</strong>. The standard notebook is hidden on databases with one warehouse and one-step
+  routes, so the list could not be filled there; the field is now shown to inventory
+  administrators on any database, without developer mode.</li>
+<li>Fix: grammar of the English access error message.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Description: only the Validate button is restricted; the Users tab needs developer mode.</li>

@@ -19,9 +19,9 @@ Purchase Price
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_price/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-28%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-30%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_price
-    :alt: 28 automated tests · 91% code coverage
+    :alt: 30 automated tests · 91% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -150,6 +150,16 @@ rule can use **Last Purchase Price** as its base price.
 
 Changelog
 =========
+
+19.0.1.2.17 (2026-12-03)
+------------------------
+
+- **Fix: the receipt no longer overwrites the vendor price with a price
+  in the wrong unit.** When "Update product price" is on, the price of
+  the receipt (expressed in the product unit) is converted to the unit
+  of the vendor price before it is written, as already done on order
+  confirmation and bill posting. A vendor price of 120 per dozen is no
+  longer replaced by 10. Refs #3588.
 
 19.0.1.2.16 (2026-11-20)
 ------------------------

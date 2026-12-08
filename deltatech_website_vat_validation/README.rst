@@ -19,9 +19,9 @@ Website VAT Validation
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_vat_validation/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_vat_validation
-    :alt: 15 automated tests · 90% code coverage
+    :alt: 16 automated tests · 90% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -176,6 +176,15 @@ highlighted|
 
 Changelog
 =========
+
+19.0.0.3.1 (2026-11-26)
+-----------------------
+
+- A tax code already stored with spaces or punctuation between its last
+  digits (``RO12345678 9 7``) is now recognised as a duplicate when
+  another customer types it without them (``RO1234567897``). Before, the
+  search for candidates missed it and the duplicate was accepted
+  (dhongu/deltatech#3508).
 
 19.0.0.3.0 (2026-11-13)
 -----------------------

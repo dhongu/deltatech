@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 2 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 8 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:72%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:75%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">72% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">75% code coverage</div>
     </div>
   </div>
 </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -49,11 +54,117 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">An order may need more of a product than its warehouse holds, while another warehouse of the company has some. On confirmation, this module prepares a transfer from the other warehouse for the missing quantity.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Check on confirmation</span><div>Confirming a sales order checks each storable product line against the stock of the order's warehouse. Services and other non-storable products are ignored.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Transfer for the shortfall</span><div>One transfer per order moves the missing quantity from the other warehouse to the order's warehouse, for no more than the other warehouse holds, and is reserved at once.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Type and grouping</span><div><em>Type auto transfer</em> on the other warehouse sets the operation type (its internal type when empty). <em>Group Transfer With Delivery</em> on the order's warehouse groups the transfer with the order's delivery.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Traceability</span><div>The transfer gets a note linking to the order, and the order gets a message naming the transfer.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Automatic validation</span><div>When <em>Auto Confirm Transfer</em> is on for the other warehouse (the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">confirm_transfer</code> context key overrides it), the transfer is validated at once. If its products cannot all be reserved, an error stops the order confirmation.</div></div></div></li></ul>
-<p>It depends on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>. Only the first other warehouse of the company is used as the source. The warehouse form of this version does not show <em>Auto Confirm Transfer</em>.</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Check on confirmation</span><div>Confirming a sales order checks each storable product line against the forecasted stock of the order's warehouse, so stock already reserved for other orders does not count as available and planned receipts do. Services and other non-storable products are ignored.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Transfer for the shortfall</span><div>One transfer per order moves the missing quantity from the other warehouse to the order's warehouse, for no more than the free (unreserved) stock of the other warehouse, and is reserved at once.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Type and grouping</span><div><em>Type auto transfer</em> on the other warehouse sets the operation type (its internal type when empty). <em>Group Transfer With Delivery</em> on the order's warehouse links the transfer to the order's delivery through the same stock reference (the transfer still does not appear on the order's Delivery button).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Traceability</span><div>The transfer gets a note linking to the order, and the order gets a message naming the transfer.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Automatic validation</span><div>When <em>Auto Confirm Transfer</em> is on for the other warehouse (the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">confirm_transfer</code> context key overrides it), the transfer is validated at once. If its products cannot all be reserved, an error stops the order confirmation.</div></div></div></li></ul>
+<p>It depends on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>. Only the first other warehouse of the company is used as the source. The warehouse fields are in the <em>Technical Information</em> tab, visible in developer mode.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
+<p>Activate the developer mode: the fields of the module are on the warehouse form, in the
+<strong>Technical Information</strong> tab.</p>
+<ol>
+<li>Open <strong>Inventory &#8594; Configuration &#8594; Warehouses</strong> and the warehouse the goods come from. In
+   <strong>Type auto transfer</strong>, pick the operation type used for the transfers (when empty, the
+   <strong>Internal Type</strong> of the warehouse is used).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Warehouse form of Depozit Cluj, Technical Information tab: Type auto transfer highlighted, set to Depozit Cluj: Aprovizionare comenzi" src="en/01_depozit_sursa_tip_transfer.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Warehouse form of Depozit Cluj, Technical Information tab: Type auto transfer highlighted, set to Depozit Cluj: Aprovizionare comenzi</span>
+  </div>
+</div>
+<ol start="2">
+<li>On the warehouse of the orders, <strong>Group Transfer With Delivery</strong> links the transfer to the sales
+   order through the same stock reference as the delivery. Either way, the transfer does not appear
+   on the <strong>Delivery</strong> button of the order: find it by its <strong>Source Document</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Warehouse form of Depozit Bucure&#537;ti, Technical Information tab: the Group Transfer With Delivery checkbox highlighted with an orange frame, unchecked" src="en/02_depozit_comanda_grupare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Warehouse form of Depozit Bucure&#537;ti, Technical Information tab: the Group Transfer With Delivery checkbox highlighted with an orange frame, unchecked</span>
+  </div>
+</div>
+<p>The source is always the first other warehouse of the company.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
+<ol>
+<li>Open the sales order in <strong>Sales &#8594; Orders &#8594; Orders</strong>. The forecast icon next to <strong>Quantity</strong> is red
+   for the products the order's warehouse cannot cover. Click <strong>Confirm</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation S00002 with 5 cables, 60 switches and 50 sockets: the quantities highlighted, with a red forecast icon for the cable and the sockets; the Confirm button highlighted" src="en/03_comanda_ciorna_stoc_insuficient.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation S00002 with 5 cables, 60 switches and 50 sockets: the quantities highlighted, with a red forecast icon for the cable and the sockets; the Confirm button highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>On confirmation, the module creates one internal transfer from the other warehouse for the
+   missing quantities and posts <em>Transfer document &#8230; was generated</em> on the order.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales order S00002 confirmed: the chatter message Transfer document CLJ/APC/00001 was generated highlighted" src="en/04_comanda_confirmata_mesaj_transfer.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales order S00002 confirmed: the chatter message Transfer document CLJ/APC/00001 was generated highlighted</span>
+  </div>
+</div>
+<ol start="3">
+<li>Find the transfer in <strong>Inventory &#8594; Operations &#8594; Transfers &#8594; Internal</strong>, by <strong>Source Document</strong>. It
+   holds only the missing quantities: here 5 cables, because the 10 in stock are reserved for another
+   order, and 30 sockets (50 ordered &#8722; 20 in stock). Each line is capped by the free stock of the
+   source warehouse. The transfer is <strong>Ready</strong>; validate it when the goods leave.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Transfer CLJ/APC/00001, Ready, from CLJ/Stock to BUC/Stock with Source Document S00002: Demand 5.00 for the cable and 30.00 for the sockets highlighted" src="en/05_transfer_generat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Transfer CLJ/APC/00001, Ready, from CLJ/Stock to BUC/Stock with Source Document S00002: Demand 5.00 for the cable and 30.00 for the sockets highlighted</span>
+  </div>
+</div>
+<p>The shortage is taken from the forecasted stock of the order's warehouse after confirmation: stock
+reserved for other orders is not counted as available, and planned receipts (e.g. a confirmed
+purchase) reduce the transferred quantity. Cancelling the order does not cancel the transfer:
+cancel it manually in the source warehouse.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-05)</span></h2>
+<ul>
+<li>Apps Store description: <em>Auto Confirm Transfer</em> is on the warehouse form since 19.0.1.0.5; the
+  sentence saying the form does not show it is removed. No change in behavior.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-05)</span></h2>
+<ul>
+<li>Fixed SALETRANSFER-002: the <em>Auto Confirm Transfer</em> option was missing from the warehouse form,
+  so the automatic validation of the transfer could not be turned on from the interface (#4548).</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>Fixed: stock reserved for other orders was counted as available in the sale warehouse. With 10
+  units all reserved for another delivery, a new order for 5 units found no shortage and created no
+  transfer. The shortage is now taken from the forecast of the sale warehouse after confirmation
+  (it includes the delivery of the order itself and the commitments of other orders), and the
+  source warehouse only gives its free stock (before: its physical stock, including reservations).
+  Planned receipts in the sale warehouse (e.g. a confirmed purchase) now count as cover and reduce
+  the transferred quantity (#3519).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-11)</span></h2>
 <ul>
 <li>Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.</li>

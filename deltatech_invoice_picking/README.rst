@@ -22,9 +22,9 @@ Invoice Pickings
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_invoice_picking/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-23%20automated%20tests%20%C2%B7%2080%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-25%20automated%20tests%20%C2%B7%2080%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_invoice_picking
-    :alt: 23 automated tests · 80% code coverage
+    :alt: 25 automated tests · 80% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -115,9 +115,12 @@ Usage
 
 2. A draft vendor bill is created with the received quantities. The
    supplier invoice number is copied to the purchase order as **Vendor
-   Reference** and shown on the **Purchases** button of the bill; fill
-   in **Bill Reference** and **Bill Date** before **Confirm**. A receipt
-   that is already fully billed cannot be billed again.
+   Reference** and shown on the **Purchases** button of the bill; **Bill
+   Reference** is filled with the Supplier Invoice No of the billed
+   receipts (comma-separated when there are several; it stays empty if
+   the receipts have no number). Fill in **Bill Date** before
+   **Confirm**. A receipt that is already fully billed cannot be billed
+   again.
 
    |Draft vendor bill created from the receipt: the Purchases button
    shows P00101 (BM-2026-0457) and the line has 5 Birou reglabil Flex|
@@ -131,6 +134,19 @@ skipped. For a batch of receipts, fill in **Supplier Invoice No** on
 each receipt first.
 
 |Done batch BATCH/00101 with the Invoice button|
+
+**Partial delivery with a backorder**
+
+When you validate a partial delivery (for example 6 of 10 chairs) and
+create a backorder, the **To invoice** flag is set only on the delivery
+that was actually validated (**Done**), not when the backorder wizard
+opens. The backorder (state **Ready**) does not inherit the flag: it
+gets **To invoice** when it is validated in turn, and is then invoiced
+on its own quantity.
+
+|Backorder DC/OUT/00002 of order S00101, state Ready: no Invoice button,
+and on the Additional Info tab the invoice is empty and To invoice is
+not set|
 
 **Refund a return**
 
@@ -164,12 +180,35 @@ transfer, the quantities are still those of the transfer.
 .. |Done receipt of order P00101 with Supplier Invoice No BM-2026-0457 and the Bill button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/07_receptie_numar_factura.png
 .. |Draft vendor bill created from the receipt: the Purchases button shows P00101 (BM-2026-0457) and the line has 5 Birou reglabil Flex| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/08_factura_furnizor.png
 .. |Done batch BATCH/00101 with the Invoice button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/09_lot_buton_factura.png
+.. |Backorder DC/OUT/00002 of order S00101, state Ready: no Invoice button, and on the Additional Info tab the invoice is empty and To invoice is not set| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/13_comanda_restanta.png
 .. |Return of delivery DC/OUT/00001, done: no invoice, To invoice set and the Invoice button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/11_retur_de_facturat.png
 .. |Credit note created from the return: 2 Scaun ergonomic Nova, 1,089.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/12_nota_credit_retur.png
 .. |Sale order S00101, Other Info tab, with the Force Invoice Order field| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_picking/static/description/en/10_comanda_facturare_fortata.png
 
 Changelog
 =========
+
+19.0.1.0.22 (2026-12-03)
+------------------------
+
+- Consultant sheet: step 12 (partial delivery with a backorder, 6 of 10
+  chairs), a check and a manual note that To invoice is set only after
+  the actual validation, not when the backorder wizard opens; RO and EN
+  screenshots.
+
+19.0.1.0.21 (2026-12-03)
+------------------------
+
+- Fixed: the To invoice flag was set before a partial delivery was
+  validated (backorder wizard) and copied onto the backorder; it is now
+  set only on done transfers and is not copied (#3915).
+
+19.0.1.0.20 (2026-11-28)
+------------------------
+
+- Fixed: the Bill Reference of the vendor bill created from a receipt
+  stayed empty; it is now filled with the Supplier Invoice No of the
+  billed receipts.
 
 19.0.1.0.19 (2026-11-03)
 ------------------------

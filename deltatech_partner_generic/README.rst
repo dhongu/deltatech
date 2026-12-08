@@ -19,9 +19,9 @@ Generic Partner
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_partner_generic/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-32%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-34%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_partner_generic
-    :alt: 32 automated tests · 94% code coverage
+    :alt: 34 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -138,6 +138,17 @@ Usage
 
 Changelog
 =========
+
+19.0.2.0.6 (2026-12-02)
+-----------------------
+
+- A payment, and the **Register Payment** wizard, for a contact (child)
+  of the generic partner now leaves out the journals marked *Generic
+  Restriction*, the same way the invoice block already treats the
+  contacts of the generic partner (dhongu/deltatech#4300).
+- The Generic Partner setting is visible without the Sales app: it
+  already lives in the Invoicing settings since 19.0.2.0.4
+  (dhongu/deltatech#4299).
 
 19.0.2.0.5 (2026-11-03)
 -----------------------

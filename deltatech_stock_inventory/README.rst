@@ -19,9 +19,9 @@ Stock Inventory
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_inventory/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-111%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-113%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_inventory
-    :alt: 111 automated tests · 95% code coverage
+    :alt: 113 automated tests · 95% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -164,6 +164,19 @@ Usage
 
 Changelog
 =========
+
+19.0.2.10.12 (2026-12-02)
+-------------------------
+
+- *Confirm Inventory* keeps the lot, owner and package of each quant on
+  the generated inventory lines, so a product with several lots in the
+  same location is confirmed instead of failing with the duplicate-line
+  error (Refs #3673).
+- Saving the Rack/Row/Shelf/Case position without the ``warehouse``
+  context no longer silently loses it: the warehouse is taken from the
+  ``location`` in the context (also a sublocation), then from the
+  current company warehouse, otherwise a clear error is raised (Refs
+  #3581).
 
 19.0.2.10.11 (2026-11-18)
 -------------------------

@@ -16,8 +16,14 @@ Backup Attachments
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_backup_attachment
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_backup_attachment/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_backup_attachment
+    :alt: 4 automated tests · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module allows Odoo administrators to export a selective set of file
 attachments as a single ZIP archive. By providing a domain filter on the
@@ -30,11 +36,16 @@ specific records, or stored on a particular field.
 - Export attachments filtered by any Odoo domain expression (MIME type,
   related model, field name, etc.).
 - All matching files are bundled into a single downloadable ZIP archive.
-- The ZIP preserves the internal storage path of each file
-  (``store_fname``), making it suitable for off-system backups or
-  migration scenarios.
-- Only files physically present on disk (``store_fname`` set and path
-  exists) are included, avoiding broken references.
+- Works with every attachment storage: files kept in the filestore and
+  files stored in the database (``ir_attachment.location = db``) are
+  both exported.
+- Filestore files keep their internal storage path (``store_fname``) in
+  the ZIP, making it suitable for off-system backups or migration
+  scenarios; database-stored files are placed under ``db/<id>_<name>``.
+- The result screen shows how many attachments were exported and how
+  many URL attachments were skipped, and lists the attachments whose
+  content could not be read (for example, a file lost from the
+  filestore), so an incomplete backup never goes unnoticed.
 
 **📝 Example domains:**
 
@@ -55,27 +66,81 @@ Usage
 Export Attachments
 ------------------
 
-1. Go to **Settings > Technical > Database Structure > Export
-   attachment**.
-2. In the **Domain** field, enter a valid Odoo domain expression to
-   filter which attachments should be exported. The default domain
-   ``[("mimetype","not in",["application/pdf"])]`` exports every
-   attachment that is not a PDF.
-3. Click **Apply**. The wizard searches ``ir.attachment`` using the
-   domain, bundles all files found on disk into a ZIP archive, and
-   transitions to the download step.
-4. When the "Export Complete" message appears, click the **File**
-   download button to save ``ExportOdooAttachment.zip`` to your
-   computer.
-5. Click **Cancel** to close the wizard.
+1. Activate the developer mode, then go to **Settings > Technical >
+   Database Structure > Export attachment**.
 
-**Note:** Only attachments that have a physical file on the server
-(``store_fname`` populated and the file present on disk) are included in
-the ZIP. Database-stored attachments (binary stored in the column, not
-the filestore) are silently skipped.
+2. In the **Domain** field, set the rules that select the attachments to
+   export. The default domain
+   ``[("mimetype","not in",["application/pdf"])]`` exports every
+   attachment that is not a PDF. Below the rules, the editor shows how
+   many attachments match the domain.
+
+   |The Export attachment window with the Domain field set to Resource
+   Model is equal to res.partner and Resource ID is equal to the ID of
+   the partner Demo Client SRL, matching 4 records, and the Apply
+   button|
+
+3. Click **Apply**. The wizard bundles the content of the matching
+   attachments into a ZIP archive, whether it is stored in the filestore
+   or in the database, and shows the result:
+
+   - **Exported attachments**: the number of files in the archive;
+   - **URL attachments skipped (no binary content)**: link attachments,
+     which have no file to save;
+   - **Attachments without readable content (not included in the
+     archive)**: a warning listing, as ``[ID] name``, the attachments
+     that have a recorded size but whose file cannot be read (for
+     example, lost from the filestore). Recover these files from another
+     backup.
+
+   |The Export Complete screen: Exported attachments 2, URL attachments
+   skipped 1, the warning listing certificat_conformitate.txt as an
+   attachment without readable content, and the ExportOdooAttachment.zip
+   download link|
+
+4. Click **ExportOdooAttachment.zip** to download the archive, then
+   **Cancel** to close the wizard. In the archive, filestore files keep
+   their internal storage path and database-stored files are placed
+   under ``db/<id>_<name>``.
+
+   |Content of the ExportOdooAttachment.zip archive: the database-stored
+   file db/ID_fisa_client.txt and the filestore file with its internal
+   storage path, each with its size in bytes|
+
+**Note:** attachments linked to binary fields of records (for example
+product or contact images) are not returned by default. Any condition on
+``res_field`` or ``id`` removes this default filter: to export them
+**together with** the regular attachments, add
+``"|", ("res_field","=",False), ("res_field","!=",False)``;
+``("res_field","like","%")`` alone exports **only** the field
+attachments.
+
+.. |The Export attachment window with the Domain field set to Resource Model is equal to res.partner and Resource ID is equal to the ID of the partner Demo Client SRL, matching 4 records, and the Apply button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backup_attachment/static/description/en/01_asistent_export_domeniu.png
+.. |The Export Complete screen: Exported attachments 2, URL attachments skipped 1, the warning listing certificat_conformitate.txt as an attachment without readable content, and the ExportOdooAttachment.zip download link| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backup_attachment/static/description/en/02_rezultat_export.png
+.. |Content of the ExportOdooAttachment.zip archive: the database-stored file db/ID_fisa_client.txt and the filestore file with its internal storage path, each with its size in bytes| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backup_attachment/static/description/en/03_continut_arhiva.png
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-02)
+-----------------------
+
+- Fix: attachments stored in the database
+  (``ir_attachment.location = db``) are now included in the archive;
+  their content is read through the native ``raw`` field, whatever the
+  storage backend. Database-stored files are written under
+  ``db/<id>_<name>``, filestore files keep their hashed path.
+- Fix: the wizard failed with
+  ``TypeError: 'module' object is not callable`` on every export (wrong
+  ``safe_eval`` import for Odoo 19).
+- The result screen shows how many attachments were exported, how many
+  URL attachments were skipped and lists the attachments whose content
+  could not be read, instead of silently omitting them.
+- The Domain field now shows the rule editor for attachments (it had no
+  model set), at full width; the result window is titled Export
+  attachment.
+- Docs: consultant sheet (readme/FISA_CONSULTANT.md) with screenshots;
+  USAGE and DESCRIPTION updated for database-stored attachments.
 
 19.0.1.0.3 (2026-10-11)
 -----------------------

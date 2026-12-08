@@ -19,9 +19,9 @@ Website Cost Price Protection
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_cost_price/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2081%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_cost_price
-    :alt: 7 automated tests · 81% code coverage
+    :alt: 11 automated tests · 87% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -101,6 +101,20 @@ group can still add a blocked product to the cart.
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-02)
+-----------------------
+
+- Fix: the cost adjustment no longer depends on the ``price_include``
+  flag of the taxes; *Cost Price Includes Tax* now explicitly means "the
+  stored cost is a gross amount" (taxes added to / removed from the cost
+  accordingly).
+- Fix: the shop list and add-to-cart now compare the price on the same
+  basis as the product page (taxes included or excluded, following the
+  website setting).
+- Fix: for templates with several variants, the list button is hidden
+  only when the price is below the cost of every variant (the template
+  cost is 0).
 
 19.0.1.0.3 (2026-10-22)
 -----------------------

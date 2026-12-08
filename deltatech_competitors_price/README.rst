@@ -19,9 +19,9 @@ Competitors Price Tracker
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_competitors_price/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_competitors_price/tests
-    :alt: 13 automated tests
+    :alt: 14 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -80,6 +80,17 @@ Limitations
 
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-03)
+-----------------------
+
+**Fixed**
+
+- Security: the URL check and the HTTP request each resolved the host
+  name separately, so a host answering first with a public and then with
+  a private address (DNS rebinding) could still make the server call
+  internal services. The request now connects to the address that was
+  checked, keeping the host name for the certificate check.
 
 19.0.1.0.4 (2026-11-03)
 -----------------------

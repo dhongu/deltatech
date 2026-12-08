@@ -16,11 +16,14 @@ Website Floating Widgets
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_floating_widgets
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_floating_widgets/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_floating_widgets
-    :alt: 3 automated tests · 93% code coverage
+    :alt: 8 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features:
 
@@ -45,8 +48,61 @@ Features:
 .. contents::
    :local:
 
+Usage
+=====
+
+Managing the floating buttons
+-----------------------------
+
+1. Open **Website → Site → Floating Widgets**. The list shows every
+   button in display order; drag the handle to reorder.
+
+   |Floating widgets list: three buttons with icon preview, type, link,
+   shape and device visibility|
+
+2. Click **New** (or open a row) and fill in the name, icon, type and
+   link. Use *URL* for full addresses (include ``https://``), *Phone*
+   for a number (the site adds ``tel:``) and *Email* for an address (the
+   site adds ``mailto:``). Choose the button shape, colors, sequence and
+   on which devices it is shown. Untick **Active** to hide a button
+   without deleting it.
+
+   |Floating widget form with type, link and button shape highlighted|
+
+3. Open your website: the active buttons float on the right edge of
+   every page, in sequence order.
+
+   |Website home page with three floating buttons on the right edge|
+
+Access rights
+-------------
+
+Only users in the **Editor and Designer** group (Website) can create,
+edit or delete floating widgets. Other internal users have read-only
+access.
+
+.. |Floating widgets list: three buttons with icon preview, type, link, shape and device visibility| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_floating_widgets/static/description/en/01_lista_butoane.png
+.. |Floating widget form with type, link and button shape highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_floating_widgets/static/description/en/02_formular_buton.png
+.. |Website home page with three floating buttons on the right edge| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_floating_widgets/static/description/en/03_butoane_pe_site.png
+
 Changelog
 =========
+
+19.0.0.0.5 (2026-12-03)
+-----------------------
+
+- Add the consultant sheet (``FISA_CONSULTANT.md``) with screenshots,
+  the usage guide, the demo GIF and the Romanian translation
+  (``i18n/ro.po``); the sheet explains the roles: only *Editor and
+  Designer* can manage the widgets, other internal users are read-only.
+
+19.0.0.0.4 (2026-12-03)
+-----------------------
+
+- Fix: only *Website / Designer* users can create, edit or delete
+  floating widgets. Any internal user could change the public widgets
+  (links, phone) through the ORM or RPC; internal users keep read
+  access.
 
 19.0.0.0.3 (2026-09-29)
 -----------------------
