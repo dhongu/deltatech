@@ -1,3 +1,8 @@
+## 19.0.1.0.7 (2026-12-08)
+
+- Complete Romanian translation: map sheets, fuel logs, fuel cards,
+  routes, locations, vehicle fields and the map sheet report.
+
 ## 19.0.1.0.6 (2026-12-02)
 
 - The totals of a map sheet (distance, norm consumption, liters, amount) are recomputed when an existing route or fuel log is edited, not only when lines are added or removed (#3680).
