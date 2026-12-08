@@ -68,7 +68,11 @@ class FleetVehicle(models.Model):
         :return: the vehicles whose position was updated
         """
         positions = self._gps_current_positions()
-        Location = self.env["fleet.vehicle.location"].sudo()
+        # the fleet users may create, change and delete vehicle locations: no sudo needed
+        Location = self.env["fleet.vehicle.location"]
+        existing = {}
+        for location in Location.search([("vehicle_id", "in", self.ids)], order="date desc, id desc"):
+            existing[location.vehicle_id.id] = existing.get(location.vehicle_id.id, Location) | location
         updated = self.browse()
         for vehicle in self:
             position = positions.get(vehicle.id)
@@ -76,7 +80,7 @@ class FleetVehicle(models.Model):
                 continue
             lat, lng, moment, speed = position
             values = {"vehicle_id": vehicle.id, "lat": lat, "lng": lng, "date": moment, "speed": speed or 0.0}
-            locations = Location.search([("vehicle_id", "=", vehicle.id)], order="date desc, id desc")
+            locations = existing.get(vehicle.id)
             if locations:
                 locations[0].write(values)
                 # older rows (from before the last position was kept alone) are removed
