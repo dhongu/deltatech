@@ -1,9 +1,3 @@
-# 19.0.0.0.3
-
-- Own module icon, instead of the generic gears it had.
-
-# Changelog
-
 ## 19.0.0.0.5 (2026-12-03)
 
 - Fix: the template-level fallback for the kit bill no longer picks a bill
@@ -13,6 +7,10 @@
 ## 19.0.0.0.4 (2026-10-22)
 
 - Listed on Odoo Apps as *Kit Price on Sale Orders* (was *Kit Price*). The technical name `deltatech_kit_price` does not change.
+
+## 19.0.0.0.3 (2026-09-29)
+
+- Own module icon, instead of the generic gears it had.
 
 ## 19.0.0.0.2 (2026-08-15)
 

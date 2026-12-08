@@ -16,11 +16,14 @@ Invoice Receipt
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_invoice_receipt
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2082%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_invoice_receipt/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2082%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_invoice_receipt
-    :alt: 12 automated tests · 82% code coverage
+    :alt: 16 automated tests · 82% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Lets you receive goods in stock starting from the vendor bill: when a
 bill has storable products that are not on any purchase order, the
@@ -44,8 +47,8 @@ Order**, then click **Confirm** on the bill again.
 
 **Receipt validated with the bill.** When the bill is posted, the
 receipts of the orders created from bills are validated with the ordered
-quantities, and the stock moves are dated on the order date (the bill
-date).
+quantities; the stock valuation entry, when one is created, is dated on
+the bill date.
 
 **Negative quantities on purchase orders.** A purchase order line with a
 negative quantity of a storable product creates a separate return
@@ -67,8 +70,121 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+Generate the Purchase Order from a Vendor Bill
+----------------------------------------------
+
+1. Go to **Invoicing > Vendors > Bills** and click **New**.
+2. Choose the **Vendor**, enter the **Bill Reference** and the **Bill
+   Date** (it is required), then add the lines with storable products.
+   Leave the purchase document empty.
+3. Click **Confirm**.
+
+|Draft vendor bill with two storable product lines and no purchase
+document; the Confirm button and the Bill Date are highlighted|
+
+The bill stays in **Draft**. The lines with storable products that are
+on no purchase order are put on a purchase order, and a **Purchases**
+smart button opens it. A note with a link to the order is posted on the
+bill.
+
+|Draft bill after the first confirmation: the Purchases smart button
+with the generated order is highlighted and the Disc.% column shows the
+discount of the toner line|
+
+Confirm the Order and Post the Bill
+-----------------------------------
+
+1. Click the **Purchases** smart button. The order is a request for
+   quotation with the vendor, the bill reference, the products,
+   quantities, prices, discounts and taxes of the bill.
+2. Click **Confirm Order**.
+
+|Generated request for quotation: vendor reference, two lines with the
+discount column; the Confirm Order button and the vendor reference are
+highlighted|
+
+|Confirmed purchase order with the Receipt smart button and the billed
+quantities|
+
+3. Go back to the bill and click **Confirm** again. If the order is not
+   confirmed yet, the bill is not posted and the notice *Please confirm
+   purchase order before posting invoice* appears.
+
+|Posted vendor bill, state Posted, one line of 5 units with 21% tax|
+
+Receipt Validated with the Bill
+-------------------------------
+
+When the bill is posted, the receipt of the order is validated with the
+ordered quantities and the stock valuation entry, when there is one,
+takes the bill date. Open it from **Inventory > Operations > Receipts**
+or from the order.
+
+|Receipt in the Done state, received from the vendor, source document
+the vendor bill reference, demand and quantity both 5|
+
+The accounting entries come from Odoo standard: the bill, and the stock
+valuation entry of the receipt.
+
+|Journal Items tab of the posted bill: raw materials debit, deductible
+VAT debit, vendors credit|
+
+|Stock valuation entry of the receipt: goods debit and raw materials
+credit, journal Stock Valuation|
+
+Company of the Generated Order
+------------------------------
+
+The order takes the company of the bill, whatever company is active when
+you click **Confirm**. Check it in the **Other Information** tab of the
+order, field **Company**.
+
+|Generated order, Other Information tab: the Company field shows the
+company of the bill|
+
+Negative Quantities on a Purchase Order
+---------------------------------------
+
+A line with a negative quantity of a storable product on a purchase
+order creates a separate return transfer to the vendor when the order is
+confirmed. Increasing the negative quantity later adds only the
+difference. The return transfer is validated manually.
+
+|Confirmed purchase order with a line of minus 3 units at 25 and the
+Receipt smart button|
+
+|Return transfer to the vendor in the Ready state with 3 units and the
+Validate button|
+
+.. |Draft vendor bill with two storable product lines and no purchase document; the Confirm button and the Bill Date are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/01_factura_furnizor.png
+.. |Draft bill after the first confirmation: the Purchases smart button with the generated order is highlighted and the Disc.% column shows the discount of the toner line| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/02_factura_dupa_confirmare.png
+.. |Generated request for quotation: vendor reference, two lines with the discount column; the Confirm Order button and the vendor reference are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/03_comanda_generata.png
+.. |Confirmed purchase order with the Receipt smart button and the billed quantities| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/04_comanda_confirmata.png
+.. |Posted vendor bill, state Posted, one line of 5 units with 21% tax| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/05_factura_postata.png
+.. |Receipt in the Done state, received from the vendor, source document the vendor bill reference, demand and quantity both 5| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/06_receptie_validata.png
+.. |Journal Items tab of the posted bill: raw materials debit, deductible VAT debit, vendors credit| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/07_nota_factura.png
+.. |Stock valuation entry of the receipt: goods debit and raw materials credit, journal Stock Valuation| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/08_nota_stoc.png
+.. |Generated order, Other Information tab: the Company field shows the company of the bill| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/09_comanda_compania_facturii.png
+.. |Confirmed purchase order with a line of minus 3 units at 25 and the Receipt smart button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/10_comanda_linie_negativa.png
+.. |Return transfer to the vendor in the Ready state with 3 units and the Validate button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_invoice_receipt/static/description/en/11_transfer_retur.png
+
 Changelog
 =========
+
+19.0.2.0.7 (2026-12-03)
+-----------------------
+
+- Consultant sheet (``FISA_CONSULTANT.md``), usage guide with
+  screenshots and demo GIF added; screenshot tests added (#3539).
+
+19.0.2.0.6 (2026-12-03)
+-----------------------
+
+- [FIX] The purchase order generated from a vendor bill takes the
+  company of the bill, not the active company (#3539).
 
 19.0.2.0.5 (2026-11-03)
 -----------------------

@@ -16,22 +16,28 @@ Stock Picking Activity Report
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_picking_activity_report
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_picking_activity_report/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-29%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_picking_activity_report
-    :alt: 22 automated tests · 85% code coverage
+    :alt: 29 automated tests · 90% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features:
 
+- Logs, for each picking, one activity record per user and day, with the
+  time of every action.
 - Logs detailed modifications on stock pickings, including field changes
-  and line updates.
-- Captures messages posted in the chatter for a comprehensive activity
-  history.
-- Automatically tracks validation events and categorizes the number of
-  products processed (Incoming, Outgoing, or Internal).
-- Provides an Activity Report accessible via Inventory -> Reporting ->
-  Activity Report for statistical analysis.
+  (old and new value) and line updates.
+- Captures the messages and notes written in the chatter; the automatic
+  notes posted by Odoo are logged as system notes.
+- Automatically tracks validation events and the quantity of products
+  processed (Incoming, Outgoing, or Internal).
+- Provides the Activity Records report, accessible via Inventory ->
+  Reporting -> Activity Records, as a list, pivot (users by day) or
+  graph.
 - Automatically deletes activity records older than 2 months using the
   Data Recycle mechanism.
 
@@ -40,8 +46,109 @@ Features:
 .. contents::
    :local:
 
+Usage
+=====
+
+Tracking the Activity
+---------------------
+
+The module adds nothing to the transfer form: operators work on
+receipts, deliveries and internal transfers as usual. Every
+confirmation, availability check, change of a field or of a line,
+message in the chatter, validation or cancellation is added, with its
+time, to the activity record of that user for the transfer and the day.
+
+|Delivery to Ferma Verde SRL in the Done state (status bar highlighted),
+with the demand of the fertilizer line changed to 45; the chatter shows
+the note written by the operator and the automatic note about the
+updated demand|
+
+Actions done by OdooBot (automations, system imports) and the creation
+of a transfer are not logged.
+
+Reviewing the Activity Records
+------------------------------
+
+1. Go to **Inventory > Reporting > Activity Records** (visible to
+   inventory administrators). The list opens with the **This Month**
+   filter and has one row per transfer, user and day, with the
+   **Picking**, **Change Date**, **State** and **User** columns.
+
+|Activity Records list without filter: six rows for two users over three
+days, with the Change Date and User columns highlighted|
+
+2. Open a row. **Tracked Events** shows whether the user wrote a
+   **Chatter Message**, validated the transfer (**Has Validated**),
+   filled in the tracking reference (**AWB Generated**, available when
+   the Delivery module is installed) and the quantity validated as
+   **Entry**, **Exit** or **Internal Product Number**. The **Log** tab
+   lists every action with its time: ``Button Clicked``, ``Updated``
+   (old value ``->`` new value), ``Message`` and ``System note``. The
+   field labels and the automatic notes are written in the language of
+   the user who did the action (Romanian in the screenshots below).
+
+|Activity record of a delivery: Has Validated and Exit Product Number 48
+highlighted; the Log tab lists the confirmation, the demand changed to
+45, the tracking reference, the operator's message and the validation|
+
+3. Switch to the **Pivot** view to compare users day by day: **Validated
+   Count** and **Chatter Message Count** by default; add the product
+   quantities from **Measures**, then download the table to Excel if
+   needed.
+
+|Pivot of the activity records: users on rows, days on columns, with
+Validated Count and Chatter Message Count|
+
+4. The **Graph** view shows the number of records by state of the
+   transfer.
+
+|Bar graph of the activity records by state: one Ready, five Done|
+
+Automatic Cleanup
+-----------------
+
+The module installs a **Data Cleaning** rule that deletes the activity
+records older than 2 months, every day. Administrators can change the
+period (**Delta**) or switch to manual approval in **Data Cleaning >
+Configuration > Rules > Recycle Records**, rule **Stock Picking Activity
+Record**.
+
+|Data Cleaning rule Stock Picking Activity Record: Recycle Mode
+Automatic, Recycle Action Delete and Delta 2 months highlighted|
+
+.. |Delivery to Ferma Verde SRL in the Done state (status bar highlighted), with the demand of the fertilizer line changed to 45; the chatter shows the note written by the operator and the automatic note about the updated demand| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_picking_activity_report/static/description/en/01_livrare_activitate.png
+.. |Activity Records list without filter: six rows for two users over three days, with the Change Date and User columns highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_picking_activity_report/static/description/en/02_lista_inregistrari.png
+.. |Activity record of a delivery: Has Validated and Exit Product Number 48 highlighted; the Log tab lists the confirmation, the demand changed to 45, the tracking reference, the operator's message and the validation| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_picking_activity_report/static/description/en/03_inregistrare_jurnal.png
+.. |Pivot of the activity records: users on rows, days on columns, with Validated Count and Chatter Message Count| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_picking_activity_report/static/description/en/04_pivot_operatori.png
+.. |Bar graph of the activity records by state: one Ready, five Done| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_picking_activity_report/static/description/en/05_grafic_stari.png
+.. |Data Cleaning rule Stock Picking Activity Record: Recycle Mode Automatic, Recycle Action Delete and Delta 2 months highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_picking_activity_report/static/description/en/06_regula_curatare.png
+
 Changelog
 =========
+
+19.0.1.1.5 (2026-12-02)
+-----------------------
+
+- The date and time of the journal follow the user's timezone, not the
+  server clock (UTC in production): the time in the log matches the
+  chatter again, and the activity done after midnight is no longer
+  recorded on the previous day.
+- Only the messages and notes written by a user tick **Chatter
+  Message**. The automatic notes posted by Odoo (for example when the
+  initial demand of a line changes) stay in the log as ``System note:``
+  lines and no longer inflate the message count of the report. The text
+  of a message is logged on one line, without the blank lines left by
+  its HTML.
+- The previous lines of a transfer are logged by their names, instead of
+  the technical ``stock.move(7, 8)``, and a journal entry is named after
+  its transfer, user and date (for example
+  ``WH/OUT/00003 – Ana Popescu – 12/02/2026``) instead of
+  ``stock.picking.activity.record,5``.
+- Romanian translation: the transfer is called *Transfer*, as in
+  standard Odoo, instead of *Ridicare*.
+- Consultant sheet (in Romanian), usage guide with screenshots and demo
+  animation; the description names the menu as it is, **Inventory >
+  Reporting > Activity Records**.
 
 19.0.1.1.4 (2026-10-17)
 -----------------------

@@ -22,9 +22,9 @@ Stock Close
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_close/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_close
-    :alt: 6 automated tests · 100% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_close/tests
+    :alt: 6 automated tests
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -130,6 +130,18 @@ Usage
 
 Changelog
 =========
+
+19.0.1.1.6 (2026-12-04)
+-----------------------
+
+- Retired (``installable: False``). The Valuation Active flag comes from
+  the ``stock.valuation.layer`` era, where closed layers were archived
+  after an opening balance was posted. Since Odoo 19 the valuation lives
+  on the stock move and closing creates no opening balance, so the *Only
+  active* storage sheet drops the history from the initial stock and no
+  longer matches the real stock or the 3xx balance. The filter was also
+  injected with ``replace`` into the SQL of the OCA report. Use the
+  period filter of the storage sheet (``l10n_ro_stock_sheet``) instead.
 
 19.0.1.1.5 (2026-11-30)
 -----------------------

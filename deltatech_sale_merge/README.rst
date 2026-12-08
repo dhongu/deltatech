@@ -22,9 +22,9 @@ Sale Merge
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_merge/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_merge
-    :alt: 15 automated tests · 85% code coverage
+    :alt: 17 automated tests · 85% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -111,6 +111,13 @@ the pricelist for the new quantity (quantity breaks).
 
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-07)
+-----------------------
+
+- A salesman without invoicing rights (*Sales / User*) can now merge
+  quotations; the check for a started online payment no longer raises an
+  access error (issue #4297).
 
 19.0.1.0.1 (2026-11-24)
 -----------------------

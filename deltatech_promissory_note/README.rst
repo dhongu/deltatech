@@ -22,9 +22,9 @@ Promissory Notes
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_promissory_note/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_promissory_note
-    :alt: 6 automated tests · 84% code coverage
+    :alt: 14 automated tests · 86% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -58,7 +58,11 @@ Usage
 1. Open *Invoicing > Accounting > Promissory Notes* (with Odoo
    Enterprise: *Accounting > Accounting > Promissory Notes*). The notes
    are listed by **Due Date**, with their **Status** and the totals of
-   **Amount** and **Cashed Amount**.
+   **Amount** and **Cashed Amount**. The menu opens the list with the
+   **Not Cashed** filter on; remove it, or pick **Cashed** /
+   **Cancelled**, to see the other notes. Further filters (**Customer**,
+   **Vendor**) and groupings (Status, Type, Issuer, Beneficiary, Due
+   Date) are available.
 
    |The list of promissory notes sorted by Due Date (1), with the Status
    column (2) showing Cashed, Not Cashed and Cancelled notes, and the
@@ -82,20 +86,27 @@ Usage
    |A vendor note: Type Vendor (1), Issuer the company (2) and
    Beneficiary the vendor (3)|
 
-4. When the note is cashed, fill in **Cashed Amount** and **Cashed
-   Date** and press **Set Cashed**. If **Last note** is ticked, the
-   users of the *Primeste atentionari BO* group receive a message in the
-   chatter. **Set Not Cashed** reverts a cashed note; **Cancel** cancels
-   a note that is not cashed.
+4. When the note is cashed, press **Set Cashed**. **Cashed Amount** and
+   **Cashed Date** are filled in with the note amount and today's date
+   when empty; values you entered are kept. If **Last note** is ticked,
+   a single message is posted in the chatter for all the users of the
+   *Receives BO notifications* group, with the due date and the amount
+   formatted in the user's language and currency. **Set Not Cashed**
+   reverts a cashed or cancelled note and clears the cashed amount and
+   date; **Cancel** cancels a note that is not cashed. Once a note is
+   cashed or cancelled, most fields (including **Type** and
+   **Agreement**) are read-only.
 
    |The last note of an agreement after Set Cashed: Cashed Amount (1),
    Last note ticked (2), the status bar on Cashed (3) and the
    notification in the chatter (4)|
 
 The module does not create journal entries: the accounting of the notes
-is done separately. The two reports in the **Print** menu (*Promissory
-Note Bill*, *Promissory Note Content*) print an empty page in this
-version.
+is done separately. The two reports in the **Print** menu print the data
+of each selected note (*Promissory Note Bill*) and the list of the
+selected notes with totals per currency (*Promissory Notes Inventory*).
+In a multi-company database the notes are visible only to the users with
+access to their **Company**.
 
 .. |The list of promissory notes sorted by Due Date (1), with the Status column (2) showing Cashed, Not Cashed and Cancelled notes, and the totals at the bottom| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_promissory_note/static/description/en/01_lista_bilete.png
 .. |A customer note in the Not Cashed state: Type Customer (1), Issuer the customer (2), Beneficiary the company (3), Bank Issuer (4) and the Set Cashed button (5)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_promissory_note/static/description/en/02_bilet_client.png
@@ -104,6 +115,39 @@ version.
 
 Changelog
 =========
+
+19.0.1.0.11 (2026-11-30)
+------------------------
+
+- The *Promissory Note Bill* and *Promissory Notes Inventory* reports no
+  longer print an empty page: the bill shows the data of each selected
+  note, the inventory lists the selected notes with totals per currency.
+- Fixed the onchange of the beneficiary: it tested the issuer, so the
+  beneficiary account and bank stayed empty. Clearing the issuer or the
+  beneficiary now also clears the bank.
+- The search view has the *Not Cashed* filter set by default by the menu
+  action, plus *Cashed*, *Cancelled*, type filters and grouping.
+- *Set cashed* posts a single notification on the note for all the users
+  of the group (it posted one identical message per user); the due date
+  and the amount are formatted with the user's language and currency. It
+  also fills *Cashed amount* (the note amount) and *Cashed date* (today)
+  when they are empty.
+- A cancelled note can be set back to *Not cashed* (the cashed amount
+  and date are cleared). *Type* and *Agreement* are read-only once the
+  note is no longer *Not cashed*.
+- New field *Company* (multi-company rule). The group is now named
+  *Receives BO notifications* (translatable); Romanian translation for
+  the *BO Cashed* subtype; *Cashed amount* is no longer labelled "RON"
+  in Romanian, as notes can be in any currency.
+
+19.0.1.0.10 (2026-11-30)
+------------------------
+
+- *Set cashed* works on several notes selected at once: the notification
+  is now built from each note (it used to fail with *Expected singleton*
+  after the state was already written).
+- The check on the amount (greater than 0) raises a validation error
+  instead of a user error.
 
 19.0.1.0.9 (2026-10-22)
 -----------------------

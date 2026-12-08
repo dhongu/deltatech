@@ -1,4 +1,4 @@
-# 19.0.1.0.13
+## 19.0.1.0.13 (2026-10-16)
 
 - Fix: pallets are now added to the quotation also when
   `deltatech_sale_add_extra_line` is installed (the two order-line onchanges
@@ -9,22 +9,20 @@
 - Fix: the product "Pallet Price" is refreshed when the product price, the
   pallet product, its price or the minimum quantity per pallet changes.
 
-# 19.0.1.0.12
+## 19.0.1.0.12 (2026-10-09)
 
 - Apps Store banner (banner.json).
 
-# 19.0.1.0.11
+## 19.0.1.0.11 (2026-10-01)
 
 - Fix: pallet count was wrong near multiples of the minimum quantity per
   pallet (e.g. 199.5 units at 100 per pallet rounded down to 2, 100.5 units
   rounded up to 1). Rounding down/up now uses floor/ceiling with a tolerance
   based on the `Product Unit` precision.
 
-# 19.0.1.0.10
+## 19.0.1.0.10 (2026-09-29)
 
 - Own module icon, instead of the generic gears it had.
-
-# Changelog
 
 ## 19.0.1.0.9 (2026-08-15)
 

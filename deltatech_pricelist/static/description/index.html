@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 2 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 6 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
       </div>
@@ -73,9 +73,11 @@ it to the same currency as <strong>Currency</strong>.</p>
 <ul>
 <li>The setting applies to the whole company: all products use the same price list
   currency; it cannot be chosen per product.</li>
-<li>On installation every company gets EUR as <strong>Price List Currency</strong>. In a company
-  whose currency is not EUR, the existing sales prices are then read as EUR
-  amounts until the field is changed.</li>
+<li>On installation, and when a company is created, the <strong>Price List Currency</strong> is the
+  currency of the company, so existing sales prices keep being read in that currency.
+  Choose another currency (for example EUR) only deliberately: the existing prices are
+  then read in the new currency, without conversion. If the field is empty, the product
+  currency is the company currency.</li>
 </ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -146,6 +148,14 @@ convert the sales price in the same way.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-03)</span></h2>
+<ul>
+<li>Fix: the price list currency of a company now defaults to the company currency instead of EUR;
+  on installation each existing company gets its own currency, so products no longer switch to EUR.
+  The product currency falls back to the company currency when no price list currency is set (#3910).</li>
+<li>Description, consultant sheet and tests updated for the new default (including the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">post_init_hook</code>).</li>
+<li>Removed the unused <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">price_text</code> model file (it was never imported).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>
 <li>Description rewritten from the code: the price list currency is set per company (default EUR), not per product.</li>

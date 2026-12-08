@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 11 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:90%;background-color:#57B952;"></div>
       </div>
@@ -66,8 +66,9 @@ consecutive (use a <em>No gap</em> sequence for the official series).</p>
   type, next to the standard reference sequence, sets the series used for allocated
   numbers.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Number on demand</span><div>the <strong>Allocate number</strong> button on the transfer form takes the next
   number from that sequence and sets it as the transfer reference; the number is also
-  kept in the <em>Request Number</em> field of the transfer.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Allocated only once</span><div>a transfer that already has a request number, or whose
-  operation type has no request sequence, is left unchanged.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Protected numbering</span><div>a transfer with an allocated number cannot be deleted, so no
+  kept in the <em>Request Number</em> field of the transfer.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Allocated only once</span><div>the button is shown only on transfers that can still be
+  numbered (no request number yet, not cancelled, operation type with a request sequence).
+  Backorders, returns and duplicates start without a request number and get their own.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Protected numbering</span><div>a transfer with an allocated number cannot be deleted, so no
   number disappears from the series.</div></div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -110,18 +111,18 @@ consecutive (use a <em>No gap</em> sequence for the official series).</p>
 <ol start="3">
 <li>When the document has to be numbered (usually before validating and printing it), click
    <strong>Allocate number</strong>: the transfer gets the next number of the request sequence as its
-   reference. The state of the transfer does not change. A transfer is numbered only once: a
-   second click, or a click on a transfer whose operation type has no request sequence, changes
-   nothing.</li>
+   reference. The state of the transfer does not change. A transfer is numbered only once: the
+   button is shown only on transfers without an allocated number, not cancelled, whose operation
+   type has a request sequence, so it disappears after the allocation.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the state is still Ready" src="en/03_livrare_cu_numar_alocat.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the Allocate number button is gone and the state is still Ready" src="en/03_livrare_cu_numar_alocat.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the state is still Ready</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the Allocate number button is gone and the state is still Ready</span>
   </div>
 </div>
 <ol start="4">
@@ -130,12 +131,12 @@ consecutive (use a <em>No gap</em> sequence for the official series).</p>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/&#8230;" src="en/04_lista_livrari_numerotate.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, then the backorder WH/OUT/00003 (Ready) and a draft WH/OUT/00004 that keep their working references" src="en/04_lista_livrari_numerotate.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/&#8230;</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, then the backorder WH/OUT/00003 (Ready) and a draft WH/OUT/00004 that keep their working references</span>
   </div>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Numbered Transfers Cannot Be <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Deleted</span></h2>
@@ -153,13 +154,47 @@ consecutive (use a <em>No gap</em> sequence for the official series).</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Cancelled delivery AVZ-000003 with the Invalid Operation dialog: The document AVZ-000003 has been numbered</span>
   </div>
 </div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Known <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitation</span></h2>
-<p>A backorder, a return or a duplicate of a numbered transfer inherits the allocated number of the
-original transfer: <strong>Allocate number</strong> does not give it a number of its own, and it cannot be
-deleted. Avoid partial validations with backorders on operation types that use an official series.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Backorders, Returns and <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Duplicates</span></h2>
+<ol start="6">
+<li>A backorder, a return or a duplicate of a numbered transfer starts without an allocated
+   number, with a working reference; <em>Back Order of</em> links a backorder to the original transfer.
+   The <strong>Allocate number</strong> button is shown on it.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Backorder WH/OUT/00003 of AVZ-000002, Ready, with the working reference, the Back Order of field and the Allocate number button highlighted" src="en/06_restanta_fara_numar.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Backorder WH/OUT/00003 of AVZ-000002, Ready, with the working reference, the Back Order of field and the Allocate number button highlighted</span>
+  </div>
+</div>
+<ol start="7">
+<li>Click <strong>Allocate number</strong> when it ships: it gets the next number of the series (here
+   AVZ-000005), not the number of the original transfer.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The same backorder after Allocate number: the reference is now AVZ-000005, Back Order of still shows AVZ-000002" src="en/07_restanta_cu_numar_propriu.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The same backorder after Allocate number: the reference is now AVZ-000005, Back Order of still shows AVZ-000002</span>
+  </div>
+</div>
+<p>Since version 19.0.1.0.3, the update clears the allocated number that such copies inherited from
+the original transfer in earlier versions (transfers whose reference differs from their allocated
+number).</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>Backorders, returns and duplicated transfers no longer inherit the request number of the original transfer (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">request_number</code> is not copied). They can be numbered and deleted again. The migration clears the request number inherited by existing copies (transfers whose reference differs from their request number).</li>
+<li>The "Allocate number" button is shown only on transfers that can still be numbered: not yet numbered, not cancelled, and whose operation type has a request sequence.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Romanian translation of the button, field and error message aligned with the interface.</li>

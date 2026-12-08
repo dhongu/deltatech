@@ -22,9 +22,9 @@ SMS on Sale Order Confirmation
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sms_sale/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sms_sale
-    :alt: 4 automated tests · 95% code coverage
+    :alt: 12 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -53,8 +53,9 @@ confirmation e-mail is sent, using SMS templates you can edit.
 
 The module depends on *Sales*, *Sales Teams* and *SMS*. It has no SMS
 provider of its own: the customer's phone number and the message text go
-to the SMS service configured in Odoo, and messages are sent
-immediately, not queued.
+to the SMS service configured in Odoo, and the messages are queued with
+the order and sent by the Odoo SMS queue right after the order is saved,
+once per order.
 
 **Table of contents**
 
@@ -139,6 +140,16 @@ Insufficient Credit, SMS Status Error, with Retry and Cancel|
 
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-07)
+-----------------------
+
+- The order SMS are queued in the order transaction and sent by the SMS
+  queue after the commit, no longer sent directly: a rolled-back
+  confirmation sends no SMS and a retried one does not send it twice.
+- Each SMS (order received, order confirmed) is queued at most once per
+  order; a duplicated order gets its own.
+- No SMS is queued when the template is not set.
 
 19.0.1.0.4 (2026-12-06)
 -----------------------

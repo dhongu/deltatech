@@ -19,9 +19,9 @@ Product Image from URL
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_product_url_image/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-32%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-35%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_product_url_image
-    :alt: 32 automated tests · 96% code coverage
+    :alt: 35 automated tests · 96% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -33,8 +33,8 @@ address of the image (``https://...``) and Odoo downloads it.
   keeps only the file name.
 - **Extra images**: The address pasted in the **Image Name** of an extra
   image (**Ecommerce Media**) loads that image.
-- **Import**: Updating existing products by import with the **Image File
-  Name** column loads their images.
+- **Import**: Importing products with the **Image File Name** column
+  loads their images, for new and existing products.
 - **Safe download**: Only public ``http``/``https`` addresses are
   fetched, each redirect is checked, the answer must be an image of at
   most 10 MB, and only users allowed to edit products can trigger it.
@@ -76,9 +76,10 @@ Usage
    |The product page in the shop: the first thumbnail is the main image
    and the second one, selected (1), is the extra image shown large|
 
-Updating existing products by import (with their ID column) loads the
-images too, when the **Image File Name** column holds web addresses.
-Products created by the import keep the address as text, without image.
+Import loads the images too, when the **Image File Name** column holds
+web addresses: both when updating existing products (with their ID
+column) and when creating new ones (without ID). A row whose address is
+invalid is imported without image and keeps the address in the field.
 
 Only public ``http``/``https`` addresses are fetched, the answer must be
 an image of at most 10 MB and only users allowed to edit products can
@@ -91,6 +92,21 @@ trigger the download.
 
 Changelog
 =========
+
+19.0.1.0.9 (2026-12-03)
+-----------------------
+
+- Consultant sheet and usage steps updated: import without ID column and
+  new products or extra images now load the image from the URL at
+  creation (sections 6, 7 and 8, ``USAGE.md``).
+
+19.0.1.0.8 (2026-12-03)
+-----------------------
+
+- Fix: an image URL in *Image File Name* (and in the name of a
+  ``product.image``) now loads the image when the record is **created**
+  too (import without ID column, ``create`` from code or API), not only
+  on edit.
 
 19.0.1.0.7 (2026-11-04)
 -----------------------

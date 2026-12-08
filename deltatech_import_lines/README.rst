@@ -19,9 +19,9 @@ Import Document Lines
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_import_lines/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_import_lines
-    :alt: 5 automated tests · 84% code coverage
+    :alt: 6 automated tests · 84% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -102,6 +102,13 @@ decimal number.
 
 Changelog
 =========
+
+19.0.1.0.1 (2026-12-07)
+-----------------------
+
+- Fix: Next and Preview in the import wizard no longer raise an access
+  error for users that are not the superuser; the file reader deletes
+  its temporary standard import record with elevated rights.
 
 19.0.1.0.0 (2026-10-26)
 -----------------------

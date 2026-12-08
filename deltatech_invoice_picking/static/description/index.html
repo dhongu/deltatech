@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 23 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 25 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:80%;background-color:#57B952;"></div>
       </div>
@@ -205,6 +205,21 @@ invoiced ones are skipped. For a batch of receipts, fill in <strong>Supplier Inv
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Done batch BATCH/00101 with the Invoice button</span>
   </div>
 </div>
+<p><strong>Partial delivery with a backorder</strong></p>
+<p>When you validate a partial delivery (for example 6 of 10 chairs) and create a backorder, the <strong>To invoice</strong>
+flag is set only on the delivery that was actually validated (<strong>Done</strong>), not when the backorder wizard
+opens. The backorder (state <strong>Ready</strong>) does not inherit the flag: it gets <strong>To invoice</strong> when it is
+validated in turn, and is then invoiced on its own quantity.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Backorder DC/OUT/00002 of order S00101, state Ready: no Invoice button, and on the Additional Info tab the invoice is empty and To invoice is not set" src="en/13_comanda_restanta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Backorder DC/OUT/00002 of order S00101, state Ready: no Invoice button, and on the Additional Info tab the invoice is empty and To invoice is not set</span>
+  </div>
+</div>
 <p><strong>Refund a return</strong></p>
 <p>A validated return of an invoiced delivery is <strong>To invoice</strong>, with no invoice linked. Click <strong>Invoice</strong>
 on the return and <strong>Create Draft</strong>: Odoo creates the customer credit note with the returned quantity
@@ -216,7 +231,7 @@ return.</p>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
-          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Return of delivery DC/OUT/00001, done: no invoice, To invoice set and the Invoice button</span>
   </div>
 </div>
@@ -226,7 +241,7 @@ return.</p>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
-          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Credit note created from the return: 2 Scaun ergonomic Nova, 1,089.00 lei</span>
   </div>
 </div>
@@ -240,7 +255,7 @@ transfer, the quantities are still those of the transfer.</p>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
-          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">13</span>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sale order S00101, Other Info tab, with the Force Invoice Order field</span>
   </div>
 </div>

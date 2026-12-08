@@ -19,11 +19,14 @@ Stock Removal Location by Priority
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_removal_priority
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2081%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_removal_priority/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2081%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_removal_priority
-    :alt: 6 automated tests · 81% code coverage
+    :alt: 9 automated tests · 81% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Stock Removal Location by Priority
 ==================================
@@ -43,29 +46,37 @@ Key Features
 
 1. **Priority-Based Picking Strategy**:
 
-   - Adds a dedicated removal strategy called **Priority** to the stock
-     location configuration.
-   - Ensures that Odoo automatically selects stock from the highest
-     priority locations first during the picking process.
+   - Adds a dedicated removal strategy called **Priority**, available on
+     product categories and stock locations.
+   - When stock is reserved, Odoo takes it from the highest priority
+     locations first and moves to the next ones only if the quantity is
+     not covered.
 
 2. **Automatic Priority from Putaway Rules**:
 
-   - The removal priority for each stock quant is automatically derived
-     from existing **putaway rules**.
-   - Rules are matched first by product, then by product category.
-   - A configurable default priority can be set via system parameters
-     (default: 999).
+   - The removal priority of each stock quant is derived from the
+     putaway rules whose **Store to** location is the quant's location:
+     the rule's sequence is the priority (the order of the rules in the
+     list; first = picked first).
+   - Rules are matched first by product, then by the product's own
+     category (not its parent categories).
+   - Locations without a matching rule get a configurable default
+     priority (system parameter, default: 999), so they are emptied
+     last.
 
 3. **Always Up-to-Date Priorities**:
 
-   - When a putaway rule is created, modified, or deleted, the removal
-     priority of all affected quants is automatically recalculated.
-   - No manual intervention required.
+   - When a putaway rule is created, modified, archived, restored or
+     deleted, the removal priority of all affected quants is
+     automatically recalculated.
+   - Changing the product category, the location type or the default
+     priority parameter recalculates the affected quants as well.
 
-4. **Exclude Locations Support**:
+4. **Excluded Locations Support**:
 
-   - Specific locations can be excluded from stock gathering during
-     picking operations.
+   - Locations passed by other modules in the reservation context are
+     left out of stock gathering; **deltatech_putaway_strategy** uses
+     this to avoid reserving from the root stock location.
 
 5. **Optimized for Large Warehouses**:
 
@@ -74,33 +85,90 @@ Key Features
    - Reduces picker travel time by ensuring stock is pulled from the
      most accessible locations first.
 
-Usage
-=====
-
-1. Navigate to **Inventory > Configuration > Locations**.
-2. Configure **Putaway Rules** with appropriate sequence values — lower
-   sequence = higher priority.
-3. Go to **Inventory > Configuration > Product Categories**.
-4. Set the **Removal Strategy** for the desired product categories to
-   **Priority**.
-5. Create a stock movement (picking) for a product in that category.
-6. The system will automatically suggest picking items from the highest
-   priority locations first.
-
-Configuration
-=============
-
-- To set a custom default priority, go to **Settings > Technical >
-  System Parameters** and set the key ``stock.removal_priority.default``
-  to the desired integer value (default: 999).
-
 **Table of contents**
 
 .. contents::
    :local:
 
+Configuration
+=============
+
+1. Enable **Inventory > Configuration > Settings > Storage Locations**;
+   without it the **Putaway Rules** menu and the sub-locations are not
+   available.
+2. Create the internal sub-locations of your stock (**Inventory >
+   Configuration > Locations**).
+3. Optionally, in developer mode, go to **Settings > Technical > System
+   Parameters** and set the key ``stock.removal_priority.default`` to an
+   integer: the priority of the locations without a matching putaway
+   rule (default: 999). Changing it recalculates the affected quants.
+
+Usage
+=====
+
+1. Go to **Inventory > Configuration > Putaway Rules** and create a rule
+   for each location, for a **Product** or a **Product Category**, with
+   the location in **Store to**. The order of the rows is the picking
+   priority: the first row is picked first. After creating the rules,
+   drag them at least once into the wanted order; rules left with the
+   same sequence are taken in the alphabetical order of their location.
+
+   |Putaway Rules list: a rule for the product Screw M6 x 20 to Shelf A
+   - fast access, then two rules for the category Warehouse consumables
+   to Shelf B and to Mezzanine - reserve; the Store to column is
+   highlighted|
+
+2. Go to **Inventory > Configuration > Product Categories**, open the
+   category and set **Force Removal Strategy** to **Priority**. You can
+   also set **Removal Strategy: Priority** on the stock location; the
+   strategy of the category takes precedence.
+
+   |Product category Warehouse consumables with Force Removal Strategy
+   set to Priority|
+
+3. On the product form, click the **Quantity On Hand** value (a link
+   visible to Inventory administrators) to open the stock per location.
+   In the example the product has 10 boxes in each of Shelf A, Shelf B
+   and Mezzanine; after the delivery below is reserved, the **Reserved
+   Quantity** column shows 10 on Shelf A, 5 on Shelf B and none on the
+   Mezzanine.
+
+   |Locations list for Screw M6 x 20 (box of 100): 10.00 boxes in each
+   of three internal locations, with the highlighted Reserved Quantity
+   column showing 0.00, 5.00 and 10.00|
+
+4. Confirm a delivery and click **Check Availability**. Click
+   **Details** on the product line: the **Detailed Operations** dialog
+   shows the locations in priority order. For 15 boxes, 10 are picked
+   from Shelf A (first rule) and 5 from Shelf B (second rule); the
+   Mezzanine is not used.
+
+   |Delivery in state Ready with the Detailed Operations dialog: the
+   Pick From column (highlighted) shows 10.00 boxes from WH/Stock/Shelf
+   A - fast access and 5.00 from WH/Stock/Shelf B|
+
+A rule gives priority only to the exact location in **Store to** (not
+its sub-locations) and only to the product's own category. A delivery
+reserved before the rules changed keeps its locations: unreserve it and
+check availability again.
+
+.. |Putaway Rules list: a rule for the product Screw M6 x 20 to Shelf A - fast access, then two rules for the category Warehouse consumables to Shelf B and to Mezzanine - reserve; the Store to column is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_removal_priority/static/description/en/01_reguli_plasare.png
+.. |Product category Warehouse consumables with Force Removal Strategy set to Priority| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_removal_priority/static/description/en/02_categorie_prioritate.png
+.. |Locations list for Screw M6 x 20 (box of 100): 10.00 boxes in each of three internal locations, with the highlighted Reserved Quantity column showing 0.00, 5.00 and 10.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_removal_priority/static/description/en/03_stoc_pe_locatii.png
+.. |Delivery in state Ready with the Detailed Operations dialog: the Pick From column (highlighted) shows 10.00 boxes from WH/Stock/Shelf A - fast access and 5.00 from WH/Stock/Shelf B| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_removal_priority/static/description/en/04_livrare_rezervata.png
+
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-01)
+-----------------------
+
+- Consultant sheet (readme/FISA_CONSULTANT.md) with the usage flow and
+  screenshots, plus the English usage steps, configuration and demo GIF
+  for the Apps Store page.
+- Description aligned with the code: putaway rules menu, exact category
+  matching and the excluded locations used by
+  deltatech_putaway_strategy.
 
 19.0.1.0.3 (2026-10-16)
 -----------------------

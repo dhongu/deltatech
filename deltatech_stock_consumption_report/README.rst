@@ -19,9 +19,9 @@ Stock Consumption Report
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_consumption_report/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_consumption_report
-    :alt: 8 automated tests · 97% code coverage
+    :alt: 8 automated tests · 95% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -143,11 +143,8 @@ Usage
 Changelog
 =========
 
-History
-=======
-
-19.0.1.0.1
-----------
+19.0.1.0.1 (2026-11-03)
+-----------------------
 
 - Consultant sheet and screenshots: goods used internally go first to a
   materials location (Dr 3028 = Cr 371 at cost) and are then issued for
@@ -155,8 +152,8 @@ History
   371) are shown as an anomaly found with the *Delivered to customers*
   column. The *Consumption account* on 607 is no longer recommended.
 
-19.0.1.0.0
-----------
+19.0.1.0.0 (2026-11-03)
+-----------------------
 
 - First version: consumption purpose on the consumption voucher, report
   by store and purpose (pivot and XLSX, summary and detail).

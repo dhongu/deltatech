@@ -13,7 +13,13 @@
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px dashed #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-balance-scale" style="margin-right:6px;" aria-hidden="true"></span>OPL-1</span>
       </div>
     </div>
-    
+    <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
+      <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
+        <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
+      </div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">100% code coverage</div>
+    </div>
   </div>
 </div>
 
@@ -52,9 +58,12 @@ single ZIP archive. By providing a domain filter on the <code class="border roun
 choose which files to include &#8212; for example, only attachments of a specific MIME type, linked
 to specific records, or stored on a particular field.</p>
 <p><strong>&#10024; Key features:</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-upload" style="" aria-hidden="true"></span></span><div>Export attachments filtered by any Odoo domain expression (MIME type, related model, field name, etc.).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>All matching files are bundled into a single downloadable ZIP archive.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>The ZIP preserves the internal storage path of each file (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">store_fname</code>), making it
-  suitable for off-system backups or migration scenarios.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>Only files physically present on disk (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">store_fname</code> set and path exists) are included,
-  avoiding broken references.</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-upload" style="" aria-hidden="true"></span></span><div>Export attachments filtered by any Odoo domain expression (MIME type, related model, field name, etc.).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>All matching files are bundled into a single downloadable ZIP archive.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-archive" style="" aria-hidden="true"></span></span><div>Works with every attachment storage: files kept in the filestore and files stored in the
+  database (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ir_attachment.location = db</code>) are both exported.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>Filestore files keep their internal storage path (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">store_fname</code>) in the ZIP, making it
+  suitable for off-system backups or migration scenarios; database-stored files are placed
+  under <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db/&lt;id&gt;_&lt;name&gt;</code>.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-upload" style="" aria-hidden="true"></span></span><div>The result screen shows how many attachments were exported and how many URL attachments were
+  skipped, and lists the attachments whose content could not be read (for example, a file lost
+  from the filestore), so an incomplete backup never goes unnoticed.</div></div></li></ul>
 <p><strong>&#128221; Example domains:</strong></p>
 <ul>
 <li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[("mimetype","not in",["image/png","image/jpeg","application/pdf"])]</code> &#8212; export all
@@ -67,23 +76,74 @@ to specific records, or stored on a particular field.</p>
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Export <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Attachments</span></h2>
 <ol>
-<li>Go to <strong>Settings &gt; Technical &gt; Database Structure &gt; Export attachment</strong>.</li>
-<li>In the <strong>Domain</strong> field, enter a valid Odoo domain expression to filter which
-   attachments should be exported. The default domain
-   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[("mimetype","not in",["application/pdf"])]</code> exports every attachment that is
-   not a PDF.</li>
-<li>Click <strong>Apply</strong>. The wizard searches <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ir.attachment</code> using the domain, bundles
-   all files found on disk into a ZIP archive, and transitions to the download step.</li>
-<li>When the "Export Complete" message appears, click the <strong>File</strong> download button to
-   save <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ExportOdooAttachment.zip</code> to your computer.</li>
-<li>Click <strong>Cancel</strong> to close the wizard.</li>
+<li>Activate the developer mode, then go to <strong>Settings &gt; Technical &gt; Database Structure &gt; Export
+   attachment</strong>.</li>
+<li>In the <strong>Domain</strong> field, set the rules that select the attachments to export. The default
+   domain <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[("mimetype","not in",["application/pdf"])]</code> exports every attachment that is not a
+   PDF. Below the rules, the editor shows how many attachments match the domain.</li>
 </ol>
-<p><strong>Note:</strong> Only attachments that have a physical file on the server (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">store_fname</code>
-populated and the file present on disk) are included in the ZIP. Database-stored
-attachments (binary stored in the column, not the filestore) are silently skipped.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Export attachment window with the Domain field set to Resource Model is equal to res.partner and Resource ID is equal to the ID of the partner Demo Client SRL, matching 4 records, and the Apply button" src="en/01_asistent_export_domeniu.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Export attachment window with the Domain field set to Resource Model is equal to res.partner and Resource ID is equal to the ID of the partner Demo Client SRL, matching 4 records, and the Apply button</span>
+  </div>
+</div>
+<ol start="3">
+<li>Click <strong>Apply</strong>. The wizard bundles the content of the matching attachments into a ZIP
+   archive, whether it is stored in the filestore or in the database, and shows the result:<ul>
+<li><strong>Exported attachments</strong>: the number of files in the archive;</li>
+<li><strong>URL attachments skipped (no binary content)</strong>: link attachments, which have no file to save;</li>
+<li><strong>Attachments without readable content (not included in the archive)</strong>: a warning listing,
+ as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">[ID] name</code>, the attachments that have a recorded size but whose file cannot be read
+ (for example, lost from the filestore). Recover these files from another backup.</li>
+</ul>
+</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Export Complete screen: Exported attachments 2, URL attachments skipped 1, the warning listing certificat_conformitate.txt as an attachment without readable content, and the ExportOdooAttachment.zip download link" src="en/02_rezultat_export.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Export Complete screen: Exported attachments 2, URL attachments skipped 1, the warning listing certificat_conformitate.txt as an attachment without readable content, and the ExportOdooAttachment.zip download link</span>
+  </div>
+</div>
+<ol start="4">
+<li>Click <strong>ExportOdooAttachment.zip</strong> to download the archive, then <strong>Cancel</strong> to close the
+   wizard. In the archive, filestore files keep their internal storage path and
+   database-stored files are placed under <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db/&lt;id&gt;_&lt;name&gt;</code>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Content of the ExportOdooAttachment.zip archive: the database-stored file db/ID_fisa_client.txt and the filestore file with its internal storage path, each with its size in bytes" src="en/03_continut_arhiva.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Content of the ExportOdooAttachment.zip archive: the database-stored file db/ID_fisa_client.txt and the filestore file with its internal storage path, each with its size in bytes</span>
+  </div>
+</div>
+<p><strong>Note:</strong> attachments linked to binary fields of records (for example product or contact images)
+are not returned by default. Any condition on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">res_field</code> or <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">id</code> removes this default filter:
+to export them <strong>together with</strong> the regular attachments, add
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">"|", ("res_field","=",False), ("res_field","!=",False)</code>; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">("res_field","like","%")</code> alone exports
+<strong>only</strong> the field attachments.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-02)</span></h2>
+<ul>
+<li>Fix: attachments stored in the database (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ir_attachment.location = db</code>) are now included in the archive; their content is read through the native <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">raw</code> field, whatever the storage backend. Database-stored files are written under <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db/&lt;id&gt;_&lt;name&gt;</code>, filestore files keep their hashed path.</li>
+<li>Fix: the wizard failed with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">TypeError: 'module' object is not callable</code> on every export (wrong <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">safe_eval</code> import for Odoo 19).</li>
+<li>The result screen shows how many attachments were exported, how many URL attachments were skipped and lists the attachments whose content could not be read, instead of silently omitting them.</li>
+<li>The Domain field now shows the rule editor for attachments (it had no model set), at full width; the result window is titled Export attachment.</li>
+<li>Docs: consultant sheet (readme/FISA_CONSULTANT.md) with screenshots; USAGE and DESCRIPTION updated for database-stored attachments.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-11)</span></h2>
 <ul>
 <li>Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.</li>

@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 7 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 12 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:95%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">95% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">100% code coverage</div>
     </div>
   </div>
 </div>
@@ -59,7 +59,7 @@
 </div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Customers like to hear straight away that their order went through. This module sends them an SMS when a sales order is confirmed and when its confirmation e-mail is sent, using SMS templates you can edit.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Confirmation SMS</span><div>When a sales order is confirmed, the customer receives the message of the <em>SMS Template</em> chosen under <em>SMS Sale Order Confirm</em>, if that option is on and the customer has a phone number.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Post SMS</span><div>Each time Odoo sends the order confirmation e-mail, the message chosen under <em>SMS Sale Order Post</em> goes out the same way. The settings call this posting the order. Odoo sends that e-mail when the customer confirms online (signature or payment), so such an order gets both messages: the post SMS first, then the confirmation SMS.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Default texts</span><div>Both default templates are in English, begin with the company name and state that the order number has been confirmed or posted. Edit them, and their translations, to match your customers' language; the message goes out in the language of the customer.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Company settings</span><div>Both options sit in the sales settings, are set per company and are on by default. A template is required while its option is on.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-lock" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Template rights</span><div>Sales managers can create, edit and delete the SMS templates of sales orders, and only those.</div></div></div></li></ul>
-<p>The module depends on <em>Sales</em>, <em>Sales Teams</em> and <em>SMS</em>. It has no SMS provider of its own: the customer's phone number and the message text go to the SMS service configured in Odoo, and messages are sent immediately, not queued.</p>
+<p>The module depends on <em>Sales</em>, <em>Sales Teams</em> and <em>SMS</em>. It has no SMS provider of its own: the customer's phone number and the message text go to the SMS service configured in Odoo, and the messages are queued with the order and sent by the Odoo SMS queue right after the order is saved, once per order.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
@@ -155,6 +155,12 @@ cause, then use <strong>Retry</strong>.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-07)</span></h2>
+<ul>
+<li>The order SMS are queued in the order transaction and sent by the SMS queue after the commit, no longer sent directly: a rolled-back confirmation sends no SMS and a retried one does not send it twice.</li>
+<li>Each SMS (order received, order confirmed) is queued at most once per order; a duplicated order gets its own.</li>
+<li>No SMS is queued when the template is not set.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
 <ul>
 <li>Description corrected after the code where it differed.</li>

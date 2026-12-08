@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 5 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 22 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:73%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:87%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">73% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">87% code coverage</div>
     </div>
   </div>
 </div>
@@ -38,6 +38,11 @@
     <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
        data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
   <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
@@ -61,14 +66,134 @@ attachments found along the flow and opens them in a kanban, list or form view.<
   those of the order's invoices or bills.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div><em>Invoice or bill</em>: its own attachments and those of the sales and purchase orders
   linked to its lines, together with their transfers. For other journal entries only
   the entry's own attachments are counted.</div></div></li></ul>
+<p><strong>Original Bills for bills without a main attachment</strong>: the standard <strong>Print &#8594;
+Original Bills</strong> report prints the vendor's document set as the bill's main attachment.
+When the bill has no printable main attachment, the report takes a PDF or image found along the flow: first the
+bill's own files, then those of its purchase orders, then those of its receipts, the
+newest first. XML and other files that cannot be printed are skipped, as are files the
+company's own users sent by message (such as the purchase order mailed to the vendor). The
+report is offered in the Print menu when the bill has a main attachment or when such a
+document is found along the flow; on a selection of more than 20 bills it is offered
+without this check, to keep the menu fast.</p>
 <p><strong>New files on the right document</strong>: an attachment created from the view opened by
 the button is linked by default to the document the button was clicked on.</p>
 <p><strong>Download button</strong>: the attachment kanban card gets a <strong>Download</strong> button. Files with
 the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.zplpdf</code> extension are downloaded as raw data, for label printers.</p>
 <p>The module adds no menu and needs no configuration.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The module needs no configuration: the <strong>Documents</strong> button appears on sales orders, purchase
+orders, transfers and invoices or bills as soon as it is installed.</p>
+<p><strong>See the documents of the whole flow</strong></p>
+<ol>
+<li>Open a purchase order (<strong>Purchase &#8594; Orders &#8594; Purchase Orders</strong>). The <strong>Documents</strong> button counts
+   the files attached to the order, its receipts and its bills.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Purchase order P00001 of vendor Ambalaje Carpa&#539;i SRL with the Documents button highlighted, showing 3 documents" src="en/01_comanda_achizitie_documente.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Purchase order P00001 of vendor Ambalaje Carpa&#539;i SRL with the Documents button highlighted, showing 3 documents</span>
+  </div>
+</div>
+<ol start="2">
+<li>Open the receipt of the order (<strong>Inventory &#8594; Operations &#8594; Transfers &#8594; Receipts</strong>): the same
+   button shows the files of the receipt, the purchase order and its bills.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt WH/IN/00001 in Done state with source document P00001 and the Documents button highlighted, showing 3 documents" src="en/02_receptie_documente.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt WH/IN/00001 in Done state with source document P00001 and the Documents button highlighted, showing 3 documents</span>
+  </div>
+</div>
+<ol start="3">
+<li>Open the vendor bill (<strong>Invoicing &#8594; Vendors &#8594; Bills</strong>): the button gathers the files of the bill,
+   of the purchase orders linked to its lines and of their receipts. Sales orders, deliveries and
+   customer invoices work the same way.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Posted vendor bill BILL/2026/12/0001 with reference FZ 1043 and the Documents button highlighted, showing 3 documents" src="en/03_factura_furnizor_documente.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Posted vendor bill BILL/2026/12/0001 with reference FZ 1043 and the Documents button highlighted, showing 3 documents</span>
+  </div>
+</div>
+<ol start="4">
+<li>Click <strong>Documents</strong>. The attachments open in a kanban, list or form view, each card with a
+   <strong>Download</strong> button. A file added from this view is attached to the document you started from.
+   Files with the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.zplpdf</code> extension are downloaded as raw data, for label printers.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Attachments opened from the bill: eFactura_FZ1043.xml, CMR_55871.pdf and Factura_FZ1043.pdf, each with the Download button highlighted" src="en/04_documente_din_flux.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Attachments opened from the bill: eFactura_FZ1043.xml, CMR_55871.pdf and Factura_FZ1043.pdf, each with the Download button highlighted</span>
+  </div>
+</div>
+<p><strong>Print the original bill when the bill has no main attachment</strong></p>
+<ol start="5">
+<li>On the vendor bill, open the &#9881; menu &#8594; <strong>Print</strong> &#8594; <strong>Original Bills</strong>. The option is shown when
+   the bill has a main attachment, or when a PDF or image is found along the flow.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The bill's gear menu open on Print, with Invoice PDF, Original Bills and PDF without Payment; Original Bills is highlighted" src="en/05_meniu_facturi_originale.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The bill's gear menu open on Print, with Invoice PDF, Original Bills and PDF without Payment; Original Bills is highlighted</span>
+  </div>
+</div>
+<ol start="6">
+<li>The vendor's document is printed with a banner naming the record it comes from. Without a printable
+   main attachment, only PDF files and images are taken: first the bill's own files, then those of its
+   purchase orders, then those of its receipts, the newest first. XML files such as e-Factura are
+   skipped, and so are files your own users sent by message, such as the purchase order mailed to
+   the vendor with <strong>Send PO</strong>. When several bills are printed together, each bill gets its own
+   document.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Original Bills PDF: the vendor's invoice FZ 1043 with the P00001 (FZ 1043) banner in the top right corner, taken from the purchase order" src="en/06_facturi_originale_pdf.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Original Bills PDF: the vendor's invoice FZ 1043 with the P00001 (FZ 1043) banner in the top right corner, taken from the purchase order</span>
+  </div>
+</div>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>Original vendor bill report: a bill without a main attachment now prints the
+  PDF or image found on the bill, its purchase orders or its receipts, in this
+  order (issue #3521). XML and other unprintable files are skipped, and in a
+  batch each bill gets its own document. Files sent by the company's own users (the
+  purchase order mailed to the vendor) are never taken, and a main attachment that cannot
+  be printed falls back to the flow. Print &#8594; Original Bills is offered on such bills too.</li>
+<li>Receipts of purchase orders now see the main attachment of the order's bills.</li>
+<li>On a selection of more than 20 bills, Print &#8594; Original Bills is offered without
+  looking for a document on each bill, to keep the menu fast.</li>
+<li>The Download button on the attachment card no longer covers the date.</li>
+<li>Consultant sheet (readme/FISA_CONSULTANT.md), USAGE.md and screenshots.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>
 <li>Description, summary and banner rewritten after the code: the module adds a

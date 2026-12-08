@@ -13,7 +13,13 @@
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px dashed #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-balance-scale" style="margin-right:6px;" aria-hidden="true"></span>OPL-1</span>
       </div>
     </div>
-    
+    <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 8 automated tests</div>
+      <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
+        <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
+      </div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">100% code coverage</div>
+    </div>
   </div>
 </div>
 
@@ -49,37 +55,76 @@
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module extends the Odoo eCommerce product page to surface product documentation
 directly to website visitors. When a product has an associated data sheet or safety data
-sheet (managed via the <strong>Deltatech Product Data Sheet</strong> module), download buttons are
-automatically displayed on the public product page &#8212; no extra configuration required.</p>
+sheet (managed via the <strong>Deltatech Product Data Sheet</strong> module), download links are
+automatically displayed in the <strong>Documents</strong> section of the public product page &#8212; no extra
+configuration required.</p>
 <p><strong>&#10024; Key features:</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>Adds a <strong>Show Data Sheet</strong> button on the website product page when a data sheet is
-  attached to the product template.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Adds a <strong>Show Safety Data Sheet</strong> button on the website product page when a safety
-  data sheet is attached to the product template.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>Buttons link directly to the document, allowing visitors to open or download the file
-  in their browser.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>Requires the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_data_sheet</code> module to manage and attach data sheets to
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>Adds a <strong>Show Data Sheet</strong> link on the website product page when a data sheet is
+  attached to the product template.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Adds a <strong>Show Safety Data Sheet</strong> link on the website product page when a safety
+  data sheet is attached to the product template.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>The links are listed in the native <strong>Documents</strong> section, next to the product's own
+  documents; the section is shown even when the product has no other document.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-print" style="" aria-hidden="true"></span></span><div>A click downloads the PDF, also for visitors who are not signed in.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>Requires the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_data_sheet</code> module to manage and attach data sheets to
   products.</div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Prerequisites</span></h2>
-<p>Before using this module, attach a data sheet or safety data sheet to a product
-template via <strong>Inventory &gt; Products &gt; Products</strong> (or <strong>Sales &gt; Products</strong>), using the
-fields provided by the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_data_sheet</code> module.</p>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Viewing data sheets on the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">website</span></h2>
-<ol>
-<li>Navigate to your Odoo website shop (e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">https://&lt;your-domain&gt;/shop</code>).</li>
-<li>Click on any product that has a data sheet or safety data sheet attached.</li>
-<li>On the product detail page, locate the document section below the product
-   description.</li>
-<li>If a <strong>Data Sheet</strong> is attached, a <strong>Show Data Sheet</strong> button is displayed. Click it
-   to open or download the file.</li>
-<li>If a <strong>Safety Data Sheet</strong> is attached, a <strong>Show Safety Data Sheet</strong> button is
-   displayed alongside. Click it to open or download the safety file.</li>
-</ol>
-<p>The buttons are only visible when the corresponding document is set on the product
-template. Products without attached documents show no buttons.</p>
+<p>The module needs no setting. Install it; it also installs <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_sale</code> and
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_data_sheet</code>.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Attaching the data sheets to a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
+<p>Open the product from <strong>Sales &gt; Products &gt; Products</strong> and go to the <strong>Sales</strong> tab. In the
+<strong>Data Sheet</strong> group, at the bottom of the tab, fill in <strong>Data Sheet</strong> and <strong>Safety Data
+Sheet</strong> with the PDF of each sheet, then save. The fields accept only public PDF
+attachments, so a file uploaded from the field can be downloaded by website visitors.</p>
+<p>Publish the product with the <strong>Is Published</strong> toggle of the <strong>eCommerce Shop</strong> group.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form, Sales tab: the Data Sheet group with the highlighted Data Sheet and Safety Data Sheet fields, each filled with a PDF" src="en/01_formular_produs_fise.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form, Sales tab: the Data Sheet group with the highlighted Data Sheet and Safety Data Sheet fields, each filled with a PDF</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Viewing the data sheets on the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">website</span></h2>
+<p>Open the product page in the shop. The <strong>Documents</strong> section, below <strong>Add to cart</strong>, lists a
+<strong>Show Data Sheet</strong> and a <strong>Show Safety Data Sheet</strong> link, one for each sheet set on the
+product. A click downloads the PDF, also for visitors who are not signed in.</p>
+<p>The section shows even when the product has no other product document.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product page in the shop: the highlighted Documents section with the Show Data Sheet and Show Safety Data Sheet links, each with a download icon" src="en/02_pagina_produs_fise.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product page in the shop: the highlighted Documents section with the Show Data Sheet and Show Safety Data Sheet links, each with a download icon</span>
+  </div>
+</div>
+<p>When the product also has standard product documents published on the website (from the
+<strong>Documents</strong> smart button of the product form), the sheets are listed after them, in the
+same <strong>Documents</strong> list.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product page in the shop: the Documents section lists the product's own document, followed by the Show Data Sheet link" src="en/03_pagina_produs_documente.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product page in the shop: the Documents section lists the product's own document, followed by the Show Data Sheet link</span>
+  </div>
+</div>
+<p>Products without a data sheet show no link; without any document, the <strong>Documents</strong> section
+is not shown.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-23)</span></h2>
+<ul>
+<li>Fix: the data sheet and safety data sheet links now show on the product page even when the product has no standard document shown on the product page (DATASHEETWEB-001, #3381). The links are listed with the native product documents instead of inside invalid <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;hr&gt;</code> tags.</li>
+<li>Docs: consultant sheet (readme/FISA_CONSULTANT.md) with RO and EN screenshots; USAGE.md and DESCRIPTION.md describe the links in the Documents section.</li>
+<li>Tests: product page as an anonymous visitor, with one sheet, both sheets, no sheet and a standard document.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-11)</span></h2>
 <ul>
 <li>Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.</li>

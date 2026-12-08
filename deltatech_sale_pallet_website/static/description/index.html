@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 12 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:73%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:82%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">73% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">82% code coverage</div>
     </div>
   </div>
 </div>
@@ -64,8 +64,10 @@ eCommerce shop, so the pallets are shown on the product page and added to the
 cart automatically.</p>
 <p><strong>Pallet price on the product page.</strong> For products with a minimum pallet
 quantity, the product page shows a line such as <em>When buying 10 units, the
-price is ...</em>, where the price is the minimum pallet quantity at the sales
-price plus the price of the pallet product.</p>
+price is ...</em>, where the price is the minimum pallet quantity at the shop
+price plus the shop price of the pallet product. Both use the same basis as
+the unit price shown on the page: the website pricelist (including quantity
+rules), the fiscal position, the tax display setting and the website currency.</p>
 <p><strong>Pallet lines in the cart.</strong> Each time a product is added to the cart or its
 quantity is changed, the pallet lines are recalculated: one line per pallet
 product, with the full pallets of each cart line that uses that pallet,
@@ -108,16 +110,16 @@ as usual. The <strong>Pallet</strong> flag on product categories is not used by 
 </div>
 <ol start="2">
 <li>On the product page of the shop, at the bottom of the product details, the customer sees the price of a full
-   pallet: <em>When buying 100.0 units, the price is 295.00 lei</em>.</li>
+   pallet: <em>When buying 100 units, the price is 295.00 lei</em>.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100.0 units, the price is 295.00 lei (1)" src="en/02_magazin_pret_palet.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100 units, the price is 295.00 lei (1)" src="en/02_magazin_pret_palet.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100.0 units, the price is 295.00 lei (1)</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100 units, the price is 295.00 lei (1)</span>
   </div>
 </div>
 <ol start="3">
@@ -141,6 +143,19 @@ cart line counts its own full pallets: two lines of 60 units at 100 per pallet a
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-07)</span></h2>
+<ul>
+<li>The pallet price on the product page is computed like the unit price shown
+  above it: website pricelist (including quantity rules), fiscal position,
+  tax included or excluded according to the website setting, website currency.
+  It used to show the raw sales price, without taxes or pricelist (#4524).
+  The <em>Pallet Price</em> field on the product form does not change.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-07)</span></h2>
+<ul>
+<li>The pallet quantity on the product page is formatted like the other numbers
+  of the shop (<em>When buying 100 units</em>), instead of the raw float (<em>100.0</em>).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>
 <li>Description and banner rewritten from the code: the shop follows the

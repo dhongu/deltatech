@@ -19,9 +19,9 @@ Business Process Management
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_business_process/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-145%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-146%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_business_process
-    :alt: 145 automated tests · 92% code coverage
+    :alt: 146 automated tests · 92% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -475,6 +475,12 @@ nothing. The total project duration is updated only by **Get Duration**.
 
 Changelog
 =========
+
+19.0.1.9.20 (2026-12-07)
+------------------------
+
+- The title of the "Import from library" dialog is shown in the user's
+  language.
 
 19.0.1.9.19 (2026-10-22)
 ------------------------

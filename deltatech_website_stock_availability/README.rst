@@ -58,8 +58,8 @@ care nu sunt pe stoc.
 Changelog
 =========
 
-19.0.1.0.15
-===========
+19.0.1.0.15 (2026-10-23)
+------------------------
 
 - The upgrade to 19.0.1.0.12 no longer fails with "violates foreign key
   constraint ir_ui_view_inherit_id_fkey" on databases where views were
@@ -70,8 +70,15 @@ Changelog
   rendering on the shop card: the new stock status is not enabled there.
   The other copies are removed as before.
 
-19.0.1.0.13
-===========
+19.0.1.0.14 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Website Stock Availability* (was *eCommerce
+  Stock Availability*). The technical name
+  ``deltatech_website_stock_availability`` does not change.
+
+19.0.1.0.13 (2026-10-22)
+------------------------
 
 - The stock badge on the product page ("4 Units in stock", shown under
   the availability threshold) gets a style picked from the website
@@ -81,8 +88,8 @@ Changelog
   quantity). The new styles take their colors from the website theme, so
   they stay readable on dark themes.
 
-19.0.1.0.12
-===========
+19.0.1.0.12 (2026-10-21)
+------------------------
 
 - The stock status on the shop product card is configured from the
   website builder, in the "Products Design" panel: shown as text, LED or
@@ -91,8 +98,8 @@ Changelog
   that had the "Product Available" card badge active keep it, as text
   above the price.
 
-19.0.1.0.11
-===========
+19.0.1.0.11 (2026-10-16)
+------------------------
 
 - The vendor stock and lead time on the product page now come from the
   supplier that really applies to the selected variant: suppliers of
@@ -102,20 +109,10 @@ Changelog
   expressed in the unit of the cart line (a line of one dozen with six
   units in stock is no longer shown as "Immediate delivery").
 
-19.0.1.0.10
-===========
-
-- Own module icon, instead of the generic gears it had.
-
-History
-=======
-
-19.0.1.0.14 (2026-10-22)
+19.0.1.0.10 (2026-09-29)
 ------------------------
 
-- Listed on Odoo Apps as *Website Stock Availability* (was *eCommerce
-  Stock Availability*). The technical name
-  ``deltatech_website_stock_availability`` does not change.
+- Own module icon, instead of the generic gears it had.
 
 19.0.1.0.9 (2026-07-30)
 -----------------------

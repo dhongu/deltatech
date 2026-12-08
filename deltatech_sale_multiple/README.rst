@@ -22,9 +22,9 @@ Sale Qty Multiple
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_multiple/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_multiple
-    :alt: 15 automated tests · 86% code coverage
+    :alt: 15 automated tests · 87% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -91,6 +91,13 @@ minimum) and 15.00 (12 requested, rounded up to the multiple of 5)|
 
 Changelog
 =========
+
+19.0.1.1.7 (2026-12-03)
+-----------------------
+
+- [DOC] Consultant sheet: values given at creation of a product with
+  several variants do not reach the variants (they are set on each
+  variant afterwards), matching the code (#3950).
 
 19.0.1.1.6 (2026-12-03)
 -----------------------
