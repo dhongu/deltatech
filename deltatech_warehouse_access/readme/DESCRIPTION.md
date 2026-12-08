@@ -3,9 +3,9 @@ authorized users, and only those users can click **Validate** on its transfers. 
 keep working with the transfers (they can see, prepare and edit them), but the transfers are
 validated only by the people responsible for that warehouse.
 
-- **Users per warehouse**: a **Users** tab on the warehouse form lists the users allowed to
-  validate its transfers. The tab is shown in developer mode, on databases with several
-  warehouses or with multi-step routes enabled.
+- **Users per warehouse**: a **Users** field on the warehouse form lists the users allowed to
+  validate its transfers. It is shown to inventory administrators, on any database, including
+  one with a single warehouse and one-step routes.
 - **Validation check**: when a user who is not in the list clicks **Validate** on a transfer whose
   operation type belongs to that warehouse, the validation is refused with an access error that
   names the user and the warehouse.

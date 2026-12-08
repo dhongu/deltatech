@@ -34,7 +34,7 @@ depozit.
 
 | Rol | Ce face |
 |---|---|
-| Administrator inventar (**Inventar / Administrator**), în modul dezvoltator | Completează lista **Utilizatori** pe fiecare depozit |
+| Administrator inventar (**Inventar / Administrator**) | Completează lista **Utilizatori** pe fiecare depozit |
 | Gestionar depozit (**Inventar / Utilizator**), trecut în listă | Validează transferurile depozitului |
 | Alți utilizatori de inventar | Văd, creează și pregătesc transferurile; la **Validează** primesc eroare de acces |
 
@@ -45,8 +45,7 @@ trecut în listă și un utilizator de inventar care nu e în listă.
 
 Modulul nu generează note contabile. Datele minime pentru demo (cele din capturi):
 
-- compania **Demo Distribuție SRL**, în RON, cu depozitele **Depozit central** (WH) și **Depozit
-  Brașov** (BV);
+- compania **Demo Distribuție SRL**, în RON, cu depozitul **Depozit central** (WH), rute simple;
 - utilizatorii **Ana Ionescu** și **Mihai Pop**, ambii cu rolul **Inventar / Utilizator**;
 - pe **Depozit central**, lista **Utilizatori**: **Administrator** și **Ana Ionescu** (Mihai Pop nu
   e în listă);
@@ -57,29 +56,25 @@ Modulul nu generează note contabile. Datele minime pentru demo (cele din captur
 ## 5. Configurare inițială
 
 1. Instalați modulul (depinde de **Inventar**).
-2. Tabul **Utilizatori** apare pe formularul depozitului doar dacă formularul are taburi: baza
-   are cel puțin două depozite (Odoo activează singur gestiunea pe mai multe depozite la crearea
-   celui de-al doilea) sau, în **Inventar → Configurare → Setări**, este activată opțiunea
-   **Trasee în mai mulți pași**. Pe o bază cu un singur depozit și rute simple, tabul nu apare
-   (vezi secțiunea 11).
-3. Activați modul dezvoltator (**Setări → Activează modul de dezvoltare**): tabul **Utilizatori**
-   este vizibil doar în acest mod.
-4. Asigurați-vă că gestionarii au rolul **Inventar / Utilizator** sau **Inventar /
+2. Câmpul **Utilizatori** apare pe formularul depozitului, sub **Nume scurt**, pentru
+   utilizatorii cu rolul **Inventar / Administrator**, pe orice bază (și cu un singur depozit și
+   rute simple), fără mod dezvoltator.
+3. Asigurați-vă că gestionarii au rolul **Inventar / Utilizator** sau **Inventar /
    Administrator**.
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Stabiliți utilizatorii depozitului
 
-Mergeți la **Inventar → Configurare → Depozite**, deschideți depozitul și treceți pe tabul
-**Utilizatori**. Cu **Adăugați Utilizator** alegeți, din utilizatorii interni (cei de portal nu
-apar), persoanele care pot valida transferurile depozitului. Fiecare utilizator apare ca un card
-cu numele lui; salvați depozitul.
+Mergeți la **Inventar → Configurare → Depozite** și deschideți depozitul. În câmpul
+**Utilizatori**, sub **Nume scurt**, alegeți din utilizatorii interni (cei de portal nu apar)
+persoanele care pot valida transferurile depozitului. Fiecare utilizator apare ca o etichetă cu
+numele lui; salvați depozitul.
 
 Includeți în listă **și administratorii** care trebuie să poată valida: restricția se aplică
 oricărui utilizator, inclusiv administratorului de inventar.
 
-![Formularul depozitului Depozit central, în modul dezvoltator, cu tabul Utilizatori deschis și evidențiat (1); lista evidențiată (2) are cardurile Administrator și Ana Ionescu și butonul Adăugați Utilizator](../static/description/01_depozit_tab_utilizatori.png)
+![Formularul depozitului Depozit central, cu câmpul Utilizatori evidențiat, care are etichetele Administrator și Ana Ionescu](../static/description/01_depozit_tab_utilizatori.png)
 
 ### Pasul 2 — Un utilizator din afara listei nu poate valida
 
@@ -124,8 +119,8 @@ concediu), alegerea depozitelor pe care se activează restricția.
 
 ## 8. Verificări pentru consultant
 
-- [ ] În modul dezvoltator, pe o bază cu mai multe depozite (sau cu rute în mai mulți pași),
-      formularul depozitului are tabul **Utilizatori**.
+- [ ] Ca **Inventar / Administrator**, fără mod dezvoltator și pe o bază cu un singur depozit și
+      rute simple, formularul depozitului are câmpul **Utilizatori**.
 - [ ] Un utilizator din afara listei primește **Utilizatorul … nu are acces la depozitul …** la
       **Validează**, iar transferul nu se modifică.
 - [ ] Un utilizator din listă validează normal.
@@ -143,7 +138,7 @@ concediu), alegerea depozitelor pe care se activează restricția.
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Utilizatorul … nu are acces la depozitul … | Utilizatorul curent nu e în lista **Utilizatori** a depozitului tipului de operație | Validarea se face de un gestionar din listă sau administratorul adaugă utilizatorul în listă |
-| (tabul **Utilizatori** lipsește de pe depozit) | Modul dezvoltator nu e activ, sau baza are un singur depozit și rute simple | Activați modul dezvoltator; vezi secțiunea 5 și secțiunea 11 |
+| (câmpul **Utilizatori** lipsește de pe depozit) | Utilizatorul nu are rolul **Inventar / Administrator** | Lista o completează un administrator de inventar; vezi secțiunea 5 |
 
 ## 10. Capturi de ecran
 
@@ -155,7 +150,7 @@ a doua ca **Mihai Pop**, a treia ca **Ana Ionescu**. Același test scrie și cap
 
 | # | Fișier | Conținut |
 |---|---|---|
-| 1 | `01_depozit_tab_utilizatori.png` | Depozitul **Depozit central**, tabul **Utilizatori** cu Administrator și Ana Ionescu |
+| 1 | `01_depozit_tab_utilizatori.png` | Depozitul **Depozit central**, câmpul **Utilizatori** cu Administrator și Ana Ionescu |
 | 2 | `02_validare_refuzata.png` | Eroarea de acces la **Validează** pentru Mihai Pop |
 | 3 | `03_validare_permisa.png` | Livrarea validată de Ana Ionescu, în starea **Efectuat** |
 
@@ -180,9 +175,8 @@ Regenerare:
   bare, care folosește același buton). Fluxurile care finalizează mișcări de stoc fără acest buton
   nu sunt verificate: sesiunile de punct de vânzare, închiderea comenzii de producție, rebuturile
   și aplicarea ajustărilor de inventar.
-- Tabul **Utilizatori** se vede doar în modul dezvoltator și doar dacă formularul depozitului are
-  taburi (mai multe depozite sau rute în mai mulți pași). Pe o bază cu un singur depozit și rute
-  simple, lista nu se poate completa din interfață.
+- Câmpul **Utilizatori** îl văd și îl completează doar administratorii de inventar; gestionarii
+  obișnuiți nu văd lista pe formularul depozitului.
 - La plecarea unui gestionar, scoateți-l din listă; dacă lista devine goală, depozitul nu mai are
   restricții.
 

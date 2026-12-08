@@ -1,16 +1,15 @@
 ## Choosing the Users of a Warehouse
 
-The **Users** tab is shown in developer mode, on the warehouse form of a database with at least
-two warehouses or with *Multi-Step Routes* enabled.
+The **Users** field is shown on the warehouse form to inventory administrators
+(*Inventory / Administrator*).
 
-1. Activate the developer mode.
-2. Go to *Inventory > Configuration > Warehouses* and open the warehouse.
-3. Open the **Users** tab and, with **Add User**, pick the internal users allowed to validate the
+1. Go to *Inventory > Configuration > Warehouses* and open the warehouse.
+2. In the **Users** field, under **Short Name**, pick the internal users allowed to validate the
    transfers of this warehouse. Add the inventory administrators too if they have to validate:
    the check applies to every user.
-4. Save the warehouse.
+3. Save the warehouse.
 
-![Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button](static/description/en/01_depozit_tab_utilizatori.png)
+![Depozit central warehouse: the highlighted Users field lists Administrator and Ana Ionescu](static/description/en/01_depozit_tab_utilizatori.png)
 
 A warehouse with an empty **Users** list is not restricted.
 

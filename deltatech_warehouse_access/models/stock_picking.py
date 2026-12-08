@@ -19,7 +19,7 @@ class StockPicking(models.Model):
             warehouse = picking.picking_type_id.warehouse_id
             if self.env.user not in warehouse.user_ids and warehouse.user_ids:
                 msg = self.env._(
-                    "The %(user_name)s user don’t have access to the %(warehouse_name)s warehouse",
+                    "User %(user_name)s does not have access to warehouse %(warehouse_name)s",
                     user_name=self.env.user.name,
                     warehouse_name=warehouse.name,
                 )

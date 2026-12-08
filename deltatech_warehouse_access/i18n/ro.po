@@ -16,15 +16,10 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_warehouse_access
-#: model_terms:ir.ui.view,arch_db:deltatech_warehouse_access.view_warehouse
-msgid "Avatar"
-msgstr ""
-
-#. module: deltatech_warehouse_access
 #. odoo-python
 #: code:addons/deltatech_warehouse_access/models/stock_picking.py:0
 #, python-format
-msgid "The %(user_name)s user don’t have access to the %(warehouse_name)s warehouse"
+msgid "User %(user_name)s does not have access to warehouse %(warehouse_name)s"
 msgstr "Utilizatorul %(user_name)s nu are acces la depozitul %(warehouse_name)s"
 
 #. module: deltatech_warehouse_access
@@ -33,12 +28,16 @@ msgid "Transfer"
 msgstr ""
 
 #. module: deltatech_warehouse_access
-#: model:ir.model.fields,field_description:deltatech_warehouse_access.field_stock_warehouse__user_ids
-msgid "User"
-msgstr "Utilizator"
+#: model:ir.model.fields,help:deltatech_warehouse_access.field_stock_warehouse__user_ids
+msgid ""
+"Only these users can validate the transfers of this warehouse. Leave empty "
+"to allow everyone."
+msgstr ""
+"Doar acești utilizatori pot valida transferurile depozitului. Lăsați lista "
+"goală pentru acces liber."
 
 #. module: deltatech_warehouse_access
-#: model_terms:ir.ui.view,arch_db:deltatech_warehouse_access.view_warehouse
+#: model:ir.model.fields,field_description:deltatech_warehouse_access.field_stock_warehouse__user_ids
 msgid "Users"
 msgstr "Utilizatori"
 
