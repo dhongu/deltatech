@@ -37,10 +37,12 @@ cards, and create the locations and the routes between them (**Fleet → Fleet �
 
    ![Map sheet header: Total distance 240 (1), Total Liter 40 (2), Normal Consumption 15.60 (3), Level Reservoir Start 9 (4) and Level Reservoir End 33.40 (5)](static/description/en/05_verificare_foaie.png)
 
-   Print the sheet from **Print → Map Sheet**: the PDF contains the header, the route logs and the
-   fuel logs.
+   Print the sheet from **Print → Map Sheet**: the PDF header has two columns, the start (**Start
+   date**, **Odometer start**, **Reservoir level start**) on the left and the end (**End date**,
+   **Odometer end**, **Reservoir level end**) on the right, followed by the route logs and the fuel
+   logs.
 
-   ![Map Sheet PDF with the header, the Route log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)](static/description/en/06_foaie_parcurs_pdf.png)
+   ![Map Sheet PDF with the two-column header (start on the left, End date, Odometer end and Reservoir level end on the right), the Route log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)](static/description/en/06_foaie_parcurs_pdf.png)
 
 6. **Confirm and close the sheet** — **Confirm** moves the sheet to **In Progress**; **Done** closes
    it and marks its fuel logs as done. A sheet with a total distance of zero cannot be closed.

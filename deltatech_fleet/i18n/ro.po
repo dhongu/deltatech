@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 03:21+0000\n"
+"POT-Creation-Date: 2026-12-08 03:31+0000\n"
 "PO-Revision-Date: 2024-05-03 07:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -53,22 +53,12 @@ msgstr "<strong>Cons.</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data begin</strong>"
-msgstr "<strong>Dată început</strong>"
-
-#. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data end</strong>"
-msgstr "<strong>Dată sfârșit</strong>"
-
-#. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data:</strong>"
+msgid "<strong>Date:</strong>"
 msgstr "<strong>Dată:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data</strong>"
+msgid "<strong>Date</strong>"
 msgstr "<strong>Dată</strong>"
 
 #. module: deltatech_fleet
@@ -80,6 +70,16 @@ msgstr "<strong>Distanță</strong>"
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Driver:</strong>"
 msgstr "<strong>Șofer:</strong>"
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>End date:</strong>"
+msgstr "<strong>Dată sfârșit:</strong>"
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>End date</strong>"
+msgstr "<strong>Dată sfârșit</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
@@ -103,6 +103,11 @@ msgstr "<strong>Consum normat:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>Odometer end:</strong>"
+msgstr "<strong>Km bord sosire:</strong>"
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Odometer start:</strong>"
 msgstr "<strong>Km bord plecare:</strong>"
 
@@ -113,7 +118,12 @@ msgstr "<strong>Preț unitar</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Reservoir lever start:</strong>"
+msgid "<strong>Reservoir level end:</strong>"
+msgstr "<strong>Nivel rezervor la sosire:</strong>"
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>Reservoir level start:</strong>"
 msgstr "<strong>Nivel rezervor la plecare:</strong>"
 
 #. module: deltatech_fleet
@@ -134,12 +144,12 @@ msgstr "<strong>Scop</strong>"
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Start date:</strong>"
-msgstr "<strong>Data de început:</strong>"
+msgstr "<strong>Dată început:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Start end:</strong>"
-msgstr "<strong>Dată sfârșit:</strong>"
+msgid "<strong>Start date</strong>"
+msgstr "<strong>Dată început</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
