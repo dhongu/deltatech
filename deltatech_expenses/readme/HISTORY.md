@@ -1,5 +1,27 @@
 # Changelog
 
+## 20.0.3.9.0 (2026-12-08)
+
+Forward-port of 19.0.3.12.0, 19.0.3.12.1, 19.0.3.12.2, 19.0.3.12.5 and 19.0.3.12.6.
+
+- New expense line type **Per Diem**: no receipt and no VAT, it is booked on validation as Dr per diem
+  account (625 by default, taken from the report) = Cr 542 with the employee as partner, in the same
+  entry as the per diem of the header. The lines add up to **Total Diem** and, with a company card,
+  to the amount owed to the employee. Receipts and supplier payments are unchanged (ticket 09924).
+- The per diem entry debits the header per diem as included in **Total Diem** (without the Per Diem
+  lines) instead of days × daily rate, so it stays balanced with the 542 credit when a module takes a
+  part out of the report (the taxable per diem paid through payroll by
+  `l10n_ro_expense_allowance_payroll`).
+- Moving a **supplier payment allocation** to a line of a done or cancelled deduction is refused, as
+  on create: the destination deduction is now checked as well as the source one (#3975).
+- The totals of an expenses deduction (**Total Amount**, **Vouchers Amount**, **Total Diem** and
+  **Difference**) now depend on the tax and subtotal amounts of the lines, so editing the amount of an
+  existing line no longer leaves stale totals in the cache of the same transaction.
+- **Invalidate** by an expense accountant without full accounting rights: in 20.0 the review check of
+  reviewed entries is in `account` and is skipped under `sudo()`, which `invalidate_expenses` already
+  uses, so the 19.0 context key is not needed; a test now covers it (document review on, Billing-only
+  expense accountant, reviewed entries).
+
 ## 20.0.3.8.4 (2026-12-03)
 
 - Fix: the 19.0.3.0.0 migration from partners to employees now works per deduction company: the
