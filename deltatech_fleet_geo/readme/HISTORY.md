@@ -1,3 +1,13 @@
+## 20.0.1.1.0 (2026-12-08)
+
+- New method `fleet.vehicle._gps_positions(date_from, date_to)`: the GPS connectors return the
+  positions of a vehicle through it, so that maps do not depend on one GPS provider. Without a
+  connector it returns an empty list.
+- The *Get location* button of the vehicle now works: it asks the GPS connectors for the current
+  position (new hook `fleet.vehicle._gps_current_positions`) and keeps it in *Vehicle Location*, one
+  row per vehicle, with the coordinates and the speed. The lists of locations and vehicle locations
+  show the coordinates.
+
 ## 20.0.1.0.1 (2026-10-22)
 
 - Listed on Odoo Apps as *Fleet Geo Coordinates* (was *Fleet Routes Geolocation*), with the same title on the Apps banner.

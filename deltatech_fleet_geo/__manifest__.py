@@ -4,7 +4,7 @@
 {
     "name": "Fleet Geo Coordinates",
     "summary": "Fleet Geographical Information",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.1.0",
     "author": "Dorin Hongu, Terrabit",
     "website": "https://www.terrabit.ro",
     "category": "Human Resources/Fleet",

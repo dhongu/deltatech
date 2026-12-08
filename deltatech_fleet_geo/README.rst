@@ -27,17 +27,90 @@ Adds geographical information to the Fleet extensions from
 
 Features:
 
-- Latitude, longitude and radius on fleet locations.
+- Latitude and longitude on fleet locations (also a radius, stored but
+  not shown).
 - Latitude and longitude of the start and end location on fleet routes.
-- Latitude and longitude on vehicle location entries.
+- Latitude, longitude and speed on vehicle location entries.
+- *Get location* button on the vehicle: asks the installed GPS
+  connectors for the current position and keeps it in *Vehicle
+  Location*, one row per vehicle.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Locations and routes can be opened only by users with the **Fleet:
+Administrator** role.
+
+1. Go to **Fleet → Fleet → Master data → Locations**. The list is edited
+   in place: after **Type** it shows the **Latitude** and **Longitude**
+   columns. Click **New**, enter the location name and type, then the
+   coordinates in decimal degrees (WGS84), with up to 6 decimals, and
+   save the row.
+
+   |Locations list with the Latitude and Longitude columns highlighted|
+
+2. On the route form (**Fleet → Fleet → Master data → Routes**), under
+   **From** and **To** the route shows **Latitude from**, **Longitude
+   from**, **Latitude to** and **Longitude to**, read-only, taken from
+   the chosen locations. To change them, edit the location. A reverse
+   route created with **(create)** gets the coordinates swapped
+   automatically.
+
+   |Route form with the From and To locations and their coordinates
+   highlighted|
+
+3. On a vehicle (**Fleet → Fleet → Vehicles**), click **Get location**.
+   The module asks the installed GPS connectors for the current position
+   of the vehicle. When no connector tracks the vehicle, a warning says
+   that no GPS connector gave a position and nothing is written.
+
+   |Vehicle form with the Get location button and the warning shown
+   without a GPS connector|
+
+4. When a connector gives the position, it is kept in **Fleet → Fleet →
+   Vehicle Location**, one row per vehicle, with the date, **Latitude**,
+   **Longitude** and **Speed (km/h)**. Clicking **Get location** again
+   updates the same row.
+
+   |Vehicle Location list with the position and speed of a vehicle
+   highlighted|
+
+Notes:
+
+- The module does not talk to any GPS platform by itself: the position
+  comes from a GPS connector installed separately.
+- The **Radius** of a location is stored but not shown on screen; fill
+  it in by import or through an integration.
+- GPS connectors answer through
+  ``fleet.vehicle._gps_current_positions()`` (current position) and
+  ``fleet.vehicle._gps_positions(date_from, date_to)`` (positions in an
+  interval); without a connector both return an empty result.
+
+.. |Locations list with the Latitude and Longitude columns highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/01_coordonate_locatie.png
+.. |Route form with the From and To locations and their coordinates highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/02_coordonate_traseu.png
+.. |Vehicle form with the Get location button and the warning shown without a GPS connector| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/03_preia_locatia_fara_conector.png
+.. |Vehicle Location list with the position and speed of a vehicle highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/04_locatii_vehicule.png
+
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-08)
+-----------------------
+
+- New method ``fleet.vehicle._gps_positions(date_from, date_to)``: the
+  GPS connectors return the positions of a vehicle through it, so that
+  maps do not depend on one GPS provider. Without a connector it returns
+  an empty list.
+- The *Get location* button of the vehicle now works: it asks the GPS
+  connectors for the current position (new hook
+  ``fleet.vehicle._gps_current_positions``) and keeps it in *Vehicle
+  Location*, one row per vehicle, with the coordinates and the speed.
+  The lists of locations and vehicle locations show the coordinates.
 
 20.0.1.0.1 (2026-10-22)
 -----------------------
