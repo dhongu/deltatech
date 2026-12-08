@@ -311,6 +311,42 @@ class TestPurchaseUblScreenshots(ScreenshotCase or object):
         self.assertEqual(self.wizard_done.state, "done")
 
         self.assertTrue(self.po_bill.invoice_ids, "Seed-ul trebuie să producă factura furnizorului")
+
+        # Pasul 8: factura electronică (SPV) primită înainte de recepția unei comenzi facturate
+        # pe cantități primite: nu se leagă de comandă și păstrează liniile din XML (19.0.1.5.4).
+        tire = self.env["product.product"].create(
+            {"name": "Anvelopă 205/60 R16", "type": "consu", "is_storable": True, "purchase_method": "receive"}
+        )
+        po_spv = self.env["purchase.order"].create(
+            {
+                "partner_id": self.vendor.id,
+                "order_line": [Command.create({"product_id": tire.id, "product_qty": 2, "price_unit": 116.46})],
+            }
+        )
+        po_spv.button_confirm()
+        spv_bill = self.env["account.move"].create(
+            {
+                "move_type": "in_invoice",
+                "partner_id": self.vendor.id,
+                "invoice_origin": po_spv.name,
+                "ref": "FMS-2026-00512",
+                "invoice_date": "2026-12-07",
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "product_id": tire.id,
+                            "quantity": 2,
+                            "price_unit": 116.46,
+                            "tax_ids": po_spv.order_line.tax_ids.ids,
+                        }
+                    )
+                ],
+            }
+        )
+        spv_bill._link_bill_origin_to_purchase_orders()
+        self.env.flush_all()
+        self.assertFalse(spv_bill.invoice_line_ids.purchase_line_id, "Factura SPV nu trebuie legată de comandă")
+        self.assertTrue(spv_bill.amount_total, "Factura SPV trebuie să-și păstreze liniile din XML")
         self.capture_screenshots(
             [
                 # Pasul 1: butonul „Import factură" din bara comenzii (①).
@@ -384,6 +420,16 @@ class TestPurchaseUblScreenshots(ScreenshotCase or object):
                     "eval_wait": 2500,
                     "highlight": [".modal button[name='action_open_order']"],
                     "settle": 2000,
+                },
+                # Pasul 8: factura SPV primită înainte de recepție, cu liniile din XML (①
+                # „Completare automată” goală = nelegată de comandă, ② liniile facturate).
+                {
+                    "url": f"id={spv_bill.id}&model=account.move&view_type=form",
+                    "name": "10_factura_spv_inainte_de_receptie.png",
+                    "wait": ".o_form_view",
+                    "highlight": ["div[name='purchase_vendor_bill_id']", "div[name='invoice_line_ids']"],
+                    "settle": 2500,
+                    "full": True,
                 },
                 # Comanda din fluxul automat: nota colorată + activitatea de verificare.
                 {

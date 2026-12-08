@@ -230,15 +230,19 @@ rambursarea de la furnizor.”
 Facturile primite prin sincronizarea SPV (sau alt canal EDI) apar în **Contabilitate → Furnizori →
 Facturi**, în ciornă. Dacă XML-ul conține numărul comenzii, Odoo leagă factura de comandă și îi
 înlocuiește liniile cu liniile comenzii, la cantitatea rămasă de facturat.
-1. **Deschideți** factura din **Contabilitate → Furnizori → Facturi** și citiți **Document sursă**
-   (numărul comenzii din XML).
+1. **Deschideți** factura din **Contabilitate → Furnizori → Facturi**; numărul comenzii din XML
+   este în **Document sursă** (tabul **Alte informații**).
 2. **Verificați** liniile:
    - dacă recepția (sau transferul dropship) comenzii **nu este încă validată** și comanda se
      facturează pe cantitățile primite, factura **nu** se leagă de comandă: păstrează liniile din XML,
      cu cantitățile și prețurile facturate, iar comanda rămâne „de facturat”;
-   - după validarea recepției, factura se leagă de comandă (manual, cu câmpul **Auto-complete** de
+   - la fel, factura nu se leagă de o comandă deja facturată integral: regula se aplică oricând
+     comanda nu mai are nicio cantitate de facturat;
+   - după validarea recepției, factura se leagă de comandă (manual, cu câmpul **Completare automată** de
      pe factură, sau prin importul de pe comandă, pașii 1–6), cu liniile comenzii.
 3. **Verificați** că **Referință** a rămas numărul facturii furnizorului și după legarea de comandă.
+
+![Factura SPV primită înainte de recepție: ① Completare automată goală (nelegată de comandă), ② liniile din XML](screenshots/10_factura_spv_inainte_de_receptie.png)
 
 ### Note de monografie și raportare
 
@@ -322,6 +326,7 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 | Total fără TVA corect, total cu TVA diferit | Cotele de TVA ale comenzii diferă de cele din factură | Verificați poziția fiscală și taxele liniilor |
 | Factură XML în altă monedă decât comanda | Prețurile din XML se scriu în moneda comenzii, fără conversie | Importați doar pe o comandă în aceeași monedă ca factura |
 | „BaseQuantity … nu corespunde totalului liniei; prețul a fost luat ca preț unitar” | Programul furnizorului a completat greșit cantitatea de bază a prețului | Verificați totalul liniei de pe comandă față de factură; dacă prețul unitar e greșit, corectați-l pe comandă |
+| Factură din SPV în ciornă, nelegată de comandă, deși XML-ul conține numărul comenzii | Comanda nu are nimic de facturat: recepția nu e validată (facturare pe cantități primite) sau comanda e deja facturată integral | Validați recepția, apoi legați factura de comandă (**Completare automată**) sau importați-o de pe comandă; dacă comanda e deja facturată, verificați să nu fie o factură dublă |
 | Factură din SPV în ciornă, cu total 0 și fără Referință; comanda apare „Facturat” | Factura a fost legată de comandă înainte de validarea recepției (versiuni anterioare 19.0.1.5.4) | Ștergeți ciorna goală (după ce păstrați documentul SPV pe factura corectă), validați recepția și creați factura de pe comandă; de la 19.0.1.5.4 factura păstrează liniile din XML și se leagă ulterior de comandă |
 | „Linia … se facturează pe cantități primite: factura are …, documentul sursă …” | Produs cu politica de facturare pe cantitatea primită; recepția lipsește sau e parțială | Validați recepția (bifați **Validează recepția din XML**) sau corectați cantitatea facturii înainte de confirmare |
 
@@ -340,6 +345,7 @@ Capturile sunt în `readme/screenshots/`, generate automat din `tests/test_scree
 7. `06_factura_furnizor.png` — factura furnizorului în ciornă, completată din XML (pasul 6).
 8. `07_activitate_verificare.png` — activitatea „Import SPV necesită verificare” și nota din istoric (pasul 7).
 9. `09_factura_nota_contabila.png` — nota contabilă a facturii confirmate, tab „Elemente jurnal” (pasul 6).
+10. `10_factura_spv_inainte_de_receptie.png` — factura SPV primită înainte de recepție, cu liniile din XML (pasul 8).
 
 Regenerarea capturilor:
 
