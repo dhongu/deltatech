@@ -81,3 +81,69 @@ class TestSetDelivery(BaseCommon):
         picking = self._confirm_sale()
         self._set_quantities(picking, 2, 3)
         self.assertFalse(picking.check_complete_set())
+
+    def test_partial_picking_incomplete_set(self):
+        """Only component 1 picked: Odoo validates only that move, so the set would leave incomplete."""
+        picking = self._confirm_sale()
+        for move in picking.move_ids:
+            move.quantity = 2 if move.product_id == self.comp_1 else 4
+        picking.move_ids.filtered(lambda move: move.product_id == self.comp_1).picked = True
+        self.assertIn("missing product", picking.check_complete_set())
+        with self.assertRaises(UserError):
+            picking.button_validate()
+
+    def test_same_set_on_two_order_lines(self):
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    (0, 0, {"product_id": self.kit.id, "product_uom_qty": 1}),
+                    (0, 0, {"product_id": self.kit.id, "product_uom_qty": 1}),
+                ],
+            }
+        )
+        order.action_confirm()
+        picking = order.picking_ids
+        self.assertEqual(len(picking.move_ids), 4)
+        self._set_quantities(picking, 1, 2)
+        self.assertFalse(picking.check_complete_set())
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+
+    def test_same_set_on_two_order_lines_incomplete(self):
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    (0, 0, {"product_id": self.kit.id, "product_uom_qty": 1}),
+                    (0, 0, {"product_id": self.kit.id, "product_uom_qty": 1}),
+                ],
+            }
+        )
+        order.action_confirm()
+        picking = order.picking_ids
+        self._set_quantities(picking, 1, 2)
+        # one order line ships its chairs short
+        move = picking.move_ids.filtered(
+            lambda m: m.product_id == self.comp_2 and m.sale_line_id == order.order_line[1]
+        )
+        move.quantity = 1
+        self.assertIn("quantity mismatch", picking.check_complete_set())
+
+    def test_partial_return_allowed(self):
+        picking = self._confirm_sale()
+        self._set_quantities(picking, 2, 4)
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        return_wizard = (
+            self.env["stock.return.picking"]
+            .with_context(active_id=picking.id, active_ids=picking.ids, active_model="stock.picking")
+            .create({})
+        )
+        for line in return_wizard.product_return_moves:
+            line.quantity = 2 if line.product_id == self.comp_2 else 0
+        action = return_wizard.action_create_returns()
+        return_picking = self.env["stock.picking"].browse(action["res_id"])
+        self.assertFalse(return_picking.check_complete_set())
+        return_picking.button_validate()
+        self.assertEqual(return_picking.state, "done")
