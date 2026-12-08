@@ -193,7 +193,9 @@ facturii furnizorului), **Data facturii**, **Data scadenței** și **Document su
 comenzii din XML). Cotele de TVA ale liniilor sunt aliniate cu procentele din XML.
 1. **Găsiți** totalul facturii și comparați-l cu totalul din XML-ul furnizorului.
 2. **Verificați** că furnizorul, numărul și data sunt corecte și că fiecare linie are cota de TVA din
-   factura primită (atenție la liniile cu 0% — vezi secțiunea 9).
+   factura primită (atenție la liniile cu 0% — vezi secțiunea 9). **Referință** este numărul facturii
+   furnizorului și atunci când factura a preluat liniile comenzii (vezi pasul 8), nu referința
+   furnizorului de pe comandă.
 3. **Treceți mai departe** — confirmați factura cu butonul standard **Confirmă**.
 
 ![Factura furnizorului în ciornă, completată din XML](screenshots/06_factura_furnizor.png)
@@ -222,6 +224,21 @@ rolled back: …” cu cauza erorii, iar responsabilul primește aceeași activi
 Dacă documentul XML este o **notă de credit**, nu se aplică pe comandă: jurnalul afișează
 „Atenție: documentul … este o notă de credit; notele de credit nu se importă. Înregistrați manual
 rambursarea de la furnizor.”
+
+### Pasul 8 — Factura electronică primită direct în contabilitate (SPV / EDI)
+
+Facturile primite prin sincronizarea SPV (sau alt canal EDI) apar în **Contabilitate → Furnizori →
+Facturi**, în ciornă. Dacă XML-ul conține numărul comenzii, Odoo leagă factura de comandă și îi
+înlocuiește liniile cu liniile comenzii, la cantitatea rămasă de facturat.
+1. **Deschideți** factura din **Contabilitate → Furnizori → Facturi** și citiți **Document sursă**
+   (numărul comenzii din XML).
+2. **Verificați** liniile:
+   - dacă recepția (sau transferul dropship) comenzii **nu este încă validată** și comanda se
+     facturează pe cantitățile primite, factura **nu** se leagă de comandă: păstrează liniile din XML,
+     cu cantitățile și prețurile facturate, iar comanda rămâne „de facturat”;
+   - după validarea recepției, factura se leagă de comandă (manual, cu câmpul **Auto-complete** de
+     pe factură, sau prin importul de pe comandă, pașii 1–6), cu liniile comenzii.
+3. **Verificați** că **Referință** a rămas numărul facturii furnizorului și după legarea de comandă.
 
 ### Note de monografie și raportare
 
@@ -282,6 +299,11 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 - [ ] Pentru un produs facturat pe cantitatea primită, fără recepție sau cu recepție parțială,
       factura creată are cantitatea primită, iar jurnalul arată avertismentul „se facturează pe
       cantități primite”.
+- [ ] O factură electronică (SPV) primită înainte de validarea recepției unei comenzi facturate pe
+      cantități primite păstrează liniile din XML (cantitate și total nenule), nu e legată de comandă,
+      iar comanda rămâne „de facturat”.
+- [ ] Aceeași factură, primită după validarea recepției, se leagă de comandă cu liniile comenzii și
+      își păstrează în **Referință** numărul facturii furnizorului.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -300,6 +322,7 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 | Total fără TVA corect, total cu TVA diferit | Cotele de TVA ale comenzii diferă de cele din factură | Verificați poziția fiscală și taxele liniilor |
 | Factură XML în altă monedă decât comanda | Prețurile din XML se scriu în moneda comenzii, fără conversie | Importați doar pe o comandă în aceeași monedă ca factura |
 | „BaseQuantity … nu corespunde totalului liniei; prețul a fost luat ca preț unitar” | Programul furnizorului a completat greșit cantitatea de bază a prețului | Verificați totalul liniei de pe comandă față de factură; dacă prețul unitar e greșit, corectați-l pe comandă |
+| Factură din SPV în ciornă, cu total 0 și fără Referință; comanda apare „Facturat” | Factura a fost legată de comandă înainte de validarea recepției (versiuni anterioare 19.0.1.5.4) | Ștergeți ciorna goală (după ce păstrați documentul SPV pe factura corectă), validați recepția și creați factura de pe comandă; de la 19.0.1.5.4 factura păstrează liniile din XML și se leagă ulterior de comandă |
 | „Linia … se facturează pe cantități primite: factura are …, documentul sursă …” | Produs cu politica de facturare pe cantitatea primită; recepția lipsește sau e parțială | Validați recepția (bifați **Validează recepția din XML**) sau corectați cantitatea facturii înainte de confirmare |
 
 ## 10. Capturi de ecran

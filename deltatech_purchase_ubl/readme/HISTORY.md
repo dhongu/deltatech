@@ -7,6 +7,8 @@
   the order read as invoiced. The bill now keeps the lines of the document.
 - When the bill does take the order lines, it keeps the supplier's invoice number in the
   reference instead of the order's vendor reference (often empty).
+- Consultant sheet: step 8 (electronic bill received from the SPV), checks and symptom for
+  the empty SPV bill.
 
 ## 19.0.1.5.3 (2026-12-03)
 
