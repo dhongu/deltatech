@@ -1,3 +1,8 @@
+## 19.0.1.0.10 (2026-12-08)
+
+- The fuel log menu is named "Fuel Logs" ("Alimentări combustibil"), without "Vehicles":
+  the menu is already in the Fleet app.
+
 ## 19.0.1.0.9 (2026-12-08)
 
 - Map sheet form: the number is shown as the title, like on the sale and purchase orders, without

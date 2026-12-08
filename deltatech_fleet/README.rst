@@ -62,12 +62,12 @@ consumption of the routes), the **Reservoir capacity**, the vehicle
 category and the fuel cards, and create the locations and the routes
 between them (**Fleet → Fleet → Master data**).
 
-1. **Record the fuel logs** — **Fleet → Fleet → Vehicles Fuel Logs**,
-   **New**. Fill in the vehicle, the **Date Time**, the card, the
-   liters, the price per liter and the amount (any two compute the
-   third), **To full**, the fuel and the odometer. Optionally link the
-   map sheet; only the sheets of the vehicle that include the date are
-   proposed. The odometer becomes an odometer reading of the vehicle.
+1. **Record the fuel logs** — **Fleet → Fleet → Fuel Logs**, **New**.
+   Fill in the vehicle, the **Date Time**, the card, the liters, the
+   price per liter and the amount (any two compute the third), **To
+   full**, the fuel and the odometer. Optionally link the map sheet;
+   only the sheets of the vehicle that include the date are proposed.
+   The odometer becomes an odometer reading of the vehicle.
 
    |Fuel log of vehicle Dacia/Logan/B-101-TRB: Date Time (1), Liter 40
    (2), Map Sheet MS/00010 (3) and the odometer 45,000 (4)|
@@ -111,11 +111,15 @@ between them (**Fleet → Fleet → Master data**).
    Consumption 15.60 (3), Level Reservoir Start 9 (4) and Level
    Reservoir End 33.40 (5)|
 
-   Print the sheet from **Print → Map Sheet**: the PDF contains the
-   header, the route logs and the fuel logs.
+   Print the sheet from **Print → Map Sheet**: the PDF header has two
+   columns, the start (**Start date**, **Odometer start**, **Reservoir
+   level start**) on the left and the end (**End date**, **Odometer
+   end**, **Reservoir level end**) on the right, followed by the route
+   logs and the fuel logs.
 
-   |Map Sheet PDF with the header, the Route log table (240 km, 15.6 l)
-   and the Fuel log table (40 l, 288 lei)|
+   |Map Sheet PDF with the two-column header (start on the left, End
+   date, Odometer end and Reservoir level end on the right), the Route
+   log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)|
 
 6. **Confirm and close the sheet** — **Confirm** moves the sheet to **In
    Progress**; **Done** closes it and marks its fuel logs as done. A
@@ -145,13 +149,25 @@ between them (**Fleet → Fleet → Master data**).
 .. |Route Log tab: the Get route log button (1), the route (2) and the distance (3) of the first line, total 240 km| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/03_traseu_parcurs.png
 .. |Fuel Logs tab: the Get fuel log button (1), the liters (2) and the amount (3) of the fuel log| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/04_alimentari_foaie.png
 .. |Map sheet header: Total distance 240 (1), Total Liter 40 (2), Normal Consumption 15.60 (3), Level Reservoir Start 9 (4) and Level Reservoir End 33.40 (5)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/05_verificare_foaie.png
-.. |Map Sheet PDF with the header, the Route log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/06_foaie_parcurs_pdf.png
+.. |Map Sheet PDF with the two-column header (start on the left, End date, Odometer end and Reservoir level end on the right), the Route log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/06_foaie_parcurs_pdf.png
 .. |Map sheet In Progress (2) with the Done button (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/07_confirmare_foaie.png
 .. |Distance Report window: Start Date (1), End Date (2) and Show Report (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/08_raport_cost_km_perioada.png
 .. |Distance Report list for October 2026: Dacia/Logan/B-101-TRB with Cost 288 (1), Distance 240 (2) and Price 1.20 (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/09_raport_cost_km.png
 
 Changelog
 =========
+
+19.0.1.0.10 (2026-12-08)
+------------------------
+
+- The fuel log menu is named "Fuel Logs" ("Alimentări combustibil"),
+  without "Vehicles": the menu is already in the Fleet app.
+
+19.0.1.0.9 (2026-12-08)
+-----------------------
+
+- Map sheet form: the number is shown as the title, like on the sale and
+  purchase orders, without the "Map Sheet" label in front of it.
 
 19.0.1.0.8 (2026-12-08)
 -----------------------
