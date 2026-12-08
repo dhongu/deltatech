@@ -1,3 +1,7 @@
+## 19.0.1.0.11 (2026-12-08)
+
+- Redrawn module icon: new side-view car (hood, trunk, two windows, headlight, wheels with rims); colour and accent unchanged.
+
 ## 19.0.1.0.10 (2026-12-08)
 
 - The fuel log menu is named "Fuel Logs" ("Alimentări combustibil"), without "Vehicles":
