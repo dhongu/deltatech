@@ -115,6 +115,10 @@ doar 6 scaune: livrarea are 2 mese și 6 scaune. Apăsați **Validează**.
 - fiecare altă componentă trebuie să aibă cantitatea corespunzătoare acelui număr de seturi, după
   lista de materiale (aici 2 × 4 = 8 scaune), comparată cu rotunjirea unității de măsură.
 
+Dacă pe livrare unele linii sunt bifate ca pregătite, se verifică doar liniile bifate, pentru că
+doar ele pleacă din depozit. Setul vândut pe mai multe linii ale comenzii se verifică separat,
+pe fiecare linie.
+
 Cu 6 scaune în loc de 8, validarea se oprește cu dialogul **Operație invalidă** și mesajul
 **Restricție la livrare: neconcordanță de cantitate pentru produsul Scaun pliant grădină în
 transferul … pentru setul [SET-RLX] Set grădină Relax**. Livrarea rămâne **Pregătit**; nu se
@@ -183,16 +187,19 @@ pe livrare, decizia de a crea restanța pentru seturile rămase.
       validează ca în Odoo standard.
 - [ ] Un transfer care nu provine dintr-o comandă de vânzare (ex. un transfer intern cu aceleași
       produse) nu este verificat.
-- [ ] Un retur de la client doar pentru o componentă a setului (ex. 2 scaune) este refuzat cu
-      mesajul **lipsește produsul … Masă grădină 90 cm**.
+- [ ] Dacă pe livrare se bifează ca pregătită doar masa, validarea este refuzată cu mesajul
+      **lipsește produsul … Scaun pliant grădină**.
+- [ ] Același set vândut pe două linii ale comenzii (câte 1 set), livrat complet în același
+      transfer, se validează normal.
+- [ ] Un retur de la client doar pentru o componentă a setului (ex. 2 scaune) se validează ca
+      în Odoo standard.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Restricție la livrare: neconcordanță de cantitate pentru produsul … în transferul … pentru setul … | Cantitatea componentei numite nu corespunde numărului de seturi dat de componenta de pe primul rând | Ajustați cantitățile la seturi complete (ex. 1 masă + 4 scaune) și validați din nou; restul merge pe restanță |
-| Restricție la livrare: lipsește produsul … în transferul … pentru setul … | O componentă a setului nu mai are linie pe transfer: linia a fost ștearsă sau mutată în alt transfer, ori este un retur doar pentru o parte din componente | Debifați temporar restricția pe lista de materiale, validați transferul, apoi bifați-o la loc; o linie readăugată manual nu e legată de setul din lista de materiale și duce la mesajul următor |
-| Restricție la livrare: cantitățile nu corespund în transferul … pentru setul … | Numărul de linii ale setului pe livrare diferă de numărul de componente din lista de materiale: același set pe două linii ale comenzii, livrate în același transfer, sau o componentă readăugată manual pe livrare | Vindeți setul pe o singură linie a comenzii (vezi secțiunea 11); pentru o componentă readăugată manual, ștergeți linia adăugată sau debifați temporar restricția |
+| Restricție la livrare: lipsește produsul … în transferul … pentru setul … | O componentă a setului nu pleacă cu livrarea: linia ei are cantitatea 0, nu este bifată ca pregătită (când alte linii sunt bifate), a fost ștearsă sau mutată în alt transfer | Bifați ca pregătite toate componentele setului, în proporție, sau completați cantitatea; o linie readăugată manual nu e legată de setul din lista de materiale, deci ștergeți-o sau debifați temporar restricția |
 
 ## 10. Capturi de ecran
 
@@ -227,18 +234,16 @@ Regenerare:
 - Explicați regula de calcul: numărul de seturi îl dă componenta de pe primul rând al setului, iar
   celelalte trebuie să fie în proporție cu ea. Verificarea cere proporția, nu seturi întregi: la o
   listă de materiale cu 2 mese și 4 scaune, 1 masă și 2 scaune (o jumătate de set) trec.
-- Verificarea folosește coloana **Cantitate** a fiecărei linii, chiar dacă linia nu este bifată
-  ca pregătită. Dacă pe livrare se bifează ca pregătite doar unele componente, Odoo validează
-  doar liniile bifate, iar celelalte trec pe restanță: setul poate pleca incomplet. Instruiți
-  operatorii să lucreze fără bifarea parțială pe livrările cu seturi restricționate.
-- Același set vândut pe două linii ale aceleiași comenzi și livrat în același transfer este
-  refuzat cu mesajul **cantitățile nu corespund**, chiar dacă toate componentele sunt complete.
-  Până la o corecție, vindeți setul pe o singură linie, cu cantitatea totală.
-- Verificarea rulează la butonul **Validează** (inclusiv din listă, pe mai multe livrări), pe
-  orice transfer legat de o linie de comandă de vânzare: livrări și retururi de la client.
-  Un retur doar pentru o parte din componente (ex. 2 scaune deteriorate) este refuzat; returnați
-  seturi întregi, în proporție, sau debifați temporar restricția. Transferurile care nu provin din
-  comenzi de vânzare și seturile fără restricție nu sunt afectate.
+- Verificarea urmează liniile care pleacă efectiv: dacă pe livrare sunt bifate ca pregătite doar
+  unele linii, se verifică doar acelea (restul trec pe restanță); dacă nu e bifată niciuna, se
+  verifică toate liniile, după coloana **Cantitate**.
+- Același set vândut pe mai multe linii ale aceleiași comenzi se verifică pe fiecare linie în
+  parte: fiecare linie trebuie să plece cu seturi complete.
+- Verificarea rulează la butonul **Validează** (inclusiv din listă, pe mai multe livrări), doar
+  pe livrările către client legate de o linie de comandă de vânzare. Retururile de la client nu
+  sunt verificate: un retur doar pentru o parte din componente (ex. 2 scaune deteriorate) se
+  validează ca în Odoo standard. Transferurile care nu provin din comenzi de vânzare și seturile
+  fără restricție nu sunt afectate.
 
 ---
 

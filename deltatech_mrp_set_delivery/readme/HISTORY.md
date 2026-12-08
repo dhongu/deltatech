@@ -1,3 +1,13 @@
+## 19.0.1.0.3 (2026-12-08)
+
+- When only some lines of the delivery were marked as picked, the check read
+  all the lines, so a kit could leave incomplete; it now checks only the picked
+  lines (all lines when none is picked).
+- The same kit on two lines of the order was refused with "quantities do not
+  match"; the check now runs per sales order line.
+- Customer returns are no longer checked, so a partial return of a kit is
+  allowed.
+
 ## 19.0.1.0.2 (2026-12-04)
 
 - Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
