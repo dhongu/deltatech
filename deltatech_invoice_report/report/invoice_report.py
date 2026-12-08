@@ -23,14 +23,3 @@ class AccountInvoiceReport(models.Model):
             "%s LEFT JOIN ( select product_tmpl_id, min(partner_id) as partner_id from product_supplierinfo group by product_tmpl_id ) supplier ON template.id = supplier.product_tmpl_id",
             super()._from(),
         )
-
-        # return (
-        #     super()._from()
-        #     + """
-        #  LEFT JOIN ( select product_tmpl_id, min(partner_id) as partner_id
-        #  from product_supplierinfo group by product_tmpl_id ) supplier ON template.id = supplier.product_tmpl_id
-        # """
-        # )
-
-    def _group_by(self):
-        return super()._group_by() + ", partner.state_id,     supplier.partner_id "
