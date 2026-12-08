@@ -2,11 +2,11 @@
 # See README.rst file on addons root folder for license details
 {
     "name": "EU Legal Guarantee Notice",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Website/Website",
     "summary": "Displays the EU harmonised notice on the legal guarantee of conformity on the website, in all EU languages",
     "author": "Terrabit, Dorin Hongu",
-    "support": "odoo@terrabit.ro",
+    "support": "support@terrabit.ro",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "depends": ["website_sale"],

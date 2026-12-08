@@ -1,3 +1,7 @@
+## 19.0.2.3.6 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 19.0.2.3.5 (2026-10-17)
 
 - Fixed the *Split* button on transfers, which failed with `TypeError:

@@ -1,3 +1,7 @@
+## 19.0.1.0.4 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 19.0.1.0.3 (2026-11-03)
 
 - Description, summary and banner rewritten from the code: the module only

@@ -4,10 +4,10 @@
 {
     "name": "Deltatech Payment Term Restrict",
     "summary": "Restricts payment terms change for certain users",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
-    "support": "odoo@terrabit.ro",
+    "support": "support@terrabit.ro",
     "category": "Generic Modules/Base",
     "depends": ["account", "sale"],
     "license": "OPL-1",
