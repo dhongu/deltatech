@@ -1349,6 +1349,9 @@ class TestExpenses(TransactionCase):
         moves = self._lines_for_expenses(deduction).move_id
         self.assertTrue(moves)
         moves.write({"review_state": "reviewed"})
+        # precondition: without full rights this user may not reset a reviewed entry to draft
+        with self.assertRaisesRegex(AccessError, "reviewed by accountants"), self.env.cr.savepoint():
+            moves[0].with_user(accountant).button_draft()
 
         deduction.with_user(accountant).invalidate_expenses()
 
