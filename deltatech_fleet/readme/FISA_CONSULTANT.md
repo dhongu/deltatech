@@ -86,7 +86,7 @@ Date minime pentru demo: un vehicul cu kilometraj, consum mediu și categorie; d
 
 ### Pasul 1 — Înregistrarea alimentărilor
 
-**Flotă → Flotă → Alimentări combustibil vehicule**, butonul **Nou**. În formular completați:
+**Flotă → Flotă → Alimentări combustibil**, butonul **Nou**. În formular completați:
 
 - grupul **Detalii vehicul**: vehiculul, **Dată și oră** (obligatoriu), cardul, tipul de serviciu
   (**Carburant**); câmpul **Nivel rezervor** arată nivelul calculat al rezervorului la momentul
@@ -298,7 +298,7 @@ raportul costului pe kilometru pe octombrie 2026.
 ## 11. Observații pentru manual
 
 - Interfața și PDF-ul sunt traduse în română; manualul citează etichetele așa cum apar pe ecranul în
-  română. Pe ecranul în engleză, aceleași câmpuri apar ca *Vehicles Fuel Logs*, *Map Sheets*,
+  română. Pe ecranul în engleză, aceleași câmpuri apar ca *Fuel Logs*, *Map Sheets*,
   *Get fuel log*, *Distance Report* etc.
 - Consumul normat folosește **Consum mediu** al vehiculului la momentul calculului traseului;
   schimbarea consumului pe vehicul nu recalculează foile vechi, dar antetul și PDF-ul lor arată
