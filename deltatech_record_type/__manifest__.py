@@ -6,7 +6,7 @@
 {
     "name": "Record Types",
     "summary": "Manage multiple record types",
-    "version": "19.0.1.1.22",
+    "version": "19.0.1.1.23",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules/Other",
