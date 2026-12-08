@@ -1,3 +1,13 @@
+## 19.0.1.5.4 (2026-12-08)
+
+- An electronic bill (e.g. received from the Romanian SPV) is no longer linked to a purchase
+  order that has nothing to invoice yet. Odoo replaced the bill lines with the order lines at
+  the quantity still to invoice: on an order billed on received quantities, before the receipt
+  (or dropship transfer) is validated, that is zero, so the bill stayed as an empty draft and
+  the order read as invoiced. The bill now keeps the lines of the document.
+- When the bill does take the order lines, it keeps the supplier's invoice number in the
+  reference instead of the order's vendor reference (often empty).
+
 ## 19.0.1.5.3 (2026-12-03)
 
 - The automatic import from an attached XML now runs in a savepoint: when the import fails
