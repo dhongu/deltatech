@@ -153,6 +153,16 @@ between them (**Fleet → Fleet → Master data**).
 Changelog
 =========
 
+19.0.1.0.8 (2026-12-08)
+-----------------------
+
+- Map sheet printout: the end column shows "End date", "Odometer end"
+  and "Reservoir level end" (it repeated the start labels next to the
+  end values), "Date" instead of "Data", and the two header columns sit
+  side by side again (Bootstrap 5 classes instead of the Bootstrap 3
+  ones).
+- The tests of #3680-#3682 are now run.
+
 19.0.1.0.7 (2026-12-08)
 -----------------------
 

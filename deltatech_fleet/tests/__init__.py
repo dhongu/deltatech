@@ -9,3 +9,4 @@ from . import test_fleet_vehicle
 from . import test_fleet_dist_report
 from . import test_fleet_odometer
 from . import test_screenshots
+from . import test_fleet_issues
