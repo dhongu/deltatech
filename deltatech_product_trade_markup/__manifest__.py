@@ -3,10 +3,10 @@
 {
     "name": "Product trade markup",
     "summary": "Trade markup percentage field on products, used for cost-plus pricing",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
-    "support": "odoo@terrabit.ro",
+    "support": "support@terrabit.ro",
     "category": "Sales/Sales",
     "depends": ["account", "product"],
     "data": ["views/product_view.xml"],

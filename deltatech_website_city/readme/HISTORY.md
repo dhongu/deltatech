@@ -1,3 +1,7 @@
+## 20.0.1.2.6 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 20.0.1.2.5 (2026-10-09)
 
 - Fix: a database upgraded from 18.0 kept the old view `address` (inheriting `website_sale.address` on `div_city`), and every website reported it as a broken template. A migration removes it; the city field is added by `portal.address_form_fields`.

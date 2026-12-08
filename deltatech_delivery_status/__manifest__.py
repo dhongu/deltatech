@@ -3,10 +3,10 @@
 {
     "name": "Delivery Status",
     "summary": "Carrier status on picking",
-    "version": "20.0.2.3.5",
+    "version": "20.0.2.3.6",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
-    "support": "odoo@terrabit.ro",
+    "support": "support@terrabit.ro",
     "category": "Warehouse",
     "depends": ["delivery", "stock", "sales_team", "stock_delivery", "payment"],
     "data": [
