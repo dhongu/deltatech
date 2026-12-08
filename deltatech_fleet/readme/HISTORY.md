@@ -1,3 +1,8 @@
+## 19.0.1.0.9 (2026-12-08)
+
+- Map sheet form: the number is shown as the title, like on the sale and purchase orders, without
+  the "Map Sheet" label in front of it.
+
 ## 19.0.1.0.8 (2026-12-08)
 
 - Map sheet printout: the end column shows "End date", "Odometer end" and
