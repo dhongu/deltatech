@@ -10,7 +10,8 @@ consecutive (use a *No gap* sequence for the official series).
 - **Number on demand**: the **Allocate number** button on the transfer form takes the next
   number from that sequence and sets it as the transfer reference; the number is also
   kept in the *Request Number* field of the transfer.
-- **Allocated only once**: a transfer that already has a request number, or whose
-  operation type has no request sequence, is left unchanged.
+- **Allocated only once**: the button is shown only on transfers that can still be
+  numbered (no request number yet, not cancelled, operation type with a request sequence).
+  Backorders, returns and duplicates start without a request number and get their own.
 - **Protected numbering**: a transfer with an allocated number cannot be deleted, so no
   number disappears from the series.

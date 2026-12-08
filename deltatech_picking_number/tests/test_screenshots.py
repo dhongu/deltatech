@@ -6,8 +6,9 @@
 # (static/description/en/) pentru readme/USAGE.md, plus GIF-ul demo (EN).
 #
 # Seedează secvența „Avize de însoțire" (prefix AVZ-) pusă ca secvență la cerere pe tipul
-# de operație Livrări, două livrări deja numerotate și validate, o livrare pregătită care
-# primește numărul în capturi și o livrare numerotată apoi anulată (ștergerea e refuzată).
+# de operație Livrări, două livrări deja numerotate și validate (a doua parțial, cu restanță
+# fără număr), o livrare pregătită care primește numărul în capturi și o livrare numerotată
+# apoi anulată (ștergerea e refuzată). Restanța primește în capturi numărul propriu AVZ-000005.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_picking_number,l10n_ro,deltatech_doc_screenshots \
@@ -141,15 +142,22 @@ class TestPickingNumberScreenshots(ScreenshotCase or object):
 
         casa_verde = partner("Magazin Casa Verde SRL", "Cluj-Napoca")
         construct = partner("Construct Expert SRL", "Brașov")
-        # două livrări deja numerotate și validate: AVZ-000001, AVZ-000002
-        for customer, origin, lines in (
-            (casa_verde, "S00040", [(paint, 4), (roller, 6)]),
-            (construct, "S00041", [(brush, 12)]),
+        # două livrări deja numerotate și validate: AVZ-000001 integral, AVZ-000002 parțial
+        # (8 din 12), cu restanța de 4 bucăți: pornește fără număr alocat, cu referința de lucru
+        for customer, origin, lines, delivered in (
+            (casa_verde, "S00040", [(paint, 4), (roller, 6)], None),
+            (construct, "S00041", [(brush, 12)], 8),
         ):
             done = delivery(customer, origin, lines)
             done.action_get_number()
+            if delivered:
+                done.move_ids.quantity = delivered
             done.move_ids.picked = True
-            done.button_validate()
+            res = done.button_validate()
+            if isinstance(res, dict) and res.get("res_model"):
+                env[res["res_model"]].with_context(**res["context"]).create({}).process()
+            if delivered:
+                cls.backorder = done.backorder_ids
         # o livrare care rămâne în ciornă (nu consumă număr)
         env["stock.picking"].create(
             {
@@ -232,6 +240,24 @@ class TestPickingNumberScreenshots(ScreenshotCase or object):
                     "ro_RO": ".modal-content:has-text('a fost numerotat')",
                     "en_US": ".modal-content:has-text('has been numbered')",
                 },
+            },
+            {
+                "url": self._picking_url(self.backorder),
+                "name": "06_restanta_fara_numar.png",
+                "wait": ".o_form_view",
+                "highlight": [
+                    ".o_form_sheet h1",
+                    "div[name='backorder_id']",
+                    "button[name='action_get_number']",
+                ],
+            },
+            {
+                "url": self._picking_url(self.backorder),
+                "name": "07_restanta_cu_numar_propriu.png",
+                "wait": ".o_form_view",
+                "eval": ALLOCATE,
+                "eval_wait": 1000,
+                "highlight": [".o_form_sheet h1", "div[name='backorder_id']"],
             },
         ]
 

@@ -19,16 +19,16 @@
 
 3. When the document has to be numbered (usually before validating and printing it), click
    **Allocate number**: the transfer gets the next number of the request sequence as its
-   reference. The state of the transfer does not change. A transfer is numbered only once: a
-   second click, or a click on a transfer whose operation type has no request sequence, changes
-   nothing.
+   reference. The state of the transfer does not change. A transfer is numbered only once: the
+   button is shown only on transfers without an allocated number, not cancelled, whose operation
+   type has a request sequence, so it disappears after the allocation.
 
-![The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the state is still Ready](static/description/en/03_livrare_cu_numar_alocat.png)
+![The same delivery after Allocate number: the highlighted reference is now AVZ-000004, the Allocate number button is gone and the state is still Ready](static/description/en/03_livrare_cu_numar_alocat.png)
 
 4. In *Inventory > Operations > Transfers > Deliveries*, sorted by *Reference*, the numbered transfers show consecutive
    official numbers, while drafts keep their working reference and consume no official number.
 
-![Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/…](static/description/en/04_lista_livrari_numerotate.png)
+![Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, then the backorder WH/OUT/00003 (Ready) and a draft WH/OUT/00004 that keep their working references](static/description/en/04_lista_livrari_numerotate.png)
 
 ## Numbered Transfers Cannot Be Deleted
 
@@ -37,8 +37,19 @@
 
 ![Cancelled delivery AVZ-000003 with the Invalid Operation dialog: The document AVZ-000003 has been numbered](static/description/en/05_stergere_refuzata.png)
 
-## Known Limitation
+## Backorders, Returns and Duplicates
 
-A backorder, a return or a duplicate of a numbered transfer inherits the allocated number of the
-original transfer: **Allocate number** does not give it a number of its own, and it cannot be
-deleted. Avoid partial validations with backorders on operation types that use an official series.
+6. A backorder, a return or a duplicate of a numbered transfer starts without an allocated
+   number, with a working reference; *Back Order of* links a backorder to the original transfer.
+   The **Allocate number** button is shown on it.
+
+![Backorder WH/OUT/00003 of AVZ-000002, Ready, with the working reference, the Back Order of field and the Allocate number button highlighted](static/description/en/06_restanta_fara_numar.png)
+
+7. Click **Allocate number** when it ships: it gets the next number of the series (here
+   AVZ-000005), not the number of the original transfer.
+
+![The same backorder after Allocate number: the reference is now AVZ-000005, Back Order of still shows AVZ-000002](static/description/en/07_restanta_cu_numar_propriu.png)
+
+Since version 19.0.1.0.3, the update clears the allocated number that such copies inherited from
+the original transfer in earlier versions (transfers whose reference differs from their allocated
+number).

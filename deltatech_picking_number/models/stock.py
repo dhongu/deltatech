@@ -2,14 +2,20 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
 
-    request_number = fields.Char(string="Request Number")
+    request_number = fields.Char(string="Request Number", copy=False)
+    has_request_sequence = fields.Boolean(string="Has Request Sequence", compute="_compute_has_request_sequence")
+
+    @api.depends("picking_type_id.request_sequence_id")
+    def _compute_has_request_sequence(self):
+        for picking in self:
+            picking.has_request_sequence = bool(picking.picking_type_id.request_sequence_id)
 
     def action_get_number(self):
         for picking in self:
