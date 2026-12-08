@@ -4,12 +4,13 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 17.0+e\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-03 07:33+0000\n"
+"POT-Creation-Date: 2026-12-08 03:19+0000\n"
 "PO-Revision-Date: 2024-05-03 07:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -23,7 +24,7 @@ msgstr "(creare)"
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<span>Map Sheet:</span>"
-msgstr "<span>Foaie Parcurs:</span>"
+msgstr "<span>Foaie de parcurs:</span>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
@@ -43,37 +44,37 @@ msgstr "<strong>Categorie:</strong>"
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Company:</strong>"
-msgstr "<strong>Compania:</strong>"
+msgstr "<strong>Companie:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Cons.</strong>"
-msgstr ""
+msgstr "<strong>Cons.</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Data begin</strong>"
-msgstr ""
+msgstr "<strong>Dată început</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Data end</strong>"
-msgstr ""
+msgstr "<strong>Dată sfârșit</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Data:</strong>"
-msgstr ""
+msgstr "<strong>Dată:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Data</strong>"
-msgstr ""
+msgstr "<strong>Dată</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Distance</strong>"
-msgstr "<strong>Distanța</strong>"
+msgstr "<strong>Distanță</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
@@ -83,243 +84,396 @@ msgstr "<strong>Șofer:</strong>"
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Fuel log:</strong>"
-msgstr "<strong>Consum combustibil:</strong>"
+msgstr "<strong>Alimentări combustibil:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Invoice ref</strong>"
-msgstr "<strong>Ref Factură</strong>"
+msgstr "<strong>Ref. factură</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Liter</strong>"
-msgstr ""
+msgstr "<strong>Litri</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Normal consumption:</strong>"
-msgstr ""
+msgstr "<strong>Consum normat:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Odometer start:</strong>"
-msgstr ""
+msgstr "<strong>Km bord plecare:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Price</strong>"
-msgstr ""
+msgstr "<strong>Preț unitar</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Reservoir lever start:</strong>"
-msgstr ""
+msgstr "<strong>Nivel rezervor la plecare:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Route log:</strong>"
-msgstr ""
+msgstr "<strong>Trasee parcurse:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Route</strong>"
-msgstr ""
+msgstr "<strong>Traseu</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Scope</strong>"
-msgstr ""
+msgstr "<strong>Scop</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Start date:</strong>"
-msgstr ""
+msgstr "<strong>Data de început:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Start end:</strong>"
-msgstr ""
+msgstr "<strong>Dată sfârșit:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Total amount:</strong>"
-msgstr ""
+msgstr "<strong>Valoare totală:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Total distance:</strong>"
-msgstr ""
+msgstr "<strong>Distanță totală:</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Total</strong>"
-msgstr ""
+msgstr "<strong>Total</strong>"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Vehicle:</strong>"
+msgstr "<strong>Vehicul:</strong>"
+
+#. module: deltatech_fleet
+#: model:ir.module.module,description:base.module_deltatech_fleet
+msgid ""
+"=======================\n"
+"Fleet Map Sheets & Fuel\n"
+"=======================\n"
+"\n"
+"..\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"   !! This file is generated by oca-gen-addon-readme !!\n"
+"   !! changes will be overwritten.                   !!\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"   !! source digest: sha256:d44cdf73405abe9757bb3a56241503f44dd6c02024f45f66b39865b33cbdc35f\n"
+"   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
+"\n"
+".. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png\n"
+"    :target: https://odoo-community.org/page/development-status\n"
+"    :alt: Beta\n"
+".. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github\n"
+"    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_fleet\n"
+"    :alt: dhongu/deltatech\n"
+".. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png\n"
+"    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_fleet/readme/FISA_CONSULTANT.md\n"
+"    :alt: Fișă consultant\n"
+".. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2076%25%20code%20coverage-2ea44f.png\n"
+"    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_fleet\n"
+"    :alt: 7 automated tests · 76% code coverage\n"
+"\n"
+"|badge1| |badge2| |badge_fisa| |badge_tests|\n"
+"\n"
+"Extends the Fleet application with map sheets (route sheets), fuel logs\n"
+"and fuel cards.\n"
+"\n"
+"Features:\n"
+"\n"
+"- Additional vehicle data: indicative, backup driver, vehicle category,\n"
+"  engine serial number, mass capacity, useful weight, reservoir\n"
+"  capacity, average consumption (urban / exterior / mixed), average\n"
+"  speed, ownership and allocation details, fuel cards.\n"
+"- Fuel cards: allocate cards to vehicles and to refuelling entries.\n"
+"- Fuel logs: refuelling entries per vehicle, linked to a fuel card and\n"
+"  to a map sheet; the reservoir level is computed at the refuelling\n"
+"  moment.\n"
+"- Routes and locations: locations, distances and travel durations\n"
+"  between them, with one-click creation of the reverse route.\n"
+"- Map sheets: route logs and fuel logs per vehicle and period, start/end\n"
+"  odometer, total distance, normal consumption, reservoir level at start\n"
+"  and end, PDF report.\n"
+"- Automatic computation of the fuel level in the reservoir from\n"
+"  refuelling entries and the normal consumption of the route logs.\n"
+"- Cost per kilometre report per vehicle and period.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Changelog\n"
+"=========\n"
+"\n"
+"20.0.1.0.3 (2026-12-08)\n"
+"-----------------------\n"
+"\n"
+"- Complete Romanian translation: map sheets, fuel logs, fuel cards,\n"
+"  routes, locations, vehicle fields and the map sheet report.\n"
+"\n"
+"20.0.1.0.2 (2026-10-22)\n"
+"-----------------------\n"
+"\n"
+"- Listed on Odoo Apps as *Fleet Map Sheets & Fuel* (was *Fleet Routes\n"
+"  and Map Sheets*). The technical name ``deltatech_fleet`` does not\n"
+"  change.\n"
+"\n"
+"20.0.1.0.1 (2026-10-09)\n"
+"-----------------------\n"
+"\n"
+"- New module icon (yellow car, flat Terrabit style).\n"
+"\n"
+"20.0.1.0.0 (2026-10-08)\n"
+"-----------------------\n"
+"\n"
+"- Migration to 20.0: access rights in ``security/ir.access.csv``, icons\n"
+"  without Font Awesome, ``zoneinfo`` instead of ``pytz``, ``date_from``\n"
+"  instead of the removed ``date`` of the vehicle services (fuel log\n"
+"  order and odometer, map sheet report).\n"
+"- The cost analysis uses the standard query: Odoo 20 groups the service\n"
+"  and contract costs by service type (``service_type``), which replaces\n"
+"  the module's own SQL view and its ``cost_type_id`` column.\n"
+"- The company fields of the vehicle (ownership, contract, utilized by)\n"
+"  offer only companies, not their contacts (``is_company`` is computed\n"
+"  from the VAT in 20.0).\n"
+"\n"
+"19.0.1.0.0 (2026-10-08)\n"
+"-----------------------\n"
+"\n"
+"- Migration to 19.0: ``models.Constraint`` instead of\n"
+"  ``_sql_constraints``, ``SQL()`` builder for the raw queries and the\n"
+"  cost report view, ``_read_group`` in the cost per kilometre report,\n"
+"  ``self.env._()`` translations, company check on map sheets.\n"
+"\n"
+"18.0.1.0.0 (2026-10-08)\n"
+"-----------------------\n"
+"\n"
+"- Migration to 18.0: ``list`` views, ``<chatter/>``, kanban ``card``\n"
+"  template, ``aggregator`` instead of ``group_operator``.\n"
+"- The vehicle category (M1, N1, O1...) is now ``vehicle_category_id``.\n"
+"  The module used to replace the standard ``category_id`` of the vehicle\n"
+"  (model category) with a different comodel, which broke the install on\n"
+"  databases with vehicles. A migration script moves the existing values\n"
+"  and restores the standard category from the vehicle model.\n"
+"- The map sheet sequence gets its ``fleet.map.sheet`` code, so map\n"
+"  sheets are numbered again instead of named \"/\"; a duplicated map sheet\n"
+"  no longer fails.\n"
+"- The cost report view includes the standard ``vehicle_type`` column.\n"
+"- Access rights without a group are now given to the Fleet user group.\n"
+"- Description rewritten.\n"
+"\n"
+"Bug Tracker\n"
+"===========\n"
+"\n"
+"Bugs are tracked on `Terrabit Issues <https://www.terrabit.ro/helpdesk>`_.\n"
+"In case of trouble, please check there if your issue has already been reported.\n"
+"\n"
+"Do not contact contributors directly about support or help with technical issues.\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"-------\n"
+"\n"
+"* Dorin Hongu\n"
+"* Terrabit\n"
+"\n"
+"Maintainers\n"
+"-----------\n"
+"\n"
+".. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px\n"
+"    :target: https://github.com/dhongu\n"
+"    :alt: dhongu\n"
+"\n"
+"Current maintainer:\n"
+"\n"
+"|maintainer-dhongu| \n"
+"\n"
+"This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_fleet>`_ project on GitHub.\n"
+"\n"
+"You are welcome to contribute."
 msgstr ""
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_needaction
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Intervenție necesară"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__active
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__active
 msgid "Active"
-msgstr ""
+msgstr "Activ"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "Activități"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Decorare excepție activitate"
+
+#. module: deltatech_fleet
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Planuri de activitate"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Stare activitate"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Pictograma tipului de activitate"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__name
 msgid "Address"
-msgstr ""
+msgstr "Adresă"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.adeltatech_fleet_form_view
 msgid "Allocation"
-msgstr ""
+msgstr "Alocare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__allocation_mode
 msgid "Allocation mode"
-msgstr ""
+msgstr "Mod de alocare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_attachment_count
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Număr atașamente"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__avg_cons
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__avg_cons
 msgid "Average Consumption"
-msgstr ""
+msgstr "Consum mediu"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__avg_cons_ex
 msgid "Average Consumption Exterior"
-msgstr ""
+msgstr "Consum mediu extraurban"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__avg_cons_in
 msgid "Average Consumption Urban"
-msgstr ""
+msgstr "Consum mediu urban"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Average Price"
-msgstr ""
+msgstr "Preț mediu"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__avg_speed
 msgid "Average Speed"
-msgstr ""
+msgstr "Viteză medie"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__driver2_id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__driver2_id
 msgid "Backup Driver"
-msgstr ""
+msgstr "Șofer de rezervă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__driver2_id
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle__driver2_id
 msgid "Backup driver of the vehicle"
-msgstr ""
+msgstr "Șoferul de rezervă al vehiculului"
+
+#. module: deltatech_fleet
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__brand_id
+msgid "Brand"
+msgstr "Marcă"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.view_fleet_distance_report_form
 msgid "Cancel"
-msgstr ""
+msgstr "Anulare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_map_sheet__state__cancel
 msgid "Cancelled"
-msgstr ""
+msgstr "Anulat"
 
 #. module: deltatech_fleet
 #. odoo-python
 #: code:addons/deltatech_fleet/models/fleet_sheet.py:0
-#: code:addons/odoo-addons/deltatech/deltatech_fleet/models/fleet_sheet.py:0
-#, python-format
 msgid "Cannot set done a map sheet which distance equal with zero."
-msgstr ""
+msgstr "Nu puteți finaliza o foaie de parcurs cu distanța zero."
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_card_act
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__card_id
 #: model:ir.ui.menu,name:deltatech_fleet.fleet_card_menu
 msgid "Card"
-msgstr ""
+msgstr "Card"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__card_ids
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.adeltatech_fleet_form_view
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_card_form
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_card_tree
 msgid "Cards"
-msgstr ""
+msgstr "Carduri"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope__categ_id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope_categ__name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_service_type__category
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_category__name
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_category_tree
 msgid "Category"
 msgstr "Categorie"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_service_type__category
-msgid ""
-"Choose whether the service refer to contracts, vehicle services or both"
-msgstr ""
-"Alegeți dacă serviciul se referă la contracte, servicii pentru vehicule sau "
-"ambele"
+msgid "Choose whether the service refer to contracts, vehicle services or both"
+msgstr "Alegeți dacă serviciul se referă la contracte, servicii pentru vehicule sau ambele"
 
 #. module: deltatech_fleet
 #: model_terms:ir.actions.act_window,help:deltatech_fleet.fleet_location_act
 msgid "Click to create a new location."
-msgstr ""
+msgstr "Apăsați pentru a crea o locație nouă."
 
 #. module: deltatech_fleet
 #: model_terms:ir.actions.act_window,help:deltatech_fleet.fleet_map_sheet_act
 msgid "Click to create a new map sheet."
-msgstr ""
+msgstr "Apăsați pentru a crea o foaie de parcurs nouă."
 
 #. module: deltatech_fleet
 #: model_terms:ir.actions.act_window,help:deltatech_fleet.fleet_route_act
 msgid "Click to create a new route."
-msgstr ""
+msgstr "Apăsați pentru a crea un traseu nou."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_category__code
 msgid "Cod"
-msgstr ""
+msgstr "Cod"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report__company_id
@@ -327,38 +481,38 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__company_id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__company_id
 msgid "Company"
-msgstr ""
+msgstr "Companie"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmare"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.adeltatech_fleet_form_view
 msgid "Consumption"
-msgstr ""
+msgstr "Consum"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__contract_partner_id
 msgid "Contract Owner Company"
-msgstr ""
+msgstr "Compania titulară a contractului"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report_line__cost
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__amount
 msgid "Cost"
-msgstr ""
+msgstr "Cost"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_cost_report__cost_type
 msgid "Cost Type"
-msgstr "Tipul de Cost"
+msgstr "Tip cost"
 
 #. module: deltatech_fleet
 #: model_terms:ir.actions.act_window,help:deltatech_fleet.fleet_vehicle_log_fuel_action
 msgid "Create a new fuel log"
-msgstr ""
+msgstr "Creați o alimentare nouă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__create_uid
@@ -377,7 +531,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__create_uid
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__create_date
@@ -396,69 +550,68 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__create_date
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__currency_id
 msgid "Currency"
-msgstr ""
+msgstr "Monedă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__date
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_reservoir_level__date
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__date
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__date
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_search
 msgid "Date"
-msgstr ""
+msgstr "Dată"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__date_begin
 msgid "Date Begin"
-msgstr ""
+msgstr "Dată început"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__date_end
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__date_end
 msgid "Date End"
-msgstr ""
+msgstr "Dată sfârșit"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__date_start
 msgid "Date Start"
-msgstr ""
+msgstr "Dată început"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__date_time
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_odometer__date_time
 msgid "Date Time"
-msgstr ""
+msgstr "Dată și oră"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__date_end
 msgid "Date time at the end of this map sheet"
-msgstr ""
+msgstr "Data și ora de sfârșit a foii de parcurs"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__date_start
 msgid "Date time at the start of this map sheet"
-msgstr ""
+msgstr "Data și ora de început a foii de parcurs"
 
 #. module: deltatech_fleet
-#: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__date
+#: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__date_from
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__date_time
 msgid "Date when the cost has been executed"
-msgstr ""
+msgstr "Data la care a fost efectuat costul"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__description
 msgid "Description"
-msgstr ""
+msgstr "Descriere"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_fuel__fuel_type__diesel
 msgid "Diesel"
-msgstr ""
+msgstr "Motorină"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__display_name
@@ -473,164 +626,171 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__display_name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope__display_name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope_categ__display_name
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_service_type__display_name
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__display_name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_category__display_name
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_cost_report__display_name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__display_name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__display_name
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_odometer__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nume afișat"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__dist_c1
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__dist_c1
 msgid "Dist C1"
-msgstr ""
+msgstr "Dist. C1"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__dist_c2
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__dist_c2
 msgid "Dist C2"
-msgstr ""
+msgstr "Dist. C2"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__dist_c3
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__dist_c3
 msgid "Dist C3"
-msgstr ""
+msgstr "Dist. C3"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report_line__distance
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__distance
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__distance
 msgid "Distance"
-msgstr ""
+msgstr "Distanță"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.action_fleet_distance_report
 #: model:ir.actions.act_window,name:deltatech_fleet.action_fleet_distance_report_line
 #: model:ir.ui.menu,name:deltatech_fleet.menu_fleet_distance_report
 msgid "Distance Report"
-msgstr ""
+msgstr "Raport distanțe"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_division
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_division__name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__division
 msgid "Division"
-msgstr ""
+msgstr "Divizie"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_map_sheet__state__done
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_route_log__state__done
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Done"
-msgstr ""
+msgstr "Efectuat"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_map_sheet__state__draft
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_route_log__state__draft
 msgid "Draft"
-msgstr ""
+msgstr "Ciornă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__driver_id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__purchaser_id
 msgid "Driver"
-msgstr ""
+msgstr "Șofer"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__driver_id
 msgid "Driver of the vehicle"
-msgstr ""
+msgstr "Șoferul vehiculului"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__duration
 msgid "Duration"
-msgstr ""
+msgstr "Durată"
 
 #. module: deltatech_fleet
 #. odoo-python
 #: code:addons/deltatech_fleet/models/fleet_fuel.py:0
-#: code:addons/odoo-addons/deltatech/deltatech_fleet/models/fleet_fuel.py:0
-#, python-format
 msgid "Emptying the odometer value of a vehicle is not allowed."
-msgstr ""
+msgstr "Nu este permisă ștergerea valorii kilometrajului unui vehicul."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report__date_to
 msgid "End Date"
-msgstr ""
+msgstr "Dată sfârșit"
+
+#. module: deltatech_fleet
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__date_to
+msgid "End of Service"
+msgstr "Sfârșitul perioadei de service"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__engine_sn
 msgid "Engine Serial Number"
-msgstr ""
+msgstr "Serie motor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__dist_echiv
 msgid "Equivalence Distance"
-msgstr ""
+msgstr "Distanță echivalentă"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_vehicle_cost_report
 msgid "Fleet Analysis Report"
-msgstr "Raport Analiză Flotă"
+msgstr "Raport analiză flotă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__manager_id
 msgid "Fleet Manager"
-msgstr ""
+msgstr "Manager flotă"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_map_sheet
 msgid "Fleet Map Sheet"
-msgstr "Foaie Parcurs"
+msgstr "Foaie de parcurs"
+
+#. module: deltatech_fleet
+#: model:ir.module.module,shortdesc:base.module_deltatech_fleet
+msgid "Fleet Map Sheets & Fuel"
+msgstr "Foi de parcurs și combustibil"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_reservoir_level
 msgid "Fleet Reservoir Level"
-msgstr "Nivel carburant"
+msgstr "Nivel rezervor"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_service_type
 msgid "Fleet Service Type"
-msgstr "Tip Seviciu Parc Auto"
+msgstr "Tip serviciu flotă"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_distance_report
 msgid "FleetDistanceReport"
-msgstr ""
+msgstr "Raport distanțe flotă"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_distance_report_line
 msgid "FleetDistanceReportLine"
-msgstr ""
+msgstr "Linie raport distanțe flotă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_follower_ids
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Urmăritori"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_partner_ids
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Urmăritori (Parteneri)"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__from_loc_id
 msgid "From"
-msgstr ""
+msgstr "De la"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_route__from_loc_id
 msgid "From location"
-msgstr ""
+msgstr "Locația de plecare"
 
 #. module: deltatech_fleet
 #: model:fleet.service.type,name:deltatech_fleet.type_service_service_fuel
@@ -639,7 +799,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__fuel_id
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_service_type__category__fuel
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_vehicle_cost_report__cost_type__fuel
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_fuel_tree
 msgid "Fuel"
 msgstr "Carburant"
 
@@ -651,37 +810,35 @@ msgstr "Card combustibil"
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_graph
 msgid "Fuel Costs Per Month"
-msgstr ""
+msgstr "Costuri combustibil pe lună"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_tree
 msgid "Fuel Logs"
-msgstr ""
+msgstr "Alimentări combustibil"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_fuel__fuel_type
 msgid "Fuel Type"
-msgstr ""
+msgstr "Tip combustibil"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__reservoir_level_end
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__reservoir_level_start
 msgid "Fuel level in the reservoir at the beginning of road map"
-msgstr ""
+msgstr "Nivelul combustibilului din rezervor la începutul foii de parcurs"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__log_fuel_ids
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__log_fuel_ids
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_card_form
 msgid "Fuel log"
-msgstr ""
+msgstr "Alimentări combustibil"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__full
 msgid "Fuel supply was made up to full"
-msgstr ""
+msgstr "Alimentarea s-a făcut până la plin"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_fuel_act
@@ -692,50 +849,38 @@ msgstr "Carburanți"
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__full
 msgid "Full"
-msgstr ""
+msgstr "Complet"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_fuel__fuel_type__gasoline
 msgid "Gasoline"
-msgstr ""
+msgstr "Benzină"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Get fuel log"
-msgstr ""
+msgstr "Preluare alimentări"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Get route log"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
-msgid "Group By"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_search
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_search
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_location_search
-msgid "Group By..."
-msgstr ""
+msgstr "Preluare trasee parcurse"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__has_message
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Are mesaj"
 
 #. module: deltatech_fleet
 #: model_terms:ir.actions.act_window,help:deltatech_fleet.fleet_map_sheet_act
 msgid "Here you can add map sheet for all vehicles."
-msgstr ""
+msgstr "Aici puteți adăuga foi de parcurs pentru toate vehiculele."
 
 #. module: deltatech_fleet
 #: model_terms:ir.actions.act_window,help:deltatech_fleet.fleet_vehicle_log_fuel_action
 msgid "Here you can add refuelling entries for all vehicles."
-msgstr ""
+msgstr "Aici puteți adăuga alimentări pentru toate vehiculele."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__id
@@ -750,66 +895,68 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope__id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope_categ__id
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_service_type__id
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_category__id
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_cost_report__id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__id
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_odometer__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__odometer_end_id
 msgid "ID Odometer end"
-msgstr ""
+msgstr "Înregistrare kilometraj sosire"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__odometer_start_id
 msgid "ID Odometer start"
-msgstr ""
+msgstr "Înregistrare kilometraj plecare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Pictogramă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Pictograma pentru a indica o activitate de excepție."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__message_needaction
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Dacă este selectat, mesajele noi necesită atenția dumneavoastră."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__message_has_error
-#: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__message_has_sms_error
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__message_has_error
-#: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Dacă este bifată, unele mesaje au o eroare de livrare."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_map_sheet__state__open
 msgid "In Progress"
-msgstr ""
+msgstr "În desfășurare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__indicative
 msgid "Indicative"
-msgstr ""
+msgstr "Indicativ"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_is_follower
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Este urmăritor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_odometer__real
 msgid "Is real"
-msgstr ""
+msgstr "Este real"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__write_uid
@@ -828,7 +975,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__write_uid
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare făcută de"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__write_date
@@ -847,43 +994,42 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_location__write_date
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultima actualizare pe"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__reservoir_level
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__reservoir_level
 msgid "Level Reservoir"
-msgstr ""
+msgstr "Nivel rezervor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__reservoir_level_end
 msgid "Level Reservoir End"
-msgstr ""
+msgstr "Nivel rezervor la sosire"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__reservoir_level_start
 msgid "Level Reservoir Start"
-msgstr ""
+msgstr "Nivel rezervor la plecare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__loading_level
 msgid "Level of loading"
-msgstr ""
+msgstr "Grad de încărcare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_reservoir_level__liter
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__liter
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_kanban
 msgid "Liter"
-msgstr ""
+msgstr "Litri"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_location
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_location__name
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_location_form
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_location_tree
 msgid "Location"
-msgstr "Locația"
+msgstr "Locație"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_location_act
@@ -894,12 +1040,12 @@ msgstr "Locații"
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__log_service_id
 msgid "Log Service"
-msgstr ""
+msgstr "Serviciu vehicul"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_card__type_card__5
 msgid "Lukoil"
-msgstr ""
+msgstr "Lukoil"
 
 #. module: deltatech_fleet
 #: model:ir.actions.report,name:deltatech_fleet.fleet_map_sheet_list_report
@@ -908,17 +1054,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_calendar
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_search
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_tree
 msgid "Map Sheet"
-msgstr ""
+msgstr "Foaie de parcurs"
 
 #. module: deltatech_fleet
 #. odoo-python
 #: code:addons/deltatech_fleet/models/fleet_sheet.py:0
-#: code:addons/odoo-addons/deltatech/deltatech_fleet/models/fleet_sheet.py:0
-#, python-format
-msgid "Map Sheet end-date (%s) must be greater then start-date (%s)"
-msgstr ""
+msgid "Map Sheet end-date (%(end_date)s) must be greater then start-date (%(start_date)s)"
+msgstr "Data de sfârșit a foii de parcurs (%(end_date)s) trebuie să fie după data de început (%(start_date)s)"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_map_sheet_act
@@ -926,12 +1069,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.adeltatech_fleet_form_view
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_graph
 msgid "Map Sheets"
-msgstr "Foi parcurs"
+msgstr "Foi de parcurs"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__mass_cap
 msgid "Mass capacity"
-msgstr ""
+msgstr "Masă maximă autorizată"
 
 #. module: deltatech_fleet
 #: model:ir.ui.menu,name:deltatech_fleet.fleet_masterdata_menu
@@ -939,233 +1082,236 @@ msgid "Master data"
 msgstr "Date de bază"
 
 #. module: deltatech_fleet
+#: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Pictogramă Material Symbols, de ex. checklist"
+
+#. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_has_error
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Eroare livrare mesaj"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_ids
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Mesaje"
+
+#. module: deltatech_fleet
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__model_id
+msgid "Model"
+msgstr "Model"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data limită a activității mele"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__name
 msgid "Name"
-msgstr ""
+msgstr "Nume"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data limită pentru următoarea activitate"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Sumarul următoarei activități"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipul următoarei activități"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__norm_cons
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__norm_cons
 msgid "Normal Consumption"
-msgstr ""
+msgstr "Consum normat"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__notes
 msgid "Notes"
-msgstr ""
+msgstr "Note"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__name
 msgid "Number"
-msgstr ""
+msgstr "Număr"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_needaction_counter
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Număr de acțiuni"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_has_error_counter
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Numărul de erori"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__message_needaction_counter
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Număr de mesaje care necesită acțiune"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__message_has_error_counter
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Numărul de mesaje cu eroare de livrare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_card__type_card__6
 msgid "OMV"
-msgstr ""
+msgstr "OMV"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__odometer_id
 msgid "Odometer"
-msgstr ""
+msgstr "Kilometraj"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
 msgid "Odometer Details"
-msgstr ""
+msgstr "Detalii kilometraj"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__odometer_end
 msgid "Odometer End"
-msgstr ""
+msgstr "Km bord sosire"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__odometer_start
 msgid "Odometer Start"
-msgstr ""
+msgstr "Km bord plecare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__odometer
 msgid "Odometer Value"
-msgstr ""
+msgstr "Valoarea kilometrajului"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_vehicle_odometer
 msgid "Odometer log for a vehicle"
-msgstr "Registrul Controrului de kilometraj pentru un vehicul"
+msgstr "Înregistrare kilometraj vehicul"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__odometer_end
 msgid "Odometer measure of the vehicle at the end of this map sheet"
-msgstr ""
+msgstr "Kilometrajul vehiculului la sfârșitul foii de parcurs"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__odometer
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__odometer_id
 msgid "Odometer measure of the vehicle at the moment of this log"
-msgstr ""
+msgstr "Kilometrajul vehiculului la momentul acestei înregistrări"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__odometer_start
 msgid "Odometer measure of the vehicle at the start of this map sheet"
-msgstr ""
+msgstr "Kilometrajul vehiculului la începutul foii de parcurs"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__date_start_old
 msgid "Old Date Start"
-msgstr ""
+msgstr "Dată început anterioară"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_location__type__0
 msgid "Other"
-msgstr ""
+msgstr "Altul"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_card__type_card__2
 msgid "Own pomp"
-msgstr ""
+msgstr "Pompă proprie"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__ownership_partner_id
 msgid "Ownership Company"
-msgstr ""
+msgstr "Compania proprietară"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_location__type__1
 msgid "Partner"
-msgstr ""
+msgstr "Partener"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_card__type_card__4
 msgid "Petrom"
-msgstr ""
+msgstr "Petrom"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report_line__price
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_tree
 msgid "Price"
-msgstr ""
+msgstr "Preț"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__price_per_liter
 msgid "Price Per Liter"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__rating_ids
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__rating_ids
-msgid "Ratings"
-msgstr ""
+msgstr "Preț pe litru"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Read odometer end"
-msgstr ""
+msgstr "Citire kilometraj sosire"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Read odometer start"
-msgstr ""
+msgstr "Citire kilometraj plecare"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
 msgid "Refueling Details"
-msgstr ""
+msgstr "Detalii alimentare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report_line__report_id
 msgid "Report"
-msgstr ""
+msgstr "Raport"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.view_fleet_distance_report_form
 msgid "Report Options"
-msgstr ""
+msgstr "Opțiuni raport"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__reservoir
 msgid "Reservoir capacity"
-msgstr ""
+msgstr "Capacitate rezervor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_user_id
 msgid "Responsible User"
-msgstr ""
+msgstr "Utilizator responsabil"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__reverse
 msgid "Reverse route"
-msgstr ""
+msgstr "Traseu invers"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_card__type_card__3
 msgid "Rompetrol"
-msgstr ""
+msgstr "Rompetrol"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_route
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__route_id
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_form
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_tree
 msgid "Route"
 msgstr "Traseu"
 
@@ -1182,29 +1328,20 @@ msgstr "Traseu parcurs"
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__route_log_ids
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_form
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_tree
 msgid "Route Logs"
-msgstr ""
+msgstr "Trasee parcurse"
 
 #. module: deltatech_fleet
 #. odoo-python
 #: code:addons/deltatech_fleet/models/fleet_sheet.py:0
-#: code:addons/odoo-addons/deltatech/deltatech_fleet/models/fleet_sheet.py:0
-#, python-format
 msgid "Route end-date must be greater then route begin-date"
-msgstr ""
+msgstr "Data de sfârșit a traseului trebuie să fie după data de început"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_route_act
 #: model:ir.ui.menu,name:deltatech_fleet.fleet_route_menu
 msgid "Routes"
 msgstr "Trasee"
-
-#. module: deltatech_fleet
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__message_has_sms_error
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr ""
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_scope_act
@@ -1214,51 +1351,54 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_scope__name
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__scope_id
 #: model:ir.ui.menu,name:deltatech_fleet.fleet_scope_menu
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_scope_tree
 msgid "Scope"
-msgstr "Scopul"
+msgstr "Scop"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__name
 msgid "Series card"
-msgstr ""
+msgstr "Serie card"
 
 #. module: deltatech_fleet
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_cost_report__cost_type_id
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__service_type_id
 msgid "Service Type"
-msgstr ""
+msgstr "Tipul de serviciu"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.view_fleet_distance_report_form
 msgid "Show Report"
-msgstr ""
+msgstr "Afișare raport"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.adeltatech_fleet_form_view
 msgid "Show map sheet for this vehicle"
-msgstr ""
+msgstr "Afișează foile de parcurs ale vehiculului"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__state
 msgid "Stage"
-msgstr ""
+msgstr "Etapă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_distance_report__date_from
 msgid "Start Date"
-msgstr ""
+msgstr "Dată început"
+
+#. module: deltatech_fleet
+#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__date_from
+msgid "Start of Service"
+msgstr "Începutul perioadei de service"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields.selection,name:deltatech_fleet.selection__fleet_location__type__2
 msgid "Station"
-msgstr ""
+msgstr "Stație"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__state
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__state
 msgid "Status"
-msgstr ""
+msgstr "Stare"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_state
@@ -1268,138 +1408,142 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: data scadentă a trecut deja\n"
+"Astăzi: data activității este astăzi\n"
+"Planificată: activități viitoare."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle__tachometer
 msgid "Status of tachometer"
-msgstr ""
+msgstr "Starea tahografului"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__tachometer
 msgid "Tachometer"
-msgstr ""
+msgstr "Tahograf"
 
 #. module: deltatech_fleet
 #: model:ir.model.constraint,message:deltatech_fleet.constraint_fleet_vehicle_indicative_uniq
 msgid "The Indicative must be unique !"
-msgstr ""
+msgstr "Indicativul trebuie să fie unic!"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__norm_cons
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_route_log__norm_cons
 msgid "The Normal Consumption"
-msgstr ""
+msgstr "Consumul normat"
 
 #. module: deltatech_fleet
 #: model:ir.model.constraint,message:deltatech_fleet.constraint_fleet_card_serie_uniq
 msgid "The series must be unique !"
-msgstr ""
+msgstr "Seria trebuie să fie unică!"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__amount_total
 msgid "The total amount for fuel"
-msgstr ""
+msgstr "Valoarea totală a combustibilului"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__distance_total
 msgid "The total distance"
-msgstr ""
+msgstr "Distanța totală"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__liter_total
 msgid "The total liters"
-msgstr ""
+msgstr "Totalul litrilor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__to_loc_id
 msgid "To"
-msgstr ""
+msgstr "Către"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__full
 msgid "To full"
-msgstr ""
+msgstr "Până la plin"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_route__to_loc_id
 msgid "To location"
-msgstr ""
+msgstr "Locația de sosire"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__amount_total
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Total Amount"
-msgstr ""
+msgstr "Valoare totală"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_form
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_tree
 msgid "Total Distance"
-msgstr ""
+msgstr "Distanță totală"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__liter_total
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 msgid "Total Liter"
-msgstr ""
+msgstr "Total litri"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_tree
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_form
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_route_log_tree
 msgid "Total Normal Consumption"
-msgstr ""
+msgstr "Total consum normat"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_tree
 msgid "Total Odometer"
-msgstr ""
+msgstr "Total kilometraj"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__distance_total
 msgid "Total distance"
-msgstr ""
+msgstr "Distanță totală"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_tree
 msgid "Total liter"
-msgstr ""
+msgstr "Total litri"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_card_form
 msgid "Total liters"
-msgstr ""
+msgstr "Total litri"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_location__type
 msgid "Type"
-msgstr ""
+msgstr "Tip"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__type_card
 msgid "Type Card"
-msgstr ""
+msgstr "Tip card"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipul activității de excepție din înregistrare."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__odometer_unit
 msgid "Unit"
-msgstr ""
+msgstr "Unitate"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__weight
 msgid "Useful weight"
-msgstr ""
+msgstr "Sarcină utilă"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle__utilized_partner_id
 msgid "Utilized by company"
-msgstr ""
+msgstr "Utilizat de compania"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_vehicle
@@ -1429,53 +1573,45 @@ msgstr "Categorie vehicul"
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
 msgid "Vehicle Details"
-msgstr ""
+msgstr "Detalii vehicul"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_vehicle_log_fuel
 msgid "Vehicle Fuel Log"
-msgstr "Registru de combustibil pentru vehicule"
+msgstr "Alimentare combustibil vehicul"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_vehicle_location_act
 #: model:ir.ui.menu,name:deltatech_fleet.fleet_vehicle_location_menu
 msgid "Vehicle Location"
-msgstr ""
+msgstr "Locații vehicule"
+
+#. module: deltatech_fleet
+#: model:ir.module.module,summary:base.module_deltatech_fleet
+msgid "Vehicle, route, map sheet"
+msgstr "Vehicul, traseu, foaie de parcurs"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__vehicle_ids
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_card_form
 msgid "Vehicles"
-msgstr ""
+msgstr "Vehicule"
 
 #. module: deltatech_fleet
 #: model:ir.actions.act_window,name:deltatech_fleet.fleet_vehicle_log_fuel_action
 #: model:ir.ui.menu,name:deltatech_fleet.fleet_vehicle_log_fuel_menu
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
 msgid "Vehicles Fuel Logs"
-msgstr ""
+msgstr "Alimentări combustibil vehicule"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__vendor_id
 msgid "Vendor"
-msgstr ""
+msgstr "Furnizor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__inv_ref
 msgid "Vendor Reference"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_map_sheet__website_message_ids
-#: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__website_message_ids
-msgid "Website Messages"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model:ir.model.fields,help:deltatech_fleet.field_fleet_map_sheet__website_message_ids
-#: model:ir.model.fields,help:deltatech_fleet.field_fleet_vehicle_log_fuel__website_message_ids
-msgid "Website communication history"
-msgstr ""
+msgstr "Referință furnizor"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route_log__week_day
@@ -1489,6 +1625,9 @@ msgid ""
 "                                      When the Map Sheet is in progress the status is set to 'In Progress' .\n"
 "                                      When the Map Sheet is closed, the status is set to 'Done'."
 msgstr ""
+"La crearea foii de parcurs, starea este „Ciornă”.\n"
+"Cât timp foaia de parcurs este în lucru, starea este „În desfășurare”.\n"
+"La închiderea foii de parcurs, starea devine „Efectuat”."
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,help:deltatech_fleet.field_fleet_route_log__state
@@ -1496,18 +1635,20 @@ msgid ""
 "When the Route Log is created the status is set to 'Draft'.\n"
 "                                      When the Route Log is closed, the status is set to 'Done'."
 msgstr ""
+"La crearea traseului parcurs, starea este „Ciornă”.\n"
+"La închiderea traseului parcurs, starea devine „Efectuat”."
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
 msgid "Write here any other information"
-msgstr ""
+msgstr "Scrieți aici orice altă informație"
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.view_fleet_distance_report_form
 msgid "or"
-msgstr ""
+msgstr "sau"
 
 #. module: deltatech_fleet
 #: model:ir.model,name:deltatech_fleet.model_fleet_vehicle_location
 msgid "vehicle Location"
-msgstr ""
+msgstr "Locație vehicul"
