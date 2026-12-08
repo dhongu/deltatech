@@ -28,7 +28,7 @@
 4. In *Inventory > Operations > Transfers > Deliveries*, sorted by *Reference*, the numbered transfers show consecutive
    official numbers, while drafts keep their working reference and consume no official number.
 
-![Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, and a draft that keeps the working reference WH/OUT/…](static/description/en/04_lista_livrari_numerotate.png)
+![Deliveries list sorted by Reference: AVZ-000001 to AVZ-000004 in the Done, Cancelled and Ready states, then the backorder WH/OUT/00003 (Ready) and a draft WH/OUT/00004 that keep their working references](static/description/en/04_lista_livrari_numerotate.png)
 
 ## Numbered Transfers Cannot Be Deleted
 
@@ -39,7 +39,17 @@
 
 ## Backorders, Returns and Duplicates
 
-A backorder, a return or a duplicate of a numbered transfer starts without an allocated number,
-with a working reference: number it with **Allocate number** when needed. Since version
-19.0.1.0.3, the update clears the allocated number that such copies inherited from the original
-transfer in earlier versions (transfers whose reference differs from their allocated number).
+6. A backorder, a return or a duplicate of a numbered transfer starts without an allocated
+   number, with a working reference; *Back Order of* links a backorder to the original transfer.
+   The **Allocate number** button is shown on it.
+
+![Backorder WH/OUT/00003 of AVZ-000002, Ready, with the working reference, the Back Order of field and the Allocate number button highlighted](static/description/en/06_restanta_fara_numar.png)
+
+7. Click **Allocate number** when it ships: it gets the next number of the series (here
+   AVZ-000005), not the number of the original transfer.
+
+![The same backorder after Allocate number: the reference is now AVZ-000005, Back Order of still shows AVZ-000002](static/description/en/07_restanta_cu_numar_propriu.png)
+
+Since version 19.0.1.0.3, the update clears the allocated number that such copies inherited from
+the original transfer in earlier versions (transfers whose reference differs from their allocated
+number).

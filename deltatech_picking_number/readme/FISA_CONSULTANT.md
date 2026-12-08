@@ -56,7 +56,9 @@ Numerotarea nu generează note contabile. Datele minime pentru demo (cele din ca
 - produsele **Vopsea lavabilă albă 15 L**, **Trafalet 25 cm** și **Pensulă 50 mm**, cu stoc;
 - livrările către **Magazin Casa Verde SRL** și **Construct Expert SRL**: două deja numerotate și
   efectuate (AVZ-000001, AVZ-000002), una numerotată și apoi anulată (AVZ-000003), una în ciornă
-  (fără număr oficial) și una pregătită, document sursă S00042, care primește numărul în flux.
+  (fără număr oficial) și una pregătită, document sursă S00042, care primește numărul în flux;
+- livrarea AVZ-000002 (12 bucăți **Pensulă 50 mm**) validată parțial, cu 8 bucăți: restanța ei,
+  de 4 bucăți, este pregătită, fără număr oficial, și primește în flux numărul AVZ-000005.
 
 ## 5. Configurare inițială
 
@@ -127,10 +129,10 @@ Starea transferului nu se schimbă; validarea se face separat, cu **Validează**
 În **Inventar → Operații → Transferuri → Livrări**, coloana **Referință** arată numerele oficiale
 pe transferurile numerotate (AVZ-000001 … AVZ-000004, consecutive; sortați lista după
 **Referință** cu un clic pe antetul coloanei) și referința de lucru pe cele
-încă nenumerotate (aici `WH/OUT/…`, în **Ciornă**). Ciornele nu au consumat niciun număr din
-seria oficială.
+încă nenumerotate (aici `WH/OUT/…`: restanța livrării AVZ-000002, în **Pregătit**, și o livrare în
+**Ciornă**). Transferurile nenumerotate nu au consumat niciun număr din seria oficială.
 
-![Lista Livrări sortată crescător după Referință (săgeata din antetul coloanei): AVZ-000001 și AVZ-000002 Efectuat, AVZ-000003 Anulat, AVZ-000004 Pregătit și WH/OUT/… în Ciornă, cu coloanele Referință, Contact, Dată planificată, Document sursă și Stare](../static/description/04_lista_livrari_numerotate.png)
+![Lista Livrări sortată crescător după Referință (săgeata din antetul coloanei): AVZ-000001 și AVZ-000002 Efectuat, AVZ-000003 Anulat, AVZ-000004 Pregătit, apoi WH/OUT/00003 Pregătit (restanța, document sursă S00041) și WH/OUT/00004 în Ciornă, cu coloanele Referință, Contact, Dată planificată, Document sursă și Stare](../static/description/04_lista_livrari_numerotate.png)
 
 ### Pasul 5 — Un transfer numerotat nu se poate șterge
 
@@ -139,6 +141,23 @@ din antet alegeți **Șterge**, confirmați, iar în loc de ștergere apare mesa
 (butonul **Anulează**) și rămâne în listă, cu numărul lui, în starea **Anulat**.
 
 ![Livrarea AVZ-000003, în starea Anulat, cu dialogul Operație invalidă și mesajul Documentul AVZ-000003 a fost numerotat, evidențiat, apărut la ștergere](../static/description/05_stergere_refuzata.png)
+
+### Pasul 6 — Restanța, returul sau duplicatul primesc un număr propriu
+
+Când validați parțial un transfer numerotat și alegeți **Creați restanță**, restanța pornește
+**fără număr oficial**: primește referința de lucru din secvența standard (aici `WH/OUT/00003`),
+iar câmpul **Restanță la** arată transferul original (AVZ-000002). La fel pornesc returul unui
+transfer numerotat (**Retur**, din antetul transferului validat) și duplicatul lui (**Duplicare**,
+din meniul cu rotiță ⚙): niciunul nu preia numărul alocat al originalului. Butonul **Alocă număr**
+apare pe ele, iar cât timp nu au număr se pot șterge ca orice transfer nenumerotat.
+
+![Restanța WH/OUT/00003 către Construct Expert SRL, în starea Pregătit, cu Pensulă 50 mm (4); sunt evidențiate referința de lucru WH/OUT/00003 (1), câmpul Restanță la cu AVZ-000002 (2) și butonul Alocă număr (3)](../static/description/06_restanta_fara_numar.png)
+
+Când restanța pleacă, apăsați **Alocă număr**: primește următorul număr din seria oficială (aici
+`AVZ-000005`), nu numărul livrării originale, iar butonul dispare din antet. Legătura cu
+originalul rămâne în câmpul **Restanță la**.
+
+![Aceeași restanță după Alocă număr: referința, evidențiată, este acum AVZ-000005, câmpul Restanță la arată în continuare AVZ-000002, butonul Alocă număr nu mai apare, starea rămâne Pregătit](../static/description/07_restanta_cu_numar_propriu.png)
 
 ### Note de monografie și raportare
 
@@ -199,8 +218,10 @@ de Apps.
 | 1 | `01_tip_operatie_secventa_la_cerere.png` | Tipul de operație **Comenzi de livrare**, cu **Secvență la cerere** completată |
 | 2 | `02_livrare_inainte_de_numerotare.png` | Livrarea pregătită, cu referința de lucru și butonul **Alocă număr** |
 | 3 | `03_livrare_cu_numar_alocat.png` | Aceeași livrare după alocare, cu referința **AVZ-000004** |
-| 4 | `04_lista_livrari_numerotate.png` | Lista **Livrări**, cu seria AVZ consecutivă și ciorna fără număr |
+| 4 | `04_lista_livrari_numerotate.png` | Lista **Livrări**, cu seria AVZ consecutivă, restanța și ciorna fără număr |
 | 5 | `05_stergere_refuzata.png` | Mesajul **Documentul AVZ-000003 a fost numerotat** la ștergerea unei livrări anulate |
+| 6 | `06_restanta_fara_numar.png` | Restanța livrării AVZ-000002, cu referința de lucru, **Restanță la** și butonul **Alocă număr** |
+| 7 | `07_restanta_cu_numar_propriu.png` | Aceeași restanță după alocare, cu numărul propriu **AVZ-000005** |
 
 Regenerare:
 
