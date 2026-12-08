@@ -1,13 +1,11 @@
-# History
-
-## 19.0.1.0.1
+## 19.0.1.0.1 (2026-11-03)
 
 - Consultant sheet and screenshots: goods used internally go first to a materials location
   (Dr 3028 = Cr 371 at cost) and are then issued for consumption; goods issued straight from the
   sale stock (Dr 607 = Cr 371) are shown as an anomaly found with the *Delivered to customers*
   column. The *Consumption account* on 607 is no longer recommended.
 
-## 19.0.1.0.0
+## 19.0.1.0.0 (2026-11-03)
 
 - First version: consumption purpose on the consumption voucher, report by store and purpose
   (pivot and XLSX, summary and detail).
