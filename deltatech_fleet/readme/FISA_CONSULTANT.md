@@ -150,10 +150,14 @@ apar sub coloane.
 
    În exemplu: 45.240 − 45.000 = 240 km = **Total distance**; consumul normat 240 × 6,5 / 100 =
    15,6 l; rezervorul: 9 + 40 − 15,6 = 33,4 l.
-3. **Mai departe** — tipăriți foaia: meniul **Tipăriți → Map Sheet** generează PDF-ul foii, cu antetul
-   (vehicul, șofer, perioadă, kilometraj, nivel rezervor), traseele și alimentările.
+3. **Mai departe** — tipăriți foaia: meniul **Tipăriți → Foaie de parcurs** (**Map Sheet** în
+   engleză) generează PDF-ul foii. Antetul are două coloane: în stânga plecarea (**Dată început**,
+   **Km bord plecare**, **Nivel rezervor la plecare**), în dreapta sosirea (**Dată sfârșit**, **Km bord
+   sosire**, **Nivel rezervor la sosire**; în engleză **End date**, **Odometer end**, **Reservoir level
+   end**). Urmează tabelul traseelor (**Dată început**, **Dată sfârșit**, traseu, scop, distanță,
+   consum) și tabelul alimentărilor (**Dată**, referința facturii, litri, preț, valoare).
 
-   ![PDF-ul foii de parcurs MS/00010 al firmei RO Company: data, distanța totală 240, suma 288, consumul normat 15,6, vehiculul, categoria Autoturism, șoferul, consumul mediu 6,5, datele, kilometrajul și nivelul rezervorului la început și la sfârșit; tabelul Route log cu cele trei trasee, distanța și consumul fiecăruia, total 240 km și 15,6 l; tabelul Consum combustibil cu alimentarea de 40 l la 7,2, valoare 288 lei](../static/description/06_foaie_parcurs_pdf.png)
+   ![PDF-ul foii de parcurs MS/00010 al firmei RO Company. Antetul pe două coloane: în stânga data, distanța totală 240, valoarea 288, consumul normat 15,6, apoi Dată început, Km bord plecare 45.000 și Nivel rezervor la plecare 9; în dreapta vehiculul, categoria Autoturism, șoferul, consumul mediu 6,5, apoi Dată sfârșit, Km bord sosire 45.240 și Nivel rezervor la sosire 33,4. Tabelul Trasee parcurse cu cele trei trasee, total 240 km și 15,6 l; tabelul Alimentări combustibil cu alimentarea de 40 l la 7,2, valoare 288 lei](../static/description/06_foaie_parcurs_pdf.png)
 
 ### Pasul 6 — Confirmarea și închiderea foii
 
@@ -217,6 +221,9 @@ combustibil.
 - [ ] **Level Reservoir Start/End** reflectă alimentările minus consumul normat până la acel moment.
 - [ ] **Done** este refuzat pentru o foaie fără trasee (distanță zero).
 - [ ] PDF-ul **Map Sheet** conține traseele și alimentările foii.
+- [ ] În antetul PDF-ului, coloana din dreapta are etichetele de sosire (**Dată sfârșit**, **Km bord
+  sosire**, **Nivel rezervor la sosire**; în engleză **End date**, **Odometer end**, **Reservoir level
+  end**) lângă valorile de la sfârșit, iar cele două coloane (plecare, sosire) stau una lângă alta.
 - [ ] O alimentare cu litri și preț pe litru calculează suma.
 - [ ] După modificarea distanței unui traseu sau a litrilor unei alimentări deja salvate, **Total
   distance**, **Normal Consumption**, **Total Liter** și **Total Amount** se actualizează la salvare.
@@ -260,17 +267,16 @@ raportul costului pe kilometru pe octombrie 2026.
 
 ## 11. Observații pentru manual
 
-- Etichetele modulului sunt în mare parte netraduse în română (de exemplu **Fuel Logs**, **Get fuel
-  log**, **Distance Report**); manualul le citează în engleză, așa cum apar pe ecran.
+- De la versiunea 19.0.1.0.7 modulul este tradus complet în română; fișa citează etichetele câmpurilor
+  în engleză, cum apar în interfața în engleză, iar PDF-ul din captură este în română.
+- Până la versiunea 19.0.1.0.8, antetul PDF-ului **Map Sheet** repeta etichetele de plecare lângă
+  valorile de sosire; valorile tipărite erau corecte. Foile tipărite înainte de actualizare pot avea
+  încă etichetele vechi.
 - Consumul normat folosește **Average Consumption** al vehiculului la momentul calculului traseului;
   schimbarea consumului pe vehicul nu recalculează foile vechi, dar antetul și PDF-ul lor arată
   consumul mediu actual al vehiculului.
 - Nivelul rezervorului este calculat (alimentări minus consum normat), nu măsurat: o alimentare lipsă
   sau un traseu lipsă îl deformează.
-- PDF-ul **Map Sheet** are etichete greșite în partea de sfârșit a antetului: **Start end** în loc
-  de data de sfârșit, **Odometer start** și **Reservoir lever start** repetate pentru valorile de
-  sfârșit (vezi captura de la pasul 5). Valorile tipărite sunt corecte (sfârșitul perioadei,
-  kilometrajul și nivelul rezervorului la sfârșit); etichetele se corectează în raport.
 - Totalurile foii se recalculează și la modificarea unui rând salvat (dhongu/deltatech#3680),
   nivelul rezervorului respectă accesul pe companie (#3681), iar raportul de costuri are un
   identificator propriu pe fiecare rând (#3682); toate trei sunt remediate în 19.0.1.0.6.
