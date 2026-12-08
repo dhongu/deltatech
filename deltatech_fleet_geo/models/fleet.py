@@ -35,3 +35,15 @@ class FleetVehicle(models.Model):
 
     def action_get_location(self):
         pass
+
+    def _gps_positions(self, date_from, date_to):
+        """Positions of the vehicle between two UTC datetimes.
+
+        Hook for the GPS connectors: each one overrides it for the vehicles it tracks
+        and calls ``super()`` for the others.
+
+        :return: list of ``(lat, lng, datetime UTC naive, speed km/h)`` sorted by time;
+            empty when no connector supplies positions for the vehicle.
+        """
+        self.ensure_one()
+        return []
