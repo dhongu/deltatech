@@ -8,17 +8,17 @@ from odoo import fields, models
 class FleetVehicleLocation(models.Model):
     _inherit = "fleet.vehicle.location"
 
-    lat = fields.Float("Latitude", digits=(9, 6))
-    lng = fields.Float("Longitude", digits=(9, 6))
-    speed = fields.Float("Speed (km/h)")
+    lat = fields.Float("Latitude", digits=(9, 6), aggregator=None)
+    lng = fields.Float("Longitude", digits=(9, 6), aggregator=None)
+    speed = fields.Float("Speed (km/h)", aggregator=None)
 
 
 class FleetLocation(models.Model):
     _inherit = "fleet.location"
     "Pozitia unei locatii si afisare pozitie pe Google Maps"
 
-    lat = fields.Float("Latitude", digits=(9, 6))
-    lng = fields.Float("Longitude", digits=(9, 6))
+    lat = fields.Float("Latitude", digits=(9, 6), aggregator=None)
+    lng = fields.Float("Longitude", digits=(9, 6), aggregator=None)
     radius = fields.Float("Radius", default=1.0)  # raza in km sau metri
 
 
