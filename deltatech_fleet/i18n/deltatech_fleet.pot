@@ -658,8 +658,11 @@ msgid "Fuel Costs Per Month"
 msgstr ""
 
 #. module: deltatech_fleet
+#: model:ir.actions.act_window,name:deltatech_fleet.fleet_vehicle_log_fuel_action
+#: model:ir.ui.menu,name:deltatech_fleet.fleet_vehicle_log_fuel_menu
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
 msgid "Fuel Logs"
 msgstr ""
 
@@ -1423,13 +1426,6 @@ msgstr ""
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_card__vehicle_ids
 msgid "Vehicles"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model:ir.actions.act_window,name:deltatech_fleet.fleet_vehicle_log_fuel_action
-#: model:ir.ui.menu,name:deltatech_fleet.fleet_vehicle_log_fuel_menu
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
-msgid "Vehicles Fuel Logs"
 msgstr ""
 
 #. module: deltatech_fleet

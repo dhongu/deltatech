@@ -86,7 +86,7 @@ Date minime pentru demo: un vehicul cu kilometraj, consum mediu și categorie; d
 
 ### Pasul 1 — Înregistrarea alimentărilor
 
-**Flotă → Flotă → Vehicles Fuel Logs**, butonul **Nou**. În formular completați:
+**Flotă → Flotă → Fuel Logs**, butonul **Nou**. În formular completați:
 
 - grupul **Vehicle Details**: vehiculul, **Date Time** (obligatoriu), cardul, tipul de serviciu
   (**Fuel**); câmpul **Level Reservoir** arată nivelul calculat al rezervorului la momentul alimentării;

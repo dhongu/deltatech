@@ -3,7 +3,7 @@ fuel logs. Before you start, fill in on the vehicle the **Average Consumption** 
 the normal consumption of the routes), the **Reservoir capacity**, the vehicle category and the fuel
 cards, and create the locations and the routes between them (**Fleet → Fleet → Master data**).
 
-1. **Record the fuel logs** — **Fleet → Fleet → Vehicles Fuel Logs**, **New**. Fill in the vehicle,
+1. **Record the fuel logs** — **Fleet → Fleet → Fuel Logs**, **New**. Fill in the vehicle,
    the **Date Time**, the card, the liters, the price per liter and the amount (any two compute the
    third), **To full**, the fuel and the odometer. Optionally link the map sheet; only the sheets of
    the vehicle that include the date are proposed. The odometer becomes an odometer reading of the
