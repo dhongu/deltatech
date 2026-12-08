@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 03:19+0000\n"
-"PO-Revision-Date: 2026-12-08 03:19+0000\n"
+"POT-Creation-Date: 2026-12-08 03:28+0000\n"
+"PO-Revision-Date: 2026-12-08 03:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -52,22 +52,12 @@ msgstr ""
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data begin</strong>"
+msgid "<strong>Date:</strong>"
 msgstr ""
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data end</strong>"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data:</strong>"
-msgstr ""
-
-#. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Data</strong>"
+msgid "<strong>Date</strong>"
 msgstr ""
 
 #. module: deltatech_fleet
@@ -78,6 +68,16 @@ msgstr ""
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Driver:</strong>"
+msgstr ""
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>End date:</strong>"
+msgstr ""
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>End date</strong>"
 msgstr ""
 
 #. module: deltatech_fleet
@@ -102,6 +102,11 @@ msgstr ""
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>Odometer end:</strong>"
+msgstr ""
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
 msgid "<strong>Odometer start:</strong>"
 msgstr ""
 
@@ -112,7 +117,12 @@ msgstr ""
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Reservoir lever start:</strong>"
+msgid "<strong>Reservoir level end:</strong>"
+msgstr ""
+
+#. module: deltatech_fleet
+#: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
+msgid "<strong>Reservoir level start:</strong>"
 msgstr ""
 
 #. module: deltatech_fleet
@@ -137,7 +147,7 @@ msgstr ""
 
 #. module: deltatech_fleet
 #: model_terms:ir.ui.view,arch_db:deltatech_fleet.report_map_sheet
-msgid "<strong>Start end:</strong>"
+msgid "<strong>Start date</strong>"
 msgstr ""
 
 #. module: deltatech_fleet
@@ -219,6 +229,37 @@ msgid ""
 "\n"
 "Changelog\n"
 "=========\n"
+"\n"
+"20.0.1.0.4 (2026-12-08)\n"
+"-----------------------\n"
+"\n"
+"- Map sheet printout: the end column shows \"End date\", \"Odometer end\"\n"
+"  and \"Reservoir level end\" (it repeated the start labels next to the\n"
+"  end values), \"Date\" instead of \"Data\", and the two header columns sit\n"
+"  side by side again (Bootstrap 5 classes instead of the Bootstrap 3\n"
+"  ones).\n"
+"- Forward-port of the 19.0 fixes (19.0.1.0.3, 19.0.1.0.5, 19.0.1.0.6):\n"
+"\n"
+"  - the normal consumption of a route log follows its distance and\n"
+"    vehicle;\n"
+"  - opening a map sheet no longer creates odometer readings;\n"
+"  - the reservoir level includes fuel and route logs not yet saved;\n"
+"  - changing the vehicle of a map sheet moves its lines and odometer\n"
+"    readings to the new vehicle;\n"
+"  - moving the start of a map sheet moves its draft routes by that\n"
+"    change only;\n"
+"  - a route log without a begin date no longer crashes on the week day;\n"
+"    default dates work for users without a time zone;\n"
+"  - the cost per km report sees the changes made in the same\n"
+"    transaction;\n"
+"  - the map sheet totals are recomputed when an existing route or fuel\n"
+"    log is edited (#3680);\n"
+"  - ``fleet.reservoir.level`` checks read access to the vehicle (#3681).\n"
+"    The distinct cost report ids (#3682) are already given by the\n"
+"    standard Odoo 20 query.\n"
+"\n"
+"- Tests for map sheets, fuel logs, vehicles, odometer readings and the\n"
+"  distance report; the tests of #3680-#3682 are now run.\n"
 "\n"
 "20.0.1.0.3 (2026-12-08)\n"
 "-----------------------\n"
@@ -702,12 +743,6 @@ msgstr ""
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_route__duration
 msgid "Duration"
-msgstr ""
-
-#. module: deltatech_fleet
-#. odoo-python
-#: code:addons/deltatech_fleet/models/fleet_fuel.py:0
-msgid "Emptying the odometer value of a vehicle is not allowed."
 msgstr ""
 
 #. module: deltatech_fleet
