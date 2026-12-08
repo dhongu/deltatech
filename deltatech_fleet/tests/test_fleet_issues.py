@@ -50,10 +50,20 @@ class TestFleetIssues(FleetCommon):
     def test_cost_report_rows_have_distinct_ids(self):
         self._fuel_log(10, self.day)
         self.env["fleet.vehicle.log.services"].create(
-            {"vehicle_id": self.vehicle.id, "service_type_id": self.fuel_type.id, "amount": 100, "date": "2026-01-10"}
+            {
+                "vehicle_id": self.vehicle.id,
+                "service_type_id": self.fuel_type.id,
+                "amount": 100,
+                "date_from": "2026-01-10",
+            }
         )
         self.env["fleet.vehicle.log.services"].create(
-            {"vehicle_id": self.vehicle.id, "service_type_id": self.fuel_type.id, "amount": 50, "date": "2026-02-10"}
+            {
+                "vehicle_id": self.vehicle.id,
+                "service_type_id": self.fuel_type.id,
+                "amount": 50,
+                "date_from": "2026-02-10",
+            }
         )
         report = self.env["fleet.vehicle.cost.report"]
         rows = report.search([("vehicle_id", "=", self.vehicle.id), ("cost", "!=", 0)])
