@@ -36,8 +36,60 @@ Features:
 .. contents::
    :local:
 
+Usage
+=====
+
+Locations and routes can be opened only by users with the **Fleet:
+Administrator** role.
+
+1. Create the locations in **Fleet → Fleet → Master data → Locations**
+   (the list is edited in place and does not show coordinates). To enter
+   the coordinates, open a route that uses the location (**Fleet → Fleet
+   → Master data → Routes**) and click the **Internal link** arrow next
+   to **From** or **To**. In the location form, after **Type**, enter
+   the **Latitude** and **Longitude** in decimal degrees (WGS84), with
+   up to 6 decimals, and save.
+
+   |Location form with Latitude and Longitude highlighted|
+
+2. On the route form, under **From** and **To** the route shows
+   **Latitude from**, **Longitude from**, **Latitude to** and
+   **Longitude to**, read-only, taken from the chosen locations. To
+   change them, edit the location. A reverse route created with
+   **(create)** gets the coordinates swapped automatically.
+
+   |Route form with the From and To locations and their coordinates
+   highlighted|
+
+Known limitations:
+
+- The **Get location** button on the vehicle form does nothing yet; it
+  is an extension point for a GPS integration.
+- The **Radius** of a location and the coordinates of vehicle location
+  entries are stored but not shown on screen; fill them in by import or
+  through an integration.
+- GPS connectors return the positions of a vehicle through
+  ``fleet.vehicle._gps_positions(date_from, date_to)``; without a
+  connector it returns an empty list.
+
+.. |Location form with Latitude and Longitude highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/01_coordonate_locatie.png
+.. |Route form with the From and To locations and their coordinates highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/02_coordonate_traseu.png
+
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-08)
+-----------------------
+
+- New method ``fleet.vehicle._gps_positions(date_from, date_to)``: the
+  GPS connectors return the positions of a vehicle through it, so that
+  maps do not depend on one GPS provider. Without a connector it returns
+  an empty list.
+- The *Get location* button of the vehicle now works: it asks the GPS
+  connectors for the current position (new hook
+  ``fleet.vehicle._gps_current_positions``) and keeps it in *Vehicle
+  Location*, one row per vehicle, with the coordinates and the speed.
+  The lists of locations and vehicle locations show the coordinates.
 
 20.0.1.0.1 (2026-10-22)
 -----------------------

@@ -48,45 +48,59 @@ sediul și un client) și un traseu între ele.
 
 ### Pasul 1 — Coordonatele locației
 
-**Flotă → Flotă → Date de bază → Locații**. Lista locațiilor se editează pe rând și nu arată
-coordonatele; ele se completează în formularul locației (**Locația**), unde după câmpul **Type** apar
-**Latitudine** și **Longitudine**, cu 6 zecimale (de exemplu `44.426765` și `26.102537`). Câmpul
-**Raza** (implicit 1,0) există pe locație, dar nu este afișat în formular.
+Coordonatele se completează în formularul locației, unde după câmpul **Tip** apar **Latitudine** (1)
+și **Longitudine** (2), cu 6 zecimale (de exemplu `44,426765` și `26,102537` pentru sediul din
+București). Lista **Flotă → Flotă → Date de bază → Locații** se editează direct pe rând, nu deschide
+formularul și nu are coloane de coordonate; în ea se creează locația (nume și tip). La formular se
+ajunge din traseu: **Flotă → Flotă → Date de bază → Trasee**, deschideți un traseu care folosește
+locația și apăsați săgeata **Legătură internă** care apare lângă câmpul **De la** sau **Către** când
+treceți cu mouse-ul peste el; se deschide formularul locației, unde completați coordonatele și salvați. Câmpul **Raza** (implicit 1,0)
+există pe locație, dar nu este afișat în formular.
+
+![Formularul locației București - sediu, de tip Altul: Latitudine 44,426765 marcată cu 1 și Longitudine 26,102537 marcată cu 2](../static/description/01_coordonate_locatie.png)
 
 ### Pasul 2 — Coordonatele traseului
 
-**Flotă → Flotă → Date de bază → Trasee**, deschideți un traseu. Sub **From** apar **Latitudine de
-la** și **Longitudine de la**, iar sub **To** apar **Latitudine la** și **Longitudine la**. Valorile
-sunt preluate din locațiile alese; se modifică din locație, nu din traseu. Traseul invers, creat cu
-butonul **(creare)**, are coordonatele inversate automat, pentru că inversează locațiile.
+**Flotă → Flotă → Date de bază → Trasee**, deschideți un traseu. Sub **De la** (1) apar
+**Latitudine de la** (2) și **Longitudine de la** (3), iar sub **Către** (4) apar **Latitudine la** (5)
+și **Longitudine la** (6). Câmpurile sunt doar de citire: valorile vin din locațiile alese și se
+modifică din locație, nu din traseu. Traseul invers, creat cu butonul **(creare)** de sub **Traseu
+invers**, are coordonatele inversate automat, pentru că inversează locațiile.
 
-### Pasul 3 — Butonul „Preia locația” de pe vehicul
-
-În formularul vehiculului apare butonul **Preia locația** (*Get location*), înaintea stadiului
-vehiculului. În această versiune butonul nu face nimic: metoda este un punct de extensie pentru o
-integrare GPS și nu are implementare (issue dhongu/deltatech#3542). Nu îl prezentați utilizatorilor
-ca funcționalitate.
+![Formularul traseului București - sediu-Ploiești - client: De la București - sediu marcat cu 1, Latitudine de la 44,426765 marcată cu 2, Longitudine de la 26,102537 marcată cu 3, Către Ploiești - client marcat cu 4, Latitudine la 44,936664 marcată cu 5 și Longitudine la 26,013609 marcată cu 6; dedesubt Distanță 60,00, Durată 1h și Traseu invers Ploiești - client-București - sediu](../static/description/02_coordonate_traseu.png)
 
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile (Dr/Cr) și nu are rapoarte.
+
+### Limitări cunoscute (fără pas în flux)
+
+- **Butonul „Preia locația” de pe vehicul.** În formularul vehiculului apare butonul **Preia
+  locația** (*Get location*), înaintea stadiului vehiculului. Butonul nu face nimic: metoda din
+  spatele lui este goală, păstrată ca punct de extensie (issue dhongu/deltatech#3542). De aceea nu
+  are pas și nici captură în acest flux; nu îl prezentați utilizatorilor ca funcționalitate.
+- **Pozițiile GPS ale vehiculului (notă tehnică).** Modulul definește metoda
+  `fleet.vehicle._gps_positions(date_from, date_to)`, prin care un conector GPS instalat separat
+  întoarce pozițiile unui vehicul într-un interval (latitudine, longitudine, momentul UTC, viteza în
+  km/h), ordonate în timp. Fără conector, metoda întoarce o listă goală. Nu are ecran; hărțile și
+  conectorii o folosesc ca să nu depindă de un anumit furnizor GPS.
 
 ## 7. Legături cu alte module / declarații
 
 | Modul | Rol |
 |---|---|
 | `deltatech_fleet` | Locațiile, traseele, locațiile vehiculelor și formularele extinse |
-| Integrare GPS / hartă (proiect) | Ar folosi coordonatele și butonul **Preia locația**; nu este inclusă |
+| Conectori GPS / hărți (instalați separat) | Implementează `_gps_positions` și afișează pozițiile; nu sunt incluși în acest modul |
 
 **Ce e automat:** coordonatele traseului, din locațiile de plecare și de sosire.
 
-**Ce rămâne manual:** introducerea coordonatelor fiecărei locații; orice afișare pe hartă sau
-preluare de poziție a vehiculelor.
+**Ce rămâne manual:** introducerea coordonatelor fiecărei locații. Fără un conector GPS, modulul nu
+preia poziții ale vehiculelor și nu afișează nimic pe hartă.
 
 ## 8. Verificări pentru consultant
 
 - [ ] Formularul locației are câmpurile **Latitudine** și **Longitudine**, cu 6 zecimale.
-- [ ] Un traseu afișează coordonatele locațiilor **From** și **To**.
+- [ ] Un traseu afișează coordonatele locațiilor **De la** și **Către**, fără să poată fi modificate.
 - [ ] Modificarea coordonatelor unei locații se vede pe toate traseele care o folosesc.
 - [ ] Traseul invers are coordonatele de plecare și de sosire inversate.
 - [ ] Butonul **Preia locația** de pe vehicul nu modifică nimic (comportament cunoscut, issue
@@ -97,19 +111,29 @@ preluare de poziție a vehiculelor.
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Coordonatele traseului sunt zero | Locațiile traseului nu au coordonate | Completați coordonatele în formularul locației |
-| Eroare de acces la deschiderea locațiilor | Utilizatorul are doar rolul *Fleet: Officer* | Acordați rolul **Manager Flotă** |
+| Eroare de acces la deschiderea locațiilor | Utilizatorul nu are rolul **Manager Flotă** | Acordați rolul **Manager Flotă** |
 | **Preia locația** nu are efect | Butonul nu are implementare (dhongu/deltatech#3542) | Comportament cunoscut; necesită dezvoltare de proiect |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**: modulul nu are capturi ale fluxului în `static/description/` (acolo sunt doar
-iconița și imaginea principală pentru Odoo Apps) și nici test `tests/test_screenshots.py`. Capturile
-(formularul locației cu coordonate, formularul traseului) se pot genera ulterior cu skill-ul
-`fisa-screenshots`.
+Capturile sunt generate de `tests/test_screenshots.py` (`--test-tags=fise_screenshots`), pe două
+locații demo (București - sediu și Ploiești - client) și traseul dintre ele.
+
+| Fișier | Ce arată |
+|---|---|
+| `01_coordonate_locatie.png` | Formularul locației, cu **Latitudine** și **Longitudine** (pasul 1) |
+| `02_coordonate_traseu.png` | Formularul traseului, cu coordonatele locațiilor **De la** și **Către** (pasul 2) |
+
+Variantele în engleză, pentru `readme/USAGE.md`, sunt în `static/description/en/`, împreună cu
+GIF-ul demo `demo.gif` al paginii de Odoo Apps.
 
 ## 11. Observații pentru manual
 
-- Coordonatele se scriu în grade zecimale (WGS84), cu punct zecimal, nu în grade-minute-secunde.
+- Coordonatele se scriu în grade zecimale (WGS84), nu în grade-minute-secunde; separatorul zecimal
+  este cel al limbii utilizatorului (virgulă în română, punct în engleză).
+- Lista locațiilor nu arată coordonatele și nu deschide formularul. O locație nouă poate primi
+  coordonatele și din traseu: scrieți numele în **De la** sau **Către** și alegeți **Creează și
+  editează...**. O locație fără niciun traseu primește coordonate doar prin import.
 - Câmpurile **Raza** (pe locație) și coordonatele locațiilor vehiculelor există în baza de date, dar nu
   au loc pe ecran în această versiune; se completează doar prin import sau integrare.
 
