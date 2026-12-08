@@ -1,3 +1,7 @@
+## 19.0.1.2.3 (2026-12-08)
+
+- Redrawn module icon: new side-view car (hood, trunk, two windows, headlight, wheels with rims); colour and accent unchanged.
+
 ## 19.0.1.2.2 (2026-11-29)
 
 - Moved from `terrabit-solutions/bitshop` to `dhongu/deltatech`, with its git history, so that
