@@ -1,6 +1,6 @@
 ## 20.0.1.0.7 (2026-12-08)
 
-- Redrawn module icon: new side-view car (hood, trunk, two windows, headlight, wheels with rims); colour and accent unchanged.
+- Redrawn module icon: a van instead of the old car, for map sheets and routes; colour unchanged.
 
 ## 20.0.1.0.6 (2026-12-08)
 
