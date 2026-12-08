@@ -62,12 +62,12 @@ consumption of the routes), the **Reservoir capacity**, the vehicle
 category and the fuel cards, and create the locations and the routes
 between them (**Fleet → Fleet → Master data**).
 
-1. **Record the fuel logs** — **Fleet → Fleet → Vehicles Fuel Logs**,
-   **New**. Fill in the vehicle, the **Date Time**, the card, the
-   liters, the price per liter and the amount (any two compute the
-   third), **To full**, the fuel and the odometer. Optionally link the
-   map sheet; only the sheets of the vehicle that include the date are
-   proposed. The odometer becomes an odometer reading of the vehicle.
+1. **Record the fuel logs** — **Fleet → Fleet → Fuel Logs**, **New**.
+   Fill in the vehicle, the **Date Time**, the card, the liters, the
+   price per liter and the amount (any two compute the third), **To
+   full**, the fuel and the odometer. Optionally link the map sheet;
+   only the sheets of the vehicle that include the date are proposed.
+   The odometer becomes an odometer reading of the vehicle.
 
    |Fuel log of vehicle B-101-TRB: Dacia/Logan: Date Time (1), Liter 40
    (2), Map Sheet MS/00010 (3) and the odometer 45,000 (4)|
@@ -157,6 +157,18 @@ between them (**Fleet → Fleet → Master data**).
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-08)
+-----------------------
+
+- The fuel log menu is named "Fuel Logs" ("Alimentări combustibil"),
+  without "Vehicles": the menu is already in the Fleet app.
+
+20.0.1.0.5 (2026-12-08)
+-----------------------
+
+- Map sheet form: the number is shown as the title, like on the sale and
+  purchase orders, without the "Map Sheet" label in front of it.
 
 20.0.1.0.4 (2026-12-08)
 -----------------------

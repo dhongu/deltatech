@@ -759,7 +759,7 @@ msgid "Fuel Costs Per Month"
 msgstr "Costuri combustibil pe lună"
 
 #. module: deltatech_fleet
-#: model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form
+#: model:ir.actions.act_window,name:deltatech_fleet.fleet_vehicle_log_fuel_action model:ir.ui.menu,name:deltatech_fleet.fleet_vehicle_log_fuel_menu model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_map_sheet_form model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_form model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
 msgid "Fuel Logs"
 msgstr "Alimentări combustibil"
 
@@ -1423,10 +1423,6 @@ msgstr "Vehicul, traseu, foaie de parcurs"
 msgid "Vehicles"
 msgstr "Vehicule"
 
-#. module: deltatech_fleet
-#: model:ir.actions.act_window,name:deltatech_fleet.fleet_vehicle_log_fuel_action model:ir.ui.menu,name:deltatech_fleet.fleet_vehicle_log_fuel_menu model_terms:ir.ui.view,arch_db:deltatech_fleet.fleet_vehicle_log_fuel_view_search
-msgid "Vehicles Fuel Logs"
-msgstr "Alimentări combustibil vehicule"
 
 #. module: deltatech_fleet
 #: model:ir.model.fields,field_description:deltatech_fleet.field_fleet_vehicle_log_fuel__vendor_id
