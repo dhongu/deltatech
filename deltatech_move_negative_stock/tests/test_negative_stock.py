@@ -124,3 +124,24 @@ class TestStockPicking(TransactionCase):
         self._set_negative_quant(self.location_dest, -5)
         self.assertFalse(self.location_dest.user_id)
         self.assertFalse(self.location_dest.send_mail_negative_stock())
+
+    def test_mail_body_format(self):
+        """The e-mail lists "[code] name: quantity unit", without empty brackets
+        for products that have no internal reference and with the quantity
+        rounded to the 'Product Unit' precision."""
+        no_code = self.env["product.product"].create(
+            {"name": "No Code Product", "is_storable": True, "uom_id": self.ref("uom.product_uom_unit")}
+        )
+        self.env["stock.quant"].create({"product_id": no_code.id, "location_id": self.location_dest.id, "quantity": -2})
+        self._set_negative_quant(self.location_dest, -3)
+        self.location_dest.user_id = self.env.user
+        # the e-mail follows the manager's language: pin it so the separators are known
+        self.env["res.lang"]._activate_lang("en_US")
+        self.env.user.lang = "en_US"
+
+        template = self.env.ref("deltatech_move_negative_stock.mail_template_negative_stock")
+        body = template._render_field("body_html", self.location_dest.ids, compute_lang=True)[self.location_dest.id]
+        # the float widget keeps the sign glued to the number with U+FEFF
+        self.assertRegex(body, r"\[TEST_PROD\] Test Product:\s*-\ufeff?3\.00\s*Units")
+        self.assertRegex(body, r"No Code Product:\s*-\ufeff?2\.00\s*Units")
+        self.assertNotIn("[]", body)

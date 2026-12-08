@@ -1,3 +1,12 @@
+## 19.0.1.1.7 (2026-12-08)
+
+- Negative stock e-mail: the product is shown as `[code] name`, without empty brackets for
+  products that have no internal reference, and the quantity is rounded to the 'Product Unit'
+  precision and formatted in the manager's language (`-3.00` instead of `-3.0`).
+- The template is `noupdate`: a migration reloads it, together with its translations, on
+  existing databases, unless it was customised. This also brings the Romanian subject added in
+  19.0.1.1.6.
+
 ## 19.0.1.1.6 (2026-12-04)
 
 - Romanian translation of the e-mail template (subject and body) aligned with 19.0.
