@@ -20,11 +20,20 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     invoice_history = fields.One2many("product.invoice.history", "template_id")
-    last_sale_date = fields.Date()
-    last_invoice_history_computed = fields.Datetime(string="Last Computed Invoice History")
+    last_invoice_history_computed = fields.Datetime(string="Last Computed Invoice History", readonly=True)
 
     def refresh_invoice_history(self):
         self._compute_invoice_history_sql()
+        # Set in SQL, like the history itself: the cron refreshes every product at once.
+        now = fields.Datetime.now()
+        if self.ids:
+            query = SQL(
+                "UPDATE product_template SET last_invoice_history_computed = %s WHERE id IN %s", now, tuple(self.ids)
+            )
+        else:
+            query = SQL("UPDATE product_template SET last_invoice_history_computed = %s", now)
+        self.env.cr.execute(query)
+        self.env["product.template"].invalidate_model(["last_invoice_history_computed"])
 
     def _compute_invoice_history_sql(self):
         """Rebuild the yearly net quantities invoiced, in the unit of the product.
@@ -67,52 +76,6 @@ class ProductTemplate(models.Model):
                 template_filter,
             )
         )
-
-    def _compute_invoice_history(self):
-        for template in self:
-            products = template.product_variant_ids
-            domain = [
-                ("move_type", "in", ["out_invoice", "out_refund"]),
-                ("product_id", "in", products.ids),
-            ]
-            groups_out = self.env["account.invoice.report"]._read_group(
-                domain=domain,
-                groupby=["invoice_date:year"],
-                aggregates=["quantity:sum"],
-            )
-
-            domain = [
-                ("move_type", "in", ["in_invoice", "in_refund"]),
-                ("product_id", "in", products.ids),
-            ]
-            groups_in = self.env["account.invoice.report"]._read_group(
-                domain=domain,
-                groupby=["invoice_date:year"],
-                aggregates=["quantity:sum"],
-            )
-
-            history = {}
-            for period, quantity in groups_out:
-                year = str(period.year) if period else False
-                history[year] = {
-                    "template_id": template.id,
-                    "year": year,
-                    "qty_out": quantity,
-                }
-
-            for period, quantity in groups_in:
-                year = str(period.year) if period else False
-                if year in history:
-                    history[year]["qty_in"] = -1 * quantity
-                else:
-                    history[year] = {
-                        "template_id": template.id,
-                        "year": year,
-                        "qty_in": -1 * quantity,
-                    }
-            history_values = list(history.values())
-            invoice_history = self.env["product.invoice.history"].create(history_values)
-            template.invoice_history = invoice_history
 
     def _cron_invoice_history(self):
         self.refresh_invoice_history()

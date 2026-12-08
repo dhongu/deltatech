@@ -36,6 +36,9 @@
                             class="btn-link mb-1 px-0"
                             icon="fa-refresh"
                         />
+                        <span class="text-muted" invisible="not last_invoice_history_computed">
+                            Last computed: <field name="last_invoice_history_computed" class="oe_inline" />
+                        </span>
                     </div>
 
                 </page>

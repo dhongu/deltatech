@@ -73,15 +73,14 @@ msgid "Invoices Statistics"
 msgstr ""
 
 #. module: deltatech_invoice_report
-#: model:ir.model.fields,field_description:deltatech_invoice_report.field_product_product__last_invoice_history_computed
-#: model:ir.model.fields,field_description:deltatech_invoice_report.field_product_template__last_invoice_history_computed
-msgid "Last Computed Invoice History"
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_report.product_template_form_view
+msgid "Last computed:"
 msgstr ""
 
 #. module: deltatech_invoice_report
-#: model:ir.model.fields,field_description:deltatech_invoice_report.field_product_product__last_sale_date
-#: model:ir.model.fields,field_description:deltatech_invoice_report.field_product_template__last_sale_date
-msgid "Last Sale Date"
+#: model:ir.model.fields,field_description:deltatech_invoice_report.field_product_product__last_invoice_history_computed
+#: model:ir.model.fields,field_description:deltatech_invoice_report.field_product_template__last_invoice_history_computed
+msgid "Last Computed Invoice History"
 msgstr ""
 
 #. module: deltatech_invoice_report
