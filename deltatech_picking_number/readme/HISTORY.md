@@ -1,3 +1,8 @@
+## 19.0.1.0.3 (2026-12-08)
+
+- Backorders, returns and duplicated transfers no longer inherit the request number of the original transfer (`request_number` is not copied). They can be numbered and deleted again. The migration clears the request number inherited by existing copies (transfers whose reference differs from their request number).
+- The "Allocate number" button is shown only on transfers that can still be numbered: not yet numbered, not cancelled, and whose operation type has a request sequence.
+
 ## 19.0.1.0.2 (2026-12-04)
 
 - Romanian translation of the button, field and error message aligned with the interface.
