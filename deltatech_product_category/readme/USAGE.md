@@ -41,3 +41,8 @@ On installation, the existing categories (the standard ones included)
 stay without a company, so they are shared by all companies. Before
 unticking the setting, open the categories that belong to only one company
 and set their **Company**.
+
+In databases where the module was installed before 19.0.1.0.4, updating it
+changes nothing: the categories existing at that time kept the company of
+the user who installed the module. There, clear the **Company** of the
+categories that must be shared before unticking the setting.

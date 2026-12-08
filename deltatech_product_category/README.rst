@@ -109,6 +109,12 @@ stay without a company, so they are shared by all companies. Before
 unticking the setting, open the categories that belong to only one
 company and set their **Company**.
 
+In databases where the module was installed before 19.0.1.0.4, updating
+it changes nothing: the categories existing at that time kept the
+company of the user who installed the module. There, clear the
+**Company** of the categories that must be shared before unticking the
+setting.
+
 .. |General Settings in debug mode, Companies block: the Share product category to all companies checkbox, unticked, and the Save button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/01_setare_partajare.png
 .. |Category form Materii prime mobilier: empty Parent Category and the Company field, highlighted, set to Demo Mobilier SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/02_categorie_companie.png
 .. |Categories list with Demo Mobilier SRL active: Expenses, Goods, Services, the shared demo categories Furniture and Home Construction and Materii prime mobilier, without Mărfuri distribuție| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_category/static/description/en/03_categorii_companie_a.png

@@ -58,11 +58,15 @@ Date minime pentru demo:
 ## 5. Configurare inițială
 
 1. **Instalați modulul** `deltatech_product_category`. La instalare, categoriile existente (inclusiv cele
-   standard) rămân fără companie, deci comune tuturor companiilor.
+   standard) rămân fără companie, deci comune tuturor companiilor. **Atenție:** în bazele în care modulul era
+   instalat înainte de versiunea 19.0.1.0.4, actualizarea nu schimbă nimic: categoriile existente atunci au
+   păstrat compania utilizatorului care a instalat modulul. Acolo goliți **Compania** pe categoriile care
+   trebuie să fie comune (pasul 3).
 2. Activați **modul dezvoltator** (setarea modulului apare doar în acest mod).
 3. Înainte de a debifa setarea, deschideți fiecare categorie proprie (lista nu are coloana **Companie**) și
-   alegeți **Compania** pe cele care aparțin unei singure companii. Categoriile standard sunt readuse fără
-   companie la salvarea setărilor.
+   alegeți **Compania** pe cele care aparțin unei singure companii; în bazele cu modulul instalat înainte de
+   19.0.1.0.4, goliți-o pe cele care trebuie să fie comune. Categoriile standard sunt readuse fără companie la
+   salvarea setărilor.
 4. Verificați că utilizatorii care întrețin nomenclatorul au acces la toate companiile în care lucrează.
 
 ## 6. Flux de utilizare
@@ -104,7 +108,8 @@ categoriile comune și **Materii prime mobilier**.
   - categoria proprie (**Materii prime mobilier**) apare;
   - categoriile standard (**Goods**, **Expenses**, **Services**) apar;
   - categoriile existente la instalare (aici cele demo, **Furniture** și **Home Construction**) apar, fiind
-    fără companie (vezi secțiunea 5);
+    fără companie; într-o bază cu modulul instalat înainte de 19.0.1.0.4 ele pot avea compania celui care l-a
+    instalat și apar doar în acea companie (vezi secțiunea 5);
   - categoria celeilalte companii (**Mărfuri distribuție**) **nu** apare.
 
 ![Lista Categorii cu Demo Mobilier SRL activă în bara de sus: Expenses, Goods, Services, categoriile demo Furniture (cu Office și Outdoor) și Home Construction și Materii prime mobilier, fără Mărfuri distribuție](../static/description/03_categorii_companie_a.png)
@@ -164,6 +169,7 @@ categoriei (conturi de venit, cheltuială și stoc), pe compania documentului.
 - [ ] Cu ambele companii bifate în selector, lista arată categoriile amândurora.
 - [ ] O categorie nouă și un produs nou primesc implicit compania curentă.
 - [ ] După instalare, categoriile existente (inclusiv cele standard) sunt fără companie și se văd în toate companiile.
+- [ ] Într-o bază cu modulul instalat înainte de 19.0.1.0.4, categoriile care trebuie să fie comune au **Compania** goală înainte de debifarea setării.
 - [ ] Cu doar compania A activă în selector, câmpul **Categorie** al unui produs nu propune categoriile companiei B (setarea debifată).
 - [ ] La rebifarea setării, categoriile tuturor companiilor redevin vizibile peste tot.
 
