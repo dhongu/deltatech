@@ -89,7 +89,7 @@ class TestDCReportIssues(TransactionCase):
                             {
                                 "product_id": self.product_simple.id,
                                 "product_uom_qty": 1,
-                                "product_uom": self.product_simple.uom_id.id,
+                                "uom_id": self.product_simple.uom_id.id,
                             },
                         )
                     ],
@@ -120,3 +120,27 @@ class TestDCReportIssues(TransactionCase):
         declaration = html[html.index('id="declaration"') : html.index('id="signature"')]
         self.assertIn("DC Company B", declaration)
         self.assertNotIn(self.company_a.name, declaration)
+
+    def test_declaration_in_other_company_gets_sequence_number(self):
+        env = self._env_ab()
+        lot = env["stock.lot"].create(
+            {"name": "DC-B-SEQ", "product_id": self.product.id, "company_id": self.company_b.id}
+        )
+        dc = env["report.deltatech_dc.report_dc_lot"]._get_report_values(lot.ids)["docs"]
+        self.assertEqual(dc.company_id, self.company_b)
+        self.assertTrue(dc.name.startswith("DC/"), dc.name)
+
+    def test_invoice_report_skips_lines_without_product(self):
+        invoice = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.env["res.partner"].create({"name": "DC Partner"}).id,
+                "invoice_line_ids": [
+                    (0, 0, {"product_id": self.product_simple.id, "quantity": 1, "price_unit": 10}),
+                    (0, 0, {"name": "Transport", "quantity": 1, "price_unit": 5}),
+                ],
+            }
+        )
+        invoice.action_post()
+        dc = self.env["report.deltatech_dc.report_dc_invoice"]._get_report_values(invoice.ids)["docs"]
+        self.assertEqual(dc.product_id, self.product_simple)

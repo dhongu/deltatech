@@ -1,4 +1,4 @@
-# 20.0.1.0.15
+# 20.0.1.0.15 (2026-12-09)
 
 - Fix: printing the Declaration of Conformity from a lot or an invoice no
   longer fails for lots without a production date; the declaration date falls
@@ -7,6 +7,16 @@
   company of the source document (or of the lot), are searched only within
   that company, and the report prints that company as issuer instead of the
   current company. The NRC line is printed only when the field exists.
+- Fix: the `DC/` sequence is shared by all companies, so a declaration created
+  in a company other than the one of the install gets a number instead of
+  "New". A migration updates existing databases.
+- Fix: printing declarations from an invoice no longer fails on lines without a
+  product (free text) or on subsections; they get no declaration.
+- Fix: for a lot with an expiration date and no production date, the quality
+  plan date prints the declaration date instead of staying empty.
+- Romanian wording of the printed declarations corrected (diacritics, typos, and
+  the trade register number labelled as such instead of "CIF").
+- Consultant sheet (`readme/FISA_CONSULTANT.md`), usage page and screenshots.
 
 # 20.0.1.0.14 (2026-11-11)
 
