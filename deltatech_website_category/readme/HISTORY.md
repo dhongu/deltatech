@@ -1,3 +1,9 @@
+## 19.0.1.1.3 (2026-12-09)
+
+- An archived category keeps its display name in the backend list, and a
+  sub-category of an archived category keeps its full path. `parents_and_self`
+  dropped the inactive records, so the name came out empty (#4535).
+
 ## 19.0.1.1.2 (2026-09-29)
 
 - Own module icon, instead of the generic gears it had.
