@@ -7,3 +7,4 @@ from . import test_report
 from . import test_portal_confirm
 from . import test_company_rules
 from . import test_keep_type_values
+from . import test_screenshots
