@@ -4,7 +4,7 @@
 {
     "name": "Sale Pallet",
     "summary": "Add pallets automatically to sale orders based on product quantity",
-    "version": "19.0.1.0.13",
+    "version": "19.0.1.0.14",
     "category": "Sales",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
