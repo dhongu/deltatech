@@ -18,7 +18,8 @@ de tricouri, clientul vede și culorile hanoracelor, iar la alegerea lor obține
 Modulul `deltatech_website_sale_attribute_filter` restrânge valorile afișate în filtre la cele folosite
 de produsele găsite: în categoria deschisă, în rezultatul căutării și după filtrele deja alese (pe toate
 paginile rezultatului, nu doar pe pagina curentă). Valorile pe care nu le are niciun produs găsit nu mai
-apar. În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
+apar. Pentru un atribut din care s-a bifat deja o valoare, lista lui se calculează fără propria selecție,
+deci se pot bifa mai multe valori ale aceluiași atribut (de exemplu *Roșu* și *Albastru*). În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
 filtre desfăcute, panoul de filtre de pe mobil și poziția de derulare.
 
 ## 2. Bază legală și context
@@ -144,6 +145,8 @@ produselor.
 - [ ] După o căutare, filtrele arată doar valorile produselor găsite.
 - [ ] Când rezultatul are mai multe pagini, filtrele includ valorile produselor de pe toate paginile,
       nu doar de pe pagina curentă.
+- [ ] După bifarea unei culori, celelalte culori ale produselor din categorie rămân în filtru și se
+      poate bifa a doua; lista arată produsele cu oricare dintre culorile bifate.
 - [ ] Restrângerea funcționează pentru fiecare tip de afișare folosit (Culoare, Radio, Multi-bifă,
       Pastile, Selectează, Imagine) și în panoul de filtre de pe mobil.
 - [ ] Cu filtrele în varianta pliabilă (opțiune a editorului site-ului), o secțiune desfăcută rămâne
@@ -159,7 +162,6 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 |---|---|---|
 | Un atribut nu apare deloc în filtre | Atributul are **Filtru pentru magazinul online** = *Ascuns* sau niciun produs găsit nu îl folosește | Setați *Vizibil* pe atribut; verificați produsele |
 | O valoare existentă lipsește din filtre | Niciun produs găsit nu are valoarea pe linia lui de atribute | Adăugați valoarea pe produs (tabul **Atribute și variante**) |
-| După alegerea unei culori, celelalte culori dispar din filtru și nu se mai poate bifa a doua | Lista de valori se calculează după produsele rămase după filtrare, deci valorile produselor excluse nu mai apar | Deselectați valoarea aleasă (sau reveniți la categorie) și alegeți alta; comportament semnalat pentru corectare |
 | Filtrele nu apar deloc | Filtrele de atribute sunt dezactivate pe pagina **Magazin** | Activați-le din editorul site-ului, pe pagina **Magazin** |
 
 ## 10. Capturi de ecran
@@ -189,8 +191,8 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Arătați aceeași categorie cu și fără modul: diferența se vede cel mai bine la atributele folosite de
   mai multe familii de produse (culoare, mărime).
 - Menționați că filtrele țin cont de tot rezultatul, nu doar de pagina curentă.
-- Explicați că după alegerea unei valori lista se restrânge; pentru o a doua valoare din același
-  atribut, clientul deselectează întâi prima.
+- Explicați că după alegerea unei valori se restrâng celelalte atribute, iar atributul ales își
+  păstrează valorile, ca să se poată bifa mai multe (de exemplu două culori).
 - Recomandați verificarea pe mobil: panoul de filtre rămâne deschis între selecții.
 
 ---

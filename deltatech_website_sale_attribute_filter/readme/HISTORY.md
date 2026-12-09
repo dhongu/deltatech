@@ -1,3 +1,9 @@
+## 19.0.0.1.4 (2026-12-09)
+
+- Several values of the same attribute can be selected again (#4536). The values of an attribute
+  that has a selection are computed from the result without that attribute's own selection
+  (faceted filtering); before, ticking *Red* hid *Blue* and the other colours.
+
 ## 19.0.0.1.3 (2026-12-04)
 
 - Upgrade from 18.0: the old 18.0 views (`products_attributes`, `o_wsale_offcanvas`,

@@ -22,4 +22,6 @@ values used by the products found.
    ![Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL](static/description/en/04_cautare_valori_filtrate.png)
 
 The values are computed from all the products found (every result page), after the filters already
-selected: once a value is selected, values used only by the products it excludes are no longer listed.
+selected. For an attribute that has a selected value, its own values are computed without that
+selection, so several values of the same attribute can be combined: after ticking *Red*, *Blue* is still
+listed and ticking it shows the red and the blue products.

@@ -93,8 +93,11 @@ of the shop show only the values used by the products found.
    with only black and white, sizes L and XL|
 
 The values are computed from all the products found (every result page),
-after the filters already selected: once a value is selected, values
-used only by the products it excludes are no longer listed.
+after the filters already selected. For an attribute that has a selected
+value, its own values are computed without that selection, so several
+values of the same attribute can be combined: after ticking *Red*,
+*Blue* is still listed and ticking it shows the red and the blue
+products.
 
 .. |Attribute form of Colour: Display Type Color (1) and five values (2), Red, Blue, Black, White and Green; Green still has the Add to products button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/01_atribut_valori.png
 .. |Shop, All products: the filters (1) show four colours and the sizes S, M, L, XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/02_magazin_toate_produsele.png
@@ -103,6 +106,14 @@ used only by the products it excludes are no longer listed.
 
 Changelog
 =========
+
+19.0.0.1.4 (2026-12-09)
+-----------------------
+
+- Several values of the same attribute can be selected again (#4536).
+  The values of an attribute that has a selection are computed from the
+  result without that attribute's own selection (faceted filtering);
+  before, ticking *Red* hid *Blue* and the other colours.
 
 19.0.0.1.3 (2026-12-04)
 -----------------------
