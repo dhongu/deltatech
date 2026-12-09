@@ -93,6 +93,16 @@ Terrabit and is available for Odoo 17.0.
 Changelog
 =========
 
+20.0.1.1.18 (2026-12-09)
+------------------------
+
+- On a quotation with an order type, the values set by the type (e.g.
+  salesperson, sales team, warehouse) are kept when the customer is
+  chosen after the type. Before, the standard recomputed them from the
+  customer and the salesperson, so the order could be invoiced on the
+  journal of the type and delivered from another warehouse.
+- Port of 19.0.1.1.23 (dhongu/deltatech#4622).
+
 20.0.1.1.17 (2026-10-22)
 ------------------------
 
