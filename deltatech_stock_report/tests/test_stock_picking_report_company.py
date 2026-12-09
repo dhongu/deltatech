@@ -14,8 +14,17 @@ class TestStockPickingReportCompany(TransactionCase):
         super().setUpClass()
         cls.company_a = cls.env.company
         cls.company_b = cls.env["res.company"].create({"name": "Report Company B"})
+        cls.categ = cls.env["product.category"].create({"name": "Report Category", "company_id": False})
         cls.product = cls.env["product.product"].create(
-            {"name": "Report Product", "type": "consu", "is_storable": True, "standard_price": 10.0}
+            {
+                "name": "Report Product",
+                "type": "consu",
+                "is_storable": True,
+                "standard_price": 10.0,
+                "categ_id": cls.categ.id,
+                # shared by both companies (deltatech_product_category defaults it to the current company)
+                "company_id": False,
+            }
         )
         cls.picking_a = cls._create_done_receipt(cls.company_a)
         cls.picking_b = cls._create_done_receipt(cls.company_b)

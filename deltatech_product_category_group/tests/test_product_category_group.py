@@ -19,17 +19,19 @@ class TestStockPicking(TransactionCase):
                 for i in (1, 2)
             ]
         )
+        # shared records: modules such as deltatech_product_category default company_id to the current company
         cls.parent_category = cls.env["product.category"].create(
-            {"name": "Parent Category", "user_group_id": cls.user_group.id}
+            {"name": "Parent Category", "user_group_id": cls.user_group.id, "company_id": False}
         )
         cls.product_category = cls.env["product.category"].create(
-            {"name": "Child Category", "parent_id": cls.parent_category.id}
+            {"name": "Child Category", "parent_id": cls.parent_category.id, "company_id": False}
         )
         cls.product = cls.env["product.product"].create(
             {
                 "name": "Test Product",
                 "is_storable": True,
                 "categ_id": cls.product_category.id,
+                "company_id": False,
             }
         )
         cls.location_source = cls.env["stock.location"].create({"name": "Source Location", "usage": "internal"})
@@ -159,7 +161,6 @@ class TestStockPicking(TransactionCase):
 
     def test_ready_count_is_per_company(self):
         company2 = self.env["res.company"].create({"name": "Second Company"})
-        self.product.company_id = False
         self.user_1.write({"company_ids": [(4, company2.id)]})
         warehouse2 = self.env["stock.warehouse"].search([("company_id", "=", company2.id)], limit=1)
         picking_type2 = warehouse2.out_type_id
