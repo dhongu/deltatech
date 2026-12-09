@@ -13,6 +13,7 @@
     "license": "OPL-1",
     "data": ["views/product_view.xml", "views/invoice_view.xml", "views/sale_view.xml"],
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "full",
     "development_status": "Production/Stable",
     "maintainers": ["dhongu", "VoicuStefan2001"],
 }

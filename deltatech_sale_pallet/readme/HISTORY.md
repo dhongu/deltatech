@@ -1,3 +1,12 @@
+## 19.0.1.0.14 (2026-12-09)
+
+- Fix (#4544): the "Show pallets status" button on the invoice now filters the
+  sales analysis on the customer company (commercial entity), not on the
+  invoice partner, so pallets are shown also when the invoice goes to a
+  separate invoice address of the customer.
+- Consultant sheet (readme/FISA_CONSULTANT.md), English usage
+  (readme/USAGE.md) and screenshot test, ported from 20.0.
+
 ## 19.0.1.0.13 (2026-10-16)
 
 - Fix: pallets are now added to the quotation also when
