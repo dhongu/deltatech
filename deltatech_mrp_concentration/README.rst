@@ -16,11 +16,14 @@ MRP Concentration
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_concentration
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_mrp_concentration/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_mrp_concentration
-    :alt: 6 automated tests · 85% code coverage
+    :alt: 8 automated tests · 88% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Recomputes the quantity of the main ingredient of a recipe from the
 concentration you want in the finished product and the concentration of
@@ -77,6 +80,15 @@ Limitations
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-03)
+-----------------------
+
+- Fix: the quantities computed from the concentrations are now converted
+  from the finished product UoM to the UoM of each component, secondary
+  component and by-product line (e.g. 40 kg of primary ingredient on a
+  line in grams is written as 40000 g). Lines whose UoM is in a
+  different category keep the unconverted quantity (#3584).
 
 20.0.1.0.5 (2026-11-03)
 -----------------------

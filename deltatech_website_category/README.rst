@@ -19,9 +19,9 @@ eCommerce Product Category
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_category/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_category/tests
-    :alt: 13 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_category
+    :alt: 13 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -60,10 +60,10 @@ Features:
 Usage
 =====
 
-1. Go to *Website > eCommerce > Products > eCommerce Categories*, check
-   the category you no longer need, open the **Actions** menu and choose
-   **Archive**. The category leaves the shop menu; its products stay in
-   their other categories.
+1. Go to *Website > eCommerce > Products > Categories* (the *eCommerce
+   Categories* list), check the category you no longer need, open the
+   **Actions** menu and choose **Archive**. The category leaves the shop
+   menu; its products stay in their other categories.
 
    |eCommerce Categories list: the Black Friday deals row is checked (1)
    and the Actions menu shows Archive (2)|
@@ -81,8 +81,9 @@ Usage
    **Unarchive**: it is back in the list and in the shop. Archived
    categories keep their full name (with the parent path) in the list.
 
-   |Filtered list with one archived category checked (1), its name
-   column empty, and the Actions menu showing Unarchive (2)|
+   |Filtered list with one archived category, Summer 2025 collection,
+   checked (1) and shown by name in the Display Name column; the Actions
+   menu shows Unarchive (2)|
 
 4. In the shop, the category list shows only active categories: *Black
    Friday deals* is gone, *Summer 2025 collection* is back. With the
@@ -96,14 +97,15 @@ Usage
 
 5. Click to the right of a category name to expand its branch: the
    subcategories are loaded from the server at that moment, with links
-   that keep the current sort order and filters.
+   that keep the current sort order and reset the filters, like the
+   standard category links.
 
    |Categories list with the Footwear branch expanded: the expand area
    (1) and the subcategories loaded on demand (2), Sneakers and Sandals|
 
 .. |eCommerce Categories list: the Black Friday deals row is checked (1) and the Actions menu shows Archive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/01_categorii_arhivare.png
 .. |Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/02_filtru_categorii_arhivate.png
-.. |Filtered list with one archived category checked (1), its name column empty, and the Actions menu showing Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
+.. |Filtered list with one archived category, Summer 2025 collection, checked (1) and shown by name in the Display Name column; the Actions menu shows Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
 .. |Shop page: the Categories list (1) with All Products, Clothing, Footwear and Summer 2025 collection, without Black Friday deals; branches collapsed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/04_magazin_arbore_categorii.png
 .. |Categories list with the Footwear branch expanded: the expand area (1) and the subcategories loaded on demand (2), Sneakers and Sandals| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_category/static/description/en/05_magazin_ramura_deschisa.png
 

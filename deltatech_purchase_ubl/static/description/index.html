@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 133 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 137 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:93%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:94%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">93% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">94% code coverage</div>
     </div>
   </div>
 </div>
@@ -59,6 +59,26 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>An electronic bill (e.g. received from the Romanian SPV) is no longer linked to a purchase
+  order that has nothing to invoice yet. Odoo replaced the bill lines with the order lines at
+  the quantity still to invoice: on an order billed on received quantities, before the receipt
+  (or dropship transfer) is validated, that is zero, so the bill stayed as an empty draft and
+  the order read as invoiced. The bill now keeps the lines of the document.</li>
+<li>When the bill does take the order lines, it keeps the supplier's invoice number in the
+  reference instead of the order's vendor reference (often empty).</li>
+<li>Consultant sheet: step 8 (electronic bill received from the SPV), checks and symptom for
+  the empty SPV bill.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-03)</span></h2>
+<ul>
+<li>The automatic import from an attached XML now runs in a savepoint: when the import fails
+  (for example the receipt is refused by Valuation Guard), the order lines and vendor prices
+  changed so far are rolled back instead of staying half applied. The error is logged, noted
+  in the chatter and a review activity is scheduled; attaching the XML is not blocked.
+  Refs #3863.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-20)</span></h2>
 <ul>
 <li>A price declared per 100 or 1,000 units (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">BaseQuantity</code>) is no longer taken as the price of
@@ -149,25 +169,6 @@
   without spaces and without the RO prefix (other countries keep theirs), which
   also removes the false "Supplier VAT ... differs" warning. For a supplier not
   registered for VAT, the CUI is read from PartyLegalEntity/CompanyID.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.4.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-12)</span></h2>
-<ul>
-<li>Fixed: a supplier credit note (a CreditNote document, or an Invoice with type
-  code 381) was imported as an invoice. A CreditNote created a vendor bill from
-  the order instead of a refund; an Invoice 381 wrote negative quantities on the
-  order lines and overwrote the vendor prices. Credit notes are now recognised
-  and not imported: the order is left as it is, the log shows a warning and the
-  automatic import schedules the "SPV import needs review" activity. Record the
-  vendor refund manually.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.4.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-12)</span></h2>
-<ul>
-<li>Fixed: a supplier invoice imported on a purchase order with nothing left to
-  invoice (already fully invoiced, or billed on received quantities with nothing
-  received yet) created a vendor bill with every line at zero quantity. The bill
-  is now skipped with a message in the log, and the automatic import schedules
-  the "SPV import needs review" activity on the order, since it may be a
-  duplicate invoice or an extra charge.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

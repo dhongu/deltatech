@@ -16,9 +16,9 @@ eCommerce Category Icons
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_category_icon
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-26%20automated%20tests%20%C2%B7%2099%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_category_icon
-    :alt: 6 automated tests · 100% code coverage
+    :alt: 26 automated tests · 99% code coverage
 
 |badge1| |badge2| |badge_tests|
 
@@ -121,6 +121,8 @@ Changelog
   so the automatic category menu follows; the sample icons of the empty
   block use Odoo icons instead of Font Awesome; the block moves to the
   eCommerce group of the editor (Odoo 20 has no Catalog group).
+- Category Icon Grid route: category ids that are not integers and a
+  limit that is not a number are ignored instead of raising an error.
 
 19.0.1.4.0 (2026-10-22)
 -----------------------

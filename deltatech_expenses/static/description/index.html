@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 73 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 82 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:91%;background-color:#57B952;"></div>
       </div>
@@ -190,6 +190,9 @@ company currency balance is posted as exchange difference: Dr 665 = Cr 542 (loss
 Cr 765 (gain).</p>
 <p>Example: an advance of 1,000 RON and receipts of 800 RON leave 200 RON to be returned by the
 employee; after validation, the employee's 542 balance is zero.</p>
+<p><strong>Per diem.</strong> A line of type <em>Per Diem</em> is the per diem of a trip, without a receipt and without VAT. On
+validation it is booked as Dr 625 = Cr 542 with the employee as partner, in the same entry as the per diem
+of the header; several lines can cover several trips. The account (625 by default) comes from the report.</p>
 
 <div class="row text-center mt-4 mb-1 g-3">
   <div class="col-md-6">
@@ -273,6 +276,9 @@ cheltuielile pl&#259;tite de angaja&#539;i &#537;i nu are avans de trezorerie. C
 (Dr 401 = Cr 542). Butonul <strong>Bills Paid</strong> de pe linie arat&#259; facturile furnizorului pl&#259;tite, cu suma
 alocat&#259; fiec&#259;reia (se accept&#259; plata par&#539;ial&#259;); f&#259;r&#259; facturi alese, plata stinge &#238;nt&#226;i facturile
 deschise cele mai vechi. Partea nealocat&#259; e un avans la furnizor, reclasificat Dr 4092 = Cr 401.</p>
+<p><strong>Diurn&#259;.</strong> O linie de tip <em>Per Diem</em> este diurna unei deplas&#259;ri, f&#259;r&#259; chitan&#539;&#259; &#537;i f&#259;r&#259; TVA. La validare se
+contabilizeaz&#259; Dr 625 = Cr 542 cu angajatul ca partener, &#238;n aceea&#537;i not&#259; cu diurna din antet; mai multe
+linii pot acoperi mai multe deplas&#259;ri. Contul (implicit 625) se ia din decont.</p>
 <p>Exemplu: un avans de 1.000 RON &#537;i bonuri de 800 RON las&#259; 200 RON de restituit de c&#259;tre angajat;
 dup&#259; validare, soldul contului 542 al angajatului este zero.</p>
 <p><strong>Mod de decontare.</strong> <em>Numerar</em> pl&#259;te&#537;te avansul din cas&#259;. <em>Virament (card personal)</em> &#238;l pl&#259;te&#537;te

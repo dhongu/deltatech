@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 35 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 38 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:87%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Standard putaway rules send a product to a fixed shelf, whether the shelf still has
 room or not, and deliveries can reserve goods that were received but not yet put
 away. This module gives shelves a capacity, keeps the putaway within it and adds
@@ -64,9 +73,9 @@ views of this module; they are meant for reports or for a warehouse map.</p>
 <p><strong>Capacity-aware putaway</strong>: a shelf that is full, or would be full with the quantity
 already planned for it, is not proposed by the putaway. When a reserved line exceeds
 the free room of its shelf, the line is split: the shelf gets what fits and the rest
-goes to another shelf chosen by the putaway. Quantities in another unit (for example a
-dozen) are converted to the product unit. At validation, a transfer that would
-overfill a shelf is blocked with an explicit error. The standard storage category
+goes to another shelf chosen by the putaway; for the split, quantities in another unit
+(for example a dozen) are converted to the product unit. At validation, a transfer
+that would overfill a shelf is blocked with an explicit error. The standard storage category
 checks (weight, product and package capacities, mixing of products) still apply.</p>
 <p><strong>Search in sublocations</strong>: with the system parameter
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_putaway_strategy.search_sublocation</code> set to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">True</code>, when the location
@@ -82,7 +91,7 @@ or no such shelf has room, the putaway rule applies as usual. The source shelf o
 internal transfer is never proposed as its destination. Off by default.</p>
 <p>System parameters are set in <strong>Settings &gt; Technical &gt; System Parameters</strong> (developer
 mode).</p>
-<p><strong>Operation type options</strong> (<strong>Inventory &gt; Configuration &gt; Operation Types</strong>):</p>
+<p><strong>Operation type options</strong> (<strong>Inventory &gt; Configuration &gt; Operations Types</strong>):</p>
 <ul>
 <li><strong>Avoid Putaway Rules</strong>: the transfers of this operation type keep their destination
   location; no putaway rule is applied.</li>
@@ -97,8 +106,160 @@ mode).</p>
   parent locations it is always zero, not the sum of the children.</li>
 </ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>Enable <strong>Storage Locations</strong> in <strong>Inventory &gt; Configuration &gt; Settings</strong> (block
+<strong>Warehouse</strong>); for receipts in packs, enable also <strong>Units of Measure &amp; Packagings</strong>
+(block <strong>Products</strong>). The shelves are internal locations under the warehouse stock
+(e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">WH/Stock/Raft A1</code>) and the putaway rules (<strong>Inventory &gt; Configuration &gt;
+Putaway Rules</strong>) send each product to its shelf.</p>
+<ol>
+<li><strong>Set the shelf capacity.</strong> In <strong>Inventory &gt; Configuration &gt; Locations</strong>, open the
+   shelf and fill in <strong>Max products (leaf)</strong> in the <strong>Capacity</strong> group: the maximum
+   quantity the shelf can hold, all products together, in the product unit of measure.
+   Zero means no limit.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Location form of Raft A1 with the Capacity group and Max products (leaf) set to 10" src="en/01_capacitate_raft.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Location form of Raft A1 with the Capacity group and Max products (leaf) set to 10</span>
+  </div>
+</div>
+<ol start="2">
+<li><strong>Optionally, search for a free shelf in the sublocations.</strong> In <strong>Settings &gt;
+   Technical &gt; System Parameters</strong> (developer mode), create the key
+   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_putaway_strategy.search_sublocation</code> with the value <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">True</code>. When the
+   location given by the putaway rule has sublocations, or the rule finds no shelf with
+   room and the line stays on the receipt location (e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">WH/Stock</code>), the putaway first
+   proposes a shelf under it that already holds the product and has room, then the
+   first shelf, in alphabetical order, that has room. With
+   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_putaway_strategy.prefer_existing_stock_location</code> set to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">True</code>, the
+   putaway proposes the shelf already holding free stock of the product, even outside
+   the location given by the rule.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="System parameter form with the key deltatech_putaway_strategy.search_sublocation and the value True" src="en/02_parametru_cautare_sublocatii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">System parameter form with the key deltatech_putaway_strategy.search_sublocation and the value True</span>
+  </div>
+</div>
+<ol start="3">
+<li><strong>Set the operation type options.</strong> In <strong>Inventory &gt; Configuration &gt; Operations
+   Types</strong>, tab <strong>General</strong>: <strong>Avoid Putaway Rules</strong> keeps the destination chosen by the
+   operator, with no putaway rule applied (typically on internal transfers).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Internal Transfers operation type with Avoid Putaway Rules checked" src="en/03_tip_operatie_fara_reguli_asezare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Internal Transfers operation type with Avoid Putaway Rules checked</span>
+  </div>
+</div>
+<p>On delivery types only, <strong>Avoid Root Location on Reservation</strong> stops the delivery
+   from reserving stock placed directly in its source location (e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">WH/Stock</code>);
+   the shelves under it stay eligible.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery Orders operation type with Avoid Root Location on Reservation checked" src="en/04_tip_operatie_livrare_fara_radacina.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery Orders operation type with Avoid Root Location on Reservation checked</span>
+  </div>
+</div>
+<ol start="4">
+<li><strong>Confirm the receipt.</strong> In <strong>Inventory &gt; Operations &gt; Transfers &gt; Receipts</strong>, open
+   the receipt and click <strong>Mark as To Do</strong>. The receipt becomes <strong>Ready</strong> and the putaway
+   picks the shelf for each line; click <strong>Details</strong> on the product line.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt WH/IN/00101 in the Ready state, 2 Pack of 6 of the hydraulic oil, with the Details button highlighted" src="en/05_receptie_baxuri_pregatita.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt WH/IN/00101 in the Ready state, 2 Pack of 6 of the hydraulic oil, with the Details button highlighted</span>
+  </div>
+</div>
+<ol start="5">
+<li><strong>Check the split on the shelves.</strong> In <strong>Detailed Operations</strong>, the <strong>Store To</strong>
+   column shows that no shelf gets more than its free room. Here the rule sends the oil
+   to Raft A1, which holds 4 cans out of 10: there is room for one pack of 6 only, so
+   the line is split into one pack on Raft A1 and one pack on Raft A2. A shelf that is
+   full, or would be full with the quantity already planned for it, is not proposed at
+   all.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Detailed Operations of the receipt: one Pack of 6 stored to WH/Stock/Raft A1 and one to WH/Stock/Raft A2" src="en/06_receptie_impartita_pe_rafturi.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Detailed Operations of the receipt: one Pack of 6 stored to WH/Stock/Raft A1 and one to WH/Stock/Raft A2</span>
+  </div>
+</div>
+<ol start="6">
+<li><strong>Validation blocks an overfilled shelf.</strong> If the operator sends a line to a shelf
+   without room and clicks <strong>Validate</strong>, the transfer is blocked with an explicit error
+   (here 4 cans on the shelf plus 8 received = 12, over the capacity of 10). Split the
+   quantity in <strong>Details</strong> on several shelves, then validate again.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invalid Operation dialog: Location WH/Stock/Raft A1 is over capacity (12.0 &gt; 10)" src="en/07_eroare_depasire_capacitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invalid Operation dialog: Location WH/Stock/Raft A1 is over capacity (12.0 &gt; 10)</span>
+  </div>
+</div>
+<ol start="7">
+<li><strong>Deliveries reserve from the shelves.</strong> In <strong>Inventory &gt; Operations &gt; Transfers &gt;
+   Deliveries</strong>, open the delivery and click <strong>Details</strong>: with <strong>Avoid Root Location on
+   Reservation</strong>, the <strong>Pick From</strong> column shows only shelves (here Raft A3), even if
+   received goods not yet put away sit in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">WH/Stock</code>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Detailed Operations of delivery WH/OUT/00101: 6 units picked from WH/Stock/Raft A3" src="en/08_livrare_rezervata_de_pe_raft.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Detailed Operations of delivery WH/OUT/00101: 6 units picked from WH/Stock/Raft A3</span>
+  </div>
+</div>
+<p><strong>Capacity and occupancy figures.</strong> Each location also computes <strong>Max products</strong>,
+<strong>Current quantity</strong>, <strong>Planned quantity</strong> and <strong>Occupancy</strong> (current / max). They are
+not shown in the views of this module; they are meant for reports or a warehouse map.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-07)</span></h2>
+<ul>
+<li>Port of 19.0.1.1.6: consultant sheet with screenshots and a demo GIF; usage in English
+  for Odoo Apps. The description names the menu <em>Operations Types</em> and says that the unit
+  conversion is made for the split of a line. No code changes.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-07)</span></h2>
+<ul>
+<li>Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code changes.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-06)</span></h2>
 <ul>
 <li>Port of 19.0.1.1.3: a shelf filled exactly to its capacity no longer keeps a reserved

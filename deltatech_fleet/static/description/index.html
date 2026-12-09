@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 7 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 49 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:76%;background-color:#57B952;"></div>
       </div>
@@ -43,11 +43,6 @@
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
        data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
        style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
-  </li>
-  <li class="nav-item mx-1 mb-2">
-    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
-       data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
-       style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
   </li>
 </ul>
 <div class="tab-content">
@@ -214,84 +209,6 @@ cards, and create the locations and the routes between them (<strong>Fleet &#859
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Distance Report list for October 2026: B-101-TRB: Dacia/Logan with Cost 288 (1), Distance 240 (2) and Price 1.20 (3)</span>
   </div>
 </div>
-</div>
-<div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
-<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
-<ul>
-<li>Map sheet printout: the end column shows "End date", "Odometer end" and
-  "Reservoir level end" (it repeated the start labels next to the end
-  values), "Date" instead of "Data", and the two header columns sit side by
-  side again (Bootstrap 5 classes instead of the Bootstrap 3 ones).</li>
-<li>Forward-port of the 19.0 fixes (19.0.1.0.3, 19.0.1.0.5, 19.0.1.0.6):<ul>
-<li>the normal consumption of a route log follows its distance and vehicle;</li>
-<li>opening a map sheet no longer creates odometer readings;</li>
-<li>the reservoir level includes fuel and route logs not yet saved;</li>
-<li>changing the vehicle of a map sheet moves its lines and odometer
-readings to the new vehicle;</li>
-<li>moving the start of a map sheet moves its draft routes by that change
-only;</li>
-<li>a route log without a begin date no longer crashes on the week day;
-default dates work for users without a time zone;</li>
-<li>the cost per km report sees the changes made in the same transaction;</li>
-<li>the map sheet totals are recomputed when an existing route or fuel log
-is edited (#3680);</li>
-<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">fleet.reservoir.level</code> checks read access to the vehicle (#3681).
-  The distinct cost report ids (#3682) are already given by the standard
-  Odoo 20 query.</li>
-</ul>
-</li>
-<li>Tests for map sheets, fuel logs, vehicles, odometer readings and the
-  distance report; the tests of #3680-#3682 are now run.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
-<ul>
-<li>Complete Romanian translation: map sheets, fuel logs, fuel cards,
-  routes, locations, vehicle fields and the map sheet report.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
-<ul>
-<li>Listed on Odoo Apps as <em>Fleet Map Sheets &amp; Fuel</em> (was <em>Fleet Routes and Map Sheets</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_fleet</code> does not change.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-09)</span></h2>
-<ul>
-<li>New module icon (yellow car, flat Terrabit style).</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-08)</span></h2>
-<ul>
-<li>Migration to 20.0: access rights in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">security/ir.access.csv</code>, icons
-  without Font Awesome, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">zoneinfo</code> instead of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">pytz</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">date_from</code> instead
-  of the removed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">date</code> of the vehicle services (fuel log order and
-  odometer, map sheet report).</li>
-<li>The cost analysis uses the standard query: Odoo 20 groups the service
-  and contract costs by service type (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">service_type</code>), which replaces the
-  module's own SQL view and its <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">cost_type_id</code> column.</li>
-<li>The company fields of the vehicle (ownership, contract, utilized by)
-  offer only companies, not their contacts (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">is_company</code> is computed from
-  the VAT in 20.0).</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-08)</span></h2>
-<ul>
-<li>Migration to 19.0: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">models.Constraint</code> instead of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_sql_constraints</code>,
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">SQL()</code> builder for the raw queries and the cost report view,
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_read_group</code> in the cost per kilometre report, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">self.env._()</code>
-  translations, company check on map sheets.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">18.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-08)</span></h2>
-<ul>
-<li>Migration to 18.0: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">list</code> views, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;chatter/&gt;</code>, kanban <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">card</code> template,
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">aggregator</code> instead of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">group_operator</code>.</li>
-<li>The vehicle category (M1, N1, O1...) is now <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">vehicle_category_id</code>. The
-  module used to replace the standard <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">category_id</code> of the vehicle (model
-  category) with a different comodel, which broke the install on databases
-  with vehicles. A migration script moves the existing values and restores
-  the standard category from the vehicle model.</li>
-<li>The map sheet sequence gets its <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">fleet.map.sheet</code> code, so map sheets are
-  numbered again instead of named "/"; a duplicated map sheet no longer fails.</li>
-<li>The cost report view includes the standard <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">vehicle_type</code> column.</li>
-<li>Access rights without a group are now given to the Fleet user group.</li>
-<li>Description rewritten.</li>
-</ul>
 </div>
 </div>
 

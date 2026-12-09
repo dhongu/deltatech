@@ -48,13 +48,13 @@ is refused.
 Changelog
 =========
 
-20.0.1.1.1
-----------
+20.0.1.1.1 (2026-09-29)
+-----------------------
 
 - Own module icon, instead of the generic gears it had.
 
-20.0.1.1.0
-----------
+20.0.1.1.0 (2026-09-28)
+-----------------------
 
 - Migration to 20.0. The GLN became a standard partner identifier
   (``additional_identifiers["EAN_GLN"]``, module ``base``), so ``gln``
@@ -68,8 +68,8 @@ Changelog
   values and conflicting values are reported in the log and left in the
   old column.
 
-19.0.1.1.0
-----------
+19.0.1.1.0 (2026-09-11)
+-----------------------
 
 - Hand the ``gln`` values over to the standard field
   ``global_location_number`` (module ``account_add_gln``, auto-installed

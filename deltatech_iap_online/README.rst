@@ -226,6 +226,18 @@ them.
 Changelog
 =========
 
+20.0.1.3.0 (2026-12-03)
+-----------------------
+
+Port of 19.0.1.3.0 (deltatech#4495):
+
+- The services of a shared wallet show the same balance: when the answer
+  of the Terrabit server lists the services of the wallet
+  (``wallet_services``), its balance is written on every activated
+  service of that list on the same server, not only on the service that
+  asked. A SAGA export or a Refresh Credits on any service updates them
+  all. With an older server nothing changes.
+
 20.0.1.2.2 (2026-11-19)
 -----------------------
 

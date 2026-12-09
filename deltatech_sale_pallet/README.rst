@@ -19,9 +19,9 @@ Sale Pallet
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_pallet/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_pallet
-    :alt: 9 automated tests · 86% code coverage
+    :alt: 9 automated tests · 85% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -111,8 +111,8 @@ Min** are sold as usual.
 Changelog
 =========
 
-20.0.1.0.14
-===========
+20.0.1.0.14 (2026-10-16)
+------------------------
 
 - Forward-port from 19.0 (#3556): pallets are now added to the quotation
   also when ``deltatech_sale_add_extra_line`` is installed; removing the
@@ -122,34 +122,31 @@ Changelog
   refreshed when the product price, the pallet product, its price or the
   minimum quantity per pallet changes.
 
-20.0.1.0.13
-===========
+20.0.1.0.13 (2026-10-09)
+------------------------
 
 - Apps Store banner (banner.json).
 
-20.0.1.0.12
-===========
+20.0.1.0.12 (2026-10-01)
+------------------------
 
 - Fix: the ``order_line`` onchange is now
   ``_onchange_order_line_pallet``. It was named ``onchange_order_line``,
   like the one of ``deltatech_sale_add_extra_line``, so with both
   modules installed one of them silently replaced the other.
 
-20.0.1.0.11
-===========
+20.0.1.0.11 (2026-10-01)
+------------------------
 
 - Fix: pallet count was wrong near multiples of the minimum quantity per
   pallet (e.g. 199.5 units at 100 per pallet rounded down to 2, 100.5
   units rounded up to 1). Rounding down/up now uses floor/ceiling with a
   tolerance based on the ``Product Unit`` precision.
 
-20.0.1.0.10
-===========
+20.0.1.0.10 (2026-09-29)
+------------------------
 
 - Own module icon, instead of the generic gears it had.
-
-Changelog
-=========
 
 19.0.1.0.9 (2026-08-15)
 -----------------------
