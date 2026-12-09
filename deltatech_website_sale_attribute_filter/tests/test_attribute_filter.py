@@ -185,3 +185,20 @@ class TestAttributeFilter(TransactionCase):
         self.assertIn(self.val_red.id, active_ids)
         self.assertIn(self.val_blue.id, active_ids)
         self.assertIn(self.val_large.id, active_ids)
+
+    def test_attribute_filter_empty_result_with_selection(self):
+        """Roșu + Large nu găsește niciun produs: filtrul fațetat rulează și pe rezultat gol, deci
+        valorile bifate rămân (se pot debifa), iar o valoare nefolosită (Verde) nu apare."""
+        val_green = self.env["product.attribute.value"].create({"name": "Green", "attribute_id": self.attr_color.id})
+        all_products = self.product_red_small | self._create_blue_large()
+        active_ids = self._run_shop_with_selection(
+            {self.attr_color.id: [self.val_red.id], self.attr_size.id: [self.val_large.id]}, all_products
+        )
+
+        self.assertTrue(active_ids)
+        self.assertIn(self.val_red.id, active_ids)
+        self.assertIn(self.val_large.id, active_ids)
+        # Culoare, calculată cu Mărime = Large: Albastru; Mărime, calculată cu Culoare = Roșu: Small
+        self.assertIn(self.val_blue.id, active_ids)
+        self.assertIn(self.val_small.id, active_ids)
+        self.assertNotIn(val_green.id, active_ids)

@@ -5,6 +5,8 @@
   (faceted filtering); before, ticking *Red* hid *Blue* and the other colours.
 - A ticked value always stays in the filter, so it can be unticked even when a selection on another
   attribute leaves no product with it.
+- The faceted values are computed also when the selection finds no product, so the filter of a
+  ticked attribute lists only the relevant values instead of all of them.
 
 ## 19.0.0.1.3 (2026-12-04)
 

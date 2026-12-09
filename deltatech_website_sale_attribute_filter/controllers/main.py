@@ -21,9 +21,11 @@ class WebsiteSaleAttributeFilter(WebsiteSale):
         response.qcontext.setdefault("active_attribute_value_ids", set())
 
         search_product = response.qcontext.get("search_product")
-        if search_product:
-            active_value_ids = self._get_active_attribute_value_ids(search_product)
-            attrib_values = response.qcontext.get("attrib_values") or {}
+        attrib_values = response.qcontext.get("attrib_values") or {}
+        # Și pe rezultat gol, dacă sunt filtre bifate: altfel atributele bifate (singurele pe care
+        # core le mai afișează) ar arăta toate valorile, nu doar pe cele relevante.
+        if search_product or attrib_values:
+            active_value_ids = self._get_active_attribute_value_ids(search_product) if search_product else set()
             if attrib_values:
                 active_value_ids = self._get_faceted_attribute_value_ids(active_value_ids, attrib_values)
             response.qcontext.update(active_attribute_value_ids=active_value_ids)
