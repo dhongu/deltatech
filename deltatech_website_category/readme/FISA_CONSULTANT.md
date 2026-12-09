@@ -105,7 +105,7 @@ Câmpul adăugat de modul, pe categoria eCommerce:
 2. Bifați rândul, deschideți **Acțiuni** și alegeți **Dezarhivează**.
 3. Categoria reapare în listă și în magazin, cu produsele ei.
 
-![Lista filtrată: un singur rând, categoria arhivată, bifat (1) și cu numele gol în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
+![Lista filtrată: un singur rând, categoria arhivată, bifat (1), cu numele Colecția vară 2025 în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
 
 ### Pasul 4 — Verificați meniul de categorii din magazin
 
