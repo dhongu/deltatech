@@ -14,13 +14,16 @@ eCommerce Wishlist
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_wishlist
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_wishlist
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_wishlist/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_sale_wishlist/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_wishlist/tests
+    :alt: 5 automated tests
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 eCommerce Wishlist Extension
 ============================
@@ -116,14 +119,20 @@ Usage
    SRL highlighted and the line Lampă de birou LED with Quantity 1.00
    highlighted and the 21% VAT tax, total 108.17 lei|
 
-.. |The Wishlists list under the eCommerce menu: columns Owner, Product, Quantity On Hand and Price; Lampă de birou LED is wished by three customers with 0.00 on hand, Scaun de birou ergonomic has 12.00 and Birou reglabil electric 2.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_wishlist/static/description/en/01_lista_favorite.png
-.. |The form of the wishlist line Ana Popescu - Lampă de birou LED: Owner Ana Popescu, Product Lampă de birou LED, Quantity On Hand 0.00 highlighted and Price 149.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_wishlist/static/description/en/02_formular_favorit.png
-.. |The Wishlists list with two lines selected, Lampă de birou LED for Ana Popescu and Birou reglabil electric for Mihai Ionescu, and the Replenish button highlighted next to 2 selected| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_wishlist/static/description/en/03_reaprovizionare_selectie.png
-.. |The Requests for Quotation list in Purchase: two new requests to Furnizor Mobilier SRL, in the RFQ status, with the order deadline Today and the totals 1,372.14 lei and 108.17 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_wishlist/static/description/en/04_cereri_oferta.png
-.. |A request for quotation in the RFQ status: vendor Furnizor Mobilier SRL highlighted and the line Lampă de birou LED with Quantity 1.00 highlighted and the 21% VAT tax, total 108.17 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_wishlist/static/description/en/05_cerere_oferta.png
+.. |The Wishlists list under the eCommerce menu: columns Owner, Product, Quantity On Hand and Price; Lampă de birou LED is wished by three customers with 0.00 on hand, Scaun de birou ergonomic has 12.00 and Birou reglabil electric 2.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_wishlist/static/description/en/01_lista_favorite.png
+.. |The form of the wishlist line Ana Popescu - Lampă de birou LED: Owner Ana Popescu, Product Lampă de birou LED, Quantity On Hand 0.00 highlighted and Price 149.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_wishlist/static/description/en/02_formular_favorit.png
+.. |The Wishlists list with two lines selected, Lampă de birou LED for Ana Popescu and Birou reglabil electric for Mihai Ionescu, and the Replenish button highlighted next to 2 selected| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_wishlist/static/description/en/03_reaprovizionare_selectie.png
+.. |The Requests for Quotation list in Purchase: two new requests to Furnizor Mobilier SRL, in the RFQ status, with the order deadline Today and the totals 1,372.14 lei and 108.17 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_wishlist/static/description/en/04_cereri_oferta.png
+.. |A request for quotation in the RFQ status: vendor Furnizor Mobilier SRL highlighted and the line Lampă de birou LED with Quantity 1.00 highlighted and the 21% VAT tax, total 108.17 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_sale_wishlist/static/description/en/05_cerere_oferta.png
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20: ``website_sale_wishlist`` is merged into
+  ``website_sale``, which the module now depends on.
 
 19.0.1.0.3 (2026-11-26)
 -----------------------
@@ -174,6 +183,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_wishlist>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_sale_wishlist>`_ project on GitHub.
 
 You are welcome to contribute.

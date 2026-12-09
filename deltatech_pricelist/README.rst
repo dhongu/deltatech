@@ -22,9 +22,9 @@ Pricelist Currency Extension
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_pricelist/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_pricelist
-    :alt: 2 automated tests · 90% code coverage
+    :alt: 6 automated tests · 93% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -56,9 +56,12 @@ Limitations
 
 - The setting applies to the whole company: all products use the same
   price list currency; it cannot be chosen per product.
-- On installation every company gets EUR as **Price List Currency**. In
-  a company whose currency is not EUR, the existing sales prices are
-  then read as EUR amounts until the field is changed.
+- On installation, and when a company is created, the **Price List
+  Currency** is the currency of the company, so existing sales prices
+  keep being read in that currency. Choose another currency (for example
+  EUR) only deliberately: the existing prices are then read in the new
+  currency, without conversion. If the field is empty, the product
+  currency is the company currency.
 
 **Table of contents**
 
@@ -114,6 +117,17 @@ in the same way.
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-03)
+-----------------------
+
+- Fix: the price list currency of a company now defaults to the company
+  currency instead of EUR; on installation each existing company gets
+  its own currency, so products no longer switch to EUR. The product
+  currency falls back to the company currency when no price list
+  currency is set (#3910).
+- Description, consultant sheet and tests updated for the new default
+  (including the ``post_init_hook``).
 
 20.0.1.0.3 (2026-11-04)
 -----------------------

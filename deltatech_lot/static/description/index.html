@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 7 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 10 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:83%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:92%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">83% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">92% code coverage</div>
     </div>
   </div>
 </div>
@@ -135,8 +135,9 @@
   </div>
 </div>
 <ol start="6">
-<li>The lot form shows the same <strong>Location</strong>. Changing it moves the stock of the lot when it is all in
-   one location.</li>
+<li>Stock managers see the standard <strong>Location</strong> field in the <strong>Inventory</strong> group of the lot form
+   (the module adds no field of its own). Changing it moves the stock of the lot when it is all in
+   one location; operators cannot do it from the lot form.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -163,11 +164,22 @@
   </div>
 </div>
 <p>Lot numbers are generated only on receipts and dropships, only for products tracked by lots (not by
-serial numbers), and always from the general <strong>Serial Numbers</strong> sequence, not from the custom prefix
-set on the product.</p>
+serial numbers), from the lot sequence of the product when it has a custom prefix, otherwise from the general
+<strong>Serial Numbers</strong> sequence. A line that already has a lot, or an operation type that does not
+<strong>Create New</strong>, never consumes a number.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-03)</span></h2>
+<ul>
+<li>Fix: the lot name generated at validation uses the lot sequence of the product (custom
+  prefix) instead of the generic sequence.</li>
+<li>Fix: no lot number is consumed for a line that already has a lot, or on operation types that
+  do not create lots (no more gaps in the numbering).</li>
+<li>Fix: the location field is no longer added a second time to the lot form; the standard
+  field, visible to stock managers only, is used, so operators cannot relocate stock from the lot form.</li>
+<li>Removed dead code (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_default_lot_name</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">onchange_location_id</code>).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-04)</span></h2>
 <ul>
 <li>Migration to Odoo 20.0: an untracked product has <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tracking</code> False (no more <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">'none'</code>); the

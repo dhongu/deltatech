@@ -14,14 +14,14 @@ Business Process Mining
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_mining
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_business_process_mining
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_business_process_mining/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_business_process_mining/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-27%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_mining/tests
-    :alt: 27 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-27%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_business_process_mining
+    :alt: 27 automated tests · 85% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -240,26 +240,33 @@ configuration section)
 
     |Cases opened from a deviation of the Conformance tab|
 
-.. |Process Mining tab: Case Model Sales Order, Case Domain and End Activities Order Cancelled and Invoice Paid highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/01_proces_configurare.png
-.. |Reference flow with optional steps and the parallel group fulfil, attributes and SLAs| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/02_flux_referinta.png
-.. |Transaction Order Confirmed with its event rule: Sales Order, tracked field changed, Status, new value sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/03_tranzactie_reguli.png
-.. |Event rules with their link to case and the number of test events| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/04_test_reguli.png
-.. |Process after the extraction: smart buttons Cases, Variants and Events, extraction log and Hourly Incremental Update| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/05_extragere.png
-.. |Cases list with start, last event, days, last activity, responsible, Conformant, SLA Breached and status| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/06_cazuri.png
-.. |Closed conformant case: events from Quotation Created to Invoice Paid with their source documents| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/07_caz_evenimente.png
-.. |Case of an order cancelled and confirmed again: rework loop on Order Confirmed and Delivery Created| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/08_caz_abateri.png
-.. |Process Explorer: filters, KPIs and the process map by frequency, from Start to End| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/09_explorer_harta.png
-.. |Variants tab: distinct paths with cases, share, median and average| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/10_explorer_variante.png
-.. |Process map filtered on the most frequent variant| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/11_explorer_varianta_filtru.png
-.. |Bottlenecks tab: transitions by total waiting time, with median, P90 and top driver| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/12_explorer_blocaje.png
-.. |Conformance tab: deviation types with cases and share, reference flow and most frequent deviations| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/13_explorer_conformitate.png
-.. |SLA tab: three SLAs, breaches per week and breached cases| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/14_explorer_sla.png
-.. |Trend tab: weekly median throughput and closed cases| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/15_explorer_tendinta.png
-.. |Explorer filtered on one salesperson| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/16_explorer_filtre.png
-.. |Cases opened from a deviation of the Conformance tab| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_mining/static/description/en/17_cazuri_din_explorer.png
+.. |Process Mining tab: Case Model Sales Order, Case Domain and End Activities Order Cancelled and Invoice Paid highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/01_proces_configurare.png
+.. |Reference flow with optional steps and the parallel group fulfil, attributes and SLAs| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/02_flux_referinta.png
+.. |Transaction Order Confirmed with its event rule: Sales Order, tracked field changed, Status, new value sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/03_tranzactie_reguli.png
+.. |Event rules with their link to case and the number of test events| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/04_test_reguli.png
+.. |Process after the extraction: smart buttons Cases, Variants and Events, extraction log and Hourly Incremental Update| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/05_extragere.png
+.. |Cases list with start, last event, days, last activity, responsible, Conformant, SLA Breached and status| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/06_cazuri.png
+.. |Closed conformant case: events from Quotation Created to Invoice Paid with their source documents| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/07_caz_evenimente.png
+.. |Case of an order cancelled and confirmed again: rework loop on Order Confirmed and Delivery Created| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/08_caz_abateri.png
+.. |Process Explorer: filters, KPIs and the process map by frequency, from Start to End| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/09_explorer_harta.png
+.. |Variants tab: distinct paths with cases, share, median and average| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/10_explorer_variante.png
+.. |Process map filtered on the most frequent variant| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/11_explorer_varianta_filtru.png
+.. |Bottlenecks tab: transitions by total waiting time, with median, P90 and top driver| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/12_explorer_blocaje.png
+.. |Conformance tab: deviation types with cases and share, reference flow and most frequent deviations| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/13_explorer_conformitate.png
+.. |SLA tab: three SLAs, breaches per week and breached cases| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/14_explorer_sla.png
+.. |Trend tab: weekly median throughput and closed cases| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/15_explorer_tendinta.png
+.. |Explorer filtered on one salesperson| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/16_explorer_filtre.png
+.. |Cases opened from a deviation of the Conformance tab| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_mining/static/description/en/17_cazuri_din_explorer.png
 
 Changelog
 =========
+
+20.0.1.0.0 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20: multi-company rules as global ``ir.access``
+  restrictions, the process explorer on Owl 3, ``mail_tracking`` added
+  to the dependencies (``mail.tracking.value`` lives there).
 
 19.0.1.0.0 (2026-11-30)
 -----------------------
@@ -310,6 +317,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_mining>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_business_process_mining>`_ project on GitHub.
 
 You are welcome to contribute.

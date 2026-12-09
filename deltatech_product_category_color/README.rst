@@ -37,6 +37,12 @@ Product Category Colors
 Changelog
 =========
 
+20.0.1.0.4 (2026-12-04)
+-----------------------
+
+- Test: the view arch is read as text even when another installed module
+  (e.g. ``l10n_ro_config``) returns it as bytes.
+
 20.0.1.0.3 (2026-10-22)
 -----------------------
 

@@ -19,9 +19,9 @@ Purchase UBL Import
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_purchase_ubl/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-133%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-137%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_purchase_ubl
-    :alt: 133 automated tests · 93% code coverage
+    :alt: 137 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -81,6 +81,32 @@ mappings (C62, KGM, LTR, etc.).
 
 Changelog
 =========
+
+20.0.1.5.3 (2026-12-08)
+-----------------------
+
+- An electronic bill (e.g. received from the Romanian SPV) is no longer
+  linked to a purchase order that has nothing to invoice yet. Odoo
+  replaced the bill lines with the order lines at the quantity still to
+  invoice: on an order billed on received quantities, before the receipt
+  (or dropship transfer) is validated, that is zero, so the bill stayed
+  as an empty draft and the order read as invoiced. The bill now keeps
+  the lines of the document.
+- When the bill does take the order lines, it keeps the supplier's
+  invoice number in the reference instead of the order's vendor
+  reference (often empty).
+- Consultant sheet: step 8 (electronic bill received from the SPV),
+  checks and symptom for the empty SPV bill.
+
+20.0.1.5.2 (2026-12-03)
+-----------------------
+
+- The automatic import from an attached XML now runs in a savepoint:
+  when the import fails (for example the receipt is refused by Valuation
+  Guard), the order lines and vendor prices changed so far are rolled
+  back instead of staying half applied. The error is logged, noted in
+  the chatter and a review activity is scheduled; attaching the XML is
+  not blocked. Refs #3863.
 
 20.0.1.5.1 (2026-11-20)
 -----------------------

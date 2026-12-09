@@ -14,13 +14,13 @@ Vehicle Fitment
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_vehicle_fitment
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_vehicle_fitment
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_vehicle_fitment/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_vehicle_fitment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_vehicle_fitment
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_vehicle_fitment
     :alt: 14 automated tests · 89% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
@@ -85,7 +85,7 @@ is applied again after each module update or installation.
 |Sales settings, Product Catalog section: the Romanian Term for Vehicles
 setting, with Utilaj (machines) chosen and Vehicul (cars, vans)|
 
-.. |Sales settings, Product Catalog section: the Romanian Term for Vehicles setting, with Utilaj (machines) chosen and Vehicul (cars, vans)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_vehicle_fitment/static/description/en/06_setare_termen.png
+.. |Sales settings, Product Catalog section: the Romanian Term for Vehicles setting, with Utilaj (machines) chosen and Vehicul (cars, vans)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vehicle_fitment/static/description/en/06_setare_termen.png
 
 Usage
 =====
@@ -140,14 +140,27 @@ Usage
    |Vehicle Fitments list: nine lines with Product, Brand, Series,
    Model, Level, Note, Source and Verified columns|
 
-.. |Case IH brand form: vehicle types Combine harvester and Tractor, Series tab with Axial-Flow 20 (2008–2013) and Axial-Flow 40 (2014–2019), Models 4 and Parts 5 smart buttons| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_vehicle_fitment/static/description/en/01_marca_serii.png
-.. |Axial-Flow 7120 model form: brand Case IH, series Axial-Flow 20, Year From 2008, Year To 2013 and the attribute Engine: CDC 8.3| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_vehicle_fitment/static/description/en/02_model_vehicul.png
-.. |Rotor variator belt product, Vehicles tab: Fits All Vehicles unticked and three fitments, Case IH Axial-Flow 7120 and 8120 verified, Claas Lexion 400 series not verified| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_vehicle_fitment/static/description/en/03_produs_vehicule.png
-.. |Parts for Case IH Axial-Flow 7120 (2008–2013): Engine oil filter, Lower sieve, Rasp bar and Rotor variator belt| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_vehicle_fitment/static/description/en/04_piese_model.png
-.. |Vehicle Fitments list: nine lines with Product, Brand, Series, Model, Level, Note, Source and Verified columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_vehicle_fitment/static/description/en/05_lista_compatibilitati.png
+.. |Case IH brand form: vehicle types Combine harvester and Tractor, Series tab with Axial-Flow 20 (2008–2013) and Axial-Flow 40 (2014–2019), Models 4 and Parts 5 smart buttons| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vehicle_fitment/static/description/en/01_marca_serii.png
+.. |Axial-Flow 7120 model form: brand Case IH, series Axial-Flow 20, Year From 2008, Year To 2013 and the attribute Engine: CDC 8.3| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vehicle_fitment/static/description/en/02_model_vehicul.png
+.. |Rotor variator belt product, Vehicles tab: Fits All Vehicles unticked and three fitments, Case IH Axial-Flow 7120 and 8120 verified, Claas Lexion 400 series not verified| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vehicle_fitment/static/description/en/03_produs_vehicule.png
+.. |Parts for Case IH Axial-Flow 7120 (2008–2013): Engine oil filter, Lower sieve, Rasp bar and Rotor variator belt| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vehicle_fitment/static/description/en/04_piese_model.png
+.. |Vehicle Fitments list: nine lines with Product, Brand, Series, Model, Level, Note, Source and Verified columns| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vehicle_fitment/static/description/en/05_lista_compatibilitati.png
 
 Changelog
 =========
+
+20.0.1.2.3 (2026-12-08)
+-----------------------
+
+- Redrawn module icon: new side-view car (hood, trunk, two windows,
+  headlight, wheels with rims); colour and accent unchanged.
+
+20.0.1.2.2 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20: settings read with ``get_str``,
+  ``_rec_names_search`` as tuples, Material Symbols icons on the smart
+  buttons.
 
 19.0.1.2.2 (2026-11-29)
 -----------------------
@@ -231,6 +244,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_vehicle_fitment>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_vehicle_fitment>`_ project on GitHub.
 
 You are welcome to contribute.

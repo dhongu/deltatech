@@ -157,7 +157,7 @@ repos:
   # README.rst cu insignele (fișă, teste) îl face tb-gen-readme, fără oca-gen-addon-readme.
   # Ordinea contează: tb-test-stats -> tb-gen-readme -> tb-gen-index.
   - repo: https://github.com/dhongu/terrabit-pre-commit-hooks
-    rev: v1.22.1
+    rev: v1.23.0
     hooks:
       - id: tb-test-stats
         args: [--branch=20.0]
@@ -165,3 +165,4 @@ repos:
         stages: [manual]
         args: [--org-name=dhongu, --repo-name=deltatech, --branch=20.0, --no-roadmap]
       - id: tb-gen-index
+      - id: check-history-index

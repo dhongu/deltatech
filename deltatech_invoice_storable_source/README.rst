@@ -19,9 +19,9 @@ Invoice Storable Products Only from Orders
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_invoice_storable_source/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_storable_source/tests
-    :alt: 12 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_invoice_storable_source
+    :alt: 12 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -104,6 +104,13 @@ Usage
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-03)
+-----------------------
+
+- Tests: the vendor bill checks call ``_post``, where the check lives,
+  as on 19.0; ``deltatech_invoice_receipt`` overrides ``action_post`` on
+  vendor bills and stops before posting.
 
 19.0.1.0.0
 ----------

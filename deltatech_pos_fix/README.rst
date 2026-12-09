@@ -17,13 +17,16 @@ POS Tax-Included Total Fix
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_fix
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_pos_fix
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_pos_fix
-    :alt: 4 automated tests · 95% code coverage
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_pos_fix/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_pos_fix
+    :alt: 4 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Deltatech POS Fix
 =================
@@ -50,10 +53,6 @@ Features
   treatment of included taxes.
 - Adapts the unit price on invoice lines generated from POS orders to
   reflect the correct tax mapping.
-- Reconciles the invoice of a POS order paid in cash with change, when
-  the POS receivable account is the customer's receivable account (4111
-  in the Romanian chart of accounts); without the fix the invoice stays
-  unpaid.
 
 Installation
 ------------
@@ -94,6 +93,29 @@ the official Romanian fiscal compliance modules, without any overlap:
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20: the server-side price adaptation hooks into
+  ``pos.order.line._prepare_base_lines_for_taxes_computation()`` (now on
+  the recordset).
+- Tests follow the Odoo 20 flow: the payments of an invoiced POS order
+  are lines of the invoice itself, and the price adaptation is checked
+  on the base lines.
+
+19.0.1.0.6 (2026-12-01)
+-----------------------
+
+- Removed the override of
+  ``pos.payment._get_receivable_lines_for_invoice_reconciliation`` added
+  in 19.0.1.0.4: Odoo fixed the same issue in core (odoo/odoo#293469,
+  20.10.2026), so an invoiced POS order paid in cash with change is
+  reconciled with its invoice without this module. The test
+  ``test_pos_change_reconcile`` stays, as a regression check on the core
+  behavior with a shared receivable account (4111).
+- Consultant sheet (``readme/FISA_CONSULTANT.md``, text only:
+  ``consultant_sheet: simple``).
 
 19.0.1.0.5 (2026-10-22)
 -----------------------
@@ -177,6 +199,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_fix>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_pos_fix>`_ project on GitHub.
 
 You are welcome to contribute.
