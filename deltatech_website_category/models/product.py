@@ -17,6 +17,11 @@ class ProductPublicCategory(models.Model):
         help="If unchecked, it will allow you to hide the category without removing it.",
     )
 
+    # Core builds display_name from parents_and_self, and the ORM drops inactive
+    # records when reading an x2many unless the field context disables it: an
+    # archived category (or one under an archived parent) lost its name/path.
+    parents_and_self = fields.Many2many(context={"active_test": False})
+
     website_url = fields.Char(
         "Website URL",
         compute="_compute_website_url",
