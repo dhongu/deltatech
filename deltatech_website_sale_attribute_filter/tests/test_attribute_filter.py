@@ -171,3 +171,17 @@ class TestAttributeFilter(TransactionCase):
         # Mărime, calculată cu Culoare = Roșu: doar Small
         self.assertIn(self.val_small.id, active_ids)
         self.assertNotIn(self.val_large.id, active_ids)
+
+    def test_attribute_filter_keeps_selected_values(self):
+        """O valoare bifată rămâne în filtru (ca să poată fi debifată) chiar dacă selecția altui
+        atribut îi exclude toate produsele: Roșu + Albastru + Large găsește doar produsul albastru
+        Large, iar Culoare, calculată cu Mărime = Large, n-ar mai avea Roșu."""
+        all_products = self.product_red_small | self._create_blue_large()
+        active_ids = self._run_shop_with_selection(
+            {self.attr_color.id: [self.val_red.id, self.val_blue.id], self.attr_size.id: [self.val_large.id]},
+            all_products,
+        )
+
+        self.assertIn(self.val_red.id, active_ids)
+        self.assertIn(self.val_blue.id, active_ids)
+        self.assertIn(self.val_large.id, active_ids)

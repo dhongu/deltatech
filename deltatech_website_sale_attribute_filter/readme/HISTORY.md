@@ -3,6 +3,8 @@
 - Several values of the same attribute can be selected again (#4536). The values of an attribute
   that has a selection are computed from the result without that attribute's own selection
   (faceted filtering); before, ticking *Red* hid *Blue* and the other colours.
+- A ticked value always stays in the filter, so it can be unticked even when a selection on another
+  attribute leaves no product with it.
 
 ## 19.0.0.1.3 (2026-12-04)
 

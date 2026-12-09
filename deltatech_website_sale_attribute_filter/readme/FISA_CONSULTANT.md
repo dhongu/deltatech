@@ -19,7 +19,8 @@ Modulul `deltatech_website_sale_attribute_filter` restrânge valorile afișate �
 de produsele găsite: în categoria deschisă, în rezultatul căutării și după filtrele deja alese (pe toate
 paginile rezultatului, nu doar pe pagina curentă). Valorile pe care nu le are niciun produs găsit nu mai
 apar. Pentru un atribut din care s-a bifat deja o valoare, lista lui se calculează fără propria selecție,
-deci se pot bifa mai multe valori ale aceluiași atribut (de exemplu *Roșu* și *Albastru*). În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
+deci se pot bifa mai multe valori ale aceluiași atribut (de exemplu *Roșu* și *Albastru*).
+În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
 filtre desfăcute, panoul de filtre de pe mobil și poziția de derulare.
 
 ## 2. Bază legală și context
@@ -120,6 +121,21 @@ Modulul nu adaugă câmpuri și nu are setări.
 
 ![Rezultatele căutării pentru hanorac: caseta de căutare (1) cu textul hanorac; filtrele (2) Culoare doar cu negru și alb, Mărime doar cu L și XL; în dreapta, Hanorac cu glugă](../static/description/04_cautare_valori_filtrate.png)
 
+### Pasul 5 — Mai multe valori ale aceluiași atribut
+
+**Meniu:** magazinul online, *Magazin* (**Toate produsele**), în filtrul **Culoare** bifați *Roșu*.
+
+1. **Găsiți pe ecran** filtrele (1): *Roșu* apare bifat (bulina încercuită).
+2. **Verificați** că **Culoare** arată în continuare toate cele patru culori (*Roșu*, *Albastru*,
+   *Negru*, *Alb*), deci se poate bifa și a doua, iar **Mărime** s-a restrâns la mărimile produselor
+   roșii, *S* și *M*. În dreapta rămân *Tricou bumbac* și *Tricou sport*.
+3. Bifați și *Negru*: lista arată produsele cu oricare dintre culorile bifate (cele două tricouri și
+   *Hanorac cu glugă*), iar **Mărime** arată *S*, *M*, *L* și *XL*.
+4. O valoare bifată rămâne mereu în filtru, ca să poată fi debifată, chiar dacă o selecție din alt
+   atribut nu mai lasă niciun produs cu ea.
+
+![Toate produsele cu Roșu bifat: filtrele (1) Culoare cu toate cele patru culori, roșu bifat, și Mărime doar cu S și M; în dreapta, Tricou bumbac și Tricou sport](../static/description/05_doua_valori_acelasi_atribut.png)
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu apare în rapoarte sau declarații. Nu există monografie
@@ -151,8 +167,8 @@ produselor.
       Pastile, Selectează, Imagine) și în panoul de filtre de pe mobil.
 - [ ] Cu filtrele în varianta pliabilă (opțiune a editorului site-ului), o secțiune desfăcută rămâne
       desfăcută după alegerea unei valori; pe mobil, panoul de filtre se redeschide singur.
-- [ ] Comportament actual, semnalat pentru corectare (vezi secțiunea 9): după alegerea unei valori,
-      lista se restrânge la valorile produselor rămase.
+- [ ] După alegerea unei valori, celelalte atribute se restrâng la valorile produselor rămase, iar
+      atributul ales își păstrează valorile; o valoare bifată rămâne în filtru și se poate debifa.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -182,6 +198,7 @@ arată la fel pentru un vizitator. Regenerare:
 | `02_magazin_toate_produsele.png` | Toate produsele: filtrele fără valorile nefolosite |
 | `03_categorie_valori_filtrate.png` | Categoria Tricouri: doar culorile și mărimile tricourilor |
 | `04_cautare_valori_filtrate.png` | Căutarea `hanorac`: doar valorile hanoracului |
+| `05_doua_valori_acelasi_atribut.png` | Roșu bifat: Culoare păstrează toate culorile, Mărime doar S și M |
 
 Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din aceleași shot-uri, în
 `static/description/en/`, împreună cu GIF-ul demo `en/demo.gif`.

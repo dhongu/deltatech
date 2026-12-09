@@ -53,4 +53,7 @@ class WebsiteSaleAttributeFilter(WebsiteSale):
             facet_options = dict(options, attribute_value_dict=others)
             products = super()._shop_lookup_products(facet_options, dict(post), search, website)[2]
             result |= self._get_active_attribute_value_ids(products, attribute_id)
+            # Valorile bifate rămân mereu în filtru, ca să poată fi debifate, chiar dacă selecția
+            # altui atribut exclude toate produsele lor.
+            result |= set(attrib_values[attribute_id])
         return result
