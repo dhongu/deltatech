@@ -19,8 +19,9 @@ o conține; scoaterea ei de pe produs o scoate însă și din backend (comenzi, 
 Modulul `deltatech_website_sale_attributes` adaugă pe fiecare **valoare de atribut** câmpul
 **Vizibilitate** (**Vizibil** / **Ascuns**). Valorile ascunse nu mai apar ca opțiuni în selectorul
 de variante din pagina produsului, dar rămân pe produse, pe variante și în comenzile de vânzare din
-backend. Tabelul **Specificații** de pe pagina produsului, pagina de comparare și filtrele listei
-magazinului le arată însă în continuare (limitări, pașii 4 și 5).
+backend. Lipsesc și din tabelul **Specificații** al paginii produsului și din pagina de comparare
+(pasul 4), prin modulul punte `deltatech_website_sale_attributes_comparison`, instalat automat.
+Filtrele listei magazinului le arată însă în continuare (limitare, pasul 5).
 
 ## 2. Bază legală și context
 
@@ -95,18 +96,18 @@ produs).
 
 ![Pagina produsului Husă silicon din magazin, 49,00 lei: selectorul Culoare (1) cu doar Negru și Alb, fără Roșu](../static/description/03_pagina_produs_fara_valoare.png)
 
-### Pasul 4 — Limitare: tabelul Specificații de pe pagina produsului
+### Pasul 4 — Tabelul Specificații de pe pagina produsului
 
 **Meniu:** pe aceeași pagină a produsului **Husă silicon**, derulați până la secțiunea
 **Specificații** (adăugată de modulul standard `website_sale_comparison`, instalat automat cu
 eCommerce).
 
 1. **Găsiți pe ecran** rândul **Culoare** din tabel.
-2. **Rețineți** că rândul arată toate valorile de pe produs, inclusiv **Roșu**: modulul ascunde
-   valoarea doar din selectorul de variante. La fel, pagina de comparare a produselor listează
-   valoarea ascunsă.
+2. **Verificați** că rândul arată doar **Negru** și **Alb**; **Roșu** lipsește. La fel, pagina de
+   comparare a produselor nu listează valoarea ascunsă. Un atribut care are pe produs numai valori
+   ascunse nu primește rând în tabel.
 
-![Secțiunea Specificații de pe pagina produsului Husă silicon: rândul Culoare (1) cu Negru, Alb, Roșu, inclusiv valoarea ascunsă](../static/description/04_specificatii_limitare.png)
+![Secțiunea Specificații de pe pagina produsului Husă silicon: rândul Culoare (1) cu doar Negru și Alb](../static/description/04_specificatii_fara_valoare.png)
 
 ### Pasul 5 — Limitare: filtrele din lista magazinului
 
@@ -129,15 +130,15 @@ contabilă asociată.
 |---|---|
 | `product` | Atributele, valorile lor și liniile de atribut de pe produs, pe care modulul le extinde |
 | `website_sale` (eCommerce) | Pagina produsului și selectorul de variante din magazin, unde valorile ascunse lipsesc |
-| `website_sale_comparison` (instalat automat) | Tabelul **Specificații** și pagina de comparare, care arată încă valorile ascunse |
+| `website_sale_comparison` (instalat automat) | Tabelul **Specificații** și pagina de comparare |
+| `deltatech_website_sale_attributes_comparison` (instalat automat) | Puntea care scoate valorile ascunse din tabelul **Specificații** și din pagina de comparare |
 | `sale` (Vânzări) | Comenzile din backend, unde valorile ascunse rămân disponibile |
 
-**Ce e automat:** scoaterea valorilor ascunse din selectorul de variante al paginii produsului, pe
-toate produsele care folosesc valoarea.
+**Ce e automat:** scoaterea valorilor ascunse din selectorul de variante al paginii produsului, din
+tabelul **Specificații** și din pagina de comparare, pe toate produsele care folosesc valoarea.
 
-**Ce rămâne manual:** alegerea valorilor ascunse. Nu sunt acoperite de modul: tabelul
-**Specificații** de pe pagina produsului, pagina de comparare și filtrele listei magazinului, care
-arată în continuare valorile ascunse.
+**Ce rămâne manual:** alegerea valorilor ascunse. Nu sunt acoperite de modul filtrele listei
+magazinului, care arată în continuare valorile ascunse.
 
 ## 8. Verificări pentru consultant
 
@@ -147,8 +148,8 @@ arată în continuare valorile ascunse.
 - [ ] Aceeași valoare rămâne pe linia de atribut a produsului și pe variantele lui, în backend.
 - [ ] O comandă de vânzare creată din backend poate folosi varianta cu valoarea ascunsă.
 - [ ] Trecerea valorii înapoi pe **Vizibil** o face din nou disponibilă în magazin.
-- [ ] Tabelul **Specificații** de pe pagina produsului și pagina de comparare arată încă valoarea
-      ascunsă (limitare cunoscută).
+- [ ] Tabelul **Specificații** de pe pagina produsului și pagina de comparare nu arată valoarea
+      ascunsă.
 - [ ] Filtrele de atribute din lista magazinului arată încă valoarea ascunsă (limitare cunoscută).
 - [ ] Pe fiecare atribut al unui produs publicat rămâne cel puțin o valoare **Vizibil**.
 - [ ] Verificarea în magazin se face ca vizitator (fereastră privată).
@@ -162,7 +163,7 @@ Modulul nu afișează mesaje proprii.
 | Coloana **Vizibilitate** nu apare | Lista valorilor este deschisă în alt ecran decât formularul atributului | Deschideți atributul din meniul **Atribute** |
 | Meniul **Atribute** lipsește | Opțiunea **Variante** nu este activată | Activați-o în *Vânzări → Configurare → Setări* |
 | Valoarea ascunsă apare în filtrele listei | Filtrele listei nu sunt acoperite de modul | Limitare cunoscută; ascundeți tot atributul din filtre (**Filtru pentru magazinul online** = **Ascuns**), dacă e cazul |
-| Valoarea ascunsă apare în tabelul **Specificații** sau la comparare | Tabelul și pagina de comparare nu sunt acoperite de modul | Limitare cunoscută |
+| Valoarea ascunsă apare în tabelul **Specificații** sau la comparare | Modulul punte `deltatech_website_sale_attributes_comparison` nu este instalat | Instalați-l din *Aplicații* (se instalează automat la o actualizare a listei de module) |
 | Coloana **Vizibilitate** nu se poate modifica | Utilizatorului îi lipsește dreptul **Produse: Creează** | Acordați dreptul în fișa utilizatorului |
 | Atributul nu mai are nicio valoare de ales pe pagina produsului | Toate valorile lui de pe produs sunt **Ascuns** | Lăsați cel puțin o valoare **Vizibil** pe fiecare atribut |
 | Valoarea ascunsă a dispărut și din comenzile din backend | Valoarea a fost scoasă de pe produs, nu ascunsă | Puneți-o înapoi pe linia de atribut și setați-i **Ascuns** |
@@ -184,7 +185,7 @@ vizitator. Regenerare:
 | `01_atribut_vizibilitate_valori.png` | Atributul **Culoare**, cu **Roșu** pe **Ascuns** |
 | `02_produs_variante_backend.png` | Produsul în backend, cu toate cele trei culori |
 | `03_pagina_produs_fara_valoare.png` | Pagina produsului din magazin, fără **Roșu** |
-| `04_specificatii_limitare.png` | Tabelul **Specificații** de pe pagina produsului, care arată încă **Roșu** |
+| `04_specificatii_fara_valoare.png` | Tabelul **Specificații** de pe pagina produsului, fără **Roșu** |
 | `05_filtre_magazin_limitare.png` | Filtrele din lista magazinului, care arată încă **Roșu** |
 
 Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din aceleași shot-uri, în
@@ -194,8 +195,7 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 
 - Explicați diferența dintre a **ascunde** o valoare (rămâne în backend) și a o **scoate** de pe
   produs (dispare peste tot).
-- Menționați limitările (tabelul **Specificații**, pagina de comparare, filtrele listei), ca să nu
-  fie raportate drept erori.
+- Menționați limitarea (filtrele listei magazinului), ca să nu fie raportată drept eroare.
 - Recomandați să rămână cel puțin o valoare vizibilă pe fiecare atribut al produsului; altfel
   clientul nu mai are ce alege pentru acel atribut.
 - Setarea este pe valoarea de atribut, deci se aplică tuturor produselor care o folosesc.

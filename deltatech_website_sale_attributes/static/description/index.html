@@ -69,10 +69,17 @@ selector. In the back office the values remain available on the products, sales 
 <p><strong>Where to configure it.</strong> <em>Website &gt; eCommerce &gt; Products &gt; Attributes</em> (or <em>Sales &gt; Configuration &gt;
 Products &gt; Attributes</em>), open the attribute and set <em>Visibility</em> on the values to hide. The menu is
 available when <em>Variants</em> is enabled in the settings.</p>
+<p><strong>Specifications and product comparison.</strong> With <em>eCommerce Attribute Values - Comparison</em>
+(<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_website_sale_attributes_comparison</code>, installed automatically together with the
+standard product comparison), the hidden values are also left out of the <em>Specifications</em> table of
+the product page and of the product comparison page; an attribute whose values on the product are
+all hidden gets no row there.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>The attribute filters in the shop sidebar still list the hidden values.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The <em>Specifications</em> table on the product page and the product comparison page
-  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_sale_comparison</code>) still list the hidden values.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>The shop page override computes a list of visible values (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">value_ids</code>) that no standard template
-  reads, so it has no effect on the shop page by itself.</div></div></li></ul>
+<ul>
+<li>The attribute filters in the shop sidebar still list the hidden values.</li>
+<li>The shop page override computes a list of visible values (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">value_ids</code>) that no standard template
+  reads, so it has no effect on the shop page by itself.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
@@ -122,17 +129,18 @@ available when <em>Variants</em> is enabled in the settings.</p>
   </div>
 </div>
 <ol start="4">
-<li>Limitation: the <strong>Specifications</strong> table further down the product page (and the product
-   comparison page) still lists all the values of the product, the hidden one included.</li>
+<li>The <strong>Specifications</strong> table further down the product page leaves the hidden value out too, and
+   so does the product comparison page (both come from the standard product comparison, extended by
+   the bridge module installed automatically with it).</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Specifications section of the product page: the Color row (1) with Black, White, Red" src="en/04_specificatii_limitare.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Specifications section of the product page: the Color row (1) with only Black and White" src="en/04_specificatii_fara_valoare.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Specifications section of the product page: the Color row (1) with Black, White, Red</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Specifications section of the product page: the Color row (1) with only Black and White</span>
   </div>
 </div>
 <ol start="5">
@@ -151,6 +159,14 @@ available when <em>Variants</em> is enabled in the settings.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
+<ul>
+<li>The <em>Specifications</em> table of the product page and the product comparison page no longer list
+  the hidden values, through the new bridge module <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_website_sale_attributes_comparison</code>
+  (auto-installed with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_sale_comparison</code>). The module adds the helpers
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product.template.attribute.line._get_website_visible_value_ids()</code> and
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_filter_website_visible()</code> (issue #4534).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>
 <li>Description rewritten after the code: the module adds a <em>Visibility</em> (Visible / Hidden) field on
