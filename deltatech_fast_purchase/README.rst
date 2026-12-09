@@ -56,6 +56,16 @@ The notice mark is only stored and passed on.
 Changelog
 =========
 
+19.0.1.0.4 (2026-12-09)
+-----------------------
+
+- "Confirm, Receipt and Bill" now also confirms a request for quotation
+  that was already sent; before, it skipped the confirmation and could
+  create a bill with zero quantities (#3387).
+- The action stops with a clear message when the order is waiting for
+  approval, when a receipt cannot be validated or when there is nothing
+  to bill.
+
 19.0.1.0.3 (2026-12-08)
 -----------------------
 
