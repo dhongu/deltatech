@@ -154,6 +154,9 @@ personalizat.
 - [ ] Produsele categoriei arhivate rămân vizibile în celelalte categorii și în **Toate produsele**.
 - [ ] Filtrul personalizat **Activ** nu este setat arată doar categoriile arhivate; după
       **Dezarhivează**, categoria revine în magazin.
+- [ ] În aceeași listă filtrată, categoria arhivată apare cu numele ei în coloana **Nume afișat**.
+- [ ] Cu filtrul **Include arhivate**, o subcategorie a unei categorii arhivate apare cu calea
+      completă în **Nume afișat** (ex. „Părinte / Copil”).
 - [ ] Cu lista de categorii pliabilă, sursa paginii **Magazin** nu conține subcategoriile ramurilor
       pliate; la deschiderea unei ramuri, subcategoriile apar.
 - [ ] Pe pagina unei categorii, ramura care duce la ea este deschisă și completă de la început.
