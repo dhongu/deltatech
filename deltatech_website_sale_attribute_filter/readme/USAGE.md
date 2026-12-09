@@ -21,5 +21,12 @@ values used by the products found.
 
    ![Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL](static/description/en/04_cautare_valori_filtrate.png)
 
+5. Several values of the same attribute can be combined. After ticking *Red*, the *Colour* filter still
+   lists all four colours, so a second one can be ticked, while *Size* narrows to the sizes of the red
+   products. The shop then lists the products of any ticked colour.
+
+   ![All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only](static/description/en/05_doua_valori_acelasi_atribut.png)
+
 The values are computed from all the products found (every result page), after the filters already
-selected: once a value is selected, values used only by the products it excludes are no longer listed.
+selected. For an attribute that has a selected value, its own values are computed without that
+selection, and a ticked value always stays listed so it can be unticked.

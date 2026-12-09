@@ -34,6 +34,10 @@ Features:
   products found) are shown in the filter sidebar and off-canvas menu;
   values that no product found uses, including values no product uses at
   all, are hidden.
+- Faceted filtering: for an attribute with a selected value, its values
+  are computed without that attribute's own selection, so several values
+  of the same attribute (e.g. two colours) can be combined; a selected
+  value always stays listed so it can be unticked.
 - Supports all standard Odoo attribute display types:
 
   - Select dropdowns
@@ -92,17 +96,40 @@ of the shop show only the values used by the products found.
    |Search results for hooded: the search box (1) and the filters (2)
    with only black and white, sizes L and XL|
 
+5. Several values of the same attribute can be combined. After ticking
+   *Red*, the *Colour* filter still lists all four colours, so a second
+   one can be ticked, while *Size* narrows to the sizes of the red
+   products. The shop then lists the products of any ticked colour.
+
+   |All products with Red ticked: the filters (1) with all four colours,
+   red ticked, and sizes S and M only|
+
 The values are computed from all the products found (every result page),
-after the filters already selected: once a value is selected, values
-used only by the products it excludes are no longer listed.
+after the filters already selected. For an attribute that has a selected
+value, its own values are computed without that selection, and a ticked
+value always stays listed so it can be unticked.
 
 .. |Attribute form of Colour: Display Type Color (1) and five values (2), Red, Blue, Black, White and Green; Green still has the Add to products button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/01_atribut_valori.png
 .. |Shop, All products: the filters (1) show four colours and the sizes S, M, L, XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/02_magazin_toate_produsele.png
 .. |Category T-shirts: the active category (1) and the filters (2) with only red and blue, sizes S and M| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/03_categorie_valori_filtrate.png
 .. |Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/04_cautare_valori_filtrate.png
+.. |All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/05_doua_valori_acelasi_atribut.png
 
 Changelog
 =========
+
+19.0.0.1.4 (2026-12-09)
+-----------------------
+
+- Several values of the same attribute can be selected again (#4536).
+  The values of an attribute that has a selection are computed from the
+  result without that attribute's own selection (faceted filtering);
+  before, ticking *Red* hid *Blue* and the other colours.
+- A ticked value always stays in the filter, so it can be unticked even
+  when a selection on another attribute leaves no product with it.
+- The faceted values are computed also when the selection finds no
+  product, so the filter of a ticked attribute lists only the relevant
+  values instead of all of them.
 
 19.0.0.1.3 (2026-12-04)
 -----------------------

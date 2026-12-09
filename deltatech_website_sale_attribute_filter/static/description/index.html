@@ -60,7 +60,9 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Dynamically filters product attribute values on the website shop page based on the products currently found
   (the current category, search and selected filters, across all result pages).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Ensures that only relevant attribute values (those used by the products found) are shown in the filter sidebar and
-  off-canvas menu; values that no product found uses, including values no product uses at all, are hidden.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Supports all standard Odoo attribute display types:<ul class="ps-3 mt-1 mb-0">
+  off-canvas menu; values that no product found uses, including values no product uses at all, are hidden.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Faceted filtering: for an attribute with a selected value, its values are computed without that attribute's own
+  selection, so several values of the same attribute (e.g. two colours) can be combined; a selected value always
+  stays listed so it can be unticked.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Supports all standard Odoo attribute display types:<ul class="ps-3 mt-1 mb-0">
 <li class="small">Select dropdowns</li>
 <li class="small">Radio buttons</li>
 <li class="small">Pills</li>
@@ -130,11 +132,37 @@ values used by the products found.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL</span>
   </div>
 </div>
+<ol start="5">
+<li>Several values of the same attribute can be combined. After ticking <em>Red</em>, the <em>Colour</em> filter still
+   lists all four colours, so a second one can be ticked, while <em>Size</em> narrows to the sizes of the red
+   products. The shop then lists the products of any ticked colour.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only" src="en/05_doua_valori_acelasi_atribut.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only</span>
+  </div>
+</div>
 <p>The values are computed from all the products found (every result page), after the filters already
-selected: once a value is selected, values used only by the products it excludes are no longer listed.</p>
+selected. For an attribute that has a selected value, its own values are computed without that
+selection, and a ticked value always stays listed so it can be unticked.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-09)</span></h2>
+<ul>
+<li>Several values of the same attribute can be selected again (#4536). The values of an attribute
+  that has a selection are computed from the result without that attribute's own selection
+  (faceted filtering); before, ticking <em>Red</em> hid <em>Blue</em> and the other colours.</li>
+<li>A ticked value always stays in the filter, so it can be unticked even when a selection on another
+  attribute leaves no product with it.</li>
+<li>The faceted values are computed also when the selection finds no product, so the filter of a
+  ticked attribute lists only the relevant values instead of all of them.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Upgrade from 18.0: the old 18.0 views (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">products_attributes</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">o_wsale_offcanvas</code>,
