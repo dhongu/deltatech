@@ -71,6 +71,13 @@ logo is used.
 Changelog
 =========
 
+20.0.1.0.4 (2026-12-10)
+-----------------------
+
+- Field help texts (Logo on the sales team, Sales Team on the transfer)
+  are now written in English in the source and translated into Romanian
+  through ``i18n/ro.po``, so they follow the user's language.
+
 20.0.1.0.3 (2026-10-22)
 -----------------------
 
