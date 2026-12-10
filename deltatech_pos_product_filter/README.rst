@@ -19,25 +19,41 @@ POS Order Product Filter
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_product_filter
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_pos_product_filter/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_product_filter/tests
+    :alt: 1 automated test
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Shop staff often need to find the point of sale orders that contain a
-given item. This module adds a *Product* option to the search of POS
-orders, so an order can be found by what was sold.
+given item. Odoo 19 already offers a *Product* option in the search of
+POS orders, but lists it at the end, after the point of sale. This
+module moves that option right after the customer, where staff look for
+it first.
 
-- **Product search option**: Typing in the search box of the POS orders
-  offers a new *Product* option, placed right after the partner option.
+- **Product option next to Customer**: Typing in the search box of the
+  POS orders offers the *Product* option right after the customer
+  option. There is still a single *Product* option.
 - **Search on order lines**: The option lists the orders that have at
   least one line whose product matches the typed text. The match is
   partial and ignores upper and lower case.
-- **Search view only**: The module changes nothing but this search view.
-  It has no Python code, no new fields, no menus and no access groups.
+- **Search view only**: The module changes nothing but the position of
+  this option in the search view. It has no Python code, no new fields,
+  no menus and no access groups.
 
 The module depends on *Point of Sale* (``point_of_sale``) and extends
 its standard POS order search view, so it applies wherever that view is
 used. It does not add a product column to the list or to any report, and
 it has no settings.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This
+module does not use any IAP service and does not consume credits. On
+Odoo 19 the label comes from the standard Point of Sale module, which
+depends on ``partner_autocomplete`` (Odoo's partner autocomplete
+service).
 
 **Table of contents**
 
@@ -74,6 +90,19 @@ without any overlap:
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-10)
+-----------------------
+
+- Description: a note explains that the "In-App Purchases" label on the
+  Apps Store comes from the standard Point of Sale module, not from this
+  module.
+- Odoo 19 already has a *Product* option in the POS order search, so the
+  module added a second, identical one. It now moves the standard option
+  right after the customer instead.
+- Test that the search view has a single *Product* option, placed after
+  the customer.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``).
 
 19.0.1.0.3 (2026-11-14)
 -----------------------

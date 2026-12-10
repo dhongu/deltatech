@@ -5,8 +5,10 @@
         <field name="model">pos.order</field>
         <field name="inherit_id" ref="point_of_sale.view_pos_order_filter" />
         <field name="arch" type="xml">
+            <!-- Odoo 19 already searches POS orders by product: move that option right
+                 after the customer instead of adding a second, identical one. -->
             <field name="partner_id" position="after">
-                <field name="lines" string="Product" filter_domain="[('lines.product_id', 'ilike', self)]" />
+                <field name="lines" position="move" />
             </field>
         </field>
     </record>

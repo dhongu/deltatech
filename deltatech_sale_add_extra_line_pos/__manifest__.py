@@ -4,7 +4,7 @@
 {
     "name": "POS Auto Extra Lines",
     "summary": "Add extra lines to POS orders automatically, per product",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "category": "Sales",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
