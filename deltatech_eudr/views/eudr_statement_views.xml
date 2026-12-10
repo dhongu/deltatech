@@ -45,6 +45,7 @@
                         type="object"
                         string="Verify in TRACES"
                         invisible="not reference or not verification"
+                        groups="deltatech_eudr.group_eudr_manager"
                     />
                     <field name="state" widget="statusbar" />
                 </header>
@@ -80,6 +81,11 @@
                             <field name="species_common" />
                             <field name="species_scientific" />
                             <field name="net_mass_kg" />
+                            <label for="supplementary_qty" />
+                            <div class="o_row">
+                                <field name="supplementary_qty" />
+                                <field name="supplementary_unit" nolabel="1" />
+                            </div>
                             <field name="picking_id" invisible="not picking_id" />
                             <field name="company_id" groups="base.group_multi_company" />
                             <field name="active" invisible="1" />

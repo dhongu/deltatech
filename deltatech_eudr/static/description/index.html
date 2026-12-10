@@ -53,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Support for the <strong>EU Deforestation Regulation (EUDR)</strong>, Regulation (EU) 2023/1115 as amended by
 Regulation (EU) 2025/2650, for wood and wood products. The obligations apply from 30 December
 2026; for wood already covered by EUTR there is no postponement for micro and small companies.</p>
@@ -64,10 +68,13 @@ and verification numbers downstream:</p>
   exclusion for used goods and packaging; relevant products must be tracked by lots;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Receipts</span><div>the supplier's DDS reference and verification number are entered on the
   receipt and attached to the received lots; when the company is the operator (import, own
   harvest), production places are entered instead and a draft statement is created on
-  validation, ready to be filed in TRACES;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Missing data check</span><div>a receipt of a relevant product without statement or production
+  validation, ready to be filed in TRACES, with the net mass and, for the headings measured in
+  m&#179; (4403, 4406, 4407, 4408, 4412), the volume taken from the unit of measure or the product
+  volume;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Missing data check</span><div>a receipt of a relevant product without statement or production
   place is blocked, or only flagged, depending on the company setting;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Production places</span><div>with GeoJSON validated against the rules of the EU information system
   (Point, MultiPoint, Polygon, MultiPolygon, no holes, polygon required above 4 ha);</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-industry" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Manufacturing</span><div>a produced lot inherits the statements and places of the consumed lots;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Downstream communication</span><div>"EUDR DDS: reference / verification" printed on the delivery
-  slip and on the customer invoice;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">EUDR register</span><div>receipts and deliveries of relevant products with partner name, address,
+  slip and on the customer invoice;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">EUDR register</span><div>receipts and deliveries of relevant products with quantity, volume in m&#179;,
+  partner name, address,
   e-mail, website and DDS references, exportable to Excel, for the 5-year retention period;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">TRACES verification</span><div>checks a reference and verification number pair with the
   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">verifyDeclaration</code> web service (acceptance or production environment).</div></div></div></li></ul>
 <p>Filing a DDS through the TRACES API is not part of this module.</p>
@@ -101,35 +108,183 @@ the statements that cover it is lost, especially after manufacturing.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
-<p><strong>Buying from an operator (downstream operator or trader)</strong></p>
-<ol>
-<li>Open the receipt of a relevant product. On the <em>EUDR</em> tab, under <em>Supplier is the operator</em>,
-   add a line with the reference number and verification number printed on the supplier's
-   delivery note.</li>
-<li>Enter the lot numbers and validate. The statement is attached to the received lots; open the
-   lot to see it in the <em>EUDR</em> group.</li>
-</ol>
-<p><strong>Being the operator (import, own harvest, purchase from a primary producer)</strong></p>
-<ol>
-<li>Create the production places in <em>Inventory &gt; Configuration &gt; EUDR &gt; Production places</em>:
-   country, area, harvest period and the GeoJSON geolocation (WGS84, longitude first).</li>
-<li>On the receipt, <em>EUDR</em> tab, choose the production places and validate. A draft statement is
-   created with activity <em>Import</em> for suppliers outside the EU (<em>Domestic</em> otherwise), the
-   heading, species, net mass and places.</li>
-<li>File the statement in the TRACES web interface, then enter the returned reference and
-   verification numbers on the draft statement and click <em>Mark as filed</em>.</li>
-</ol>
-<p><strong>Selling</strong></p>
-<p>The delivery slip and the customer invoice print one line "EUDR DDS: reference / verification"
-for every statement of the delivered lots, including those inherited through manufacturing.</p>
-<p><strong>Checking a reference in TRACES</strong></p>
-<p>On a statement with reference and verification number, click <em>Verify in TRACES</em>. The result
-(usable, not usable, not found) and the check date are stored; a statement that is not usable
-or not found is shown in red, and the receipts that use it get the <em>TRACES problem</em> status.</p>
+<p><strong>Settings</strong></p>
+<p>In <em>Inventory &gt; Configuration &gt; Settings</em>, section <em>EUDR (Deforestation Regulation)</em>, choose
+the default role of the company, what happens to a receipt without EUDR data (<em>Block
+validation</em> or <em>Warn only</em>) and, as administrator, the TRACES web service credentials.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Inventory settings, EUDR section: default role, SME, EORI, missing data policy set to Block validation and the TRACES web service block" src="en/01_setari_eudr.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Inventory settings, EUDR section: default role, SME, EORI, missing data policy set to Block validation and the TRACES web service block</span>
+  </div>
+</div>
+<p>The Annex I wood headings are loaded on install, in <em>Inventory &gt; Configuration &gt; EUDR &gt; HS
+headings</em>, each with its exclusion note and, for the headings measured in volume, the m&#179; supplementary unit.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="EUDR HS headings list: code, description, commodity Wood and exclusion note, first rows of the 35, with the m&#179; supplementary unit on 4403, 4406, 4407, 4408 and 4412" src="en/02_pozitii_hs_anexa_i.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">EUDR HS headings list: code, description, commodity Wood and exclusion note, first rows of the 35, with the m&#179; supplementary unit on 4403, 4406, 4407, 4408 and 4412</span>
+  </div>
+</div>
+<p>On every wood product in scope, open the <em>EUDR</em> tab: tick <em>EUDR relevant</em>, choose the heading
+and fill in the species. The product must be tracked by lots.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Oak lumber product form, EUDR tab: EUDR relevant ticked, heading 4407, species Oak and Quercus robur" src="en/03_produs_tab_eudr.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Oak lumber product form, EUDR tab: EUDR relevant ticked, heading 4407, species Oak and Quercus robur</span>
+  </div>
+</div>
+<p><strong>Buying from an operator</strong></p>
+<p>On the receipt, <em>EUDR</em> tab, under <em>Supplier is the operator</em>, click <em>Add a line</em>: pick the
+supplier's statement if it already exists (one DDS can cover several deliveries), or click
+<em>Create New</em> and enter the reference number and the verification number printed on the
+supplier's delivery note. Then validate. The statement is
+attached to the received lots.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt of oak lumber, EUDR tab: the supplier's reference and verification numbers, the receipt is done and the lot carries the statement" src="en/04_receptie_dds_furnizor.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt of oak lumber, EUDR tab: the supplier's reference and verification numbers, the receipt is done and the lot carries the statement</span>
+  </div>
+</div>
+<p>The lot shows its statements and production places in the <em>EUDR</em> group.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Lot form with the EUDR group listing the statement received from the supplier" src="en/05_lot_declaratii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Lot form with the EUDR group listing the statement received from the supplier</span>
+  </div>
+</div>
+<p>A receipt without statement or production place is blocked; with <em>Warn only</em> it is validated
+and flagged <em>EUDR data missing</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt validated with Warn only: red EUDR data missing badge next to the title" src="en/06_receptie_date_lipsa.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt validated with Warn only: red EUDR data missing badge next to the title</span>
+  </div>
+</div>
+<p><strong>Being the operator (import, own harvest)</strong></p>
+<p>Create the production place in <em>Inventory &gt; Configuration &gt; EUDR &gt; Production places</em>: country,
+area, harvest period and the GeoJSON geolocation (WGS84, longitude first; a plot above 4 ha must
+be a polygon).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Production place form: country Ukraine, area in hectares, harvest period and the GeoJSON polygon in the Geolocation tab" src="en/07_loc_productie_geojson.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Production place form: country Ukraine, area in hectares, harvest period and the GeoJSON polygon in the Geolocation tab</span>
+  </div>
+</div>
+<p>On the receipt, <em>EUDR</em> tab, choose the production places under <em>We are the operator</em> and
+validate.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt from the Ukrainian supplier, EUDR tab with the production place and the statement created on validation" src="en/08_receptie_operator_locuri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt from the Ukrainian supplier, EUDR tab with the production place and the statement created on validation</span>
+  </div>
+</div>
+<p>A statement <em>To be filed</em> is created with activity <em>Import</em>, supplier, heading, species, net mass,
+volume in m&#179; (for sawn wood and the other headings measured in m&#179;) and production places. File it in TRACES, enter the returned numbers and click <em>Mark as filed</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="EUDR statement To be filed: source Filed by us, activity Import, supplier, heading 4407, species, net mass and production place" src="en/09_declaratie_de_depus.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">EUDR statement To be filed: source Filed by us, activity Import, supplier, heading 4407, species, net mass and production place</span>
+  </div>
+</div>
+<p><strong>Manufacturing and selling</strong></p>
+<p>A lot produced from relevant lots inherits all their statements.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Oak table lot: EUDR group with the two statements inherited from the consumed lumber lots" src="en/10_lot_produs_finit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Oak table lot: EUDR group with the two statements inherited from the consumed lumber lots</span>
+  </div>
+</div>
+<p>The delivery slip and the customer invoice print "EUDR DDS: reference / verification" for every
+statement of the delivered lots.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery slip of the oak table with the EUDR DDS line under the product table" src="en/11_aviz_dds.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery slip of the oak table with the EUDR DDS line under the product table</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Customer invoice of the oak table with the EUDR DDS line above the invoice notes" src="en/12_factura_dds.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Customer invoice of the oak table with the EUDR DDS line above the invoice notes</span>
+  </div>
+</div>
 <p><strong>Register</strong></p>
-<p><em>Inventory &gt; Reporting &gt; EUDR register</em> lists the receipts and deliveries of relevant products
-with partner data and DDS references. Filter by period and use <em>Export</em> to obtain an Excel file
-for the Forest Guard or any other competent authority.</p>
+<p><em>Inventory &gt; Reporting &gt; EUDR register</em> lists receipts and deliveries of relevant products with
+partner name, address, e-mail, website and DDS references. Filter the period and use <em>Export</em> to
+obtain the Excel file for the competent authority.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="EUDR register: the receipt from the supplier and the delivery to the customer, with partner, address, e-mail, volume in m&#179; and EUDR statements; the receipt validated with a warning has none" src="en/13_registru_eudr.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">13</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">EUDR register: the receipt from the supplier and the delivery to the customer, with partner, address, e-mail, volume in m&#179; and EUDR statements; the receipt validated with a warning has none</span>
+  </div>
+</div>
+<p><strong>Checking a statement in TRACES</strong></p>
+<p>On a statement with both numbers, click <em>Verify in TRACES</em>. The result (usable, not usable, not
+found), the TRACES status and the check date are stored; receipts using a statement that is not
+usable get the red <em>TRACES problem</em> badge and status.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Statement checked in TRACES: result Usable, status AVAILABLE and check date in the TRACES check group" src="en/14_declaratie_verificata_traces.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">14</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Statement checked in TRACES: result Usable, status AVAILABLE and check date in the TRACES check group</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>

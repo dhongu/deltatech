@@ -15,6 +15,7 @@
     </record>
     <record id="hs_4403" model="eudr.hs.code">
         <field name="code">4403</field>
+        <field name="supplementary_unit">MTQ</field>
         <field name="name">Wood in the rough</field>
         <field name="commodity">wood</field>
         <field name="exclusion_note">Used or second-hand goods are excluded.</field>
@@ -33,18 +34,21 @@
     </record>
     <record id="hs_4406" model="eudr.hs.code">
         <field name="code">4406</field>
+        <field name="supplementary_unit">MTQ</field>
         <field name="name">Railway or tramway sleepers of wood</field>
         <field name="commodity">wood</field>
         <field name="exclusion_note">Used or second-hand goods are excluded.</field>
     </record>
     <record id="hs_4407" model="eudr.hs.code">
         <field name="code">4407</field>
+        <field name="supplementary_unit">MTQ</field>
         <field name="name">Wood sawn or chipped lengthwise, sliced or peeled, of a thickness exceeding 6 mm</field>
         <field name="commodity">wood</field>
         <field name="exclusion_note">Used or second-hand goods are excluded.</field>
     </record>
     <record id="hs_4408" model="eudr.hs.code">
         <field name="code">4408</field>
+        <field name="supplementary_unit">MTQ</field>
         <field name="name">Sheets for veneering, for plywood or for similar laminated wood</field>
         <field name="commodity">wood</field>
     </record>
@@ -68,6 +72,7 @@
     </record>
     <record id="hs_4412" model="eudr.hs.code">
         <field name="code">4412</field>
+        <field name="supplementary_unit">MTQ</field>
         <field name="name">Plywood, veneered panels and similar laminated wood</field>
         <field name="commodity">wood</field>
         <field name="exclusion_note">Used or second-hand goods are excluded.</field>

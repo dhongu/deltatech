@@ -10,12 +10,11 @@
                     name="action_view_eudr_statements"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-tree"
+                    icon="eco"
                     invisible="not eudr_required"
                 >
                     <div class="o_stat_info">
                         <span class="o_stat_text">EUDR</span>
-                        <field name="eudr_status" readonly="1" class="o_stat_text" />
                     </div>
                 </button>
             </xpath>
@@ -24,6 +23,10 @@
                     class="badge text-bg-danger"
                     invisible="eudr_status != 'missing'"
                 >EUDR data missing</span>
+                <span
+                    class="badge text-bg-danger"
+                    invisible="eudr_status != 'problem'"
+                >TRACES problem</span>
             </xpath>
             <xpath expr="//notebook" position="inside">
                 <page string="EUDR" name="eudr" invisible="not eudr_required">
@@ -75,7 +78,7 @@
                     name="eudr_status"
                     widget="badge"
                     optional="show"
-                    decoration-danger="eudr_status == 'missing'"
+                    decoration-danger="eudr_status in ('missing', 'problem')"
                     decoration-success="eudr_status == 'ok'"
                     invisible="eudr_status == 'na'"
                 />

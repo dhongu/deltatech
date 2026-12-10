@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 04:59+0000\n"
+"POT-Creation-Date: 2026-12-10 05:29+0000\n"
 "PO-Revision-Date: 2026-12-10 04:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -19,11 +19,11 @@ msgstr ""
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
 msgid ""
-"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != "
-"'missing'\">EUDR data missing</span>"
+"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'missing'\">EUDR data missing</span>\n"
+"                <span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'problem'\">TRACES problem</span>"
 msgstr ""
-"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != "
-"'missing'\">Lipsesc datele EUDR</span>"
+"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'missing'\">Lipsesc datele EUDR</span>\n"
+"                <span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'problem'\">Problemă TRACES</span>"
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
@@ -235,8 +235,8 @@ msgstr "Operator din aval"
 #. module: deltatech_eudr
 #. odoo-python
 #: code:addons/deltatech_eudr/models/eudr_statement.py:0
-msgid "Draft statement #%s"
-msgstr "Declarație ciornă #%s"
+msgid "Draft statement %s"
+msgstr "Declarație de depus %s"
 
 #. module: deltatech_eudr
 #: model:ir.model.fields,help:deltatech_eudr.field_account_bank_statement_line__eudr_statement_ids
@@ -256,16 +256,6 @@ msgstr "Declarație de diligență necesară (DDS)"
 #: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_eori
 msgid "EORI number"
 msgstr "Număr EORI"
-
-#. module: deltatech_eudr
-#: model:ir.module.module,summary:base.module_deltatech_eudr
-msgid ""
-"EU Deforestation Regulation 2023/1115: DDS references, origin and "
-"geolocation by lot, printed downstream, 5-year register, TRACES verification"
-msgstr ""
-"Regulamentul UE privind defrișările 2023/1115: referințe DDS, origine și "
-"geolocalizare pe lot, tipărite în aval, registru pe 5 ani, verificare în "
-"TRACES"
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
@@ -288,11 +278,6 @@ msgstr "EUDR"
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
 msgid "EUDR (Deforestation Regulation)"
 msgstr "EUDR (Regulamentul privind defrișările)"
-
-#. module: deltatech_eudr
-#: model:ir.module.module,shortdesc:base.module_deltatech_eudr
-msgid "EUDR - Deforestation Regulation (Wood)"
-msgstr "EUDR - Regulamentul privind defrișările (lemn)"
 
 #. module: deltatech_eudr
 #: model:ir.model,name:deltatech_eudr.model_eudr_hs_code
@@ -805,6 +790,12 @@ msgstr ""
 "Părți de scaune, din lemn (altele decât pentru scaunele de la 9401 10)"
 
 #. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__nar
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__supplementary_unit__nar
+msgid "Pieces"
+msgstr "Bucăți"
+
+#. module: deltatech_eudr
 #: model:eudr.hs.code,name:deltatech_eudr.hs_4412
 msgid "Plywood, veneered panels and similar laminated wood"
 msgstr "Placaj, panouri furniruite și lemn stratificat similar"
@@ -931,6 +922,11 @@ msgstr "Locuri de producție (proprii)"
 #: model:eudr.hs.code,name:deltatech_eudr.hs_47
 msgid "Pulp of wood or of other fibrous cellulosic material"
 msgstr "Pastă din lemn sau din alte materiale fibroase celulozice"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__supplementary_qty
+msgid "Quantity in supplementary unit"
+msgstr "Cantitate în unitatea suplimentară"
 
 #. module: deltatech_eudr
 #: model:eudr.hs.code,name:deltatech_eudr.hs_4406
@@ -1081,6 +1077,22 @@ msgstr ""
 "Declarațiile acestui lot și ale loturilor consumate pentru producerea lui."
 
 #. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__supplementary_unit
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__supplementary_unit
+msgid "Supplementary Unit"
+msgstr "Unitate suplimentară"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_hs_code__supplementary_unit
+msgid ""
+"Supplementary unit of the Combined Nomenclature for this heading. A due "
+"diligence statement gives the quantity in this unit besides the net mass."
+msgstr ""
+"Unitatea suplimentară din Nomenclatura Combinată pentru această poziție. O "
+"declarație de diligență necesară dă cantitatea în această unitate, pe lângă "
+"masa netă."
+
+#. module: deltatech_eudr
 #: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__partner_id
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
 msgid "Supplier"
@@ -1131,6 +1143,7 @@ msgid "TRACES environment"
 msgstr "Mediu TRACES"
 
 #. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__stock_picking__eudr_status__problem
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
 msgid "TRACES problem"
 msgstr "Problemă TRACES"
@@ -1202,8 +1215,8 @@ msgstr ""
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_list_eudr_register
-msgid "Total"
-msgstr "Total"
+msgid "Total m³"
+msgstr "Total m³"
 
 #. module: deltatech_eudr
 #: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_role__trader
@@ -1294,6 +1307,11 @@ msgstr "Număr de verificare"
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
 msgid "Verify in TRACES"
 msgstr "Verificare în TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_volume_m3
+msgid "Volume (m³)"
+msgstr "Volum (m³)"
 
 #. module: deltatech_eudr
 #: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__geojson
@@ -1422,6 +1440,18 @@ msgstr "ex. UP III Valea Mare u.a. 45A"
 #: code:addons/deltatech_eudr/models/stock_picking.py:0
 msgid "id"
 msgstr "id"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__mtk
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__supplementary_unit__mtk
+msgid "m²"
+msgstr "m²"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__mtq
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__supplementary_unit__mtq
+msgid "m³"
+msgstr "m³"
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form

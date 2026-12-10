@@ -44,7 +44,8 @@ can show to the Forest Guard (Garda Forestieră) on request.
   - `sale_stock`: references printed on the delivery of a sale order;
   - `account`: references printed on the customer invoice.
 - New models:
-  - `eudr.hs.code`: Annex I headings (code prefix, description, commodity, exclusion notes:
+  - `eudr.hs.code`: Annex I headings (code prefix, description, commodity, supplementary unit
+    of the Combined Nomenclature — m³ for 4403, 4406, 4407, 4408, 4412 —, exclusion notes:
     used/second-hand, waste, packaging, samples). Seeded for wood after Delegated Reg. (EU)
     2026/2102: ex 4401–4421, ex 47, ex 48, ex 9401 (31 00, 41 00, 61 00, 69 00, 80 00, 91 90),
     ex 9403 30/40/50/60/91, ex 9406 10 00. Chapter 49 is not included (removed by 2025/2650).
@@ -53,7 +54,8 @@ can show to the Forest Guard (Garda Forestieră) on request.
     6 decimals), harvest date or period.
   - `eudr.statement`: a DDS or simplified declaration (SD): type (DDS/SD), reference number
     (max 14), verification number (5–35), origin (received from supplier / filed by us),
-    activity (import/export/domestic), supplier, HS code, species, production places, last
+    activity (import/export/domestic), supplier, HS code, species, net mass (kg), quantity in
+    the supplementary unit (m³ for sawn wood), production places, last
     verification result and date, company.
 - Standard models extended:
   - `product.template`: `eudr_relevant`, `eudr_hs_code_id`, `eudr_species_common`,
@@ -103,15 +105,17 @@ can show to the Forest Guard (Garda Forestieră) on request.
 - **CA5:** A production place with GeoJSON of type LineString, an invalid JSON, or a Point
   without area while the area field is above 4 ha, is refused with an explicit message.
 - **CA6:** A receipt from a supplier outside the EU creates, on validation, a draft statement
-  with activity *Import*, the supplier, HS code, species, net quantity and production places.
+  with activity *Import*, the supplier, HS code, species, net mass (quantity x product weight),
+  volume in m³ for headings measured in m³ (converted from the unit of measure when it is a
+  volume unit, otherwise quantity x product volume) and production places.
 - **CA7:** In an MO that consumes lot L1 (DDS A) and lot L2 (DDS B), the finished lot shows
   both DDS A and B on its EUDR tab.
 - **CA8:** The delivery slip PDF and the customer invoice PDF for a relevant lot show the line
   "EUDR DDS: <reference> / <verification>" for each statement; for non-relevant products
   nothing is printed.
 - **CA9:** The EUDR register shows, for a given period, receipts and deliveries of relevant
-  products with partner name, address, e-mail, website and DDS references, and exports to
-  XLSX.
+  products with quantity, volume in m³, partner name, address, e-mail, website and DDS
+  references, and exports to XLSX.
 - **CA10:** Deleting a statement linked to a validated move is refused; archiving is allowed.
 - **CA11:** "Verify in TRACES" on a statement stores the result
   (usable / not usable / not found) and the check date; a *not found* result shows a red badge
@@ -144,6 +148,7 @@ can show to the Forest Guard (Garda Forestieră) on request.
 | GeoJSON | Stored as text, validated server-side; no map widget | Map display is a nice-to-have; validation is what TRACES refuses |
 | SUMAL | Free text reference on the production place (APV / aviz) | No official SUMAL–EUDR integration exists today |
 | Missing data | Setting *Block / Warn only*, default *Block* | Lets a company go live on 30.12 while data is completed. *Presumed* |
+| Quantity | Net mass (kg) and quantity in the CN supplementary unit (m³ for 4403, 4406, 4407, 4408, 4412) on the statement; volume in m³ in the register | TRACES `goodsMeasure` carries both; asked by the user on 10.12.2026 |
 | Retention | No deletion of statements linked to moves; archive only | 5-year retention obligation |
 | Suite | `deltatech`, EN, Community | EU-wide obligation; Apps Store market beyond Romania. Answered 10.12.2026 |
 | Price | Paid, 300 EUR | Between the bitshop grid (180) and the regulatory tier of l10n_ro_ent (500); deltatech has no pricing config. Answered 10.12.2026 |

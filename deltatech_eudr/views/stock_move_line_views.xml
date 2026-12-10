@@ -7,12 +7,13 @@
         <field name="arch" type="xml">
             <list create="0" edit="0" delete="0" default_order="date desc">
                 <field name="date" />
-                <field name="reference" />
-                <field name="picking_code" />
+                <field name="reference" width="130px" />
+                <field name="picking_code" optional="hide" />
                 <field name="product_id" />
-                <field name="eudr_hs_code_id" />
+                <field name="eudr_hs_code_id" width="160px" />
                 <field name="lot_id" />
-                <field name="quantity" sum="Total" />
+                <field name="quantity" />
+                <field name="eudr_volume_m3" optional="show" sum="Total m³" />
                 <field name="uom_id" string="Unit" groups="uom.group_uom" />
                 <field name="picking_partner_id" string="Supplier / customer" />
                 <field name="eudr_partner_street" optional="show" />

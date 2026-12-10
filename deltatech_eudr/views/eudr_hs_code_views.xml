@@ -7,7 +7,8 @@
             <list editable="bottom">
                 <field name="code" />
                 <field name="name" />
-                <field name="commodity" />
+                <field name="commodity" width="110px" />
+                <field name="supplementary_unit" width="150px" />
                 <field name="exclusion_note" optional="show" />
                 <field name="active" column_invisible="True" />
             </list>

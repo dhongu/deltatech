@@ -3,11 +3,16 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from .eudr_hs_code import SUPPLEMENTARY_UNITS
 from .traces_client import TracesClient, TracesError
 
 REFERENCE_MAX = 14
 VERIFICATION_MIN = 5
 VERIFICATION_MAX = 35
+
+
+# TRACES results that make a statement unusable for placing goods on the market.
+TRACES_PROBLEM_RESULTS = ("NON_EXISTENT", "EXISTING_NON_USABLE")
 
 
 class EudrStatement(models.Model):
@@ -47,6 +52,8 @@ class EudrStatement(models.Model):
     species_common = fields.Char(string="Species (common name)")
     species_scientific = fields.Char(string="Species (scientific name)")
     net_mass_kg = fields.Float(string="Net mass (kg)")
+    supplementary_qty = fields.Float(string="Quantity in supplementary unit", digits=(16, 3))
+    supplementary_unit = fields.Selection(SUPPLEMENTARY_UNITS)
     production_place_ids = fields.Many2many(
         "eudr.production.place",
         "eudr_statement_production_place_rel",
@@ -72,13 +79,13 @@ class EudrStatement(models.Model):
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
 
-    @api.depends("reference", "verification", "state")
+    @api.depends("reference", "internal_reference")
     def _compute_display_name(self):
         for statement in self:
             if statement.reference:
                 statement.display_name = statement.reference
             else:
-                statement.display_name = self.env._("Draft statement #%s", statement.id or "")
+                statement.display_name = self.env._("Draft statement %s", statement.internal_reference or "")
 
     def _eudr_print_label(self):
         self.ensure_one()

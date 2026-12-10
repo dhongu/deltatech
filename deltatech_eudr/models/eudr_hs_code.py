@@ -13,6 +13,14 @@ COMMODITIES = [
 ]
 
 
+# Supplementary units of the Combined Nomenclature, as TRACES qualifiers.
+SUPPLEMENTARY_UNITS = [
+    ("MTQ", "m³"),
+    ("MTK", "m²"),
+    ("NAR", "Pieces"),
+]
+
+
 class EudrHsCode(models.Model):
     _name = "eudr.hs.code"
     _description = "EUDR Annex I heading"
@@ -22,6 +30,11 @@ class EudrHsCode(models.Model):
     code = fields.Char(required=True, index=True, help="CN/HS heading as listed in Annex I (2 to 10 digits).")
     name = fields.Char(string="Description", required=True, translate=True)
     commodity = fields.Selection(COMMODITIES, required=True, default="wood")
+    supplementary_unit = fields.Selection(
+        SUPPLEMENTARY_UNITS,
+        help="Supplementary unit of the Combined Nomenclature for this heading. A due diligence "
+        "statement gives the quantity in this unit besides the net mass.",
+    )
     exclusion_note = fields.Text(
         translate=True,
         help="Goods of this heading that are outside the scope of the regulation "

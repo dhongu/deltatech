@@ -13,7 +13,9 @@ and verification numbers downstream:
 - **Receipts**: the supplier's DDS reference and verification number are entered on the
   receipt and attached to the received lots; when the company is the operator (import, own
   harvest), production places are entered instead and a draft statement is created on
-  validation, ready to be filed in TRACES;
+  validation, ready to be filed in TRACES, with the net mass and, for the headings measured in
+  m³ (4403, 4406, 4407, 4408, 4412), the volume taken from the unit of measure or the product
+  volume;
 - **Missing data check**: a receipt of a relevant product without statement or production
   place is blocked, or only flagged, depending on the company setting;
 - **Production places** with GeoJSON validated against the rules of the EU information system
@@ -21,7 +23,8 @@ and verification numbers downstream:
 - **Manufacturing**: a produced lot inherits the statements and places of the consumed lots;
 - **Downstream communication**: "EUDR DDS: reference / verification" printed on the delivery
   slip and on the customer invoice;
-- **EUDR register**: receipts and deliveries of relevant products with partner name, address,
+- **EUDR register**: receipts and deliveries of relevant products with quantity, volume in m³,
+  partner name, address,
   e-mail, website and DDS references, exportable to Excel, for the 5-year retention period;
 - **TRACES verification**: checks a reference and verification number pair with the
   `verifyDeclaration` web service (acceptance or production environment).

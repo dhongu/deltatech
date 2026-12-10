@@ -51,6 +51,7 @@ class TestEudr(AccountTestInvoicingCommon):
                 "is_storable": True,
                 "tracking": "lot",
                 "weight": 700.0,
+                "volume": 0.35,
                 "eudr_relevant": True,
                 "eudr_hs_code_id": cls.hs_4407.id,
                 "eudr_species_common": "Oak",
@@ -166,6 +167,8 @@ class TestEudr(AccountTestInvoicingCommon):
         expected |= {"940330", "940340", "940350", "940360", "940391", "94061000"}
         self.assertEqual(codes, expected)
         self.assertFalse([c for c in codes if c.startswith("49")])
+        cubic = self.env["eudr.hs.code"].search([("supplementary_unit", "=", "MTQ")]).mapped("code")
+        self.assertEqual(sorted(cubic), ["4403", "4406", "4407", "4408", "4412"])
 
     def test_ca02_product_requires_lots(self):
         """CA2: a relevant product needs its heading and lot tracking."""
@@ -255,6 +258,8 @@ class TestEudr(AccountTestInvoicingCommon):
                     "hs_code_id": self.hs_4407.id,
                     "species_scientific": "Quercus robur",
                     "net_mass_kg": 1400.0,
+                    "supplementary_unit": "MTQ",
+                    "supplementary_qty": 0.7,
                     "picking_id": picking.id,
                 }
             ],
@@ -268,6 +273,28 @@ class TestEudr(AccountTestInvoicingCommon):
         statement.write({"reference": "26ROABCDEFGHIJ", "verification": "VN-2026-ABC12"})
         statement.action_mark_filed()
         self.assertEqual(statement.state, "filed")
+
+    def test_ca06_volume_from_cubic_meter_uom(self):
+        """CA6: a product sold in m³ gives its volume by conversion, not by product volume."""
+        cubic_meter = self.env.ref("uom.product_uom_cubic_meter")
+        cubic_meter.active = True
+        beams = self.env["product.product"].create(
+            {
+                "name": "Spruce beams",
+                "type": "consu",
+                "is_storable": True,
+                "tracking": "lot",
+                "uom_id": cubic_meter.id,
+                "weight": 450.0,
+                "eudr_relevant": True,
+                "eudr_hs_code_id": self.hs_4407.id,
+            }
+        )
+        picking = self._receipt(self.ua_supplier, beams, "L-M3", qty=3.0, places=self._place())
+        picking.button_validate()
+        self.assertEqual(picking.move_line_ids.eudr_volume_m3, 3.0)
+        self.assertEqual(picking.eudr_statement_ids.supplementary_qty, 3.0)
+        self.assertEqual(picking.eudr_statement_ids.net_mass_kg, 1350.0)
 
     def test_ca07_production_inherits_statements(self):
         """CA7: a lot produced from L1 (DDS A) and L2 (DDS B) shows both statements."""
@@ -338,6 +365,7 @@ class TestEudr(AccountTestInvoicingCommon):
         self.assertEqual(out_line.eudr_partner_email, "shop@example.com")
         self.assertEqual(out_line.eudr_partner_website, "https://shop.example.com")
         self.assertIn("Brasov", out_line.eudr_partner_street)
+        self.assertAlmostEqual(receipt.move_line_ids.eudr_volume_m3, 0.35)
         self.assertNotIn(self.screw, lines.product_id)
         export = lines.export_data(["product_id", "lot_id", "picking_partner_id", "eudr_statement_ids"])
         self.assertTrue(export["datas"])
@@ -385,6 +413,18 @@ class TestEudr(AccountTestInvoicingCommon):
         self.assertEqual(dds.verify_result, "NON_EXISTENT")
         problems = self.env["eudr.statement"].search([("verify_result", "in", ("NON_EXISTENT", "EXISTING_NON_USABLE"))])
         self.assertIn(dds, problems)
+
+    def test_ca11_receipt_flags_traces_problem(self):
+        """CA11: a receipt using a statement not found in TRACES gets the TRACES problem status."""
+        self._set_credentials()
+        dds = self._statement("26ROVERIFY0003", verification="VN-VERIFY-3")
+        picking = self._receipt(self.ro_supplier, self.lumber, "L-TRACES", qty=1.0, statements=dds)
+        picking.button_validate()
+        self.assertEqual(picking.eudr_status, "ok")
+        with self._mock_post(content=NOT_FOUND):
+            dds.action_verify_traces()
+        picking.invalidate_recordset(["eudr_status"])
+        self.assertEqual(picking.eudr_status, "problem")
 
     def test_ca12_verify_errors(self):
         """CA12: missing credentials and a refused key give a readable message."""

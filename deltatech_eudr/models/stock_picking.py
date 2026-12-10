@@ -5,6 +5,8 @@ from collections import defaultdict
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from .eudr_statement import TRACES_PROBLEM_RESULTS
+
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
@@ -32,7 +34,12 @@ class StockPicking(models.Model):
     )
     eudr_required = fields.Boolean(compute="_compute_eudr")
     eudr_status = fields.Selection(
-        [("na", "Not applicable"), ("ok", "Complete"), ("missing", "EUDR data missing")],
+        [
+            ("na", "Not applicable"),
+            ("ok", "Complete"),
+            ("missing", "EUDR data missing"),
+            ("problem", "TRACES problem"),
+        ],
         compute="_compute_eudr",
     )
 
@@ -57,6 +64,7 @@ class StockPicking(models.Model):
         "eudr_statement_ids",
         "eudr_production_place_ids",
         "state",
+        "eudr_statement_ids.verify_result",
     )
     def _compute_eudr(self):
         for picking in self:
@@ -67,6 +75,10 @@ class StockPicking(models.Model):
                 picking.eudr_status = "na"
             elif picking._eudr_lines_missing():
                 picking.eudr_status = "missing"
+            elif (picking.eudr_statement_ids | picking.eudr_lot_statement_ids).filtered(
+                lambda statement: statement.verify_result in TRACES_PROBLEM_RESULTS
+            ):
+                picking.eudr_status = "problem"
             else:
                 picking.eudr_status = "ok"
 
@@ -111,6 +123,9 @@ class StockPicking(models.Model):
                 for heading, heading_lines in by_heading.items():
                     product = heading_lines[0].product_id
                     net_mass = sum(line.quantity * line.product_id.weight for line in heading_lines)
+                    supplementary_qty = 0.0
+                    if heading.supplementary_unit == "MTQ":
+                        supplementary_qty = sum(line._eudr_volume_m3() for line in heading_lines)
                     new_statements |= statement_model.create(
                         {
                             "source": "own",
@@ -121,6 +136,8 @@ class StockPicking(models.Model):
                             "species_common": product.eudr_species_common,
                             "species_scientific": product.eudr_species_scientific,
                             "net_mass_kg": net_mass,
+                            "supplementary_unit": heading.supplementary_unit,
+                            "supplementary_qty": supplementary_qty,
                             "production_place_ids": [fields.Command.set(picking.eudr_production_place_ids.ids)],
                             "internal_reference": picking.name,
                             "picking_id": picking.id,
