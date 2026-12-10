@@ -2,30 +2,11 @@
 # See README.rst file on addons root folder for license details
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
-from odoo.tools.safe_eval import safe_eval
-
-
-class StockPickingType(models.Model):
-    _inherit = "stock.picking.type"
-
-    postponed = fields.Boolean(string="Postponed")
 
 
 class StockPicking(models.Model):
     _inherit = "stock.picking"
 
-    @api.model
-    def _default_postponed(self):
-        picking_type = self.env["stock.picking.type"].browse(self.env.context.get("default_picking_type_id"))
-
-        return picking_type.postponed
-
-    postponed = fields.Boolean(
-        string="Postponed",
-        tracking=True,
-        default=lambda self: self._default_postponed(),
-    )
     delivery_state = fields.Selection(
         [
             ("draft", "Draft"),
@@ -70,12 +51,8 @@ class StockPicking(models.Model):
 
     @api.depends("move_type", "move_ids.state", "move_ids.picking_id", "postponed")
     def _compute_state(self):
+        # the postponed transfers are put in Waiting by deltatech_picking_postponed
         res = super()._compute_state()
-
-        for picking in self.filtered(lambda p: p.state == "assigned"):
-            if picking.postponed:
-                picking.state = "waiting"
-
         picking_in_progress = self.filtered(lambda p: p.state in ["assigned", "waiting", "confirmed"])
         remaining = self - picking_in_progress
         for picking in picking_in_progress:
@@ -85,19 +62,3 @@ class StockPicking(models.Model):
 
         remaining.available_state = False
         return res
-
-    def button_validate(self):
-        for picking in self:
-            if picking.postponed:
-                raise UserError(self.env._("The transfer %s is postponed", picking.name))
-
-        return super().button_validate()
-
-    def _create_backorder(self, backorder_moves=None):
-        backorders = super()._create_backorder(backorder_moves=backorder_moves)
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        postponed = get_param("backorders.postponed", default="False")
-        postponed = safe_eval(postponed)
-        if postponed:
-            backorders.write({"postponed": True})
-        return backorders

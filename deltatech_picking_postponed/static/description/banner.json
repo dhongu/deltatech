@@ -1,0 +1,10 @@
+{
+  "title": "Postponed Transfers",
+  "summary": "Hold a transfer until it is released",
+  "features": [
+    "Postponed transfers wait in Waiting",
+    "Validation blocked until release",
+    "Ribbon and filter for the warehouse"
+  ],
+  "max_features": 3
+}
