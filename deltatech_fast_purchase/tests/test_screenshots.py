@@ -65,9 +65,7 @@ class TestFastPurchaseScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
         warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
         warehouse.write({"name": "Depozit central", "code": "DEP"})
         warehouse.in_type_id.name = "Recepții"
-        cls.vendor = env["res.partner"].create(
-            {"name": "Furnizor Birotică SRL", "country_id": env.ref("base.ro").id, "is_company": True}
-        )
+        cls.vendor = env["res.partner"].create({"name": "Furnizor Birotică SRL", "country_id": env.ref("base.ro").id})
         cls.product = env["product.product"].create(
             {
                 "name": "Hârtie copiator A4",
