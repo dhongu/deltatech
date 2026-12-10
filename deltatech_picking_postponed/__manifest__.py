@@ -3,7 +3,7 @@
 {
     "name": "Postponed Transfers",
     "summary": "Postpone a transfer: it waits and cannot be validated until it is released",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",

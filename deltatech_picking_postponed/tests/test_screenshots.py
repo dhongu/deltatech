@@ -96,7 +96,7 @@ class TestPickingPostponedScreenshots(ScreenshotCase or object):
         roller = product("Trafalet 25 cm", "TR-25", 40)
 
         def partner(name, city):
-            return env["res.partner"].create({"name": name, "is_company": True, "city": city, "lang": "ro_RO"})
+            return env["res.partner"].create({"name": name, "city": city, "lang": "ro_RO"})
 
         def delivery(customer, origin, lines, postponed):
             # fără mesajul „Transfer creat", scris în limba seed-ului și în capturile EN

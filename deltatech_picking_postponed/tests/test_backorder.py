@@ -55,7 +55,7 @@ class TestBackorder(TransactionCase):
         self.assertFalse(backorder.postponed)
 
     def test_split_transfer_postponed(self):
-        self.env["ir.config_parameter"].sudo().set_param("backorders.postponed", "True")
+        self.env["ir.config_parameter"].sudo().set_bool("backorders.postponed", True)
         picking = self._create_partial_picking()
         picking.action_split_transfer()
 

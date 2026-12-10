@@ -3,7 +3,6 @@
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.safe_eval import safe_eval
 
 
 class StockPickingType(models.Model):
@@ -40,9 +39,10 @@ class StockPicking(models.Model):
                 raise UserError(self.env._("The transfer %s is postponed", picking.name))
         return super().button_validate()
 
-    def _create_backorder(self, backorder_moves=None):
-        backorders = super()._create_backorder(backorder_moves=backorder_moves)
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        if safe_eval(get_param("backorders.postponed", default="False")):
+    def _create_backorder(self, backorder_moves=None, from_manual_backorder=False):
+        backorders = super()._create_backorder(
+            backorder_moves=backorder_moves, from_manual_backorder=from_manual_backorder
+        )
+        if self.env["ir.config_parameter"].sudo().get_bool("backorders.postponed"):
             backorders.write({"postponed": True})
         return backorders
