@@ -13,6 +13,7 @@ POLYGON_AREA_LIMIT_HA = 4.0
 
 class EudrProductionPlace(models.Model):
     _name = "eudr.production.place"
+    _check_company_auto = True
     _description = "EUDR production place (plot of land)"
     _inherit = ["mail.thread"]
     _order = "id desc"
@@ -21,7 +22,7 @@ class EudrProductionPlace(models.Model):
     reference = fields.Char(
         help="External reference of the plot, e.g. the SUMAL APV or the forest management unit.",
     )
-    producer_id = fields.Many2one("res.partner", string="Producer", tracking=True)
+    producer_id = fields.Many2one("res.partner", string="Producer", tracking=True, check_company=True)
     country_id = fields.Many2one("res.country", string="Country of production", required=True, tracking=True)
     area_ha = fields.Float(string="Area (ha)", digits=(16, 4), tracking=True)
     geojson = fields.Text(
@@ -34,7 +35,13 @@ class EudrProductionPlace(models.Model):
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
     active = fields.Boolean(default=True)
     lot_ids = fields.Many2many(
-        "stock.lot", "eudr_lot_production_place_rel", "place_id", "lot_id", string="Lots", readonly=True
+        "stock.lot",
+        "eudr_lot_production_place_rel",
+        "place_id",
+        "lot_id",
+        string="Lots",
+        readonly=True,
+        check_company=True,
     )
 
     @api.model

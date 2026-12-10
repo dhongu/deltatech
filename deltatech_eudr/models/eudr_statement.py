@@ -17,6 +17,7 @@ TRACES_PROBLEM_RESULTS = ("NON_EXISTENT", "EXISTING_NON_USABLE")
 
 class EudrStatement(models.Model):
     _name = "eudr.statement"
+    _check_company_auto = True
     _description = "EUDR due diligence statement"
     _inherit = ["mail.thread"]
     _order = "id desc"
@@ -47,7 +48,7 @@ class EudrStatement(models.Model):
         default="filed",
         tracking=True,
     )
-    partner_id = fields.Many2one("res.partner", string="Supplier", tracking=True)
+    partner_id = fields.Many2one("res.partner", string="Supplier", tracking=True, check_company=True)
     hs_code_id = fields.Many2one("eudr.hs.code", string="HS heading")
     species_common = fields.Char(string="Species (common name)")
     species_scientific = fields.Char(string="Species (scientific name)")
@@ -60,9 +61,12 @@ class EudrStatement(models.Model):
         "statement_id",
         "place_id",
         string="Production places",
+        check_company=True,
     )
-    lot_ids = fields.Many2many("stock.lot", "eudr_lot_statement_rel", "statement_id", "lot_id", string="Lots")
-    picking_id = fields.Many2one("stock.picking", string="Created from", readonly=True, copy=False)
+    lot_ids = fields.Many2many(
+        "stock.lot", "eudr_lot_statement_rel", "statement_id", "lot_id", string="Lots", check_company=True
+    )
+    picking_id = fields.Many2one("stock.picking", string="Created from", readonly=True, copy=False, check_company=True)
     verify_result = fields.Selection(
         [
             ("EXISTING_USABLE", "Usable"),

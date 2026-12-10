@@ -122,7 +122,7 @@ class StockPicking(models.Model):
                     by_heading[line.product_id.eudr_hs_code_id] |= line
                 for heading, heading_lines in by_heading.items():
                     product = heading_lines[0].product_id
-                    net_mass = sum(line.quantity * line.product_id.weight for line in heading_lines)
+                    net_mass = sum(line._eudr_product_qty() * line.product_id.weight for line in heading_lines)
                     supplementary_qty = 0.0
                     if heading.supplementary_unit == "MTQ":
                         supplementary_qty = sum(line._eudr_volume_m3() for line in heading_lines)

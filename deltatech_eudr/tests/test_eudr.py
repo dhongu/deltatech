@@ -274,6 +274,17 @@ class TestEudr(AccountTestInvoicingCommon):
         statement.action_mark_filed()
         self.assertEqual(statement.state, "filed")
 
+    def test_ca06_net_mass_converts_line_uom(self):
+        """CA6: a receipt line in dozens gives the net mass and volume of 12 units each."""
+        dozen = self.env.ref("uom.product_uom_dozen")
+        dozen.active = True
+        picking = self._receipt(self.ua_supplier, self.lumber, "L-DZ", qty=1.0, places=self._place())
+        picking.move_ids.move_line_ids.uom_id = dozen
+        picking.button_validate()
+        statement = picking.eudr_statement_ids
+        self.assertAlmostEqual(statement.net_mass_kg, 12 * 700.0)
+        self.assertAlmostEqual(statement.supplementary_qty, 12 * 0.35)
+
     def test_ca06_volume_from_cubic_meter_uom(self):
         """CA6: a product sold in m³ gives its volume by conversion, not by product volume."""
         cubic_meter = self.env.ref("uom.product_uom_cubic_meter")
