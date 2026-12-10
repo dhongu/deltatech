@@ -16,26 +16,33 @@ Fast Purchase
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_fast_purchase
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_fast_purchase/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2081%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_fast_purchase
     :alt: 5 automated tests · 81% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Orders received in full and billed at once should not need three
 separate steps. This module adds purchase order buttons that confirm,
 receive and bill in one click.
 
 - **One-click flow**: After a prompt, the *Confirm, Receipt and Bill*
-  button on a draft order, or *Receipt and Bill* on a confirmed one,
-  confirms the order if needed, receives it and creates and opens the
-  vendor bill.
+  button on a request for quotation (draft or sent), or *Receipt and
+  Bill* on a confirmed order, confirms the order if needed, receives it
+  and creates and opens the vendor bill in draft.
+- **Safe stop**: The action stops with a message, without receiving or
+  billing, when the order still needs a manager's approval, when a
+  receipt cannot be validated, or when the order has nothing left to
+  bill.
 - **Automatic receipt**: Each ready receipt is validated with the
-  ordered quantities and the order date as period date. Its source
-  document becomes the order's vendor reference, or the order name, and
-  its notice mark is cleared. A waiting receipt is reserved first; if
-  that fails, the action stops with *The stock transfer cannot be
-  validated!*
+  ordered quantities; if the configuration creates a stock valuation
+  entry at receipt, it is dated with the order date. Its source document
+  becomes the order's vendor reference, or the order name, and its
+  notice mark is cleared. A waiting receipt is reserved first; if that
+  fails, the action stops with *The stock transfer cannot be validated!*
 - **Receipt Notice**: The *Receipt Notice* button on a confirmed order
   sets the notice mark on its ready receipts and opens the order's
   receipts, without validating anything.
@@ -44,17 +51,101 @@ receive and bill in one click.
   the notice mark on.
 
 The module depends on ``purchase_stock`` and ``stock``; the order
-buttons are for internal users. The *Confirm, Receipt and Bill* button
-also appears on a sent quotation, which it does not confirm or receive.
-The notice mark is only stored and passed on.
+buttons are for internal users. The notice mark is only stored and
+passed on.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open a request for quotation (**Purchase → Orders → Requests for
+   Quotation**), in **RFQ** or **RFQ Sent** state, and fill in **Vendor
+   Reference** with the number of the vendor bill. Click **Confirm,
+   Receipt and Bill**. Use it only for goods received in full together
+   with the vendor bill; for goods received on a delivery note only, use
+   **Receipt Notice** (step 6).
+
+   |Request for quotation in RFQ Sent state, with the Confirm, Receipt
+   and Bill button and the Vendor Reference highlighted|
+
+2. Confirm the prompt with **Ok** only when the goods arrived in full,
+   with the quantities and prices of the order.
+
+   |Confirmation dialog asking whether to make the automatic receipt
+   with the order quantities and prices|
+
+3. The order is confirmed, its receipt is validated with the ordered
+   quantities and the vendor bill opens in draft. Check the lines, set
+   the **Bill Date** and the bill reference from the vendor document,
+   then confirm the bill.
+
+   |Draft vendor bill created from the order, with the ordered quantity
+   and price|
+
+4. Back on the order, **Received** and **Billed** show the ordered
+   quantity, and the **Receipt** and **Vendor Bills** smart buttons open
+   the created documents.
+
+   |Purchase order with Received and Billed filled in and the Receipt
+   and Vendor Bills smart buttons highlighted|
+
+5. The receipt is **Done**; its **Source Document** is the vendor
+   reference, or the order number when the reference is empty. Its
+   **Invoice** button opens the vendor bills of the order.
+
+   |Done receipt with the Invoice button and the Source Document
+   highlighted|
+
+6. On a confirmed order, **Receipt and Bill** receives and bills it the
+   same way, and **Receipt Notice** marks its ready receipts as received
+   on a delivery note and opens them.
+
+   |Confirmed purchase order with the Receipt and Bill and Receipt
+   Notice buttons highlighted|
+
+7. **Receipt Notice** does not validate anything: the receipt stays
+   **Ready**, to be validated with **Validate** after counting the
+   goods.
+
+   |Receipt opened by Receipt Notice, in Ready state, with the Validate
+   button highlighted|
+
+8. The action stops with a message and changes nothing when the order
+   still needs a manager's approval, when a receipt cannot be validated,
+   or when the order has nothing left to bill.
+
+   |Invalid Operation dialog: there is nothing to bill on the purchase
+   order|
+
+.. |Request for quotation in RFQ Sent state, with the Confirm, Receipt and Bill button and the Vendor Reference highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/01_cerere_oferta_trimisa.png
+.. |Confirmation dialog asking whether to make the automatic receipt with the order quantities and prices| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/02_dialog_confirmare.png
+.. |Draft vendor bill created from the order, with the ordered quantity and price| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/03_factura_ciorna.png
+.. |Purchase order with Received and Billed filled in and the Receipt and Vendor Bills smart buttons highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/04_comanda_receptionata_facturata.png
+.. |Done receipt with the Invoice button and the Source Document highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/05_receptie_validata.png
+.. |Confirmed purchase order with the Receipt and Bill and Receipt Notice buttons highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/06_comanda_confirmata.png
+.. |Receipt opened by Receipt Notice, in Ready state, with the Validate button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/07_receptie_aviz.png
+.. |Invalid Operation dialog: there is nothing to bill on the purchase order| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fast_purchase/static/description/en/08_eroare_nimic_de_facturat.png
+
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-10)
+-----------------------
+
+- "Confirm, Receipt and Bill" now also confirms a request for quotation
+  that was already sent; before, it skipped the confirmation and could
+  create a bill with zero quantities (#3387).
+- The action stops with a clear message when the order is waiting for
+  approval, when a receipt cannot be validated or when there is nothing
+  to bill.
+- The *Invoice* button on a done receipt whose order has no vendor bill
+  yet no longer raises a server error; it does nothing.
+- Consultant sheet with screenshots (Romanian) and usage guide with
+  screenshots (English).
 
 20.0.1.0.3 (2026-12-08)
 -----------------------
