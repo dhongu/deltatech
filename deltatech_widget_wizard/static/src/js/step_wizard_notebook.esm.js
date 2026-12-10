@@ -47,7 +47,7 @@ export class StepWizardNotebook extends Notebook {
 
     setup() {
         this.wizard = this.env.stepWizard;
-        this.progress = proxy({reached: 0});
+        this.progress = proxy({reached: new Set()});
         super.setup();
         this.notification = useService("notification");
         this.orm = useService("orm");
@@ -135,7 +135,8 @@ export class StepWizardNotebook extends Notebook {
     }
 
     isReachable(index) {
-        return index <= this.progress.reached;
+        // Steps before the current one were passed; later ones only if reached before
+        return index <= this.currentIndex || this.progress.reached.has(this.steps[index]?.id);
     }
 
     stepClass(index) {
@@ -175,15 +176,21 @@ export class StepWizardNotebook extends Notebook {
         }
         try {
             for (let i = current; i < index; i++) {
-                if (!(await this.validateStep(steps[i], i))) {
-                    if (i !== current) {
+                let valid = false;
+                try {
+                    valid = await this.validateStep(steps[i], i);
+                } finally {
+                    // Stop on the step that failed (also when its Python check raised)
+                    if (!valid && i !== current) {
                         await this.activatePage(steps[i].id);
                     }
+                }
+                if (!valid) {
                     return false;
                 }
             }
             await this.activatePage(steps[index].id);
-            this.progress.reached = Math.max(this.progress.reached, index);
+            this.progress.reached.add(steps[index].id);
             return true;
         } finally {
             if (this.wizard) {
@@ -215,7 +222,7 @@ export class StepWizardNotebook extends Notebook {
         const invalid = [...new Set(step.fieldNames)].filter((name) => record.isFieldInvalid(name));
         if (invalid.length) {
             this.notification.add(invalid.map((name) => this.fieldLabel(name)).join(", "), {
-                title: _t("Invalid fields:"),
+                title: _t("Invalid fields"),
                 type: "danger",
             });
             return false;

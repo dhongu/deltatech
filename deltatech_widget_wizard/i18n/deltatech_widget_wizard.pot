@@ -57,7 +57,7 @@ msgstr ""
 #. module: deltatech_widget_wizard
 #. odoo-javascript
 #: code:addons/deltatech_widget_wizard/static/src/js/step_wizard_notebook.esm.js:0
-msgid "Invalid fields:"
+msgid "Invalid fields"
 msgstr ""
 
 #. module: deltatech_widget_wizard

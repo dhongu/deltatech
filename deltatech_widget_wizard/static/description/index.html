@@ -52,6 +52,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Long Odoo wizards show every field at once, and the user finds out what is missing only
 when pressing the confirm button. This module turns a backend wizard (a <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">TransientModel</code>
 form opened in a dialog) into a step-by-step assistant, without Python code in the wizard.</p>
@@ -63,11 +67,11 @@ previous step and keeps the values. A step already reached can be opened from th
 bar.</p>
 <p><strong>Summary before confirming</strong>: the last step lists, per step, every field and its value.
 The wizard's own confirm button appears only there; <em>Cancel</em> stays available on every step.</p>
-<p><strong>Mobile ready</strong>: on small screens (the dialog opens as a bottom sheet) the progress bar
+<p><strong>Mobile ready</strong>: on small screens (the dialog opens full screen) the progress bar
 collapses to "Step 2 of 3" with a progress line, and <em>Back</em> / <em>Next</em> stay in the footer.</p>
 <p><strong>Declared in XML</strong>: add <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">js_class="step_wizard"</code> on the form and put the fields in
 notebook pages. Without the module the same view still works, as tabs.</p>
-<p>The module also applies the steps to <strong>Settings &#8250; Translations &#8250; Export Translation</strong>, as a
+<p>The module also applies the steps to <strong>Settings &#8250; Translations &#8250; Import / Export &#8250; Export Translation</strong> (developer mode), as a
 working example.</p>
 <p>The behaviour follows the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sap.m.Wizard</code> control of OpenUI5; no OpenUI5 code is used.</p>
 </div>
@@ -113,16 +117,103 @@ working example.</p>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
-<li>Open <strong>Settings &#8250; Translations &#8250; Export Translation</strong> (or any wizard declared with
-   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">js_class="step_wizard"</code>).</li>
-<li>The dialog shows the steps <em>Language &amp; format</em>, <em>What to export</em> and <em>Summary</em>. Fill the
-   first step and press <strong>Next</strong>.</li>
-<li>On <em>What to export</em>, choose <strong>Model</strong> and press <strong>Next</strong> without a model: the step does
-   not change and the field is marked in red. Choose a model and press <strong>Next</strong> again. An
-   invalid domain is refused by the Python check of the step.</li>
-<li>Check the values on <strong>Summary</strong>, then press <strong>Export</strong>. <strong>Back</strong> returns to any earlier
-   step; <strong>Cancel</strong> closes the wizard at any time.</li>
+<li>Open <strong>Settings &#8250; Translations &#8250; Import / Export &#8250; Export Translation</strong> (the
+   <em>Translations</em> menu needs developer mode), or any wizard declared with
+   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">js_class="step_wizard"</code>.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Settings app with the Translations menu open and Export Translation highlighted under Import / Export" src="en/01_meniu_export_traducere.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Settings app with the Translations menu open and Export Translation highlighted under Import / Export</span>
+  </div>
+</div>
+<ol start="2">
+<li>The dialog shows the steps <em>Language &amp; format</em>, <em>What to export</em> and <em>Summary</em>, and only
+   the fields of the first step. The footer has <strong>Next</strong> and <strong>Discard</strong>; <strong>Export</strong> is not
+   shown yet. Fill the first step and press <strong>Next</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Step 1 of Export Translation: progress bar with three numbered steps, the Language and File Format fields, and the Next button" src="en/02_pas1_limba_format.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Step 1 of Export Translation: progress bar with three numbered steps, the Language and File Format fields, and the Next button</span>
+  </div>
+</div>
+<ol start="3">
+<li>On <em>What to export</em>, choose <strong>Model</strong> and press <strong>Next</strong> without a model: the step does
+   not change, the field is marked in red and a notification names it. The first step is
+   now checked on the progress bar and <strong>Back</strong> returns to it, keeping the values.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Step 2 refused: Model to Export is empty and red, the Invalid fields notification names it, step 1 is checked and Back is shown" src="en/03_pas2_model_obligatoriu.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Step 2 refused: Model to Export is empty and red, the Invalid fields notification names it, step 1 is checked and Back is shown</span>
+  </div>
+</div>
+<ol start="4">
+<li>Choose a model (for example <strong>Country</strong>) and, if needed, a domain. A domain the domain
+   editor accepts but the model cannot use is refused by the Python check of the step.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Step 2 with Country and the domain id = abc: the Invalid Operation dialog says The domain is not valid for Country" src="en/04_pas2_domeniu_invalid.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Step 2 with Country and the domain id = abc: the Invalid Operation dialog says The domain is not valid for Country</span>
+  </div>
+</div>
+<ol start="5">
+<li>Check the values on <strong>Summary</strong>, then press <strong>Export</strong>. <strong>Back</strong>, or a click on a step
+   already reached, returns to an earlier step; <strong>Discard</strong> closes the wizard at any time.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Summary step listing Language, File Format, Export Type, Model to Export and Model Domain, with the Export button in the footer" src="en/05_rezumat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Summary step listing Language, File Format, Export Type, Model to Export and Model Domain, with the Export button in the footer</span>
+  </div>
+</div>
+<ol start="6">
+<li>The wizard shows its result as before, without steps: <em>Export Complete</em> and the file.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Export Complete screen with the res_country.pot file and the Close button, without progress bar" src="en/06_export_terminat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Export Complete screen with the res_country.pot file and the Close button, without progress bar</span>
+  </div>
+</div>
+<p>On a phone the progress bar collapses to "Step 2 of 3" with a progress line, and <strong>Back</strong> /
+<strong>Next</strong> stay in the footer.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Export Translation on a phone: Step 2 of 3 with a progress line, and Back and Next in the footer" src="en/07_mobil_pas2.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Export Translation on a phone: Step 2 of 3 with a progress line, and Back and Next in the footer</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>

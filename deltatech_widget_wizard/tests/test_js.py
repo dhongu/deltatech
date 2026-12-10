@@ -32,7 +32,7 @@ class TestStepWizardJs(HttpCase):
 
 @tagged("post_install", "-at_install")
 class TestStepWizardJsMobile(TestStepWizardJs):
-    """CA10: the same Hoot tests on a phone-sized, touch browser (bottom sheet dialog)."""
+    """CA10: the same Hoot tests on a phone-sized, touch browser (full screen dialog)."""
 
     browser_size = "375x667"
     touch_enabled = True
@@ -44,5 +44,5 @@ class TestStepWizardJsMobile(TestStepWizardJs):
         self.skipTest("desktop only")
 
     def test_hoot_mobile(self):
-        """CA10: Hoot unit tests, mobile (bottom sheet dialog)."""
+        """CA10: Hoot unit tests, mobile (full screen dialog)."""
         self._run_hoot("mobile")

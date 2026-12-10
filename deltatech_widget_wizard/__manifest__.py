@@ -28,6 +28,7 @@
     },
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
+    "consultant_sheet": "full",
     "development_status": "Beta",
     "maintainers": ["dhongu"],
 }

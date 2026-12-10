@@ -58,8 +58,8 @@ msgstr "ID"
 #. module: deltatech_widget_wizard
 #. odoo-javascript
 #: code:addons/deltatech_widget_wizard/static/src/js/step_wizard_notebook.esm.js:0
-msgid "Invalid fields:"
-msgstr "Câmpuri invalide:"
+msgid "Invalid fields"
+msgstr "Câmpuri invalide"
 
 #. module: deltatech_widget_wizard
 #: model_terms:ir.ui.view,arch_db:deltatech_widget_wizard.wizard_lang_export_step_wizard

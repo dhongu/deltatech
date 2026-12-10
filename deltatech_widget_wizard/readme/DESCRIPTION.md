@@ -13,13 +13,13 @@ bar.
 **Summary before confirming**: the last step lists, per step, every field and its value.
 The wizard's own confirm button appears only there; *Cancel* stays available on every step.
 
-**Mobile ready**: on small screens (the dialog opens as a bottom sheet) the progress bar
+**Mobile ready**: on small screens (the dialog opens full screen) the progress bar
 collapses to "Step 2 of 3" with a progress line, and *Back* / *Next* stay in the footer.
 
 **Declared in XML**: add `js_class="step_wizard"` on the form and put the fields in
 notebook pages. Without the module the same view still works, as tabs.
 
-The module also applies the steps to **Settings › Translations › Export Translation**, as a
+The module also applies the steps to **Settings › Translations › Import / Export › Export Translation** (developer mode), as a
 working example.
 
 The behaviour follows the `sap.m.Wizard` control of OpenUI5; no OpenUI5 code is used.

@@ -16,8 +16,11 @@ Step Wizard
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_widget_wizard
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_widget_wizard/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Long Odoo wizards show every field at once, and the user finds out what
 is missing only when pressing the confirm button. This module turns a
@@ -37,16 +40,16 @@ values. A step already reached can be opened from the progress bar.
 field and its value. The wizard's own confirm button appears only there;
 *Cancel* stays available on every step.
 
-**Mobile ready**: on small screens (the dialog opens as a bottom sheet)
-the progress bar collapses to "Step 2 of 3" with a progress line, and
-*Back* / *Next* stay in the footer.
+**Mobile ready**: on small screens (the dialog opens full screen) the
+progress bar collapses to "Step 2 of 3" with a progress line, and *Back*
+/ *Next* stay in the footer.
 
 **Declared in XML**: add ``js_class="step_wizard"`` on the form and put
 the fields in notebook pages. Without the module the same view still
 works, as tabs.
 
-The module also applies the steps to **Settings › Translations › Export
-Translation**, as a working example.
+The module also applies the steps to **Settings › Translations › Import
+/ Export › Export Translation** (developer mode), as a working example.
 
 The behaviour follows the ``sap.m.Wizard`` control of OpenUI5; no
 OpenUI5 code is used.
@@ -109,17 +112,62 @@ inherited one):
 Usage
 =====
 
-1. Open **Settings › Translations › Export Translation** (or any wizard
-   declared with ``js_class="step_wizard"``).
+1. Open **Settings › Translations › Import / Export › Export
+   Translation** (the *Translations* menu needs developer mode), or any
+   wizard declared with ``js_class="step_wizard"``.
+
+   |Settings app with the Translations menu open and Export Translation
+   highlighted under Import / Export|
+
 2. The dialog shows the steps *Language & format*, *What to export* and
-   *Summary*. Fill the first step and press **Next**.
+   *Summary*, and only the fields of the first step. The footer has
+   **Next** and **Discard**; **Export** is not shown yet. Fill the first
+   step and press **Next**.
+
+   |Step 1 of Export Translation: progress bar with three numbered
+   steps, the Language and File Format fields, and the Next button|
+
 3. On *What to export*, choose **Model** and press **Next** without a
-   model: the step does not change and the field is marked in red.
-   Choose a model and press **Next** again. An invalid domain is refused
+   model: the step does not change, the field is marked in red and a
+   notification names it. The first step is now checked on the progress
+   bar and **Back** returns to it, keeping the values.
+
+   |Step 2 refused: Model to Export is empty and red, the Invalid fields
+   notification names it, step 1 is checked and Back is shown|
+
+4. Choose a model (for example **Country**) and, if needed, a domain. A
+   domain the domain editor accepts but the model cannot use is refused
    by the Python check of the step.
-4. Check the values on **Summary**, then press **Export**. **Back**
-   returns to any earlier step; **Cancel** closes the wizard at any
-   time.
+
+   |Step 2 with Country and the domain id = abc: the Invalid Operation
+   dialog says The domain is not valid for Country|
+
+5. Check the values on **Summary**, then press **Export**. **Back**, or
+   a click on a step already reached, returns to an earlier step;
+   **Discard** closes the wizard at any time.
+
+   |Summary step listing Language, File Format, Export Type, Model to
+   Export and Model Domain, with the Export button in the footer|
+
+6. The wizard shows its result as before, without steps: *Export
+   Complete* and the file.
+
+   |Export Complete screen with the res_country.pot file and the Close
+   button, without progress bar|
+
+On a phone the progress bar collapses to "Step 2 of 3" with a progress
+line, and **Back** / **Next** stay in the footer.
+
+|Export Translation on a phone: Step 2 of 3 with a progress line, and
+Back and Next in the footer|
+
+.. |Settings app with the Translations menu open and Export Translation highlighted under Import / Export| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/01_meniu_export_traducere.png
+.. |Step 1 of Export Translation: progress bar with three numbered steps, the Language and File Format fields, and the Next button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/02_pas1_limba_format.png
+.. |Step 2 refused: Model to Export is empty and red, the Invalid fields notification names it, step 1 is checked and Back is shown| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/03_pas2_model_obligatoriu.png
+.. |Step 2 with Country and the domain id = abc: the Invalid Operation dialog says The domain is not valid for Country| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/04_pas2_domeniu_invalid.png
+.. |Summary step listing Language, File Format, Export Type, Model to Export and Model Domain, with the Export button in the footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/05_rezumat.png
+.. |Export Complete screen with the res_country.pot file and the Close button, without progress bar| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/06_export_terminat.png
+.. |Export Translation on a phone: Step 2 of 3 with a progress line, and Back and Next in the footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_wizard/static/description/en/07_mobil_pas2.png
 
 Changelog
 =========

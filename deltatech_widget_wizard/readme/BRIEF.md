@@ -90,11 +90,12 @@ of what will be done before the original confirm button.
   the last page.
 - **CA9:** When no page is visible (e.g. the wizard moved to its result state) → no progress bar,
   no *Back*/*Next*; the form and footer behave as without the module.
-- **CA10:** On a small screen (mobile, `bottom_sheet` dialog) → the progress bar collapses to
+- **CA10:** On a small screen (mobile, the dialog opens full screen) → the progress bar collapses to
   "Step n of m · Title" with a progress line; *Back*/*Next* stay in the footer.
-- **CA11 (demo):** Settings → Translations → Export Translation opens in 3 steps
-  (Language & format, What to export, Summary); with *Model* chosen and no model, *Next* on step 2
-  is refused; exporting from the summary step produces the file as before.
+- **CA11 (demo):** Settings → Translations → Import / Export → Export Translation (developer
+  mode) opens in 3 steps (Language & format, What to export, Summary); with *Model* chosen and no
+  model, *Next* on step 2 is refused; an invalid domain is refused by the step's Python check;
+  exporting from the summary step produces the file as before.
 
 ## Edge cases
 
@@ -119,7 +120,8 @@ of what will be done before the original confirm button.
 | Python check transport | values sent with the call, method run on `new()` | Saving the wizard on each step would trigger required-field checks of later steps. |
 | Summary content | field label + formatted value, per step | Same values the user typed, no extra configuration. |
 | Original buttons | `special="cancel"` always visible, the others only on the last step | Cancel must always be possible; confirm only after the summary. |
-| Progress bar click | only on steps already reached | Like `sap.m.Wizard`: forward only through validation. |
+| Progress bar click | only on steps already reached (kept by step, not by position) | Like `sap.m.Wizard`: forward only through validation. A forward jump checks every step left behind and stops on the first one that fails. |
+| Mobile | compact progress when the UI is small (dialog full screen) | Odoo 20 opens dialogs full screen on small screens, not as a bottom sheet (corrected after the Mentor review, 2026-12-10). |
 
 ## Open decisions
 
