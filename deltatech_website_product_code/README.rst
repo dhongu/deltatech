@@ -71,6 +71,16 @@ eCommerce Product Code
 Changelog
 =========
 
+20.0.1.3.7 (2026-12-10)
+-----------------------
+
+- Fix (#3493): ``/shop/product-code/<code>`` gave 404 for the code of a
+  variant, because it searched only the template code, which is empty on
+  a template with several variants. When no template has the code, the
+  template is now found through its variants (still under the public
+  record rules) and the link redirects to the product page with that
+  variant selected (``?<attribute>=<value>`` query params).
+
 20.0.1.3.6 (2026-10-15)
 -----------------------
 
