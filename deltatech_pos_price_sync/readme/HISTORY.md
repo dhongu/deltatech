@@ -4,6 +4,9 @@
 - Description: a product of one company is pushed only to the open sessions of that company; shared
   products reach every open session.
 - Consultant sheet (`readme/FISA_CONSULTANT.md`).
+- Multi-company: the data pushed to the POS of another company was read in the company of the user
+  who saved the product, so that POS received this user's cost and taxes. It is now read in the
+  company of each POS, with only that company's taxes (#4655).
 
 ## 19.0.1.0.2 (2026-10-17)
 

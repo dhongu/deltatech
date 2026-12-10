@@ -71,7 +71,8 @@ ecranul de vânzare, dar POS-ul îl folosește în calculele interne (de exemplu
 
 La salvare, Odoo trimite prețul nou către toate sesiunile POS deschise ale companiei produsului.
 Un produs fără companie (comun tuturor companiilor) este trimis tuturor sesiunilor deschise; un produs
-al unei anumite companii ajunge doar la sesiunile acelei companii.
+al unei anumite companii ajunge doar la sesiunile acelei companii. Fiecare casă primește costul și taxele
+propriei companii, indiferent de compania utilizatorului care a salvat produsul.
 
 ### Pasul 3 — Verificarea la casă
 
@@ -108,6 +109,8 @@ Ce rămâne manual: modificarea prețului în back office și verificarea liniil
 - [ ] Fără sesiune deschisă, salvarea produsului nu dă erori și nu trimite nimic.
 - [ ] Într-o bază multi-companie, un produs comun ajunge la sesiunile tuturor companiilor, iar un
       produs al companiei A nu ajunge la sesiunile companiei B.
+- [ ] Într-o bază multi-companie, la modificarea unui produs comun de către un utilizator al companiei
+      A, casa companiei B primește costul și taxele companiei B, nu pe cele ale companiei A.
 
 ## 9. Mesaje de eroare frecvente
 

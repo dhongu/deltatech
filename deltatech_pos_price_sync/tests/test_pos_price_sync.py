@@ -72,3 +72,52 @@ class TestPosPriceSync(TransactionCase):
         data = notify_mock.call_args.args[1]["product.template"]
         self.assertEqual([rec["id"] for rec in data], [shared_tmpl.id])
         self.assertEqual(data[0]["list_price"], 40.0)
+
+    def test_other_company_session_receives_its_own_cost_and_taxes(self):
+        """A shared product pushed to the session of another company must be read in
+        that company: its own cost and only its own taxes, not the writer's (#4655)."""
+        company_a = self.env.company
+        country = self.env.ref("base.ro")
+        company_b = self.env["res.company"].create({"name": "Price Sync Company B", "country_id": country.id})
+        taxes = self.env["account.tax"]
+        for company, rate in ((company_a, 19.0), (company_b, 9.0)):
+            group = self.env["account.tax.group"].create(
+                {"name": f"Sync VAT {rate}", "company_id": company.id, "country_id": country.id}
+            )
+            taxes |= taxes.create(
+                {
+                    "name": f"Sync VAT {rate}",
+                    "amount": rate,
+                    "company_id": company.id,
+                    "tax_group_id": group.id,
+                    "country_id": country.id,
+                }
+            )
+        tax_a, tax_b = taxes
+        for journal_type, code in (("bank", "PSBK"), ("sale", "PSSL")):
+            self.env["account.journal"].with_company(company_b).create(
+                {"name": f"Price Sync {code}", "type": journal_type, "code": code, "company_id": company_b.id}
+            )
+        config_b = (
+            self.env["pos.config"]
+            .with_company(company_b)
+            .create({"name": "Test PRICE_SYNCHRONISATION B", "company_id": company_b.id})
+        )
+        self.env["pos.session"].with_company(company_b).create({"config_id": config_b.id, "state": "opened"})
+        template = self.product.product_tmpl_id
+        template.sudo().write({"taxes_id": [(6, 0, (tax_a | tax_b).ids)]})
+        template.with_company(company_a).standard_price = 10.0
+        template.with_company(company_b).sudo().standard_price = 20.0
+
+        payloads = {}
+
+        def capture(config, name, message):
+            payloads[config.id] = message["product.template"][0]
+
+        with patch.object(type(self.pos_config), "_notify", autospec=True, side_effect=capture):
+            template.with_company(company_a).write({"list_price": 50.0})
+
+        self.assertEqual(payloads[self.pos_config.id]["standard_price"], 10.0)
+        self.assertEqual(payloads[self.pos_config.id]["taxes_id"], tax_a.ids)
+        self.assertEqual(payloads[config_b.id]["standard_price"], 20.0)
+        self.assertEqual(payloads[config_b.id]["taxes_id"], tax_b.ids)

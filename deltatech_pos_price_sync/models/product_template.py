@@ -32,6 +32,15 @@ class ProductTemplate(models.Model):
             templates = self.filtered(lambda t, c=config: not t.company_id or t.company_id == c.company_id)
             if not templates:
                 continue
-            data = self._load_pos_data_read(templates, config)
+            # Read in the session's company, not the writer's: the cost is company-dependent
+            # and the core loader filters taxes on env.company (#4655). sudo, because the
+            # writer may have no access to that company.
+            company = config.company_id
+            templates = templates.sudo().with_company(company)
+            data = templates._load_pos_data_read(templates, config)
             if data:
+                tax_model = self.env["account.tax"].sudo()
+                company_taxes = set(tax_model.search(tax_model._check_company_domain(company)).ids)
+                for record in data:
+                    record["taxes_id"] = [tax_id for tax_id in record.get("taxes_id", []) if tax_id in company_taxes]
                 config._notify("PRICE_SYNCHRONISATION", {"product.template": data})
