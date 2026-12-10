@@ -375,7 +375,7 @@ class TestEudrScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
             },
             {"caption": "The supplier's DDS numbers go on the receipt"},
             {
-                "click": "div[name='eudr_statement_ids'] .o_field_x2many_list_row_add button",
+                "click": "div[name='eudr_statement_ids'] .o_field_x2many_list_row_add :is(a, button)",
                 "wait_after": ".modal .o_create_button",
             },
             {"click": ".modal .o_create_button", "wait_after": ".modal .o_form_view div[name='reference'] input"},
