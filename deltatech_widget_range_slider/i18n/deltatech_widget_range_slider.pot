@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:04+0000\n"
-"PO-Revision-Date: 2026-12-10 10:04+0000\n"
+"POT-Creation-Date: 2026-12-10 14:39+0000\n"
+"PO-Revision-Date: 2026-12-10 14:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,6 +25,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
 msgid "Digits"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Editable tooltip"
 msgstr ""
 
 #. module: deltatech_widget_range_slider
@@ -66,12 +72,37 @@ msgstr ""
 #. module: deltatech_widget_range_slider
 #. odoo-javascript
 #: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Number of tick labels"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
 msgid "Range Slider"
 msgstr ""
 
 #. module: deltatech_widget_range_slider
 #: model:ir.module.module,shortdesc:base.module_deltatech_widget_range_slider
 msgid "Range Slider Field"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Show tooltip"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Shown after the values, e.g. %."
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid ""
+"Shows the value above the handle while it is hovered, focused or dragged."
 msgstr ""
 
 #. module: deltatech_widget_range_slider
@@ -90,6 +121,18 @@ msgstr ""
 #. module: deltatech_widget_range_slider
 #. odoo-javascript
 #: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "The tooltip is an input: type a value and press Enter."
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Tick marks"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
 msgid "To"
 msgstr ""
 
@@ -98,4 +141,16 @@ msgstr ""
 msgid ""
 "Two-handle slider for a from-to interval of integer or float fields, in "
 "forms and lists"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Unit"
+msgstr ""
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Without it the labels are thinned out to the width of the field."
 msgstr ""

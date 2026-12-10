@@ -9,8 +9,8 @@ msgstr ""
 "POT-Creation-Date: 2026-12-10 10:04+0000\n"
 "PO-Revision-Date: 2026-12-10 10:04+0000\n"
 "Last-Translator: \n"
-"Language: ro\n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -27,6 +27,12 @@ msgstr "%(from)s nu poate fi mai mare decât %(to)s"
 #: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
 msgid "Digits"
 msgstr "Zecimale"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Editable tooltip"
+msgstr "Tooltip editabil"
 
 #. module: deltatech_widget_range_slider
 #. odoo-javascript
@@ -67,6 +73,12 @@ msgstr "Câmp minim"
 #. module: deltatech_widget_range_slider
 #. odoo-javascript
 #: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Number of tick labels"
+msgstr "Număr de etichete pe scală"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
 msgid "Range Slider"
 msgstr "Glisor de interval"
 
@@ -74,6 +86,27 @@ msgstr "Glisor de interval"
 #: model:ir.module.module,shortdesc:base.module_deltatech_widget_range_slider
 msgid "Range Slider Field"
 msgstr "Câmp glisor de interval"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Show tooltip"
+msgstr "Arată tooltip"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Shown after the values, e.g. %."
+msgstr "Apare după valori, de ex. %."
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid ""
+"Shows the value above the handle while it is hovered, focused or dragged."
+msgstr ""
+"Arată valoarea deasupra mânerului cât timp e sub mouse, are focus sau e "
+"tras."
 
 #. module: deltatech_widget_range_slider
 #. odoo-javascript
@@ -92,6 +125,18 @@ msgstr ""
 #. module: deltatech_widget_range_slider
 #. odoo-javascript
 #: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "The tooltip is an input: type a value and press Enter."
+msgstr "Tooltip-ul este un câmp: tastați o valoare și apăsați Enter."
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Tick marks"
+msgstr "Gradații"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
 msgid "To"
 msgstr "Până la"
 
@@ -103,3 +148,15 @@ msgid ""
 msgstr ""
 "Glisor cu două mânere pentru un interval de la–până la pe câmpuri întregi "
 "sau zecimale, în formulare și liste"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Unit"
+msgstr "Unitate"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Without it the labels are thinned out to the width of the field."
+msgstr "Fără ea, etichetele se răresc după lățimea câmpului."

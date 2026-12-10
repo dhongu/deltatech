@@ -18,6 +18,54 @@
             t-att-aria-invalid="this.isInvalid ? 'true' : undefined"
             t-on-keydown="(ev) => this.onHandleKeydown(ev, handle)"
         />
+        <div
+            t-if="this.showTooltip"
+            class="o_range_slider_tooltip"
+            t-att-class="{
+                'o_range_slider_tooltip_editable': this.isTooltipEditable(handle),
+                'o_range_slider_tooltip_tight': this.props.unit === '%',
+            }"
+            t-att-data-handle="handle"
+            t-att-style="this.handleStyle(handle)"
+        >
+            <t t-if="this.isTooltipEditable(handle)">
+                <input
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    class="o_range_slider_tooltip_input"
+                    t-att-size="this.tooltipInputSize"
+                    t-att-value="this.formatNumber(this.value(handle))"
+                    t-att-aria-label="this.handleLabel(handle)"
+                    t-on-keydown="(ev) => this.onTooltipKeydown(ev, handle)"
+                    t-on-blur="(ev) => this.applyTyped(handle, ev.target)"
+                />
+                <span t-if="this.props.unit" class="o_range_slider_tooltip_unit" t-out="this.props.unit" />
+            </t>
+            <span t-else="" class="o_range_slider_tooltip_text" t-out="this.format(this.value(handle))" />
+        </div>
+    </t>
+
+    <t t-name="deltatech_widget_range_slider.RangeSliderScale">
+        <div class="o_range_slider_ticks" aria-hidden="true">
+            <span
+                t-foreach="scale.ticks"
+                t-as="tick"
+                t-key="tick_index"
+                class="o_range_slider_tick"
+                t-att-style="'left: ' + tick.percent + '%;'"
+            />
+        </div>
+        <div class="o_range_slider_labels" aria-hidden="true">
+            <span
+                t-foreach="scale.labels"
+                t-as="label"
+                t-key="label_index"
+                class="o_range_slider_label"
+                t-att-style="'left: ' + label.percent + '%;'"
+                t-out="label.text"
+            />
+        </div>
     </t>
 
     <t t-name="deltatech_widget_range_slider.RangeSliderField">
@@ -30,6 +78,9 @@
                 'o_range_slider_single': !this.isRange,
                 'o_range_slider_disabled': this.limitsConflict,
                 'o_range_slider_invalid': this.isInvalid,
+                'o_range_slider_has_scale': this.props.tickmarks,
+                'o_range_slider_has_tooltip': this.showTooltip,
+                'o_range_slider_dragging_any': this.state.drag,
             }"
         >
             <div class="o_range_slider_main d-flex align-items-center">
@@ -42,6 +93,8 @@
                 >
                     <div class="o_range_slider_rail" />
                     <div class="o_range_slider_fill" t-att-style="this.fillStyle" />
+                    <t t-set="scale" t-value="this.scale" />
+                    <t t-if="scale" t-call="deltatech_widget_range_slider.RangeSliderScale" scale="scale" />
                     <t t-call="deltatech_widget_range_slider.RangeSliderHandle" handle="'start'" />
                     <t t-if="this.isRange" t-call="deltatech_widget_range_slider.RangeSliderHandle" handle="'end'" />
                 </div>

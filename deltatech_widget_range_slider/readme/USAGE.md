@@ -1,12 +1,13 @@
 The examples below use the contact form and list, with the widget put on demo fields by inherited
-views (*Opening hours*, *Delivery window* with *Deliver until*, *Customer score*). The module itself
+views (*Opening hours*, *Delivery window* with *Deliver until*, *Customer score*, *Maximum discount*). The module itself
 changes no view: use the fields of your own project (see *Configuration*).
 
 1. Open a record whose view uses the **Range Slider** widget: each field shows a track with its
    handles on the values and the interval as text on the right. A field without `end_field` has a
-   single handle.
+   single handle. With `tickmarks`, marks and labels are shown under the track; with `unit`, the
+   values carry a suffix such as `%`.
 
-   ![Contact form: Opening hours has handles at 7.0 and 20.0, Delivery window at 9.0 and 17.0, and Customer score has a single handle at 70; the intervals are shown as text on the right of each track](static/description/en/01_formular_interval.png)
+   ![Contact form: Opening hours has handles at 7.0 and 20.0 and a scale from 0.0 to 24.0 under its track, Delivery window has handles at 9.0 and 17.0, Customer score a single handle at 70, and Maximum discount a single handle at 10.0% with a scale from 0.0 to 30.0](static/description/en/01_formular_interval.png)
 
 2. Move a handle with the keyboard: press Tab until the handle has the focus, then ArrowRight /
    ArrowUp add one step, ArrowLeft / ArrowDown remove one, PageUp / PageDown move by ten steps,
@@ -33,7 +34,14 @@ changes no view: use the fields of your own project (see *Configuration*).
 
    ![Editable contact list: the edited row has the track with handles at 8.0 and 14.0, the other rows show only their interval, such as 9.0 – 17.0](static/description/en/05_lista_editabila.png)
 
-6. On a phone or a touch screen each handle has a 44 × 44 px touch area and a finger drag does
-   not scroll the page.
+6. Type an exact value in the tooltip (`editable_tooltip`): focus the handle and press F2, or click
+   the tooltip while the slider is hovered, type the value and press Enter (or leave the input).
+   The value is snapped to the step and kept within the limits; "from" cannot pass "to". Escape
+   cancels the typing; going through the input without typing changes nothing. With `show_tooltip` alone the tooltip only shows the value.
 
-   ![Contact form on a phone: Opening hours, Delivery window and Customer score with large handles, the intervals 7.0 – 20.0 and 9.0 – 17.0 and the score 70 on the right](static/description/en/06_mobil_formular.png)
+   ![Maximum discount: 12.3 typed in the tooltip above the handle and confirmed with Enter, snapped to the step of 0.5; the tooltip shows 12.5% and the text on the right 12.5%](static/description/en/06_tooltip_editabil.png)
+
+7. On a phone or a touch screen each handle has a 44 × 44 px touch area and a finger drag does
+   not scroll the page. On a narrow screen the scale keeps fewer labels.
+
+   ![Contact form on a phone: Opening hours, Delivery window, Customer score and Maximum discount with large handles, the Opening hours scale with fewer labels (0.0, 6.0, ..., 24.0), the intervals 7.0 – 20.0 and 9.0 – 17.0, the score 70 and the discount 10.0% on the right](static/description/en/07_mobil_formular.png)

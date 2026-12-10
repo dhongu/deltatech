@@ -3,8 +3,9 @@
  * Behaviour modelled on the sap.m.RangeSlider / sap.m.Slider controls of OpenUI5; no OpenUI5
  * code is used. */
 
-import {Component, onWillDestroy, proxy, signal, t, useEffect, useProps} from "@odoo/owl";
+import {Component, onWillDestroy, proxy, signal, t, untrack, useEffect, useProps} from "@odoo/owl";
 import {formatFloat, formatInteger} from "@web/views/fields/formatters";
+import {parseFloat, parseInteger} from "@web/views/fields/parsers";
 import {_t} from "@web/core/l10n/translation";
 import {hasTouch} from "@web/core/browser/feature_detection";
 import {registry} from "@web/core/registry";
@@ -17,6 +18,28 @@ export const DEFAULT_MIN = 0;
 export const DEFAULT_MAX = 100;
 /** PageUp / PageDown move the handle by this many steps. */
 export const PAGE_STEPS = 10;
+/** Tick marks are at least this many pixels apart, as in sap.m.ResponsiveScale. */
+export const MIN_TICK_SPACING = 8;
+/** Width used for the scale before the track is measured. */
+export const DEFAULT_TRACK_WIDTH = 200;
+/** Approximate width of one character of a tick label, in pixels, and the gap between labels. */
+const LABEL_CHAR_WIDTH = 7;
+const LABEL_GAP = 16;
+
+/**
+ * The smallest divisor of `count` that is at least `from`, so that the marks split the track
+ * evenly. When there is none close by (a large prime count), `from` itself: the last interval
+ * is then shorter.
+ */
+export function evenDivisor(count, from) {
+    const start = Math.max(1, Math.ceil(from));
+    for (let k = start; k <= count && k <= start * 2; k++) {
+        if (count % k === 0) {
+            return k;
+        }
+    }
+    return Math.min(start, count);
+}
 
 const START = "start";
 const END = "end";
@@ -32,6 +55,11 @@ export class RangeSliderField extends Component {
         minField: t.string().optional(),
         maxField: t.string().optional(),
         digits: t.array().optional(),
+        showTooltip: t.boolean().optional(false),
+        editableTooltip: t.boolean().optional(false),
+        tickmarks: t.boolean().optional(false),
+        tickmarksLabels: t.number().optional(),
+        unit: t.string().optional(),
     });
 
     trackRef = signal.ref();
@@ -39,12 +67,27 @@ export class RangeSliderField extends Component {
     setup() {
         this.ui = useService("ui");
         // Value of the handle being dragged, written to the record on release only.
-        this.state = proxy({drag: null});
+        // `width`: the track's width in pixels, for the scale.
+        this.state = proxy({drag: null, width: 0});
         this.markedInvalid = false;
         this.onWindowPointerMove = (ev) => this.onPointerMove(ev);
         this.onWindowPointerUp = (ev) => this.endDrag(ev, true);
         this.onWindowPointerCancel = (ev) => this.endDrag(ev, false);
         useEffect(() => this.checkValidity());
+        // The scale thins out its labels when the track is narrow: follow its width.
+        useEffect(() => {
+            const trackEl = this.trackRef();
+            if (!trackEl || !this.props.tickmarks) {
+                return;
+            }
+            const measure = () => {
+                this.state.width = trackEl.clientWidth;
+            };
+            untrack(measure);
+            const observer = new ResizeObserver(measure);
+            observer.observe(trackEl);
+            return () => observer.disconnect();
+        });
         onWillDestroy(() => this.removeWindowListeners());
     }
 
@@ -197,14 +240,28 @@ export class RangeSliderField extends Component {
     // Display
     // ------------------------------------------------------------------
 
-    format(value) {
+    /** The number alone, as typed in the tooltip input and shown on the scale. */
+    formatNumber(value) {
         if (value === false) {
-            return "…";
+            return "";
         }
         if (this.isInteger) {
             return formatInteger(value);
         }
         return formatFloat(value, {digits: this.props.digits, field: this.field});
+    }
+
+    /** The number with its unit ("25%", "12.5 °C"). */
+    format(value) {
+        if (value === false) {
+            return "…";
+        }
+        const text = this.formatNumber(value);
+        const unit = this.props.unit;
+        if (!unit) {
+            return text;
+        }
+        return unit === "%" ? `${text}${unit}` : `${text} ${unit}`;
     }
 
     get formattedInterval() {
@@ -241,6 +298,144 @@ export class RangeSliderField extends Component {
         }
         const label = handle === END ? this.record.fields[this.props.endField]?.string : this.field.string;
         return label || (handle === END ? _t("To") : _t("From"));
+    }
+
+    // ------------------------------------------------------------------
+    // Tooltips (sap.m.Slider showAdvancedTooltip / inputsAsTooltips)
+    // ------------------------------------------------------------------
+
+    get showTooltip() {
+        return this.props.showTooltip || this.props.editableTooltip;
+    }
+
+    isTooltipEditable(handle) {
+        return this.props.editableTooltip && !this.isHandleReadonly(handle);
+    }
+
+    /** Size of the tooltip input, in characters: room for the longest value. */
+    get tooltipInputSize() {
+        const lengths = [this.min, this.max].map((v) => this.formatNumber(v).length);
+        return Math.max(...lengths, 2);
+    }
+
+    /** Reads a typed value; `null` when it is empty or not a number. */
+    parseTyped(text) {
+        let clean = (text || "").trim();
+        if (this.props.unit && clean.endsWith(this.props.unit)) {
+            clean = clean.slice(0, -this.props.unit.length).trim();
+        }
+        if (!clean) {
+            return null;
+        }
+        try {
+            return this.isInteger ? parseInteger(clean) : parseFloat(clean, {digits: this.props.digits});
+        } catch {
+            return null;
+        }
+    }
+
+    /**
+     * Applies the value typed in a tooltip: snapped to the step and kept within the track and
+     * the other handle, so from ≤ to still holds. A value that is not a number is dropped.
+     */
+    applyTyped(handle, inputEl) {
+        if (!this.isTooltipEditable(handle) || inputEl.value === this.formatNumber(this.value(handle))) {
+            // Nothing typed (e.g. Tab through the input): a stored value that is off the step
+            // or outside the track is left as it is, and the record does not become dirty.
+            return;
+        }
+        const typed = this.parseTyped(inputEl.value);
+        if (typed === null) {
+            inputEl.value = this.formatNumber(this.value(handle));
+            return;
+        }
+        const value = this.normalize(handle, typed);
+        inputEl.value = this.formatNumber(value);
+        this.commit(handle, value);
+    }
+
+    onTooltipKeydown(ev, handle) {
+        if (ev.key === "Tab") {
+            return;
+        }
+        // The keys belong to the input: no row change in a list, no form shortcut.
+        ev.stopPropagation();
+        if (ev.key === "Enter") {
+            ev.preventDefault();
+            this.applyTyped(handle, ev.target);
+        } else if (ev.key === "Escape") {
+            ev.preventDefault();
+            ev.target.value = this.formatNumber(this.value(handle));
+            this.handleEl(handle)?.focus();
+        }
+    }
+
+    handleEl(handle) {
+        return this.trackRef()?.querySelector(`.o_range_slider_handle[data-handle=${handle}]`);
+    }
+
+    // ------------------------------------------------------------------
+    // Scale: tick marks and labels (sap.m.ResponsiveScale)
+    // ------------------------------------------------------------------
+
+    percentOf(value) {
+        return ((value - this.min) / (this.max - this.min)) * 100;
+    }
+
+    /** Rounds a scale value to the field's precision. */
+    roundScale(value) {
+        const rounded = roundDecimals(value, this.decimals);
+        return this.isInteger ? Math.round(rounded) : rounded;
+    }
+
+    /**
+     * The tick marks and their labels. One mark per step while they stay `MIN_TICK_SPACING`
+     * pixels apart, else one every few steps; the marks always split the track evenly when
+     * they can. Labels sit on marks and are thinned out so that they do not overlap, unless
+     * their number is given (`tickmarks_labels`).
+     */
+    get scale() {
+        if (!this.props.tickmarks || this.limitsConflict) {
+            return null;
+        }
+        const range = this.max - this.min;
+        const steps = Math.max(1, Math.round(range / this.step));
+        const width = this.state.width || DEFAULT_TRACK_WIDTH;
+        const every = evenDivisor(steps, steps / Math.max(1, Math.floor(width / MIN_TICK_SPACING)));
+        const intervals = Math.ceil(steps / every);
+        const ticks = [];
+        for (let i = 0; i <= intervals; i++) {
+            const value = i === intervals ? this.max : this.roundScale(this.min + i * every * this.step);
+            ticks.push({value, percent: this.percentOf(value)});
+        }
+        const labels = this.scaleLabels(ticks, width);
+        return {
+            ticks,
+            labels: labels.map((value) => ({value, percent: this.percentOf(value), text: this.formatNumber(value)})),
+        };
+    }
+
+    /** Values of the scale labels: `tickmarks_labels` evenly spaced, else marks thinned out. */
+    scaleLabels(ticks, width) {
+        const wanted = this.props.tickmarksLabels;
+        if (wanted >= 2) {
+            const range = this.max - this.min;
+            const values = [];
+            for (let j = 0; j < wanted; j++) {
+                values.push(j === wanted - 1 ? this.max : this.roundScale(this.min + (j * range) / (wanted - 1)));
+            }
+            return [...new Set(values)];
+        }
+        const intervals = ticks.length - 1;
+        const longest = Math.max(...[this.min, this.max].map((v) => this.formatNumber(v).length));
+        const maxLabelIntervals = Math.max(1, Math.floor(width / (longest * LABEL_CHAR_WIDTH + LABEL_GAP)));
+        const labelEvery = evenDivisor(intervals, intervals / maxLabelIntervals);
+        const values = ticks.filter((tick, i) => i % labelEvery === 0 || i === intervals).map((tick) => tick.value);
+        if (intervals % labelEvery) {
+            // The last interval is shorter: drop the label that would touch the maximum.
+            values.splice(-2, 1);
+        }
+        return values;
     }
 
     // ------------------------------------------------------------------
@@ -318,6 +513,10 @@ export class RangeSliderField extends Component {
         if (this.props.readonly || this.limitsConflict || (ev.button !== undefined && ev.button !== 0)) {
             return;
         }
+        if (ev.target.closest(".o_range_slider_tooltip")) {
+            // A click in the tooltip (its input) does not move a handle.
+            return;
+        }
         const raw = this.valueAt(ev.clientX);
         const handleEl = ev.target.closest(".o_range_slider_handle");
         const handle = handleEl ? handleEl.dataset.handle : this.nearestHandle(raw);
@@ -326,7 +525,7 @@ export class RangeSliderField extends Component {
         }
         // No text selection, no scrolling, no keyboard popping up on phones.
         ev.preventDefault();
-        this.trackRef().querySelector(`.o_range_slider_handle[data-handle=${handle}]`)?.focus({preventScroll: true});
+        this.handleEl(handle)?.focus({preventScroll: true});
         this.state.drag = {
             handle,
             value: handleEl ? this.value(handle) : this.normalize(handle, raw),
@@ -370,8 +569,24 @@ export class RangeSliderField extends Component {
     // Keyboard
     // ------------------------------------------------------------------
 
+    /** As in sap.m.Slider: F2 on a handle moves the focus to its tooltip input. */
+    focusTooltipInput(ev, handle) {
+        if (!this.isTooltipEditable(handle)) {
+            return;
+        }
+        ev.preventDefault();
+        ev.stopPropagation();
+        const input = this.trackRef().querySelector(`.o_range_slider_tooltip[data-handle=${handle}] input`);
+        input?.focus();
+        input?.select();
+    }
+
     onHandleKeydown(ev, handle) {
         if (this.isHandleReadonly(handle)) {
+            return;
+        }
+        if (ev.key === "F2") {
+            this.focusTooltipInput(ev, handle);
             return;
         }
         const current = this.position(handle);
@@ -436,6 +651,31 @@ export const rangeSliderField = {
         },
         {label: _t("Step"), name: "step", type: "number", default: 1},
         {label: _t("Digits"), name: "digits", type: "digits"},
+        {
+            label: _t("Show tooltip"),
+            name: "show_tooltip",
+            type: "boolean",
+            help: _t("Shows the value above the handle while it is hovered, focused or dragged."),
+        },
+        {
+            label: _t("Editable tooltip"),
+            name: "editable_tooltip",
+            type: "boolean",
+            help: _t("The tooltip is an input: type a value and press Enter."),
+        },
+        {label: _t("Tick marks"), name: "tickmarks", type: "boolean"},
+        {
+            label: _t("Number of tick labels"),
+            name: "tickmarks_labels",
+            type: "number",
+            help: _t("Without it the labels are thinned out to the width of the field."),
+        },
+        {
+            label: _t("Unit"),
+            name: "unit",
+            type: "string",
+            help: _t("Shown after the values, e.g. %."),
+        },
     ],
     isEmpty: (record, fieldName) => record.data[fieldName] === false,
     extractProps: ({attrs, options}) => {
@@ -449,6 +689,11 @@ export const rangeSliderField = {
             minField: options.min_field,
             maxField: options.max_field,
             digits,
+            showTooltip: Boolean(options.show_tooltip),
+            editableTooltip: Boolean(options.editable_tooltip || options.inputs_as_tooltips),
+            tickmarks: Boolean(options.tickmarks),
+            tickmarksLabels: number(options.tickmarks_labels),
+            unit: options.unit || undefined,
         };
     },
     /** The "to" field and the limit fields are loaded even when they are not in the view. */

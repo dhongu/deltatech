@@ -31,18 +31,23 @@ DEMO_FIELDS = [
     ("x_delivery_from", "float", "Delivery window", "Fereastră de livrare"),
     ("x_delivery_to", "float", "Deliver until", "Livrare până la"),
     ("x_score", "integer", "Customer score", "Scor client"),
+    ("x_discount", "float", "Maximum discount", "Discount maxim"),
 ]
 
 FORM_ARCH = """
 <data>
     <field name="category_id" position="after">
         <field name="x_open_from" widget="range_slider"
-               options="{'end_field': 'x_open_to', 'min': 0, 'max': 24, 'step': 0.5, 'digits': [16, 1]}"/>
+               options="{'end_field': 'x_open_to', 'min': 0, 'max': 24, 'step': 0.5, 'digits': [16, 1],
+                         'tickmarks': True, 'show_tooltip': True}"/>
         <field name="x_delivery_from" widget="range_slider"
                options="{'end_field': 'x_delivery_to', 'min_field': 'x_open_from', 'max_field': 'x_open_to',
-                         'step': 0.5, 'digits': [16, 1]}"/>
+                         'step': 0.5, 'digits': [16, 1], 'show_tooltip': True}"/>
         <field name="x_delivery_to" digits="[16, 1]"/>
         <field name="x_score" widget="range_slider" options="{'min': 0, 'max': 100, 'step': 5}"/>
+        <field name="x_discount" widget="range_slider"
+               options="{'min': 0, 'max': 30, 'step': 0.5, 'digits': [16, 1], 'unit': '%',
+                         'editable_tooltip': True, 'tickmarks': True, 'tickmarks_labels': 7}"/>
     </field>
 </data>
 """
@@ -62,6 +67,9 @@ LIST_ARCH = """
 OPEN = ".o_field_widget[name='x_open_from']"
 DELIVERY = ".o_field_widget[name='x_delivery_from']"
 SCORE = ".o_field_widget[name='x_score']"
+DISCOUNT = ".o_field_widget[name='x_discount']"
+DISC_START = f"{DISCOUNT} .o_range_slider_handle[data-handle='start']"
+DISC_INPUT = f"{DISCOUNT} .o_range_slider_tooltip input"
 DELIVERY_TO_INPUT = ".o_field_widget[name='x_delivery_to'] input"
 D_START = f"{DELIVERY} .o_range_slider_handle[data-handle='start']"
 D_END = f"{DELIVERY} .o_range_slider_handle[data-handle='end']"
@@ -95,6 +103,15 @@ const key = async (sel, k, times = 1) => {
         await sleep(150);
     }
     await sleep(300);
+};
+const typeEnter = async (sel, value) => {
+    const input = await waitFor(sel);
+    input.focus();
+    input.select();
+    input.value = value;
+    input.dispatchEvent(new Event('input', {bubbles: true}));
+    input.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true}));
+    await sleep(600);
 };
 const type = async (sel, value) => {
     const input = await waitFor(sel);
@@ -156,12 +173,14 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
             "x_delivery_from": 9,
             "x_delivery_to": 17,
             "x_score": 70,
+            "x_discount": 10,
         }
         # Formularul se salvează la navigare: fiecare captură are contactul ei.
         cls.partner = Partner.create({"name": "Brutăria Spicul", "city": "Cluj-Napoca", **values})
         cls.partner_keys = Partner.create({"name": "Cofetăria Dulce", "city": "Brașov", **values})
         cls.partner_limits = Partner.create({"name": "Florăria Iris", "city": "Iași", **values})
         cls.partner_invalid = Partner.create({"name": "Librăria Alfa", "city": "Sibiu", **values})
+        cls.partner_tooltip = Partner.create({"name": "Papetăria Creion", "city": "Constanța", **values})
         cls.partner_mobile = Partner.create({"name": "Cafeneaua Boema", "city": "Timișoara", **values})
         cls.partner_list = Partner.create(
             {"name": "Atelierul Lemnul", "city": "Oradea", "lang": "ro_RO", "x_delivery_from": 8, "x_delivery_to": 12}
@@ -175,6 +194,7 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
         cls.limits_path = form(cls.partner_limits)
         cls.invalid_path = form(cls.partner_invalid)
         cls.mobile_path = form(cls.partner_mobile)
+        cls.tooltip_path = form(cls.partner_tooltip)
         cls.list_path = "/odoo/action-base.action_partner_form?view_type=list"
 
     @classmethod
@@ -191,7 +211,7 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
                 "name": "01_formular_interval.png",
                 "wait": FORM_READY,
                 "eval_wait": 500,
-                "highlight": [OPEN, DELIVERY, SCORE],
+                "highlight": [OPEN, DELIVERY, SCORE, DISCOUNT],
             },
             {
                 "path": self.keys_path,
@@ -205,7 +225,9 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
                 "path": self.limits_path,
                 "name": "03_limite_din_program.png",
                 "wait": FORM_READY,
-                "eval": scenario(f'await key("{O_END}", "PageDown"); await key("{D_END}", "End");'),
+                "eval": scenario(
+                    f'await key("{O_END}", "PageDown"); await key("{D_END}", "End"); document.activeElement.blur();'
+                ),
                 "eval_wait": 800,
                 "highlight": [OPEN, DELIVERY],
             },
@@ -228,7 +250,11 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
                     const row = [...document.querySelectorAll('.o_data_row')].find(
                         (r) => /Atelierul Lemnul/.test(r.textContent)
                     );
-                    row.querySelector(".o_data_cell[name='x_delivery_from']").click();
+                    const cell = row.querySelector(".o_data_cell[name='x_delivery_from']");
+                    for (let i = 0; i < 5 && !document.querySelector(".o_selected_row .o_range_slider"); i++) {
+                        cell.click();
+                        await sleep(500);
+                    }
                     await waitFor(".o_selected_row .o_range_slider");
                     await key(".o_selected_row .o_range_slider_handle[data-handle='end']", "ArrowRight", 4);
                     """
@@ -236,13 +262,23 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
                 "eval_wait": 800,
                 "highlight": [".o_selected_row .o_data_cell[name='x_delivery_from']"],
             },
+            {
+                "path": self.tooltip_path,
+                "name": "06_tooltip_editabil.png",
+                "wait": f"{DISCOUNT} .o_range_slider",
+                "eval": scenario(
+                    f'await key("{DISC_START}", "F2"); await typeEnter("{DISC_INPUT}", "{self.typed_discount}");'
+                ),
+                "eval_wait": 800,
+                "highlight": [DISCOUNT],
+            },
         ]
 
     def _mobile_shots(self):
         return [
             {
                 "path": self.mobile_path,
-                "name": "06_mobil_formular.png",
+                "name": "07_mobil_formular.png",
                 "wait": f"{DELIVERY} .o_range_slider_large",
                 "eval": scenario(
                     f'await waitFor("{D_START}"); document.querySelector("{D_START}").scrollIntoView({{block: "center"}});'
@@ -253,6 +289,8 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
         ]
 
     def _capture(self, lang="ro_RO"):
+        # Valoarea tastată în tooltip, cu separatorul zecimal al limbii; se aliniază la pas (12,5).
+        self.typed_discount = "12,3" if lang == "ro_RO" else "12.3"
         self.capture_screenshots(self._shots(), lang=lang)
         self.capture_screenshots(self._mobile_shots(), viewport=(390, 844), lang=lang)
 
@@ -282,6 +320,10 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
             {"caption": "The handles never cross", "click": D_END, "hold": 400},
             {"press": "Home", "hold": 1200},
             {"caption": "Limits can come from other fields of the record", "move": OPEN, "hold": 1500},
+            {"caption": "Or type the exact value in the tooltip", "click": DISC_START, "hold": 400},
+            {"press": "F2", "hold": 300},
+            {"type": "12.5", "into": DISC_INPUT, "clear": True},
+            {"press": "Enter", "hold": 1500},
             {"caption": "", "hide_cursor": True, "hold": 600},
         ]
 

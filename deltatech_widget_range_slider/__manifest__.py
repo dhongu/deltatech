@@ -3,7 +3,7 @@
 {
     "name": "Range Slider Field",
     "summary": "Two-handle slider for a from-to interval of integer or float fields, in forms and lists",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
