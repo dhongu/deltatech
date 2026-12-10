@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- ©  2026 Deltatech
+     See README.rst file on addons root folder for license details -->
+<templates xml:space="preserve">
+
+    <t
+        t-name="deltatech_widget_list_tree.ListRenderer.RecordRow"
+        t-inherit="web.ListRenderer.RecordRow"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//t[@t-if=&quot;column.type === 'field'&quot;]/td/t[@t-if='!isInvisible']" position="before">
+            <span
+                t-if="this.isListTreeColumn(column)"
+                class="o_list_tree_handle"
+                t-att-style="this.listTreeIndent(record)"
+            >
+                <t t-set="treeInfo" t-value="this.listTreeInfo(record)" />
+                <button
+                    t-if="treeInfo.childCount"
+                    type="button"
+                    class="btn btn-link o_list_tree_toggle"
+                    t-att-class="{'o_list_tree_open': treeInfo.expanded}"
+                    t-att-aria-expanded="treeInfo.expanded ? 'true' : 'false'"
+                    t-att-title="this.listTreeToggleTitle(treeInfo)"
+                    t-on-click.stop.prevent="() => this.onListTreeToggle(record)"
+                >
+                    <i class="oi oi-fw" t-att-data-icon="treeInfo.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'" />
+                    <span class="o_list_tree_count badge" t-out="treeInfo.childCount" />
+                </button>
+                <span t-else="" class="o_list_tree_leaf" />
+            </span>
+            <t t-set="treeSubtotal" t-value="this.listTreeSubtotal(column, record)" />
+            <span t-if="!isInvisible and treeSubtotal !== undefined" class="o_list_tree_subtotal" t-out="treeSubtotal" />
+        </xpath>
+        <xpath expr="//t[@t-if=&quot;column.type === 'field'&quot;]/td/t[@t-if='!isInvisible']" position="attributes">
+            <attribute name="t-if">!isInvisible and treeSubtotal === undefined</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="deltatech_widget_list_tree.ListView" t-inherit="web.ListView" t-inherit-mode="extension">
+        <!-- Right after the view switcher buttons (list, kanban, ...): one toggle for the tree. -->
+        <xpath expr="//t[@t-set-slot='control-panel-navigation-additional']" position="inside">
+            <button
+                t-if="this.listTreeAvailable"
+                type="button"
+                class="btn btn-secondary o_list_tree_switch o_list_tree_switch_tree"
+                t-att-class="{'active': this.listTreeState.on}"
+                t-att-aria-pressed="this.listTreeState.on ? 'true' : 'false'"
+                title="Tree"
+                aria-label="Tree"
+                t-on-click="() => this.setListTree(!this.listTreeState.on)"
+            >
+                <i class="oi oi-fw" data-icon="account_tree" />
+            </button>
+        </xpath>
+    </t>
+
+</templates>

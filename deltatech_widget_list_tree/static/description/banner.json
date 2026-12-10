@@ -1,0 +1,12 @@
+{
+  "title": "List Tree",
+  "summary": "Hierarchical lists shown as a tree",
+  "features": [
+    "Tree / List switch on every hierarchical list",
+    "Branches open on demand",
+    "Totals of the whole subtree per node",
+    "Search shows matches in their branches"
+  ],
+  "max_features": 4,
+  "online": true
+}
