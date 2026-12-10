@@ -2,7 +2,7 @@
     "images": ["static/description/main_screenshot.png"],
     "name": "Warehouse Map",
     "summary": "Visual warehouse map: navigate locations by hierarchy (levels, lines, racks, shelves, cells)",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",

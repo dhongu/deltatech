@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -60,7 +65,9 @@ header returns to the parent location.</p>
 <p><strong>Occupancy colors.</strong> Each bar is filled in proportion to the occupancy of
 that location and shows the percentage and the current quantity. The fill is
 green below 60%, yellow from 60% to 90% and red from 90%. A tooltip shows the
-full location name, the occupancy and the current / maximum quantity.</p>
+full location name, the occupancy and the current / maximum quantity. The
+percentage and the quantity on each bar open <em>Current Stock</em>: the stock of
+that location and of its sublocations, grouped by product.</p>
 <p><strong>Cell contents.</strong> When the selected location has no children, the map lists
 the products stored in it with their on-hand quantity.</p>
 <p><strong>Opening the map.</strong> The <strong>Map</strong> button on each line of <em>Inventory &gt;
@@ -76,11 +83,93 @@ quantity of the location divided by its maximum.</p>
 <p>The map is available only to users of the <em>Inventory / User</em> group; access
 rights and multi-company rules apply to the locations and quantities shown.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>There is no menu entry for the map; open it from a location or by URL.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-print" style="" aria-hidden="true"></span></span><div>The labels of the map page are in Romanian and are not translated.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>The percentage and quantity links on each bar point to a stock action that
-  no longer exists in Odoo 19, so they do not open the stock of the location.</div></div></li></ul>
+<ul>
+<li>There is no menu entry for the map; open it from a location or by URL.</li>
+<li>The labels of the map page are in Romanian and are not translated.</li>
+</ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Opening the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Map</span></h2>
+<ol>
+<li>As an inventory administrator, go to <em>Inventory &gt; Configuration &gt; Locations</em> (enable
+   <em>Storage Locations</em> in the Inventory settings if the menu is missing) and open a location, for
+   example <strong>WH/Stock</strong>.</li>
+<li>Click the <strong>Open Map</strong> smart button. The <strong>Map</strong> button on each line of the Locations list
+   does the same.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="WH/Stock location form: the highlighted Open Map smart button, next to Putaway Rules and Products; the Capacity group shows Max products (leaf)" src="en/01_locatie_buton_harta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">WH/Stock location form: the highlighted Open Map smart button, next to Putaway Rules and Products; the Capacity group shows Max products (leaf)</span>
+  </div>
+</div>
+<p>The <em>Configuration</em> menu is shown only to inventory administrators. Inventory users open the map
+of the main <em>Stock</em> location at <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/deltatech/warehouse_map</code> and drill down from there, or use a link
+to the map of a location (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/deltatech/warehouse_map/location/&lt;id&gt;</code>).</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Reading the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Map</span></h2>
+<p>Each child location is a bar, with its own children nested underneath, level by level. Each bar
+shows the occupancy percentage on the left and the current quantity on the right. The fill is
+green below 60%, yellow from 60% to 90% and red from 90%; a tooltip shows the full location name,
+the occupancy and the current / maximum quantity.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Map of WH/Stock: Zona A at 48% with 24.0 units; Raft A1 yellow at 63% and Raft A2 green at 25%; the cells A1-1 red at 100%, A1-2 yellow at 70%, A1-3 and A2-1 green, A2-2 empty" src="en/02_harta_depozit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Map of WH/Stock: Zona A at 48% with 24.0 units; Raft A1 yellow at 63% and Raft A2 green at 25%; the cells A1-1 red at 100%, A1-2 yellow at 70%, A1-3 and A2-1 green, A2-2 empty</span>
+  </div>
+</div>
+<ul>
+<li>Click a location <strong>name</strong> to open the map one level lower; <strong>&#8592; &#206;napoi la P&#259;rinte</strong> goes back up.</li>
+<li>Click the <strong>percentage</strong> or the <strong>quantity</strong> of a bar to open <em>Current Stock</em>.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Current Stock of a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Location</span></h2>
+<p><em>Current Stock</em> lists the stock of the location and of all its sublocations, grouped by product.
+When all the stock is stored on the cells, the On Hand total matches the quantity shown on
+the bar.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Current Stock opened from Zona A, grouped by Product: Acrylic primer 5 L 4.00, Paint roller 25 cm 7.00, White emulsion paint 15 L 13.00" src="en/03_stoc_curent_locatie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Current Stock opened from Zona A, grouped by Product: Acrylic primer 5 L 4.00, Paint roller 25 cm 7.00, White emulsion paint 15 L 13.00</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Products in a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Cell</span></h2>
+<p>When the selected location has no children, the map lists the products stored in it with their
+on-hand quantity.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Page of the cell WH/Stock/Zona A/Raft A1/A1-1: the product table lists White emulsion paint 15 L with 6.0 and Acrylic primer 5 L with 4.0" src="en/04_produse_celula.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Page of the cell WH/Stock/Zona A/Raft A1/A1-1: the product table lists White emulsion paint 15 L with 6.0 and Acrylic primer 5 L with 4.0</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
+<ul>
+<li>The percentage and the quantity on each bar of the map open <em>Current Stock</em>:
+  the stock of the location and of its sublocations, grouped by product. The
+  links pointed to a stock action that no longer exists in Odoo 19 and the
+  route behind them returned an error 500.</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) and usage page
+  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code>), with screenshots generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code>
+  in Romanian and English.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>
 <li>Description rewritten from the code: removed the Inventory &gt; Warehouse Map
@@ -140,6 +229,26 @@ rights and multi-company rules apply to the locations and quantities shown.</p>
     <a href="https://apps.odoo.com/apps/browse?author=Terrabit" target="_blank" rel="noopener"
        class="fw-semibold" style="color:#006F42;">All apps &rarr;</a></p>
   <div class="row g-3">
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/19.0/deltatech_eudr" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">ED</span>
+              <img src="https://apps.odoocdn.com/apps/assets/19.0/deltatech_eudr/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">EUDR - Deforestation Regulation (Wood)</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Inventory/Inventory</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">EU Deforestation Regulation 2023/1115: DDS references, origin and geolocation by lot, printed downstream, 5-year&#8230;</p>
+        </div>
+      </a>
+    </div>
     <div class="col-md-3 col-sm-6">
       <a href="https://apps.odoo.com/apps/modules/19.0/deltatech_import_lines_stock" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
@@ -277,26 +386,6 @@ rights and multi-company rules apply to the locations and quantities shown.</p>
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Block transfers that would take stock below zero</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/19.0/deltatech_stock_picking_image" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">TP</span>
-              <img src="https://apps.odoocdn.com/apps/assets/19.0/deltatech_stock_picking_image/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Transfer Product Images</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Inventory/Inventory</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Product image on transfer lines, delivery slip and picking operations report</p>
         </div>
       </a>
     </div>
