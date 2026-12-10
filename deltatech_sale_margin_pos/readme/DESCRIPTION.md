@@ -21,3 +21,5 @@ The module is not installed automatically: it changes the figures of the report.
 The credit note of a Point of Sale return invoiced for a receipt that was not invoiced reverses no
 invoice, so it takes its cost from the lines of the POS return (the cost of the original sale)
 instead of 0.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

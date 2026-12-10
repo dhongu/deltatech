@@ -1,3 +1,7 @@
+## 19.0.1.0.3 (2026-12-10)
+
+- Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.
+
 ## 19.0.1.0.2 (2026-10-17)
 
 - Saving a new price on a shared product together with a product of another company now still

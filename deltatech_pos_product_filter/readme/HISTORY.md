@@ -1,3 +1,7 @@
+## 19.0.1.0.4 (2026-12-10)
+
+- Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.
+
 ## 19.0.1.0.3 (2026-11-14)
 
 - Apps Store banner: the "Odoo Online" badge shows that the module has no Python code and installs on

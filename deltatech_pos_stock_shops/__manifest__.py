@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "POS Stock in Other Shops",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "category": "Point of Sale",
     "summary": "Show the stock of the other shops in the POS, on the product card and offline",
     "author": "Terrabit, Dorin Hongu",

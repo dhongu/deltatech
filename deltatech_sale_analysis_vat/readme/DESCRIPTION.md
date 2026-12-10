@@ -25,3 +25,5 @@ duplicated in the reports.
 
 Turnover of a period, without duplication, is the Point of Sale Analysis filtered on
 "Receipts without Invoice" plus the whole Invoice Analysis for customer invoices.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).
