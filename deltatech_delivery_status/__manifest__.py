@@ -3,7 +3,7 @@
 {
     "name": "Delivery Status",
     "summary": "Carrier status on picking",
-    "version": "20.0.2.4.0",
+    "version": "20.0.2.4.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",

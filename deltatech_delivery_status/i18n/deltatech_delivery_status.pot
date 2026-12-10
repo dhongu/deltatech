@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 09:43+0000\n"
-"PO-Revision-Date: 2026-12-10 09:43+0000\n"
+"POT-Creation-Date: 2026-12-10 16:25+0000\n"
+"PO-Revision-Date: 2026-12-10 16:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,11 @@ msgid "Available State"
 msgstr ""
 
 #. module: deltatech_delivery_status
+#: model:ir.module.module,summary:base.module_deltatech_delivery_status
+msgid "Carrier status on picking"
+msgstr ""
+
+#. module: deltatech_delivery_status
 #: model:ir.model.fields.selection,name:deltatech_delivery_status.selection__stock_picking__delivery_state__delivered
 msgid "Delivered"
 msgstr ""
@@ -37,6 +42,7 @@ msgid "Delivery State"
 msgstr ""
 
 #. module: deltatech_delivery_status
+#: model:ir.module.module,shortdesc:base.module_deltatech_delivery_status
 #: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_picking_internal_search
 msgid "Delivery Status"
 msgstr ""
