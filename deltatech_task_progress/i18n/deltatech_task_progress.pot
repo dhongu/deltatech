@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 05:28+0000\n"
-"PO-Revision-Date: 2026-10-23 05:28+0000\n"
+"POT-Creation-Date: 2026-12-10 16:25+0000\n"
+"PO-Revision-Date: 2026-12-10 16:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -80,6 +80,12 @@ msgid "Preparing..."
 msgstr ""
 
 #. module: deltatech_task_progress
+#: model:ir.module.module,summary:base.module_deltatech_task_progress
+msgid ""
+"Run a long task step by step, several steps at a time, in a progress dialog"
+msgstr ""
+
+#. module: deltatech_task_progress
 #. odoo-javascript
 #: code:addons/deltatech_task_progress/static/src/task_progress/task_progress.esm.js:0
 msgid "Run the remaining items"
@@ -107,6 +113,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/deltatech_task_progress/static/src/task_progress/task_progress.esm.js:0
 msgid "Stopped"
+msgstr ""
+
+#. module: deltatech_task_progress
+#: model:ir.module.module,shortdesc:base.module_deltatech_task_progress
+msgid "Task Progress"
 msgstr ""
 
 #. module: deltatech_task_progress
