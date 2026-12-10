@@ -14,10 +14,10 @@ Postponed Transfers
     :target: https://odoo-community.org/page/development-status
     :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_picking_postponed
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_picking_postponed
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_picking_postponed/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_picking_postponed/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 
 |badge1| |badge2| |badge_fisa|
@@ -119,13 +119,13 @@ backorder and on **Split**.
 |Backorder created with Split: the Back Order of field shows the
 original delivery, with the Postponed ribbon|
 
-.. |Operation type Delivery Orders with the Postponed checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/01_tip_operatie_amanat.png
-.. |Postponed delivery with the Postponed ribbon, the Postponed checkbox ticked and the status bar on Waiting Another Operation| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/02_transfer_amanat.png
-.. |Invalid Operation dialog with the message The transfer WH/OUT/... is postponed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/03_validare_blocata.png
-.. |Deliveries list filtered on Postponed: three deliveries in Waiting Another Operation| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/04_lista_transferuri_amanate.png
-.. |Released delivery: Postponed unticked, status Ready and the Validate button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/05_transfer_eliberat.png
-.. |System parameter backorders.postponed with the value True| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/06_parametru_restante_amanate.png
-.. |Backorder created with Split: the Back Order of field shows the original delivery, with the Postponed ribbon| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_postponed/static/description/en/07_restanta_amanata.png
+.. |Operation type Delivery Orders with the Postponed checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/01_tip_operatie_amanat.png
+.. |Postponed delivery with the Postponed ribbon, the Postponed checkbox ticked and the status bar on Waiting Another Operation| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/02_transfer_amanat.png
+.. |Invalid Operation dialog with the message The transfer WH/OUT/... is postponed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/03_validare_blocata.png
+.. |Deliveries list filtered on Postponed: three deliveries in Waiting Another Operation| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/04_lista_transferuri_amanate.png
+.. |Released delivery: Postponed unticked, status Ready and the Validate button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/05_transfer_eliberat.png
+.. |System parameter backorders.postponed with the value True| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/06_parametru_restante_amanate.png
+.. |Backorder created with Split: the Back Order of field shows the original delivery, with the Postponed ribbon| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_postponed/static/description/en/07_restanta_amanata.png
 
 Changelog
 =========
@@ -170,6 +170,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_picking_postponed>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_picking_postponed>`_ project on GitHub.
 
 You are welcome to contribute.
