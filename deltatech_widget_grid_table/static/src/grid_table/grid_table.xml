@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- ©  2026 Deltatech
+     See README.rst file on addons root folder for license details -->
+<templates xml:space="preserve">
+
+    <!-- The rows of the list: in grid mode, only the rows near the visible area, between two
+         spacers that give the table the height of the whole list. -->
+    <t t-name="deltatech_widget_grid_table.Rows">
+        <t t-if="this.isGridTableList(list)">
+            <tr class="o_grid_table_spacer o_grid_table_spacer_top" aria-hidden="true">
+                <td t-att-colspan="this.nbCols" t-att-style="'height: ' + this.gridTopSpace + 'px'" />
+            </tr>
+            <t t-foreach="this.gridRows" t-as="gridRow" t-key="gridRow.key">
+                <t t-if="gridRow.record">
+                    <t t-call="{{ this.constructor.recordRowTemplate }}" record="gridRow.record" />
+                </t>
+                <tr t-else="" class="o_grid_table_placeholder" t-att-data-index="gridRow.index" aria-busy="true">
+                    <td t-att-colspan="this.nbCols"><span class="o_grid_table_skeleton" /></td>
+                </tr>
+            </t>
+            <tr class="o_grid_table_spacer o_grid_table_spacer_bottom" aria-hidden="true">
+                <td t-att-colspan="this.nbCols" t-att-style="'height: ' + this.gridBottomSpace + 'px'" />
+            </tr>
+        </t>
+        <t t-else="">
+            <t t-call="web.ListRenderer.Rows" />
+        </t>
+    </t>
+
+    <t t-name="deltatech_widget_grid_table.ListView" t-inherit="web.ListView" t-inherit-mode="extension">
+        <!-- Right after the view switcher buttons (list, kanban, ...): the grid toggle and the
+             number of frozen columns. -->
+        <xpath expr="//t[@t-set-slot='control-panel-navigation-additional']" position="inside">
+            <div t-if="this.gridTableState and this.gridTableState.available" class="btn-group o_grid_table_switch_group">
+                <button
+                    type="button"
+                    class="btn btn-secondary o_grid_table_switch"
+                    t-att-class="{'active': this.gridTableState.on}"
+                    t-att-aria-pressed="this.gridTableState.on ? 'true' : 'false'"
+                    title="Grid: scroll the whole list"
+                    aria-label="Grid"
+                    t-on-click="() => this.setGridTable(!this.gridTableState.on)"
+                >
+                    <i class="oi oi-fw" data-icon="table" />
+                </button>
+                <Dropdown menuClass="'o_grid_table_frozen_menu'">
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_grid_table_frozen_toggle"
+                        title="Frozen columns"
+                        aria-label="Frozen columns"
+                    >
+                        <i class="oi oi-fw" data-icon="view_column" />
+                        <span t-if="this.gridTableState.frozenColumns" class="o_grid_table_frozen_count" t-out="this.gridTableState.frozenColumns" />
+                    </button>
+                    <t t-set-slot="content">
+                        <div class="dropdown-header">Frozen columns</div>
+                        <t t-foreach="this.gridTableFrozenChoices" t-as="choice" t-key="choice">
+                            <DropdownItem
+                                class="{'o_grid_table_frozen_choice': true, 'active': choice === this.gridTableState.frozenColumns}"
+                                attrs="{'data-count': choice}"
+                                onSelected="() => this.setGridTableFrozenColumns(choice)"
+                            >
+                                <t t-if="choice === 0">None</t>
+                                <t t-else="" t-out="choice" />
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+            </div>
+        </xpath>
+    </t>
+
+</templates>
