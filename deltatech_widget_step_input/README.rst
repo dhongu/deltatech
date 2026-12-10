@@ -16,13 +16,18 @@ Step Input Field
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_widget_step_input
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_widget_step_input/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Typing quantities on a tablet or a phone is slow: tap the field, wait
 for the keyboard, delete the old value, type the new one. This module
-adds the **Step Input** widget for integer and float fields: a large
-**−** button, the value and a large **+** button.
+adds the **Step Input** widget for integer and float fields: while the
+field is being edited, a **−** button appears before the value and a
+**+** button after it. Outside editing the field looks like a standard
+numeric field, with the same alignment.
 
 **One tap per step**: **+** and **−** change the value by the step set
 in the view (1 by default), rounded to the field precision, so 0.1 + 0.1
@@ -38,8 +43,8 @@ is released or a bound is reached.
 
 **Forms and editable lists**: the widget works in both, for example on
 the quantity of order lines. Typing stays possible; ArrowUp / ArrowDown
-keep moving between list rows and the mouse wheel does not change the
-value by mistake. PageUp / PageDown step from the keyboard.
+and the mouse wheel do not change the value by mistake. PageUp /
+PageDown step from the keyboard.
 
 **Unit of measure**: the unit of the record can be shown after the
 value.
@@ -117,17 +122,58 @@ depending on ``sale``:
 Usage
 =====
 
-1. Open a form or an editable list where a field uses the **Step Input**
-   widget (see *Configuration*). The field shows **−**, the value and
-   **+**, followed by the unit when one is configured.
-2. Press **+** or **−**: the value changes by one step. Keep the button
-   pressed to repeat the step.
+The examples below use **Settings › Technical › User Interface ›
+Sequences & Identifiers › Sequences** (developer mode), with the widget
+put on *Sequence Size* (0 to 10) and *Step* by an inherited view. The
+module itself changes no view: use the fields of your own project (see
+*Configuration*).
+
+1. Open a record whose view uses the **Step Input** widget and click or
+   tap the field: a **−** button appears before the value and a **+**
+   button after it. Without the focus the field looks like a standard
+   numeric field.
+
+   |Sequence form: Sequence Size has the focus, with the minus button
+   before the value 4 and the plus button after it; Step, with the value
+   1, has no buttons|
+
+2. Press **+** or **−**: the value changes by one step and the field
+   keeps the focus (on a phone, the keyboard does not open again). Keep
+   the button pressed to repeat the step.
+
+   |Sequence Size after two presses on plus: the value went from 4 to 6|
+
 3. At the minimum or the maximum the matching button is disabled.
-4. To enter a value directly, tap the value and type it; a value outside
-   the bounds is brought back to the nearest bound when you leave the
-   field. With the keyboard, PageUp / PageDown change the value by one
-   step.
-5. Save the record as usual (or leave the list row).
+
+   |Sequence Size at its maximum 10: the plus button is greyed out, the
+   minus button is active|
+
+4. You can also type the value; a value outside the bounds is brought
+   back to the nearest bound when you leave the field (25 becomes 10
+   here). PageUp / PageDown change the value by one step; ArrowUp /
+   ArrowDown and the mouse wheel do not change it.
+
+   |Sequence Size after typing 25: the value shown is the maximum 10 and
+   the plus button is disabled|
+
+5. In an editable list the buttons appear in the edited row, in the
+   focused cell; save the row as usual.
+
+   |Editable list of sequences: the edited row shows minus and plus
+   around the value 4, aligned right; the other rows show only their
+   values|
+
+6. On a phone or a touch screen the buttons are 44 × 44 px.
+
+   |Sequence form on a phone: Sequence Size has the focus, with large
+   minus and plus buttons around the value 5|
+
+.. |Sequence form: Sequence Size has the focus, with the minus button before the value 4 and the plus button after it; Step, with the value 1, has no buttons| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_step_input/static/description/en/01_formular_butoane.png
+.. |Sequence Size after two presses on plus: the value went from 4 to 6| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_step_input/static/description/en/02_plus_apasat.png
+.. |Sequence Size at its maximum 10: the plus button is greyed out, the minus button is active| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_step_input/static/description/en/03_limita_maxima.png
+.. |Sequence Size after typing 25: the value shown is the maximum 10 and the plus button is disabled| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_step_input/static/description/en/04_valoare_tastata.png
+.. |Editable list of sequences: the edited row shows minus and plus around the value 4, aligned right; the other rows show only their values| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_step_input/static/description/en/05_lista_editabila.png
+.. |Sequence form on a phone: Sequence Size has the focus, with large minus and plus buttons around the value 5| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_step_input/static/description/en/06_mobil_formular.png
 
 Changelog
 =========

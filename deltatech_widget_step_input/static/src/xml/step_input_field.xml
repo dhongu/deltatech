@@ -10,10 +10,11 @@
             t-else=""
             class="o_step_input d-flex align-items-center"
             t-att-class="{'o_step_input_large': this.isLarge}"
+            t-on-pointerdown="(ev) => this.onWidgetPointerDown(ev)"
         >
             <button
                 type="button"
-                class="btn btn-light o_step_input_decrease"
+                class="btn btn-secondary o_step_input_decrease"
                 tabindex="-1"
                 aria-label="Decrease"
                 title="Decrease"
@@ -22,13 +23,13 @@
                 t-on-click="(ev) => this.onButtonClick(ev, -1)"
                 t-on-contextmenu="(ev) => ev.preventDefault()"
             >
-                <i class="fa fa-minus" />
+                <i class="oi" data-icon="remove" />
             </button>
             <input
                 t-ref="this.inputRef"
                 t-att-id="this.props.id"
                 type="text"
-                class="o_input o_step_input_value text-center"
+                class="o_input o_step_input_value"
                 t-att-inputmode="this.isInteger ? 'numeric' : 'decimal'"
                 autocomplete="off"
                 role="spinbutton"
@@ -42,7 +43,7 @@
             />
             <button
                 type="button"
-                class="btn btn-light o_step_input_increase"
+                class="btn btn-secondary o_step_input_increase"
                 tabindex="-1"
                 aria-label="Increase"
                 title="Increase"
@@ -51,7 +52,7 @@
                 t-on-click="(ev) => this.onButtonClick(ev, 1)"
                 t-on-contextmenu="(ev) => ev.preventDefault()"
             >
-                <i class="fa fa-plus" />
+                <i class="oi" data-icon="add" />
             </button>
             <span
                 t-if="this.uomName"

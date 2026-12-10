@@ -1,6 +1,8 @@
 Typing quantities on a tablet or a phone is slow: tap the field, wait for the keyboard,
 delete the old value, type the new one. This module adds the **Step Input** widget for
-integer and float fields: a large **−** button, the value and a large **+** button.
+integer and float fields: while the field is being edited, a **−** button appears before
+the value and a **+** button after it. Outside editing the field looks like a standard
+numeric field, with the same alignment.
 
 **One tap per step**: **+** and **−** change the value by the step set in the view
 (1 by default), rounded to the field precision, so 0.1 + 0.1 + 0.1 shows 0.30.
@@ -13,9 +15,8 @@ disabled at the bounds and a typed value outside them is brought back to the bou
 bound is reached.
 
 **Forms and editable lists**: the widget works in both, for example on the quantity of
-order lines. Typing stays possible; ArrowUp / ArrowDown keep moving between list rows and
-the mouse wheel does not change the value by mistake. PageUp / PageDown step from the
-keyboard.
+order lines. Typing stays possible; ArrowUp / ArrowDown and the mouse wheel do not change the value
+by mistake. PageUp / PageDown step from the keyboard.
 
 **Unit of measure**: the unit of the record can be shown after the value.
 

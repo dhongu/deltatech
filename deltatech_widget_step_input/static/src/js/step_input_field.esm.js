@@ -288,6 +288,13 @@ export class StepInputField extends Component {
     // Handlers
     // ------------------------------------------------------------------
 
+    /** A press around the input (a disabled button, the gap) keeps the focus, so the buttons stay. */
+    onWidgetPointerDown(ev) {
+        if (ev.target !== this.inputRef()) {
+            ev.preventDefault();
+        }
+    }
+
     onButtonPointerDown(ev, direction) {
         if (ev.button !== undefined && ev.button !== 0) {
             return;

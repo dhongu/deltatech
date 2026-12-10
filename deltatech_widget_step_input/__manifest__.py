@@ -10,7 +10,7 @@
     "price": 12.00,
     "currency": "EUR",
     "category": "Web",
-    "depends": ["web", "web_tour", "bus"],
+    "depends": ["web"],
     "assets": {
         "web.assets_backend": [
             "deltatech_widget_step_input/static/src/scss/step_input_field.scss",

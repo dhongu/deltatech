@@ -1,15 +1,15 @@
 .o_step_input {
     gap: 0.25rem;
-    min-width: 7rem;
 
     .o_step_input_value {
         flex: 1 1 auto;
         min-width: 2.5rem;
     }
 
+    // The buttons appear only while the field is being edited (focus inside the widget).
     > .btn {
+        display: none;
         flex: 0 0 auto;
-        display: inline-flex;
         align-items: center;
         justify-content: center;
         width: 1.75rem;
@@ -21,16 +21,21 @@
         -webkit-user-select: none;
         -webkit-touch-callout: none;
         touch-action: manipulation;
+
+        // A press on a disabled button reaches the widget, which keeps the focus.
+        &:disabled {
+            pointer-events: none;
+        }
     }
 
-    &.o_step_input_large {
-        min-width: 9.5rem;
+    &:focus-within > .btn {
+        display: inline-flex;
+    }
 
-        > .btn {
-            // WCAG 2.5.5 target size.
-            width: 44px;
-            height: 44px;
-        }
+    &.o_step_input_large > .btn {
+        // WCAG 2.5.5 target size.
+        width: 44px;
+        height: 44px;
     }
 }
 

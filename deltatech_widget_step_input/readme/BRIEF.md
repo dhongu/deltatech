@@ -37,9 +37,9 @@ fields of the record. Typing stays possible.
 
 - Suite and technical name: `deltatech` / `deltatech_widget_step_input`
 - New module.
-- `depends`: `web` (the field registry and the integer / float parsers and formatters it reuses),
-  `web_tour` and `bus` (the test asset bundle needs the bus websocket worker; both are
-  auto-installed with `web` on every database, but CI installs without auto-install modules).
+- `depends`: `web` only (the field registry and the integer / float parsers and formatters it
+  reuses). The Hoot tests run without `web_tour` or `bus` (checked on a database installed with
+  `--skip-auto-install`, as in CI).
 - New models: none.
 - Standard models extended: none. No standard view is changed.
 
@@ -64,19 +64,23 @@ maximum). An empty bound field (`False`) means no bound.
 ## Flow
 
 1. The user opens a form or an editable list where a field has `widget="step_input"`.
-2. The field shows − , the value and + ; the unit of measure follows when `uom_field` is set.
-3. The user presses + (or −): the value changes by one step, rounded to the field precision.
-4. The user keeps the button pressed: after a short delay the step repeats until the button is
+2. The field shows the value, aligned as a standard numeric field, and the unit of measure when
+   `uom_field` is set.
+3. The user taps or clicks the field: − and + appear on either side of the value.
+4. The user presses + (or −): the value changes by one step, rounded to the field precision.
+5. The user keeps the button pressed: after a short delay the step repeats until the button is
    released or a bound is reached.
-5. At a bound the matching button is disabled.
-6. The user can still tap the value and type a number; a typed value outside the bounds is
+6. At a bound the matching button is disabled.
+7. The user can still tap the value and type a number; a typed value outside the bounds is
    brought back to the nearest bound.
-7. The record is saved as usual (form save, list row leave).
+8. The record is saved as usual (form save, list row leave); when the field loses the focus the
+   buttons disappear.
 
 ## Acceptance criteria
 
-- **CA1:** An editable integer field with `widget="step_input"` in a form → the field shows a −
-  button, the input and a + button.
+- **CA1:** An editable integer field with `widget="step_input"` in a form → without the focus only
+  the input is shown, aligned as a standard numeric field (not centred); once the input has the
+  focus, a − button is shown before it and a + button after it.
 - **CA2:** Value 3, `step` not set → pressing + shows 4; pressing − twice shows 2; the record
   value follows (saved value 2).
 - **CA3:** Float field with 2 digits, `step` 0.1, value 0.2 → pressing + three times shows 0.50
@@ -101,8 +105,8 @@ maximum). An empty bound field (`False`) means no bound.
   edit and in readonly mode.
 - **CA12:** In an editable list → the buttons are shown in the edited row, pressing + changes the
   row value, and leaving the row saves it.
-- **CA13:** On a small screen (mobile) or a touch device → each button is at least 44 px wide and
-  44 px high.
+- **CA13:** On a small screen (mobile) or a touch device, with the field focused → each button is at
+  least 44 px wide and 44 px high.
 
 ## Edge cases
 
@@ -126,9 +130,11 @@ maximum). An empty bound field (`False`) means no bound.
 | Demo on real fields | only in tests (no `sale` dependency, no standard view changed) | Asked (2026-12-10). USAGE shows the XML snippet for sale order lines. |
 | Widget name | `step_input` | Like the OpenUI5 control; short in XML. |
 | Typed value outside bounds | clamped to the bound | `sap.m.StepInput` only marks it in error; in Odoo an invalid field blocks the save of the row, a clamp is cheaper for the user. |
-| Arrow keys and wheel | no effect | In editable lists ArrowUp / ArrowDown move between rows; a text input (not `type="number"`) keeps the wheel from changing the value. PageUp / PageDown step instead. |
+| Arrow keys and wheel | no effect | Arrow keys change a value by accident while the user only means to move; a text input (not `type="number"`) keeps the wheel from changing the value. PageUp / PageDown step instead. |
 | Buttons and Tab | buttons out of the Tab order (`tabindex="-1"`) | Tab must go from field to field in lists, as without the widget; PageUp / PageDown give keyboard stepping. Same as `sap.m.StepInput`. |
 | Repeat on hold | 400 ms delay, then every 100 ms, no acceleration | Enough for quantities; acceleration overshoots small bounds. |
+| Buttons shown only while the field has the focus | `:focus-within` on the widget; a press on a button or around the input keeps the focus | Asked (2026-12-10, after the first screenshots): forms and lists stay as without the module until a field is edited. |
+| Value alignment | as the standard numeric field (left in forms, right in lists) | Asked (2026-12-10): no centring. |
 | Touch size | 44 px buttons when the UI is small or the device has touch | WCAG 2.5.5 target size; desktop lists keep compact buttons. |
 | Field types | `integer` and `float` | Monetary values are not stepped. |
 

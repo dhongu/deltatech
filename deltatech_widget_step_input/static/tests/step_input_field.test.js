@@ -57,8 +57,15 @@ async function mountForm(fieldNode, {extra = "", resId = 1} = {}) {
     });
 }
 
+/** Focuses the input of the widget holding `selector`: the buttons are shown only then. */
+function focusWidget(selector) {
+    queryOne(selector).closest(".o_step_input").querySelector("input").focus();
+}
+
 /** Presses a step button with the pointer, as a short tap. */
 async function tap(selector) {
+    focusWidget(selector);
+    await animationFrame();
     await pointerDown(selector);
     await pointerUp(selector);
     await animationFrame();
@@ -75,6 +82,14 @@ describe("StepInput (desktop)", () => {
         expect(INPUT).toHaveValue("3");
         // Out of the Tab order, so Tab goes from field to field.
         expect(PLUS).toHaveAttribute("tabindex", "-1");
+        // The buttons appear only while the field has the focus.
+        expect(PLUS).not.toBeVisible();
+        expect(MINUS).not.toBeVisible();
+        await contains(INPUT).focus();
+        expect(PLUS).toBeVisible();
+        expect(MINUS).toBeVisible();
+        // Standard alignment of the input, not centred.
+        expect(INPUT).not.toHaveClass("text-center");
     });
 
     test.tags("desktop");
@@ -152,6 +167,8 @@ describe("StepInput (desktop)", () => {
     test.tags("desktop");
     test("CA6: holding + repeats the step until released or at the bound", async () => {
         await mountForm(`<field name="qty" widget="step_input" options="{'max': 20}"/>`);
+        focusWidget(PLUS);
+        await animationFrame();
         await pointerDown(PLUS);
         await animationFrame();
         expect(INPUT).toHaveValue("4");
@@ -165,6 +182,8 @@ describe("StepInput (desktop)", () => {
 
         // Holding up to the bound stops there.
         await contains(INPUT).edit("18");
+        focusWidget(PLUS);
+        await animationFrame();
         await pointerDown(PLUS);
         await advanceTime(REPEAT_DELAY + 10 * REPEAT_INTERVAL);
         await animationFrame();
@@ -276,6 +295,7 @@ describe("StepInput (mobile)", () => {
     test("CA13: 44 px touch targets on small screens", async () => {
         await mountForm(`<field name="qty" widget="step_input"/>`);
         expect(`${QTY} .o_step_input`).toHaveClass("o_step_input_large");
+        await contains(INPUT).focus();
         for (const selector of [PLUS, MINUS]) {
             const rect = queryOne(selector).getBoundingClientRect();
             expect(rect.width).toBeGreaterThan(43.5);
