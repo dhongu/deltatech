@@ -37,7 +37,9 @@ button in the header returns to the parent location.
 of that location and shows the percentage and the current quantity. The
 fill is green below 60%, yellow from 60% to 90% and red from 90%. A
 tooltip shows the full location name, the occupancy and the current /
-maximum quantity.
+maximum quantity. The percentage and the quantity on each bar open
+*Current Stock*: the stock of that location and of its sublocations,
+grouped by product.
 
 **Cell contents.** When the selected location has no children, the map
 lists the products stored in it with their on-hand quantity.
@@ -67,9 +69,6 @@ Limitations
 
 - There is no menu entry for the map; open it from a location or by URL.
 - The labels of the map page are in Romanian and are not translated.
-- The percentage and quantity links on each bar point to a stock action
-  that no longer exists in Odoo 19, so they do not open the stock of the
-  location.
 
 **Table of contents**
 
@@ -78,6 +77,14 @@ Limitations
 
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-10)
+-----------------------
+
+- The percentage and the quantity on each bar of the map open *Current
+  Stock*: the stock of the location and of its sublocations, grouped by
+  product. The links pointed to a stock action that no longer exists in
+  Odoo 19 and the route behind them returned an error 500.
 
 19.0.1.0.5 (2026-11-03)
 -----------------------

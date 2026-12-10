@@ -1,3 +1,10 @@
+## 19.0.1.0.6 (2026-12-10)
+
+- The percentage and the quantity on each bar of the map open *Current Stock*:
+  the stock of the location and of its sublocations, grouped by product. The
+  links pointed to a stock action that no longer exists in Odoo 19 and the
+  route behind them returned an error 500.
+
 ## 19.0.1.0.5 (2026-11-03)
 
 - Description rewritten from the code: removed the Inventory > Warehouse Map
