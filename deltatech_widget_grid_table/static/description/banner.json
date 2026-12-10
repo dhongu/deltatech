@@ -1,0 +1,11 @@
+{
+  "title": "Grid Table",
+  "summary": "Scroll 50 000 list rows without the pager",
+  "icon": "grid",
+  "features": [
+    "Virtual scrolling, records read in chunks",
+    "Footer totals of the whole search",
+    "Frozen left columns, saved per user"
+  ],
+  "max_features": 3
+}
