@@ -1,3 +1,7 @@
+## 19.0.1.3.3 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.2 (2026-11-16)
 
 - The phone key uses `phone_sanitized` only when the `phonenumbers` library is installed:

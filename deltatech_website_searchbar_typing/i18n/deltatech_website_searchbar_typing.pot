@@ -1,0 +1,59 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_website_searchbar_typing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:30+0000\n"
+"PO-Revision-Date: 2026-12-10 19:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option.xml:0
+msgid "Add an example"
+msgstr ""
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option.xml:0
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option_plugin.esm.js:0
+msgid "Example"
+msgstr ""
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option.xml:0
+msgid "Examples"
+msgstr ""
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option.xml:0
+msgid "Prefix"
+msgstr ""
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option.xml:0
+msgid "The placeholder types these example searches, one after another"
+msgstr ""
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option.xml:0
+msgid "Typing examples"
+msgstr ""
+
+#. module: deltatech_website_searchbar_typing
+#. odoo-javascript
+#: code:addons/deltatech_website_searchbar_typing/static/src/website_builder/searchbar_typing_option_plugin.esm.js:0
+msgid "e.g."
+msgstr ""

@@ -1,3 +1,7 @@
+## 19.0.1.15.1 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.15.0 (2026-12-02)
 
 - Replacing an optimized image with a new one clears the *Image Optimized On* flag of the attachment,
