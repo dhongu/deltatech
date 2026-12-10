@@ -4,8 +4,8 @@
 # Capturi de ecran pentru fișa „Cod intern de produs în magazinul online" — generate în timpul
 # testelor, în limba RO (fișa) și EN (readme/USAGE.md).
 #
-# Fluxul: setările Căutare produs, linkul /shop/product-code/<cod>, codul sub numele produsului
-# în magazin (un produs cu variante nu are cod sub nume), sugestiile căutării cu codul în
+# Fluxul: setările Căutare produs, linkul /shop/product-code/<cod> pe un produs simplu și pe
+# codul unei variante, codul sub numele produsului în magazin, sugestiile căutării cu codul în
 # față, o listă de coduri lipite în căutare și un cod scris cu spații.
 #
 # Rulare:
@@ -102,6 +102,7 @@ class TestProductCodeScreenshots(ScreenshotCase or object):
         for variant in cls.belt.product_variant_ids:
             size = variant.product_template_attribute_value_ids.name.split()[0]
             variant.default_code = f"CT-{size}"
+        cls.belt_1200 = cls.belt.product_variant_ids.filtered(lambda v: v.default_code == "CT-1200")
         for index, (name_ro, name_en) in enumerate(
             [
                 ("Plăcuțe frână față", "Front brake pads"),
@@ -172,37 +173,45 @@ class TestProductCodeScreenshots(ScreenshotCase or object):
                 "settle": 2000,
                 "highlight": ["span[itemprop='productID']"],
             },
-            # 3. magazinul: codul sub numele fiecărui produs
+            # 3. linkul pe codul unei variante: pagina produsului, cu varianta 1200 mm aleasă
+            {
+                "path": self._path("/shop/product-code/CT-1200"),
+                "name": "03_link_cod_varianta.png",
+                "wait": "ul.js_add_cart_variants input:checked",
+                "settle": 2000,
+                "highlight": ["ul.js_add_cart_variants"],
+            },
+            # 4. magazinul: codul sub numele fiecărui produs
             {
                 "path": self._path("/shop"),
-                "name": "03_magazin_cod_sub_nume.png",
+                "name": "04_magazin_cod_sub_nume.png",
                 "eval": PAD_CODES,
                 "wait": GRID,
                 "settle": 2500,
                 "highlight": [f"{GRID} span[itemprop='productID']"],
             },
-            # 4. sugestiile căutării: codul în fața numelui
+            # 5. sugestiile căutării: codul în fața numelui
             {
                 "path": self._path("/shop"),
-                "name": "04_sugestii_cautare_cod.png",
+                "name": "05_sugestii_cautare_cod.png",
                 "wait": SEARCH_INPUT,
                 "eval": TYPE_IN_SEARCH,
                 "eval_wait": 500,
                 "settle": 1500,
                 "highlight": [f"{SEARCH_FORM} .o_dropdown_menu"],
             },
-            # 5. o listă de coduri lipite: toate produsele găsite
+            # 6. o listă de coduri lipite: toate produsele găsite
             {
                 "path": self._path(f"/shop?search={PASTED_CODES.replace(' ', '+')}"),
-                "name": "05_cautare_lista_coduri.png",
+                "name": "06_cautare_lista_coduri.png",
                 "wait": GRID,
                 "settle": 2500,
                 "highlight": [SEARCH_FORM, GRID],
             },
-            # 6. un cod scris cu spații: doar produsul cu acel cod
+            # 7. un cod scris cu spații: doar produsul cu acel cod
             {
                 "path": self._path(f"/shop?search={SPACED_CODE.replace(' ', '+')}"),
-                "name": "06_cautare_cod_cu_spatii.png",
+                "name": "07_cautare_cod_cu_spatii.png",
                 "wait": GRID,
                 "settle": 2500,
                 "highlight": [SEARCH_FORM, GRID],

@@ -27,12 +27,25 @@ class WebsiteSaleAlternativeLink(WebsiteSale):
         # whether such a product exists
         if not self.env.website.has_ecommerce_access():
             return request.redirect(f"/web/login?redirect={request.httprequest.path}")
-        product = self.env["product.template"].search([("default_code", "=", code)], limit=1)
+        ProductTemplate = self.env["product.template"]
+        product = ProductTemplate.search([("default_code", "=", code)], limit=1)
+        if product:
+            # In 20.0 `product()` redirects (301) to the canonical product URL whenever the
+            # requested path differs from `product.website_url`, so the code link ends on
+            # /shop/<slug>.
+            return self.product(product, **kwargs)
+        # On a template with several variants the code is only set on the variants (the
+        # template default_code is False): open the template with the variant carrying that
+        # code selected. `product()` would drop an `attribute_values` kwarg in its canonical
+        # redirect, so the redirect is built here with the 20.0 attribute query params.
+        product = ProductTemplate.search([("product_variant_ids.default_code", "=", code)], limit=1)
         if not product:
             raise request.not_found()
-        # In 20.0 `product()` redirects (301) to the canonical product URL whenever the requested
-        # path differs from `product.website_url`, so the code link ends on /shop/<slug>.
-        return self.product(product, **kwargs)
+        variant = product.product_variant_ids.filtered(lambda v: v.default_code == code)[:1]
+        attribute_values = variant.product_template_attribute_value_ids.product_attribute_value_id
+        query = request.httprequest.args.to_dict(flat=False)
+        url = product._get_product_url(query, grouped_attributes_values=attribute_values.grouped("attribute_id"))
+        return request.redirect(url, code=301)
 
     @http.route(["/shop/products-json"], type="jsonrpc", auth="public", website=True, sitemap=False)
     def products_json_by_code(self, search="", vat="", **kwargs):

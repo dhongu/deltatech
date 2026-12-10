@@ -27,7 +27,8 @@ eCommerce Product Code
 
 - Features:
 
-  - Display product page using internal code
+  - Display product page using internal code, also for the code of a
+    variant (the page opens with that variant selected)
   - Display product code in product page
   - Display product code in search results
   - Fast search when several product codes are pasted at once in the
@@ -52,13 +53,13 @@ eCommerce Product Code
   - ``website_search.exact_phrase`` (default ``False``): search the
     whole term as a single string instead of splitting it on spaces.
     Enable it for catalogues whose codes contain spaces, so that
-    searching ``352 030 15 97`` returns the product with that code
-    instead of every product containing ``352``, ``030``, ``15`` or
-    ``97``. If no product matches the whole term, the regular per-term
-    search is used as a fallback. Only terms containing a digit are
-    treated this way: a term made of words alone (``Lant CLAAS``) is a
-    description rather than a code, so its words keep being searched
-    separately.
+    searching ``352 030 15 97`` returns the product with that code,
+    without the products that only hold its groups in other places (one
+    group in the name, another in a different code). If no product
+    matches the whole term, the regular per-term search is used as a
+    fallback. Only terms containing a digit are treated this way: a term
+    made of words alone (``Lant CLAAS``) is a description rather than a
+    code, so its words keep being searched separately.
   - ``website_search.standalone_code_min_length`` (default ``5``): only
     used while exact-phrase search is on, to tell a pasted list of whole
     codes from the groups of a single spaced code. Terms shorter than
@@ -76,9 +77,7 @@ Usage
 
 The code shown and searched is the product's **Internal Reference**. On
 a product with several variants, set it on each variant: Odoo keeps it
-on the product itself only when there is a single variant. Variant codes
-are found by the search, but the ``/shop/product-code/<code>`` link
-opens only products whose code is set on the product itself.
+on the product itself only when there is a single variant.
 
 1. The search options are in *Website > Configuration > Settings*,
    section *Product Search*: *Search The Whole Term* (off by default)
@@ -99,20 +98,27 @@ opens only products whose code is set on the product itself.
    /shop/product-code/FU-10245: Code: FU-10245 (1) under the name, then
    the price and Add to cart|
 
-3. In the shop, the code is shown under the name of each product that
+3. The code of a variant opens its product with that variant selected,
+   so the customer adds the right one to the cart. Products with several
+   variants show no *Code:* line under the name.
+
+   |Product page of Drive belt opened from /shop/product-code/CT-1200:
+   in the Length block (1) the value 1200 mm is selected|
+
+4. In the shop, the code is shown under the name of each product that
    has one.
 
    |Shop, All products, four per row: FU-10245 under Engine oil filter
    and PF-20481 under Front brake pads (1); Drive belt, with variants,
    shows no code|
 
-4. The search suggestions show the code in brackets before the name.
+5. The search suggestions show the code in brackets before the name.
 
    |Shop search box with PF-2048 typed and the suggestions (1):
    [PF-20483] Front brake disc, [PF-20481] Front brake pads, [PF-20484]
    Pad wear sensor and [PF-20482] Rear brake pads, each with its price|
 
-5. A list of codes pasted in the search box finds every product having
+6. A list of codes pasted in the search box finds every product having
    any of them. It applies from *Pasted Code Lists* terms (4) that all
    look like codes: at least 3 characters (letters, digits, ``-``,
    ``_``, ``.``, ``/``), starting with a letter or a digit and holding a
@@ -122,7 +128,7 @@ opens only products whose code is set on the product itself.
    |Search results for PF-20481 PF-20482 PF-20483 PF-20484: the search
    box (1) with 4 result(s) and the four products (2) with their codes|
 
-6. With *Search The Whole Term* on, a code written with spaces is
+7. With *Search The Whole Term* on, a code written with spaces is
    matched as one string: searching ``352 030 15 97`` returns the
    product with that code, without the products that only hold its
    groups in other places, such as *Bracket 352 030*. When no product
@@ -141,13 +147,30 @@ signed-in users.
 
 .. |Website settings, Product Search: Search The Whole Term ticked (1) with Shortest Standalone Code 5 below it, Pasted Code Lists 4 (2) and Shortest Search Term 3 (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/01_setari_cautare_produs.png
 .. |Product page of Engine oil filter opened from /shop/product-code/FU-10245: Code: FU-10245 (1) under the name, then the price and Add to cart| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/02_link_cod_produs.png
-.. |Shop, All products, four per row: FU-10245 under Engine oil filter and PF-20481 under Front brake pads (1); Drive belt, with variants, shows no code| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/03_magazin_cod_sub_nume.png
-.. |Shop search box with PF-2048 typed and the suggestions (1): [PF-20483] Front brake disc, [PF-20481] Front brake pads, [PF-20484] Pad wear sensor and [PF-20482] Rear brake pads, each with its price| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/04_sugestii_cautare_cod.png
-.. |Search results for PF-20481 PF-20482 PF-20483 PF-20484: the search box (1) with 4 result(s) and the four products (2) with their codes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/05_cautare_lista_coduri.png
-.. |Search results for 352 030 15 97: the search box (1) with 1 result(s) and a single product (2), Pivot bushing, with the code 352 030 15 97| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/06_cautare_cod_cu_spatii.png
+.. |Product page of Drive belt opened from /shop/product-code/CT-1200: in the Length block (1) the value 1200 mm is selected| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/03_link_cod_varianta.png
+.. |Shop, All products, four per row: FU-10245 under Engine oil filter and PF-20481 under Front brake pads (1); Drive belt, with variants, shows no code| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/04_magazin_cod_sub_nume.png
+.. |Shop search box with PF-2048 typed and the suggestions (1): [PF-20483] Front brake disc, [PF-20481] Front brake pads, [PF-20484] Pad wear sensor and [PF-20482] Rear brake pads, each with its price| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/05_sugestii_cautare_cod.png
+.. |Search results for PF-20481 PF-20482 PF-20483 PF-20484: the search box (1) with 4 result(s) and the four products (2) with their codes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/06_cautare_lista_coduri.png
+.. |Search results for 352 030 15 97: the search box (1) with 1 result(s) and a single product (2), Pivot bushing, with the code 352 030 15 97| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_product_code/static/description/en/07_cautare_cod_cu_spatii.png
 
 Changelog
 =========
+
+20.0.1.3.8 (2026-12-10)
+-----------------------
+
+- Fix (#3493): ``/shop/product-code/<code>`` gave 404 for the code of a
+  variant, because it searched only the template code, which is empty on
+  a template with several variants. When no template has the code, the
+  template is now found through its variants (still under the public
+  record rules) and the link redirects to the product page with that
+  variant selected (``?<attribute>=<value>`` query params).
+- The help of *Search The Whole Term* (and DESCRIPTION.md) described a
+  search that 20.0 does not do: without the option, a spaced code does
+  not list every product holding one of its groups, but the products
+  holding its longer groups in other places. The text now says so.
+- Docs: the consultant sheet and USAGE.md cover the link on a variant
+  code (new screenshot 3, the following ones renumbered).
 
 20.0.1.3.7 (2026-12-10)
 -----------------------

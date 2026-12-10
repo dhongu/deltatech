@@ -18,7 +18,7 @@ Odoo) la vedere în magazinul online și face căutarea după cod mai precisă:
 - afișează codul sub numele produsului, pe pagina produsului și în lista magazinului, iar în
   sugestiile căutării îl pune în fața numelui;
 - oferă un link direct de forma `/shop/product-code/<cod>`, care deschide pagina produsului după
-  cod;
+  cod, inclusiv pentru codul unei variante;
 - găsește toate produsele dintr-o **listă de coduri lipite** în caseta de căutare (de ex. copiată
   dintr-o comandă sau dintr-un e-mail);
 - opțional, caută un **cod scris cu spații** (coduri OEM ca `352 030 15 97`) ca un singur șir, ca
@@ -57,8 +57,7 @@ Modulul nu folosește conturi contabile și nu creează documente. Lucrează cu:
 Date minime pentru demo:
 - un produs simplu publicat, cu referință internă (de ex. `FU-10245`, *Filtru ulei motor*);
 - un produs cu două variante (de ex. *Curea transmisie*, atributul *Lungime* cu `1000 mm` și
-  `1200 mm`), cu câte o referință internă pe fiecare variantă (`CT-1000`, `CT-1200`), ca să se
-  vadă că un produs cu variante nu are cod sub nume;
+  `1200 mm`), cu câte o referință internă pe fiecare variantă (`CT-1000`, `CT-1200`);
 - patru produse cu coduri de același tip (`PF-20481` … `PF-20484`), pentru lista de coduri lipite;
 - un produs cu un cod scris cu spații (`352 030 15 97`), un produs care conține grupurile lui
   risipite (*Suport 352 030*, cod `SP-77001`) și câteva produse care conțin doar un grup (de ex.
@@ -114,21 +113,36 @@ la adresa obișnuită a produsului (`/shop/<nume-produs>`), iar sub nume apare *
 
 ![Pagina produsului Filtru ulei motor deschisă din linkul pe cod: sub nume apare Cod: FU-10245, marcat, apoi prețul 48,00 lei și butonul Adaugă în coș](../static/description/02_link_cod_produs.png)
 
-### Pasul 3 — Codul în lista magazinului
+### Pasul 3 — Linkul pe codul unei variante
+
+Deschideți `https://<site>/shop/product-code/CT-1200`. Codul nu e pe niciun produs, ci pe varianta
+*1200 mm* a produsului *Curea transmisie*. Site-ul deschide pagina produsului cu **varianta
+1200 mm aleasă** (adresa primește `?lungime-…=1200-mm-…`), deci clientul vede prețul și poate pune
+în coș exact varianta cerută.
+
+**Ce verificați pe ecran:** în blocul atributului *Lungime* e bifată valoarea care corespunde
+codului; deschizând `CT-1000`, e bifată cealaltă valoare.
+
+Pe produsele cu mai multe variante, rândul **Cod:** de sub nume nu apare: codul e pe variante,
+nu pe produs.
+
+![Pagina produsului Curea transmisie deschisă din linkul CT-1200: în blocul marcat Lungime este aleasă valoarea 1200 mm, nu 1000 mm](../static/description/03_link_cod_varianta.png)
+
+### Pasul 4 — Codul în lista magazinului
 
 Deschideți **Magazin** (`/shop`). Sub numele fiecărui produs care are referință internă apare
 codul, cu gri. Produsul cu variante (*Curea transmisie*) nu are cod sub nume.
 
-![Lista magazinului cu patru produse pe rând: sub Filtru ulei motor apare codul FU-10245, sub Plăcuțe frână față PF-20481, iar Curea transmisie, cu variante, nu are cod; codurile sunt marcate](../static/description/03_magazin_cod_sub_nume.png)
+![Lista magazinului cu patru produse pe rând: sub Filtru ulei motor apare codul FU-10245, sub Plăcuțe frână față PF-20481, iar Curea transmisie, cu variante, nu are cod; codurile sunt marcate](../static/description/04_magazin_cod_sub_nume.png)
 
-### Pasul 4 — Codul în sugestiile căutării
+### Pasul 5 — Codul în sugestiile căutării
 
 În caseta de căutare a magazinului, scrieți începutul unui cod (`PF-2048`). Lista de sugestii arată
 fiecare produs cu **codul între paranteze drepte în fața numelui**, ca clientul să aleagă după cod.
 
-![Caseta de căutare a magazinului cu textul PF-2048 și lista de sugestii marcată: [PF-20483] Disc frână față, [PF-20481] Plăcuțe frână față, [PF-20482] Plăcuțe frână spate și [PF-20484] Senzor uzură plăcuțe, fiecare cu prețul](../static/description/04_sugestii_cautare_cod.png)
+![Caseta de căutare a magazinului cu textul PF-2048 și lista de sugestii marcată: [PF-20483] Disc frână față, [PF-20481] Plăcuțe frână față, [PF-20482] Plăcuțe frână spate și [PF-20484] Senzor uzură plăcuțe, fiecare cu prețul](../static/description/05_sugestii_cautare_cod.png)
 
-### Pasul 5 — Căutarea unei liste de coduri lipite
+### Pasul 6 — Căutarea unei liste de coduri lipite
 
 Lipiți în caseta de căutare mai multe coduri despărțite prin spații
 (`PF-20481 PF-20482 PF-20483 PF-20484`) și apăsați Enter.
@@ -144,9 +158,9 @@ Lipiți în caseta de căutare mai multe coduri despărțite prin spații
   cifre, `-`, `_`, `.`, `/`) și conține o cifră. Cu **Caută termenul întreg** activ, fiecare termen
   trebuie să aibă și lungimea minimă din **Cel mai scurt cod de sine stătător**.
 
-![Rezultatele căutării pentru PF-20481 PF-20482 PF-20483 PF-20484: caseta de căutare marcată cu 4 result(s) și, în grila marcată, cele patru produse cu codurile PF-20481, PF-20482, PF-20483 și PF-20484](../static/description/05_cautare_lista_coduri.png)
+![Rezultatele căutării pentru PF-20481 PF-20482 PF-20483 PF-20484: caseta de căutare marcată cu 4 result(s) și, în grila marcată, cele patru produse cu codurile PF-20481, PF-20482, PF-20483 și PF-20484](../static/description/06_cautare_lista_coduri.png)
 
-### Pasul 6 — Căutarea unui cod scris cu spații
+### Pasul 7 — Căutarea unui cod scris cu spații
 
 Cu **Caută termenul întreg** activ, căutați `352 030 15 97`.
 
@@ -156,7 +170,7 @@ Fără opțiune, căutarea despărțită pe spații îl listează și pe el: gru
 ignorate, iar `352` și `030` se găsesc în numele lui. Produsele care conțin un singur grup
 (*Garnitură capac 352*, *Șaibă 15 mm*) nu apar în niciun caz.
 
-![Rezultatele căutării pentru 352 030 15 97: caseta de căutare marcată cu 1 result(s) și un singur produs în grila marcată, Bucșă pivot, cu codul 352 030 15 97 și prețul 62,00 lei](../static/description/06_cautare_cod_cu_spatii.png)
+![Rezultatele căutării pentru 352 030 15 97: caseta de căutare marcată cu 1 result(s) și un singur produs în grila marcată, Bucșă pivot, cu codul 352 030 15 97 și prețul 62,00 lei](../static/description/07_cautare_cod_cu_spatii.png)
 
 ### Note de monografie și raportare
 
@@ -176,7 +190,7 @@ Pe un magazin rezervat utilizatorilor autentificați, cele două rute de căutar
 pentru vizitatorii neautentificați. Parametrul `vat` al acestor rute (excluderea produselor
 furnizate de un anumit CUI) funcționează doar pentru utilizatorii interni.
 
-Ce este automat: afișarea codului, redirecționarea linkului pe cod,
+Ce este automat: afișarea codului, redirecționarea linkului pe cod (inclusiv alegerea variantei),
 căutarea listelor de coduri și a codurilor cu spații, ignorarea termenilor prea scurți.
 Ce rămâne manual: completarea referințelor interne pe produse și variante și alegerea setărilor.
 
@@ -185,6 +199,8 @@ Ce rămâne manual: completarea referințelor interne pe produse și variante ș
 - [ ] Pe pagina unui produs cu o singură variantă apare **Cod: <referință>** sub nume.
 - [ ] În lista magazinului, codul apare sub numele produselor care au referință internă.
 - [ ] `/shop/product-code/<cod>` deschide produsul corect, la adresa lui obișnuită.
+- [ ] Linkul pe codul unei variante deschide produsul cu acea variantă aleasă; pentru fiecare cod de
+      variantă e aleasă altă valoare.
 - [ ] Linkul pe un cod inexistent sau pe un produs nepublicat dă 404 (verificat ca vizitator, într-o
       fereastră privată).
 - [ ] Pe un magazin restricționat, linkul duce vizitatorul neautentificat la autentificare.
@@ -201,9 +217,9 @@ Ce rămâne manual: completarea referințelor interne pe produse și variante ș
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| Linkul `/shop/product-code/<cod>` dă 404 | codul nu există exact așa (litere mari/mici, spații), e codul unei variante (linkul caută doar codul de pe produs), produsul nu e publicat, nu are bifat **Poate fi vândut** sau nu e vândut pe acest site | verificați referința internă și publicarea produsului pe site |
+| Linkul `/shop/product-code/<cod>` dă 404 | codul nu există exact așa (litere mari/mici, spații), produsul nu e publicat, nu are bifat **Poate fi vândut** sau nu e vândut pe acest site | verificați referința internă și publicarea produsului pe site |
 | Linkul duce la pagina de autentificare | magazinul e restricționat la utilizatorii autentificați | comportament intenționat; vizitatorul se autentifică |
-| Pe pagina produsului nu apare **Cod:** | produsul are mai multe variante (codul e pe variante) sau nu are referință internă | la produsele cu variante e normal; altfel completați referința |
+| Pe pagina produsului nu apare **Cod:** | produsul are mai multe variante (codul e pe variante) sau nu are referință internă | pentru variante folosiți linkul pe codul variantei; altfel completați referința |
 | O listă de coduri lipite nu găsește nimic | sunt mai puțini termeni decât cere **Liste de coduri lipite**, un termen nu arată ca un cod (fără cifră, sub 3 caractere) sau, cu **Caută termenul întreg** activ, un termen e mai scurt decât **Cel mai scurt cod de sine stătător** | lipiți cel puțin 4 coduri sau scădeți pragul; verificați lungimea codurilor |
 | Un cod cu spații listează și produse cu alt cod | **Caută termenul întreg** nu e activ, iar acele produse conțin grupurile codului în alte locuri | activați opțiunea |
 | O căutare cu termeni de 1–2 caractere pare să-i ignore | termenii sub **Cel mai scurt termen de căutare** sunt scoși când rămâne măcar un termen lung | scădeți pragul sau setați 0 |
@@ -213,15 +229,16 @@ Ce rămâne manual: completarea referințelor interne pe produse și variante ș
 Capturile (`static/description/`) sunt generate automat din `tests/test_screenshots.py` (mixinul
 `ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în limba română, pe un site cu
 date demo. Aceleași shot-uri, cu interfața în engleză, sunt în `static/description/en/` pentru
-`readme/USAGE.md`. Textele „Search...” și „4 result(s)” din caseta de căutare a magazinului
-rămân în engleză din traducerea nucleului Odoo.
+`readme/USAGE.md`. Textele „Search...” și „4 result(s)” din caseta de căutare a magazinului și
+titlul „Specifications” de la baza capturii 3 rămân în engleză din traducerea nucleului Odoo.
 
 1. `01_setari_cautare_produs.png` — setările secțiunii Căutare produs.
 2. `02_link_cod_produs.png` — pagina produsului deschisă din linkul pe cod, cu Cod: sub nume.
-3. `03_magazin_cod_sub_nume.png` — lista magazinului, cu codul sub numele produselor.
-4. `04_sugestii_cautare_cod.png` — sugestiile căutării, cu codul în fața numelui.
-5. `05_cautare_lista_coduri.png` — rezultatele unei liste de coduri lipite.
-6. `06_cautare_cod_cu_spatii.png` — rezultatul căutării unui cod scris cu spații.
+3. `03_link_cod_varianta.png` — pagina produsului deschisă din codul unei variante, cu varianta aleasă.
+4. `04_magazin_cod_sub_nume.png` — lista magazinului, cu codul sub numele produselor.
+5. `05_sugestii_cautare_cod.png` — sugestiile căutării, cu codul în fața numelui.
+6. `06_cautare_lista_coduri.png` — rezultatele unei liste de coduri lipite.
+7. `07_cautare_cod_cu_spatii.png` — rezultatul căutării unui cod scris cu spații.
 
 Regenerare:
 
@@ -233,8 +250,8 @@ Regenerare:
 ## 11. Observații pentru manual
 
 Subliniați că totul pornește de la **Referința internă**: un produs fără cod nu are link pe cod și
-nu apare cu cod în magazin. La produsele cu variante, codul se pune pe fiecare variantă: se găsește
-prin căutare, dar linkul pe cod deschide doar produsele care au codul pe produs. Prezentați linkul `/shop/product-code/<cod>`
+nu apare cu cod în magazin. La produsele cu variante, codul se pune pe fiecare variantă, iar linkul
+pe codul variantei deschide direct varianta potrivită. Prezentați linkul `/shop/product-code/<cod>`
 ca modul cel mai simplu de a lega un catalog extern sau o ofertă de magazin. Activați **Caută
 termenul întreg** doar pentru cataloagele cu coduri scrise cu spații; restul setărilor au valori
 implicite care nu trebuie de obicei schimbate.
