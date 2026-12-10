@@ -22,10 +22,21 @@ screens each handle has a 44 px touch area and a drag with a finger does not scr
 **Forms and editable lists**: read mode shows the interval as text ("20 – 60"); in an
 editable list the arrow keys stay on the slider instead of moving to another row.
 
-**Single handle**: without `end_field` the widget is a plain slider for one value.
+**Single handle**: without `end_field` the widget is a plain slider for one value, e.g. a
+discount or a percentage.
+
+**Tooltips you can type in**: the value can be shown above each handle while the slider is
+hovered, focused or dragged. With the editable tooltip, the user types an exact value and
+presses Enter; it is snapped to the step and kept within the limits and the other handle.
+
+**Tick marks and labels**: marks under the track split it evenly when the number of steps
+allows it; their labels are thinned out
+when the field is narrow (on a phone, in a narrow column), or their number is fixed.
+
+**Units**: a suffix such as `%` follows the values in the text, the tooltips and read mode.
 
 The widget is declared in XML (`widget="range_slider"`); no standard view is changed by the
 module.
 
-The behaviour follows the `sap.m.RangeSlider` and `sap.m.Slider` controls of OpenUI5; no
-OpenUI5 code is used.
+The behaviour follows the `sap.m.RangeSlider` and `sap.m.Slider` controls of OpenUI5 (including
+the advanced tooltips, inputs as tooltips and the responsive scale); no OpenUI5 code is used.

@@ -99,6 +99,112 @@ $o-range-slider-touch: 44px; // WCAG 2.5.5 target size
         }
     }
 
+    // Value tooltip above the handle (sap.m.Slider showAdvancedTooltip): shown while the slider
+    // is hovered, focused or dragged; it overlays the content above, as in OpenUI5.
+    .o_range_slider_tooltip {
+        position: absolute;
+        bottom: calc(50% + #{$o-range-slider-handle} / 2 + 0.25rem);
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.125rem;
+        padding: 0.125rem 0.375rem;
+        transform: translateX(-50%);
+        border: 1px solid var(--border-color, #{$border-color});
+        border-radius: 0.25rem;
+        background-color: var(--body-bg, #{$body-bg});
+        box-shadow: 0 0.125rem 0.25rem rgba($black, 0.15);
+        white-space: nowrap;
+        font-size: 0.875em;
+        line-height: 1.25;
+        cursor: default;
+        // Hidden with opacity only, so that Tab reaches the input; no clicks while hidden.
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.1s ease-in-out;
+
+        // "12.5%", as in the text next to the track.
+        &.o_range_slider_tooltip_tight {
+            gap: 0;
+        }
+
+        .o_range_slider_tooltip_input {
+            padding: 0 0.125rem;
+            border: 0;
+            border-bottom: 1px solid var(--primary, #{$primary});
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            text-align: right;
+
+            &:focus {
+                outline: none;
+                border-bottom-width: 2px;
+            }
+        }
+    }
+
+    &:hover,
+    &:focus-within,
+    &.o_range_slider_dragging_any {
+        .o_range_slider_tooltip {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+
+    // The tooltip of the handle in use stays on top when the two handles are close.
+    .o_range_slider_handle:focus + .o_range_slider_tooltip,
+    .o_range_slider_dragging + .o_range_slider_tooltip,
+    .o_range_slider_tooltip:focus-within {
+        z-index: 3;
+    }
+
+    &.o_range_slider_large .o_range_slider_tooltip {
+        bottom: calc(50% + 0.75rem + 0.25rem);
+        font-size: 1rem;
+    }
+
+    // Tick marks below the rail and their labels below the track (sap.m.ResponsiveScale).
+    &.o_range_slider_has_scale {
+        .o_range_slider_track,
+        .o_range_slider_text {
+            margin-bottom: 1.25rem;
+        }
+    }
+
+    .o_range_slider_ticks {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    .o_range_slider_tick {
+        position: absolute;
+        top: calc(50% + 0.25rem);
+        width: 1px;
+        height: 0.375rem;
+        transform: translateX(-50%);
+        background-color: var(--text-muted, #{$text-muted});
+    }
+
+    .o_range_slider_labels {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 1.25rem;
+    }
+
+    .o_range_slider_label {
+        position: absolute;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-size: 0.75em;
+        line-height: 1.25rem;
+        color: var(--text-muted, #{$text-muted});
+    }
+
     &.o_range_slider_disabled .o_range_slider_track {
         cursor: not-allowed;
         opacity: 0.5;

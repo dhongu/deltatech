@@ -69,6 +69,10 @@ mouse, a finger or the keyboard, and the handles cannot cross.
 | `min_field`, `max_field` | numeric field of the record that holds the limit | none |
 | `step` | the values snap to multiples of the step, counted from the minimum | `1` |
 | `digits` | `[precision, scale]` used to display and round the values | the field's digits |
+| `show_tooltip` | value tooltip above the handles (since 20.0.1.1.0) | off |
+| `editable_tooltip` / `inputs_as_tooltips` | the tooltip is an input (since 20.0.1.1.0) | off |
+| `tickmarks`, `tickmarks_labels` | scale under the track, number of labels (since 20.0.1.1.0) | off, automatic |
+| `unit` | suffix after the values, e.g. `%` (since 20.0.1.1.0) | none |
 
 ## Flow
 
@@ -110,6 +114,28 @@ mouse, a finger or the keyboard, and the handles cannot cross.
 - **CA12:** Touch / mobile: on a phone-sized touch browser the handles are at least 44 px
   hit targets and a drag with a finger moves the handle (the page does not scroll).
 
+### 20.0.1.1.0: full `sap.m.Slider` coverage
+
+Request (2026-12-10): `sap.m.Slider` (a numeric field with a slider, for a percentage or a
+discount) is already covered by the single-handle mode; instead of a new module, add what was
+still missing from UI5, for one or two handles.
+
+- **CA13:** `show_tooltip` → a tooltip above each handle shows its formatted value and follows
+  the handle (keyboard, drag); it is visible while the slider is hovered, focused or dragged
+  (`showAdvancedTooltip`). No tooltip by default.
+- **CA14:** `editable_tooltip` (or `inputs_as_tooltips`) → the tooltip is an input. Enter or
+  blur applies the typed value: parsed with the user's number format, snapped to the step,
+  kept within the limits and the other handle (from ≤ to). Escape restores the value and
+  returns to the handle; a text that is not a number is dropped. F2 on a handle focuses its
+  input. A read-only handle keeps a plain tooltip. In an editable list, Enter in the input does
+  not leave the row.
+- **CA15:** `tickmarks` → marks under the rail, one per step while they are ≥ 8 px apart, else
+  one every k steps with k dividing the number of steps (even split); labels on the marks,
+  thinned out to the track width (the first and last always shown); `tickmarks_labels` = N
+  gives N evenly spaced labels. No scale when the limits conflict.
+- **CA16:** `unit` → suffix after the values in the text, the tooltips, read mode and
+  `aria-valuetext` ("20% – 60%", "10.0 °C"); the unit may be typed in the tooltip input.
+
 ## Edge cases
 
 - Empty value: Odoo numeric fields are never empty (an empty value reads as 0), so 0 is
@@ -138,6 +164,8 @@ mouse, a finger or the keyboard, and the handles cannot cross.
 | Invalid record (from > to) | field marked invalid only once the record is changed or new | Opening an old record that already has from > to must not make it dirty; the message is shown either way. Odoo then disables Save, as for any invalid field. |
 | Limit field at 0 | a real limit | Numeric fields are never empty in Odoo; treating 0 as "no limit" would make 0 impossible as a limit (cheap to change). |
 | Price | 15 EUR, OPL-1 | Between `step_input` (12 EUR) and `wizard` (29 EUR); deltatech has no pricing config and the model's 100 EUR floor does not fit widgets (presumed). |
+| Tooltip visibility (20.0.1.1.0) | on hover, focus or drag, overlaying the content above | As `showAdvancedTooltip`; a permanent tooltip would need extra height on every form. Hidden with opacity only, so that Tab reaches the input. |
+| Scale labels (20.0.1.1.0) | numbers without the unit | Keeps the labels short, so that more of them fit; the unit is in the text next to the track. |
 | Search panel range filter | not done | Not cheap (search model, facets, domain building) and `cic_dynamic_numeric_range` covers it on 20.0. |
 
 ## Open decisions
@@ -149,7 +177,5 @@ None.
 - A range filter in the search panel / under the search bar (idea for a later version, see
   the competition above).
 - Monetary fields and date ranges (dates have Odoo's `daterange`).
-- Tick marks and labels along the track, tooltips (`sap.m.RangeSlider` `enableTickmarks`,
-  `showAdvancedTooltip`).
 - Dragging the whole interval at once (moving both handles together).
 - Kanban cards.
