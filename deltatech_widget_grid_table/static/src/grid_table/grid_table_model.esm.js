@@ -140,7 +140,16 @@ export function makeGridTableModel(BaseModel) {
             const active = this.isGridTableLoad(config);
             this.gridTable.active = active;
             if (!active) {
+                // Back to the standard list (CA10): the page size and the count limit it had.
+                if (this.gridTable.standardLimits && config.countLimit === Number.MAX_SAFE_INTEGER) {
+                    Object.assign(config, this.gridTable.standardLimits);
+                    // Only once, when leaving the grid: an exact count asked later stays exact.
+                    this.gridTable.standardLimits = null;
+                }
                 return super._loadData(config, cache);
+            }
+            if (config.countLimit !== Number.MAX_SAFE_INTEGER) {
+                this.gridTable.standardLimits = {limit: config.limit, countLimit: config.countLimit};
             }
             config.limit = this.gridTable.chunkSize;
             config.countLimit = Number.MAX_SAFE_INTEGER;

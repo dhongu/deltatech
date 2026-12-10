@@ -46,8 +46,9 @@ list view start in grid mode with `js_class="grid_table"`.
 2. The user scrolls with the mouse, the scroll bar or the keyboard: the rows on screen are
    drawn at once; rows whose data is not loaded yet show as grey placeholders and fill in as
    soon as their chunk arrives.
-3. The footer shows the totals of the columns with `sum`/`avg`/`min`/`max` over the whole
-   search; with records selected, it shows the totals of the selection (standard rule).
+3. The footer, a fixed line at the bottom of the list, shows the totals of the columns with
+   `sum`/`avg`/`min`/`max` over the whole search; with records selected, it shows the totals of
+   the selection (standard rule).
 4. The user opens the **Frozen columns** menu of the Grid button and picks 0–5: the first
    columns stay in place while the list scrolls horizontally.
 5. On the next visit, on any browser, the list opens in the same mode with the same frozen
@@ -107,6 +108,7 @@ list view start in grid mode with `js_class="grid_table"`.
 | How grid mode is turned on | Button next to the view switcher, remembered per user and view; `js_class="grid_table"` starts in grid (asked) | Same pattern as `deltatech_widget_list_tree`. |
 | Where preferences live | Server, own model, own rows only (asked) | Follows the user on any browser; depends only on `web`. |
 | Grouped lists | Standard grouped rendering; grid mode only for ungrouped lists | Virtualising nested groups is a different feature; groups are already paged by Odoo. |
+| Footer line | Sticky at the bottom of the list in grid mode, opaque | Otherwise the totals would come after the last of tens of thousands of rows. |
 | Footer totals | Over the whole domain with one `formatted_read_group` call (same aggregators as grouped lists) | Totals of the loaded chunk would change while scrolling and be meaningless. |
 | Chunk size | 200 records per `web_search_read`; rows drawn = visible rows + one screen above and below | Keeps each call small and the DOM bounded (UI5 uses the same "threshold" idea). |
 | Row index computation | Own O(1) computation for fixed-height rows, same buffer rule and throttled scroll listener as `useVirtualGrid` | `useVirtualGrid` keeps a cumulative size array per row (O(n) memory and work per change); with fixed heights the position is a division. Columns are not virtualised: list columns are few. |

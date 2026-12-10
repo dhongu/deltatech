@@ -272,6 +272,10 @@ test("CA7: the saved preference of the view is applied when the list opens", asy
 });
 
 test("CA7 + CA10: the grid button turns the mode on and off and saves the choice", async () => {
+    const countLimits = [];
+    onRpc("web_search_read", ({kwargs}) => {
+        countLimits.push(kwargs.count_limit);
+    });
     await mountView({type: "list", resModel: "line", arch: LIST_ARCH});
     await fixHeight();
     // Off by default on a plain list: standard pager and 80 rows
@@ -289,6 +293,13 @@ test("CA7 + CA10: the grid button turns the mode on and off and saves the choice
     expect(".o_grid_table_spacer").toHaveCount(0);
     expect(".o_pager_value").toHaveText("1-80");
     expect(Object.values(savedPreferences)[0].grid_enabled).toBe(false);
+    // Off again: the count is limited as in the standard list, not exact as in grid mode
+    expect(countLimits.at(-1)).toBe(countLimits[0]);
+    expect(countLimits[0]).toBeLessThan(Number.MAX_SAFE_INTEGER);
+    // Then the list is the standard one: changing the page keeps the page size of 80
+    await contains(".o_pager_next").click();
+    expect(".o_pager_value").toHaveText("81-160");
+    expect(countLimits.at(-1)).toBe(countLimits[0]);
 });
 
 test("CA8: a view with js_class grid_table starts in grid mode", async () => {

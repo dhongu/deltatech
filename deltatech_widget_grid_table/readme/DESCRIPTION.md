@@ -7,9 +7,9 @@ read in the footer the totals of the whole search. Inspired by the grid table of
   into one long list. The browser draws only the rows on screen (a few dozen, whatever the size of
   the list) and the records are read from the server in chunks of 200, as you scroll. The counter
   shows the exact number of records.
-- **Totals of the whole search** — in grid mode the footer shows the totals (`sum`, `avg`, `min`,
-  `max`) of all the records of the search, not of the loaded rows; with records selected, of the
-  selection.
+- **Totals of the whole search** — in grid mode the footer is a fixed line at the bottom of the
+  list and shows the totals (`sum`, `avg`, `min`, `max`) of all the records of the search, not of
+  the loaded rows; with records selected, of the selection.
 - **Frozen columns** — pick 0 to 5 columns that stay at the left edge while the list scrolls to
   the right, like the reference and the partner of a long table. This also works with the grid
   mode off and in grouped lists.
