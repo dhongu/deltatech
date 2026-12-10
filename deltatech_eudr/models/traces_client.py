@@ -9,7 +9,7 @@ UsernameToken with PasswordDigest = Base64(SHA-1(nonce + created + authenticatio
 import base64
 import hashlib
 import os
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from xml.etree import ElementTree
 
 import requests
@@ -67,7 +67,7 @@ class TracesClient:
         self.client_id = client_id
 
     def _envelope(self, reference, verification, now=None, nonce=None):
-        now = now or datetime.now(UTC)
+        now = now or datetime.now(timezone.utc)
         nonce = nonce or os.urandom(16)
         created = now.strftime("%Y-%m-%dT%H:%M:%S.") + f"{now.microsecond // 1000:03d}Z"
         expires_at = now + timedelta(minutes=1)
