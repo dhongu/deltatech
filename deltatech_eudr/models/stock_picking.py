@@ -117,10 +117,13 @@ class StockPicking(models.Model):
                 continue
             new_statements = statement_model
             if picking.eudr_production_place_ids:
+                # one statement per HS heading and species: the species is part of the statement
                 by_heading = defaultdict(lambda: self.env["stock.move.line"])
                 for line in lines:
-                    by_heading[line.product_id.eudr_hs_code_id] |= line
-                for heading, heading_lines in by_heading.items():
+                    product = line.product_id
+                    key = (product.eudr_hs_code_id, product.eudr_species_scientific, product.eudr_species_common)
+                    by_heading[key] |= line
+                for (heading, _scientific, _common), heading_lines in by_heading.items():
                     product = heading_lines[0].product_id
                     net_mass = sum(line._eudr_product_qty() * line.product_id.weight for line in heading_lines)
                     supplementary_qty = 0.0

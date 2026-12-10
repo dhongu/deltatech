@@ -17,9 +17,12 @@ class AccountMove(models.Model):
         for move in self:
             statements = self.env["eudr.statement"]
             if move.is_sale_document():
-                stock_moves = move.invoice_line_ids.sale_line_ids.move_ids.filtered(lambda m: m.state == "done")
+                # an accountant without stock rights prints the invoice too: read the deliveries
+                # and lots as superuser, the result is only the statements of this invoice
+                move_sudo = move.sudo()
+                stock_moves = move_sudo.invoice_line_ids.sale_line_ids.move_ids.filtered(lambda m: m.state == "done")
                 lines = stock_moves.move_line_ids.filtered(
                     lambda line: line.product_id.product_tmpl_id._eudr_is_tracked()
                 )
-                statements = lines.lot_id.eudr_all_statement_ids
+                statements = lines.lot_id.eudr_all_statement_ids.sudo(False)
             move.eudr_statement_ids = statements
