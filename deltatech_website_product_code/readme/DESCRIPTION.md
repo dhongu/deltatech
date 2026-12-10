@@ -1,6 +1,7 @@
 - Features:
 
-  - Display product page using internal code
+  - Display product page using internal code, also for the code of a
+    variant (the page opens with that variant selected)
   - Display product code in product page
   - Display product code in search results
   - Fast search when several product codes are pasted at once in the shop
@@ -25,8 +26,9 @@
   - ``website_search.exact_phrase`` (default ``False``): search the whole
     term as a single string instead of splitting it on spaces. Enable it
     for catalogues whose codes contain spaces, so that searching
-    ``352 030 15 97`` returns the product with that code instead of every
-    product containing ``352``, ``030``, ``15`` or ``97``. If no product
+    ``352 030 15 97`` returns the product with that code, without the
+    products that only hold its groups in other places (one group in the
+    name, another in a different code). If no product
     matches the whole term, the regular per-term search is used as a
     fallback. Only terms containing a digit are treated this way: a term
     made of words alone (``Lant CLAAS``) is a description rather than a

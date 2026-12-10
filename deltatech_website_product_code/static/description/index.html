@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -51,7 +56,8 @@
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
 <ul class="ps-3 mt-1 mb-0">
-<li class="small">Display product page using internal code</li>
+<li class="small">Display product page using internal code, also for the code of a
+variant (the page opens with that variant selected)</li>
 <li class="small">Display product code in product page</li>
 <li class="small">Display product code in search results</li>
 <li class="small">Fast search when several product codes are pasted at once in the shop
@@ -78,8 +84,9 @@ to disable it and fall back to the regular search.</li>
 <li class="small"><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_search.exact_phrase</code> (default <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">False</code>): search the whole
 term as a single string instead of splitting it on spaces. Enable it
 for catalogues whose codes contain spaces, so that searching
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">352 030 15 97</code> returns the product with that code instead of every
-product containing <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">352</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">030</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">15</code> or <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">97</code>. If no product
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">352 030 15 97</code> returns the product with that code, without the
+products that only hold its groups in other places (one group in the
+name, another in a different code). If no product
 matches the whole term, the regular per-term search is used as a
 fallback. Only terms containing a digit are treated this way: a term
 made of words alone (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Lant CLAAS</code>) is a description rather than a
@@ -92,11 +99,124 @@ Set to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-
 </ul>
 </div></div></li></ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The code shown and searched is the product's <strong>Internal Reference</strong>. On a product with several
+variants, set it on each variant: Odoo keeps it on the product itself only when there is a single
+variant.</p>
+<ol>
+<li>The search options are in <em>Website &gt; Configuration &gt; Settings</em>, section <em>Product Search</em>:
+   <em>Search The Whole Term</em> (off by default) for codes written with spaces, with <em>Shortest Standalone
+   Code</em> below it, <em>Pasted Code Lists</em> (4) and <em>Shortest Search Term</em> (3).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Website settings, Product Search: Search The Whole Term ticked (1) with Shortest Standalone Code 5 below it, Pasted Code Lists 4 (2) and Shortest Search Term 3 (3)" src="en/01_setari_cautare_produs.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Website settings, Product Search: Search The Whole Term ticked (1) with Shortest Standalone Code 5 below it, Pasted Code Lists 4 (2) and Shortest Search Term 3 (3)</span>
+  </div>
+</div>
+<ol start="2">
+<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/shop/product-code/&lt;code&gt;</code> opens the product with that code. The link redirects to the usual
+   product page, which shows <em>Code:</em> under the name. An unknown code, or the code of an unpublished
+   product, gives a 404 page. On a shop restricted to signed-in users, visitors are sent to the
+   login page.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product page of Engine oil filter opened from /shop/product-code/FU-10245: Code: FU-10245 (1) under the name, then the price and Add to cart" src="en/02_link_cod_produs.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product page of Engine oil filter opened from /shop/product-code/FU-10245: Code: FU-10245 (1) under the name, then the price and Add to cart</span>
+  </div>
+</div>
+<ol start="3">
+<li>The code of a variant opens its product with that variant selected, so the customer adds the
+   right one to the cart. Products with several variants show no <em>Code:</em> line under the name.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product page of Drive belt opened from /shop/product-code/CT-1200: in the Length block (1) the value 1200 mm is selected" src="en/03_link_cod_varianta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product page of Drive belt opened from /shop/product-code/CT-1200: in the Length block (1) the value 1200 mm is selected</span>
+  </div>
+</div>
+<ol start="4">
+<li>In the shop, the code is shown under the name of each product that has one.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Shop, All products, four per row: FU-10245 under Engine oil filter and PF-20481 under Front brake pads (1); Drive belt, with variants, shows no code" src="en/04_magazin_cod_sub_nume.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Shop, All products, four per row: FU-10245 under Engine oil filter and PF-20481 under Front brake pads (1); Drive belt, with variants, shows no code</span>
+  </div>
+</div>
+<ol start="5">
+<li>The search suggestions show the code in brackets before the name.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Shop search box with PF-2048 typed and the suggestions (1): [PF-20483] Front brake disc, [PF-20481] Front brake pads, [PF-20484] Pad wear sensor and [PF-20482] Rear brake pads, each with its price" src="en/05_sugestii_cautare_cod.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Shop search box with PF-2048 typed and the suggestions (1): [PF-20483] Front brake disc, [PF-20481] Front brake pads, [PF-20484] Pad wear sensor and [PF-20482] Rear brake pads, each with its price</span>
+  </div>
+</div>
+<ol start="6">
+<li>A list of codes pasted in the search box finds every product having any of them. It applies from
+   <em>Pasted Code Lists</em> terms (4) that all look like codes: at least 3 characters (letters, digits,
+   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">-</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/</code>), starting with a letter or a digit and holding a digit.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Search results for PF-20481 PF-20482 PF-20483 PF-20484: the search box (1) with 4 result(s) and the four products (2) with their codes" src="en/06_cautare_lista_coduri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Search results for PF-20481 PF-20482 PF-20483 PF-20484: the search box (1) with 4 result(s) and the four products (2) with their codes</span>
+  </div>
+</div>
+<ol start="7">
+<li>With <em>Search The Whole Term</em> on, a code written with spaces is matched as one string: searching
+   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">352 030 15 97</code> returns the product with that code, without the products that only hold its
+   groups in other places, such as <em>Bracket 352 030</em>.
+   When no product holds the whole term, the regular search is used. A term made of words only
+   keeps being searched word by word.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Search results for 352 030 15 97: the search box (1) with 1 result(s) and a single product (2), Pivot bushing, with the code 352 030 15 97" src="en/07_cautare_cod_cu_spatii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Search results for 352 030 15 97: the search box (1) with 1 result(s) and a single product (2), Pivot bushing, with the code 352 030 15 97</span>
+  </div>
+</div>
+<p>For integrations, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/shop/products-json</code> (JSON-RPC) and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/shop/products-search</code> return up to 10
+published products found by name, description or variant code, with their code, price, categories
+and images. They return nothing to visitors of a shop restricted to signed-in users.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.3.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
 <ul>
 <li>Fix (#3493): <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">/shop/product-code/&lt;code&gt;</code> gave 404 for the code of a variant, because it searched only the template code, which is empty on a template with several variants. When no template has the code, the template is now found through its variants (still under the public record rules) and the link redirects to the product page with that variant selected (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">?&lt;attribute&gt;=&lt;value&gt;</code> query params).</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>, in Romanian) and usage page (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code>), with screenshots generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code>.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.3.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-15)</span></h2>
 <ul>

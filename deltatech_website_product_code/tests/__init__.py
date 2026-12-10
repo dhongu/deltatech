@@ -9,3 +9,4 @@ from . import test_settings
 from . import test_vat_filter
 from . import test_ecommerce_access
 from . import test_variant_code
+from . import test_screenshots
