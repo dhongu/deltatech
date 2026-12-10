@@ -105,7 +105,7 @@ consultant decides on which list views the tree is offered.
 | No Python code | Data-only module | Same as `deltatech_web_side_panel`: installable on Odoo Online. |
 | Paging | The pager counts the top-level rows; children are loaded per node | A page never cuts a branch in two. |
 | Suite | `deltatech` | Next to the other list UI modules (`deltatech_list_view`, `deltatech_web_side_panel`); answered 10.12.2026. |
-| Price and licence | Free, LGPL-3 | Answered 10.12.2026: the module is a showcase on the Apps Store. |
+| Price and licence | 15 EUR, OPL-1 | Answered 10.12.2026 (first free, LGPL-3; changed the same day to paid, 10–15 EUR asked): top of the range, because one generic module covers every hierarchical list, where the narrower Apps Store modules cost 9 EUR per model (Duong) or 42.52 EUR for one2many only (Init). |
 | Where the tree appears | “Tree” toggle button right after the view switcher buttons on every list of a hierarchical model, plus `js_class="list_tree"` to start as a tree | Answered 10.12.2026; placement next to the view switcher asked 10.12.2026 (Odoo's own “List” button already stands for the flat list). |
 | Tree with a search filter | Matches shown with all their ancestors, branches open, ancestors not matching shown muted | Answered 10.12.2026. |
 | Built on | Odoo's own list view (`listView` + `RelationalModel`), not a new view type | Keeps editing, selection, actions, optional columns and export. |

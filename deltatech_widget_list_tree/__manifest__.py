@@ -8,7 +8,9 @@
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Hidden/Tools",
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "price": 15.00,
+    "currency": "EUR",
     "depends": ["web"],
     "data": [],
     "assets": {
