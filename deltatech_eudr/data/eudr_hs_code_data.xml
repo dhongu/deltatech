@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Annex I of Regulation (EU) 2023/1115, wood, as replaced by Delegated Regulation (EU) 2026/2102.
+     Chapter 49 (printed products) was removed by Regulation (EU) 2025/2650. -->
+<odoo noupdate="1">
+    <record id="hs_4401" model="eudr.hs.code">
+        <field name="code">4401</field>
+        <field name="name">Fuel wood; wood in chips or particles; sawdust and wood waste and scrap</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Waste within the meaning of Art. 3(1) of Directive 2008/98/EC and packaging used only to support, protect or carry another product are excluded.</field>
+    </record>
+    <record id="hs_4402" model="eudr.hs.code">
+        <field name="code">4402</field>
+        <field name="name">Wood charcoal</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_4403" model="eudr.hs.code">
+        <field name="code">4403</field>
+        <field name="name">Wood in the rough</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4404" model="eudr.hs.code">
+        <field name="code">4404</field>
+        <field name="name">Hoopwood; split poles; piles, pickets and stakes; wooden sticks</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4405" model="eudr.hs.code">
+        <field name="code">4405</field>
+        <field name="name">Wood wool; wood flour</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Packaging used only to support, protect or carry another product is excluded.</field>
+    </record>
+    <record id="hs_4406" model="eudr.hs.code">
+        <field name="code">4406</field>
+        <field name="name">Railway or tramway sleepers of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4407" model="eudr.hs.code">
+        <field name="code">4407</field>
+        <field name="name">Wood sawn or chipped lengthwise, sliced or peeled, of a thickness exceeding 6 mm</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4408" model="eudr.hs.code">
+        <field name="code">4408</field>
+        <field name="name">Sheets for veneering, for plywood or for similar laminated wood</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_4409" model="eudr.hs.code">
+        <field name="code">4409</field>
+        <field name="name">Wood continuously shaped (tongued, grooved, moulded...)</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4410" model="eudr.hs.code">
+        <field name="code">4410</field>
+        <field name="name">Particle board, oriented strand board (OSB) and similar board</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4411" model="eudr.hs.code">
+        <field name="code">4411</field>
+        <field name="name">Fibreboard of wood or other ligneous materials</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4412" model="eudr.hs.code">
+        <field name="code">4412</field>
+        <field name="name">Plywood, veneered panels and similar laminated wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4413" model="eudr.hs.code">
+        <field name="code">4413</field>
+        <field name="name">Densified wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4414" model="eudr.hs.code">
+        <field name="code">4414</field>
+        <field name="name">Wooden frames for paintings, photographs, mirrors or similar objects</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4415" model="eudr.hs.code">
+        <field name="code">4415</field>
+        <field name="name">Packing cases, boxes, crates, drums and similar packings; cable-drums; pallets, box pallets and other load boards, of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded. Packaging used only to support, protect or carry another product is excluded.</field>
+    </record>
+    <record id="hs_4416" model="eudr.hs.code">
+        <field name="code">4416</field>
+        <field name="name">Casks, barrels, vats, tubs and other coopers' products and parts thereof, of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded. Packaging used only to support, protect or carry another product is excluded.</field>
+    </record>
+    <record id="hs_4417" model="eudr.hs.code">
+        <field name="code">4417</field>
+        <field name="name">Tools, tool bodies, tool handles, broom or brush bodies and handles, of wood; boot or shoe lasts and trees, of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4418" model="eudr.hs.code">
+        <field name="code">4418</field>
+        <field name="name">Builders' joinery and carpentry of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4419" model="eudr.hs.code">
+        <field name="code">4419</field>
+        <field name="name">Tableware and kitchenware, of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4420" model="eudr.hs.code">
+        <field name="code">4420</field>
+        <field name="name">Wood marquetry and inlaid wood; caskets and cases; statuettes and other ornaments, of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_4421" model="eudr.hs.code">
+        <field name="code">4421</field>
+        <field name="name">Other articles of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_47" model="eudr.hs.code">
+        <field name="code">47</field>
+        <field name="name">Pulp of wood or of other fibrous cellulosic material</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded. Recovered (waste and scrap) paper or paperboard and products derived from it are excluded.</field>
+    </record>
+    <record id="hs_48" model="eudr.hs.code">
+        <field name="code">48</field>
+        <field name="name">Paper and paperboard; articles of paper pulp, of paper or of paperboard</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Waste, used and recovered goods, packaging, and correspondence or marketing material accompanying another product or given free of charge are excluded.</field>
+    </record>
+    <record id="hs_94013100" model="eudr.hs.code">
+        <field name="code">94013100</field>
+        <field name="name">Swivel seats with variable height adjustment, of wood</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_94014100" model="eudr.hs.code">
+        <field name="code">94014100</field>
+        <field name="name">Seats convertible into beds, of wood</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_94016100" model="eudr.hs.code">
+        <field name="code">94016100</field>
+        <field name="name">Other seats with wooden frames, upholstered</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_94016900" model="eudr.hs.code">
+        <field name="code">94016900</field>
+        <field name="name">Other seats with wooden frames</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_94018000" model="eudr.hs.code">
+        <field name="code">94018000</field>
+        <field name="name">Other seats (of wood)</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_94019190" model="eudr.hs.code">
+        <field name="code">94019190</field>
+        <field name="name">Parts of seats, of wood (other than for seats of 9401 10)</field>
+        <field name="commodity">wood</field>
+    </record>
+    <record id="hs_940330" model="eudr.hs.code">
+        <field name="code">940330</field>
+        <field name="name">Wooden furniture of a kind used in offices</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_940340" model="eudr.hs.code">
+        <field name="code">940340</field>
+        <field name="name">Wooden furniture of a kind used in the kitchen</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_940350" model="eudr.hs.code">
+        <field name="code">940350</field>
+        <field name="name">Wooden furniture of a kind used in the bedroom</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_940360" model="eudr.hs.code">
+        <field name="code">940360</field>
+        <field name="name">Other wooden furniture</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_940391" model="eudr.hs.code">
+        <field name="code">940391</field>
+        <field name="name">Parts of furniture, of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+    <record id="hs_94061000" model="eudr.hs.code">
+        <field name="code">94061000</field>
+        <field name="name">Prefabricated buildings of wood</field>
+        <field name="commodity">wood</field>
+        <field name="exclusion_note">Used or second-hand goods are excluded.</field>
+    </record>
+</odoo>

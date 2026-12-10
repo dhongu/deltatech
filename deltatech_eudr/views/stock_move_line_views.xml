@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="stock_move_line_view_list_eudr_register" model="ir.ui.view">
+        <field name="name">stock.move.line.list.eudr.register</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" default_order="date desc">
+                <field name="date" />
+                <field name="reference" />
+                <field name="picking_code" />
+                <field name="product_id" />
+                <field name="eudr_hs_code_id" />
+                <field name="lot_id" />
+                <field name="quantity" sum="Total" />
+                <field name="uom_id" string="Unit" groups="uom.group_uom" />
+                <field name="picking_partner_id" string="Supplier / customer" />
+                <field name="eudr_partner_street" optional="show" />
+                <field name="eudr_partner_email" optional="show" />
+                <field name="eudr_partner_website" optional="hide" />
+                <field name="eudr_statement_ids" widget="many2many_tags" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+            </list>
+        </field>
+    </record>
+    <record id="stock_move_line_view_search_eudr_register" model="ir.ui.view">
+        <field name="name">stock.move.line.search.eudr.register</field>
+        <field name="model">stock.move.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_id" />
+                <field name="lot_id" />
+                <field name="picking_partner_id" string="Supplier / customer" />
+                <field name="reference" />
+                <filter name="incoming" string="Receipts" domain="[('picking_code', '=', 'incoming')]" />
+                <filter name="outgoing" string="Deliveries" domain="[('picking_code', '=', 'outgoing')]" />
+                <separator />
+                <filter name="date" string="Date" date="date" />
+                <filter name="group_partner" string="Supplier / customer" context="{'group_by': 'picking_partner_id'}" />
+                <filter name="group_product" string="Product" context="{'group_by': 'product_id'}" />
+            </search>
+        </field>
+    </record>
+    <record id="eudr_register_action" model="ir.actions.act_window">
+        <field name="name">EUDR register</field>
+        <field name="res_model">stock.move.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="stock_move_line_view_list_eudr_register" />
+        <field name="search_view_id" ref="stock_move_line_view_search_eudr_register" />
+        <field
+            name="domain"
+            eval="[('state', '=', 'done'), ('product_id.eudr_relevant', '=', True), ('product_id.eudr_used_exempt', '=', False), ('picking_code', 'in', ('incoming', 'outgoing'))]"
+        />
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No movement of EUDR relevant products yet</p>
+            <p>Receipts and deliveries of EUDR relevant products appear here, with partners and due diligence references, for the 5-year retention period.</p>
+        </field>
+    </record>
+</odoo>

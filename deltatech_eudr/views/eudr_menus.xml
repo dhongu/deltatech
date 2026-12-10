@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_eudr_register"
+        name="EUDR register"
+        parent="stock.menu_warehouse_report"
+        action="eudr_register_action"
+        groups="deltatech_eudr.group_eudr_manager"
+        sequence="200"
+    />
+    <menuitem
+        id="menu_eudr_config"
+        name="EUDR"
+        parent="stock.menu_stock_config_settings"
+        groups="deltatech_eudr.group_eudr_manager"
+        sequence="50"
+    />
+    <menuitem id="menu_eudr_statement" name="Statements" parent="menu_eudr_config" action="eudr_statement_action" sequence="10" />
+    <menuitem
+        id="menu_eudr_production_place"
+        name="Production places"
+        parent="menu_eudr_config"
+        action="eudr_production_place_action"
+        sequence="20"
+    />
+    <menuitem id="menu_eudr_hs_code" name="HS headings" parent="menu_eudr_config" action="eudr_hs_code_action" sequence="30" />
+</odoo>

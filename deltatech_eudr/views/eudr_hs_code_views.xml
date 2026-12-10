@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="eudr_hs_code_view_list" model="ir.ui.view">
+        <field name="name">eudr.hs.code.list</field>
+        <field name="model">eudr.hs.code</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code" />
+                <field name="name" />
+                <field name="commodity" />
+                <field name="exclusion_note" optional="show" />
+                <field name="active" column_invisible="True" />
+            </list>
+        </field>
+    </record>
+    <record id="eudr_hs_code_view_search" model="ir.ui.view">
+        <field name="name">eudr.hs.code.search</field>
+        <field name="model">eudr.hs.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code" />
+                <field name="name" />
+                <filter name="group_commodity" string="Commodity" context="{'group_by': 'commodity'}" />
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+    <record id="eudr_hs_code_action" model="ir.actions.act_window">
+        <field name="name">EUDR HS headings</field>
+        <field name="res_model">eudr.hs.code</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>
