@@ -37,6 +37,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -46,11 +51,134 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Orders received in full and billed at once should not need three separate steps. This module adds purchase order buttons that confirm, receive and bill in one click.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">One-click flow</span><div>After a prompt, the <em>Confirm, Receipt and Bill</em> button on a draft order, or <em>Receipt and Bill</em> on a confirmed one, confirms the order if needed, receives it and creates and opens the vendor bill.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Automatic receipt</span><div>Each ready receipt is validated with the ordered quantities and the order date as period date. Its source document becomes the order's vendor reference, or the order name, and its notice mark is cleared. A waiting receipt is reserved first; if that fails, the action stops with <em>The stock transfer cannot be validated!</em></div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Receipt Notice</span><div>The <em>Receipt Notice</em> button on a confirmed order sets the notice mark on its ready receipts and opens the order's receipts, without validating anything.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Invoice from receipt</span><div>A done receipt of a purchase order shows an <em>Invoice</em> button, which opens the vendor bills of the order and passes the notice mark on.</div></div></div></li></ul>
-<p>The module depends on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">purchase_stock</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock</code>; the order buttons are for internal users. The <em>Confirm, Receipt and Bill</em> button also appears on a sent quotation, which it does not confirm or receive. The notice mark is only stored and passed on.</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">One-click flow</span><div>After a prompt, the <em>Confirm, Receipt and Bill</em> button on a request for quotation (draft or sent), or <em>Receipt and Bill</em> on a confirmed order, confirms the order if needed, receives it and creates and opens the vendor bill in draft.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Safe stop</span><div>The action stops with a message, without receiving or billing, when the order still needs a manager's approval, when a receipt cannot be validated, or when the order has nothing left to bill.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-clock-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Automatic receipt</span><div>Each ready receipt is validated with the ordered quantities; if the configuration creates a stock valuation entry at receipt, it is dated with the order date. Its source document becomes the order's vendor reference, or the order name, and its notice mark is cleared. A waiting receipt is reserved first; if that fails, the action stops with <em>The stock transfer cannot be validated!</em></div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Receipt Notice</span><div>The <em>Receipt Notice</em> button on a confirmed order sets the notice mark on its ready receipts and opens the order's receipts, without validating anything.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-file-text-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Invoice from receipt</span><div>A done receipt of a purchase order shows an <em>Invoice</em> button, which opens the vendor bills of the order and passes the notice mark on.</div></div></div></li></ul>
+<p>The module depends on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">purchase_stock</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock</code>; the order buttons are for internal users. The notice mark is only stored and passed on.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Open a request for quotation (<strong>Purchase &#8594; Orders &#8594; Requests for Quotation</strong>), in <strong>RFQ</strong> or
+   <strong>RFQ Sent</strong> state, and fill in <strong>Vendor Reference</strong> with the number of the vendor bill. Click
+   <strong>Confirm, Receipt and Bill</strong>. Use it only for goods received in full together with the vendor
+   bill; for goods received on a delivery note only, use <strong>Receipt Notice</strong> (step 6).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Request for quotation in RFQ Sent state, with the Confirm, Receipt and Bill button and the Vendor Reference highlighted" src="en/01_cerere_oferta_trimisa.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Request for quotation in RFQ Sent state, with the Confirm, Receipt and Bill button and the Vendor Reference highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>Confirm the prompt with <strong>Ok</strong> only when the goods arrived in full, with the quantities and
+   prices of the order.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmation dialog asking whether to make the automatic receipt with the order quantities and prices" src="en/02_dialog_confirmare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmation dialog asking whether to make the automatic receipt with the order quantities and prices</span>
+  </div>
+</div>
+<ol start="3">
+<li>The order is confirmed, its receipt is validated with the ordered quantities and the vendor bill
+   opens in draft. Check the lines, set the <strong>Bill Date</strong> and the bill reference from the vendor
+   document, then confirm the bill.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Draft vendor bill created from the order, with the ordered quantity and price" src="en/03_factura_ciorna.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft vendor bill created from the order, with the ordered quantity and price</span>
+  </div>
+</div>
+<ol start="4">
+<li>Back on the order, <strong>Received</strong> and <strong>Billed</strong> show the ordered quantity, and the <strong>Receipt</strong> and
+   <strong>Vendor Bills</strong> smart buttons open the created documents.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Purchase order with Received and Billed filled in and the Receipt and Vendor Bills smart buttons highlighted" src="en/04_comanda_receptionata_facturata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Purchase order with Received and Billed filled in and the Receipt and Vendor Bills smart buttons highlighted</span>
+  </div>
+</div>
+<ol start="5">
+<li>The receipt is <strong>Done</strong>; its <strong>Source Document</strong> is the vendor reference, or the order number
+   when the reference is empty. Its <strong>Invoice</strong> button opens the vendor bills of the order.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Done receipt with the Invoice button and the Source Document highlighted" src="en/05_receptie_validata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Done receipt with the Invoice button and the Source Document highlighted</span>
+  </div>
+</div>
+<ol start="6">
+<li>On a confirmed order, <strong>Receipt and Bill</strong> receives and bills it the same way, and <strong>Receipt
+   Notice</strong> marks its ready receipts as received on a delivery note and opens them.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmed purchase order with the Receipt and Bill and Receipt Notice buttons highlighted" src="en/06_comanda_confirmata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmed purchase order with the Receipt and Bill and Receipt Notice buttons highlighted</span>
+  </div>
+</div>
+<ol start="7">
+<li><strong>Receipt Notice</strong> does not validate anything: the receipt stays <strong>Ready</strong>, to be validated
+   with <strong>Validate</strong> after counting the goods.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Receipt opened by Receipt Notice, in Ready state, with the Validate button highlighted" src="en/07_receptie_aviz.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Receipt opened by Receipt Notice, in Ready state, with the Validate button highlighted</span>
+  </div>
+</div>
+<ol start="8">
+<li>The action stops with a message and changes nothing when the order still needs a manager's
+   approval, when a receipt cannot be validated, or when the order has nothing left to bill.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invalid Operation dialog: there is nothing to bill on the purchase order" src="en/08_eroare_nimic_de_facturat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invalid Operation dialog: there is nothing to bill on the purchase order</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-09)</span></h2>
+<ul>
+<li>"Confirm, Receipt and Bill" now also confirms a request for quotation that was already sent; before, it skipped the confirmation and could create a bill with zero quantities (#3387).</li>
+<li>The action stops with a clear message when the order is waiting for approval, when a receipt cannot be validated or when there is nothing to bill.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
 <ul>
 <li>Contact address is now support@terrabit.ro in the manifest (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">support</code>). No code change.</li>
