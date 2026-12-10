@@ -5,7 +5,7 @@
     "name": "Website City",
     "category": "Website/Website",
     "summary": "Choose the city from a list in eCommerce and portal addresses",
-    "version": "19.0.1.2.6",
+    "version": "19.0.1.2.7",
     "author": "Terrabit, Dorin Hongu",
     "support": "support@terrabit.ro",
     "license": "OPL-1",

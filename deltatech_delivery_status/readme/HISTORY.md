@@ -1,3 +1,7 @@
+## 19.0.2.4.2 (2026-12-10)
+
+- Polish translation (i18n/pl.po). No functional change.
+
 ## 19.0.2.4.1 (2026-12-10)
 
 - Packaging: `pyproject.toml` declares where to get `deltatech_picking_postponed` (`[tool.whool.depends_override]`, from the `dhongu/deltatech` repository), because it is not published on the wheelhouse. Suites that install this module in CI no longer fail at *Install addons and dependencies*. No functional change.
