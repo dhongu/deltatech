@@ -1,0 +1,118 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_product_reordering_limit
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:30+0000\n"
+"PO-Revision-Date: 2026-12-10 19:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_product_reordering_limit
+#: model_terms:ir.ui.view,arch_db:deltatech_product_reordering_limit.product_template_search_view
+msgid "Below Minimum"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model_terms:ir.ui.view,arch_db:deltatech_product_reordering_limit.product_reordering_report_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model_terms:ir.ui.view,arch_db:deltatech_product_reordering_limit.product_reordering_report_wizard_view_form
+msgid "Close"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__display_name
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__file
+msgid "File"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__filename
+msgid "Filename"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model_terms:ir.ui.view,arch_db:deltatech_product_reordering_limit.product_reordering_report_wizard_view_form
+msgid "Generate Excel"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.actions.act_window,name:deltatech_product_reordering_limit.action_product_reordering_report_wizard
+#: model_terms:ir.ui.view,arch_db:deltatech_product_reordering_limit.product_reordering_report_wizard_view_form
+msgid "Generate Reordering Report"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__id
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_product__is_below_min
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_template__is_below_min
+msgid "Is Below Minimum"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_reordering_report_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model,name:deltatech_product_reordering_limit.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model,name:deltatech_product_reordering_limit.model_product_reordering_report_wizard
+msgid "Product Reordering Report Wizard"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#. odoo-python
+#: code:addons/deltatech_product_reordering_limit/wizard/product_reordering_report_wizard.py:0
+msgid "Select at least one product to generate the reordering report."
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_product__total_maximum
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_template__total_maximum
+msgid "Total Maximum"
+msgstr ""
+
+#. module: deltatech_product_reordering_limit
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_product__total_minimum
+#: model:ir.model.fields,field_description:deltatech_product_reordering_limit.field_product_template__total_minimum
+msgid "Total Minimum"
+msgstr ""

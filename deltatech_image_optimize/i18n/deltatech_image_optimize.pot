@@ -1,0 +1,996 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_image_optimize
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:30+0000\n"
+"PO-Revision-Date: 2026-12-10 19:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid "#FFFFFF"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/wizard/image_background_wizard.py:0
+msgid ""
+"%(count)s images were changed after the preview and were skipped: %(names)s."
+" Run the action again to preview the current image."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/wizard/image_background_wizard.py:0
+msgid ""
+"%(count)s images were queued; their background is removed by a scheduled "
+"action, in batches."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/wizard/image_watermark_wizard.py:0
+msgid ""
+"%(count)s images were queued; their watermark is removed by a scheduled "
+"action, in batches."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_background.py:0
+msgid "%(product)s — gallery image %(position)s"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_background.py:0
+msgid "%(product)s — main image"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/wizard/product_image_dedup.py:0
+msgid "... and %s more"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid ""
+"<strong>Only remove a watermark you have the right to remove.</strong>\n"
+"                    Use this on your own watermark, or with the written consent of the rights holder.\n"
+"                    A supplier's or manufacturer's watermark shows who holds the rights to the photo:\n"
+"                    removing it to publish the image is not allowed without their consent\n"
+"                    (EU Directive 2001/29/EC, art. 7, on rights-management information; in Romania,\n"
+"                    Law 8/1996 on copyright and related rights). For supplier photos, ask the\n"
+"                    supplier for the images without watermark."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__bg_model
+msgid "AI Model"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_wizard__method__rembg
+msgid "AI model"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__image_after
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__image_after
+msgid "After"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__to_apply
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__to_apply
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid "Apply"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_wizard__method__auto
+msgid "Automatic"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_option.xml:0
+msgid "Background"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__color
+msgid "Background Color"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_mixin__bg_removal_state
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__bg_removal_state
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_product__bg_removal_state
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_template__bg_removal_state
+msgid "Background Removal"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_background.py:0
+msgid ""
+"Background removal with the AI model needs the Python library rembg. Add "
+"\"rembg[cpu]\" to the requirements.txt of the deployment and rebuild."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/wizard/image_background_wizard.py:0
+msgid "Background removed on %(count)s images."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__image_before
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__image_before
+msgid "Before"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid "Cancel"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid ""
+"Check the result before applying it. The original image is\n"
+"                        <strong>not kept</strong>. Untick the images where the watermark was not\n"
+"                        removed well."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid ""
+"Check the result before applying it. The original image is\n"
+"                        <strong>not kept</strong>: once applied, the background cannot be\n"
+"                        put back. Untick the images where the product was not cut out or framed well."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__checksums
+msgid "Checksums"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid "Close"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__image_count
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__duplicate_count
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_list
+msgid "Copies"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/product_image.py:0
+msgid "Copies of this image"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_search
+msgid "Copies that repeat inside the same product — safe to remove"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_product_image_duplicate__removable_count
+msgid ""
+"Copies that repeat inside the same product. Removing them loses nothing — "
+"every product keeps one copy of the image."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__create_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__create_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__create_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__create_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__create_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__create_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__create_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__create_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__create_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__create_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_background_wizard__crop
+msgid "Crop to the product and pad it to a square."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_option.xml:0
+msgid "Cut out the product: the background of the picture becomes transparent"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__preview
+msgid "Detected Watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_mixin__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__group_count
+msgid "Duplicated Contents"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/product_image_duplicate.py:0
+#: model:ir.actions.act_window,name:deltatech_image_optimize.action_product_image_duplicate
+#: model:ir.ui.menu,name:deltatech_image_optimize.menu_product_image_duplicate
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_list
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_search
+msgid "Duplicated Images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_product_image_duplicate
+msgid "Duplicated Product Image"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_background_wizard__color
+msgid ""
+"Empty: transparent background (Frame only: the color of the image border). A"
+" color gives a solid background."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.actions.act_window,help:deltatech_image_optimize.action_product_image_duplicate
+msgid "Every product image in the catalog has distinct content."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_mixin__bg_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_mixin__wm_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_image__bg_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_image__wm_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_product__bg_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_product__wm_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_template__bg_removal_state__error
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_template__wm_removal_state__error
+msgid "Failed"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_background_wizard_line__source_checksum
+msgid "Fingerprint of the source image at preview time."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__crop
+msgid "Frame in a Square"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_wizard__method__frame
+msgid "Frame only (keep background)"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_product_image_duplicate__product_count
+msgid "How many distinct products (or variants) use this image."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_product_image__duplicate_count
+msgid ""
+"How many product images in the database share this exact content, including "
+"this one."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_mixin__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_ir_attachment__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_product__id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__frame_min_island
+msgid "Ignore Pieces Under (%)"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__name
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__sample_image
+msgid "Image"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__image_checksum
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__image_checksum
+msgid "Image Checksum"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_ir_attachment__deltatech_image_optimized
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_document__deltatech_image_optimized
+msgid "Image Optimized On"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.actions.server,name:deltatech_image_optimize.ir_cron_dt_image_optimize_ir_actions_server
+msgid "Image Optimizer: recompress oversized images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.actions.server,name:deltatech_image_optimize.ir_cron_dt_image_remove_background_ir_actions_server
+msgid "Image Optimizer: remove product image background"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.actions.server,name:deltatech_image_optimize.ir_cron_dt_image_remove_watermark_ir_actions_server
+msgid "Image Optimizer: remove product image watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__line_ids
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__line_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_list
+msgid "Images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__kept_count
+msgid "Images Kept"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__removed_count
+msgid "Images Removed"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__removable_count
+msgid "Images To Remove"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_watermark_profile__image_count
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_watermark_wizard__learned_count
+msgid "Images the watermark was learned from."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__kind
+msgid "Kind"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__write_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__write_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__write_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__write_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__write_uid
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__write_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__write_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__write_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__write_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__write_date
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__image_count
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__learned_count
+msgid "Learned From"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_image_watermark_profile
+msgid "Learned Image Watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+msgid "Loading"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__margin
+msgid "Margin (%)"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__method
+msgid "Method"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__mode
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__model_data
+msgid "Model Data"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__name
+msgid "Name"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.actions.act_window,help:deltatech_image_optimize.action_product_image_duplicate
+msgid "No duplicated product images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid "No product was found in the image."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_watermark.py:0
+msgid ""
+"No watermark trace was found in the selected images. For now, only a "
+"watermark that left a trace in the image transparency can be removed."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_watermark.py:0
+msgid "No watermark trace was found in this image."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__failed_count
+msgid "Not Cut Out"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid ""
+"Not enough memory on the server for the AI model %(model)s; use ISNet or the"
+" uniform background method."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid ""
+"Nothing to remove. The duplicated images are spread across different\n"
+"                        products, and each product needs its own copy."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_mixin__bg_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_mixin__wm_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_image__bg_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_image__wm_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_product__bg_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_product__wm_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_template__bg_removal_state__pending
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_template__wm_removal_state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_background_wizard__frame_min_island
+msgid ""
+"Pieces smaller than this share of the product (a logo in a corner, a text) "
+"do not widen the square."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_wizard__mode__preview
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_watermark_wizard__mode__preview
+msgid "Preview"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_product_template
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_search
+msgid "Product"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_product_image
+msgid "Product Image"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_image_background_mixin
+msgid "Product Image Background Removal"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_list
+msgid "Product Images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__product_count
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_list
+msgid "Products"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_wizard__mode__queue
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_watermark_wizard__mode__queue
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid "Queue"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid "Refresh Preview"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__removable_count
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_list
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_search
+msgid "Removable"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_option.xml:0
+msgid "Remove Background"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/product_image_duplicate.py:0
+#: model:ir.actions.act_window,name:deltatech_image_optimize.action_product_image_dedup
+#: model:ir.ui.menu,name:deltatech_image_optimize.menu_product_image_dedup
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid "Remove Duplicated Images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_product_image_dedup
+msgid "Remove Duplicated Product Images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid "Remove Duplicates"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_background.py:0
+#: code:addons/deltatech_image_optimize/wizard/image_background_wizard.py:0
+#: model:ir.actions.server,name:deltatech_image_optimize.action_product_image_remove_background
+#: model:ir.actions.server,name:deltatech_image_optimize.action_product_template_remove_background
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_image_background_wizard
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid "Remove Image Background"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_image_background_wizard_line
+msgid "Remove Image Background Line"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_image_watermark_wizard
+msgid "Remove Image Watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model,name:deltatech_image_optimize.model_deltatech_image_watermark_wizard_line
+msgid "Remove Image Watermark Line"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_watermark.py:0
+#: model:ir.actions.server,name:deltatech_image_optimize.action_product_image_remove_watermark
+#: model:ir.actions.server,name:deltatech_image_optimize.action_product_template_remove_watermark
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid "Remove Watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_mixin__bg_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_mixin__wm_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_image__bg_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_image__wm_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_product__bg_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_product__wm_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_template__bg_removal_state__done
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__product_template__wm_removal_state__done
+msgid "Removed"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__res_id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__res_id
+msgid "Res"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__res_model
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__res_model
+msgid "Res Model"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_product_image__image_checksum
+msgid ""
+"SHA1 of the original image. Two images with the same checksum have byte-"
+"identical content."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__image_count
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__image_count
+msgid "Selected Images"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_ir_attachment__deltatech_image_optimized
+#: model:ir.model.fields,help:deltatech_image_optimize.field_product_document__deltatech_image_optimized
+msgid ""
+"Set once the image optimizer has recompressed this image attachment. "
+"Prevents reprocessing on the next run. The flag is cleared when the content "
+"of the attachment is replaced, so updated images are picked up "
+"automatically."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_search
+msgid "Shared Across Products"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__source_checksum
+msgid "Source Checksum"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_background_wizard__margin
+msgid "Space left around the product, on each side."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__state
+msgid "State"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid ""
+"The AI model (rembg) is not installed; use the uniform background method."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid ""
+"The AI model left out about %(share)s%% of the product (accessories, thin "
+"parts). Check the result, or use the uniform background method."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/controllers/main.py:0
+msgid "The background can only be removed from product pictures."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/controllers/main.py:0
+msgid "The background could not be removed."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid ""
+"The background is not a single color and the AI model (rembg) is not "
+"installed."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid ""
+"The background is not a single color; framing needs a plain background."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/ir_attachment.py:0
+msgid "The background is not a single color; use the AI model."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_watermark_profile__model_data
+msgid "The learned blend, as JSON."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid "The original images will not be kept. Continue?"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+msgid ""
+"The original picture is not kept. The page is saved and reloaded after the "
+"change."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/controllers/main.py:0
+msgid "The product of this picture no longer exists."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_duplicate_search
+msgid ""
+"The same picture used on several products — usually a feed problem, not "
+"something to delete"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_watermark.py:0
+msgid ""
+"The watermark could not be learned from these images. Select more products, "
+"including some with darker areas under the watermark."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid "This permanently deletes the redundant image records. Continue?"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/controllers/main.py:0
+msgid "This product has no picture."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard__warning_count
+msgid "To Check"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_watermark_profile__kind__alpha
+msgid "Transparency trace"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_watermark_profile__kind
+msgid ""
+"Transparency trace: the watermark lowered the transparency of the image "
+"where it was blended, so its exact mask is still in the image."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-javascript
+#: code:addons/deltatech_image_optimize/static/src/website_builder/image_background_dialog.xml:0
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_image_background_wizard__method__uniform
+msgid "Uniform background"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,help:deltatech_image_optimize.field_deltatech_image_background_wizard__method
+msgid ""
+"Uniform background: the background is the color of the image border (a photo on white), no AI model; dark accessories next to the product are kept.\n"
+"AI model: for photos on a real background.\n"
+"Automatic: uniform background when the border has a single color, otherwise the AI model.\n"
+"Frame only: the background is kept; the product is framed in a square filled with the background color, for photos on a plain background that are not square."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__product_names
+msgid "Used On"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__warning
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__warning
+msgid "Warning"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_mixin__wm_profile_id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_profile__preview
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__profile_id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__wm_profile_id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_product__wm_profile_id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_template__wm_profile_id
+msgid "Watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_mixin__wm_removal_state
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_image__wm_removal_state
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_product__wm_removal_state
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_product_template__wm_removal_state
+msgid "Watermark Removal"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_watermark.py:0
+msgid "Watermark of %(date)s"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/models/image_watermark.py:0
+msgid ""
+"Watermark removal needs the Python library numpy. Add \"numpy\" to the "
+"requirements.txt of the deployment and rebuild."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#. odoo-python
+#: code:addons/deltatech_image_optimize/wizard/image_watermark_wizard.py:0
+msgid "Watermark removed on %(count)s images."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_dedup__preview
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_product_image_dedup_form
+msgid "What Will Be Removed"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard__failed_count
+msgid "Without Watermark"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_background_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_image_watermark_wizard_line__wizard_id
+msgid "Wizard"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields,field_description:deltatech_image_optimize.field_deltatech_product_image_duplicate__write_date
+msgid "Write Date"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_product_image_dedup__state__choose
+msgid "choose"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model:ir.model.fields.selection,name:deltatech_image_optimize.selection__deltatech_product_image_dedup__state__done
+msgid "done"
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid ""
+"image(s) could not be cut out\n"
+"                        (the reason is in the Warning column); they stay unchanged."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid ""
+"image(s) have no trace of this\n"
+"                        watermark; they stay unchanged."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid ""
+"image(s) need a check: they\n"
+"                        are unticked. Tick them only if the result is right."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_watermark_wizard_form
+msgid ""
+"images selected — too many to preview.\n"
+"                        The watermark shown above is removed from them by a scheduled action, in\n"
+"                        batches, and the original images are <strong>not kept</strong>. Try a few\n"
+"                        images first to check the result."
+msgstr ""
+
+#. module: deltatech_image_optimize
+#: model_terms:ir.ui.view,arch_db:deltatech_image_optimize.view_image_background_wizard_form
+msgid ""
+"images selected — too many to preview.\n"
+"                        Their background is removed by a scheduled action, in batches, with the method\n"
+"                        set in the system parameters, and the original images are\n"
+"                        <strong>not kept</strong>. Try a few images first to check the result."
+msgstr ""

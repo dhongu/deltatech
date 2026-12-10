@@ -1,3 +1,7 @@
+## 19.0.1.2.3 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.2 (2026-12-08)
 
 - Contact address is now support@terrabit.ro in the manifest (`support`). No code change.

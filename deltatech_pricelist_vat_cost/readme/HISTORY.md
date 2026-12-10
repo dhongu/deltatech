@@ -1,3 +1,7 @@
+## 19.0.1.0.7 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.6 (2026-10-17)
 
 - **Fix: cost with VAT in the right currency.** In multi-company with
