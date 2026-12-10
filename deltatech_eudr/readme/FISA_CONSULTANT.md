@@ -144,14 +144,15 @@ Dacă recepția unui produs relevant nu are nici declarație, nici loc de produc
 suprafața, perioada recoltării, referința (ex. APV din SUMAL) și, în tabul **Geolocalizare**,
 GeoJSON-ul în WGS84 (longitudine, apoi latitudine). Sunt acceptate Point, MultiPoint, Polygon și
 MultiPolygon; poligoanele cu goluri și LineString sunt refuzate, iar o parcelă peste 4 ha trebuie
-descrisă prin poligon.
+descrisă prin poligon. Data **Recoltare până la** nu poate fi înaintea datei **Recoltare de la**.
 
 ![Formularul locului de producție: țara Ucraina, suprafața în hectare, perioada recoltării și poligonul GeoJSON în tabul Geolocalizare](../static/description/07_loc_productie_geojson.png)
 
 ### Pasul 8 — Recepție ca operator
 
 Pe recepția de la furnizorul din afara UE, tabul **EUDR**, la **Noi suntem operatorul (locuri de
-producție)**, alegeți locul de producție și validați. Se creează o declarație **De depus**, cu
+producție)**, alegeți locul de producție și validați. Se creează câte o declarație **De depus** pentru fiecare
+poziție HS și specie din recepție (specia face parte din declarație), cu
 activitatea **Import**, furnizorul, poziția HS, specia, masa netă (cantitate × greutatea
 produsului), cantitatea în unitatea suplimentară și locurile de producție. Pentru pozițiile
 măsurate în m³ (4403, 4406, 4407, 4408, 4412) volumul se calculează din unitatea de măsură, dacă
@@ -165,7 +166,13 @@ produsului, în m³ pe unitate). Până la depunere, declarația apare și în l
 
 **Inventar → Configurare → EUDR → Declarații**, filtrul **De depus**. Depuneți declarația în
 interfața TRACES cu datele din formular, apoi introduceți numărul de referință și numărul de
-verificare primite și apăsați **Marcare ca depusă**.
+verificare primite și apăsați **Marcare ca depusă**. Fără numărul de referință butonul afișează
+„Introduceți mai întâi numerele de referință și de verificare primite din TRACES.”
+
+În formular, **Tip** arată dacă e o declarație de diligență necesară (DDS) sau o **Declarație
+simplificată** (regimul pentru micii operatori primari din țările cu risc scăzut), iar **Referință
+internă** este documentul din care a pornit declarația (aici, recepția), după care o regăsiți în
+căutare.
 
 ![Declarația EUDR în starea De depus: sursa Depusă de noi, activitatea Import, furnizorul, poziția 4407, specia, masa netă și locul de producție](../static/description/09_declaratie_de_depus.png)
 
@@ -245,6 +252,8 @@ geolocalizării, evaluarea riscului, alegerea produselor relevante.
 - [ ] O recepție fără date EUDR e blocată (cu **Blocare validare**) sau marcată **Lipsesc datele EUDR** (cu **Doar avertisment**).
 - [ ] Un număr de referință de 15 caractere sau un număr de verificare sub 5 caractere sunt refuzate.
 - [ ] Un text care nu e JSON valid, un GeoJSON LineString, un poligon cu gol sau un punct pentru o parcelă de 5 ha sunt refuzate.
+- [ ] Un loc de producție cu **Recoltare până la** înaintea datei **Recoltare de la** este refuzat.
+- [ ] O recepție cu două produse din aceeași poziție HS, dar de specii diferite, creează două declarații **De depus**.
 - [ ] Recepția de la un furnizor din afara UE, cu loc de producție, creează o declarație **De depus** cu activitatea **Import**, masa netă și volumul în m³ corecte.
 - [ ] La un produs gestionat în m³, volumul de pe declarație este chiar cantitatea recepționată.
 - [ ] Lotul produsului finit arată declarațiile tuturor loturilor consumate.
@@ -265,6 +274,10 @@ geolocalizării, evaluarea riscului, alegerea produselor relevante.
 | Locul de producție …: o parcelă mai mare de 4 ha trebuie descrisă printr-un poligon … | GeoJSON de tip punct pentru o parcelă mare | Introduceți poligonul parcelei |
 | Declarația … este legată de mișcări de stoc și trebuie păstrată 5 ani. Arhivați-o în loc s-o ștergeți. | Ștergerea unei declarații folosite | Arhivați declarația |
 | Lipsesc datele de acces TRACES pentru … | Setările TRACES necompletate | Completați utilizatorul, cheia și ID-ul de client în setări |
+| Locul de producție …: perioada de recoltare se încheie înainte să înceapă. | Datele recoltării inversate | Corectați **Recoltare de la** / **Recoltare până la** |
+| Introduceți mai întâi numerele de referință și de verificare primite din TRACES. | **Marcare ca depusă** fără număr de referință | Completați numerele primite din TRACES |
+| Declarația … trebuie să aibă atât numărul de referință, cât și numărul de verificare. | **Verificare în TRACES** pe o declarație incompletă | Completați ambele numere |
+| TRACES a întors un rezultat neprevăzut pentru …: … | TRACES a răspuns cu o valoare pe care modulul nu o cunoaște | Verificați declarația direct în TRACES și anunțați-ne valoarea primită |
 | TRACES: authentication refused (HTTP 401) … | Cheie sau utilizator greșit, cheie expirată | Regenerați cheia în profilul TRACES |
 
 ## 10. Capturi de ecran

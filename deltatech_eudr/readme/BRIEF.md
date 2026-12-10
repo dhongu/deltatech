@@ -104,7 +104,8 @@ can show to the Forest Guard (Garda Forestieră) on request.
   characters cannot be saved.
 - **CA5:** A production place with GeoJSON of type LineString, an invalid JSON, or a Point
   without area while the area field is above 4 ha, is refused with an explicit message.
-- **CA6:** A receipt from a supplier outside the EU creates, on validation, a draft statement
+- **CA6:** A receipt from a supplier outside the EU creates, on validation, one draft statement
+  per HS heading and species
   with activity *Import*, the supplier, HS code, species, net mass (quantity x product weight),
   volume in m³ for headings measured in m³ (converted from the unit of measure when it is a
   volume unit, otherwise quantity x product volume) and production places.

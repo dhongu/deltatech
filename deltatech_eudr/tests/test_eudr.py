@@ -285,6 +285,41 @@ class TestEudr(AccountTestInvoicingCommon):
         self.assertAlmostEqual(statement.net_mass_kg, 12 * 700.0)
         self.assertAlmostEqual(statement.supplementary_qty, 12 * 0.35)
 
+    def test_ca06_one_statement_per_species(self):
+        """CA6: two products of the same heading but different species give two draft statements."""
+        pine = self.env["product.product"].create(
+            {
+                "name": "Pine lumber",
+                "type": "consu",
+                "is_storable": True,
+                "tracking": "lot",
+                "weight": 500.0,
+                "eudr_relevant": True,
+                "eudr_hs_code_id": self.hs_4407.id,
+                "eudr_species_common": "Pine",
+                "eudr_species_scientific": "Pinus sylvestris",
+            }
+        )
+        picking = self._receipt(self.ua_supplier, self.lumber, "L-OAK", qty=1.0, places=self._place())
+        pine_move = self.env["stock.move"].create(
+            {
+                "picking_id": picking.id,
+                "product_id": pine.id,
+                "product_uom_qty": 2.0,
+                "location_id": self.supplier_loc.id,
+                "location_dest_id": self.stock.id,
+            }
+        )
+        pine_move._action_confirm()
+        pine_move.move_line_ids.write({"lot_name": "L-PINE", "quantity": 2.0})
+        pine_move.picked = True
+        picking.button_validate()
+        statements = picking.eudr_statement_ids
+        self.assertEqual(len(statements), 2)
+        self.assertEqual(set(statements.mapped("species_scientific")), {"Quercus robur", "Pinus sylvestris"})
+        pine_statement = statements.filtered(lambda s: s.species_scientific == "Pinus sylvestris")
+        self.assertAlmostEqual(pine_statement.net_mass_kg, 2 * pine.weight)
+
     def test_ca06_volume_from_cubic_meter_uom(self):
         """CA6: a product sold in m³ gives its volume by conversion, not by product volume."""
         cubic_meter = self.env.ref("uom.product_uom_cubic_meter")
@@ -353,6 +388,22 @@ class TestEudr(AccountTestInvoicingCommon):
         self.assertTrue(label in self._report_text("stock.report_deliveryslip", delivery), "missing on delivery slip")
         self.assertEqual(invoice.eudr_statement_ids, dds)
         self.assertTrue(label in self._report_text("account.report_invoice", invoice), "missing on invoice")
+
+    def test_ca08_invoice_for_user_without_stock_rights(self):
+        """CA8: an accountant without stock rights still gets the statements of the invoice."""
+        dds = self._statement("26ROACCOUNT001", verification="VN-ACC-1")
+        _delivery, invoice = self._sell_table(dds)
+        accountant = self.env["res.users"].create(
+            {
+                "name": "Accountant",
+                "login": "eudr_accountant",
+                "group_ids": [Command.set([self.env.ref("account.group_account_invoice").id])],
+            }
+        )
+        self.assertFalse(accountant.has_group("stock.group_stock_user"))
+        invoice_as_accountant = invoice.with_user(accountant)
+        invoice_as_accountant.invalidate_recordset(["eudr_statement_ids"])
+        self.assertEqual(invoice_as_accountant.eudr_statement_ids, dds)
 
     def test_ca08_nothing_for_other_products(self):
         """CA8: nothing is printed for products outside EUDR."""

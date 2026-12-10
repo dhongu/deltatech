@@ -48,7 +48,7 @@ validate.
 
 ![Receipt from the Ukrainian supplier, EUDR tab with the production place and the statement created on validation](static/description/en/08_receptie_operator_locuri.png)
 
-A statement *To be filed* is created with activity *Import*, supplier, heading, species, net mass,
+One statement *To be filed* is created per HS heading and species, with activity *Import*, supplier, heading, species, net mass,
 volume in m³ (for sawn wood and the other headings measured in m³) and production places. File it in TRACES, enter the returned numbers and click *Mark as filed*.
 
 ![EUDR statement To be filed: source Filed by us, activity Import, supplier, heading 4407, species, net mass and production place](static/description/en/09_declaratie_de_depus.png)
