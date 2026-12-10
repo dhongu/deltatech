@@ -9,3 +9,4 @@ from . import test_settings
 from . import test_vat_filter
 from . import test_ecommerce_access
 from . import test_multi_code_search
+from . import test_screenshots
