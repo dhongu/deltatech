@@ -11,6 +11,7 @@
     "category": "Accounting",
     "depends": ["point_of_sale"],
     "license": "LGPL-3",
+    "consultant_sheet": "simple",
     "data": ["views/pos_order_view.xml"],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Mature",

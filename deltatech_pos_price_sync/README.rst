@@ -19,11 +19,14 @@ POS Price Sync
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_pos_price_sync
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_pos_price_sync/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_pos_price_sync
     :alt: 6 automated tests · 88% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 This module pushes live product price changes to Point of Sale sessions
 that are already open.
@@ -32,13 +35,20 @@ Key features:
 
 - Detects ``list_price``/``standard_price`` changes on products
   available in POS.
-- Pushes a live bus notification to every open POS session, reusing the
-  same channel pattern as ``deltatech_pos_stock``.
+- Pushes a live bus notification to the open POS sessions of the
+  product's company (products shared between companies reach every open
+  session), reusing the same channel pattern as ``deltatech_pos_stock``.
 - The POS frontend merges the fresh price straight into the in-memory
   model, without a page reload.
 - Fixes the "changed the price, cashier still sees the old one even
   after F5" issue: a POS session that stays open never re-runs the
   write_date-based sync on reload.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This
+module does not use any IAP service and does not consume credits. On
+Odoo 19 the label comes from the standard Point of Sale module, which
+depends on ``partner_autocomplete`` (Odoo's partner autocomplete
+service).
 
 **Table of contents**
 
@@ -73,6 +83,16 @@ without any overlap:
 
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-10)
+-----------------------
+
+- Description: a note explains that the "In-App Purchases" label on the
+  Apps Store comes from the standard Point of Sale module, not from this
+  module.
+- Description: a product of one company is pushed only to the open
+  sessions of that company; shared products reach every open session.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``).
 
 19.0.1.0.2 (2026-10-17)
 -----------------------
