@@ -51,7 +51,7 @@ can show to the Forest Guard (Garda Forestieră) on request.
     ex 9403 30/40/50/60/91, ex 9406 10 00. Chapter 49 is not included (removed by 2025/2650).
   - `eudr.production.place`: plot of land: producer, country, name/reference (e.g. SUMAL APV,
     forest unit), area (ha), geometry as GeoJSON (WGS84, Point/MultiPoint/Polygon/MultiPolygon,
-    6 decimals), harvest date or period.
+    6 decimals recommended), harvest date or period.
   - `eudr.statement`: a DDS or simplified declaration (SD): type (DDS/SD), reference number
     (max 14), verification number (5–35), origin (received from supplier / filed by us),
     activity (import/export/domestic), supplier, HS code, species, net mass (kg), quantity in
@@ -62,7 +62,7 @@ can show to the Forest Guard (Garda Forestieră) on request.
     `eudr_species_scientific`, `eudr_used_exempt` (second-hand / packaging exclusion).
   - `stock.lot`: `eudr_statement_ids`, `eudr_production_place_ids` (inherited from consumed
     lots on production).
-  - `stock.picking`: `eudr_statement_ids` (computed from lots, editable on receipt), EUDR status.
+  - `stock.picking`: `eudr_statement_ids` (entered on the receipt), `eudr_lot_statement_ids` (computed from the lots), EUDR status.
   - `account.move`: `eudr_statement_ids` (computed from the delivered lots).
   - `res.company`: EUDR role defaults (operator / downstream / trader), SME flag, EORI,
     missing-data policy (block / warn), TRACES environment (acceptance / production), TRACES
@@ -73,8 +73,8 @@ can show to the Forest Guard (Garda Forestieră) on request.
 1. The EUDR manager installs the module; the Annex I wood headings are loaded.
 2. On the product form, EUDR tab: tick *EUDR relevant*, choose the HS heading, species. Lot
    tracking is required for relevant products.
-3. Receipt from a supplier that is already an operator (downstream case): on the lot line the
-   warehouse user enters the DDS reference and verification number from the supplier's
+3. Receipt from a supplier that is already an operator (downstream case): on the EUDR tab of the
+   receipt the warehouse user enters the DDS reference and verification number from the supplier's
    delivery note.
 4. Receipt where the company is the operator (import from outside the EU, own harvest, purchase
    from a primary producer without DDS): the user picks or creates the production place
@@ -92,7 +92,7 @@ can show to the Forest Guard (Garda Forestieră) on request.
 
 ## Acceptance criteria
 
-- **CA1:** After install, Inventory → Configuration → EUDR → HS codes lists the wood headings
+- **CA1:** After install, Inventory → Configuration → EUDR → HS headings lists the wood headings
   4401 … 4421, 47, 48, the six 9401 subheadings, 9403 30/40/50/60/91 and 9406 10 00, and no
   chapter 49.
 - **CA2:** On a product with HS 4407 and *EUDR relevant* ticked, the EUDR tab shows HS code
@@ -135,7 +135,7 @@ can show to the Forest Guard (Garda Forestieră) on request.
   heading.
 - Insufficient rights: a stock user can enter references on receipt but cannot edit filed
   statements or production places.
-- Missing species / geolocation on an operator receipt: blocked (or warned, per setting).
+- Operator receipt without production place: blocked (or warned, per setting). Checking the species and the geolocation itself is left for a next version.
 
 ## Decisions taken
 
@@ -149,6 +149,7 @@ can show to the Forest Guard (Garda Forestieră) on request.
 | SUMAL | Free text reference on the production place (APV / aviz) | No official SUMAL–EUDR integration exists today |
 | Missing data | Setting *Block / Warn only*, default *Block* | Lets a company go live on 30.12 while data is completed. *Presumed* |
 | Quantity | Net mass (kg) and quantity in the CN supplementary unit (m³ for 4403, 4406, 4407, 4408, 4412) on the statement; volume in m³ in the register | TRACES `goodsMeasure` carries both; asked by the user on 10.12.2026 |
+| Versions | 20.0 and 19.0 (same code; on 19.0 `ir.model.access` + `ir.rule`, `product_uom_id` on move lines, Font Awesome icon) | 19.0 asked by the user on 10.12.2026 |
 | Retention | No deletion of statements linked to moves; archive only | 5-year retention obligation |
 | Suite | `deltatech`, EN, Community | EU-wide obligation; Apps Store market beyond Romania. Answered 10.12.2026 |
 | Price | Paid, 300 EUR | Between the bitshop grid (180) and the regulatory tier of l10n_ro_ent (500); deltatech has no pricing config. Answered 10.12.2026 |

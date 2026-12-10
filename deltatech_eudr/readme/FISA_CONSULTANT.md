@@ -93,7 +93,7 @@ Se alege ce se întâmplă cu o recepție fără date EUDR și se introduc crede
 ### Pasul 2 — Pozițiile din Anexa I
 
 **Inventar → Configurare → EUDR → Poziții HS**. La instalare se încarcă pozițiile de lemn din
-Anexa I, fiecare cu nota de excludere (uzate, deșeuri, ambalaje) și, la pozițiile măsurate în
+Anexa I, cu nota de excludere acolo unde Anexa I o prevede (uzate, deșeuri, ambalaje) și, la pozițiile măsurate în
 volum (4403, 4406, 4407, 4408, 4412), cu **Unitate suplimentară** m³. Verificați că lista conține
 4401–4421, 47, 48, cele șase subpoziții 9401, 940330/40/50/60/91 și 94061000 și că nu există nicio
 poziție din capitolul 49.
@@ -198,7 +198,7 @@ pentru loturile livrate pe comanda facturată.
 1. **Găsiți pe ecran**: fiecare rând este o recepție sau o livrare validată a unui produs relevant:
    data, documentul, produsul, poziția HS, lotul, cantitatea, volumul în m³, partenerul (**Furnizor / client**)
    cu adresa, e-mailul și declarațiile EUDR. Coloana cu site-ul partenerului se activează din
-   butonul de coloane opționale din dreapta antetului. Sub coloana **Volum (m³)** apare totalul.
+   butonul de coloane opționale din dreapta antetului. Sub coloana **Volum (m³)** apare totalul; ca să aibă sens, aplicați întâi filtrul **Recepții** sau **Livrări** și grupați pe **Produs**.
 2. **Verificați**: filtrul **Dată** acoperă perioada cerută; fiecare livrare are cel puțin o
    declarație; partenerii au adresa și e-mailul completate (art. 5 cere numele, adresa, e-mailul
    și, dacă există, site-ul).
@@ -212,7 +212,7 @@ pentru loturile livrate pe comanda facturată.
 Responsabilul EUDR, pe o declarație cu număr de referință și număr de verificare, apasă **Verificare în TRACES**.
 Rezultatul (**Utilizabilă**, **Neutilizabilă**, **Negăsită**), starea din TRACES și data
 verificării se salvează în grupul **Verificare TRACES**. O declarație negăsită primește banda
-roșie **Negăsită în TRACES**, iar recepțiile care o folosesc primesc eticheta roșie **Problemă TRACES** (și starea cu același nume în coloana **Stare EUDR**). Declarațiile cu probleme se găsesc cu filtrul **Problemă TRACES** din lista de declarații.
+roșie **Negăsită în TRACES**, una neutilizabilă banda galbenă **Neutilizabilă**; în ambele cazuri recepțiile care o folosesc primesc eticheta roșie **Problemă TRACES** (și starea cu același nume în coloana **Stare EUDR**). Declarațiile cu probleme se găsesc cu filtrul **Problemă TRACES** din lista de declarații.
 
 ![Declarația verificată în TRACES: rezultatul Utilizabilă, starea AVAILABLE și data verificării în grupul Verificare TRACES](../static/description/14_declaratie_verificata_traces.png)
 
