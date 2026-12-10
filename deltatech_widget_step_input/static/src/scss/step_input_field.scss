@@ -1,0 +1,40 @@
+.o_step_input {
+    gap: 0.25rem;
+    min-width: 7rem;
+
+    .o_step_input_value {
+        flex: 1 1 auto;
+        min-width: 2.5rem;
+    }
+
+    > .btn {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        padding: 0;
+        line-height: 1;
+        // No text selection, callout or double-tap zoom while a button is held.
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: manipulation;
+    }
+
+    &.o_step_input_large {
+        min-width: 9.5rem;
+
+        > .btn {
+            // WCAG 2.5.5 target size.
+            width: 44px;
+            height: 44px;
+        }
+    }
+}
+
+.o_list_renderer .o_data_cell .o_step_input:not(.o_step_input_large) > .btn {
+    width: 1.5rem;
+    height: 1.5rem;
+}

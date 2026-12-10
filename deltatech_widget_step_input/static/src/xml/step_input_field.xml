@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_widget_step_input.StepInputField">
+        <span t-if="this.props.readonly" class="o_step_input_readonly">
+            <span t-out="this.formattedValue" />
+            <span t-if="this.uomName" class="o_step_input_uom ms-1 text-muted" t-out="this.uomName" />
+        </span>
+        <div
+            t-else=""
+            class="o_step_input d-flex align-items-center"
+            t-att-class="{'o_step_input_large': this.isLarge}"
+        >
+            <button
+                type="button"
+                class="btn btn-light o_step_input_decrease"
+                tabindex="-1"
+                aria-label="Decrease"
+                title="Decrease"
+                t-att-disabled="!this.canDecrease"
+                t-on-pointerdown="(ev) => this.onButtonPointerDown(ev, -1)"
+                t-on-click="(ev) => this.onButtonClick(ev, -1)"
+                t-on-contextmenu="(ev) => ev.preventDefault()"
+            >
+                <i class="fa fa-minus" />
+            </button>
+            <input
+                t-ref="this.inputRef"
+                t-att-id="this.props.id"
+                type="text"
+                class="o_input o_step_input_value text-center"
+                t-att-inputmode="this.isInteger ? 'numeric' : 'decimal'"
+                autocomplete="off"
+                role="spinbutton"
+                t-att-aria-valuemin="this.min"
+                t-att-aria-valuemax="this.max"
+                t-att-aria-valuenow="this.value === false ? undefined : this.value"
+                t-att-placeholder="this.props.placeholder"
+                t-on-keydown="(ev) => this.onInputKeydown(ev)"
+                t-on-input="() => (this.isTyping = true)"
+                t-on-change="() => (this.isTyping = false)"
+            />
+            <button
+                type="button"
+                class="btn btn-light o_step_input_increase"
+                tabindex="-1"
+                aria-label="Increase"
+                title="Increase"
+                t-att-disabled="!this.canIncrease"
+                t-on-pointerdown="(ev) => this.onButtonPointerDown(ev, 1)"
+                t-on-click="(ev) => this.onButtonClick(ev, 1)"
+                t-on-contextmenu="(ev) => ev.preventDefault()"
+            >
+                <i class="fa fa-plus" />
+            </button>
+            <span
+                t-if="this.uomName"
+                class="o_step_input_uom ms-1 text-muted text-nowrap"
+                t-out="this.uomName"
+            />
+        </div>
+    </t>
+
+</templates>

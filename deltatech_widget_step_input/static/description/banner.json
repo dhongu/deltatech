@@ -1,0 +1,7 @@
+{
+  "title": "Step Input Field",
+  "online": false,
+  "summary": "Large − / + buttons for forms and lists",
+  "icon": "grid",
+  "features": ["Bounds fixed or read from the record", "Press and hold to repeat", "44 px touch targets on phones"]
+}
