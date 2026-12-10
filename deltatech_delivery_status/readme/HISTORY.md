@@ -1,3 +1,7 @@
+## 20.0.2.4.2 (2026-12-10)
+
+- Packaging: `pyproject.toml` declares `deltatech_picking_postponed` through `depends_override` (installed from git), so the module can be installed with pip while the dependency is not on the wheelhouse. No functional change.
+
 ## 20.0.2.4.1 (2026-12-10)
 
 - Polish translation (i18n/pl.po), forward-ported from 19.0. No functional change.
