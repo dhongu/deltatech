@@ -437,6 +437,16 @@ class TestEudr(AccountTestInvoicingCommon):
         picking.invalidate_recordset(["eudr_status"])
         self.assertEqual(picking.eudr_status, "problem")
 
+    def test_ca12_unexpected_traces_result(self):
+        """CA12: an unknown result from TRACES gives a readable message, not a traceback."""
+        self._set_credentials()
+        dds = self._statement("26ROVERIFY0004", verification="VN-VERIFY-4")
+        with (
+            self._mock_post(content=NOT_FOUND.replace(b"NON_EXISTENT", b"SOMETHING_NEW")),
+            self.assertRaisesRegex(UserError, "SOMETHING_NEW"),
+        ):
+            dds.action_verify_traces()
+
     def test_ca12_verify_errors(self):
         """CA12: missing credentials and a refused key give a readable message."""
         dds = self._statement("26ROVERIFY0002", verification="VN-VERIFY-2")

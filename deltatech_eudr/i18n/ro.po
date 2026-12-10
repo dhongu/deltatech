@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 05:29+0000\n"
+"POT-Creation-Date: 2026-12-10 06:17+0000\n"
 "PO-Revision-Date: 2026-12-10 04:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -14,16 +14,21 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && n%100<=19)) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && "
+"n%100<=19)) ? 1 : 2);\n"
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
 msgid ""
-"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'missing'\">EUDR data missing</span>\n"
-"                <span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'problem'\">TRACES problem</span>"
+"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != "
+"'missing'\">EUDR data missing</span>\n"
+"                <span class=\"badge text-bg-danger\" "
+"invisible=\"eudr_status != 'problem'\">TRACES problem</span>"
 msgstr ""
-"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'missing'\">Lipsesc datele EUDR</span>\n"
-"                <span class=\"badge text-bg-danger\" invisible=\"eudr_status != 'problem'\">Problemă TRACES</span>"
+"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != "
+"'missing'\">Lipsesc datele EUDR</span>\n"
+"                <span class=\"badge text-bg-danger\" "
+"invisible=\"eudr_status != 'problem'\">Problemă TRACES</span>"
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
@@ -97,8 +102,8 @@ msgstr "Poziția NC/HS așa cum apare în Anexa I (între 2 și 10 cifre)."
 #. module: deltatech_eudr
 #: model:eudr.hs.code,name:deltatech_eudr.hs_4416
 msgid ""
-"Casks, barrels, vats, tubs and other coopers' products and parts thereof, of"
-" wood"
+"Casks, barrels, vats, tubs and other coopers' products and parts thereof, of "
+"wood"
 msgstr ""
 "Butoaie, butii, cuve, putini și alte produse de dogărie și părțile lor, din "
 "lemn"
@@ -243,8 +248,8 @@ msgstr "Declarație de depus %s"
 #: model:ir.model.fields,help:deltatech_eudr.field_account_move__eudr_statement_ids
 msgid "Due diligence references of the lots delivered for this invoice."
 msgstr ""
-"Referințele declarațiilor de diligență necesară ale loturilor livrate pentru"
-" această factură."
+"Referințele declarațiilor de diligență necesară ale loturilor livrate pentru "
+"această factură."
 
 #. module: deltatech_eudr
 #: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__statement_type__dds
@@ -260,11 +265,11 @@ msgstr "Număr EORI"
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
 msgid ""
-"EU information system credentials, used to verify reference and verification"
-" numbers"
+"EU information system credentials, used to verify reference and verification "
+"numbers"
 msgstr ""
-"Datele de acces la sistemul de informații al UE, folosite pentru verificarea"
-" numerelor de referință și de verificare"
+"Datele de acces la sistemul de informații al UE, folosite pentru verificarea "
+"numerelor de referință și de verificare"
 
 #. module: deltatech_eudr
 #: model:ir.ui.menu,name:deltatech_eudr.menu_eudr_config
@@ -317,10 +322,12 @@ msgstr "IMM EUDR"
 #: code:addons/deltatech_eudr/models/stock_picking.py:0
 msgid ""
 "EUDR data is missing on %(picking)s for: %(details)s.\n"
-"Enter the supplier's due diligence reference or the production places on the EUDR tab."
+"Enter the supplier's due diligence reference or the production places on the "
+"EUDR tab."
 msgstr ""
 "Lipsesc datele EUDR pe %(picking)s pentru: %(details)s.\n"
-"Introduceți referința declarației de diligență necesară a furnizorului sau locurile de producție în fila EUDR."
+"Introduceți referința declarației de diligență necesară a furnizorului sau "
+"locurile de producție în fila EUDR."
 
 #. module: deltatech_eudr
 #: model:ir.model.fields.selection,name:deltatech_eudr.selection__stock_picking__eudr_status__missing
@@ -455,11 +462,10 @@ msgstr "Urmăritori (Parteneri)"
 
 #. module: deltatech_eudr
 #: model:eudr.hs.code,name:deltatech_eudr.hs_4401
-msgid ""
-"Fuel wood; wood in chips or particles; sawdust and wood waste and scrap"
+msgid "Fuel wood; wood in chips or particles; sawdust and wood waste and scrap"
 msgstr ""
-"Lemn pentru foc; lemn sub formă de așchii sau particule; rumeguș, deșeuri și"
-" resturi de lemn"
+"Lemn pentru foc; lemn sub formă de așchii sau particule; rumeguș, deșeuri și "
+"resturi de lemn"
 
 #. module: deltatech_eudr
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
@@ -479,8 +485,8 @@ msgstr "Mărfuri"
 #. module: deltatech_eudr
 #: model:ir.model.fields,help:deltatech_eudr.field_eudr_hs_code__exclusion_note
 msgid ""
-"Goods of this heading that are outside the scope of the regulation "
-"(used/second-hand, waste, packaging, samples)."
+"Goods of this heading that are outside the scope of the regulation (used/"
+"second-hand, waste, packaging, samples)."
 msgstr ""
 "Mărfurile din această poziție care nu intră sub incidența regulamentului "
 "(folosite/la mâna a doua, deșeuri, ambalaje, mostre)."
@@ -736,8 +742,7 @@ msgstr "În afara domeniului EUDR"
 #. module: deltatech_eudr
 #: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4405
 msgid ""
-"Packaging used only to support, protect or carry another product is "
-"excluded."
+"Packaging used only to support, protect or carry another product is excluded."
 msgstr ""
 "Sunt excluse ambalajele folosite exclusiv pentru a susține, a proteja sau a "
 "transporta un alt produs."
@@ -753,8 +758,7 @@ msgstr ""
 
 #. module: deltatech_eudr
 #: model:eudr.hs.code,name:deltatech_eudr.hs_48
-msgid ""
-"Paper and paperboard; articles of paper pulp, of paper or of paperboard"
+msgid "Paper and paperboard; articles of paper pulp, of paper or of paperboard"
 msgstr ""
 "Hârtie și carton; articole din pastă de hârtie, din hârtie sau din carton"
 
@@ -786,8 +790,7 @@ msgstr "Părți de mobilier, din lemn"
 #. module: deltatech_eudr
 #: model:eudr.hs.code,name:deltatech_eudr.hs_94019190
 msgid "Parts of seats, of wood (other than for seats of 9401 10)"
-msgstr ""
-"Părți de scaune, din lemn (altele decât pentru scaunele de la 9401 10)"
+msgstr "Părți de scaune, din lemn (altele decât pentru scaunele de la 9401 10)"
 
 #. module: deltatech_eudr
 #: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__nar
@@ -871,8 +874,8 @@ msgid ""
 "Production place %(name)s: geometry type %(type)s is not accepted by the EU "
 "information system. Use Point, MultiPoint, Polygon or MultiPolygon."
 msgstr ""
-"Locul de producție %(name)s: tipul de geometrie %(type)s nu este acceptat de"
-" sistemul de informații al UE. Folosiți Point, MultiPoint, Polygon sau "
+"Locul de producție %(name)s: tipul de geometrie %(type)s nu este acceptat de "
+"sistemul de informații al UE. Folosiți Point, MultiPoint, Polygon sau "
 "MultiPolygon."
 
 #. module: deltatech_eudr
@@ -893,8 +896,8 @@ msgstr "Locul de producție %(name)s: GeoJSON-ul nu conține nicio geometrie."
 msgid ""
 "Production place %(name)s: the geolocation is not valid JSON (%(error)s)."
 msgstr ""
-"Locul de producție %(name)s: geolocalizarea nu este un JSON valid "
-"(%(error)s)."
+"Locul de producție %(name)s: geolocalizarea nu este un JSON valid (%"
+"(error)s)."
 
 #. module: deltatech_eudr
 #. odoo-python
@@ -941,8 +944,8 @@ msgstr "Recepții"
 #. module: deltatech_eudr
 #: model_terms:ir.actions.act_window,help:deltatech_eudr.eudr_register_action
 msgid ""
-"Receipts and deliveries of EUDR relevant products appear here, with partners"
-" and due diligence references, for the 5-year retention period."
+"Receipts and deliveries of EUDR relevant products appear here, with partners "
+"and due diligence references, for the 5-year retention period."
 msgstr ""
 "Aici apar recepțiile și livrările de produse relevante EUDR, cu partenerii "
 "și referințele declarațiilor de diligență necesară, pe perioada de păstrare "
@@ -969,8 +972,8 @@ msgid ""
 "Reference and verification numbers printed by the supplier on its delivery "
 "note. On validation they are attached to the received lots."
 msgstr ""
-"Numerele de referință și de verificare tipărite de furnizor pe avizul său de"
-" însoțire. La validare, acestea se atașează loturilor recepționate."
+"Numerele de referință și de verificare tipărite de furnizor pe avizul său de "
+"însoțire. La validare, acestea se atașează loturilor recepționate."
 
 #. module: deltatech_eudr
 #: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__reference
@@ -1130,8 +1133,8 @@ msgstr "Verificare TRACES"
 #. odoo-python
 #: code:addons/deltatech_eudr/models/eudr_statement.py:0
 msgid ""
-"TRACES credentials are missing for %s. Set them in Inventory > Configuration"
-" > Settings > EUDR."
+"TRACES credentials are missing for %s. Set them in Inventory > Configuration "
+"> Settings > EUDR."
 msgstr ""
 "Lipsesc datele de acces TRACES pentru %s. Configurați-le în Inventar > "
 "Configurare > Setări > EUDR."
@@ -1147,6 +1150,12 @@ msgstr "Mediu TRACES"
 #: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
 msgid "TRACES problem"
 msgstr "Problemă TRACES"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "TRACES returned an unexpected result for %(statement)s: %(result)s"
+msgstr "TRACES a întors un rezultat neprevăzut pentru %(statement)s: %(result)s"
 
 #. module: deltatech_eudr
 #: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__verify_status
@@ -1276,14 +1285,13 @@ msgid ""
 "protect or carry another product is excluded."
 msgstr ""
 "Sunt excluse mărfurile folosite sau la mâna a doua. Sunt excluse ambalajele "
-"folosite exclusiv pentru a susține, a proteja sau a transporta un alt "
-"produs."
+"folosite exclusiv pentru a susține, a proteja sau a transporta un alt produs."
 
 #. module: deltatech_eudr
 #: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_47
 msgid ""
-"Used or second-hand goods are excluded. Recovered (waste and scrap) paper or"
-" paperboard and products derived from it are excluded."
+"Used or second-hand goods are excluded. Recovered (waste and scrap) paper or "
+"paperboard and products derived from it are excluded."
 msgstr ""
 "Sunt excluse mărfurile folosite sau la mâna a doua. Sunt excluse hârtia sau "
 "cartonul recuperate (deșeuri și resturi) și produsele derivate din acestea."
@@ -1334,8 +1342,8 @@ msgid ""
 "used only to support, protect or carry another product are excluded."
 msgstr ""
 "Sunt excluse deșeurile în sensul art. 3 punctul 1 din Directiva 2008/98/CE "
-"și ambalajele folosite exclusiv pentru a susține, a proteja sau a transporta"
-" un alt produs."
+"și ambalajele folosite exclusiv pentru a susține, a proteja sau a transporta "
+"un alt produs."
 
 #. module: deltatech_eudr
 #: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_48
@@ -1343,8 +1351,8 @@ msgid ""
 "Waste, used and recovered goods, packaging, and correspondence or marketing "
 "material accompanying another product or given free of charge are excluded."
 msgstr ""
-"Sunt excluse deșeurile, mărfurile folosite și recuperate, ambalajele, precum"
-" și corespondența sau materialele de marketing care însoțesc un alt produs "
+"Sunt excluse deșeurile, mărfurile folosite și recuperate, ambalajele, precum "
+"și corespondența sau materialele de marketing care însoțesc un alt produs "
 "ori sunt oferite gratuit."
 
 #. module: deltatech_eudr
