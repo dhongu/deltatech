@@ -149,6 +149,12 @@ class EudrStatement(models.Model):
                 result = client.verify_declaration(statement.reference, statement.verification)
             except TracesError as e:
                 raise UserError(self.env._("TRACES: %s", str(e))) from e
+            known_results = dict(self._fields["verify_result"]._description_selection(self.env))
+            if result["result"] not in known_results:
+                raise UserError(
+                    self.env._("TRACES returned an unexpected result for %(statement)s: %(result)s")
+                    % {"statement": statement.display_name, "result": result["result"]}
+                )
             statement.write(
                 {
                     "verify_result": result["result"],
