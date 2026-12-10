@@ -28,6 +28,8 @@ class ProductTemplate(models.Model):
         if all(tmpl.company_id for tmpl in self):
             domain.append(("company_id", "in", self.company_id.ids))
         sessions = self.env["pos.session"].sudo().search(domain)
+        tax_model = self.env["account.tax"].sudo()
+        taxes_by_company = {}
         for config in sessions.config_id:
             templates = self.filtered(lambda t, c=config: not t.company_id or t.company_id == c.company_id)
             if not templates:
@@ -39,8 +41,9 @@ class ProductTemplate(models.Model):
             templates = templates.sudo().with_company(company)
             data = templates._load_pos_data_read(templates, config)
             if data:
-                tax_model = self.env["account.tax"].sudo()
-                company_taxes = set(tax_model.search(tax_model._check_company_domain(company)).ids)
+                if company not in taxes_by_company:
+                    taxes_by_company[company] = set(tax_model.search(tax_model._check_company_domain(company)).ids)
+                company_taxes = taxes_by_company[company]
                 for record in data:
                     record["taxes_id"] = [tax_id for tax_id in record.get("taxes_id", []) if tax_id in company_taxes]
                 config._notify("PRICE_SYNCHRONISATION", {"product.template": data})
