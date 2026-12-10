@@ -27,8 +27,9 @@ of what will be done before the original confirm button.
 
 - Suite and technical name: `deltatech` / `deltatech_widget_wizard`
 - New module.
-- `depends`: `web` (the form view, compiler and notebook it extends). `base` comes with it and
-  holds the demo wizard (`base.language.export`).
+- `depends`: `web` (the form view, compiler and notebook it extends; `base` comes with it and
+  holds the demo wizard `base.language.export`) and `web_tour` (the tour test of CA11; it is
+  auto-installed with `web` on every database, but CI installs without auto-install modules).
 - New models: none.
 - Standard models extended: `base` (abstract) gets one RPC method, `step_wizard_validate`, which
   runs the optional per-step Python check on a transient record. No fields are added.

@@ -1,3 +1,7 @@
+## 20.0.1.0.1 (2026-12-10)
+
+- Depends on `web_tour` (auto-installed with `web` anyway), so the tour test runs in CI.
+
 ## 20.0.1.0.0 (2026-12-10)
 
 - First version: `step_wizard` form view (numbered steps, Back/Next with client-side and

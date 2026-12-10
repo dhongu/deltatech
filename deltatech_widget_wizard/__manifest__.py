@@ -3,14 +3,14 @@
 {
     "name": "Step Wizard",
     "summary": "Backend wizards as step-by-step assistants: progress bar, Back/Next with checks, summary",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "price": 29.00,
     "currency": "EUR",
     "category": "Web",
-    "depends": ["web"],
+    "depends": ["web", "web_tour"],
     "data": ["wizard/base_language_export_views.xml"],
     "assets": {
         "web.assets_backend": [
