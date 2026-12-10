@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_widget_range_slider.RangeSliderHandle">
+        <div
+            role="slider"
+            class="o_range_slider_handle"
+            t-att-class="{'o_range_slider_dragging': this.state.drag and this.state.drag.handle === handle}"
+            t-att-data-handle="handle"
+            t-att-tabindex="this.isHandleReadonly(handle) ? -1 : 0"
+            t-att-style="this.handleStyle(handle)"
+            t-att-aria-label="this.handleLabel(handle)"
+            t-att-aria-valuemin="this.allowedRange(handle)[0]"
+            t-att-aria-valuemax="this.allowedRange(handle)[1]"
+            t-att-aria-valuenow="this.value(handle) === false ? undefined : this.value(handle)"
+            t-att-aria-valuetext="this.format(this.value(handle))"
+            t-att-aria-disabled="this.isHandleReadonly(handle) ? 'true' : undefined"
+            t-att-aria-invalid="this.isInvalid ? 'true' : undefined"
+            t-on-keydown="(ev) => this.onHandleKeydown(ev, handle)"
+        />
+    </t>
+
+    <t t-name="deltatech_widget_range_slider.RangeSliderField">
+        <span t-if="this.props.readonly" class="o_range_slider_readonly" t-out="this.formattedInterval" />
+        <div
+            t-else=""
+            class="o_range_slider"
+            t-att-class="{
+                'o_range_slider_large': this.isLarge,
+                'o_range_slider_single': !this.isRange,
+                'o_range_slider_disabled': this.limitsConflict,
+                'o_range_slider_invalid': this.isInvalid,
+            }"
+        >
+            <div class="o_range_slider_main d-flex align-items-center">
+                <div
+                    t-ref="this.trackRef"
+                    class="o_range_slider_track"
+                    t-att-id="this.props.id"
+                    t-on-pointerdown="(ev) => this.onTrackPointerDown(ev)"
+                    t-on-contextmenu="(ev) => ev.preventDefault()"
+                >
+                    <div class="o_range_slider_rail" />
+                    <div class="o_range_slider_fill" t-att-style="this.fillStyle" />
+                    <t t-call="deltatech_widget_range_slider.RangeSliderHandle" handle="'start'" />
+                    <t t-if="this.isRange" t-call="deltatech_widget_range_slider.RangeSliderHandle" handle="'end'" />
+                </div>
+                <span class="o_range_slider_text text-nowrap" aria-live="polite" t-out="this.formattedInterval" />
+            </div>
+            <div t-if="this.isInvalid" class="o_range_slider_error text-danger small" t-out="this.invalidMessage" />
+        </div>
+    </t>
+
+</templates>

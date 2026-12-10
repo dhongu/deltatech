@@ -1,0 +1,120 @@
+$o-range-slider-handle: 1.125rem;
+$o-range-slider-touch: 44px; // WCAG 2.5.5 target size
+
+.o_range_slider {
+    width: 100%;
+
+    .o_range_slider_main {
+        gap: 0.75rem;
+    }
+
+    .o_range_slider_track {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 6rem;
+        height: 1.75rem;
+        // Handles are centred on their value: keep them inside the field.
+        margin: 0 calc(#{$o-range-slider-handle} / 2);
+        cursor: pointer;
+        // A drag with a finger moves the handle; the page does not scroll.
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    .o_range_slider_rail,
+    .o_range_slider_fill {
+        position: absolute;
+        top: 50%;
+        height: 0.25rem;
+        transform: translateY(-50%);
+        border-radius: 0.125rem;
+    }
+
+    .o_range_slider_rail {
+        left: 0;
+        right: 0;
+        background-color: var(--border-color, #{$border-color});
+    }
+
+    .o_range_slider_fill {
+        background-color: var(--primary, #{$primary});
+    }
+
+    .o_range_slider_handle {
+        position: absolute;
+        top: 50%;
+        width: $o-range-slider-handle;
+        height: $o-range-slider-handle;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        cursor: grab;
+
+        // The visible dot; the element itself is the hit area.
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 50% auto auto 50%;
+            width: $o-range-slider-handle;
+            height: $o-range-slider-handle;
+            transform: translate(-50%, -50%);
+            border: 2px solid var(--primary, #{$primary});
+            border-radius: 50%;
+            background-color: var(--body-bg, #{$body-bg});
+        }
+
+        &:focus-visible {
+            outline: none;
+
+            &::after {
+                box-shadow: 0 0 0 0.2rem rgba($primary, 0.35);
+            }
+        }
+
+        &.o_range_slider_dragging {
+            cursor: grabbing;
+            z-index: 1;
+        }
+
+        &:focus {
+            z-index: 1;
+        }
+    }
+
+    &.o_range_slider_large {
+        .o_range_slider_track {
+            height: $o-range-slider-touch;
+            margin: 0 calc(#{$o-range-slider-touch} / 2);
+        }
+
+        .o_range_slider_handle {
+            width: $o-range-slider-touch;
+            height: $o-range-slider-touch;
+
+            &::after {
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+    }
+
+    &.o_range_slider_disabled .o_range_slider_track {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    &.o_range_slider_invalid {
+        .o_range_slider_fill {
+            background-color: var(--danger, #{$danger});
+        }
+
+        .o_range_slider_text {
+            color: var(--danger, #{$danger});
+        }
+    }
+}
+
+.o_range_slider_handle[aria-disabled="true"] {
+    cursor: default;
+}

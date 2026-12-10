@@ -30,7 +30,8 @@ variant.
 
 6. A list of codes pasted in the search box finds every product having any of them. It applies from
    *Pasted Code Lists* terms (4) that all look like codes: at least 3 characters (letters, digits,
-   `-`, `_`, `.`, `/`), starting with a letter or a digit and holding a digit.
+   `-`, `_`, `.`, `/`), starting with a letter or a digit and holding a digit. The result count and
+   the pages cover every matching product, in the chosen sort order.
 
    ![Search results for PF-20481 PF-20482 PF-20483 PF-20484: the search box (1) with 4 result(s) and the four products (2) with their codes](static/description/en/06_cautare_lista_coduri.png)
 

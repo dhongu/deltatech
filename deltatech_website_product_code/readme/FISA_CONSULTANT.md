@@ -97,7 +97,7 @@ Accesați **Pagină web → Configurare → Setări**, secțiunea **Căutare pro
 
 Apăsați **Salvează**.
 
-![Setările Pagină web, secțiunea Căutare produs: Caută termenul întreg bifat, cu Cel mai scurt cod de sine stătător 5 sub el, Liste de coduri lipite 4 și Cel mai scurt termen de căutare 3, fiecare marcat cu câte o bulină numerotată](../static/description/01_setari_cautare_produs.png)
+![Setările Pagină web, secțiunea Căutare produs: Caută termenul întreg bifat, marcat 1, cu Cel mai scurt cod de sine stătător 5 sub el, Liste de coduri lipite 4, marcat 2, și Cel mai scurt termen de căutare 3, marcat 3](../static/description/01_setari_cautare_produs.png)
 
 ### Pasul 2 — Linkul pe codul unui produs
 
@@ -105,7 +105,9 @@ Deschideți în browser `https://<site>/shop/product-code/FU-10245`. Site-ul red
 la adresa obișnuită a produsului (`/shop/<nume-produs>`), iar sub nume apare **Cod: FU-10245**.
 
 - codul se caută exact, cu literele mari și mici ca în Odoo;
-- un cod inexistent sau al unui produs nepublicat dă pagina **404**;
+- un cod inexistent, al unui produs nepublicat sau fără bifa **Poate fi vândut** dă pagina **404**
+  pentru vizitatori (un administrator autentificat deschide și produsele nepublicate, deci testați
+  într-o fereastră privată);
 - pe un magazin rezervat utilizatorilor autentificați, vizitatorul neautentificat ajunge la pagina
   de autentificare, fără să afle dacă produsul există.
 
@@ -149,6 +151,8 @@ Lipiți în caseta de căutare mai multe coduri despărțite prin spații
 - titlul arată căutarea și numărul de rezultate (4);
 - apar toate produsele care au **oricare** dintre coduri, nu doar unul care le-ar avea pe toate
   (fără modul, căutarea standard nu găsește nimic);
+- numărul de rezultate și paginile cuprind **toate** produsele găsite, oricât de multe ar fi: pe
+  ultima pagină numărul rămâne cel total, iar ordinea e cea aleasă în **Sortare după**;
 - se aplică doar când sunt cel puțin atâția termeni câți cere **Liste de coduri lipite** (4) și
   fiecare termen arată ca un cod: începe cu o literă sau o cifră, are cel puțin 3 caractere (litere,
   cifre, `-`, `_`, `.`, `/`) și conține o cifră. Cu **Caută termenul întreg** activ, fiecare termen
@@ -197,10 +201,13 @@ Ce rămâne manual: completarea referințelor interne pe produse și variante ș
 - [ ] `/shop/product-code/<cod>` deschide produsul corect, la adresa lui obișnuită.
 - [ ] Linkul pe codul unei variante deschide produsul cu acea variantă aleasă; pentru fiecare cod de
       variantă e aleasă altă valoare.
-- [ ] Linkul pe un cod inexistent sau pe un produs nepublicat dă 404.
+- [ ] Linkul pe un cod inexistent sau pe un produs nepublicat dă 404 (verificat ca vizitator, într-o
+      fereastră privată).
 - [ ] Pe un magazin restricționat, linkul duce vizitatorul neautentificat la autentificare.
 - [ ] Sugestiile căutării arată `[cod] nume`.
 - [ ] O listă de cel puțin 4 coduri lipite găsește toate produsele, iar titlul arată numărul lor.
+- [ ] La o listă de coduri cu mai multe pagini de rezultate, numărul din titlu e același pe fiecare
+      pagină, iar parcurgând paginile apar toate produsele găsite.
 - [ ] Cu **Caută termenul întreg** activ, un cod cu spații găsește doar produsul cu acel cod.
 - [ ] Un termen format doar din cuvinte („Lanț CLAAS") găsește produsele care conțin toate
       cuvintele, în orice ordine.
@@ -210,7 +217,7 @@ Ce rămâne manual: completarea referințelor interne pe produse și variante ș
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| Linkul `/shop/product-code/<cod>` dă 404 | codul nu există exact așa (litere mari/mici, spații), produsul nu e publicat sau nu e vândut pe acest site | verificați referința internă și publicarea produsului pe site |
+| Linkul `/shop/product-code/<cod>` dă 404 | codul nu există exact așa (litere mari/mici, spații), produsul nu e publicat, nu are bifat **Poate fi vândut** sau nu e vândut pe acest site | verificați referința internă și publicarea produsului pe site |
 | Linkul duce la pagina de autentificare | magazinul e restricționat la utilizatorii autentificați | comportament intenționat; vizitatorul se autentifică |
 | Pe pagina produsului nu apare **Cod:** | produsul are mai multe variante (codul e pe variante) sau nu are referință internă | pentru variante folosiți linkul pe codul variantei; altfel completați referința |
 | O listă de coduri lipite nu găsește nimic | sunt mai puțini termeni decât cere **Liste de coduri lipite**, un termen nu arată ca un cod (fără cifră, sub 3 caractere) sau, cu **Caută termenul întreg** activ, un termen e mai scurt decât **Cel mai scurt cod de sine stătător** | lipiți cel puțin 4 coduri sau scădeți pragul; verificați lungimea codurilor |

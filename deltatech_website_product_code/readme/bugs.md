@@ -15,7 +15,7 @@ Review date: 2026-10-02. Target version: Odoo 19.
 
 ## WEBCODE-002 — P2: Product-code links cannot resolve multi-variant SKUs
 
-- **Status:** Fixed in 20.0.1.3.7 (#3493) — when no template has the code, `product_by_code()` finds the template through `product_variant_ids.default_code` (public record rules still apply) and redirects to the product page with that variant selected. Covered by `tests/test_variant_code.py` (both variant codes, unpublished product). Identified on 2026-10-02.
+- **Status:** Fixed in 20.0.1.3.8 (#3493) — when no template has the code, `product_by_code()` finds the template through `product_variant_ids.default_code` (public record rules still apply) and redirects to the product page with that variant selected. Covered by `tests/test_variant_code.py` (both variant codes, unpublished product). Identified on 2026-10-02.
 - **Location:** `controllers/website_sale.py:24–28, product_by_code()`.
 - **Trigger:** Create a template with two variants whose SKUs are RED and BLUE, then open /shop/product-code/RED.
 - **Actual behavior / impact:** The route searches product.template.default_code only. Core Odoo computes this field from the variant only for a single-variant template, and sets it to False for multiple variants. A valid variant SKU therefore returns 404.
