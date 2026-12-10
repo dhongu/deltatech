@@ -4,6 +4,12 @@ requires = [
 ]
 build-backend = "whool.buildapi"
 
+# Dependencies are generated from __manifest__.py by whool;
+# modules not published on the wheelhouse are declared via depends_override,
+# and `dynamic` forces pyproject-dependencies to query the build backend.
+[tool.whool.depends_override]
+deltatech_picking_postponed = "odoo-addon-deltatech-picking-postponed @ git+https://github.com/dhongu/deltatech.git@19.0#subdirectory=deltatech_picking_postponed"
+
 [project]
 name = "odoo-addon-deltatech-delivery-status"
 dynamic = [

@@ -1,3 +1,7 @@
+## 19.0.2.4.1 (2026-12-10)
+
+- Packaging: `pyproject.toml` declares where to get `deltatech_picking_postponed` (`[tool.whool.depends_override]`, from the `dhongu/deltatech` repository), because it is not published on the wheelhouse. Suites that install this module in CI no longer fail at *Install addons and dependencies*. No functional change.
+
 ## 19.0.2.4.0 (2026-12-10)
 
 - The postponed transfers (the *Postponed* checkbox on the transfer and on the operation type, the *Waiting Another Operation* state, the blocked validation and the `backorders.postponed` parameter) moved to the new technical module *Postponed Transfers* (`deltatech_picking_postponed`), installed with this one. Nothing changes for the user; the transfers already postponed stay postponed.
