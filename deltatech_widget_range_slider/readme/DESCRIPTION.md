@@ -9,7 +9,7 @@ with the `end_field` option. The handles cannot cross, so from ≤ to always hol
 values are set with the slider.
 
 **Validation**: when "to" becomes smaller than "from" by another way (another input of the
-form, an onchange), the widget shows a message and Save stays disabled until it is fixed.
+form, an onchange), the widget shows a message and the record cannot be saved until it is fixed.
 
 **Limits that follow the document**: a fixed minimum and maximum (0 and 100 by default), or
 limits read from other fields of the record. The values snap to the step, rounded to the
@@ -17,7 +17,7 @@ field precision.
 
 **Mouse, keyboard and touch**: drag a handle, click the track to move the nearer handle, or
 use the arrow keys, PageUp / PageDown and Home / End on a focused handle. On phones and touch
-screens the handles are 44 px targets and a drag with a finger does not scroll the page.
+screens each handle has a 44 px touch area and a drag with a finger does not scroll the page.
 
 **Forms and editable lists**: read mode shows the interval as text ("20 – 60"); in an
 editable list the arrow keys stay on the slider instead of moving to another row.
