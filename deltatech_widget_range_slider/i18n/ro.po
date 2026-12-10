@@ -1,0 +1,105 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_widget_range_slider
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 10:04+0000\n"
+"PO-Revision-Date: 2026-12-10 10:04+0000\n"
+"Last-Translator: \n"
+"Language: ro\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "%(from)s must not be greater than %(to)s"
+msgstr "%(from)s nu poate fi mai mare decât %(to)s"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Digits"
+msgstr "Zecimale"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "End field"
+msgstr "Câmp final"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "From"
+msgstr "De la"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Maximum"
+msgstr "Maxim"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Maximum field"
+msgstr "Câmp maxim"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Minimum"
+msgstr "Minim"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Minimum field"
+msgstr "Câmp minim"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Range Slider"
+msgstr "Glisor de interval"
+
+#. module: deltatech_widget_range_slider
+#: model:ir.module.module,shortdesc:base.module_deltatech_widget_range_slider
+msgid "Range Slider Field"
+msgstr "Câmp glisor de interval"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "Step"
+msgstr "Pas"
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid ""
+"The 'to' field of the interval. Without it the slider has a single handle."
+msgstr ""
+"Câmpul „până la” al intervalului. Fără el, glisorul are un singur mâner."
+
+#. module: deltatech_widget_range_slider
+#. odoo-javascript
+#: code:addons/deltatech_widget_range_slider/static/src/js/range_slider_field.esm.js:0
+msgid "To"
+msgstr "Până la"
+
+#. module: deltatech_widget_range_slider
+#: model:ir.module.module,summary:base.module_deltatech_widget_range_slider
+msgid ""
+"Two-handle slider for a from-to interval of integer or float fields, in "
+"forms and lists"
+msgstr ""
+"Glisor cu două mânere pentru un interval de la–până la pe câmpuri întregi "
+"sau zecimale, în formulare și liste"
