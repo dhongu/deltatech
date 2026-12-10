@@ -5,7 +5,7 @@
 {
     "name": "Business Process Management",
     "summary": "Plan implementation projects: business processes, steps, tests and issues",
-    "version": "19.0.1.9.20",
+    "version": "19.0.1.9.21",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
