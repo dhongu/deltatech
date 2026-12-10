@@ -16,11 +16,14 @@ Delivery Status
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_delivery_status
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_delivery_status/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_delivery_status
     :alt: 10 automated tests · 87% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Deltatech Delivery Status
 =========================
@@ -118,18 +121,113 @@ and payment processes.
 .. contents::
    :local:
 
+Usage
+=====
+
+Postpone the delivery until the payment is confirmed
+----------------------------------------------------
+
+Go to **Sales → Configuration → Online Payments → Payment Providers**
+(administrators), open the provider (e.g. **Wire Transfer**) and tick
+**Postponed Delivery**. When an order is confirmed while its last
+transaction is through this provider and not done yet, its deliveries
+are postponed; when the payment is confirmed, they are released
+automatically. An order already paid at confirmation is not postponed.
+
+|Payment provider Wire Transfer with the Postponed Delivery checkbox
+ticked and highlighted|
+
+Optionally, on **Sales → Configuration → Sales Teams**, tick **Postpone
+delivery for transfer payment**: the orders of the team confirmed with a
+pending wire transfer payment get their deliveries postponed too. These
+are released manually, with **Release**, unless the provider also has
+**Postponed Delivery**.
+
+|Sales team with the Postpone delivery for transfer payment checkbox
+ticked and highlighted|
+
+Postpone or release the delivery of an order
+--------------------------------------------
+
+On a confirmed order with a delivery (**Sales → Orders → Orders**),
+**Postpone** marks all its open deliveries as postponed; **Release**
+takes the mark off. The buttons are shown to the users with the
+**Inventory / User** role. From the list, the **Actions → Postpone
+Delivery** and **Actions → Release Delivery** menu entries do the same
+for several orders at once.
+
+|Confirmed order with the Postpone button highlighted|
+
+|The same order after Postpone: the Release button and the Delivery
+smart button are highlighted|
+
+A postponed delivery has the **Postponed** ribbon, shows **Waiting
+Another Operation** instead of **Ready** and cannot be validated. The
+**Available State** field shows how much of it is reserved:
+**Available**, **Partially available** or **Unavailable**.
+
+|Postponed delivery with the Postponed checkbox, the Available State
+Partially available and the status Waiting Another Operation|
+
+Find the orders with a postponed delivery
+-----------------------------------------
+
+In the list of orders, apply the **Postponed delivery** filter.
+
+|Sales orders filtered on Postponed delivery|
+
+An order confirmed with a pending wire transfer payment shows
+**Release** without anyone pressing **Postpone**. Once the payment is
+confirmed, a provider with **Postponed Delivery** releases it: the
+delivery is **Ready** again and the change is logged in the chatter. The
+automatic release takes the mark off all the deliveries of the order,
+the manually postponed ones included.
+
+|Order confirmed with a pending wire transfer payment, with the Release
+button highlighted|
+
+|Delivery released when the payment was confirmed: Postponed unticked
+and status Ready|
+
+Availability and delivery state
+-------------------------------
+
+The list of deliveries has the **Available State** column and the
+**Available**, **Partially available** and **Unavailable** filters.
+
+|Deliveries list with the Available State column highlighted|
+
+Once a delivery is **Done**, the **Delivery State** field keeps the
+parcel's journey at the carrier: Draft, Ready in warehouse, Pre advice,
+In Transit, In Carrier Warehouse, In delivery, Delivered or Refused.
+This module does not update it: a carrier integration (or the user)
+does. Validating the delivery does not set it to Delivered.
+
+|Done delivery with the Delivery State In Transit highlighted|
+
+.. |Payment provider Wire Transfer with the Postponed Delivery checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/01_furnizor_plata_livrare_amanata.png
+.. |Sales team with the Postpone delivery for transfer payment checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/02_echipa_vanzari_transfer_bancar.png
+.. |Confirmed order with the Postpone button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/03_comanda_buton_amana.png
+.. |The same order after Postpone: the Release button and the Delivery smart button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/04_comanda_livrare_amanata.png
+.. |Postponed delivery with the Postponed checkbox, the Available State Partially available and the status Waiting Another Operation| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/05_livrare_amanata_disponibilitate.png
+.. |Sales orders filtered on Postponed delivery| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/06_lista_comenzi_livrare_amanata.png
+.. |Order confirmed with a pending wire transfer payment, with the Release button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/07_comanda_plata_in_asteptare.png
+.. |Delivery released when the payment was confirmed: Postponed unticked and status Ready| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/08_livrare_eliberata_la_plata.png
+.. |Deliveries list with the Available State column highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/09_lista_livrari_disponibilitate.png
+.. |Done delivery with the Delivery State In Transit highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_delivery_status/static/description/en/10_livrare_stare_livrare.png
+
 Known issues / Roadmap
 ======================
 
 ROADMAP — ``deltatech_delivery_status``
 =======================================
 
-**Versiune curentă:** 19.0.2.3.0 **Ultima actualizare:** 2026-09-09
+**Versiune curentă:** 19.0.2.4.0 **Ultima actualizare:** 2026-12-10
 
 Modul de **status livrare** — urmărirea granulară a stării coletului,
 amânarea livrării în funcție de plată și integrarea cu echipa de
 vânzări. Depinde de: ``delivery``, ``stock``, ``sales_team``,
-``stock_delivery``, ``payment``.
+``stock_delivery``, ``payment``, ``deltatech_picking_postponed``.
 
 --------------
 
@@ -154,9 +252,14 @@ vânzări. Depinde de: ``delivery``, ``stock``, ``sales_team``,
   plăților prin transfer bancar
 - ``readme/DESCRIPTION.md`` complet (stări de livrare, blocare livrare,
   disponibilitate)
-- 5 teste în ``tests/test_sale.py`` — recalcul ``postponed_delivery``,
+- 8 teste în ``tests/test_sale.py`` — recalcul ``postponed_delivery``,
   validare fără curier, eliberare la plată confirmată, căutare pe
-  ``postponed_delivery``
+  ``postponed_delivery``, amânare la confirmare doar cu plata în
+  așteptare
+- Amânarea transferului (bifa, starea, validarea blocată,
+  ``backorders.postponed``) mutată în ``deltatech_picking_postponed``
+  (19.0.2.4.0)
+- Fișă consultant, USAGE.md și capturi RO/EN (19.0.2.4.0)
 - Mesajele de log sunt în engleză
 
 --------------
@@ -164,15 +267,13 @@ vânzări. Depinde de: ``delivery``, ``stock``, ``sales_team``,
 🔴 Prioritate înaltă
 --------------------
 
-v19.0.2.4.0 — Acoperire de test pe scenariile negative
+v19.0.2.5.0 — Acoperire de test pe scenariile negative
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - ☐ **1.1** Test pentru plată eșuată / anulată — comanda amânată trebuie
   să rămână amânată, iar ``_set_done`` să nu o elibereze
 - ☐ **1.2** Test pentru anularea comenzii — ce se întâmplă cu
   transferurile amânate rămase în urmă
-- ☐ **1.3** Test pentru ``_create_backorder`` cu parametrul
-  ``backorders.postponed`` activ — restanța moștenește ``postponed``
 
 --------------
 
@@ -188,8 +289,8 @@ v19.0.3.0.0 — Calitate cod
 - ☐ **2.2** ``crm.team.postpone_payment_transfer`` nu are ``help`` —
   documentează că se aplică doar plăților cu
   ``custom_mode == "wire_transfer"``
-- ☐ **2.3** Cele patru apeluri ``.sudo()`` (``models/sale.py``,
-  ``models/stock_picking.py``) au nevoie de comentariu justificativ
+- ☐ **2.3** Apelurile ``.sudo()`` din ``models/sale.py`` au nevoie de
+  comentariu justificativ
 - ☐ **2.4** ``_action_confirm`` citește ultima tranzacție cu
   ``_get_last()`` și cade pe ``transaction_ids[-1]`` — verifică dacă
   fallback-ul mai e necesar în 19
@@ -204,8 +305,6 @@ v19.0.4.0.0 — Mentenanță
 
 - ☐ **3.1** Revizuiește dependența de ``stock_delivery`` — verifică dacă
   mai e necesară sau poate fi acoperită de ``delivery``
-- ☐ **3.2** Parametrul de sistem ``backorders.postponed`` nu e expus în
-  interfață și nu apare în ``readme/CONFIGURE.md``
 
 --------------
 
@@ -228,11 +327,14 @@ Changelog
 -----------------------
 
 - The postponed transfers (the *Postponed* checkbox on the transfer and
-  on the operation type, the *Waiting* state, the blocked validation and
-  the ``backorders.postponed`` parameter) moved to the new technical
-  module *Postponed Transfers* (``deltatech_picking_postponed``),
-  installed with this one. Nothing changes for the user; the transfers
-  already postponed stay postponed.
+  on the operation type, the *Waiting Another Operation* state, the
+  blocked validation and the ``backorders.postponed`` parameter) moved
+  to the new technical module *Postponed Transfers*
+  (``deltatech_picking_postponed``), installed with this one. Nothing
+  changes for the user; the transfers already postponed stay postponed.
+- Consultant sheet (readme/FISA_CONSULTANT.md), usage guide
+  (readme/USAGE.md), RO/EN screenshots and the demo GIF, generated by
+  ``tests/test_screenshots.py``.
 
 19.0.2.3.6 (2026-12-08)
 -----------------------

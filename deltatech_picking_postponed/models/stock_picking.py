@@ -24,7 +24,7 @@ class StockPicking(models.Model):
         string="Postponed",
         tracking=True,
         default=lambda self: self._default_postponed(),
-        help="A postponed transfer stays in Waiting and cannot be validated until it is released.",
+        help="A postponed transfer stays in Waiting Another Operation and cannot be validated until it is released.",
     )
 
     @api.depends("postponed")

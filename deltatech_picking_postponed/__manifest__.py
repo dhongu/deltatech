@@ -11,6 +11,7 @@
     "depends": ["stock"],
     "data": ["views/stock_picking_views.xml"],
     "license": "OPL-1",
+    "consultant_sheet": "full",
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Mature",
     "maintainers": ["dhongu"],

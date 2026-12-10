@@ -19,11 +19,11 @@ msgstr ""
 #. module: deltatech_picking_postponed
 #: model:ir.model.fields,help:deltatech_picking_postponed.field_stock_picking__postponed
 msgid ""
-"A postponed transfer stays in Waiting and cannot be validated until it is "
-"released."
+"A postponed transfer stays in Waiting Another Operation and cannot be "
+"validated until it is released."
 msgstr ""
-"Un transfer amânat rămâne în Așteptare și nu poate fi validat până nu este "
-"eliberat."
+"Un transfer amânat rămâne în starea „În așteptarea altei operații” și nu "
+"poate fi validat până nu este eliberat."
 
 #. module: deltatech_picking_postponed
 #: model:ir.model.fields,field_description:deltatech_picking_postponed.field_stock_picking__display_name
