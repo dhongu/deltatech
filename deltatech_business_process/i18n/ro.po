@@ -2968,3 +2968,9 @@ msgstr "stare"
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process.res_config_settings_view_form
 msgid "x-access-token (GitHub) / oauth2 (GitLab)"
 msgstr "x-access-token (GitHub) / oauth2 (GitLab)"
+
+#. module: deltatech_business_process
+#. odoo-python
+#: code:addons/deltatech_business_process/models/business_process_step.py:0
+msgid "Process %(process)s has %(count)s steps named '%(step)s', and the evaluation in test '%(test)s' does not say which one it belongs to (missing step code). Re-export the process with the current module version, or rename the steps so that their names are unique, then import again."
+msgstr "Procesul %(process)s are %(count)s pași numiți „%(step)s”, iar evaluarea din testul „%(test)s” nu spune căruia îi aparține (lipsește codul pasului). Re-exportați procesul cu versiunea curentă a modulului sau redenumiți pașii cu nume unice, apoi importați din nou."
