@@ -175,8 +175,9 @@ Changelog
 20.0.1.0.1 (2026-12-10)
 -----------------------
 
-- Depends on ``web_tour`` (auto-installed with ``web`` anyway), so the
-  tour test runs in CI.
+- Depends on ``web_tour`` and ``bus`` (both auto-installed with ``web``
+  anyway), so the tour test runs in CI, which installs without
+  auto-install modules.
 
 20.0.1.0.0 (2026-12-10)
 -----------------------

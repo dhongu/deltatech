@@ -10,7 +10,7 @@
     "price": 29.00,
     "currency": "EUR",
     "category": "Web",
-    "depends": ["web", "web_tour"],
+    "depends": ["web", "web_tour", "bus"],
     "data": ["wizard/base_language_export_views.xml"],
     "assets": {
         "web.assets_backend": [
