@@ -134,8 +134,10 @@ Fereastra afișează un tabel cu câte un rând pentru fiecare linie a facturii:
 
 ### Pasul 4 — Citirea rezultatului importului
 
-Fereastra trece în secțiunea **Rezultat**, cu un jurnal colorat (verde = operații reușite,
-portocaliu/roșu = avertismente):
+Fereastra trece în secțiunea **Rezultat**, cu un jurnal colorat pe niveluri: albastru = informare, verde = operații
+reușite, portocaliu = avertisment, roșu = eroare. Deasupra mesajelor apar **contoare pe nivel** (de exemplu 1 roșu,
+1 portocaliu, 3 verzi), butonul **Copy** pune tot jurnalul în clipboard (util într-un tichet), iar un jurnal lung
+derulează în câmp. Mesajele sunt:
 - „Furnizor: …” și „Comandă: … | Referință XML: …”;
 - câte linii de comandă au fost actualizate și câte au fost adăugate;
 - produsele create și prețurile actualizate;
@@ -154,7 +156,8 @@ portocaliu/roșu = avertismente):
 - dacă comanda fusese creată goală din butonul de încărcare al listei de achiziții, cu compania sau
   utilizatorul ca furnizor: „Furnizorul comenzii a fost luat din document: …”.
 
-Citiți jurnalul înainte de a închide: orice rând roșu cere o verificare manuală pe comandă.
+Citiți jurnalul înainte de a închide: orice rând roșu cere o verificare manuală pe comandă, iar contorul roșu și cel
+portocaliu arată dintr-o privire dacă mai e ceva de verificat. Același jurnal se postează ca notă pe comandă.
 
 ![Rezultatul importului, cu butonul de deschidere a comenzii](screenshots/04_rezultat_deschide_comanda.png)
 
@@ -291,6 +294,7 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
       facturi nu creează o factură dublă.
 - [ ] Pe o comandă neconfirmată, factura nu se creează și jurnalul explică motivul.
 - [ ] Verificarea totalului apare în jurnal, pe valoarea fără TVA și pe totalul cu TVA.
+- [ ] Jurnalul **Rezultat** are contoare pe niveluri care corespund mesajelor, iar **Copy** pune textul în clipboard.
 - [ ] O linie cu altă cotă de TVA decât în factură produce avertismentul de cotă TVA.
 - [ ] O notă de credit XML nu modifică comanda și este semnalată în jurnal.
 - [ ] La importul automat cu linii neasociate apare activitatea „Import SPV necesită verificare”.
