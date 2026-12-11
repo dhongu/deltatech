@@ -84,10 +84,12 @@ coloanele **Quantity** și **Amount** dau cantitatea și valoarea pozițiilor ef
 Verificați înainte de a folosi cifrele:
 
 - perioada din filtrul **Date** este cea dorită și sunt incluse doar transferurile efectuate;
-- **Quantity** are semnul destinației: pozitivă când marfa intră într-o locație internă (recepții,
-  transferuri interne), negativă când iese din stocul intern (livrări, consumuri);
-- **Amount** este valoarea de evaluare a mișcării, afișată pozitiv în ambele sensuri; pentru produsele
-  fără valoare de evaluare se folosește prețul unitar al mișcării;
+- **Quantity** este cantitatea efectiv procesată (nu cererea), convertită în unitatea produsului, cu
+  semnul destinației: pozitivă când marfa intră într-o locație internă (recepții, transferuri interne),
+  negativă când iese din stocul intern (livrări, consumuri);
+- **Amount** este valoarea de evaluare a mișcării, cu același semn ca **Quantity** (negativă la
+  livrări); pentru produsele fără valoare de evaluare se folosește cantitatea × prețul unitar al
+  mișcării;
 - totalul pe un furnizor pentru recepții corespunde valorii stocului recepționat de la el în perioadă.
 
 Pentru detalii pe poziții, treceți în vizualizarea listă: fiecare rând are transferul, tipul operației,
@@ -127,8 +129,8 @@ evaluarea stocului, restricția pe companie.
 - [ ] Meniul **Inventory → Reporting → Picking Analysis** apare pentru **Inventory / Administrator** și
   lipsește pentru un utilizator simplu.
 - [ ] Doar transferurile efectuate apar în raport; un transfer anulat sau în așteptare nu apare.
-- [ ] O recepție apare cu **Quantity** pozitivă, o livrare cu **Quantity** negativă; **Amount** este
-  pozitiv în ambele cazuri.
+- [ ] O recepție apare cu **Quantity** și **Amount** pozitive, o livrare cu **Quantity** și **Amount**
+  negative.
 - [ ] **Amount** pe o recepție este egal cu valoarea de evaluare a stocului primit.
 - [ ] Gruparea pe **Commercial Entity** adună persoanele de contact sub firma lor.
 - [ ] Un utilizator restricționat la o companie nu vede transferurile altei companii.
@@ -162,8 +164,8 @@ pe ecran.
 
 ## 11. Observații pentru manual
 
-- Semnul cantității (pozitiv la intrare în stoc intern, negativ la ieșire) și valoarea mereu pozitivă
-  trebuie explicate, ca să nu fie citite greșit la totaluri pe tipuri de operații amestecate.
+- Semnul cantității și al valorii (pozitiv la intrare în stoc intern, negativ la ieșire) trebuie
+  explicat, ca să nu fie citite greșit la totaluri pe tipuri de operații amestecate.
 - Raportul este pentru administratorii de stoc; utilizatorii operaționali nu îl văd.
 
 ---
