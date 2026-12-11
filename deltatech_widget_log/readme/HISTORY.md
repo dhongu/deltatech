@@ -1,3 +1,9 @@
+## 20.0.1.1.2 (2026-12-12)
+
+- The *Copy* button shows only the clipboard icon (the label stays as tooltip and accessible name), so the toolbar takes less room on small screens.
+- Phones (under 576 px): the level counters, the *Copy* button and the *Details* caret have a 44 px touch target, without making the rows taller.
+- The details (traceback) wrap long unbroken strings such as file paths instead of being cut at the edge of the box.
+
 ## 20.0.1.1.1 (2026-12-11)
 
 - The module is declared `Mature`: `deltatech_saga`, which is `Production/Stable`, depends on it for the import and export messages, and a module cannot depend on a less mature one.
