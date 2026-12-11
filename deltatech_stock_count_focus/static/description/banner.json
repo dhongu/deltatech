@@ -1,0 +1,11 @@
+{
+  "title": "Stock Count Focus",
+  "summary": "Count a whole location from the keyboard",
+  "features": [
+    "Enter or Tab jumps to the next Counted cell",
+    "No more clicks between lines",
+    "No setup, works out of the box"
+  ],
+  "max_features": 3,
+  "online": true
+}
