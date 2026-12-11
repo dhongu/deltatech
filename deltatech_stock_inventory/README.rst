@@ -165,6 +165,13 @@ Usage
 Changelog
 =========
 
+19.0.2.10.13 (2026-12-11)
+-------------------------
+
+- The *Production Lot* and *Package* columns of the inventory reports
+  (*Inventory Diff* and *Inventory Position*) are hidden, per location
+  table, when none of its lines has a value.
+
 19.0.2.10.12 (2026-12-02)
 -------------------------
 
