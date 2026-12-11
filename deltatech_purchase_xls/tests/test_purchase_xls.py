@@ -2,7 +2,6 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
-import base64
 import io
 from unittest.mock import patch
 
@@ -11,6 +10,7 @@ import openpyxl
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
+from odoo.tools.binary import BinaryBytes
 
 
 @tagged("post_install", "-at_install")
@@ -19,8 +19,8 @@ class TestPurchaseXls(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
-        cls.vendor = cls.env["res.partner"].create({"name": "PXLS Vendor", "is_company": True})
-        cls.other_vendor = cls.env["res.partner"].create({"name": "PXLS Other Vendor", "is_company": True})
+        cls.vendor = cls.env["res.partner"].create({"name": "PXLS Vendor"})
+        cls.other_vendor = cls.env["res.partner"].create({"name": "PXLS Other Vendor"})
         cls.uom_unit = cls.env.ref("uom.product_uom_unit")
         cls.uom_kg = cls.env.ref("uom.product_uom_kgm")
         cls.product_a = cls.env["product.product"].create(
@@ -62,7 +62,7 @@ class TestPurchaseXls(TransactionCase):
             sheet.append(row)
         buffer = io.BytesIO()
         book.save(buffer)
-        return base64.b64encode(buffer.getvalue())
+        return BinaryBytes(buffer.getvalue())
 
     def _wizard(self, order, rows, **values):
         values.setdefault("fields_list", "product_code,product_name,quantity,price,uom_name")
@@ -310,13 +310,14 @@ class TestPurchaseXls(TransactionCase):
         self.assertEqual(line.name, "Imported A")
         self.assertEqual(line.product_qty, 4.0)
         self.assertEqual(line.price_unit, 7.5)
-        self.assertEqual(line.product_uom_id, self.uom_unit)
+        self.assertEqual(line.uom_id, self.uom_unit)
 
     def test_import_amount(self):
         order = self._create_order()
         self._wizard(order, [["SUP-A", "", 4, 10, ""]], is_amount=True).do_import()
         self.assertEqual(order.order_line.price_unit, 2.5)
-        self.assertEqual(order.order_line.name, self.product_a.display_name)
+        # in 20.0 name is only the description: not set when it is the product name
+        self.assertFalse(order.order_line.name)
 
     def test_import_quantity_not_a_number(self):
         """An empty or text quantity stops the import with the row number of the file."""
@@ -348,7 +349,7 @@ class TestPurchaseXls(TransactionCase):
     def test_import_unknown_uom_keeps_product_uom(self):
         order = self._create_order()
         self._wizard(order, [["SUP-A", "A", 1, 1, "PXLS no such uom"]]).do_import()
-        self.assertEqual(order.order_line.product_uom_id, self.product_a.uom_id)
+        self.assertEqual(order.order_line.uom_id, self.product_a.uom_id)
 
     def test_import_other_uom(self):
         order = self._create_order()
@@ -392,7 +393,7 @@ class TestPurchaseXls(TransactionCase):
         rows = [["NEW-1", "PXLS New 1", 2, 6, self.uom_kg.name], ["NEW-2", "PXLS New 2", 1, 3, ""]]
         self._wizard(order, rows, new_product=True).do_import()
         self.assertEqual(len(order.order_line), 2)
-        line_1 = order.order_line.filtered(lambda line: line.name == "PXLS New 1")
+        line_1 = order.order_line.filtered(lambda line: line.product_id.name == "PXLS New 1")
         self.assertEqual(line_1.product_id.uom_id, self.uom_kg)
         self.assertTrue(line_1.product_id.is_storable)
         seller = line_1.product_id.seller_ids
@@ -400,7 +401,7 @@ class TestPurchaseXls(TransactionCase):
         self.assertEqual(seller.product_code, "NEW-1")
         self.assertEqual(seller.price, 6.0)
         self.assertEqual(seller.company_id, order.company_id)
-        line_2 = order.order_line.filtered(lambda line: line.name == "PXLS New 2")
+        line_2 = order.order_line.filtered(lambda line: line.product_id.name == "PXLS New 2")
         self.assertEqual(line_2.product_id.uom_id, self.uom_unit)
 
     def test_create_product_default_uom_by_xmlid(self):
@@ -430,7 +431,7 @@ class TestPurchaseXls(TransactionCase):
         action = wizard.do_export()
         self.assertEqual(action["res_id"], wizard.id)
         self.assertEqual(wizard.state, "get")
-        book = openpyxl.load_workbook(io.BytesIO(base64.b64decode(wizard.data_file)))
+        book = openpyxl.load_workbook(io.BytesIO(wizard.data_file.content))
         rows = list(book.worksheets[0].iter_rows(values_only=True))
         self.assertEqual(rows[0][:3], ("Code", "Internal Code", "Name"))
         by_internal = {row[1]: row for row in rows[1:]}
