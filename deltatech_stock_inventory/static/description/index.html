@@ -125,6 +125,11 @@ cost only for a product that has no valued stock yet.</li>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
+<ul>
+<li>The <em>Production Lot</em> and <em>Package</em> columns of the inventory reports (<em>Inventory Diff</em> and
+  <em>Inventory Position</em>) are hidden, per location table, when none of its lines has a value.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-19)</span></h2>
 <ul>
 <li>Button icons use Odoo 20 Material Symbols names instead of Font Awesome classes, which Odoo 20 no longer styles: the buttons showed fragments of the icon name instead of the icon.</li>
@@ -204,20 +209,6 @@ cost only for a product that has no valued stock yet.</li>
 <li>The anti-duplication guard is kept, but it is now per product+reference (not per reference, as it was in
   18.0 per group) &#8212; otherwise the automatic daily grouping would block the replenishment of the second
   product on the same day.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.8.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-10)</span></h2>
-<ul>
-<li><strong>Valuation snapshot on the inventory line.</strong> The line now carries the unit valuation cost
-  (<em>Unit Value</em>), the value of the on hand and counted quantities, the estimated difference value and
-  the value actually posted at validation (<em>Posted Value</em>), with the four totals summed on the
-  document. Until now the document showed only quantities and an editable price, so the money impact
-  of a count could not be seen anywhere &#8212; neither before validating it, nor afterwards.</li>
-<li>The inventory move keeps an <strong>Inventory Line</strong> link (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.move.inventory_line_id</code>), which is how
-  the posted value is read back per line.</li>
-<li>All the new fields are restricted to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.group_stock_manager</code>, like the standard valuation
-  fields on quants, so warehouse operators keep counting without seeing values.</li>
-<li>Lines created before this version keep an empty <em>Unit Value</em>, so their values stay at zero: the
-  snapshot is taken when the line is generated and is not reconstructed retroactively.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
