@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_widget_log.LogViewField">
+        <div class="o_field_log_view" t-if="this.allEntries.length">
+            <div class="o_log_toolbar d-flex align-items-center flex-wrap gap-2 mb-3">
+                <button
+                    t-foreach="this.counters"
+                    t-as="c"
+                    t-key="c.level"
+                    type="button"
+                    t-attf-class="o_log_counter o_log_counter_{{ c.level }} {{ c.active ? 'o_active' : '' }}"
+                    t-att-aria-pressed="c.active ? 'true' : 'false'"
+                    t-att-title="c.label"
+                    t-on-click="() => this.toggleLevel(c.level)"
+                >
+                    <span class="o_log_counter_icon">
+                        <i t-if="this.isFaSet" t-att-class="'oi oi-filled ' + this.levelIconClass(c.level)" t-att-data-icon="c.icon" />
+                        <t t-else="" t-out="c.icon" />
+                    </span>
+                    <span class="o_log_counter_count" t-out="c.count" />
+                </button>
+                <button type="button" class="o_log_copy ms-auto" t-on-click="this.copy">
+                    <i class="oi oi-filled me-1" data-icon="content_copy" />Copy
+                </button>
+            </div>
+            <t t-foreach="this.groups" t-as="group" t-key="group.name">
+                <div t-if="group.name" class="o_log_group" t-out="group.name" />
+                <div
+                    t-foreach="group.entries"
+                    t-as="entry"
+                    t-key="entry.index"
+                    t-attf-class="o_log_entry o_log_{{ entry.level }} {{ this.props.coloredText ? 'o_log_colored' : '' }}"
+                >
+                    <div class="d-flex align-items-baseline">
+                        <span class="o_log_icon" t-att-title="this.levelLabel(entry.level)">
+                            <i t-if="this.isFaSet" t-att-class="'oi oi-filled ' + this.levelIconClass(entry.level)" t-att-data-icon="this.levelIcon(entry.level)" />
+                            <t t-else="" t-out="this.levelIcon(entry.level)" />
+                        </span>
+                        <span class="o_log_title">
+                            <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
+                                <a
+                                    t-if="this.isLink(seg)"
+                                    href="#"
+                                    t-attf-class="{{ this.segmentClass(seg) }} o_log_link"
+                                    t-on-click.prevent="() => this.openRecord(seg)"
+                                    t-out="seg.text"
+                                />
+                                <span t-else="" t-att-class="this.segmentClass(seg)" t-out="seg.text" />
+                            </t>
+                        </span>
+                        <a
+                            t-if="entry.details"
+                            href="#"
+                            class="o_log_toggle" title="Details"
+                            t-on-click.prevent="() => this.toggleOpen(entry)"
+                        >
+                            <i class="oi oi-filled" t-att-data-icon="this.isOpen(entry) ? 'arrow_drop_down' : 'arrow_right'" />
+                        </a>
+                    </div>
+                    <pre t-if="entry.details and this.isOpen(entry)" class="o_log_details" t-out="entry.details" />
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

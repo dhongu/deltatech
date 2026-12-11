@@ -1,0 +1,12 @@
+{
+  "title": "Log Widget",
+  "summary": "Readable, filterable log of results",
+  "module_icon": true,
+  "edition": "community",
+  "features": [
+    "Level icons and colored messages",
+    "Highlighted document numbers with links",
+    "Level filters and collapsible details"
+  ],
+  "max_features": 3
+}
