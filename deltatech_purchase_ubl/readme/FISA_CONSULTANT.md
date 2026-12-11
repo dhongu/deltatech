@@ -136,9 +136,10 @@ Fereastra afișează un tabel cu câte un rând pentru fiecare linie a facturii:
 
 Fereastra trece în secțiunea **Rezultat**, cu un jurnal colorat pe niveluri: albastru = informare, verde = operații
 reușite, portocaliu = avertisment, roșu = eroare. Deasupra mesajelor apar **contoare pe nivel** (de exemplu 1 roșu,
-1 portocaliu, 3 verzi), butonul **Copy** pune tot jurnalul în clipboard (util într-un tichet), iar un jurnal mai
-înalt de aproximativ 400 px derulează în câmp. Un mesaj cu mai multe linii apare cu prima linie ca titlu și cu
-restul liniilor ca detalii sub el; **Copy** le include și pe ele. Mesajele sunt:
+1 portocaliu, 3 verzi, 2 albastre); un clic pe un contor ascunde sau reafișează mesajele acelui nivel. Butonul
+**Copiază** pune tot jurnalul în clipboard (util într-un tichet), iar un jurnal mai înalt de aproximativ 400 px
+derulează în câmp. Un mesaj cu mai multe linii are prima linie ca titlu, iar restul liniilor sunt detalii pliate, care
+se deschid cu clic pe săgeata din dreptul mesajului; **Copiază** le include și pe ele. Mesajele sunt:
 - „Furnizor: …” și „Comandă: … | Referință XML: …”;
 - câte linii de comandă au fost actualizate și câte au fost adăugate;
 - produsele create și prețurile actualizate;
@@ -158,7 +159,9 @@ restul liniilor ca detalii sub el; **Copy** le include și pe ele. Mesajele sunt
   utilizatorul ca furnizor: „Furnizorul comenzii a fost luat din document: …”.
 
 Citiți jurnalul înainte de a închide: orice rând roșu cere o verificare manuală pe comandă, iar contorul roșu și cel
-portocaliu arată dintr-o privire dacă mai e ceva de verificat. Același jurnal se postează ca notă pe comandă.
+portocaliu arată dintr-o privire dacă mai e ceva de verificat. După importul din previzualizare jurnalul rămâne doar în
+fereastră: folosiți **Copiază** dacă trebuie păstrat. Ca notă pe comandă se postează doar la importul fără
+previzualizare (toate liniile asociate, total egal) și la importul automat din SPV.
 
 ![Rezultatul importului, cu butonul de deschidere a comenzii](screenshots/04_rezultat_deschide_comanda.png)
 
@@ -295,7 +298,7 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
       facturi nu creează o factură dublă.
 - [ ] Pe o comandă neconfirmată, factura nu se creează și jurnalul explică motivul.
 - [ ] Verificarea totalului apare în jurnal, pe valoarea fără TVA și pe totalul cu TVA.
-- [ ] Jurnalul **Rezultat** are contoare pe niveluri care corespund mesajelor, iar **Copy** pune textul în clipboard.
+- [ ] Jurnalul **Rezultat** are contoare pe niveluri care corespund mesajelor, iar **Copiază** pune textul în clipboard.
 - [ ] O linie cu altă cotă de TVA decât în factură produce avertismentul de cotă TVA.
 - [ ] O notă de credit XML nu modifică comanda și este semnalată în jurnal.
 - [ ] La importul automat cu linii neasociate apare activitatea „Import SPV necesită verificare”.
