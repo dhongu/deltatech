@@ -91,6 +91,74 @@
     background: var(--tertiary-bg);
     border-radius: var(--border-radius, 0.375rem);
 }
+.o_field_log_view .o_log_toolbar {
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-color);
+}
+/* Counter chips: tinted with the level color when shown, flat and struck through when hidden */
 .o_field_log_view .o_log_counter {
-    min-width: 3rem;
+    --o-log-color: var(--secondary);
+    --o-log-bg: var(--secondary-bg-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0.75rem 0.15rem 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: inherit;
+    background: var(--o-log-bg);
+    border: 1px solid var(--o-log-color);
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+        background-color 0.15s,
+        box-shadow 0.15s;
+}
+.o_field_log_view .o_log_counter_error {
+    --o-log-color: var(--danger);
+    --o-log-bg: var(--danger-bg-subtle);
+}
+.o_field_log_view .o_log_counter_warning {
+    --o-log-color: var(--warning);
+    --o-log-bg: var(--warning-bg-subtle);
+}
+.o_field_log_view .o_log_counter_success {
+    --o-log-color: var(--success);
+    --o-log-bg: var(--success-bg-subtle);
+}
+.o_field_log_view .o_log_counter_info {
+    --o-log-color: var(--info);
+    --o-log-bg: var(--info-bg-subtle);
+}
+.o_field_log_view .o_log_counter:hover {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+.o_field_log_view .o_log_counter:focus-visible {
+    outline: 2px solid var(--o-log-color);
+    outline-offset: 2px;
+}
+.o_field_log_view .o_log_counter:not(.o_active) {
+    color: var(--secondary-color);
+    background: transparent;
+    border-color: var(--border-color);
+}
+.o_field_log_view .o_log_counter:not(.o_active) .o_log_counter_icon {
+    opacity: 0.45;
+    filter: grayscale(1);
+}
+.o_field_log_view .o_log_counter:not(.o_active) .o_log_counter_count {
+    text-decoration: line-through;
+}
+.o_field_log_view .o_log_copy {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    background: none;
+    border: 0;
+    border-radius: var(--border-radius, 0.375rem);
+}
+.o_field_log_view .o_log_copy:hover {
+    color: var(--link-color, inherit);
+    background: var(--tertiary-bg);
 }

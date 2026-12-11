@@ -38,7 +38,7 @@ Nu sunt conturi contabile. Datele sunt stocate într-un câmp `Json` de forma `{
 
 Deschideți documentul care are jurnalul (în demo: fișa unui partener). Jurnalul apare în formular, sub celelalte câmpuri. Mesajele sunt grupate sub titluri (în demo: Antet, Verificări, Rezultat). Fiecare mesaj are pictograma nivelului: 🔵 informație, 🟢 succes, 🟠 avertisment, 🔴 eroare, ⚪ depanare, plus o bară subțire colorată în stânga. Erorile au fundal roșu deschis, iar avertismentele fundal galben, ca să se vadă dintr-o privire; restul mesajelor au text normal. Numerele de document sunt evidențiate cu o etichetă violet; cele legate de o înregistrare au o mică săgeată ↗, iar un click pe ele deschide înregistrarea.
 
-![Jurnalul în partea de jos a formularului unui partener: bara cu contoare pe niveluri (1 eroare, 1 avertisment, 2 succese, 2 informații, 1 depanare) și butonul Copiază; mesajele sunt grupate sub Antet, Verificări și Rezultat, cu numărul P00021 evidențiat și marcat cu săgeata ↗, iar eroarea și avertismentul au fundal colorat](../static/description/01_jurnal_complet.png)
+![Jurnalul în partea de jos a formularului unui partener: bara cu contoare pe niveluri, ca butoane rotunjite colorate după nivel (1 eroare, 1 avertisment, 2 succese, 2 informații, 1 depanare) și butonul Copiază; mesajele sunt grupate sub Antet, Verificări și Rezultat, cu numărul P00021 evidențiat și marcat cu săgeata ↗, iar eroarea și avertismentul au fundal colorat](../static/description/01_jurnal_complet.png)
 
 ### Pasul 2 — Deschiderea detaliilor
 
@@ -48,9 +48,9 @@ Mesajele care au detalii (avertismentul de preț, eroarea de factură) au o mic�
 
 ### Pasul 3 — Filtrarea după nivel
 
-Fiecare contor din bara de sus este un buton. Un click ascunde mesajele nivelului respectiv (butonul rămâne vizibil, dar estompat), un al doilea click le readuce. Astfel, după un import lung, operatorul poate lăsa doar erorile și avertismentele.
+Fiecare contor din bara de sus este un buton. Un click ascunde mesajele nivelului respectiv (butonul rămâne vizibil, dar devine plat, cu pictograma estompată și numărul tăiat), un al doilea click le readuce. Astfel, după un import lung, operatorul poate lăsa doar erorile și avertismentele.
 
-![Jurnalul filtrat: sunt ascunse nivelurile Succes, Informații și Depanare (butoane estompate); rămân avertismentul de preț și eroarea de factură, ambele cu detaliile deschise](../static/description/03_filtru_niveluri.png)
+![Jurnalul filtrat: sunt ascunse nivelurile Succes, Informații și Depanare (butoane plate, cu numărul tăiat); rămân avertismentul de preț și eroarea de factură, ambele cu detaliile deschise](../static/description/03_filtru_niveluri.png)
 
 ### Pasul 4 — Copierea jurnalului
 

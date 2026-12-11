@@ -2,21 +2,24 @@
 <templates xml:space="preserve">
     <t t-name="deltatech_widget_log.LogViewField">
         <div class="o_field_log_view" t-if="allEntries.length">
-            <div class="o_log_toolbar d-flex align-items-center gap-2 mb-3">
+            <div class="o_log_toolbar d-flex align-items-center flex-wrap gap-2 mb-3">
                 <button
                     t-foreach="counters"
                     t-as="c"
                     t-key="c.level"
                     type="button"
-                    t-attf-class="btn btn-sm o_log_counter {{ c.active ? 'btn-secondary' : 'btn-outline-secondary opacity-50' }}"
+                    t-attf-class="o_log_counter o_log_counter_{{ c.level }} {{ c.active ? 'o_active' : '' }}"
+                    t-att-aria-pressed="c.active ? 'true' : 'false'"
                     t-att-title="c.label"
                     t-on-click="() => this.toggleLevel(c.level)"
                 >
-                    <i t-if="isFaSet" t-att-class="c.icon" />
-                    <t t-else="" t-esc="c.icon" />
-                    <t t-esc="c.count" />
+                    <span class="o_log_counter_icon">
+                        <i t-if="isFaSet" t-att-class="c.icon" />
+                        <t t-else="" t-esc="c.icon" />
+                    </span>
+                    <span class="o_log_counter_count" t-esc="c.count" />
                 </button>
-                <button type="button" class="btn btn-sm btn-link ms-auto o_log_copy" t-on-click="copy">
+                <button type="button" class="o_log_copy ms-auto" t-on-click="copy">
                     <i class="fa fa-clipboard me-1" />Copy
                 </button>
             </div>
