@@ -38,12 +38,12 @@ class TestLogBuilder(TransactionCase):
 
     def test_percent_literal(self):
         """CA3: '%%' stays a literal percent sign."""
-        self.assertEqual(LogBuilder().info("100%% of %s", "x").to_text(), "ℹ️ 100% of x")
+        self.assertEqual(LogBuilder().info("100%% of %s", "x").to_text(), "🔵 100% of x")
 
     def test_to_text_and_details(self):
         """CA4: plain text has the emoji and the indented details."""
         log = LogBuilder().error("Bill not created", details="line1\nline2")
-        self.assertEqual(log.to_text(), "❌ Bill not created\n    line1\n    line2")
+        self.assertEqual(log.to_text(), "🔴 Bill not created\n    line1\n    line2")
 
     def test_to_html_escapes(self):
         """CA5: HTML output escapes text and colors by level."""

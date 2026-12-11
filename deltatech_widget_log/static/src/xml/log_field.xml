@@ -28,7 +28,7 @@
                     t-attf-class="o_log_entry o_log_{{ entry.level }} {{ props.coloredText ? 'o_log_colored' : '' }}"
                 >
                     <div class="d-flex align-items-baseline">
-                        <span class="o_log_icon" t-esc="levelIcon(entry.level)" />
+                        <span class="o_log_icon" t-att-title="levelLabel(entry.level)" t-esc="levelIcon(entry.level)" />
                         <span class="o_log_title">
                             <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
                                 <a

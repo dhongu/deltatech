@@ -22,7 +22,7 @@ from odoo.tools import html_escape
 
 LEVELS = ("debug", "info", "success", "warning", "error")
 LEVEL_ALIASES = {"danger": "error", "warn": "warning", "ok": "success"}
-LEVEL_ICONS = {"debug": "🐞", "info": "ℹ️", "success": "✅", "warning": "⚠️", "error": "❌"}
+LEVEL_ICONS = {"debug": "⚪", "info": "🔵", "success": "✅", "warning": "🟠", "error": "🔴"}
 STYLES = ("strong", "muted", "code", "doc") + LEVELS
 
 _PLACEHOLDER = re.compile(r"(%[sd%])")

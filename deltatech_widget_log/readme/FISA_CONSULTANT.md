@@ -35,7 +35,7 @@ Nu sunt conturi contabile. Datele sunt stocate într-un câmp `Json` de forma `{
 
 ### Pasul 1 — Citirea jurnalului în formular
 
-Deschideți documentul care are jurnalul (în demo: fișa unui partener). Jurnalul apare în formular, sub celelalte câmpuri. Mesajele sunt grupate sub titluri (în demo: Antet, Verificări, Rezultat). Fiecare mesaj are pictograma nivelului: ℹ️ informație, ✅ succes, ⚠️ avertisment, ❌ eroare, 🐞 depanare, plus o bară subțire colorată în stânga. Erorile au fundal roșu deschis, iar avertismentele fundal galben, ca să se vadă dintr-o privire; restul mesajelor au text normal. Numerele de document sunt evidențiate cu o etichetă violet; cele legate de o înregistrare au o mică săgeată ↗, iar un click pe ele deschide înregistrarea.
+Deschideți documentul care are jurnalul (în demo: fișa unui partener). Jurnalul apare în formular, sub celelalte câmpuri. Mesajele sunt grupate sub titluri (în demo: Antet, Verificări, Rezultat). Fiecare mesaj are pictograma nivelului: 🔵 informație, ✅ succes, 🟠 avertisment, 🔴 eroare, ⚪ depanare, plus o bară subțire colorată în stânga. Erorile au fundal roșu deschis, iar avertismentele fundal galben, ca să se vadă dintr-o privire; restul mesajelor au text normal. Numerele de document sunt evidențiate cu o etichetă violet; cele legate de o înregistrare au o mică săgeată ↗, iar un click pe ele deschide înregistrarea.
 
 ![Jurnalul în partea de jos a formularului unui partener: bara cu contoare pe niveluri (1 eroare, 1 avertisment, 2 succese, 2 informații, 1 depanare) și butonul Copiază; mesajele sunt grupate sub Antet, Verificări și Rezultat, cu numărul P00021 evidențiat și marcat cu săgeata ↗, iar eroarea și avertismentul au fundal colorat](../static/description/01_jurnal_complet.png)
 

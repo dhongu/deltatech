@@ -9,11 +9,11 @@ import {useService} from "@web/core/utils/hooks";
 
 // Ordinea de afișare a contoarelor: întâi ce cere atenție
 export const LOG_LEVELS = {
-    error: {icon: "❌", label: _t("Errors")},
-    warning: {icon: "⚠️", label: _t("Warnings")},
+    error: {icon: "🔴", label: _t("Errors")},
+    warning: {icon: "🟠", label: _t("Warnings")},
     success: {icon: "✅", label: _t("Success")},
-    info: {icon: "ℹ️", label: _t("Info")},
-    debug: {icon: "🐞", label: _t("Debug")},
+    info: {icon: "🔵", label: _t("Info")},
+    debug: {icon: "⚪", label: _t("Debug")},
 };
 
 const SEGMENT_CLASS = {
@@ -89,6 +89,10 @@ export class LogViewField extends Component {
 
     levelIcon(level) {
         return LOG_LEVELS[level].icon;
+    }
+
+    levelLabel(level) {
+        return LOG_LEVELS[level].label;
     }
 
     segmentClass(seg) {
