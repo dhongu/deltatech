@@ -172,3 +172,25 @@
     color: var(--link-color, inherit);
     background: var(--tertiary-bg);
 }
+
+/* long unbroken strings (file paths in a traceback) wrap instead of being cut at the edge of the box */
+.o_field_log_view .o_log_details {
+    overflow-wrap: anywhere;
+}
+
+/* touch screens: counters, Copy and the Details caret reach the 44px touch target */
+@media (max-width: 575.98px) {
+    .o_field_log_view .o_log_counter {
+        min-height: 2.75rem;
+    }
+    .o_field_log_view .o_log_copy {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+    /* the caret grows its hit area with padding and takes it back with a negative margin, so rows keep their height */
+    .o_field_log_view .o_log_toggle {
+        flex: 0 0 auto;
+        padding: 0.75rem 1.2rem;
+        margin: -0.75rem -0.9rem -0.75rem -0.7rem;
+    }
+}
