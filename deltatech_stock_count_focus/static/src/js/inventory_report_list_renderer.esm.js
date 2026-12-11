@@ -24,7 +24,7 @@ export class InventoryCountListRenderer extends ListRenderer {
         if (request) {
             this.countedFocusRequest = null;
             const isFresh = Date.now() - request.time < FOCUS_REQUEST_TTL;
-            if (isFresh && this.editedRecord && this.editedRecord !== request.record) {
+            if (isFresh && this.editedRecord && !this.editedRecord.isNew && this.editedRecord !== request.record) {
                 targetColumn = this.columns.find((col) => col.name === COUNTED_FIELD) || column;
                 return super.focusCell(targetColumn, true);
             }
