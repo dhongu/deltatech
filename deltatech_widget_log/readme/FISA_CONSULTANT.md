@@ -30,6 +30,7 @@ Nu sunt conturi contabile. Datele sunt stocate într-un câmp `Json` de forma `{
 2. În modelul dorit adăugați un câmp `fields.Json`.
 3. În vedere puneți câmpul cu `widget="log_view"`, de preferat `nolabel="1" readonly="1"`.
 4. Completați câmpul cu `LogBuilder(...).to_json()`.
+5. Pentru același jurnal în chatter sau în mail, postați `log.to_html()` (de exemplu `record.message_post(body=log.to_html())`); `log.to_text()` dă varianta text simplu. Ambele primesc `icon_set` (`circles` sau `symbols`) și `to_html` primește `colored=True`, ca să se potrivească cu widgetul. În chatter, mesajul are aceleași pictograme, text îngroșat pentru numerele de document și culoare doar pe erori și avertismente.
 
 ## 6. Flux de utilizare
 
@@ -54,6 +55,8 @@ Fiecare contor din bara de sus este un buton. Un click ascunde mesajele nivelulu
 ### Pasul 4 — Copierea jurnalului
 
 Butonul **Copiază** pune în clipboard tot jurnalul ca text simplu, cu pictograme, de exemplu pentru a-l lipi într-un tichet. Copierea include toate mesajele, indiferent de filtrele active, și detaliile (indentate); apare notificarea „Jurnalul a fost copiat în clipboard”.
+
+![După click pe Copiază: în colțul din dreapta sus apare notificarea verde „Jurnalul a fost copiat în clipboard”, iar jurnalul rămâne neschimbat sub ea](../static/description/07_copiere_jurnal.png)
 
 ### Pasul 5 — Mesaje colorate integral (opțional)
 
@@ -89,7 +92,9 @@ Nu se aplică: modulul nu generează note contabile.
 - [ ] Numerele de document apar evidențiate; cele legate de o înregistrare o deschid la click.
 - [ ] Contoarele arată numărul corect de mesaje pe nivel și ascund/arată mesajele la click.
 - [ ] Mesajele cu detalii au săgeata de deschidere.
-- [ ] Butonul Copiază pune textul complet în clipboard.
+- [ ] Butonul Copiază pune textul complet în clipboard, cu detaliile indentate cu patru spații sub mesajul lor, și arată notificarea de confirmare.
+- [ ] Cu setul `fa`, textul copiat folosește cercurile (🔴 🟠 🟢 🔵 ⚪), nu pictogramele FontAwesome.
+- [ ] În chatter, jurnalul postat cu `to_html()` arată aceleași pictograme ca widgetul și nu conține HTML nescapat din datele jurnalului.
 - [ ] Erorile și avertismentele au fundal colorat; celelalte mesaje au text normal, cu bară colorată în stânga.
 - [ ] Cu opțiunea `colored_text`, tot textul mesajului primește culoarea nivelului.
 - [ ] Cu opțiunea `icon_set` (`circles`, `symbols`, `fa`), pictogramele din contoare și de pe mesaje se schimbă; o valoare necunoscută lasă setul implicit.
@@ -113,9 +118,10 @@ Fișiere în `static/description/`:
 1. `01_jurnal_complet.png`: jurnalul complet, cu contoare și grupuri.
 2. `02_detalii_pliabile.png`: detaliile mesajelor deschise.
 3. `03_filtru_niveluri.png`: jurnal filtrat pe avertismente și erori.
-4. `04_text_colorat.png`: jurnalul cu opțiunea `colored_text`.
-5. `05_set_simboluri.png`: setul de iconițe `symbols`.
-6. `06_set_fontawesome.png`: setul de iconițe `fa`.
+4. `07_copiere_jurnal.png`: notificarea după butonul Copiază (Pasul 4).
+5. `04_text_colorat.png`: jurnalul cu opțiunea `colored_text`.
+6. `05_set_simboluri.png`: setul de iconițe `symbols`.
+7. `06_set_fontawesome.png`: setul de iconițe `fa`.
 
 Capturile au fost făcute în română pe o bază de test cu un jurnal demo (câmp `Json` adăugat pe partener). Modulul nu are încă un test care să le regenereze automat.
 
