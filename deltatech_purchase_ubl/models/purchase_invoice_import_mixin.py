@@ -6,6 +6,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.deltatech_widget_log.tools import LogBuilder
+
 
 class PurchaseInvoiceImportMixin(models.AbstractModel):
     _name = "purchase.invoice.import.mixin"
@@ -34,10 +36,23 @@ class PurchaseInvoiceImportMixin(models.AbstractModel):
 
     log = fields.Text(readonly=True)
     log_html = fields.Html(readonly=True, sanitize=True)
+    # the same messages for the log_view widget (grouped counters, copy, colors by level)
+    log_json = fields.Json(readonly=True)
     # Set alongside log/log_html when at least one result message is a mismatch or an
     # unmatched line - lets a headless caller (the SPV auto-import)
     # decide whether the run needs a human's attention, without re-parsing the log text.
     has_warning = fields.Boolean(readonly=True)
+
+    def _build_log_json(self, messages):
+        """The result messages as a log for the ``log_view`` widget.
+
+        The first line of a message is the entry, the other lines are its details.
+        """
+        log = LogBuilder()
+        for level, text in self._log_entries(messages):
+            title, _sep, details = text.partition("\n")
+            log.add("error" if level == "danger" else level, "%s", title, details=details.strip() or None)
+        return log.to_json() if log else False
 
     # ------------------------------------------------------------
     # Helpers
@@ -864,6 +879,7 @@ class PurchaseInvoiceImportMixin(models.AbstractModel):
 
         self.log = self._build_log_text(messages)
         self.log_html = self._build_log_html(messages)
+        self.log_json = self._build_log_json(messages)
         # Deliberately narrower than "any warning/danger-classified message": routine steps
         # of an unattended import (bill creation skipped because the order isn't confirmed
         # yet, no receipt to validate) are also logged as "warning", and would otherwise fire
@@ -913,6 +929,7 @@ class PurchaseInvoiceImportMixin(models.AbstractModel):
         ]
         self.log = self._build_log_text(messages)
         self.log_html = self._build_log_html(messages)
+        self.log_json = self._build_log_json(messages)
         self.has_warning = True
         self.state = "done"
         return self._done_action()
