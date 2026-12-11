@@ -94,7 +94,14 @@
 
                 <!-- Done: result -->
                 <separator string="Result" invisible="state != 'done'" />
-                <field name="log_json" widget="log_view" nolabel="1" readonly="1" invisible="state != 'done' or not log_json" />
+                <field
+                    name="log_json"
+                    widget="log_view"
+                    nolabel="1"
+                    readonly="1"
+                    invisible="state != 'done' or not log_json"
+                    options="{'max_height': '400px'}"
+                />
                 <field name="log_html" nolabel="1" readonly="1" invisible="state != 'done' or log_json" />
                 <group invisible="not bill_id">
                     <field name="bill_id" readonly="1" />

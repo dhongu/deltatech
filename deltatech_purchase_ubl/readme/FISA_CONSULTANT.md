@@ -136,8 +136,9 @@ Fereastra afișează un tabel cu câte un rând pentru fiecare linie a facturii:
 
 Fereastra trece în secțiunea **Rezultat**, cu un jurnal colorat pe niveluri: albastru = informare, verde = operații
 reușite, portocaliu = avertisment, roșu = eroare. Deasupra mesajelor apar **contoare pe nivel** (de exemplu 1 roșu,
-1 portocaliu, 3 verzi), butonul **Copy** pune tot jurnalul în clipboard (util într-un tichet), iar un jurnal lung
-derulează în câmp. Mesajele sunt:
+1 portocaliu, 3 verzi), butonul **Copy** pune tot jurnalul în clipboard (util într-un tichet), iar un jurnal mai
+înalt de aproximativ 400 px derulează în câmp. Un mesaj cu mai multe linii apare cu prima linie ca titlu și cu
+restul liniilor ca detalii sub el; **Copy** le include și pe ele. Mesajele sunt:
 - „Furnizor: …” și „Comandă: … | Referință XML: …”;
 - câte linii de comandă au fost actualizate și câte au fost adăugate;
 - produsele create și prețurile actualizate;

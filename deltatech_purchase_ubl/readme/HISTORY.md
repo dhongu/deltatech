@@ -1,6 +1,6 @@
 ## 19.0.1.5.5 (2026-12-11)
 
-- The *Result* of the invoice import is shown with the `log_view` widget of `deltatech_widget_log`: the messages keep their level (information, success, warning, error), with counters per level, the *Copy* button and a scroll when they are many. The HTML field `log_html` is kept for the note posted on the order, and the new field `log_json` feeds the widget; a wizard without it still shows the HTML.
+- The *Result* of the invoice import is shown with the `log_view` widget of `deltatech_widget_log`: the messages keep their level (information, success, warning, error), with counters per level, the *Copy* button and a scroll (400 px) when they are many. The HTML field `log_html` is kept for the note posted on the order, and the new field `log_json` feeds the widget; a wizard without it still shows the HTML.
 
 ## 19.0.1.5.4 (2026-12-08)
 
