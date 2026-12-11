@@ -1,3 +1,7 @@
+## 19.0.1.1.1 (2026-12-11)
+
+- The module is declared `Mature`: `deltatech_purchase_ubl`, which is `Mature`, depends on it for the result of the invoice import, and a `Mature` module cannot depend on a `Beta` one.
+
 ## 19.0.1.1.0 (2026-12-11)
 
 - New `max_height` option: a long log scrolls inside the field (e.g. `options="{'max_height': '400px'}"`), with the level counters and the Copy button staying visible above the messages. Without it the log is as tall as its content.
