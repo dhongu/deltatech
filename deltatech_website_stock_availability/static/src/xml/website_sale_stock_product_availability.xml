@@ -64,7 +64,7 @@
             <t t-else="">
                 <span t-if="sale_delay gt 7">
                     Delivery in
-                        <t t-esc="Math.round(days/7)" />
+                        <t t-esc="Math.round(sale_delay/7)" />
                     weeks
                 </span>
                 <span t-else="">
@@ -154,7 +154,7 @@
             <t t-else="">
                 <span t-if="sale_delay gt 7">
                     Delivery in
-                        <t t-esc="Math.round(days/7)" />
+                        <t t-esc="Math.round(sale_delay/7)" />
                     weeks
                 </span>
                 <span t-else="">
