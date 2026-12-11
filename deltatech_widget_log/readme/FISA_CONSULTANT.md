@@ -38,11 +38,11 @@ Nu sunt conturi contabile. Datele sunt stocate într-un câmp `Json` de forma `{
 
 Deschideți documentul care are jurnalul (în demo: fișa unui partener). Jurnalul apare în formular, sub celelalte câmpuri. Mesajele sunt grupate sub titluri (în demo: Antet, Verificări, Rezultat). Fiecare mesaj are pictograma nivelului: 🔵 informație, 🟢 succes, 🟠 avertisment, 🔴 eroare, ⚪ depanare, plus o bară subțire colorată în stânga. Erorile au fundal roșu deschis, iar avertismentele fundal galben, ca să se vadă dintr-o privire; restul mesajelor au text normal. Numerele de document sunt evidențiate cu o etichetă violet; cele legate de o înregistrare au o mică săgeată ↗, iar un click pe ele deschide înregistrarea.
 
-![Jurnalul în partea de jos a formularului unui partener: bara cu contoare pe niveluri, ca butoane rotunjite colorate după nivel (1 eroare, 1 avertisment, 2 succese, 2 informații, 1 depanare) și butonul Copiază; mesajele sunt grupate sub Antet, Verificări și Rezultat, cu numărul P00021 evidențiat și marcat cu săgeata ↗, iar eroarea și avertismentul au fundal colorat](../static/description/01_jurnal_complet.png)
+![Jurnalul în partea de jos a formularului unui partener: bara cu contoare pe niveluri, ca butoane rotunjite colorate după nivel (1 eroare, 1 avertisment, 2 succese, 2 informații, 1 depanare) și butonul de copiere (pictograma clipboard); mesajele sunt grupate sub Antet, Verificări și Rezultat, cu numărul P00021 evidențiat și marcat cu săgeata ↗, iar eroarea și avertismentul au fundal colorat](../static/description/01_jurnal_complet.png)
 
 ### Pasul 2 — Deschiderea detaliilor
 
-Mesajele care au detalii (avertismentul de preț, eroarea de factură) au o mică săgeată imediat după textul mesajului. Un click o deschide și arată detaliile, de exemplu valorile comparate sau mesajul tehnic de eroare; încă un click le închide.
+Mesajele care au detalii (avertismentul de preț, eroarea de factură) au o mică săgeată imediat după textul mesajului. Un click o deschide și arată detaliile, de exemplu valorile comparate sau mesajul tehnic de eroare; încă un click le închide. Șirurile lungi fără spații, de exemplu căile de fișiere dintr-un traceback, se rup pe mai multe rânduri în loc să fie tăiate la marginea casetei. Pe telefon (ecran sub 576 px) săgeata are o zonă de atingere de 44 px, fără ca rândurile să devină mai înalte.
 
 ![Aceleași mesaje cu detaliile deschise: sub avertismentul de preț apar liniile Comandă 10,00 și XML 12,50, iar sub eroarea de factură apar două linii de traceback](../static/description/02_detalii_pliabile.png)
 
@@ -54,9 +54,9 @@ Fiecare contor din bara de sus este un buton. Un click ascunde mesajele nivelulu
 
 ### Pasul 4 — Copierea jurnalului
 
-Butonul **Copiază** pune în clipboard tot jurnalul ca text simplu, cu pictograme, de exemplu pentru a-l lipi într-un tichet. Copierea include toate mesajele, indiferent de filtrele active, și detaliile (indentate); apare notificarea „Jurnalul a fost copiat în clipboard”.
+Butonul de copiere, pictograma de clipboard din dreapta barei cu contoare (textul „Copy” apare ca tooltip la trecerea mouse-ului și este numele accesibil al butonului), pune în clipboard tot jurnalul ca text simplu, cu pictograme, de exemplu pentru a-l lipi într-un tichet. Copierea include toate mesajele, indiferent de filtrele active, și detaliile (indentate); apare notificarea „Jurnalul a fost copiat în clipboard”.
 
-![După click pe Copiază: în colțul din dreapta sus apare notificarea verde „Jurnalul a fost copiat în clipboard”, iar jurnalul rămâne neschimbat sub ea](../static/description/07_copiere_jurnal.png)
+![După click pe butonul de copiere: în colțul din dreapta sus apare notificarea verde „Jurnalul a fost copiat în clipboard”, iar jurnalul rămâne neschimbat sub ea](../static/description/07_copiere_jurnal.png)
 
 ### Pasul 5 — Mesaje colorate integral (opțional)
 
@@ -66,7 +66,7 @@ Butonul **Copiază** pune în clipboard tot jurnalul ca text simplu, cu pictogra
 
 ### Pasul 6 — Setul de iconițe (opțional)
 
-Pictogramele de nivel se pot schimba cu opțiunea `options="{'icon_set': '...'}"`. Setul `circles` (implicit) folosește cercuri colorate, `symbols` folosește simboluri cu forme diferite (❌ ⚠️ ✅ ℹ️ 🐞), utile pentru cine distinge greu culorile, iar `fa` desenează pictograme FontAwesome care urmează tema. Textul copiat cu butonul Copiază folosește același set; la `fa` folosește cercurile.
+Pictogramele de nivel se pot schimba cu opțiunea `options="{'icon_set': '...'}"`. Setul `circles` (implicit) folosește cercuri colorate, `symbols` folosește simboluri cu forme diferite (❌ ⚠️ ✅ ℹ️ 🐞), utile pentru cine distinge greu culorile, iar `fa` desenează pictograme FontAwesome care urmează tema. Textul copiat cu butonul de copiere folosește același set; la `fa` folosește cercurile.
 
 ![Jurnalul cu setul de simboluri: eroarea are ❌, avertismentul ⚠️, succesele ✅, informațiile ℹ️ și depanarea 🐞, atât în contoare, cât și pe fiecare mesaj](../static/description/05_set_simboluri.png)
 
@@ -74,9 +74,9 @@ Pictogramele de nivel se pot schimba cu opțiunea `options="{'icon_set': '...'}"
 
 ### Pasul 7 — Jurnale lungi: înălțime maximă (opțional)
 
-Un jurnal cu multe mesaje face formularul foarte înalt. Cu opțiunea `options="{'max_height': '400px'}"` mesajele derulează în interiorul câmpului, iar bara cu contoare și butonul Copiază rămân vizibile deasupra lor. Valoarea este o lungime CSS (`px`, `rem`, `em`, `vh` sau `%`); o valoare nevalidă este ignorată. La schimbarea unui filtru, lista revine la început. Fără opțiune, jurnalul are înălțimea conținutului.
+Un jurnal cu multe mesaje face formularul foarte înalt. Cu opțiunea `options="{'max_height': '400px'}"` mesajele derulează în interiorul câmpului, iar bara cu contoare și butonul de copiere rămân vizibile deasupra lor. Valoarea este o lungime CSS (`px`, `rem`, `em`, `vh` sau `%`); o valoare nevalidă este ignorată. La schimbarea unui filtru, lista revine la început. Fără opțiune, jurnalul are înălțimea conținutului.
 
-![Un jurnal cu 40 de mesaje și înălțime maximă 300px: bara cu contoare (3 erori, 5 avertismente, 25 succese, 7 informații) și butonul Copiază rămân fixe sus, iar mesajele de dedesubt sunt într-o zonă derulabilă, aici derulată până la linia 4](../static/description/08_inaltime_maxima.png)
+![Un jurnal cu 40 de mesaje și înălțime maximă 300px: bara cu contoare (3 erori, 5 avertismente, 25 succese, 7 informații) și butonul de copiere rămân fixe sus, iar mesajele de dedesubt sunt într-o zonă derulabilă, aici derulată până la linia 4](../static/description/08_inaltime_maxima.png)
 
 ### Note de monografie și raportare
 
@@ -98,7 +98,9 @@ Nu se aplică: modulul nu generează note contabile.
 - [ ] Numerele de document apar evidențiate; cele legate de o înregistrare o deschid la click.
 - [ ] Contoarele arată numărul corect de mesaje pe nivel și ascund/arată mesajele la click.
 - [ ] Mesajele cu detalii au săgeata de deschidere.
-- [ ] Butonul Copiază pune textul complet în clipboard, cu detaliile indentate cu patru spații sub mesajul lor, și arată notificarea de confirmare.
+- [ ] Butonul de copiere (doar pictograma de clipboard, cu tooltip „Copy”) pune textul complet în clipboard, cu detaliile indentate cu patru spații sub mesajul lor, și arată notificarea de confirmare.
+- [ ] Pe telefon (sub 576 px) contoarele, butonul de copiere și săgeata de detalii au zona de atingere de cel puțin 44 px, iar bara cu contoare încape pe un singur rând.
+- [ ] Un traceback cu o cale lungă de fișier se rupe pe rânduri, fără derulare orizontală.
 - [ ] Cu setul `fa`, textul copiat folosește cercurile (🔴 🟠 🟢 🔵 ⚪), nu pictogramele FontAwesome.
 - [ ] În chatter, jurnalul postat cu `to_html()` arată aceleași pictograme ca widgetul și nu conține HTML nescapat din datele jurnalului.
 - [ ] Erorile și avertismentele au fundal colorat; celelalte mesaje au text normal, cu bară colorată în stânga.
@@ -125,7 +127,7 @@ Fișiere în `static/description/`:
 1. `01_jurnal_complet.png`: jurnalul complet, cu contoare și grupuri.
 2. `02_detalii_pliabile.png`: detaliile mesajelor deschise.
 3. `03_filtru_niveluri.png`: jurnal filtrat pe avertismente și erori.
-4. `07_copiere_jurnal.png`: notificarea după butonul Copiază (Pasul 4).
+4. `07_copiere_jurnal.png`: notificarea după butonul de copiere (Pasul 4).
 5. `04_text_colorat.png`: jurnalul cu opțiunea `colored_text`.
 6. `05_set_simboluri.png`: setul de iconițe `symbols`.
 7. `06_set_fontawesome.png`: setul de iconițe `fa`.
