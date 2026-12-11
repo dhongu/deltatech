@@ -58,6 +58,13 @@ care nu sunt pe stoc.
 Changelog
 =========
 
+19.0.1.0.16 (2026-12-11)
+------------------------
+
+- The product page no longer shows "Delivery in NaN weeks" for a product
+  in stock with a Delivery Time over 7 days: it shows the delivery time
+  in weeks ("Delivery in 2 weeks" for 14 days).
+
 19.0.1.0.15 (2026-10-23)
 ------------------------
 

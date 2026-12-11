@@ -89,7 +89,8 @@ coș apar:
   - 1 zi → **Livrare mâine**;
   - 2–7 zile → **Livrare în** 2 - 3 **zile** (de la termenul produsului la termen + zilele de
     siguranță);
-  - peste 7 zile → apare „Livrare în NaN săptămâni” (bug, vezi secțiunea 9).
+  - peste 7 zile → **Livrare în** 2 **săptămâni** (termenul produsului împărțit la 7, rotunjit:
+    14 zile → 2 săptămâni, 10 zile → 1 săptămână).
 
 Stocul luat în calcul este cel liber (disponibil, nerezervat) al website-ului, nu cel faptic.
 
@@ -197,6 +198,8 @@ Ce rămâne manual: întreținerea termenelor pe produse, a stocului și a ofert
 
 - [ ] Produs cu stoc liber: **În stoc** și termenul după **Customer Lead Time** (0 → imediat,
   1 → mâine, 2–7 → interval în zile).
+- [ ] Produs cu stoc liber și **Customer Lead Time** peste 7 zile: termenul apare în săptămâni
+  (14 zile → **Livrare în 2 săptămâni**), fără „NaN”.
 - [ ] Capătul intervalului = **Customer Lead Time** + **Customer Safety Lead Time**.
 - [ ] Produs fără stoc, cu stoc la furnizor: **În stoc la furnizor** și termenul include **Lead
   Time** al ofertei aplicabile.
@@ -214,7 +217,7 @@ Ce rămâne manual: întreținerea termenelor pe produse, a stocului și a ofert
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |-----------------|-----------------|-----------|
-| „Livrare în NaN săptămâni” la un produs pe stoc | bug pe 19.0 pentru **Customer Lead Time** peste 7 zile ([#3834](https://github.com/dhongu/deltatech/issues/3834)); corectat pe 20.0 | până la corectare, țineți termenul produselor pe stoc la cel mult 7 zile |
+| „Livrare în NaN săptămâni” la un produs pe stoc cu **Customer Lead Time** peste 7 zile | versiune veche a modulului ([#3834](https://github.com/dhongu/deltatech/issues/3834)) | actualizați modulul (corectat în 19.0.1.0.16) |
 | Pe pagina produsului nu apare niciun mesaj de stoc | produsul nu este stocabil, sau vizualizările **Product Available** / **Delivery Lead Time** sunt oprite | marcați produsul ca stocabil; verificați vizualizările |
 | **Timp de livrare necunoscut** la un produs care se găsește la furnizor | oferta furnizorului nu e aplicabilă (altă companie, altă variantă, expirată, furnizor arhivat) sau nu are **Quantity Available** / **Lead Time** | corectați oferta furnizorului |
 | Câmpul **Customer Safety Lead Time** nu apare pe produs | grupul **Operations** din tab-ul **Inventar** e ascuns când produsul nu are rute disponibile | activați rutele (de ex. din setările Inventarului) sau completați câmpul prin import |
