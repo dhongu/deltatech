@@ -144,22 +144,26 @@ class LogBuilder:
                 lines.extend(f"    {line}" for line in e["details"].splitlines() if line.strip())
         return "\n".join(lines)
 
-    def to_html(self):
-        """Static HTML (chatter, mail): emoji, bootstrap text colors, escaped text."""
+    def to_html(self, colored=False):
+        """Static HTML (chatter, mail): emoji, escaped text, bold and colored segments.
+
+        Like the widget, only errors and warnings are colored; colored=True colors
+        every message with the color of its level (the colored_text widget option)."""
         bs = {"error": "danger", "debug": "muted"}
         parts = ["<div>"]
         for e in self.entries:
-            cls = f"text-{bs.get(e['level'], e['level'])}"
+            if colored or e["level"] in ("error", "warning"):
+                cls = f"text-{bs.get(e['level'], e['level'])}"
+            else:
+                cls = ""
             spans = []
             for seg in e["title"]:
                 text = html_escape(seg["text"])
                 style = seg.get("style")
-                if style == "strong":
+                if style in ("strong", "doc"):
                     text = f"<strong>{text}</strong>"
                 elif style == "code":
                     text = f"<code>{text}</code>"
-                elif style == "doc":
-                    text = f"<strong>{text}</strong>"
                 elif style in LEVELS:
                     text = f'<span class="text-{bs.get(style, style)}">{text}</span>'
                 elif style == "muted":

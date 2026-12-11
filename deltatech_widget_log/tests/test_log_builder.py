@@ -53,6 +53,16 @@ class TestLogBuilder(TransactionCase):
         self.assertNotIn("<b>", html)
         self.assertIn("P&lt;1&gt;", html)
 
+    def test_to_html_colors_only_problems_unless_asked(self):
+        """CA9: info and success are not colored by default; colored=True colors every level."""
+        log = LogBuilder().info("a").success("b").error("c")
+        html = str(log.to_html())
+        self.assertEqual(html.count("text-"), 1)
+        self.assertIn("text-danger", html)
+        colored = str(log.to_html(colored=True))
+        self.assertIn("text-info", colored)
+        self.assertIn("text-success", colored)
+
     def test_has_problems(self):
         """CA6: has_problems is true only with warnings or errors."""
         self.assertFalse(LogBuilder().info("a").success("b").has_problems)

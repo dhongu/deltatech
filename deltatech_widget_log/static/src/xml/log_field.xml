@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-name="deltatech_widget_log.LogViewField">
         <div class="o_field_log_view" t-if="allEntries.length">
-            <div class="o_log_toolbar d-flex align-items-center gap-2 mb-2">
+            <div class="o_log_toolbar d-flex align-items-center gap-2 mb-3">
                 <button
                     t-foreach="counters"
                     t-as="c"
@@ -20,21 +20,21 @@
                 </button>
             </div>
             <t t-foreach="groups" t-as="group" t-key="group.name">
-                <div t-if="group.name" class="o_log_group fw-bold text-muted border-bottom mt-2 mb-1" t-esc="group.name" />
+                <div t-if="group.name" class="o_log_group" t-esc="group.name" />
                 <div
                     t-foreach="group.entries"
                     t-as="entry"
                     t-key="entry.index"
-                    t-attf-class="o_log_entry o_log_{{ entry.level }} mb-1"
+                    t-attf-class="o_log_entry o_log_{{ entry.level }} {{ props.coloredText ? 'o_log_colored' : '' }}"
                 >
-                    <div t-attf-class="d-flex align-items-baseline {{ levelClass(entry.level) }}">
-                        <span class="o_log_icon me-2" t-esc="levelIcon(entry.level)" />
-                        <span class="o_log_title fw-bold">
+                    <div class="d-flex align-items-baseline">
+                        <span class="o_log_icon" t-esc="levelIcon(entry.level)" />
+                        <span class="o_log_title">
                             <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
                                 <a
                                     t-if="isLink(seg)"
                                     href="#"
-                                    t-att-class="segmentClass(seg)"
+                                    t-attf-class="{{ segmentClass(seg) }} o_log_link"
                                     t-on-click.prevent="() => this.openRecord(seg)"
                                     t-esc="seg.text"
                                 />
@@ -44,13 +44,13 @@
                         <a
                             t-if="entry.details"
                             href="#"
-                            class="ms-2 small o_log_toggle"
+                            class="o_log_toggle" title="Details"
                             t-on-click.prevent="() => this.toggleOpen(entry)"
                         >
                             <i t-attf-class="fa {{ isOpen(entry) ? 'fa-caret-down' : 'fa-caret-right' }}" />
                         </a>
                     </div>
-                    <pre t-if="entry.details and isOpen(entry)" class="o_log_details ms-4 mb-1 text-muted small" t-esc="entry.details" />
+                    <pre t-if="entry.details and isOpen(entry)" class="o_log_details" t-esc="entry.details" />
                 </div>
             </t>
         </div>

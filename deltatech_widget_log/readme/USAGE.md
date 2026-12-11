@@ -17,5 +17,13 @@ record.log = log.to_json()
 record.message_post(body=log.to_html())
 ```
 
-Levels: `debug`, `info`, `success`, `warning`, `error`. Segment styles: `bold`, `muted`, `code`,
+Levels: `debug`, `info`, `success`, `warning`, `error`. Segment helpers: `bold`, `muted`, `code`,
 `doc` and `color(text, level)`.
+
+To color the whole message with the color of its level, use the `colored_text` option:
+
+```xml
+<field name="log" widget="log_view" options="{'colored_text': True}" nolabel="1" readonly="1"/>
+```
+
+`log.to_html(colored=True)` does the same for the chatter.

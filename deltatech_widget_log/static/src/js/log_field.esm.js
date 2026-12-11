@@ -9,11 +9,11 @@ import {useService} from "@web/core/utils/hooks";
 
 // Ordinea de afișare a contoarelor: întâi ce cere atenție
 export const LOG_LEVELS = {
-    error: {icon: "❌", label: _t("Errors"), text: "text-danger"},
-    warning: {icon: "⚠️", label: _t("Warnings"), text: "text-warning"},
-    success: {icon: "✅", label: _t("Success"), text: "text-success"},
-    info: {icon: "ℹ️", label: _t("Info"), text: "text-info"},
-    debug: {icon: "🐞", label: _t("Debug"), text: "text-muted"},
+    error: {icon: "❌", label: _t("Errors")},
+    warning: {icon: "⚠️", label: _t("Warnings")},
+    success: {icon: "✅", label: _t("Success")},
+    info: {icon: "ℹ️", label: _t("Info")},
+    debug: {icon: "🐞", label: _t("Debug")},
 };
 
 const SEGMENT_CLASS = {
@@ -42,7 +42,7 @@ export function entryText(entry) {
 
 export class LogViewField extends Component {
     static template = "deltatech_widget_log.LogViewField";
-    static props = {...standardFieldProps};
+    static props = {...standardFieldProps, coloredText: {type: Boolean, optional: true}};
 
     setup() {
         this.action = useService("action");
@@ -89,10 +89,6 @@ export class LogViewField extends Component {
 
     levelIcon(level) {
         return LOG_LEVELS[level].icon;
-    }
-
-    levelClass(level) {
-        return LOG_LEVELS[level].text;
     }
 
     segmentClass(seg) {
@@ -157,6 +153,15 @@ export const logViewField = {
     component: LogViewField,
     displayName: _t("Log"),
     supportedTypes: ["json"],
+    supportedOptions: [
+        {
+            label: _t("Colored text"),
+            name: "colored_text",
+            type: "boolean",
+            help: _t("Color the whole message with the color of its level"),
+        },
+    ],
+    extractProps: ({options}) => ({coloredText: Boolean(options.colored_text)}),
 };
 
 registry.category("fields").add("log_view", logViewField);
