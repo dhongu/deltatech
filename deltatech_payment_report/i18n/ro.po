@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2021-04-16 07:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -60,7 +61,7 @@ msgstr "Renunță"
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_bank_statement_import_journal_creation__cod_ecr
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_journal__cod_ecr
 msgid "Cod ECR"
-msgstr ""
+msgstr "Cod ECR"
 
 #. module: deltatech_sale_store
 #: model:ir.model,name:deltatech_sale_store.model_res_company
@@ -80,19 +81,19 @@ msgstr "Setări de configurare"
 #. module: deltatech_sale_store
 #: model:ir.actions.act_window,name:deltatech_sale_store.action_sale_store
 msgid "Confirm sale"
-msgstr "Confirmă vanzarea"
+msgstr "Confirmă vânzarea"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__create_uid
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__create_date
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store__currency_id
@@ -108,17 +109,17 @@ msgstr "Nume afișat"
 #. module: deltatech_sale_store
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_store.view_export_datecs_form
 msgid "Export"
-msgstr ""
+msgstr "Exportă"
 
 #. module: deltatech_sale_store
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_store.view_export_datecs_form
 msgid "Export BF"
-msgstr ""
+msgstr "Exportă bonul fiscal"
 
 #. module: deltatech_sale_store
 #: model:ir.model,name:deltatech_sale_store.model_account_invoice_export_bf
 msgid "Export File to ECR"
-msgstr ""
+msgstr "Exportă fișierul către casa de marcat electronică (ECR)"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__data_file
@@ -128,7 +129,7 @@ msgstr "Fișier"
 #. module: deltatech_sale_store
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_store.view_export_datecs_form
 msgid "File BF:"
-msgstr ""
+msgstr "Fișier BF:"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__name
@@ -144,7 +145,7 @@ msgstr "Fișierul %s de bon fiscal a fost generat"
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_res_company__journal_invoice_with_receipt_id
 msgid "Fiscal Invoice Receipt"
-msgstr ""
+msgstr "Bon fiscal pentru factură"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_res_company__journal_fiscal_receipt_id
@@ -162,18 +163,18 @@ msgstr "Jurnal bon fiscal"
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__id
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__invoice_id
 msgid "Invoice"
-msgstr "Factura"
+msgstr "Factură"
 
 #. module: deltatech_sale_store
 #: code:addons/deltatech_sale_store/wizard/account_invoice_export_bf.py:0
 #, python-format
 msgid "Invoice %s is not paid"
-msgstr "Factura %s nu este plătită"
+msgstr "Factură %s nu este plătită"
 
 #. module: deltatech_sale_store
 #: model:ir.model,name:deltatech_sale_store.model_account_journal
@@ -205,19 +206,19 @@ msgstr "Jurnal facturi cu bon fiscal"
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf____last_update
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Ultima modificare la"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__write_uid
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare efectuată de"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__write_date
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_sale_store__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Data ultimei actualizări"
 
 #. module: deltatech_sale_store
 #: code:addons/deltatech_sale_store/wizard/sale_store.py:0
@@ -229,7 +230,7 @@ msgstr "Nu sunt toate produsele disponibile"
 #: code:addons/deltatech_sale_store/wizard/account_invoice_export_bf.py:0
 #, python-format
 msgid "Nu se poate emite bon cu valoare negativa!!!"
-msgstr ""
+msgstr "Nu se poate emite un bon cu valoare negativă!"
 
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_move__only_fiscal_receipt
@@ -256,13 +257,13 @@ msgstr "Jurnal încasare"
 #: code:addons/deltatech_sale_store/models/sale.py:0
 #, python-format
 msgid "Please define Journal Invoice Fiscal Receipt"
-msgstr ""
+msgstr "Definiți jurnalul facturii pentru bonul fiscal."
 
 #. module: deltatech_sale_store
 #: code:addons/deltatech_sale_store/models/sale.py:0
 #, python-format
 msgid "Please define Journal for Fiscal Receipt"
-msgstr ""
+msgstr "Definiți jurnalul pentru bonuri fiscale."
 
 #. module: deltatech_sale_store
 #: code:addons/deltatech_sale_store/wizard/account_invoice_export_bf.py:0
@@ -295,12 +296,12 @@ msgstr "Tipărire bon"
 #: code:addons/deltatech_sale_store/wizard/account_invoice_export_bf.py:0
 #, python-format
 msgid "Ref:"
-msgstr ""
+msgstr "Ref.:"
 
 #. module: deltatech_sale_store
 #: model:ir.actions.act_window,name:deltatech_sale_store.action_sale_fiscal_receipt
 msgid "Sale Fiscal Receipt"
-msgstr ""
+msgstr "Vânzare cu bon fiscal"
 
 #. module: deltatech_sale_store
 #: model:ir.actions.act_window,name:deltatech_sale_store.action_sale_generic_fiscal_receipt
@@ -343,7 +344,7 @@ msgstr "Vânzare fără factură"
 #. module: deltatech_sale_store
 #: model:ir.model,name:deltatech_sale_store.model_sale_advance_payment_inv
 msgid "Sales Advance Payment Invoice"
-msgstr "Factura Vânzare cu Plată în Avans"
+msgstr "Factură Vânzare cu Plată în Avans"
 
 #. module: deltatech_sale_store
 #: model:ir.model,name:deltatech_sale_store.model_sale_order
@@ -353,14 +354,14 @@ msgstr "Comandă de vânzare"
 #. module: deltatech_sale_store
 #: model:ir.model.fields,field_description:deltatech_sale_store.field_account_invoice_export_bf__text_data
 msgid "Text"
-msgstr ""
+msgstr "Text"
 
 #. module: deltatech_sale_store
 #: model:ir.model,name:deltatech_sale_store.model_stock_picking
 msgid "Transfer"
-msgstr ""
+msgstr "Transfer"
 
 #. module: deltatech_sale_store
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_store.view_export_datecs_form
 msgid "_Close"
-msgstr ""
+msgstr "_Închide"

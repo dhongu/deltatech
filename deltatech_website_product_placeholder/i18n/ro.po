@@ -82,4 +82,4 @@ msgstr "Imagine Câmp Qweb"
 #. module: deltatech_website_product_placeholder
 #: model:ir.model,name:deltatech_website_product_placeholder.model_website
 msgid "Website"
-msgstr "Pagină web"
+msgstr "Site web"

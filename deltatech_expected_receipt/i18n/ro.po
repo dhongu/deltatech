@@ -46,13 +46,13 @@ msgid ""
 "creates the payment. A row without payment is not allowed."
 msgstr ""
 "O încasare cu cardul se înregistrează cu butonul „Încasare cu cardul”, care "
-"creează și plata. Un rând fără plată nu este permis."
+"creează și plata. Un rând fără plata nu este permis."
 
 #. module: deltatech_expected_receipt
 #. odoo-python
 #: code:addons/deltatech_expected_receipt/wizard/card_payment.py:0
 msgid "A down payment invoice is issued from a sales order."
-msgstr "Factura de avans se emite dintr-o comandă de vânzare."
+msgstr "Factură de avans se emite dintr-o comandă de vânzare."
 
 #. module: deltatech_expected_receipt
 #. odoo-python
@@ -72,7 +72,7 @@ msgid ""
 "receipt and a down payment invoice is required."
 msgstr ""
 "O încasare primită înainte de facturare este un avans: TVA-ul devine "
-"exigibil la încasare și factura de avans este obligatorie."
+"exigibil la încasare și factură de avans este obligatorie."
 
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields,help:deltatech_expected_receipt.field_deltatech_card_terminal__late_days
@@ -501,7 +501,7 @@ msgstr "Este urmăritor"
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields.selection,name:deltatech_expected_receipt.selection__deltatech_card_payment__invoice_mode__downpayment
 msgid "Issue a down payment invoice"
-msgstr "Emite factură de avans"
+msgstr "Emite o factură de avans"
 
 #. module: deltatech_expected_receipt
 #. odoo-python
@@ -723,7 +723,7 @@ msgstr "Plată"
 #. odoo-python
 #: code:addons/deltatech_expected_receipt/models/expected_receipt.py:0
 msgid "Payment %s is already reconciled; unreconcile it first."
-msgstr "Plata %s este deja reconciliată; desfaceți întâi reconcilierea."
+msgstr "Plată %s este deja reconciliată; desfaceți întâi reconcilierea."
 
 #. module: deltatech_expected_receipt
 #: model_terms:ir.ui.view,arch_db:deltatech_expected_receipt.view_expected_receipt_search
@@ -833,9 +833,9 @@ msgstr "Secvență"
 #. odoo-python
 #: code:addons/deltatech_expected_receipt/wizard/card_payment.py:0
 msgid ""
-"Set the Downpayment Account in Invoicing > Configuration > Settings, Default "
-"Accounts (419 Customers - advances received in Romania) before issuing down "
-"payment invoices."
+"Set the Downpayment Account in Invoicing > Configuration > Settings, Default"
+" Accounts (419 Customers - advances received in Romania) before issuing down"
+" payment invoices."
 msgstr ""
 "Setați Cont plată în avans în Facturare > Configurare > Setări, Conturi "
 "implicite (419 Clienți - creditori, în România) înainte de a emite facturi "
@@ -942,14 +942,14 @@ msgid ""
 "The amount and the state of a receipt change only through the register's "
 "buttons."
 msgstr ""
-"Suma și starea unei încasări se schimbă doar din butoanele registrului."
+"suma și starea unei încasări se schimbă doar din butoanele registrului."
 
 #. module: deltatech_expected_receipt
 #. odoo-python
 #: code:addons/deltatech_expected_receipt/wizard/card_payment.py:0
 msgid ""
 "The amount exceeds the amount due; the difference stays as customer credit."
-msgstr "Suma depășește suma de plată; diferența rămâne credit pe client."
+msgstr "suma depășește suma de plată; diferența rămâne credit pe client."
 
 #. module: deltatech_expected_receipt
 #. odoo-python
@@ -958,7 +958,7 @@ msgid ""
 "The amount exceeds the safety limit of the automatic search. Tick the "
 "receipts manually."
 msgstr ""
-"Suma depășește plafonul de siguranță al căutării automate. Bifați încasările"
+"suma depășește plafonul de siguranță al căutării automate. Bifați încasările"
 " manual."
 
 #. module: deltatech_expected_receipt
@@ -968,7 +968,7 @@ msgid ""
 "waits on the suspense account of this journal (5125 Amounts in course of "
 "settlement) until the bank statement line arrives."
 msgstr ""
-"Contul bancar în care banca virează încasările cu cardul. Plata așteaptă în "
+"Contul bancar în care banca virează încasările cu cardul. plata așteaptă în "
 "contul de așteptare al acestui jurnal (5125 Sume în curs de decontare) până "
 "vine linia de extras."
 
@@ -999,8 +999,8 @@ msgstr "Combinația sau combinațiile găsite care conțin această încasare."
 #. odoo-python
 #: code:addons/deltatech_expected_receipt/wizard/card_payment.py:0
 msgid ""
-"The company has no Downpayment Account (419 in Romania): set it in Invoicing "
-"> Configuration > Settings, Default Accounts."
+"The company has no Downpayment Account (419 in Romania): set it in Invoicing"
+" > Configuration > Settings, Default Accounts."
 msgstr ""
 "Compania nu are Cont plată în avans (419 în România): setați-l în Facturare "
 "> Configurare > Setări, Conturi implicite."
@@ -1012,13 +1012,13 @@ msgid ""
 "The down payment invoice %s stays posted: issue a credit note if the down "
 "payment is not received."
 msgstr ""
-"Factura de avans %s rămâne postată: emiteți o factură de stornare dacă "
+"Factura de avans %s rămâne înregistrată: emiteți o factură de stornare dacă "
 "avansul nu se încasează."
 
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields,help:deltatech_expected_receipt.field_deltatech_card_settlement__statement_line_id
 msgid "The grouped amount transferred by the bank."
-msgstr "Suma globală virată de bancă."
+msgstr "Sumă globală virată de bancă."
 
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields,help:deltatech_expected_receipt.field_deltatech_expected_receipt__statement_line_id
@@ -1053,7 +1053,7 @@ msgid ""
 "The payment is cancelled together with the receipt. A down payment invoice "
 "issued for it stays posted and is reversed with a credit note. Continue?"
 msgstr ""
-"Plata se anulează odată cu încasarea. O factură de avans emisă pentru ea "
+"plata se anulează odată cu încasarea. O factură de avans emisă pentru ea "
 "rămâne postată și se stornează printr-o factură de stornare. Continuați?"
 
 #. module: deltatech_expected_receipt
@@ -1081,7 +1081,7 @@ msgstr ""
 #: code:addons/deltatech_expected_receipt/models/expected_receipt.py:0
 #: code:addons/deltatech_expected_receipt/wizard/card_payment.py:0
 msgid "The received amount must be greater than zero."
-msgstr "Suma încasată trebuie să fie mai mare decât zero."
+msgstr "Sumă încasată trebuie să fie mai mare decât zero."
 
 #. module: deltatech_expected_receipt
 #. odoo-python
@@ -1151,12 +1151,12 @@ msgstr "Atenție"
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields,field_description:deltatech_expected_receipt.field_deltatech_expected_receipt__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaje website"
+msgstr "Mesaje de pe site-ul web"
 
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields,help:deltatech_expected_receipt.field_deltatech_expected_receipt__website_message_ids
 msgid "Website communication history"
-msgstr "Istoric comunicare website"
+msgstr "Istoricul comunicărilor de pe site-ul web"
 
 #. module: deltatech_expected_receipt
 #: model:ir.model.fields,help:deltatech_expected_receipt.field_deltatech_card_terminal__user_id

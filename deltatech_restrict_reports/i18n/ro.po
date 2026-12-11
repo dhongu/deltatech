@@ -18,12 +18,12 @@ msgstr ""
 #. module: deltatech_restrict_reports
 #: model:res.groups,name:deltatech_restrict_reports.group_restrict_reports_own
 msgid "Rapoarte Vânzări/Facturi: doar propriile înregistrări"
-msgstr ""
+msgstr "Rapoarte de vânzări și facturi: doar propriile înregistrări"
 
 #. module: deltatech_restrict_reports
 #: model:res.groups,name:deltatech_restrict_reports.group_restrict_reports_all
 msgid "Rapoarte Vânzări/Facturi: toate înregistrările"
-msgstr ""
+msgstr "Rapoarte de vânzări și facturi: toate înregistrările"
 
 #. module: deltatech_restrict_reports
 #: model:ir.module.category,name:deltatech_restrict_reports.module_category_restrict_reports

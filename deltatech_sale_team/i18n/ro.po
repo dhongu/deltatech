@@ -53,6 +53,8 @@ msgstr "Depozit"
 #. module: deltatech_sale_team
 #: model:res.groups,comment:deltatech_sale_team.group_sale_team_manager
 msgid ""
-"the user will have an access to the documents of the sales team he/she "
-"belongs to."
+"the user will have access to the documents of the sales team he/she belongs "
+"to."
 msgstr ""
+"utilizatorul va avea acces la documentele echipei de vânzări din care face "
+"parte."

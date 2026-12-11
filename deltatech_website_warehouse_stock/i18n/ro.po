@@ -128,12 +128,12 @@ msgstr "Cantitatea exactă sub prag"
 #: model:ir.model.fields,help:deltatech_website_warehouse_stock.field_res_config_settings__warehouse_stock_style
 #: model:ir.model.fields,help:deltatech_website_warehouse_stock.field_website__warehouse_stock_style
 msgid "How the stock per warehouse is shown on the product page."
-msgstr "Cum se afișează stocul pe depozite pe pagina produsului."
+msgstr "Cum se afișează stocul pe depozite pe pagină produsului."
 
 #. module: deltatech_website_warehouse_stock
 #: model_terms:ir.ui.view,arch_db:deltatech_website_warehouse_stock.res_config_settings_view_form
 msgid "How the stock per warehouse looks on the product page of this website"
-msgstr "Cum arată stocul pe depozite pe pagina produsului, pe acest site"
+msgstr "Cum arată stocul pe depozite pe pagină produsului, pe acest site"
 
 #. module: deltatech_website_warehouse_stock
 #: model:ir.model.fields,field_description:deltatech_website_warehouse_stock.field_product_template__id
@@ -340,7 +340,7 @@ msgid ""
 msgstr ""
 "Afișare stoc în depozit: pragul peste care stocul se afișează ca "
 "„Disponibil”. Setarea e specifică modulului de stoc pe depozite și "
-"controlează afișarea disponibilității fiecărui depozit pe pagina produsului."
+"controlează afișarea disponibilității fiecărui depozit pe pagină produsului."
 
 #. module: deltatech_website_warehouse_stock
 #: model:ir.model.fields,field_description:deltatech_website_warehouse_stock.field_res_config_settings__warehouse_stock_position
@@ -364,7 +364,7 @@ msgstr "Selector de depozit"
 #. module: deltatech_website_warehouse_stock
 #: model:ir.model,name:deltatech_website_warehouse_stock.model_website
 msgid "Website"
-msgstr "Website"
+msgstr "Site web"
 
 #. module: deltatech_website_warehouse_stock
 #: model:ir.model.fields,field_description:deltatech_website_warehouse_stock.field_res_config_settings__website_warehouse_stock_threshold
@@ -379,7 +379,7 @@ msgid ""
 "needs the price above the Add to Cart button: with the boxed call to action "
 "the block stays in the product details."
 msgstr ""
-"Unde se afișează stocul pe depozite pe pagina produsului. „După preț” are "
+"Unde se afișează stocul pe depozite pe pagină produsului. „După preț” are "
 "nevoie de prețul deasupra butonului Adaugă în coș: cu butonul de acțiune în "
 "casetă, blocul rămâne în detaliile produsului."
 

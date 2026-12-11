@@ -196,12 +196,12 @@ msgstr "Icon pentru a indica o activitate excepțională"
 #. module: deltatech_agreement_management
 #: model:ir.model.fields,help:deltatech_agreement_management.field_general_agreement__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "Dacă este bifat, mesajele noi necesită atenție"
+msgstr "Dacă opțiunea este bifată, mesajele noi necesită atenție."
 
 #. module: deltatech_agreement_management
 #: model:ir.model.fields,help:deltatech_agreement_management.field_general_agreement__message_has_error
 msgid "If checked, some messages have a delivery error."
-msgstr "Dacă este bifat, unele mesaje au erori de livrare"
+msgstr "Dacă opțiunea este bifată, unele mesaje au erori de livrare."
 
 #. module: deltatech_agreement_management
 #: model:ir.model.fields.selection,name:deltatech_agreement_management.selection__general_agreement__state__open
@@ -368,7 +368,7 @@ msgstr "Cu contract"
 #. odoo-python
 #: code:addons/deltatech_agreement_management/models/general_agreement.py:0
 msgid "You cannot delete a service agreement which is not draft."
-msgstr "Nu se poate șterge un contract care nu e în stadiul ciornă"
+msgstr "Nu puteți șterge un acord de servicii care nu este în stadiul de ciornă."
 
 #. module: deltatech_agreement_management
 #. odoo-python
@@ -402,4 +402,4 @@ msgstr "Contracte"
 #. odoo-python
 #: code:addons/deltatech_agreement_management/models/res_partner.py:0
 msgid "partner_id"
-msgstr ""
+msgstr "partner_id"

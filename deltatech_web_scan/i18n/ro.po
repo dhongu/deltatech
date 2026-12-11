@@ -86,7 +86,7 @@ msgstr "Nouă"
 #. odoo-python
 #: code:addons/deltatech_web_scan/models/web_scan_source.py:0
 msgid "No price found on the page (%(detail)s)."
-msgstr "Niciun preț pe pagină (%(detail)s)."
+msgstr "Niciun preț pe pagina (%(detail)s)."
 
 #. module: deltatech_web_scan
 #: model:ir.model.fields.selection,name:deltatech_web_scan.selection__web_scan_source_mixin__scan_state__not_found
@@ -166,13 +166,13 @@ msgstr "Suspect"
 #. odoo-python
 #: code:addons/deltatech_web_scan/models/web_scan_source.py:0
 msgid "The page could not be read: %(detail)s"
-msgstr "Pagina nu a putut fi citită: %(detail)s"
+msgstr "pagina nu a putut fi citită: %(detail)s"
 
 #. module: deltatech_web_scan
 #. odoo-python
 #: code:addons/deltatech_web_scan/models/web_scan_source.py:0
 msgid "The page shows another product: %(detail)s"
-msgstr "Pagina arată alt produs: %(detail)s"
+msgstr "pagina arată alt produs: %(detail)s"
 
 #. module: deltatech_web_scan
 #. odoo-python

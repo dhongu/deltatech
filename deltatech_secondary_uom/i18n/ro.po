@@ -128,7 +128,7 @@ msgstr "Produs"
 #. module: deltatech_secondary_uom
 #: model:ir.model,name:deltatech_secondary_uom.model_deltatech_product_uom_conversion
 msgid "Product UoM Conversion"
-msgstr "Conversie UM produs"
+msgstr "Conversie a UM-ului produsului"
 
 #. module: deltatech_secondary_uom
 #: model:ir.model,name:deltatech_secondary_uom.model_purchase_order_line

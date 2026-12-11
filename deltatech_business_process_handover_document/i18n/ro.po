@@ -76,7 +76,7 @@ msgstr ""
 #. module: deltatech_business_process_handover_document
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process_handover_document.report_bp_document
 msgid "<span>0</span>"
-msgstr ""
+msgstr "<span>0</span>"
 
 #. module: deltatech_business_process_handover_document
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process_handover_document.report_bp_document
@@ -164,8 +164,8 @@ msgid ""
 "Functionality tests were carried out to verify the proper functioning of the system,\n"
 "                                    as detailed in Annex 1."
 msgstr ""
-"Au fost realizate teste de funcționalitate pentru a verifica funcționarea "
-"corectă asistemului, conform detaliilor prezentate în Anexa 1."
+"Au fost efectuate teste funcționale pentru a verifica funcționarea corectă a sistemului,\n"
+"                                    conform detaliilor din Anexa 1."
 
 #. module: deltatech_business_process_handover_document
 #: model:ir.actions.report,name:deltatech_business_process_handover_document.action_report_verbal_process

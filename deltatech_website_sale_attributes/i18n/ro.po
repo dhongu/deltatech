@@ -56,4 +56,4 @@ msgstr "Vizibil"
 #. module: deltatech_website_sale_attributes
 #: model:ir.model.fields,field_description:deltatech_website_sale_attributes.field_product_template_attribute_value__website_visible
 msgid "Website visible"
-msgstr "Vizibil pe website"
+msgstr "Vizibil pe site-ul web"

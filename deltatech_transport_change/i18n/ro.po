@@ -253,7 +253,7 @@ msgstr "Sumarul următoarei activități"
 #. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul următoarei activități"
 
 #. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__message_needaction_counter
@@ -363,9 +363,9 @@ msgstr "Tipul activității de excepție din înregistrare."
 #. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaje Website"
+msgstr "Mesaje de pe site-ul web"
 
 #. module: deltatech_transport_change
 #: model:ir.model.fields,help:deltatech_transport_change.field_transport_config__website_message_ids
 msgid "Website communication history"
-msgstr "Istoric comunicare website"
+msgstr "Istoricul comunicărilor de pe site-ul web"

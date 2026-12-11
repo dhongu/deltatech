@@ -40,7 +40,7 @@ msgid ""
 "operations report"
 msgstr ""
 "Nu tipări imaginea produsului pe avizul de livrare și pe raportul "
-"operațiunilor de picking"
+"operațiunilor de transfer"
 
 #. module: deltatech_stock_picking_image
 #: model:ir.model.fields,help:deltatech_stock_picking_image.field_res_company__hide_picking_image_pdf
@@ -50,7 +50,7 @@ msgid ""
 "operations report. The images stay visible on screen."
 msgstr ""
 "Nu tipări imaginea produsului pe avizul de livrare și pe raportul "
-"operațiunilor de picking. Imaginile rămân vizibile pe ecran."
+"operațiunilor de transfer. Imaginile rămân vizibile pe ecran."
 
 #. module: deltatech_stock_picking_image
 #: model:ir.model.fields,field_description:deltatech_stock_picking_image.field_res_company__hide_picking_image_pdf
