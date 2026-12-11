@@ -1,3 +1,7 @@
+## 19.0.1.1.0 (2026-12-11)
+
+- New `max_height` option: a long log scrolls inside the field (e.g. `options="{'max_height': '400px'}"`), with the level counters and the Copy button staying visible above the messages. Without it the log is as tall as its content.
+
 ## 19.0.1.0.0 (2026-12-11)
 
 - First version: `log_view` widget for Json fields and the `LogBuilder` helper.

@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import {Component, useState} from "@odoo/owl";
+import {Component, useRef, useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {browser} from "@web/core/browser/browser";
 import {registry} from "@web/core/registry";
@@ -30,6 +30,7 @@ export const ICON_SETS = {
     },
 };
 export const DEFAULT_ICON_SET = "circles";
+const LENGTH_RE = /^\d+(\.\d+)?(px|rem|em|vh|%)$/;
 
 const SEGMENT_CLASS = {
     strong: "fw-bold",
@@ -61,12 +62,20 @@ export class LogViewField extends Component {
         ...standardFieldProps,
         coloredText: {type: Boolean, optional: true},
         iconSet: {type: String, optional: true},
+        maxHeight: {type: String, optional: true},
     };
 
     setup() {
         this.action = useService("action");
         this.notification = useService("notification");
         this.state = useState({hidden: [], open: []});
+        this.bodyRef = useRef("body");
+    }
+
+    // Only a plain CSS length is accepted, so an option cannot inject other styles
+    get bodyStyle() {
+        const height = (this.props.maxHeight || "").trim();
+        return LENGTH_RE.test(height) ? `max-height: ${height}; overflow-y: auto;` : "";
     }
 
     get allEntries() {
@@ -142,6 +151,10 @@ export class LogViewField extends Component {
         } else {
             this.state.hidden.push(level);
         }
+        // The filtered list is another list: start it from the top
+        if (this.bodyRef.el) {
+            this.bodyRef.el.scrollTop = 0;
+        }
     }
 
     toggleOpen(entry) {
@@ -203,10 +216,17 @@ export const logViewField = {
             ],
             default: DEFAULT_ICON_SET,
         },
+        {
+            label: _t("Maximum height"),
+            name: "max_height",
+            type: "string",
+            help: _t("Scroll the messages when the log is taller, e.g. 400px or 50vh"),
+        },
     ],
     extractProps: ({options}) => ({
         coloredText: Boolean(options.colored_text),
         iconSet: options.icon_set,
+        maxHeight: options.max_height,
     }),
 };
 
