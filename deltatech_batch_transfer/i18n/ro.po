@@ -208,7 +208,7 @@ msgstr "Alegeti linii mutare"
 #. module: deltatech_batch_transfer
 #: model:ir.model.fields,field_description:deltatech_batch_transfer.field_stock_prepare_batch__set_done_qty
 msgid "Set Done Qty"
-msgstr ""
+msgstr "Setează cantitatea efectivă"
 
 #. module: deltatech_batch_transfer
 #. odoo-python
