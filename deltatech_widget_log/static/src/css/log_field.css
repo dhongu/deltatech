@@ -182,7 +182,6 @@
 @media (max-width: 575.98px) {
     .o_field_log_view .o_log_counter {
         min-height: 2.75rem;
-        padding-inline: 0.9rem;
     }
     .o_field_log_view .o_log_copy {
         min-width: 2.75rem;
