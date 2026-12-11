@@ -105,3 +105,15 @@ msgstr "Simboluri"
 #: code:addons/deltatech_widget_log/static/src/js/log_field.esm.js:0
 msgid "Warnings"
 msgstr "Avertismente"
+
+#. module: deltatech_widget_log
+#. odoo-javascript
+#: code:addons/deltatech_widget_log/static/src/js/log_field.esm.js:0
+msgid "Maximum height"
+msgstr "Înălțime maximă"
+
+#. module: deltatech_widget_log
+#. odoo-javascript
+#: code:addons/deltatech_widget_log/static/src/js/log_field.esm.js:0
+msgid "Scroll the messages when the log is taller, e.g. 400px or 50vh"
+msgstr "Derulează mesajele când jurnalul e mai înalt, de exemplu 400px sau 50vh"

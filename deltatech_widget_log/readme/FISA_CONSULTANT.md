@@ -72,6 +72,12 @@ Pictogramele de nivel se pot schimba cu opțiunea `options="{'icon_set': '...'}"
 
 ![Jurnalul cu setul de iconițe Odoo (`fa`): pictograme monocrome colorate după nivel, roșu pentru eroare, galben pentru avertisment, verde pentru succes și albastru pentru informație](../static/description/06_set_fontawesome.png)
 
+### Pasul 7 — Jurnale lungi: înălțime maximă (opțional)
+
+Un jurnal cu multe mesaje face formularul foarte înalt. Cu opțiunea `options="{'max_height': '400px'}"` mesajele derulează în interiorul câmpului, iar bara cu contoare și butonul Copiază rămân vizibile deasupra lor. Valoarea este o lungime CSS (`px`, `rem`, `em`, `vh` sau `%`); o valoare nevalidă este ignorată. La schimbarea unui filtru, lista revine la început. Fără opțiune, jurnalul are înălțimea conținutului.
+
+![Un jurnal cu 40 de mesaje și înălțime maximă 300px: bara cu contoare (3 erori, 5 avertismente, 25 succese, 7 informații) și butonul Copiază rămân fixe sus, iar mesajele de dedesubt sunt într-o zonă derulabilă, aici derulată până la linia 4](../static/description/08_inaltime_maxima.png)
+
 ### Note de monografie și raportare
 
 Nu se aplică: modulul nu generează note contabile.
@@ -97,6 +103,7 @@ Nu se aplică: modulul nu generează note contabile.
 - [ ] În chatter, jurnalul postat cu `to_html()` arată aceleași pictograme ca widgetul și nu conține HTML nescapat din datele jurnalului.
 - [ ] Erorile și avertismentele au fundal colorat; celelalte mesaje au text normal, cu bară colorată în stânga.
 - [ ] Cu opțiunea `colored_text`, tot textul mesajului primește culoarea nivelului.
+- [ ] Cu opțiunea `max_height`, un jurnal mai înalt derulează în câmp, contoarele rămân vizibile, iar filtrarea readuce lista la început.
 - [ ] Cu opțiunea `icon_set` (`circles`, `symbols`, `fa`), pictogramele din contoare și de pe mesaje se schimbă; o valoare necunoscută lasă setul implicit.
 - [ ] Un câmp gol nu afișează nimic (nici bară de contoare).
 
@@ -122,6 +129,7 @@ Fișiere în `static/description/`:
 5. `04_text_colorat.png`: jurnalul cu opțiunea `colored_text`.
 6. `05_set_simboluri.png`: setul de iconițe `symbols`.
 7. `06_set_fontawesome.png`: setul de iconițe `fa`.
+8. `08_inaltime_maxima.png`: jurnal lung cu opțiunea `max_height`.
 
 Capturile au fost făcute în română pe o bază de test cu un jurnal demo (câmp `Json` adăugat pe partener). Modulul nu are încă un test care să le regenereze automat.
 
