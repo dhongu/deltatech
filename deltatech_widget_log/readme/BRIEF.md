@@ -18,12 +18,14 @@ MessageView and MessagePopover.
 - CA7: in the form, a click on a level counter hides/shows that level's entries. (JS unit test partial)
 - CA8: an entry with details shows a caret that expands the details. (manual)
 - CA9: `to_html()` colors only errors and warnings; `colored=True` colors every level. (test)
+- CA11: `icon_set` (`circles`, `symbols`, `fa`) changes the icons of the counters and of every message in the widget, and the emoji of `to_text()`/`to_html()` (`fa` falls back to `circles`); an unknown set in Python raises `ValueError`. (test; widget: manual)
 - CA10: with `options="{'colored_text': True}"` the whole message takes the color of its level. (manual)
 
 ## Decisions taken
 - Storage is a structured `Json` ({version, entries}): filters and links need structure; Html cannot offer them safely.
 - Rendered with OWL, never `t-raw`: no XSS.
 - Design: text stays normal; the level shows through the icon, a colored left bar and, for errors and warnings, a tinted background. Whole-message color is opt-in (`colored_text`) because long logs turn into a wall of color. Colors use the Odoo CSS variables (`--danger`, `--danger-bg-subtle`...), so they follow the dark theme.
+- Icon sets are three fixed ones, chosen per field; no per-company or per-user setting in v1.
 - Name `deltatech_widget_log`, like the other `deltatech_widget_*` modules, in the deltatech suite.
 - The module has a Python helper, so it is not Odoo Online compatible (unlike the other pure-JS widgets).
 

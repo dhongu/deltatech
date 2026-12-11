@@ -22,7 +22,12 @@ from odoo.tools import html_escape
 
 LEVELS = ("debug", "info", "success", "warning", "error")
 LEVEL_ALIASES = {"danger": "error", "warn": "warning", "ok": "success"}
-LEVEL_ICONS = {"debug": "⚪", "info": "🔵", "success": "✅", "warning": "🟠", "error": "🔴"}
+ICON_SETS = {
+    "circles": {"debug": "⚪", "info": "🔵", "success": "🟢", "warning": "🟠", "error": "🔴"},
+    "symbols": {"debug": "🐞", "info": "ℹ️", "success": "✅", "warning": "⚠️", "error": "❌"},
+}
+DEFAULT_ICON_SET = "circles"
+LEVEL_ICONS = ICON_SETS[DEFAULT_ICON_SET]
 STYLES = ("strong", "muted", "code", "doc") + LEVELS
 
 _PLACEHOLDER = re.compile(r"(%[sd%])")
@@ -63,6 +68,15 @@ def doc(record_or_text, text=None):
         record = record_or_text
         return _segment(text or record.display_name or "", "doc", record)
     return _segment(record_or_text, "doc")
+
+
+def _icons(icon_set):
+    """Emoji of an icon set. ``fa`` exists only in the widget (FontAwesome), so it uses the default."""
+    if icon_set == "fa":
+        icon_set = DEFAULT_ICON_SET
+    if icon_set not in ICON_SETS:
+        raise ValueError(f"Unknown icon set: {icon_set!r}")
+    return ICON_SETS[icon_set]
 
 
 def _level(level):
@@ -136,19 +150,21 @@ class LogBuilder:
     def _title_text(entry):
         return "".join(seg["text"] for seg in entry["title"])
 
-    def to_text(self):
+    def to_text(self, icon_set=DEFAULT_ICON_SET):
+        icons = _icons(icon_set)
         lines = []
         for e in self.entries:
-            lines.append(f"{LEVEL_ICONS[e['level']]} {self._title_text(e)}")
+            lines.append(f"{icons[e['level']]} {self._title_text(e)}")
             if e["details"]:
                 lines.extend(f"    {line}" for line in e["details"].splitlines() if line.strip())
         return "\n".join(lines)
 
-    def to_html(self, colored=False):
+    def to_html(self, colored=False, icon_set=DEFAULT_ICON_SET):
         """Static HTML (chatter, mail): emoji, escaped text, bold and colored segments.
 
         Like the widget, only errors and warnings are colored; colored=True colors
         every message with the color of its level (the colored_text widget option)."""
+        icons = _icons(icon_set)
         bs = {"error": "danger", "debug": "muted"}
         parts = ["<div>"]
         for e in self.entries:
@@ -169,9 +185,7 @@ class LogBuilder:
                 elif style == "muted":
                     text = f'<span class="text-muted">{text}</span>'
                 spans.append(text)
-            parts.append(
-                f'<p class="mb-1 {cls}"><span class="me-1">{LEVEL_ICONS[e["level"]]}</span>{"".join(spans)}</p>'
-            )
+            parts.append(f'<p class="mb-1 {cls}"><span class="me-1">{icons[e["level"]]}</span>{"".join(spans)}</p>')
             if e["details"]:
                 for line in e["details"].splitlines():
                     if line.strip():

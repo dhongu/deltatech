@@ -63,6 +63,16 @@ class TestLogBuilder(TransactionCase):
         self.assertIn("text-info", colored)
         self.assertIn("text-success", colored)
 
+    def test_icon_sets(self):
+        """CA11: circles (default) and symbols change the emoji; fa falls back to circles; unknown set fails."""
+        log = LogBuilder().success("a").error("b")
+        self.assertEqual(log.to_text(), "🟢 a\n🔴 b")
+        self.assertEqual(log.to_text(icon_set="symbols"), "✅ a\n❌ b")
+        self.assertEqual(log.to_text(icon_set="fa"), log.to_text())
+        self.assertIn("❌", str(log.to_html(icon_set="symbols")))
+        with self.assertRaises(ValueError):
+            log.to_text(icon_set="x")
+
     def test_has_problems(self):
         """CA6: has_problems is true only with warnings or errors."""
         self.assertFalse(LogBuilder().info("a").success("b").has_problems)

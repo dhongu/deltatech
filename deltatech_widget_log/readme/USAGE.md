@@ -27,3 +27,15 @@ To color the whole message with the color of its level, use the `colored_text` o
 ```
 
 `log.to_html(colored=True)` does the same for the chatter.
+
+The level icons come in three sets, chosen with the `icon_set` option:
+
+- `circles` (default): 🔴 🟠 🟢 🔵 ⚪
+- `symbols`: ❌ ⚠️ ✅ ℹ️ 🐞, with different shapes (easier without color vision)
+- `fa`: FontAwesome icons colored by level, drawn by the widget only
+
+```xml
+<field name="log" widget="log_view" options="{'icon_set': 'symbols'}" nolabel="1" readonly="1"/>
+```
+
+`to_text(icon_set=...)` and `to_html(icon_set=...)` take the same value (`fa` falls back to `circles`).

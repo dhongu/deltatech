@@ -35,7 +35,7 @@ Nu sunt conturi contabile. Datele sunt stocate într-un câmp `Json` de forma `{
 
 ### Pasul 1 — Citirea jurnalului în formular
 
-Deschideți documentul care are jurnalul (în demo: fișa unui partener). Jurnalul apare în formular, sub celelalte câmpuri. Mesajele sunt grupate sub titluri (în demo: Antet, Verificări, Rezultat). Fiecare mesaj are pictograma nivelului: 🔵 informație, ✅ succes, 🟠 avertisment, 🔴 eroare, ⚪ depanare, plus o bară subțire colorată în stânga. Erorile au fundal roșu deschis, iar avertismentele fundal galben, ca să se vadă dintr-o privire; restul mesajelor au text normal. Numerele de document sunt evidențiate cu o etichetă violet; cele legate de o înregistrare au o mică săgeată ↗, iar un click pe ele deschide înregistrarea.
+Deschideți documentul care are jurnalul (în demo: fișa unui partener). Jurnalul apare în formular, sub celelalte câmpuri. Mesajele sunt grupate sub titluri (în demo: Antet, Verificări, Rezultat). Fiecare mesaj are pictograma nivelului: 🔵 informație, 🟢 succes, 🟠 avertisment, 🔴 eroare, ⚪ depanare, plus o bară subțire colorată în stânga. Erorile au fundal roșu deschis, iar avertismentele fundal galben, ca să se vadă dintr-o privire; restul mesajelor au text normal. Numerele de document sunt evidențiate cu o etichetă violet; cele legate de o înregistrare au o mică săgeată ↗, iar un click pe ele deschide înregistrarea.
 
 ![Jurnalul în partea de jos a formularului unui partener: bara cu contoare pe niveluri (1 eroare, 1 avertisment, 2 succese, 2 informații, 1 depanare) și butonul Copiază; mesajele sunt grupate sub Antet, Verificări și Rezultat, cu numărul P00021 evidențiat și marcat cu săgeata ↗, iar eroarea și avertismentul au fundal colorat](../static/description/01_jurnal_complet.png)
 
@@ -61,6 +61,14 @@ Butonul **Copiază** pune în clipboard tot jurnalul ca text simplu, cu pictogra
 
 ![Același jurnal cu opțiunea de text colorat activă: mesajele de succes sunt verzi și îngroșate, cele informative albastre închis, iar avertismentul și eroarea își păstrează fundalul colorat](../static/description/04_text_colorat.png)
 
+### Pasul 6 — Setul de iconițe (opțional)
+
+Pictogramele de nivel se pot schimba cu opțiunea `options="{'icon_set': '...'}"`. Setul `circles` (implicit) folosește cercuri colorate, `symbols` folosește simboluri cu forme diferite (❌ ⚠️ ✅ ℹ️ 🐞), utile pentru cine distinge greu culorile, iar `fa` desenează pictograme FontAwesome care urmează tema. Textul copiat cu butonul Copiază folosește același set; la `fa` folosește cercurile.
+
+![Jurnalul cu setul de simboluri: eroarea are ❌, avertismentul ⚠️, succesele ✅, informațiile ℹ️ și depanarea 🐞, atât în contoare, cât și pe fiecare mesaj](../static/description/05_set_simboluri.png)
+
+![Jurnalul cu setul FontAwesome: pictograme monocrome colorate după nivel, roșu pentru eroare, galben pentru avertisment, verde pentru succes și albastru pentru informație](../static/description/06_set_fontawesome.png)
+
 ### Note de monografie și raportare
 
 Nu se aplică: modulul nu generează note contabile.
@@ -84,6 +92,7 @@ Nu se aplică: modulul nu generează note contabile.
 - [ ] Butonul Copiază pune textul complet în clipboard.
 - [ ] Erorile și avertismentele au fundal colorat; celelalte mesaje au text normal, cu bară colorată în stânga.
 - [ ] Cu opțiunea `colored_text`, tot textul mesajului primește culoarea nivelului.
+- [ ] Cu opțiunea `icon_set` (`circles`, `symbols`, `fa`), pictogramele din contoare și de pe mesaje se schimbă; o valoare necunoscută lasă setul implicit.
 - [ ] Un câmp gol nu afișează nimic (nici bară de contoare).
 
 ## 9. Mesaje de eroare frecvente
@@ -94,6 +103,7 @@ Nu se aplică: modulul nu generează note contabile.
 | `ValueError: Not enough arguments for the log message` | Mai multe `%s` decât argumente | Potriviți numărul de argumente cu cel de `%s` |
 | `ValueError: Too many arguments for the log message` | Mai multe argumente decât `%s` | La fel; un procent literal se scrie `%%` |
 | Jurnalul nu apare | Câmpul nu e de tip `Json`, widgetul nu e pus în vedere sau câmpul e gol (nu s-a scris `to_json()`) | Verificați tipul câmpului, `widget="log_view"` și că jurnalul a fost completat |
+| `ValueError: Unknown icon set` | Set necunoscut în `to_text(icon_set=...)` sau `to_html(icon_set=...)` | Folosiți `circles`, `symbols` sau `fa` |
 | `ValueError: Unknown segment style` | Stil necunoscut pentru un segment | Folosiți helperii `bold`, `muted`, `code`, `doc`, `color` |
 
 ## 10. Capturi de ecran
@@ -104,6 +114,8 @@ Fișiere în `static/description/`:
 2. `02_detalii_pliabile.png`: detaliile mesajelor deschise.
 3. `03_filtru_niveluri.png`: jurnal filtrat pe avertismente și erori.
 4. `04_text_colorat.png`: jurnalul cu opțiunea `colored_text`.
+5. `05_set_simboluri.png`: setul de iconițe `symbols`.
+6. `06_set_fontawesome.png`: setul de iconițe `fa`.
 
 Capturile au fost făcute în română pe o bază de test cu un jurnal demo (câmp `Json` adăugat pe partener). Modulul nu are încă un test care să le regenereze automat.
 

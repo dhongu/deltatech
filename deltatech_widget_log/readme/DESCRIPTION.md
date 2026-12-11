@@ -4,8 +4,9 @@ Field widget `log_view` for `fields.Json`, showing a structured message log
 Features
 ========
 
-- Level icons and a colored bar per level: ⚪ debug, 🔵 info, ✅ success, 🟠 warning, 🔴 error; errors and warnings also get a tinted background
+- Level icons and a colored bar per level: ⚪ debug, 🔵 info, 🟢 success, 🟠 warning, 🔴 error; errors and warnings also get a tinted background
 - Bold or colored parts inside one message, monospace codes
+- Three icon sets (`icon_set` option): colored circles (default), symbols, or FontAwesome
 - Optional `colored_text`: the whole message takes the color of its level
 - Follows the light and the dark theme
 - Highlighted document numbers; when a record is given, a click opens its form (marked with ↗)

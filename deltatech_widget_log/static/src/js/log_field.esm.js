@@ -9,12 +9,27 @@ import {useService} from "@web/core/utils/hooks";
 
 // Ordinea de afișare a contoarelor: întâi ce cere atenție
 export const LOG_LEVELS = {
-    error: {icon: "🔴", label: _t("Errors")},
-    warning: {icon: "🟠", label: _t("Warnings")},
-    success: {icon: "✅", label: _t("Success")},
-    info: {icon: "🔵", label: _t("Info")},
-    debug: {icon: "⚪", label: _t("Debug")},
+    error: {label: _t("Errors")},
+    warning: {label: _t("Warnings")},
+    success: {label: _t("Success")},
+    info: {label: _t("Info")},
+    debug: {label: _t("Debug")},
 };
+
+// "circles" and "symbols" are emoji (they also go in the copied text); "fa" is drawn with
+// FontAwesome and follows the theme, so the copied text falls back to "circles"
+export const ICON_SETS = {
+    circles: {error: "🔴", warning: "🟠", success: "🟢", info: "🔵", debug: "⚪"},
+    symbols: {error: "❌", warning: "⚠️", success: "✅", info: "ℹ️", debug: "🐞"},
+    fa: {
+        error: "fa fa-times-circle text-danger",
+        warning: "fa fa-exclamation-triangle text-warning",
+        success: "fa fa-check-circle text-success",
+        info: "fa fa-info-circle text-info",
+        debug: "fa fa-bug text-muted",
+    },
+};
+export const DEFAULT_ICON_SET = "circles";
 
 const SEGMENT_CLASS = {
     strong: "fw-bold",
@@ -42,7 +57,11 @@ export function entryText(entry) {
 
 export class LogViewField extends Component {
     static template = "deltatech_widget_log.LogViewField";
-    static props = {...standardFieldProps, coloredText: {type: Boolean, optional: true}};
+    static props = {
+        ...standardFieldProps,
+        coloredText: {type: Boolean, optional: true},
+        iconSet: {type: String, optional: true},
+    };
 
     setup() {
         this.action = useService("action");
@@ -64,6 +83,7 @@ export class LogViewField extends Component {
             .map(([level, def]) => ({
                 level,
                 ...def,
+                icon: this.levelIcon(level),
                 count: all.filter((e) => e.level === level).length,
                 active: !this.state.hidden.includes(level),
             }))
@@ -87,8 +107,16 @@ export class LogViewField extends Component {
         return groups;
     }
 
+    get iconSet() {
+        return ICON_SETS[this.props.iconSet] ? this.props.iconSet : DEFAULT_ICON_SET;
+    }
+
+    get isFaSet() {
+        return this.iconSet === "fa";
+    }
+
     levelIcon(level) {
-        return LOG_LEVELS[level].icon;
+        return ICON_SETS[this.iconSet][level];
     }
 
     levelLabel(level) {
@@ -138,7 +166,7 @@ export class LogViewField extends Component {
     get plainText() {
         return this.allEntries
             .map((e) => {
-                const lines = [`${LOG_LEVELS[e.level].icon} ${entryText(e)}`];
+                const lines = [`${ICON_SETS[this.isFaSet ? DEFAULT_ICON_SET : this.iconSet][e.level]} ${entryText(e)}`];
                 if (e.details) {
                     lines.push(...e.details.split("\n").map((l) => `    ${l}`));
                 }
@@ -164,8 +192,22 @@ export const logViewField = {
             type: "boolean",
             help: _t("Color the whole message with the color of its level"),
         },
+        {
+            label: _t("Icon set"),
+            name: "icon_set",
+            type: "selection",
+            choices: [
+                {label: _t("Circles"), value: "circles"},
+                {label: _t("Symbols"), value: "symbols"},
+                {label: _t("FontAwesome"), value: "fa"},
+            ],
+            default: DEFAULT_ICON_SET,
+        },
     ],
-    extractProps: ({options}) => ({coloredText: Boolean(options.colored_text)}),
+    extractProps: ({options}) => ({
+        coloredText: Boolean(options.colored_text),
+        iconSet: options.icon_set,
+    }),
 };
 
 registry.category("fields").add("log_view", logViewField);

@@ -12,7 +12,8 @@
                     t-att-title="c.label"
                     t-on-click="() => this.toggleLevel(c.level)"
                 >
-                    <t t-esc="c.icon" />
+                    <i t-if="isFaSet" t-att-class="c.icon" />
+                    <t t-else="" t-esc="c.icon" />
                     <t t-esc="c.count" />
                 </button>
                 <button type="button" class="btn btn-sm btn-link ms-auto o_log_copy" t-on-click="copy">
@@ -28,7 +29,10 @@
                     t-attf-class="o_log_entry o_log_{{ entry.level }} {{ props.coloredText ? 'o_log_colored' : '' }}"
                 >
                     <div class="d-flex align-items-baseline">
-                        <span class="o_log_icon" t-att-title="levelLabel(entry.level)" t-esc="levelIcon(entry.level)" />
+                        <span class="o_log_icon" t-att-title="levelLabel(entry.level)">
+                            <i t-if="isFaSet" t-att-class="levelIcon(entry.level)" />
+                            <t t-else="" t-esc="levelIcon(entry.level)" />
+                        </span>
                         <span class="o_log_title">
                             <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
                                 <a
