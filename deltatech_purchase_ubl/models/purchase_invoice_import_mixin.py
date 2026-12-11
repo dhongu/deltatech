@@ -53,8 +53,9 @@ class PurchaseInvoiceImportMixin(models.AbstractModel):
         for wizard in self:
             if wizard.order_id and wizard.order_id.order_line:
                 wizard.order_lines_warning = self.env._(
-                    "Purchase order already has lines. Import will update only the existing order lines; "
-                    "new lines from the source document will not be added to the purchase order."
+                    "Purchase order already has lines. Import will update the existing order lines that match "
+                    "the source document; source lines for products not on the order will be added as new "
+                    "order lines."
                 )
             else:
                 wizard.order_lines_warning = False

@@ -325,13 +325,13 @@ msgstr "Comandă de achiziție"
 #. odoo-python
 #: code:addons/deltatech_purchase_ubl/models/purchase_invoice_import_mixin.py:0
 msgid ""
-"Purchase order already has lines. Import will update only the existing order"
-" lines; new lines from the source document will not be added to the purchase"
-" order."
+"Purchase order already has lines. Import will update the existing order lines"
+" that match the source document; source lines for products not on the order"
+" will be added as new order lines."
 msgstr ""
-"Comanda de achiziție are deja linii. Importul va actualiza doar liniile de "
-"comandă existente; noile linii din documentul sursă nu vor fi adăugate la "
-"comanda de achiziție."
+"Comanda de achiziție are deja linii. Importul va actualiza liniile de comandă "
+"existente care corespund documentului sursă; liniile din document pentru "
+"produse care nu sunt pe comandă vor fi adăugate ca linii noi."
 
 #. module: deltatech_purchase_ubl
 #: model:ir.model.fields,field_description:deltatech_purchase_ubl.field_purchase_ubl_import_wizard_line__qty
