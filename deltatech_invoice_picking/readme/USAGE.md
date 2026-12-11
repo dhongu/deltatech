@@ -42,8 +42,9 @@
    ![Done receipt of order P00101 with Supplier Invoice No BM-2026-0457 and the Bill button](static/description/en/07_receptie_numar_factura.png)
 
 2. A draft vendor bill is created with the received quantities. The supplier invoice number is copied
-   to the purchase order as **Vendor Reference** and shown on the **Purchases** button of the bill; fill
-   in **Bill Reference** and **Bill Date** before **Confirm**. A receipt that is already fully billed
+   to the purchase order as **Vendor Reference** and shown on the **Purchases** button of the bill; **Bill Reference** is
+   filled with the Supplier Invoice No of the billed receipts (several numbers separated by commas).
+   Fill in **Bill Date** before **Confirm**. A receipt that is already fully billed
    cannot be billed again.
 
    ![Draft vendor bill created from the receipt: the Purchases button shows P00101 (BM-2026-0457) and the line has 5 Birou reglabil Flex](static/description/en/08_factura_furnizor.png)
