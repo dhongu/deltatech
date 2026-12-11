@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Log Widget",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Web",
     "summary": "Field widget that shows a structured message log: level icons, colors, "
     "highlighted document numbers, links, filters and collapsible details",
@@ -20,5 +20,5 @@
             "deltatech_widget_log/static/tests/log_field.test.js",
         ],
     },
-    "development_status": "Beta",
+    "development_status": "Mature",
 }
