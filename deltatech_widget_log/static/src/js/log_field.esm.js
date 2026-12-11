@@ -1,4 +1,4 @@
-import {Component, proxy, t, useProps} from "@odoo/owl";
+import {Component, proxy, signal, t, useProps} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {browser} from "@web/core/browser/browser";
 import {registry} from "@web/core/registry";
@@ -29,6 +29,7 @@ export const ICON_SETS = {
     },
 };
 export const DEFAULT_ICON_SET = "circles";
+const LENGTH_RE = /^\d+(\.\d+)?(px|rem|em|vh|%)$/;
 
 const SEGMENT_CLASS = {
     strong: "fw-bold",
@@ -50,6 +51,12 @@ export function normalizeLog(value) {
     return Array.isArray(entries) ? entries : [];
 }
 
+// Only a plain CSS length is accepted, so an option cannot inject other styles
+export function maxHeightStyle(value) {
+    const height = (value || "").trim();
+    return LENGTH_RE.test(height) ? `max-height: ${height}; overflow-y: auto;` : "";
+}
+
 export function entryText(entry) {
     return (entry.title || []).map((seg) => seg.text).join("");
 }
@@ -60,12 +67,18 @@ export class LogViewField extends Component {
         ...standardFieldProps,
         coloredText: t.boolean().optional(),
         iconSet: t.string().optional(),
+        maxHeight: t.string().optional(),
     });
+    body = signal.ref();
 
     setup() {
         this.action = useService("action");
         this.notification = useService("notification");
         this.state = proxy({hidden: [], open: []});
+    }
+
+    get bodyStyle() {
+        return maxHeightStyle(this.props.maxHeight);
     }
 
     get allEntries() {
@@ -146,6 +159,11 @@ export class LogViewField extends Component {
         } else {
             this.state.hidden.push(level);
         }
+        // The filtered list is another list: start it from the top
+        const body = this.body();
+        if (body) {
+            body.scrollTop = 0;
+        }
     }
 
     toggleOpen(entry) {
@@ -207,10 +225,17 @@ export const logViewField = {
             ],
             default: DEFAULT_ICON_SET,
         },
+        {
+            label: _t("Maximum height"),
+            name: "max_height",
+            type: "string",
+            help: _t("Scroll the messages when the log is taller, e.g. 400px or 50vh"),
+        },
     ],
     extractProps: ({options}) => ({
         coloredText: Boolean(options.colored_text),
         iconSet: options.icon_set,
+        maxHeight: options.max_height,
     }),
 };
 

@@ -91,6 +91,16 @@
     background: var(--tertiary-bg);
     border-radius: var(--border-radius, 0.375rem);
 }
+/* the log uses the whole width of its cell, not the width of its longest message */
+.o_field_widget.o_field_log_view {
+    display: block;
+    width: 100%;
+}
+.o_field_log_view .o_log_body {
+    padding-right: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-color) transparent;
+}
 .o_field_log_view .o_log_toolbar {
     padding-bottom: 0.6rem;
     border-bottom: 1px solid var(--border-color);

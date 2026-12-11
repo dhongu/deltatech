@@ -23,43 +23,45 @@
                     <i class="oi oi-filled me-1" data-icon="content_copy" />Copy
                 </button>
             </div>
-            <t t-foreach="this.groups" t-as="group" t-key="group.name">
-                <div t-if="group.name" class="o_log_group" t-out="group.name" />
-                <div
-                    t-foreach="group.entries"
-                    t-as="entry"
-                    t-key="entry.index"
-                    t-attf-class="o_log_entry o_log_{{ entry.level }} {{ this.props.coloredText ? 'o_log_colored' : '' }}"
-                >
-                    <div class="d-flex align-items-baseline">
-                        <span class="o_log_icon" t-att-title="this.levelLabel(entry.level)">
-                            <i t-if="this.isFaSet" t-att-class="'oi oi-filled ' + this.levelIconClass(entry.level)" t-att-data-icon="this.levelIcon(entry.level)" />
-                            <t t-else="" t-out="this.levelIcon(entry.level)" />
-                        </span>
-                        <span class="o_log_title">
-                            <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
-                                <a
-                                    t-if="this.isLink(seg)"
-                                    href="#"
-                                    t-attf-class="{{ this.segmentClass(seg) }} o_log_link"
-                                    t-on-click.prevent="() => this.openRecord(seg)"
-                                    t-out="seg.text"
-                                />
-                                <span t-else="" t-att-class="this.segmentClass(seg)" t-out="seg.text" />
-                            </t>
-                        </span>
-                        <a
-                            t-if="entry.details"
-                            href="#"
-                            class="o_log_toggle" title="Details"
-                            t-on-click.prevent="() => this.toggleOpen(entry)"
-                        >
-                            <i class="oi oi-filled" t-att-data-icon="this.isOpen(entry) ? 'arrow_drop_down' : 'arrow_right'" />
-                        </a>
+            <div class="o_log_body" t-ref="this.body" t-att-style="this.bodyStyle">
+                <t t-foreach="this.groups" t-as="group" t-key="group.name">
+                    <div t-if="group.name" class="o_log_group" t-out="group.name" />
+                    <div
+                        t-foreach="group.entries"
+                        t-as="entry"
+                        t-key="entry.index"
+                        t-attf-class="o_log_entry o_log_{{ entry.level }} {{ this.props.coloredText ? 'o_log_colored' : '' }}"
+                    >
+                        <div class="d-flex align-items-baseline">
+                            <span class="o_log_icon" t-att-title="this.levelLabel(entry.level)">
+                                <i t-if="this.isFaSet" t-att-class="'oi oi-filled ' + this.levelIconClass(entry.level)" t-att-data-icon="this.levelIcon(entry.level)" />
+                                <t t-else="" t-out="this.levelIcon(entry.level)" />
+                            </span>
+                            <span class="o_log_title">
+                                <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
+                                    <a
+                                        t-if="this.isLink(seg)"
+                                        href="#"
+                                        t-attf-class="{{ this.segmentClass(seg) }} o_log_link"
+                                        t-on-click.prevent="() => this.openRecord(seg)"
+                                        t-out="seg.text"
+                                    />
+                                    <span t-else="" t-att-class="this.segmentClass(seg)" t-out="seg.text" />
+                                </t>
+                            </span>
+                            <a
+                                t-if="entry.details"
+                                href="#"
+                                class="o_log_toggle" title="Details"
+                                t-on-click.prevent="() => this.toggleOpen(entry)"
+                            >
+                                <i class="oi oi-filled" t-att-data-icon="this.isOpen(entry) ? 'arrow_drop_down' : 'arrow_right'" />
+                            </a>
+                        </div>
+                        <pre t-if="entry.details and this.isOpen(entry)" class="o_log_details" t-out="entry.details" />
                     </div>
-                    <pre t-if="entry.details and this.isOpen(entry)" class="o_log_details" t-out="entry.details" />
-                </div>
-            </t>
+                </t>
+            </div>
         </div>
     </t>
 </templates>

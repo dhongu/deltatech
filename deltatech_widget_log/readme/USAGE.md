@@ -28,6 +28,12 @@ To color the whole message with the color of its level, use the `colored_text` o
 
 `log.to_html(colored=True)` does the same for the chatter.
 
+A long log makes the form taller. With the `max_height` option the messages scroll inside the field, while the level counters and the Copy button stay visible above them. It takes a CSS length in `px`, `rem`, `em`, `vh` or `%`; anything else is ignored.
+
+```xml
+<field name="log" widget="log_view" options="{'max_height': '400px'}" nolabel="1" readonly="1"/>
+```
+
 The level icons come in three sets, chosen with the `icon_set` option:
 
 - `circles` (default): 🔴 🟠 🟢 🔵 ⚪
