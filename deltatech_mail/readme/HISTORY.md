@@ -1,3 +1,7 @@
+## 19.0.1.0.10 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.9 (2026-12-02)
 
 - Fix: a plain-text message body that matches no *Body Substitution* rule is no longer declared HTML; it keeps the native escaping. Only a body that was really changed becomes HTML. (#3541)

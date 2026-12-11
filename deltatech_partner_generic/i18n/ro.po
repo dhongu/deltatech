@@ -25,8 +25,8 @@ msgid ""
 "on the invoice before validating it."
 msgstr ""
 "%(invoice)s nu poate fi validată: „%(partner)s” este partenerul generic, "
-"folosit pentru clienții anonimi, și este setat ca %(field)s. Setați clientul "
-"real pe factură înainte de a o valida."
+"folosit pentru clienții anonimi, și este setat ca %(field)s. Setați clientul"
+" real pe factura înainte de a o valida."
 
 #. module: deltatech_partner_generic
 #: model:res.groups,comment:deltatech_partner_generic.group_generic_partner_editor
@@ -117,8 +117,8 @@ msgstr "Notă contabilă"
 #. module: deltatech_partner_generic
 #: model_terms:ir.ui.view,arch_db:deltatech_partner_generic.res_config_settings_view_form
 msgid ""
-"Partner used for anonymous customers: it cannot be invoiced and is paid only "
-"through unrestricted journals."
+"Partner used for anonymous customers: it cannot be invoiced and is paid only"
+" through unrestricted journals."
 msgstr ""
 "Partenerul folosit pentru clienții anonimi: nu poate fi facturat și se "
 "încasează doar prin jurnalele fără restricție."
@@ -137,8 +137,8 @@ msgstr "Plăți"
 #: model:ir.model.fields,help:deltatech_partner_generic.field_res_company__lock_generic_partner
 #: model:ir.model.fields,help:deltatech_partner_generic.field_res_config_settings__lock_generic_partner
 msgid ""
-"Prevent users from modifying or deleting the generic partner. Members of the "
-"Generic Partner: Editor group are not affected."
+"Prevent users from modifying or deleting the generic partner. Members of the"
+" Generic Partner: Editor group are not affected."
 msgstr ""
 "Împiedică utilizatorii să modifice sau să șteargă partenerul generic. "
 "Membrii grupului Partener generic: Editor nu sunt afectați."

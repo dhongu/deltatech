@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2024-05-23 09:51+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -24,7 +25,7 @@ msgstr "Aplica"
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_import_purchase_line_form
 msgid "Cancel"
-msgstr "Anuleaza"
+msgstr "Anulează"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__new_product
@@ -52,7 +53,7 @@ msgstr "Nume afisat"
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form
 msgid "Exit"
-msgstr ""
+msgstr "Ieșire"
 
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form
@@ -62,18 +63,18 @@ msgstr "Export complet"
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form
 msgid "Export Purchase Line"
-msgstr "Export linie achizitie"
+msgstr "Export linie achiziție"
 
 #. module: deltatech_purchase_xls
 #: model:ir.actions.act_window,name:deltatech_purchase_xls.action_working_days_export
 #: model:ir.model,name:deltatech_purchase_xls.model_export_purchase_line
 msgid "Export Purchase Lines"
-msgstr "Export linii achizitie"
+msgstr "Export linii achiziție"
 
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form
 msgid "Export selected purchase order lines"
-msgstr "Exporta liniile selectate din comanda de achizitie"
+msgstr "Exporta liniile selectate din comanda de achiziție"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__fields_list
@@ -86,20 +87,20 @@ msgid ""
 "Fields and order in the file. Example: "
 "\"product_code,product_name,quantity,price,uom_name\""
 msgstr ""
-"Campuri si ordinea lor in fisier. Exemplu: "
+"Câmpurile și ordinea lor în fișier. Exemplu: "
 "\"product_code,product_name,quantity,price,uom_name\""
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line__data_file
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__data_file
 msgid "File"
-msgstr ""
+msgstr "Fișier"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line__name
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__filename
 msgid "File Name"
-msgstr "Nume fisier"
+msgstr "Nume fișier"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__has_header
@@ -109,58 +110,52 @@ msgstr "Rand antet"
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form
 msgid "Here is the exported file:"
-msgstr "Iata fisierul exportat:"
+msgstr "Iata fișierul exportat:"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line__id
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_purchase_xls
 #: model:ir.actions.act_window,name:deltatech_purchase_xls.action_import_purchase_line
 msgid "Import Purchase Line"
-msgstr "Import linie achizitie"
+msgstr "Import linie achiziție"
 
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_import_purchase_line_form
 msgid "Import Purchase Lines"
-msgstr "Import linii achizitie"
+msgstr "Import linii achiziție"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model,name:deltatech_purchase_xls.model_import_purchase_line
 msgid "Import purchase line"
-msgstr "Import linie achizitie"
+msgstr "Import linie achiziție"
 
 #. module: deltatech_purchase_xls
 #. odoo-python
 #: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
 #, python-format
 msgid "Invalid file format"
-msgstr "Invalid format fisier"
+msgstr "Invalid format fișier"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__is_amount
 msgid "Is amount"
-msgstr ""
-
-#. module: deltatech_purchase_xls
-#: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line____last_update
-#: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line____last_update
-msgid "Last Modified on"
-msgstr ""
+msgstr "Este valoare monetară"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line__write_uid
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare efectuată de"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line__write_date
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Data ultimei actualizări"
 
 #. module: deltatech_purchase_xls
 #. odoo-python
@@ -179,12 +174,12 @@ msgstr "Produsul %s nu a fost gasit"
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__purchase_id
 msgid "Purchase"
-msgstr "Achizitie"
+msgstr "Achiziție"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__search_by_default_code
 msgid "Search by internal code"
-msgstr "Cauta dupa cod intern"
+msgstr "Caută după cod intern"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_export_purchase_line__state
@@ -197,7 +192,7 @@ msgid ""
 "The Excel file must contain the following columns:\n"
 "                        product_code, product_name, quantity, price, uom_name"
 msgstr ""
-"Fisierul Excel trebuie sa contina urmatoarele coloane:\n"
+"Fișierul Excel trebuie să conțină următoarele coloane:\n"
 "                        product_code, product_name, quantity, price, uom_name"
 
 #. module: deltatech_purchase_xls
@@ -230,7 +225,7 @@ msgstr "Fișierul nu conține rânduri de importat."
 #: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
 #, python-format
 msgid "The order is in the %s state"
-msgstr "Comanda este in starea %s"
+msgstr "Comanda se află în starea %s."
 
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_import_purchase_line_form
@@ -240,12 +235,12 @@ msgstr "Aplica"
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields.selection,name:deltatech_purchase_xls.selection__export_purchase_line__state__choose
 msgid "choose"
-msgstr ""
+msgstr "Selectare"
 
 #. module: deltatech_purchase_xls
 #: model:ir.model.fields.selection,name:deltatech_purchase_xls.selection__export_purchase_line__state__get
 msgid "get"
-msgstr ""
+msgstr "Descărcare"
 
 #. module: deltatech_purchase_xls
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_export_purchase_line_form

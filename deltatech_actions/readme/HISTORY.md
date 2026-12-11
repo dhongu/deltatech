@@ -1,3 +1,7 @@
+## 19.0.0.9.14 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.9.13 (2026-11-02)
 
 - The *Database Cleanup* section of the general settings is placed before the developer tools,

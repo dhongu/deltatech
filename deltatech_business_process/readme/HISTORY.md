@@ -1,3 +1,7 @@
+## 19.0.1.9.22 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.9.21 (2026-12-10)
 
 - Test evaluations of steps with the same name keep their own step on import, both from a JSON file

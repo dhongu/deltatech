@@ -39,7 +39,7 @@ msgstr "Facturare automată eșuată"
 #. module: deltatech_invoice_picking_automatically
 #: model:ir.model.fields,field_description:deltatech_invoice_picking_automatically.field_stock_picking_type__create_invoice_automatically
 msgid "Create Invoice Automatically"
-msgstr "Creează automat factura"
+msgstr "Creează automat factură"
 
 #. module: deltatech_invoice_picking_automatically
 #: model:ir.model.fields,field_description:deltatech_invoice_picking_automatically.field_stock_picking__display_name
@@ -86,7 +86,7 @@ msgstr "Tip ridicare"
 #. module: deltatech_invoice_picking_automatically
 #: model:ir.model.fields,field_description:deltatech_invoice_picking_automatically.field_stock_picking_type__post_invoice_automatically
 msgid "Post Invoice Automatically"
-msgstr "Postează automat factura"
+msgstr "Postează automat factură"
 
 #. module: deltatech_invoice_picking_automatically
 #: model:ir.model.fields,help:deltatech_invoice_picking_automatically.field_stock_picking_type__post_invoice_automatically

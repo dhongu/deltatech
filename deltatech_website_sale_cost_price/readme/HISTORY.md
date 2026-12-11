@@ -1,3 +1,7 @@
+## 19.0.1.0.5 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.4 (2026-12-02)
 
 - Fix: the cost adjustment no longer depends on the `price_include` flag of the taxes; *Cost Price Includes Tax* now

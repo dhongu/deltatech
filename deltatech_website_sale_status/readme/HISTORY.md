@@ -1,3 +1,7 @@
+## 19.0.2.0.17 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.2.0.16 (2026-12-03)
 
 - Added the consultant sheet (`readme/FISA_CONSULTANT.md`) with screenshots, the usage guide

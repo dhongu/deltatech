@@ -1,3 +1,7 @@
+## 19.0.2.10.14 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.2.10.13 (2026-12-11)
 
 - The *Production Lot* and *Package* columns of the inventory reports (*Inventory Diff* and

@@ -151,7 +151,7 @@ msgstr "Nume afișat"
 #. module: deltatech_stock_consumption_report
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_consumption_report.view_stock_consumption_report_wizard_form
 msgid "Export XLSX"
-msgstr "Export XLSX"
+msgstr "Exportă în XLSX"
 
 #. module: deltatech_stock_consumption_report
 #: model:ir.model.fields,field_description:deltatech_stock_consumption_report.field_stock_consumption_report_wizard__file_data
@@ -339,3 +339,4 @@ msgstr "Asistent"
 #: code:addons/deltatech_stock_consumption_report/wizard/consumption_report_wizard.py:0
 msgid "Yes"
 msgstr "Da"
+

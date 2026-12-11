@@ -5,7 +5,7 @@
 {
     "name": "Cash Statement Extension",
     "summary": "Align cash statement balances with accounting and book cash differences as entries",
-    "version": "19.0.3.1.4",
+    "version": "19.0.3.1.5",
     "author": "Terrabit,Dorin Hongu",
     "license": "OPL-1",
     "consultant_sheet": "full",

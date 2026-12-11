@@ -930,7 +930,7 @@ msgid ""
 msgstr ""
 "Doar numele asemănătoare dau multe perechi false la numele uzuale (două "
 "persoane diferite numite Ion Popescu în aceeași localitate). Păstrați "
-"condiția de adresă, cu excepția cazului în care adresele sunt în mare parte "
+"condiția de adresa, cu excepția cazului în care adresele sunt în mare parte "
 "goale."
 
 #. module: deltatech_partner_merge

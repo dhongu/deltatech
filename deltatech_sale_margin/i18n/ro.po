@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-10-22 03:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -36,7 +37,7 @@ msgstr ""
 #. module: deltatech_sale_margin
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.res_config_settings_view_form
 msgid "<span class=\"ms-1\">%</span>"
-msgstr ""
+msgstr "<span class=\"ms-1\">%</span>"
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__account_id
@@ -67,7 +68,7 @@ msgstr "Blochează vânzarea"
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_order__can_change_price
 msgid "Can Change Price"
-msgstr ""
+msgstr "Permite modificarea prețului"
 
 #. module: deltatech_sale_margin
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.view_commission_update_purchase_price_form
@@ -100,6 +101,8 @@ msgid ""
 "Check the price only when the order is confirmed, instead of on every change"
 " of a line."
 msgstr ""
+"Verifică prețul doar la confirmarea comenzii, nu la fiecare modificare a "
+"unei linii."
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__commercial_partner_id
@@ -228,6 +231,11 @@ msgid ""
 "• Warn only: nothing is ever blocked. The line is flagged, the order shows a banner, and confirming it leaves a single note in the chatter. Use this when selling below cost is a normal part of the business (perishable goods, stock clearance, commercial gestures) and the point is to make it visible, not to prevent it.\n"
 "• No check: no flag, no banner, no block."
 msgstr ""
+"Cum reacționează sistemul când o linie de comandă de vânzare are un preț sub costul de achiziție sau sub marja minimă.\n"
+"\n"
+"• Blochează vânzarea: comanda nu poate fi confirmată, iar prețul nu poate fi salvat (cu excepția utilizatorilor din grupurile care pot ocoli restricția). Acesta este comportamentul inițial și rămâne opțiunea implicită.\n"
+"• Doar avertizează: nu se blochează nicio acțiune. Linia este marcată, comanda afișează un banner, iar la confirmare se adaugă o singură notă în conversație. Folosiți această opțiune când vânzarea sub cost este o practică obișnuită (produse perisabile, lichidarea stocurilor, gesturi comerciale) și scopul este semnalarea situației, nu împiedicarea ei.\n"
+"• Fără verificare: fără marcaj, banner sau blocare."
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_account_move__id
@@ -245,13 +253,13 @@ msgstr "ID"
 #. module: deltatech_sale_margin
 #: model:ir.model.fields.selection,name:deltatech_sale_margin.selection__sale_margin_report__payment_state__in_payment
 msgid "In Payment"
-msgstr "In plată"
+msgstr "În curs de plată"
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__invoice_id
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.view_sale_margin_report_filter
 msgid "Invoice"
-msgstr "Factura"
+msgstr "Factură"
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__state
@@ -306,6 +314,8 @@ msgid ""
 "Margin percentage below which a sale order line is reported.\n"
 "0 (default) reports only negative margins, i.e. strictly below the purchase price. A negative value tolerates a loss of up to that percentage without reporting it — useful when the warning would otherwise appear on so many orders that nobody reads it any more. A positive value also reports thin but positive margins."
 msgstr ""
+"Procentul marjei sub care este semnalată o linie de comandă de vânzare.\n"
+"Valoarea 0 (implicită) semnalează doar marjele negative, adică prețurile strict sub costul de achiziție. O valoare negativă permite o pierdere de până la procentul indicat fără semnalare — utilă când avertizarea ar apărea atât de des încât nu ar mai fi citită. O valoare pozitivă semnalează și marjele pozitive, dar mici."
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__markup
@@ -316,7 +326,7 @@ msgstr "Adaos (%)"
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__move_type
 msgid "Move Type"
-msgstr "Tip miscare"
+msgstr "Tipul mișcării"
 
 #. module: deltatech_sale_margin
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.view_sale_margin_report_filter
@@ -390,7 +400,7 @@ msgstr "Eroare preț!"
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_order__price_warning_message
 msgid "Price Warning Message"
-msgstr ""
+msgstr "Mesaj de avertizare privind prețul"
 
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_commission_update_purchase_price__price_from_doc
@@ -538,7 +548,7 @@ msgstr "Vânzare sub cost"
 #. module: deltatech_sale_margin
 #: model:res.groups,name:deltatech_sale_margin.group_sale_margin
 msgid "Show purchase price on sale order lines and customer invoice"
-msgstr "Afișează prețul de achiziție în comanda de vânzare și factura client"
+msgstr "Afișează prețul de achiziție în comanda de vânzare și factură client"
 
 #. module: deltatech_sale_margin
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.view_sale_margin_report_filter
@@ -563,7 +573,7 @@ msgstr "Valoare cost"
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,help:deltatech_sale_margin.field_sale_order_line__margin_below_limit
 msgid "The margin of this line is under the configured margin limit."
-msgstr ""
+msgstr "Marja acestei linii este sub limita configurată."
 
 #. module: deltatech_sale_margin
 #. odoo-python
@@ -595,7 +605,7 @@ msgstr "Azi"
 #. module: deltatech_sale_margin
 #: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_margin_report__product_uom
 msgid "Unit of Measure"
-msgstr "Unitatea măsură"
+msgstr "Unitatea de măsură"
 
 #. module: deltatech_sale_margin
 #: model:ir.actions.act_window,name:deltatech_sale_margin.action_commission_update_purchase_price
@@ -645,6 +655,8 @@ msgstr "Ieri"
 msgid ""
 "You are not allowed to change the price or the discount on sale order lines."
 msgstr ""
+"Nu aveți permisiunea să modificați prețul sau reducerea liniilor de comandă "
+"de vânzare."
 
 #. module: deltatech_sale_margin
 #. odoo-python

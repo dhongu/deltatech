@@ -61,4 +61,4 @@ msgstr "ID"
 #. module: deltatech_website_vat_validation
 #: model:ir.model,name:deltatech_website_vat_validation.model_website
 msgid "Website"
-msgstr "Website"
+msgstr "Site web"

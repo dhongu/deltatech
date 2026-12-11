@@ -53,17 +53,17 @@ msgstr "Setări de configurare"
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_product__standard_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_template__standard_price
 msgid "Cost"
-msgstr ""
+msgstr "Cost"
 
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_markup_wizard__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_markup_wizard__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_account_move__display_name
@@ -105,12 +105,12 @@ msgstr "Forțează prețul furnizorului la confirmarea comenzii și a facturii"
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_res_config_settings__id
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_stock_move__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_purchase_price
 #: model:ir.model,name:deltatech_purchase_price.model_account_move
 msgid "Journal Entry"
-msgstr ""
+msgstr "Înregistrare contabilă"
 
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_product__last_purchase_price
@@ -122,12 +122,12 @@ msgstr "Ultimul preț de achiziție"
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_markup_wizard__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare efectuată de"
 
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_markup_wizard__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Data ultimei actualizări"
 
 #. module: deltatech_purchase_price
 #: model:ir.model.fields,field_description:deltatech_purchase_price.field_product_markup_wizard__partner_id
@@ -153,7 +153,7 @@ msgstr "Produs"
 #. module: deltatech_purchase_price
 #: model:ir.model,name:deltatech_purchase_price.model_product_product
 msgid "Product Variant"
-msgstr ""
+msgstr "Variantă de produs"
 
 #. module: deltatech_purchase_price
 #: model:ir.model,name:deltatech_purchase_price.model_purchase_order
@@ -194,7 +194,7 @@ msgstr "Mișcare stoc"
 #. module: deltatech_purchase_price
 #: model:ir.model,name:deltatech_purchase_price.model_product_supplierinfo
 msgid "Supplier Pricelist"
-msgstr "Lista de preturi Furnizor"
+msgstr "Lista de prețuri Furnizor"
 
 #. module: deltatech_purchase_price
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_price.res_config_settings_view_form
@@ -202,21 +202,21 @@ msgid ""
 "The list price will be updated according to trade markup value and the last "
 "purchase price."
 msgstr ""
-"Prețul listei va fi actualizat în funcție de valoarea adaosului comercial și "
-"a ultimul preț de achiziție."
+"Prețul listei va fi actualizat în funcție de valoarea adaosului comercial și"
+" a ultimul preț de achiziție."
 
 #. module: deltatech_purchase_price
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_price.res_config_settings_view_form
 msgid "The price will be added/modified at PO validation and bill validation."
 msgstr ""
-"Prețul va fi adăugat sau modificat la confirmarea comenzii de achiziție și la "
-"validarea facturii."
+"Prețul va fi adăugat sau modificat la confirmarea comenzii de achiziție și "
+"la validarea facturii."
 
 #. module: deltatech_purchase_price
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_price.res_config_settings_view_form
 msgid ""
-"The product's supplier price will be allways overwritten with the price from "
-"the purchase order."
+"The product's supplier price will be allways overwritten with the price from"
+" the purchase order."
 msgstr ""
 "Prețul furnizorului produsului va fi întotdeauna suprascris cu prețul din "
 "comanda de achiziție."
@@ -224,7 +224,8 @@ msgstr ""
 #. module: deltatech_purchase_price
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_price.res_config_settings_view_form
 msgid ""
-"The supplier will be added to the product when a purchase order is confirmed."
+"The supplier will be added to the product when a purchase order is "
+"confirmed."
 msgstr ""
 "Furnizorul va fi adăugat la produs atunci când o comandă de achiziție este "
 "confirmată."
@@ -254,10 +255,12 @@ msgstr "Actualizează prețul standard"
 #: model:ir.model.fields,help:deltatech_purchase_price.field_product_template__standard_price
 msgid ""
 "Value of the product (automatically computed in AVCO).\n"
-"        Used to value the product when the purchase cost is not known (e.g. "
-"inventory adjustment).\n"
+"        Used to value the product when the purchase cost is not known (e.g. inventory adjustment).\n"
 "        Used to compute margins on sale orders."
 msgstr ""
+"Valoarea produsului (calculată automat prin metoda costului mediu ponderat).\n"
+"        Se folosește pentru evaluarea produsului atunci când costul de achiziție nu este cunoscut (de exemplu, la ajustarea stocului).\n"
+"        Se folosește la calcularea marjelor comenzilor de vânzare."
 
 #. module: deltatech_purchase_price
 #. odoo-python
@@ -266,44 +269,35 @@ msgid ""
 "You cannot update the supplier price here. Please edit the supplier info "
 "separately"
 msgstr ""
-"Pretul de achizitie nu se poate modifica in acest ecran. Completeaza pretul "
-"in linia comenzii de achizitie, editeaza produsul sau lista de preturi "
-"furnizor"
+"Prețul furnizorului nu poate fi modificat aici. Actualizați separat informațiile furnizorului sau modificați prețul în linia comenzii de achiziție, în produs ori în lista de prețuri a furnizorului."
 
 #. module: deltatech_purchase_price
 #: model:ir.model,name:deltatech_purchase_price.model_product_markup_wizard
 msgid "product.markup.wizard"
-msgstr ""
+msgstr "product.markup.wizard"
 
 #~ msgid ""
 #~ "Base price for computation.\n"
 #~ "Sales Price: The base price will be the Sales Price.\n"
 #~ "Cost Price : The base price will be the cost price.\n"
-#~ "Other Pricelist : Computation of the base price based on another "
-#~ "Pricelist."
+#~ "Other Pricelist : Computation of the base price based on another Pricelist."
 #~ msgstr ""
 #~ "Preț de bază pentru calcul.\n"
 #~ "Prețul de vânzare: Prețul de bază va fi Prețul de vânzare.\n"
 #~ "Prețul costului: Prețul de bază va fi prețul costului.\n"
-#~ "Altă listă de prețuri: calculul prețului de bază bazat pe o altă listă de "
-#~ "prețuri."
+#~ "Altă listă de prețuri: calculul prețului de bază bazat pe o altă listă de prețuri."
 
 #~ msgid ""
-#~ "In Standard Price & AVCO: value of the product (automatically computed in "
-#~ "AVCO).\n"
-#~ "        In FIFO: value of the next unit that will leave the stock "
-#~ "(automatically computed).\n"
-#~ "        Used to value the product when the purchase cost is not known "
-#~ "(e.g. inventory adjustment).\n"
+#~ "In Standard Price & AVCO: value of the product (automatically computed in AVCO).\n"
+#~ "        In FIFO: value of the next unit that will leave the stock (automatically computed).\n"
+#~ "        Used to value the product when the purchase cost is not known (e.g. inventory adjustment).\n"
 #~ "        Used to compute margins on sale orders."
 #~ msgstr ""
-#~ "In Prețul Standard & AVCO: valoarea produsului (calculată automat în "
-#~ "AVCO).\n"
-#~ "        In FIFO: valoarea următoarei unități care va ieși din stoc "
-#~ "(calculată automat).\n"
-#~ "        Folosit pentru a evalua produsul atunci când costul achiziției nu "
-#~ "este cunoscut (de ex. ajustarea stocului).\n"
+#~ "In Prețul Standard & AVCO: valoarea produsului (calculată automat în AVCO).\n"
+#~ "        In FIFO: valoarea următoarei unități care va ieși din stoc (calculată automat).\n"
+#~ "        Folosit pentru a evalua produsul atunci când costul achiziției nu este cunoscut (de ex. ajustarea stocului).\n"
 #~ "        Folosit pentru a calcula marjele pe ordinele de vânzare."
 
 #~ msgid "Product Template"
 #~ msgstr "Șablon produs"
+

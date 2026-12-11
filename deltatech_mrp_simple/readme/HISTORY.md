@@ -1,3 +1,7 @@
+## 19.0.1.1.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.7 (2026-11-27)
 
 - Fixed SIMPLE-007: the production button on the sale order raised an

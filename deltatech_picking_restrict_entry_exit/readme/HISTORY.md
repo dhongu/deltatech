@@ -1,3 +1,7 @@
+## 19.0.0.0.16 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.0.15 (2026-11-03)
 
 - Description, summary and banner rewritten after the code: the creation of a transfer without

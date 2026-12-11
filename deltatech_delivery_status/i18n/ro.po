@@ -115,7 +115,7 @@ msgstr "Amână livrarea"
 #. module: deltatech_delivery_status
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_crm_team__postpone_payment_transfer
 msgid "Postpone delivery for transfer payment"
-msgstr "Amână livrarea pentru plata prin transfer"
+msgstr "Amână livrarea pentru plată prin transfer"
 
 #. module: deltatech_delivery_status
 #: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_order_form

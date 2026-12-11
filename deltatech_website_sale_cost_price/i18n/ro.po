@@ -72,4 +72,4 @@ msgstr "Prețul de cost este păstrat cu taxele incluse pe produs"
 #. module: deltatech_website_sale_cost_price
 #: model:ir.model,name:deltatech_website_sale_cost_price.model_website
 msgid "Website"
-msgstr "Pagină web"
+msgstr "Site web"

@@ -1,3 +1,7 @@
+## 19.0.1.4.1 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.4.0 (2026-10-22)
 
 - New website option **Category Icon Order** (Website > Configuration >

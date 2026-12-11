@@ -1094,12 +1094,12 @@ msgstr ""
 #. module: deltatech_stock_disassembly
 #: model:ir.model.fields,field_description:deltatech_stock_disassembly.field_stock_disassembly__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaje website"
+msgstr "Mesaje de pe site-ul web"
 
 #. module: deltatech_stock_disassembly
 #: model:ir.model.fields,help:deltatech_stock_disassembly.field_stock_disassembly__website_message_ids
 msgid "Website communication history"
-msgstr "Istoric comunicare website"
+msgstr "Istoricul comunicărilor de pe site-ul web"
 
 #. module: deltatech_stock_disassembly
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_disassembly.report_stock_disassembly_document

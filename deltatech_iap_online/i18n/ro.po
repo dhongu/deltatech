@@ -96,7 +96,9 @@ msgstr "Credite consumate"
 #: model:ir.model.fields,help:deltatech_iap_online.field_x_iap_online_request_x_cost
 msgid ""
 "Credits charged by the Terrabit server for this request (1 credit = 1 EUR)."
-msgstr "Creditele taxate de serverul Terrabit pentru această cerere (1 credit = 1 EUR)."
+msgstr ""
+"Creditele taxate de serverul Terrabit pentru această cerere (1 credit = 1 "
+"EUR)."
 
 #. module: deltatech_iap_online
 #: model:ir.model.fields,help:deltatech_iap_online.field_x_iap_online_request_x_balance_after
@@ -128,7 +130,9 @@ msgstr "Model document"
 msgid ""
 "Each charged answer of a Terrabit service shows here, with the credits used "
 "and left."
-msgstr "Aici apare fiecare răspuns taxat al unui serviciu Terrabit, cu creditele consumate și cele rămase."
+msgstr ""
+"Aici apare fiecare răspuns taxat al unui serviciu Terrabit, cu creditele "
+"consumate și cele rămase."
 
 #. module: deltatech_iap_online
 #: model:ir.model.fields,field_description:deltatech_iap_online.field_x_iap_online_request_x_error
@@ -196,7 +200,9 @@ msgstr "URL server"
 msgid ""
 "Server action of the service module that writes the answer of a request "
 "(context: iap_answer)"
-msgstr "Acțiunea server a modulului de serviciu care scrie răspunsul unei cereri (context: iap_answer)"
+msgstr ""
+"Acțiunea server a modulului de serviciu care scrie răspunsul unei cereri "
+"(context: iap_answer)"
 
 #. module: deltatech_iap_online
 #: model:ir.model.fields,field_description:deltatech_iap_online.field_x_iap_online_request_x_service_id
@@ -307,4 +313,5 @@ msgstr "În așteptare"
 msgid ""
 "register: activation; balance: credits left; request: a request of the "
 "service"
-msgstr "register: activare; balance: credite rămase; request: o cerere a serviciului"
+msgstr ""
+"register: activare; balance: credite rămase; request: o cerere a serviciului"

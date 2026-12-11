@@ -23,7 +23,7 @@ msgid ""
 "            "
 msgstr ""
 "\n"
-"                    ${object.company_id.name}: Ne bucuram sa va informam ca a fost confirmata comanda order  ${object.name}.\n"
+"                {{ (object.company_id.name + ': Vă informăm că a fost confirmată comanda nr. ' + object.name + '.' ) }}\n"
 "            "
 
 #. module: deltatech_sms_sale
@@ -34,7 +34,7 @@ msgid ""
 "            "
 msgstr ""
 "\n"
-"                    ${object.company_id.name}: Ne bucuram sa va informam ca a fost plasata comanda  order ${object.name}.\n"
+"                {{ (object.company_id.name + ': Vă informăm că a fost plasată comanda nr. ' + object.name + '.' ) }}\n"
 "            "
 
 #. module: deltatech_sms_sale
@@ -99,13 +99,13 @@ msgstr "Șablon SMS plasare comandă"
 #: model:ir.model.fields,help:deltatech_sms_sale.field_res_company__sale_order_sms_confirm_template_id
 #: model:ir.model.fields,help:deltatech_sms_sale.field_res_config_settings__sale_order_sms_confirm_template_id
 msgid "SMS sent to the customer once the sale order is confirmed."
-msgstr "SMS trimis clientului odată cu confirmarea comenzii de vânzare"
+msgstr "SMS trimis clientului după confirmarea comenzii de vânzare."
 
 #. module: deltatech_sms_sale
 #: model:ir.model.fields,help:deltatech_sms_sale.field_res_company__sale_order_sms_post_template_id
 #: model:ir.model.fields,help:deltatech_sms_sale.field_res_config_settings__sale_order_sms_post_template_id
 msgid "SMS sent to the customer once the sale order is posted from website."
-msgstr "SMS trimis clientului odată cu plasarea comenzii de vânzare"
+msgstr "SMS trimis clientului după plasarea comenzii de vânzare pe site."
 
 #. module: deltatech_sms_sale
 #: model:sms.template,name:deltatech_sms_sale.sms_template_data_sale_order_post
@@ -115,7 +115,7 @@ msgstr "Plasare comandă vânzare: Trimite SMS"
 #. module: deltatech_sms_sale
 #: model:sms.template,name:deltatech_sms_sale.sms_template_data_sale_order_confirm
 msgid "Sale Order confirm: Send by SMS Text Message"
-msgstr "Comfirmare comandă vanzare: Trimite SMS "
+msgstr "Comfirmare comandă vânzare: Trimite SMS "
 
 #. module: deltatech_sms_sale
 #: model:ir.model,name:deltatech_sms_sale.model_sale_order
@@ -125,9 +125,9 @@ msgstr "Comandă de vânzare"
 #. module: deltatech_sms_sale
 #: model_terms:ir.ui.view,arch_db:deltatech_sms_sale.res_config_settings_view_form_sale
 msgid "Send an automatic SMS Text Message when the Sale Order is confirmed."
-msgstr "Trimite automat un SMS când comanda de vânzare este confirmată"
+msgstr "Trimite automat un SMS când comanda de vânzare este confirmată."
 
 #. module: deltatech_sms_sale
 #: model_terms:ir.ui.view,arch_db:deltatech_sms_sale.res_config_settings_view_form_sale
 msgid "Send an automatic SMS Text Message when the Sale Order is posted."
-msgstr "Trimite automat un SMS când comanda de vânzare este plasată"
+msgstr "Trimite automat un SMS când comanda de vânzare este plasată."

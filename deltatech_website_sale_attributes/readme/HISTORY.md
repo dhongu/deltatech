@@ -1,3 +1,7 @@
+## 19.0.1.0.7 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.6 (2026-11-03)
 
 - Description rewritten after the code: the module adds a *Visibility* (Visible / Hidden) field on

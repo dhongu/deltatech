@@ -305,7 +305,7 @@ msgstr "Sumarul următoarei activități"
 #. module: deltatech_followup
 #: model:ir.model.fields,field_description:deltatech_followup.field_account_invoice_followup__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul următoarei activități"
 
 #. module: deltatech_followup
 #: model:ir.model.fields,field_description:deltatech_followup.field_account_invoice_followup__message_needaction_counter
@@ -416,10 +416,10 @@ msgstr ""
 "$payment_term_id=termenul de plată al facturii,\n"
 "$date_invoice=data facturii,\n"
 "$date_due=data scadentă a facturii,\n"
-"$amount_untaxed=suma fără TVA,\n"
-"$amount_tax=suma TVA,\n"
-"$amount_total=suma totală,\n"
-"$amount_due=suma de plată (rest),\n"
+"$amount_untaxed=sumă fără TVA,\n"
+"$amount_tax=sumă TVA,\n"
+"$amount_total=sumă totală,\n"
+"$amount_due=sumă de plată (rest),\n"
 "$currency=moneda facturii\n"
 "Totalurile $total_debit, $total_all_debit și $total_due_debit se pot folosi doar în corpul șablonului de e-mail."
 
@@ -436,12 +436,12 @@ msgstr "Folosește moneda clientului"
 #. module: deltatech_followup
 #: model:ir.model.fields,field_description:deltatech_followup.field_account_invoice_followup__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaje Website"
+msgstr "Mesaje de pe site-ul web"
 
 #. module: deltatech_followup
 #: model:ir.model.fields,help:deltatech_followup.field_account_invoice_followup__website_message_ids
 msgid "Website communication history"
-msgstr "Istoric comunicare website"
+msgstr "Istoricul comunicărilor de pe site-ul web"
 
 #. module: deltatech_followup
 #. odoo-python

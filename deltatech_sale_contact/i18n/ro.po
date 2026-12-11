@@ -43,9 +43,9 @@ msgstr "Factură verde"
 #: model:ir.model.fields,help:deltatech_sale_contact.field_res_partner__print_green_invoice
 #: model:ir.model.fields,help:deltatech_sale_contact.field_res_users__print_green_invoice
 msgid ""
-"The partner prefers paperless invoices: when the invoice is sent, the PDF is "
-"not downloaded by default (it is e-mailed instead). It can still be "
+"The partner prefers paperless invoices: when the invoice is sent, the PDF is"
+" not downloaded by default (it is e-mailed instead). It can still be "
 "downloaded on demand."
 msgstr ""
-"Partenerul preferă facturi fără hârtie: la trimiterea facturii, PDF-ul nu "
-"se mai descarcă implicit (se trimite pe e-mail). Se poate descărca la cerere."
+"Partenerul preferă facturi fără hârtie: la trimiterea facturii, PDF-ul nu se"
+" mai descarcă implicit (se trimite pe e-mail). Se poate descărca la cerere."

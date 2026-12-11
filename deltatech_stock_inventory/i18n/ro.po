@@ -126,17 +126,17 @@ msgstr "Activități"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Decor pentru excepții de activitate"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Stare activitate"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Pictograma tipului de activitate"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields.selection,name:deltatech_stock_inventory.selection__stock_warehouse__kanban_display_stock__all
@@ -172,7 +172,7 @@ msgstr "Permite să începeți cu un inventar gol."
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Număr de atașamente"
 
 #. module: deltatech_stock_inventory
 #: model_terms:ir.actions.act_window,help:deltatech_stock_inventory.action_inventory_form
@@ -181,6 +181,9 @@ msgid ""
 "                Manual inventory adjustments can also be performed and pre-filled with\n"
 "                suggested counted quantity."
 msgstr ""
+"Scanerul de coduri de bare poate fi activat din setările inventarului.\n"
+"                Ajustările manuale de inventar pot fi, de asemenea, efectuate și precompletate cu\n"
+"                cantitatea numărată sugerată."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__can_archive_svl
@@ -383,6 +386,8 @@ msgid ""
 "Display manual location fields on products and inventory (Rack/Row/Shelf/Case).\n"
 "Recommended when you are NOT using putaway rules."
 msgstr ""
+"Afișează câmpurile pentru locațiile manuale pe produse și în inventar (raft/rând/poliță/cutie).\n"
+"Recomandat dacă NU utilizați reguli de plasare."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_warehouse__kanban_display_stock
@@ -423,27 +428,27 @@ msgstr "STOC LIBER"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Urmăritori"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Urmăritori (parteneri)"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Pictogramă Font Awesome, de exemplu fa-tasks"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_product_replenish__reference_id
 msgid "Grupare"
-msgstr ""
+msgstr "Grupare"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Are mesaj"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_product_product__id
@@ -463,28 +468,28 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_return_picking__id
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_warehouse__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Pictogramă"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Pictogramă pentru indicarea unei activități cu excepții."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Dacă este bifată, mesajele noi necesită atenția dvs."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__message_has_error
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Dacă este bifată, unele mesaje au o eroare de livrare."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__date
@@ -492,6 +497,8 @@ msgid ""
 "If the inventory adjustment is not validated, date at which the theoretical quantities have been checked.\n"
 "If the inventory adjustment is validated, date at which the inventory adjustment has been validated."
 msgstr ""
+"Dacă ajustarea de inventar nu este validată, data la care au fost verificate cantitățile teoretice.\n"
+"Dacă ajustarea de inventar este validată, data la care aceasta a fost validată."
 
 #. module: deltatech_stock_inventory
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
@@ -499,6 +506,8 @@ msgid ""
 "If you cancel this inventory adjustment, all its inventory adjustment lines "
 "will be lost. Are you sure you want to discard it ?"
 msgstr ""
+"Dacă anulați această ajustare de inventar, toate liniile sale se vor pierde."
+" Sigur doriți să o abandonați?"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields.selection,name:deltatech_stock_inventory.selection__stock_inventory__state__confirm
@@ -621,12 +630,12 @@ msgstr ""
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__is_editable
 msgid "Is Editable"
-msgstr ""
+msgstr "Este Editabil"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_is_follower
 msgid "Is Follower"
-msgstr ""
+msgstr "Este urmăritor"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__is_ok
@@ -636,7 +645,7 @@ msgstr "E Ok"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__is_price_editable
 msgid "Is Price Editable"
-msgstr ""
+msgstr "Prețul poate fi editat"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_warehouse__kanban_display_stock
@@ -694,7 +703,7 @@ msgstr "locații"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__prod_lot_id
 msgid "Lot/Serial Number"
-msgstr "Lot/numar serial"
+msgstr "Lot/număr serial"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields.selection,name:deltatech_stock_inventory.selection__stock_warehouse__kanban_display_stock__main
@@ -725,12 +734,12 @@ msgstr "Inventar unit"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Eroare la livrarea mesajului"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Mesaje"
 
 #. module: deltatech_stock_inventory
 #: model:ir.actions.server,name:deltatech_stock_inventory.move_product_to_location
@@ -740,7 +749,7 @@ msgstr "Mută produsul în locație"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Termenul activității mele"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__name
@@ -764,17 +773,17 @@ msgstr "Inventar nou pentru Not ok"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Termenul următoarei activități"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Descrierea următoarei activități"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipul următoarei activități"
 
 #. module: deltatech_stock_inventory
 #. odoo-python
@@ -796,22 +805,22 @@ msgstr "Notă"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_needaction_counter
 msgid "Number of Actions"
-msgstr ""
+msgstr "Numărul de acțiuni"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_has_error_counter
 msgid "Number of errors"
-msgstr ""
+msgstr "Numărul de erori"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Numărul mesajelor care necesită o acțiune"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Numărul mesajelor cu eroare de livrare"
 
 #. module: deltatech_stock_inventory
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.stock_inventory_line_tree
@@ -952,7 +961,7 @@ msgstr "Raft"
 #. odoo-python
 #: code:addons/deltatech_stock_inventory/wizard/product_replenish.py:0
 msgid "Reaprovizionare %(warehouse)s %(date)s"
-msgstr ""
+msgstr "Reaprovizionare %(warehouse)s %(date)s"
 
 #. module: deltatech_stock_inventory
 #. odoo-python
@@ -960,6 +969,8 @@ msgstr ""
 msgid ""
 "Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit."
 msgstr ""
+"Reaprovizionarea pentru acest produs și depozit a fost deja efectuată "
+"astăzi."
 
 #. module: deltatech_stock_inventory
 #: model:ir.actions.server,name:deltatech_stock_inventory.model_stock_inventory_line_action_recompute_quantity
@@ -1015,7 +1026,7 @@ msgstr "Rând"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr ""
+msgstr "Eroare la livrarea SMS-ului"
 
 #. module: deltatech_stock_inventory
 #: model:ir.actions.server,name:deltatech_stock_inventory.model_stock_inventory_line_action_reset_product_qty
@@ -1096,6 +1107,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: termenul a fost depășit\n"
+"Astăzi: data activității este astăzi\n"
+"Planificată: activități viitoare."
 
 #. module: deltatech_stock_inventory
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_product_template_warehouse_form
@@ -1184,7 +1199,7 @@ msgstr "Transfer"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipul activității cu excepții înregistrate."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__unit_value
@@ -1284,12 +1299,12 @@ msgstr "Depozitul trebuie să fie unic pe produs!"
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Mesaje de pe site-ul web"
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Istoricul comunicărilor de pe site-ul web"
 
 #. module: deltatech_stock_inventory
 #. odoo-python
@@ -1324,6 +1339,8 @@ msgid ""
 "You cannot set a negative product quantity in an inventory line:\n"
 "\t%(product_name)s - qty: %(product_qty)s"
 msgstr ""
+"Nu puteți seta o cantitate negativă pentru un produs pe o linie de inventar:\n"
+"\t%(product_name)s - cantitate: %(product_qty)s"
 
 #. module: deltatech_stock_inventory
 #. odoo-python
@@ -1347,6 +1364,33 @@ msgstr "ex. Inventar anual"
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_stock_inventory_merge_form
 msgid "or"
 msgstr "sau"
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_res_config_settings__kanban_stock_warehouse_sequence
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.res_config_settings_view_form_deltatech_stock_inventory
+msgid "Kanban stock by warehouse sequence"
+msgstr "Stoc în kanban după secvența depozitelor"
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_res_config_settings__kanban_stock_warehouse_sequence
+msgid ""
+"List the stock per warehouse on the product Kanban in the order of the "
+"warehouses (Inventory > Configuration > Warehouses, drag to reorder) instead"
+" of alphabetically by name."
+msgstr ""
+"Stocul pe depozite din kanban-ul de produse se afișează în ordinea "
+"depozitelor (Inventar > Configurare > Depozite, ordonare prin tragere), nu "
+"alfabetic după nume."
+
+#. module: deltatech_stock_inventory
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.res_config_settings_view_form_deltatech_stock_inventory
+msgid ""
+"List the stock per warehouse on the product Kanban in the order of the "
+"warehouses (drag to reorder them in the Warehouses list), not "
+"alphabetically."
+msgstr ""
+"Stocul pe depozite din kanban-ul de produse se afișează în ordinea "
+"depozitelor (ordonați-le prin tragere în lista Depozite), nu alfabetic."
 
 #~ msgid "Active"
 #~ msgstr "Activ"
@@ -1372,25 +1416,3 @@ msgstr "sau"
 
 #~ msgid "Stock Valuation Layer"
 #~ msgstr "Nivel evaluare stoc"
-
-#. module: deltatech_stock_inventory
-#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_res_config_settings__kanban_stock_warehouse_sequence
-#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.res_config_settings_view_form_deltatech_stock_inventory
-msgid "Kanban stock by warehouse sequence"
-msgstr "Stoc în kanban după secvența depozitelor"
-
-#. module: deltatech_stock_inventory
-#: model:ir.model.fields,help:deltatech_stock_inventory.field_res_config_settings__kanban_stock_warehouse_sequence
-msgid ""
-"List the stock per warehouse on the product Kanban in the order of the "
-"warehouses (Inventory > Configuration > Warehouses, drag to reorder) instead"
-" of alphabetically by name."
-msgstr "Stocul pe depozite din kanban-ul de produse se afișează în ordinea depozitelor (Inventar > Configurare > Depozite, ordonare prin tragere), nu alfabetic după nume."
-
-#. module: deltatech_stock_inventory
-#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.res_config_settings_view_form_deltatech_stock_inventory
-msgid ""
-"List the stock per warehouse on the product Kanban in the order of the "
-"warehouses (drag to reorder them in the Warehouses list), not "
-"alphabetically."
-msgstr "Stocul pe depozite din kanban-ul de produse se afișează în ordinea depozitelor (ordonați-le prin tragere în lista Depozite), nu alfabetic."

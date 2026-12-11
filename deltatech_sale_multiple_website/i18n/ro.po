@@ -54,13 +54,13 @@ msgstr "Linie comandă de vânzare"
 #: model:ir.model.fields,field_description:deltatech_sale_multiple_website.field_product_product__check_min_website
 #: model:ir.model.fields,field_description:deltatech_sale_multiple_website.field_product_template__check_min_website
 msgid "Website Check Quantity"
-msgstr "Verifică cantitatea pe website"
+msgstr "Verifică cantitatea pe site-ul web"
 
 #. module: deltatech_sale_multiple_website
 #: model:ir.model.fields,help:deltatech_sale_multiple_website.field_product_product__check_min_website
 #: model:ir.model.fields,help:deltatech_sale_multiple_website.field_product_template__check_min_website
 msgid "Apply minimum and multiple quantity rules only on the website."
-msgstr "Aplică regulile de cantitate minimă și multiplă numai pe website."
+msgstr "Aplică regulile de cantitate minimă și multiplă numai pe site-ul web."
 
 #. module: deltatech_sale_multiple_website
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_multiple_website.cart_line_description_following_lines
@@ -102,9 +102,12 @@ msgstr "Multiplu de cantitate"
 #. odoo-javascript
 #: code:addons/deltatech_sale_multiple_website/static/src/js/qty_popover.esm.js:0
 msgid "Quantity must be a multiple of %s (e.g. %s, %s, %s...)."
-msgstr "Cantitatea trebuie să fie un multiplu de %s (de exemplu %s, %s, %s...)."
+msgstr ""
+"Cantitatea trebuie să fie un multiplu de %s (de exemplu %s, %s, %s...)."
 
 #. module: deltatech_sale_multiple_website
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_multiple_website.product_qty_restrictions
 msgid "Quantity must be a multiple of {{0}} (e.g. {{1}}, {{2}}, {{3}}...)."
-msgstr "Cantitatea trebuie să fie un multiplu de {{0}} (de exemplu {{1}}, {{2}}, {{3}}...)."
+msgstr ""
+"Cantitatea trebuie să fie un multiplu de {{0}} (de exemplu {{1}}, {{2}}, "
+"{{3}}...)."

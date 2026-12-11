@@ -29,14 +29,18 @@ msgstr "Finalizat"
 #. module: deltatech_purchase_picking_status
 #: model:ir.model.fields.selection,name:deltatech_purchase_picking_status.selection__purchase_order__picking_status__in_progress
 msgid "In Progress"
-msgstr "In desfasurare"
+msgstr ""
+"În desfășurare"
 
 #. module: deltatech_purchase_picking_status
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_picking_status.view_purchase_order_filter_picking_status
 msgid "In progress"
-msgstr "In desfasurare"
+msgstr ""
+"În desfășurare"
 
 #. module: deltatech_purchase_picking_status
 #: model:ir.model,name:deltatech_purchase_picking_status.model_purchase_order
 msgid "Purchase Order"
 msgstr "Comandă de achiziție"
+
+

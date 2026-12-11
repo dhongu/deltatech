@@ -157,7 +157,7 @@ msgid ""
 "2025/1960), on the /garantie page"
 msgstr ""
 "Notificarea armonizată privind garanția legală de conformitate (Regulamentul"
-" (UE) 2025/1960), pe pagina /garantie"
+" (UE) 2025/1960), pe pagină /garantie"
 
 #. module: deltatech_website_legal_guarantee
 #: model_terms:ir.ui.view,arch_db:deltatech_website_legal_guarantee.legal_guarantee_page
@@ -228,7 +228,7 @@ msgstr "Garanția legală de conformitate"
 #: model:ir.model.fields,field_description:deltatech_website_legal_guarantee.field_res_config_settings__legal_guarantee_product
 #: model:ir.model.fields,field_description:deltatech_website_legal_guarantee.field_website__legal_guarantee_product
 msgid "Legal guarantee on product page"
-msgstr "Garanția legală pe pagina de produs"
+msgstr "Garanția legală pe pagină de produs"
 
 #. module: deltatech_website_legal_guarantee
 #: model_terms:ir.ui.view,arch_db:deltatech_website_legal_guarantee.legal_guarantee_notice
@@ -302,7 +302,7 @@ msgstr ""
 #. module: deltatech_website_legal_guarantee
 #: model:ir.model,name:deltatech_website_legal_guarantee.model_website
 msgid "Website"
-msgstr "Pagină web"
+msgstr "Site web"
 
 #. module: deltatech_website_legal_guarantee
 #: model_terms:ir.ui.view,arch_db:deltatech_website_legal_guarantee.legal_guarantee_page

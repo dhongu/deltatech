@@ -6,7 +6,7 @@
 {
     "name": "Product Category Colors",
     "summary": "Assign a color to product categories for quicker visual identification",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Sales",

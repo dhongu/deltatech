@@ -18,7 +18,7 @@ msgstr ""
 #. module: deltatech_ledger
 #: model:ir.actions.report,print_report_name:deltatech_ledger.action_report_ledger
 msgid "'Ledger'"
-msgstr ""
+msgstr "'Registru'"
 
 #. module: deltatech_ledger
 #: model_terms:ir.ui.view,arch_db:deltatech_ledger.view_ledger_form
@@ -376,7 +376,7 @@ msgstr "Sumarul următoarei activități"
 #. module: deltatech_ledger
 #: model:ir.model.fields,field_description:deltatech_ledger.field_ledger_ledger__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul următoarei activități"
 
 #. module: deltatech_ledger
 #: model_terms:ir.ui.view,arch_db:deltatech_ledger.report_ledger_document

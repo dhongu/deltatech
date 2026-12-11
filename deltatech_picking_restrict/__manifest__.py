@@ -3,7 +3,7 @@
 {
     "name": "Picking Validation Restrict",
     "summary": "Restrict picking validation to a certain security group",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.4",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",

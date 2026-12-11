@@ -166,7 +166,7 @@ msgid ""
 "Deletes old auto-generated invoice PDFs, including the ones attached to the "
 "outgoing email message rather than to the invoice itself."
 msgstr ""
-"Șterge PDF-urile de factură generate automat, inclusiv pe cele atașate "
+"Șterge PDF-urile de factura generate automat, inclusiv pe cele atașate "
 "mesajului de email trimis, nu facturii în sine."
 
 #. module: deltatech_actions

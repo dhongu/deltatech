@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.5 (2026-12-07)
 
 - The order SMS are queued in the order transaction and sent by the SMS queue after the commit, no longer sent directly: a rolled-back confirmation sends no SMS and a retried one does not send it twice.

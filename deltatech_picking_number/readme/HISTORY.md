@@ -1,3 +1,7 @@
+## 19.0.1.0.4 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.3 (2026-12-08)
 
 - Backorders, returns and duplicated transfers no longer inherit the request number of the original transfer (`request_number` is not copied). They can be numbered and deleted again. The migration clears the request number inherited by existing copies (transfers whose reference differs from their request number).

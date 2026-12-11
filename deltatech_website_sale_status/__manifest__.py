@@ -5,7 +5,7 @@
     "name": "eCommerce Sale Order status",
     "category": "Website",
     "summary": "Order stage from stock and courier status, in the back office and the customer portal",
-    "version": "19.0.2.0.16",
+    "version": "19.0.2.0.17",
     "license": "OPL-1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",

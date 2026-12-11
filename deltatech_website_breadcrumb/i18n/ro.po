@@ -31,7 +31,7 @@ msgstr "Numele produsului în firul de navigare"
 #: model_terms:ir.ui.view,arch_db:deltatech_website_breadcrumb.res_config_settings_view_form
 msgid "Show the product name at the end of the breadcrumb of the product page"
 msgstr ""
-"Afișează numele produsului la sfârșitul firului de navigare din pagina de "
+"Afișează numele produsului la sfârșitul firului de navigare din pagină de "
 "produs"
 
 #. module: deltatech_website_breadcrumb

@@ -299,7 +299,8 @@ msgstr ""
 msgid ""
 "A packaging material belongs either to a product or to a product category."
 msgstr ""
-"Un material de ambalare aparține fie unui produs, fie unei categorii de produse."
+"Un material de ambalare aparține fie unui produs, fie unei categorii de "
+"produse."
 
 #. module: deltatech_report_packaging
 #: model:ir.model.fields,field_description:deltatech_report_packaging.field_product_product__inherited_packaging_material_ids
@@ -315,7 +316,8 @@ msgid ""
 "own. Configuring a material on the product replaces all of them."
 msgstr ""
 "Materiale pe care produsul le preia de la categoria sa cât timp nu are "
-"materiale proprii. Configurarea unui material pe produs le înlocuiește pe toate."
+"materiale proprii. Configurarea unui material pe produs le înlocuiește pe "
+"toate."
 
 #. module: deltatech_report_packaging
 #: model:ir.model.fields,field_description:deltatech_report_packaging.field_packaging_product_material__categ_id
