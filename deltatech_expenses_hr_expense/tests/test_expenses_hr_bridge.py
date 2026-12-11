@@ -295,3 +295,54 @@ class TestExpensesHrBridge(TestExpenses):
         with self.assertRaises(UserError):
             deduction._import_hr_expenses(expense)
         self.assertFalse(expense.expenses_deduction_id)
+
+    def test_company_paid_expense_not_imported(self):
+        """O cheltuială plătită de companie (payment_mode=company_account) nu este eligibilă pentru
+        decont și nu poate fi preluată nici prin apel direct: altfel plata companiei ar fi stinsă
+        din avansul angajatului (EXPHR-002). Cea plătită de angajat rămâne eligibilă."""
+        deduction = self.env["deltatech.expenses.deduction"].create(
+            {
+                "date_advance": fields.Date.today(),
+                "employee_id": self.employee.id,
+                "journal_id": self.cash_journal.id,
+                "expense_journal_id": self.adv_journal.id,
+                "journal_diem_id": self.diary_journal.id,
+                "account_diem_id": self.acc_exp.id,
+            }
+        )
+        product = self.env["product.product"].create({"name": "Cheltuiala", "can_be_expensed": True, "type": "consu"})
+        own_expense, company_expense = self.env["hr.expense"].create(
+            [
+                {
+                    "name": "Platita de angajat",
+                    "employee_id": self.employee.id,
+                    "product_id": product.id,
+                    "total_amount_currency": 50.0,
+                    "account_id": self.acc_exp.id,
+                    "payment_mode": "own_account",
+                },
+                {
+                    "name": "Platita cu cardul firmei",
+                    "employee_id": self.employee.id,
+                    "product_id": product.id,
+                    "total_amount_currency": 80.0,
+                    "account_id": self.acc_exp.id,
+                    "payment_mode": "company_account",
+                },
+            ]
+        )
+        (own_expense | company_expense).approval_state = "approved"
+
+        eligible = deduction._eligible_hr_expenses()
+        self.assertIn(own_expense, eligible)
+        self.assertNotIn(company_expense, eligible)
+
+        wizard = (
+            self.env["deltatech.expenses.import.hr"].with_context(default_expenses_deduction_id=deduction.id).create({})
+        )
+        self.assertNotIn(company_expense, wizard.expense_ids)
+
+        with self.assertRaises(UserError):
+            deduction._import_hr_expenses(company_expense)
+        self.assertFalse(deduction.expenses_line_ids)
+        self.assertFalse(company_expense.expenses_deduction_id)

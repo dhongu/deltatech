@@ -146,10 +146,11 @@ msgstr "Cheltuiala hr.expense din care a fost preluată această linie."
 #: code:addons/deltatech_expenses_hr_expense/models/deltatech_expenses_deduction.py:0
 msgid ""
 "The following expenses cannot be added to this expenses deduction (different"
-" employee or company, ineligible state or already posted): %s"
+" employee or company, ineligible state, already posted or paid by the "
+"company): %s"
 msgstr ""
 "Următoarele cheltuieli nu pot fi preluate în acest decont (angajat/companie "
-"diferite, stare neeligibilă sau deja contabilizate): %s"
+"diferite, stare neeligibilă, deja contabilizate sau plătite de companie): %s"
 
 #. module: deltatech_expenses_hr_expense
 #: model_terms:ir.ui.view,arch_db:deltatech_expenses_hr_expense.hr_expense_view_form_deduction
