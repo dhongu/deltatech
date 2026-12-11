@@ -186,6 +186,13 @@ The batch form shows three extra fields added by this module:
 Changelog
 =========
 
+20.0.0.0.9 (2026-12-11)
+-----------------------
+
+- The **Add to batch** button on the transfer form is now hidden when
+  the transfer is already in a batch or is Done/Cancelled (the
+  visibility condition was inverted) (#3831).
+
 20.0.0.0.8 (2026-10-22)
 -----------------------
 

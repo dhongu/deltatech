@@ -99,8 +99,9 @@ creează doar din livrările comenzilor selectate. Apăsați **Confirm**.
 
 Deschideți un transfer (**Inventory → Operations → Transfers → Receipts** sau **Deliveries**) care nu
 este într-un lot și apăsați **Add to batch**. Se deschide dialogul standard **Add to batch**, în care
-alegeți un lot existent sau creați unul nou, apoi **Confirm**. Pe un transfer care este deja într-un lot,
-butonul afișează eroarea „This picking is already in a batch”.
+alegeți un lot existent sau creați unul nou, apoi **Confirm**. Butonul apare doar pe transferurile fără
+lot care nu sunt în starea **Done** sau **Cancelled**; pe un transfer deja într-un lot, finalizat sau
+anulat, butonul nu se afișează.
 
 ### Pasul 4 — Citirea lotului
 
@@ -174,6 +175,8 @@ s-a folosit lista), validarea lotului, procesarea ulterioară a transferurilor s
 - [ ] Cu `deltatech_batch_keep_pickings` = `True`, transferul fără cantitate rămâne în lot, nevalidat.
 - [ ] **Print → Deliveries** produce un PDF cu avizele tuturor transferurilor din lot.
 - [ ] La anularea lotului, transferurile nu mai au lot.
+- [ ] Butonul **Add to batch** se vede pe un transfer deschis fără lot și este ascuns pe un transfer
+  dintr-un lot, pe unul **Done** și pe unul **Cancelled**.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -182,7 +185,7 @@ s-a folosit lista), validarea lotului, procesarea ulterioară a transferurilor s
 | `Please select orders for the same customer.` | Comenzi de vânzare ale unor clienți diferiți selectate pentru **Prepare batch** | Selectați doar comenzile unui singur client |
 | `The product [cod]nume was not found for this partner.` | Un produs din lista asistentului nu se află în transferurile deschise ale partenerului | Scoateți produsul din listă sau verificați comanda |
 | `No effective quantities set` | Cu `deltatech_batch_keep_pickings` activ, niciun transfer din lot nu are cantitate | Introduceți cantitățile înainte de **Validate** |
-| `This picking is already in a batch` | **Add to batch** apăsat pe un transfer care are deja lot | Scoateți transferul din lotul vechi sau lucrați în acel lot |
+| `This picking is already in a batch` | Acțiunea **Add to batch** apelată direct (nu din buton, care e ascuns în acest caz) pe un transfer care are deja lot | Scoateți transferul din lotul vechi sau lucrați în acel lot |
 | Asistentul rămâne deschis, fără lot | Partenerul nu are transferuri deschise de tipul ales | Verificați partenerul, modul și starea comenzilor |
 
 ## 10. Capturi de ecran
