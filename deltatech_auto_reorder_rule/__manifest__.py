@@ -5,7 +5,7 @@
     "name": "Auto Reorder Rules",
     "category": "Stock",
     "summary": "Automatically create reordering rules for new storable products",
-    "version": "19.0.0.1.12",
+    "version": "19.0.0.1.13",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",

@@ -1,3 +1,7 @@
+## 19.0.1.2.10 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.9 (2026-10-22)
 
 - Listed on Odoo Apps as *Purchase Order Phases* (was *Purchase Order Stage*). The technical name `deltatech_purchase_phase` does not change.

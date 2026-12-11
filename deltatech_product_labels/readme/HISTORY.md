@@ -1,3 +1,7 @@
+## 19.0.1.3.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.5 (2026-11-27)
 
 - A barcode that is not a valid EAN-13 is printed on the label as it is, in Code128. It was

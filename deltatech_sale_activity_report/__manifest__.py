@@ -1,6 +1,6 @@
 {
     "name": "Sale Activity Log",
-    "version": "19.0.1.2.2",
+    "version": "19.0.1.2.3",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Sales",

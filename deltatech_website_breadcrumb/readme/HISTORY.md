@@ -1,3 +1,7 @@
+## 19.0.1.1.1 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.0 (2026-10-21)
 
 - *Product Name in Breadcrumb* website setting (on by default): off, the

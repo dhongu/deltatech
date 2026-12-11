@@ -1,3 +1,7 @@
+## 19.0.0.1.13 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.1.12 (2026-12-04)
 
 - Screenshots for every step of the usage guide and an animated demo. The guide

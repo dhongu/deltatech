@@ -5,7 +5,7 @@
     "name": "Website llms.txt",
     "category": "Website",
     "summary": "Publish /llms.txt so that ChatGPT, Claude and other AI assistants read your site correctly",
-    "version": "19.0.1.1.2",
+    "version": "19.0.1.1.3",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "consultant_sheet": "full",

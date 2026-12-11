@@ -1,3 +1,7 @@
+## 19.0.1.2.18 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.17 (2026-12-03)
 
 - **Fix: the receipt no longer overwrites the vendor price with a price in the wrong unit.**

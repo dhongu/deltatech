@@ -1,3 +1,7 @@
+## 19.0.1.3.1 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.0 (2026-12-03)
 
 - The services of a shared wallet show the same balance: when the answer of the Terrabit server lists the services

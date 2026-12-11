@@ -1,3 +1,7 @@
+## 19.0.1.0.23 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.22 (2026-12-03)
 
 - Consultant sheet: step 12 (partial delivery with a backorder, 6 of 10 chairs), a check and a manual note

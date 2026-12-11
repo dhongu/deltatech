@@ -1,3 +1,7 @@
+## 19.0.1.0.12 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.11 (2026-12-02)
 
 - Fixed (#3528): the scheduled action now sends only for the companies with *Email feedback after

@@ -1,3 +1,7 @@
+## 19.0.1.2.1 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.0 (2026-11-19)
 
 - Backported from 20.0 (version 20.0.1.2.0). Odoo 19 has no price matching flag on the bill

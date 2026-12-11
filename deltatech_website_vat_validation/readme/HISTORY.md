@@ -1,3 +1,7 @@
+## 19.0.0.3.2 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.3.1 (2026-11-26)
 
 - A tax code already stored with spaces or punctuation between its last digits (`RO12345678 9 7`)

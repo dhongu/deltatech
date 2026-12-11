@@ -1,3 +1,7 @@
+## 19.0.1.1.24 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.23 (2026-12-08)
 
 - On a quotation with an order type, the values set by the type (e.g. salesperson, sales team, warehouse) are

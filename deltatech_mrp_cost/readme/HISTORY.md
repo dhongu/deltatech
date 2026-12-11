@@ -1,3 +1,7 @@
+## 19.0.2.0.12 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.2.0.11 (2026-12-05)
 
 - Fixed MRPCOST-003: the costs and the cost duration given when the manufacturing order is created

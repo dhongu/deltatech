@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.5 (2026-12-03)
 
 - Fix: the product domain is now validated on save. A domain that `safe_eval` cannot read

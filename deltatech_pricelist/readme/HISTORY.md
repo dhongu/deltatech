@@ -1,3 +1,7 @@
+## 19.0.1.0.5 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.4 (2026-12-03)
 
 - Fix: the price list currency of a company now defaults to the company currency instead of EUR;

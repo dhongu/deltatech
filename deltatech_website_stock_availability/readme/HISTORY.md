@@ -1,3 +1,7 @@
+## 19.0.1.0.17 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.16 (2026-12-11)
 
 - The product page no longer shows "Delivery in NaN weeks" for a product in
