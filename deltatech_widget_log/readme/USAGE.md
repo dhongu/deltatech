@@ -1,0 +1,21 @@
+Add a `fields.Json` field to the model and use the widget in the view:
+
+```xml
+<field name="log" widget="log_view" nolabel="1" readonly="1"/>
+```
+
+Fill it from Python:
+
+```python
+from odoo.addons.deltatech_widget_log.tools import LogBuilder, bold, code, doc
+
+log = LogBuilder()
+log.info("Vendor: %s (%s)", bold(partner.name), code(partner.vat), group="Header")
+log.success("Receipt updated: %s", doc(picking))      # click opens the picking
+log.error("Bill not created: %s", str(e), details=traceback_text)
+record.log = log.to_json()
+record.message_post(body=log.to_html())
+```
+
+Levels: `debug`, `info`, `success`, `warning`, `error`. Segment styles: `bold`, `muted`, `code`,
+`doc` and `color(text, level)`.

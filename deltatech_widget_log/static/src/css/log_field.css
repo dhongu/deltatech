@@ -1,0 +1,9 @@
+.o_field_log_view .o_log_doc {
+    font-weight: 600;
+}
+.o_field_log_view .o_log_details {
+    white-space: pre-wrap;
+}
+.o_field_log_view .o_log_icon {
+    flex: 0 0 auto;
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_widget_log.LogViewField">
+        <div class="o_field_log_view" t-if="allEntries.length">
+            <div class="o_log_toolbar d-flex align-items-center gap-2 mb-2">
+                <button
+                    t-foreach="counters"
+                    t-as="c"
+                    t-key="c.level"
+                    type="button"
+                    t-attf-class="btn btn-sm o_log_counter {{ c.active ? 'btn-secondary' : 'btn-outline-secondary opacity-50' }}"
+                    t-att-title="c.label"
+                    t-on-click="() => this.toggleLevel(c.level)"
+                >
+                    <t t-esc="c.icon" />
+                    <t t-esc="c.count" />
+                </button>
+                <button type="button" class="btn btn-sm btn-link ms-auto o_log_copy" t-on-click="copy">
+                    <i class="fa fa-clipboard me-1" />Copy
+                </button>
+            </div>
+            <t t-foreach="groups" t-as="group" t-key="group.name">
+                <div t-if="group.name" class="o_log_group fw-bold text-muted border-bottom mt-2 mb-1" t-esc="group.name" />
+                <div
+                    t-foreach="group.entries"
+                    t-as="entry"
+                    t-key="entry.index"
+                    t-attf-class="o_log_entry o_log_{{ entry.level }} mb-1"
+                >
+                    <div t-attf-class="d-flex align-items-baseline {{ levelClass(entry.level) }}">
+                        <span class="o_log_icon me-2" t-esc="levelIcon(entry.level)" />
+                        <span class="o_log_title fw-bold">
+                            <t t-foreach="entry.title" t-as="seg" t-key="seg_index">
+                                <a
+                                    t-if="isLink(seg)"
+                                    href="#"
+                                    t-att-class="segmentClass(seg)"
+                                    t-on-click.prevent="() => this.openRecord(seg)"
+                                    t-esc="seg.text"
+                                />
+                                <span t-else="" t-att-class="segmentClass(seg)" t-esc="seg.text" />
+                            </t>
+                        </span>
+                        <a
+                            t-if="entry.details"
+                            href="#"
+                            class="ms-2 small o_log_toggle"
+                            t-on-click.prevent="() => this.toggleOpen(entry)"
+                        >
+                            <i t-attf-class="fa {{ isOpen(entry) ? 'fa-caret-down' : 'fa-caret-right' }}" />
+                        </a>
+                    </div>
+                    <pre t-if="entry.details and isOpen(entry)" class="o_log_details ms-4 mb-1 text-muted small" t-esc="entry.details" />
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
