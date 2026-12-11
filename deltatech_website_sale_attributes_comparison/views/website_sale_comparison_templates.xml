@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Specifications table (product page and accordion): only the visible values of a line -->
+    <template
+        id="specifications_table"
+        inherit_id="website_sale_comparison.specifications_table"
+        name="Specifications Table: hide hidden attribute values"
+    >
+        <xpath expr="//t[@t-foreach='ptal.value_ids']" position="attributes">
+            <attribute name="t-foreach">ptal._get_website_visible_value_ids()</attribute>
+        </xpath>
+    </template>
+</odoo>

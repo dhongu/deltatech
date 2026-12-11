@@ -14,10 +14,14 @@ selector. In the back office the values remain available on the products, sales 
 Products > Attributes*), open the attribute and set *Visibility* on the values to hide. The menu is
 available when *Variants* is enabled in the settings.
 
+**Specifications and product comparison.** With *eCommerce Attribute Values - Comparison*
+(`deltatech_website_sale_attributes_comparison`, installed automatically together with the
+standard product comparison), the hidden values are also left out of the *Specifications* table of
+the product page and of the product comparison page; an attribute whose values on the product are
+all hidden gets no row there.
+
 ## Limitations
 
 - The attribute filters in the shop sidebar still list the hidden values.
-- The *Specifications* table on the product page and the product comparison page
-  (`website_sale_comparison`) still list the hidden values.
 - The shop page override computes a list of visible values (`value_ids`) that no standard template
   reads, so it has no effect on the shop page by itself.

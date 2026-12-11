@@ -6,8 +6,9 @@
 # demo (EN, pagina de Apps).
 #
 # Fluxul: atributul „Culoare" cu valoarea „Roșu" ascunsă, produsul cu toate cele trei culori în
-# backend, pagina produsului din magazin fără „Roșu", apoi limitările: tabelul Specificații și
-# filtrele din magazin arată încă valoarea ascunsă.
+# backend, pagina produsului din magazin fără „Roșu", tabelul Specificații fără „Roșu" (modulul
+# punte deltatech_website_sale_attributes_comparison), apoi limitarea: filtrele din magazin arată
+# încă valoarea ascunsă.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_website_sale_attributes,deltatech_doc_screenshots \
@@ -142,10 +143,11 @@ class TestAttributeValuesScreenshots(ScreenshotCase or object):
                 "settle": 2500,
                 "highlight": [VARIANTS],
             },
-            # 4. limitare: tabelul Specificații de pe pagina produsului arată toate valorile
+            # 4. tabelul Specificații de pe pagina produsului, fără valoarea ascunsă (cu modulul punte
+            # deltatech_website_sale_attributes_comparison, instalat automat)
             {
                 "path": {"ro_RO": url, "en_US": f"/en{url}"},
-                "name": "04_specificatii_limitare.png",
+                "name": "04_specificatii_fara_valoare.png",
                 "wait": "#product_detail",
                 "settle": 2500,
                 "eval": SCROLL_SPECS_JS,

@@ -22,9 +22,9 @@ eCommerce Attribute Values
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attributes/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes
-    :alt: 10 automated tests · 83% code coverage
+    :alt: 7 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -49,13 +49,17 @@ variants.
 and set *Visibility* on the values to hide. The menu is available when
 *Variants* is enabled in the settings.
 
+**Specifications and product comparison.** With *eCommerce Attribute
+Values - Comparison* (``deltatech_website_sale_attributes_comparison``,
+installed automatically together with the standard product comparison),
+the hidden values are also left out of the *Specifications* table of the
+product page and of the product comparison page; an attribute whose
+values on the product are all hidden gets no row there.
+
 Limitations
 -----------
 
 - The attribute filters in the shop sidebar still list the hidden
-  values.
-- The *Specifications* table on the product page and the product
-  comparison page (``website_sale_comparison``) still list the hidden
   values.
 - The shop page override computes a list of visible values
   (``value_ids``) that no standard template reads, so it has no effect
@@ -92,12 +96,13 @@ Usage
    |Product page in the shop: the Color selector (1) with only Black and
    White|
 
-4. Limitation: the **Specifications** table further down the product
-   page (and the product comparison page) still lists all the values of
-   the product, the hidden one included.
+4. The **Specifications** table further down the product page leaves the
+   hidden value out too, and so does the product comparison page (both
+   come from the standard product comparison, extended by the bridge
+   module installed automatically with it).
 
    |Specifications section of the product page: the Color row (1) with
-   Black, White, Red|
+   only Black and White|
 
 5. Limitation: the attribute filters of the shop product list still show
    the hidden value.
@@ -107,11 +112,22 @@ Usage
 .. |Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/01_atribut_vizibilitate_valori.png
 .. |Product form, tab Attributes & Variants: the Color line with Black, White and Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/02_produs_variante_backend.png
 .. |Product page in the shop: the Color selector (1) with only Black and White| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/03_pagina_produs_fara_valoare.png
-.. |Specifications section of the product page: the Color row (1) with Black, White, Red| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_limitare.png
+.. |Specifications section of the product page: the Color row (1) with only Black and White| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_fara_valoare.png
 .. |Shop category page: the Color filter still lists Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/05_filtre_magazin_limitare.png
 
 Changelog
 =========
+
+19.0.1.0.7 (2026-12-08)
+-----------------------
+
+- The *Specifications* table of the product page and the product
+  comparison page no longer list the hidden values, through the new
+  bridge module ``deltatech_website_sale_attributes_comparison``
+  (auto-installed with ``website_sale_comparison``). The module adds the
+  helpers
+  ``product.template.attribute.line._get_website_visible_value_ids()``
+  and ``_filter_website_visible()`` (issue #4534).
 
 19.0.1.0.6 (2026-11-03)
 -----------------------

@@ -1,3 +1,11 @@
+## 19.0.1.0.7 (2026-12-08)
+
+- The *Specifications* table of the product page and the product comparison page no longer list
+  the hidden values, through the new bridge module `deltatech_website_sale_attributes_comparison`
+  (auto-installed with `website_sale_comparison`). The module adds the helpers
+  `product.template.attribute.line._get_website_visible_value_ids()` and
+  `_filter_website_visible()` (issue #4534).
+
 ## 19.0.1.0.6 (2026-11-03)
 
 - Description rewritten after the code: the module adds a *Visibility* (Visible / Hidden) field on

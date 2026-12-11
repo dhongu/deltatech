@@ -16,10 +16,11 @@
 
    ![Product page in the shop: the Color selector (1) with only Black and White](static/description/en/03_pagina_produs_fara_valoare.png)
 
-4. Limitation: the **Specifications** table further down the product page (and the product
-   comparison page) still lists all the values of the product, the hidden one included.
+4. The **Specifications** table further down the product page leaves the hidden value out too, and
+   so does the product comparison page (both come from the standard product comparison, extended by
+   the bridge module installed automatically with it).
 
-   ![Specifications section of the product page: the Color row (1) with Black, White, Red](static/description/en/04_specificatii_limitare.png)
+   ![Specifications section of the product page: the Color row (1) with only Black and White](static/description/en/04_specificatii_fara_valoare.png)
 
 5. Limitation: the attribute filters of the shop product list still show the hidden value.
 
