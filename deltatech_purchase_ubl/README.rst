@@ -82,6 +82,15 @@ mappings (C62, KGM, LTR, etc.).
 Changelog
 =========
 
+20.0.1.5.4 (2026-12-11)
+-----------------------
+
+- The warning shown before import on an order that already has lines now
+  matches what the import does: the existing lines that match the source
+  document are updated and the source lines for products not on the
+  order are added as new order lines. It used to say that new lines
+  would not be added.
+
 20.0.1.5.3 (2026-12-08)
 -----------------------
 

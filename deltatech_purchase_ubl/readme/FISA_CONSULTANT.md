@@ -100,9 +100,9 @@ câmpul **Comandă de achiziție** arată comanda pe care se face importul. În 
   comenzii și o validează.
 
 Deasupra pot apărea avertismente galbene:
-- un avertisment că **comanda are deja linii** — liniile existente vor fi actualizate; atenție, în
-  versiunea curentă textul afirmă că liniile noi nu se adaugă, dar importul **le adaugă**
-  (vezi [dhongu/deltatech#3820](https://github.com/dhongu/deltatech/issues/3820));
+- un avertisment că **comanda are deja linii** — liniile existente care corespund documentului
+  vor fi actualizate, iar liniile din document pentru produse care nu sunt pe comandă vor fi
+  adăugate ca linii noi;
 - un avertisment de **verificare a totalului**, dacă valoarea fără TVA sau totalul cu TVA al
   comenzii diferă de cel din XML (câte un rând pentru fiecare diferență).
 
