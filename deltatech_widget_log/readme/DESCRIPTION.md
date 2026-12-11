@@ -8,6 +8,7 @@ Features
 - Bold or colored parts inside one message, monospace codes
 - Three icon sets (`icon_set` option): colored circles (default), symbols, or FontAwesome
 - Optional `colored_text`: the whole message takes the color of its level
+- Optional `max_height`: a long log scrolls inside the field, with the counters always visible
 - Follows the light and the dark theme
 - Highlighted document numbers; when a record is given, a click opens its form (marked with ↗)
 - Counters per level that filter the list (like the OpenUI5 MessagePopover)
