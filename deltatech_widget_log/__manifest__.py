@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Log Widget",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "Web",
     "summary": "Field widget that shows a structured message log: level icons, colors, "
     "highlighted document numbers, links, filters and collapsible details",

@@ -1,3 +1,7 @@
+## 19.0.1.1.2 (2026-12-11)
+
+- The *Copy* button shows only the clipboard icon (the label stays as tooltip and accessible name), so the toolbar takes less room on small screens.
+
 ## 19.0.1.1.1 (2026-12-11)
 
 - The module is declared `Mature`: `deltatech_purchase_ubl`, which is `Mature`, depends on it for the result of the invoice import, and a `Mature` module cannot depend on a `Beta` one.

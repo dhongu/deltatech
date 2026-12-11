@@ -19,8 +19,14 @@
                     </span>
                     <span class="o_log_counter_count" t-esc="c.count" />
                 </button>
-                <button type="button" class="o_log_copy ms-auto" t-on-click="copy">
-                    <i class="fa fa-clipboard me-1" />Copy
+                <button
+                    type="button"
+                    class="o_log_copy ms-auto"
+                    title="Copy"
+                    aria-label="Copy"
+                    t-on-click="copy"
+                >
+                    <i class="fa fa-clipboard" />
                 </button>
             </div>
             <div class="o_log_body" t-ref="body" t-att-style="bodyStyle">
