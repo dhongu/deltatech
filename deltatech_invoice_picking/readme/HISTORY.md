@@ -1,3 +1,8 @@
+## 20.0.1.0.20 (2026-12-11)
+
+- Fixed: the Bill Reference of the vendor bill created from a receipt stayed empty; it is now filled
+  with the Supplier Invoice No of the billed receipts, several numbers separated by commas (#3916).
+
 ## 20.0.1.0.19 (2026-12-03)
 
 - Fixed: the To invoice flag was set before a partial delivery was validated (backorder wizard) and copied onto the backorder; it is now set only on done transfers and is not copied (#3915).

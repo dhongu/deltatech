@@ -61,6 +61,7 @@ class TestSupplierInvoiceDoubleBill(common.TransactionCase):
         bill = self._bill(picking, "BILL-004-A")
         self.assertEqual(bill.invoice_line_ids.quantity, 5)
         self.assertEqual(picking.account_move_id, bill)
+        self.assertEqual(bill.ref, "BILL-004-A", "The supplier invoice number must reach the Bill Reference")
 
         with self.assertRaises(UserError):
             self._bill(picking, "BILL-004-B")
@@ -85,6 +86,21 @@ class TestSupplierInvoiceDoubleBill(common.TransactionCase):
         bill = self._bill(first | backorder, "BILL-004-D")
         self.assertEqual(bill.invoice_line_ids.quantity, 6)
         self.assertEqual(order.order_line.qty_invoiced, 10)
+
+    def test_bill_reference_joins_receipt_numbers(self):
+        # two receipts of the same order on one bill, each with its own supplier invoice number
+        order = self._create_order(10)
+        first = self._receive(order.picking_ids, 4)
+        backorder = order.picking_ids - first
+        self._receive(backorder, 6)
+        first.supplier_invoice_number = "BILL-004-G"
+        backorder.supplier_invoice_number = "BILL-004-H"
+        action = (first | backorder).action_create_supplier_invoice()
+        bill = self.env["account.move"].browse(action.get("res_id")) or self.env["account.move"].search(
+            action.get("domain") or [("id", "=", 0)]
+        )
+        self.assertEqual(len(bill), 1)
+        self.assertEqual(set(bill.ref.split(", ")), {"BILL-004-G", "BILL-004-H"})
 
     def test_cancelled_bill_allows_billing_again(self):
         order = self._create_order(3)
