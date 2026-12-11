@@ -1,3 +1,7 @@
+## 20.0.1.1.1 (2026-12-11)
+
+- The module is declared `Mature`: `deltatech_saga`, which is `Production/Stable`, depends on it for the import and export messages, and a module cannot depend on a less mature one.
+
 ## 20.0.1.1.0 (2026-12-11)
 
 - New `max_height` option: a long log scrolls inside the field (e.g. `options="{'max_height': '400px'}"`), with the level counters and the Copy button staying visible above the messages. Without it the log is as tall as its content.
