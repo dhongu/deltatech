@@ -166,8 +166,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
 #, python-format
-msgid "Product %s does not have UOM %s"
-msgstr "Produsul %s nu are UM %s"
+msgid "Product %(product_name)s does not have UOM %(uom_name)s"
+msgstr "Produsul %(product_name)s nu are UM %(uom_name)s"
 
 #. module: deltatech_purchase_xls
 #. odoo-python

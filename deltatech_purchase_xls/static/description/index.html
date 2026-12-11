@@ -37,6 +37,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -49,39 +54,151 @@
 lines of purchase orders to Excel, so that long vendor lists do not have to be
 typed by hand.</p>
 <p><strong>Import of lines from Excel.</strong> On a purchase order in the <em>RFQ</em> state, the
-Actions menu (gear icon) offers <strong>Import Purchase Line</strong>. The wizard reads the
+Actions menu (&#8942; next to the order number) offers <strong>Import Purchase Line</strong>. The wizard reads the
 first sheet of an <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.xlsx</code> file and adds one order line per row. Its options:</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Fields</span><div>the columns of the file, in order. The default,
   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_code,default_code,product_name,quantity,price,uom_name</code>, matches the
-  file produced by the export;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Header row</span><div>skips the first row;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Search by internal code</span><div>when the vendor code is not found, the same code
-  is also searched as an internal reference;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Create missing product</span><div>a product that is not found is created as a
+  file produced by the export;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Header row</span><div>skips the first row;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Search by internal code</span><div>when the vendor code is not found, it is also
+  searched as an internal reference;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Create missing product</span><div>a product that is not found is created as a
   storable product, with a vendor price for the order vendor; otherwise the
   import stops with a message;</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Is amount</span><div>the price column holds the line amount, and the unit price is
   the amount divided by the quantity.</div></div></div></li></ul>
-<p>Products are found by the code in the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_code</code> column, on the vendor
-prices of the order vendor (for the order company or without company), then,
-with <strong>Search by internal code</strong>, as an internal reference. A vendor code that
-matches several products stops the import. When the file has no price column,
-the price comes from the vendor pricelist. A unit of measure different from the
-product's unit stops the import.</p>
+<p>Products are found by the vendor code on the vendor prices of the order vendor
+(for the order company or without company), then by the internal reference.
+A vendor code that matches several products stops the import. When the file has
+no price column, the price comes from the vendor pricelist. A unit of measure
+that exists in Odoo but differs from the product's unit stops the import; an
+unknown unit name is ignored and the product unit is kept.</p>
 <p><strong>Export of lines to Excel.</strong> On one or more purchase orders, the Print menu
 offers <strong>Export Purchase Lines</strong>, which produces <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">purchase_order.xlsx</code> with the
 columns <em>Code</em> (vendor code), <em>Internal Code</em>, <em>Name</em> (vendor product name when
 it exists), <em>Qty</em>, <em>Price</em> and <em>Unit of Measure</em>.</p>
 <p><strong>Order lines list.</strong> The <strong>Order lines</strong> smart button on the purchase order
 opens the list of its lines. Importing a file there with the standard
-<strong>Import records</strong> function updates the existing lines, matched by product;
-rows whose product is not on the order are dropped. When the order has no lines
-yet, the rows are created as new lines of that order.</p>
+<strong>Import</strong> function (&#8942; menu of the list) updates the existing lines, matched by product (in
+order, when the same product appears on several lines); rows whose product is
+not on the order are dropped. When the order has no lines yet, the rows are
+created as new lines of that order.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-exchange" style="" aria-hidden="true"></span></span><div>In the Excel import wizard, a row without a vendor code (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_code</code>
-  column) is skipped without a message, even when it has an internal code: the
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">default_code</code> column is read but not used to find the product. A row with a
-  price that is not a number is skipped the same way.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>A quantity that is not a number, or a file without rows, makes the wizard
-  fail with a technical error instead of a message.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>The wizard always adds new lines; it does not update the lines already on the
-  order.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-download" style="" aria-hidden="true"></span></span><div>In the <strong>Order lines</strong> list, an import fails when the same product is on
-  several lines of the order, and works only from the list opened with the smart
-  button.</div></div></li></ul>
+<ul>
+<li>In the Excel import wizard, a row without a vendor code and without an
+  internal code, or with a price that is not a number, is skipped without a
+  message.</li>
+<li>The wizard always adds new lines; it does not update the lines already on the
+  order.</li>
+</ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Import lines from Excel</h3>
+<ol>
+<li>Prepare the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.xlsx</code> file on its first sheet. The default columns are, in
+   order: vendor code, internal code, name, quantity, price, unit of measure
+   (the format produced by the export). A row needs a vendor code or an
+   internal code; rows without any code are skipped.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Vendor Excel file with the columns Vendor code, Internal code, Name, Qty, Price and UoM; the last row has only the internal code BAL-35" src="en/01_fisier_excel.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Vendor Excel file with the columns Vendor code, Internal code, Name, Qty, Price and UoM; the last row has only the internal code BAL-35</span>
+  </div>
+</div>
+<ol start="2">
+<li>Open a request for quotation in the <em>RFQ</em> state and choose
+   <strong>Import Purchase Line</strong> from the Actions menu (&#8942; next to the order number).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Request for quotation in the RFQ state with the Actions menu open and Import Purchase Line highlighted" src="en/02_cerere_oferta_actiuni.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Request for quotation in the RFQ state with the Actions menu open and Import Purchase Line highlighted</span>
+  </div>
+</div>
+<ol start="3">
+<li>In the wizard, select the <strong>File</strong>, keep or adjust <strong>Fields</strong> (the column
+   order of the file), tick <strong>Header row</strong> if the first row holds titles, and
+   choose the options: <strong>Create missing product</strong>, <strong>Is amount</strong> (the price
+   column holds the line amount) and <strong>Search by internal code</strong>. Click
+   <strong>Apply</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Import Purchase Line wizard with the file loaded, the default Fields, Header row ticked and the Apply button highlighted" src="en/03_fereastra_import.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Import Purchase Line wizard with the file loaded, the default Fields, Header row ticked and the Apply button highlighted</span>
+  </div>
+</div>
+<ol start="4">
+<li>The lines are added to the <strong>Products</strong> tab. Rows without a vendor code are
+   found by the internal code column. An empty or text quantity, a zero
+   quantity with an amount, or an empty file stop the import with a message.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Products tab of the request for quotation with the three imported lines, their quantities, unit prices and 21% VAT" src="en/04_linii_importate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Products tab of the request for quotation with the three imported lines, their quantities, unit prices and 21% VAT</span>
+  </div>
+</div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Export lines to Excel</h3>
+<ol start="5">
+<li>On one or more purchase orders, open the <strong>Print</strong> menu and choose
+   <strong>Export Purchase Lines</strong>, then click <strong>Apply</strong> and download
+   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">purchase_order.xlsx</code>. The file can be imported back with the default
+   fields, including the products without a vendor code.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Export Purchase Line wizard in the Export Complete state with the purchase_order.xlsx download link" src="en/05_export_complet.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Export Purchase Line wizard in the Export Complete state with the purchase_order.xlsx download link</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Exported file with the columns Code, Internal Code, Name, Qty, Price and Unit of Measure; the product without a vendor code has an empty Code" src="en/06_fisier_exportat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Exported file with the columns Code, Internal Code, Name, Qty, Price and Unit of Measure; the product without a vendor code has an empty Code</span>
+  </div>
+</div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Update existing lines</h3>
+<ol start="6">
+<li>The <strong>Order lines</strong> smart button opens the list of the order lines. Use
+   <strong>Import</strong> from the &#8942; menu of the list: each row is matched by product to a
+   line of the order (in order when the same product is on several lines), and
+   rows whose product is not on the order are dropped. Opened without an order,
+   the import takes the order from the order column of the file when all rows
+   point to the same order.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Purchase Order Lines list of the order with the &#8942; menu open and Import highlighted" src="en/07_lista_linii_comanda.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Purchase Order Lines list of the order with the &#8942; menu open and Import highlighted</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
