@@ -1,3 +1,7 @@
+## 19.0.1.5.7 (2026-12-12)
+
+- `deltatech_widget_log` is installed from the `deltatech` repository, as it is not published on the wheelhouse: the suites that take `deltatech_purchase_ubl` from git could not install it.
+
 ## 19.0.1.5.6 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
