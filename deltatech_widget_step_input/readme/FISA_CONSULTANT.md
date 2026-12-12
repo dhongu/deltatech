@@ -124,6 +124,10 @@ la atingerea câmpului nu se închide și nu se redeschide la fiecare apăsare. 
 eliberați butonul sau până la limită. La câmpurile zecimale, valoarea se rotunjește la precizia
 câmpului (de exemplu, 0,20 + 3 × 0,10 dă 0,50).
 
+Pe un câmp gol, prima apăsare pornește de la limită sau de la pas: **+** pune pasul sau minimul,
+dacă minimul e mai mare (cu minim 5 și pas 1, prima apăsare dă 5), iar **−** pune minimul sau,
+fără minim, minus pasul (−1 la pas 1).
+
 ![Câmpul Mărime secvență cu focus după două apăsări pe plus: valoarea a crescut de la 4 la 6, butoanele minus și plus sunt active](../static/description/02_plus_apasat.png)
 
 ### Pasul 3 — La limită, butonul se dezactivează
@@ -136,7 +140,9 @@ Continuați cu **+** până la maximul din view (10 în exemplu): butonul **+** 
 ### Pasul 4 — Tastați o valoare direct
 
 Valoarea se poate și tasta (în exemplu, pe secvența **Comenzi depozit**, cu **Mărime secvență** 4). O valoare în afara limitelor este adusă la limita cea mai apropiată când
-părăsiți câmpul: în exemplu, 25 devine 10. O valoare între limite rămâne cum a fost tastată. Cu
+părăsiți câmpul: în exemplu, 25 devine 10. O valoare între limite rămâne cum a fost tastată. Se pot tasta și operații pe
+valoarea curentă: `+=5` adaugă 5, `-=2` scade 2, `*=2` dublează, `/=4` împarte la 4; rezultatul se
+rotunjește și se aduce între limite la fel ca o valoare tastată. Cu
 tastatura, **PageUp** / **PageDown** schimbă valoarea cu un pas; săgețile sus / jos și rotița mouse-ului
 nu schimbă valoarea.
 
@@ -188,6 +194,9 @@ widget-ul pe niciun câmp standard.
 - [ ] Cu `max_field`, maximul urmează câmpul înregistrării: după schimbarea lui, **+** se reactivează.
 - [ ] Ținerea apăsată repetă pasul și se oprește la eliberare și la limită.
 - [ ] O valoare tastată peste maxim devine maximul la ieșirea din câmp.
+- [ ] Pe un câmp gol, prima apăsare pe **+** dă pasul (sau minimul, dacă e mai mare), iar pe **−**
+      dă minimul (sau minus pasul, fără minim).
+- [ ] Tastând `+=5` (sau `-=2`, `*=2`, `/=4`) valoarea curentă se modifică în consecință, în limite.
 - [ ] Săgețile sus / jos și rotița nu schimbă valoarea; **PageUp** / **PageDown** o schimbă cu un pas.
 - [ ] Un câmp `readonly` arată doar valoarea (și unitatea, dacă e configurată), fără butoane.
 - [ ] Cu `uom_field`, numele unității apare după valoare, în editare și în citire.

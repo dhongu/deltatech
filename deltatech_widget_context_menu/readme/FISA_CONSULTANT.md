@@ -205,15 +205,18 @@ acțiuni server) nu sunt în această versiune: rămân în meniul **Acțiuni** 
 - [ ] **Copiază valoarea** pune în clipboard textul celulei și afișează **Copiat în clipboard**.
 - [ ] **Deschide Client** deschide fișa clientului, cu revenire în listă din firul de navigare.
 - [ ] **Deschide în tab nou** deschide comanda într-un tab nou.
-- [ ] Shift, Ctrl sau Cmd + click dreapta și click dreapta într-un câmp aflat în editare deschid
-      meniul browserului (copiere / lipire).
+- [ ] Shift, Ctrl sau Cmd + click dreapta și click dreapta oriunde pe rândul aflat în editare (nu
+      doar în câmpul editat) deschid meniul browserului (copiere / lipire).
+- [ ] Pe datele de probă ale unei liste goale (rândurile estompate afișate până la prima
+      înregistrare) meniul modulului nu apare.
 - [ ] În **Linii comandă** dintr-o comandă meniul nu are filtrare și grupare.
 
 ## 9. Mesaje de eroare frecvente
 
 | Situație | Cauză | Remediere |
 |---|---|---|
-| Apare meniul browserului, nu cel al modulului | s-a ținut apăsat Shift, Ctrl sau Cmd, sau click-ul a fost într-un câmp aflat în editare | normal: așa rămâne disponibil meniul browserului; click dreapta simplu pe o celulă care nu e în editare |
+| Apare meniul browserului, nu cel al modulului | s-a ținut apăsat Shift, Ctrl sau Cmd, sau click-ul a fost pe rândul aflat în editare (oriunde pe rând, nu doar în câmpul editat) | normal: așa rămâne disponibil meniul browserului; salvați sau părăsiți rândul, apoi click dreapta pe o celulă care nu e în editare |
+| Meniul nu apare pe o listă goală | lista afișează date de probă (rânduri estompate), nu înregistrări reale | normal: meniul apare după crearea primei înregistrări |
 | Nu apar **Filtrează** și **Exclude** | coloana e de un tip care nu se filtrează pe valoare (etichete multiple, imagine, text formatat, câmp calculat fără căutare) sau lista e într-un formular | filtrați din bara de căutare |
 | Nu apare **Grupează după** | coloana nu se poate grupa (câmp calculat nestocat) sau lista e deja grupată după ea | normal |
 | Notificarea „Browserul nu a permis copierea în clipboard.” | browserul blochează clipboardul (adresă fără HTTPS sau permisiune refuzată) | folosiți Odoo prin HTTPS sau permiteți accesul la clipboard pentru site |
