@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:12+0000\n"
-"PO-Revision-Date: 2026-12-12 13:12+0000\n"
+"POT-Creation-Date: 2026-12-12 13:58+0000\n"
+"PO-Revision-Date: 2026-12-12 13:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -42,6 +42,24 @@ msgstr "%s está definido"
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Actions"
+msgstr "Ações"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Archive"
+msgstr "Arquivar"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Are you sure that you want to archive this record?"
+msgstr "Tem a certeza de que pretende arquivar este registo?"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "Copied to the clipboard"
 msgstr "Copiado para a área de transferência"
 
@@ -62,6 +80,18 @@ msgstr "Copiar nome"
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "Copy value"
 msgstr "Copiar valor"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Delete"
+msgstr "Eliminar"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Duplicate"
+msgstr "Duplicar"
 
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
@@ -140,6 +170,12 @@ msgstr "Clique com o botão direito numa célula da lista para filtrar pelo seu 
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "The browser did not allow copying to the clipboard."
 msgstr "O navegador não permitiu copiar para a área de transferência."
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Unarchive"
+msgstr "Desarquivar"
 
 #. module: deltatech_widget_context_menu
 #. odoo-javascript

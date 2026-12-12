@@ -60,10 +60,12 @@ on the clicked value, without opening the search panel or ticking the row first.
   selections (with the displayed label), yes/no fields, many2one fields, dates (the same day) and
   empty cells (<em>not set</em>).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Group by the column</span><div>&#8212; <em>Group by Customer</em> groups the list by the clicked column, for the
   columns that can be grouped.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Copy</span><div>&#8212; <em>Copy value</em> puts the text of the cell, formatted as on screen, in the clipboard.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Related record</span><div>&#8212; on a many2one cell, <em>Open Customer</em> opens the related record, <em>Copy name</em>
-  and <em>Copy ID</em> copy its name and database id.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">The row</span><div>&#8212; <em>Open</em> and <em>Open in new tab</em> open the clicked row.</div></div></div></li></ul>
+  and <em>Copy ID</em> copy its name and database id.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">The row</span><div>&#8212; <em>Open</em> and <em>Open in new tab</em> open the clicked row.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Row actions</span><div>&#8212; <em>Duplicate</em>, <em>Archive</em> / <em>Unarchive</em> and <em>Delete</em> (with the standard
+  confirmation), and the actions of the list's <em>Actions</em> menu, run on the clicked row only, even
+  when other rows are selected. Each entry appears only where the view allows it.</div></div></div></li></ul>
 <p>The browser's own menu is still one key away: Shift, Ctrl or Cmd + right-click, and a right-click
 in a field being edited, open it as before. In a one2many or many2many list inside a form, which
-has no search bar, the menu keeps only the copy and open entries. Filters and groups go through
+has no search bar, the menu keeps only the copy and open entries, without row actions. Filters and groups go through
 the standard search, so the user's access rights and companies apply unchanged.</p>
 <p><strong>Odoo Online</strong> &#8212; the module contains no Python code, only JavaScript, a style sheet and XML
 templates. Besides Odoo.sh and on-premise installations, it can be used on Odoo Online (Custom
@@ -73,18 +75,18 @@ plan): download the zip and load it from <strong>Apps &gt; Import Module</strong
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <p>The menu works in every backend list, with no setting. The examples below use <strong>Sales &#8594; Orders &#8594;
 Sales Orders</strong>.</p>
-<p><strong>Right-click a cell.</strong> Instead of the browser menu, the module's menu opens at the cursor, in three
+<p><strong>Right-click a cell.</strong> Instead of the browser menu, the module's menu opens at the cursor, in four
 sections: the column (<em>Filter on</em>, <em>Exclude</em>, <em>Group by</em>, <em>Copy value</em>), the related record on a
-many2one cell (<em>Open Customer</em>, <em>Copy name</em>, <em>Copy ID</em>) and the row (<em>Open</em>, <em>Open in new tab</em>).
-Escape, a click elsewhere or scrolling closes it.</p>
+many2one cell (<em>Open Customer</em>, <em>Copy name</em>, <em>Copy ID</em>), the row (<em>Open</em>, <em>Open in new tab</em>) and
+the row actions (<em>Duplicate</em>, <em>Delete</em> and the list's actions). Escape, a click elsewhere or scrolling closes it.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL and Record sections" src="en/01_meniu_celula.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL, Record and Actions sections, each entry with its icon" src="en/01_meniu_celula.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL and Record sections</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL, Record and Actions sections, each entry with its icon</span>
   </div>
 </div>
 <p><strong>Filter on the value.</strong> <em>Filter on &#8220;Ferma Verde SRL&#8221;</em> adds the facet <em>Customer = Ferma Verde SRL</em>
@@ -207,11 +209,42 @@ menu keeps only <em>Copy value</em>, <em>Open</em> and the related-record entrie
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">The order form with the menu open on an order line: Copy value and Open</span>
   </div>
 </div>
+<p><strong>Row actions.</strong> The <em>Actions</em> section runs <em>Duplicate</em>, <em>Archive</em> / <em>Unarchive</em>, <em>Delete</em> and the
+actions of the list's <em>Actions</em> menu on the clicked row only, even when other rows are selected.
+Entries the view does not allow are not shown; sales orders have no <em>Active</em> field, so no <em>Archive</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The menu on order S00030 with the Actions section: Duplicate, Delete in red, then Cancel, Create invoice(s), Send an email, Confirm Orders and the other actions of the list" src="en/12_actiuni_rand.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The menu on order S00030 with the Actions section: Duplicate, Delete in red, then Cancel, Create invoice(s), Send an email, Confirm Orders and the other actions of the list</span>
+  </div>
+</div>
+<p><strong>Confirmation.</strong> <em>Archive</em> and <em>Delete</em> ask for the same confirmation as the list's <em>Actions</em> menu;
+<em>Unarchive</em> does not.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Customers list with the Confirmation dialog: Are you sure that you want to archive this record?, with Archive and Discard" src="en/13_confirmare_arhivare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">13</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Customers list with the Confirmation dialog: Are you sure that you want to archive this record?, with Archive and Discard</span>
+  </div>
+</div>
 <p><strong>The browser menu is still there.</strong> Shift, Ctrl or Cmd + right-click, and a right-click in a field
 being edited, open the browser's own menu (copy, paste, open link in new tab).</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-12)</span></h2>
+<ul>
+<li>Row actions in the right-click menu: duplicate, archive / unarchive, delete and the actions of
+  the list's <em>Actions</em> menu, on the clicked row only.</li>
+<li>Translations in German, French, Spanish, Italian, Dutch, Polish, Portuguese and Bulgarian.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-12)</span></h2>
 <ul>
 <li>First release: right-click menu in the backend lists, with filter, exclude, group by and copy on
