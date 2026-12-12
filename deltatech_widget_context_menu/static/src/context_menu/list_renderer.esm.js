@@ -234,6 +234,7 @@ patch(ListRenderer.prototype, {
             valueItems.length && {title: fieldLabel, items: valueItems},
             this.getContextMenuRelatedSection(field, value, fieldLabel),
             this.getContextMenuRecordSection(record),
+            this.getContextMenuRowActionSection(record),
         ].filter(Boolean);
     },
 
@@ -250,7 +251,7 @@ patch(ListRenderer.prototype, {
             items.push(
                 {
                     id: "filter",
-                    icon: "fa-filter",
+                    icon: "filter_alt",
                     label: isEmpty ? _t("Filter on “not set”") : _t("Filter on “%s”", shown),
                     title: condition.label,
                     onSelect: () =>
@@ -263,7 +264,7 @@ patch(ListRenderer.prototype, {
                 },
                 {
                     id: "exclude",
-                    icon: "fa-ban",
+                    icon: "block",
                     label: isEmpty ? _t("Exclude “not set”") : _t("Exclude “%s”", shown),
                     title: condition.label,
                     onSelect: () =>
@@ -279,7 +280,7 @@ patch(ListRenderer.prototype, {
         if (this.canContextMenuGroupBy(searchModel, name)) {
             items.push({
                 id: "group_by",
-                icon: "fa-bars",
+                icon: "account_tree",
                 label: _t("Group by %s", fieldLabel),
                 onSelect: () => searchModel.createNewGroupBy(name),
             });
@@ -295,7 +296,7 @@ patch(ListRenderer.prototype, {
         return [
             {
                 id: "copy_value",
-                icon: "fa-clipboard",
+                icon: "content_copy",
                 label: _t("Copy value"),
                 onSelect: () => this.copyContextMenuText(text),
             },
@@ -311,19 +312,19 @@ patch(ListRenderer.prototype, {
             items: [
                 {
                     id: "open_related",
-                    icon: "fa-external-link",
+                    icon: "open_in_browser",
                     label: _t("Open %s", fieldLabel),
                     onSelect: () => this.openContextMenuRelated(field.relation, value.id),
                 },
                 {
                     id: "copy_name",
-                    icon: "fa-clipboard",
+                    icon: "label",
                     label: _t("Copy name"),
                     onSelect: () => this.copyContextMenuText(value.display_name || ""),
                 },
                 {
                     id: "copy_id",
-                    icon: "fa-hashtag",
+                    icon: "tag",
                     label: _t("Copy ID"),
                     onSelect: () => this.copyContextMenuText(String(value.id)),
                 },
@@ -338,7 +339,7 @@ patch(ListRenderer.prototype, {
         const items = [
             {
                 id: "open",
-                icon: "fa-folder-open-o",
+                icon: "folder_open",
                 label: _t("Open"),
                 onSelect: () => this.props.openRecord(record),
             },
@@ -346,12 +347,25 @@ patch(ListRenderer.prototype, {
         if (!this.isX2Many && record.resId) {
             items.push({
                 id: "open_new_tab",
-                icon: "fa-clone",
+                icon: "open_in_new",
                 label: _t("Open in new tab"),
                 onSelect: () => this.props.openRecord(record, {newWindow: true}),
             });
         }
         return {title: _t("Record"), items};
+    },
+
+    /**
+     * Duplicate, archive, delete and the bound actions, given by the list controller of this
+     * list. A list without one (x2many in a form) gets no section.
+     */
+    getContextMenuRowActionSection(record) {
+        const rowActions = this.env.listContextMenuRowActions;
+        if (this.isX2Many || !rowActions || rowActions.list() !== this.props.list) {
+            return null;
+        }
+        const items = rowActions.getItems(record);
+        return items.length ? {title: _t("Actions"), items} : null;
     },
 
     canContextMenuGroupBy(searchModel, fieldName) {

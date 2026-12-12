@@ -2,6 +2,7 @@
 import {describe, expect, test} from "@odoo/hoot";
 import {
     click,
+    hover,
     manuallyDispatchProgrammaticEvent,
     queryAll,
     queryAllTexts,
@@ -10,16 +11,19 @@ import {
 } from "@odoo/hoot-dom";
 import {animationFrame} from "@odoo/hoot-mock";
 import {
+    contains,
     defineModels,
     fields,
     getFacetTexts,
     models,
     mockService,
     mountView,
+    onRpc,
     patchWithCleanup,
     webModels,
 } from "@web/../tests/web_test_helpers";
 import "@deltatech_widget_context_menu/context_menu/list_renderer.esm";
+import "@deltatech_widget_context_menu/context_menu/list_controller.esm";
 
 class Partner extends models.Model {
     _name = "partner";
@@ -43,6 +47,23 @@ class Line extends models.Model {
 
     _views = {
         form: `<form><field name="name"/></form>`,
+    };
+}
+
+class Tag extends models.Model {
+    _name = "tag";
+
+    name = fields.Char();
+    active = fields.Boolean({default: true});
+
+    _records = [
+        {id: 1, name: "VIP", active: true},
+        {id: 2, name: "Retail", active: true},
+        {id: 3, name: "Old", active: false},
+    ];
+
+    _views = {
+        search: `<search><field name="name"/></search>`,
     };
 }
 
@@ -86,7 +107,7 @@ class Order extends models.Model {
     };
 }
 
-defineModels({...webModels, Partner, Line, Order});
+defineModels({...webModels, Partner, Line, Tag, Order});
 
 const LIST_ARCH = `
     <list>
@@ -129,6 +150,8 @@ test("CA1: a right-click on a cell opens the menu at the cursor", async () => {
         "copy_id",
         "open",
         "open_new_tab",
+        "duplicate",
+        "delete",
     ]);
     expect(queryFirst(".o_list_context_menu_item[data-item='filter']")).toHaveText("Filter on “Azure Interior”");
 });
@@ -336,4 +359,149 @@ test("CA1: in a column group, the menu acts on the field under the cursor", asyn
     expect(queryFirst(".o_list_context_menu_item[data-item='filter']")).toHaveText("Filter on “Sales Order”");
     await choose("filter");
     expect(getFacetTexts()).toEqual(["Status = Sales Order"]);
+});
+
+const TAG_ARCH = `<list><field name="name"/><field name="active" column_invisible="1"/></list>`;
+const tagNames = () => queryAllTexts(".o_data_row .o_data_cell[name='name']");
+
+test("CA15: the Actions section lists duplicate, archive, delete and the bound actions", async () => {
+    await mountView({
+        type: "list",
+        resModel: "tag",
+        arch: TAG_ARCH,
+        actionMenus: {action: [{id: 99, name: "Mark as VIP"}], print: []},
+    });
+    await openMenu(1, "name");
+    expect(menuItems()).toEqual([
+        "filter",
+        "exclude",
+        "group_by",
+        "copy_value",
+        "open",
+        "open_new_tab",
+        "duplicate",
+        "archive",
+        "delete",
+        "more_actions",
+    ]);
+    expect(queryAllTexts(".o_list_context_menu .dropdown-header")).toEqual(["Name", "Record", "Actions"]);
+    expect(".o_list_context_menu_item[data-item='delete']").toHaveClass("text-danger");
+    expect(".o_list_context_menu_item[data-item='delete'] .oi[data-icon='delete']").toHaveCount(1);
+    expect(".o_list_context_menu_item > .oi.me-2[data-icon]").toHaveCount(10);
+    expect(".o_list_context_menu_item[data-item='action_99']").toHaveCount(0);
+});
+
+test("CA15: the list's actions open in a submenu, on hover or on click", async () => {
+    await mountView({
+        type: "list",
+        resModel: "tag",
+        arch: TAG_ARCH,
+        actionMenus: {
+            action: [
+                {id: 99, name: "Mark as VIP"},
+                {id: 98, name: "Send"},
+            ],
+            print: [],
+        },
+    });
+    await openMenu(1, "name");
+    await hover(".o_list_context_menu_item[data-item='more_actions']");
+    await animationFrame();
+    expect(".o_list_context_menu").toHaveCount(2);
+    expect(queryAllTexts(".o_list_context_menu:last .o_list_context_menu_item")).toEqual(["Mark as VIP", "Send"]);
+    await hover(".o_list_context_menu_item[data-item='duplicate']");
+    await animationFrame();
+    expect(".o_list_context_menu").toHaveCount(1);
+    await choose("more_actions");
+    expect(".o_list_context_menu").toHaveCount(2);
+    await choose("more_actions");
+    expect(".o_list_context_menu").toHaveCount(2);
+});
+
+test("CA16: duplicate copies only the clicked row", async () => {
+    onRpc("copy", ({args}) => {
+        expect.step(`copy ${JSON.stringify(args[0])}`);
+    });
+    await mountView({type: "list", resModel: "tag", arch: TAG_ARCH});
+    await click(".o_data_row:nth-child(1) .o_list_record_selector input");
+    await animationFrame();
+    await openMenu(2, "name");
+    await choose("duplicate");
+    expect.verifySteps(["copy [2]"]);
+    expect(tagNames()).toEqual(["VIP", "Retail", "Retail"]);
+});
+
+test("CA17: archive asks for confirmation and the row leaves the list", async () => {
+    onRpc("action_archive", ({args}) => {
+        expect.step(`archive ${JSON.stringify(args[0])}`);
+    });
+    await mountView({type: "list", resModel: "tag", arch: TAG_ARCH});
+    await openMenu(2, "name");
+    await choose("archive");
+    expect(".modal").toHaveCount(1);
+    await contains(".modal-footer .btn-primary").click();
+    expect.verifySteps(["archive [2]"]);
+    expect(tagNames()).toEqual(["VIP"]);
+});
+
+test("CA17: unarchive restores an archived row without a dialog", async () => {
+    onRpc("action_unarchive", ({args}) => {
+        expect.step(`unarchive ${JSON.stringify(args[0])}`);
+    });
+    await mountView({type: "list", resModel: "tag", arch: TAG_ARCH, context: {active_test: false}});
+    await openMenu(3, "name");
+    expect(menuItems()).toInclude("unarchive");
+    await choose("unarchive");
+    expect(".modal").toHaveCount(0);
+    expect.verifySteps(["unarchive [3]"]);
+});
+
+test("CA18: delete asks for confirmation and removes only the clicked row", async () => {
+    onRpc("web_unlink", ({args}) => {
+        expect.step(`unlink ${JSON.stringify(args[0])}`);
+    });
+    await mountView({type: "list", resModel: "tag", arch: TAG_ARCH});
+    await click(".o_data_row:nth-child(1) .o_list_record_selector input");
+    await animationFrame();
+    await openMenu(2, "name");
+    await choose("delete");
+    expect(".modal").toHaveCount(1);
+    await contains(".modal-footer .btn-danger").click();
+    expect.verifySteps(["unlink [2]"]);
+    expect(tagNames()).toEqual(["VIP"]);
+});
+
+test("CA19: a bound action runs on the clicked record only", async () => {
+    mockService("action", {
+        doAction(action, options) {
+            const {active_id: activeId, active_ids: activeIds, active_model: activeModel} = options.additionalContext;
+            expect.step(`${action} ${activeModel} ${activeId} ${JSON.stringify(activeIds)}`);
+        },
+    });
+    await mountView({
+        type: "list",
+        resModel: "tag",
+        arch: TAG_ARCH,
+        actionMenus: {action: [{id: 99, name: "Mark as VIP"}], print: []},
+    });
+    await click(".o_data_row:nth-child(1) .o_list_record_selector input");
+    await animationFrame();
+    await openMenu(2, "name");
+    await choose("more_actions");
+    await choose("action_99");
+    expect(".o_list_context_menu").toHaveCount(0);
+    expect.verifySteps(["99 tag 2 [2]"]);
+});
+
+test("CA20: entries the view does not allow are not shown", async () => {
+    await mountView({
+        type: "list",
+        resModel: "order",
+        arch: `<list duplicate="0" delete="0"><field name="name"/></list>`,
+    });
+    await openMenu(1, "name");
+    expect(menuItems()).not.toInclude("duplicate");
+    expect(menuItems()).not.toInclude("delete");
+    expect(menuItems()).not.toInclude("archive");
+    expect(".o_list_context_menu .dropdown-header:contains(Actions)").toHaveCount(0);
 });

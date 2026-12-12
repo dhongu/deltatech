@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:12+0000\n"
-"PO-Revision-Date: 2026-12-12 13:12+0000\n"
+"POT-Creation-Date: 2026-12-12 13:58+0000\n"
+"PO-Revision-Date: 2026-12-12 13:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -42,6 +42,24 @@ msgstr "%s è impostato"
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Actions"
+msgstr "Azioni"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Archive"
+msgstr "Archivia"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Are you sure that you want to archive this record?"
+msgstr "Archiviare questo record?"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "Copied to the clipboard"
 msgstr "Copiato negli appunti"
 
@@ -62,6 +80,18 @@ msgstr "Copia nome"
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "Copy value"
 msgstr "Copia valore"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Delete"
+msgstr "Elimina"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Duplicate"
+msgstr "Duplica"
 
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
@@ -124,6 +154,12 @@ msgstr "Apri in una nuova scheda"
 
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Other actions"
+msgstr "Altre azioni"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "Record"
 msgstr "Record"
@@ -140,6 +176,12 @@ msgstr "Clic destro su una cella dell'elenco per filtrare per il suo valore, esc
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "The browser did not allow copying to the clipboard."
 msgstr "Il browser non ha consentito la copia negli appunti."
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Unarchive"
+msgstr "Ripristina"
 
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
