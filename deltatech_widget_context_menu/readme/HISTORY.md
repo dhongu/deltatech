@@ -1,3 +1,9 @@
+## 20.0.1.1.0 (2026-12-12)
+
+- Row actions in the right-click menu: duplicate, archive / unarchive, delete and the actions of
+  the list's *Actions* menu, on the clicked row only.
+- Translations in German, French, Spanish, Italian, Dutch, Polish, Portuguese and Bulgarian.
+
 ## 20.0.1.0.0 (2026-12-12)
 
 - First release: right-click menu in the backend lists, with filter, exclude, group by and copy on

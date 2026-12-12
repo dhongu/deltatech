@@ -11,10 +11,16 @@
                         role="menuitem"
                         class="dropdown-item o_list_context_menu_item d-flex align-items-center"
                         t-att-data-item="item.id"
+                        t-att-class="item.className"
                         t-att-title="item.title"
                         t-on-click="() => this.select(item)"
                     >
-                        <i t-if="item.icon" t-att-class="'fa fa-fw me-2 ' + item.icon" />
+                        <i
+                            t-if="item.icon"
+                            class="oi oi-fw me-2"
+                            t-att-class="item.iconClass"
+                            t-att-data-icon="item.icon"
+                        />
                         <span class="text-truncate" t-out="item.label" />
                     </button>
                 </t>
