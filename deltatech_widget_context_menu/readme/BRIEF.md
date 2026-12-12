@@ -108,7 +108,7 @@ action is shown only if the user can already do it from the standard interface.
 | Module type | Data-only (no Python code) | Nothing needs a server model; this keeps it importable on Odoo Online, like `deltatech_list_view`. |
 | Suite | `deltatech` | Generic web UI; `deltatech_list_view` (same renderer) is there. |
 | Separate module (D1) | New module `deltatech_widget_context_menu`, not an extension of `deltatech_list_view` | Decided 2026-12-12: `deltatech_list_view` stays free; the menu is priced and installed on demand. |
-| Price (D2) | Paid, 45 EUR | Decided 2026-12-12: generic UI module, wide audience. |
+| Price (D2) | Paid, 45 EUR | Decided 2026-12-12: right-click modules on Odoo Apps for 19/20 cost 45–90 EUR and none filters, excludes or groups on the clicked value. |
 | First version (D3) | Cell + many2one + *Open* / *Open in new tab* (CA1–CA14) | Decided 2026-12-12: the cell menu is the selling point; row actions on data go to the next version. |
 | Native menu escape | Shift / Ctrl / Cmd + right-click, and editing inputs | Keeps copy/paste, spell check, „open link in new tab”. |
 | x2many lists in forms | Reduced menu (CA13) | There is no search model to filter or group on. |
@@ -116,7 +116,7 @@ action is shown only if the user can already do it from the standard interface.
 | Menu placement | Odoo popover (`usePopover`) on a zero-size anchor at the cursor, with the dropdown style | Gets click-away, Escape and viewport clamping from the standard popover. |
 | Excluding a date/time day | The day range is negated and rows without a value are kept | Same meaning as *Exclude* on the other types (`!=` keeps empty values in Odoo). |
 | Test runner | Hoot tests in `static/tests` only, no `tests/test_js.py` | A Python file would take the module off Odoo Online; same as `deltatech_list_view`, `deltatech_widget_list_tree`. The tests run from `/web/tests?filter=@deltatech_widget_context_menu`. |
-| Price | 45 EUR | Decided 2026-12-12: right-click modules on Odoo Apps for 19/20 cost 45–90 EUR and none filters, excludes or groups on the clicked value. |
+| Column groups | The menu acts on the field under the cursor in a column group (e.g. the sale order lines) | Odoo 20 stacks several fields in one cell; the clicked field is the one the user means. |
 | Language | Code and docs in English, `i18n/ro.po` | Suite convention for Apps Store modules. |
 
 ## Open decisions
