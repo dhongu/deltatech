@@ -10,7 +10,7 @@
     "website": "https://www.terrabit.ro",
     "category": "Hidden/Tools",
     "license": "OPL-1",
-    "price": 10.00,
+    "price": 45.00,
     "currency": "EUR",
     "depends": ["web"],
     "data": [],

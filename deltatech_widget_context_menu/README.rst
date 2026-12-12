@@ -16,8 +16,11 @@ List Context Menu
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_widget_context_menu
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_widget_context_menu/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Adds a menu to the right-click in the backend lists. A right-click on a
 cell offers the operations on the clicked value, without opening the
@@ -54,6 +57,99 @@ zip and load it from **Apps > Import Module**.
 
 .. contents::
    :local:
+
+Usage
+=====
+
+The menu works in every backend list, with no setting. The examples
+below use **Sales → Orders → Sales Orders**.
+
+**Right-click a cell.** Instead of the browser menu, the module's menu
+opens at the cursor, in three sections: the column (*Filter on*,
+*Exclude*, *Group by*, *Copy value*), the related record on a many2one
+cell (*Open Customer*, *Copy name*, *Copy ID*) and the row (*Open*,
+*Open in new tab*). Escape, a click elsewhere or scrolling closes it.
+
+|Sales Orders list with the menu open on the Customer cell of a Ferma
+Verde SRL order: the Customer, Ferma Verde SRL and Record sections|
+
+**Filter on the value.** *Filter on “Ferma Verde SRL”* adds the facet
+*Customer = Ferma Verde SRL* and keeps only that customer's orders.
+Remove it with × like any facet; the same filter chosen twice gives a
+single facet.
+
+|The facet Customer = Ferma Verde SRL and the three orders of that
+customer|
+
+**Exclude the value.** *Exclude “Ferma Verde SRL”* adds *Customer ≠
+Ferma Verde SRL*.
+
+|The facet Customer ≠ Ferma Verde SRL; the orders of the other customers
+remain|
+
+**Selections use their label.** On a *Status* cell the menu offers
+*Filter on “Quotation”*, not the technical value.
+
+|The menu on a Status cell, with Filter on “Quotation” highlighted|
+
+**Empty cells.** On an empty *Promised Delivery* cell the entries become
+*Filter on “not set”* and *Exclude “not set”*.
+
+|The menu on an empty Promised Delivery cell, with Filter on “not set”
+highlighted|
+
+**Dates keep the whole day.** *Filter on* an *Order Date* keeps every
+order of that day, whatever the time, in the user's time zone.
+
+|The facet Order Date = 12/11/2026 and the single order of that day|
+
+**Group by the column.** *Group by Customer* groups the list and adds
+the group-by facet. The entry is shown only on columns that can be
+grouped and are not grouped already.
+
+|The list grouped by Customer: Atelier Lemn SRL, Ferma Verde SRL and
+Mobila Nord SRL with their totals|
+
+**Copy the value.** *Copy value* puts the text of the cell, formatted as
+on screen, in the clipboard and shows *Copied to the clipboard*.
+
+|The Total cell highlighted and the Copied to the clipboard
+notification|
+
+**Open the related record.** *Open Customer* opens the customer's form;
+the breadcrumb leads back to the list. *Copy name* and *Copy ID* copy
+its name and database id.
+
+|The Ferma Verde SRL contact form, opened from the menu, with the Sales
+Orders / Ferma Verde SRL breadcrumb|
+
+**Open the row.** *Open* opens the order like a left click, *Open in new
+tab* opens it in a new browser tab, like Ctrl+click.
+
+|The Record section of the menu with Open and Open in new tab|
+
+**Lists inside a form.** In a one2many list such as the order lines
+there is no search bar, so the menu keeps only *Copy value*, *Open* and
+the related-record entries.
+
+|The order form with the menu open on an order line: Copy value and
+Open|
+
+**The browser menu is still there.** Shift, Ctrl or Cmd + right-click,
+and a right-click in a field being edited, open the browser's own menu
+(copy, paste, open link in new tab).
+
+.. |Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL and Record sections| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/01_meniu_celula.png
+.. |The facet Customer = Ferma Verde SRL and the three orders of that customer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/02_filtru_valoare.png
+.. |The facet Customer ≠ Ferma Verde SRL; the orders of the other customers remain| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/03_excludere_valoare.png
+.. |The menu on a Status cell, with Filter on “Quotation” highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/04_filtru_stare.png
+.. |The menu on an empty Promised Delivery cell, with Filter on “not set” highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/05_filtru_nesetat.png
+.. |The facet Order Date = 12/11/2026 and the single order of that day| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/06_filtru_zi.png
+.. |The list grouped by Customer: Atelier Lemn SRL, Ferma Verde SRL and Mobila Nord SRL with their totals| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/07_grupare_coloana.png
+.. |The Total cell highlighted and the Copied to the clipboard notification| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/08_copiere_valoare.png
+.. |The Ferma Verde SRL contact form, opened from the menu, with the Sales Orders / Ferma Verde SRL breadcrumb| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/09_inregistrare_legata.png
+.. |The Record section of the menu with Open and Open in new tab| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/10_sectiune_inregistrare.png
+.. |The order form with the menu open on an order line: Copy value and Open| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_context_menu/static/description/en/11_lista_in_formular.png
 
 Changelog
 =========

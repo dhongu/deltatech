@@ -34,6 +34,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -42,6 +47,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds a menu to the right-click in the backend lists. A right-click on a cell offers the operations
 on the clicked value, without opening the search panel or ticking the row first.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Filter and exclude</span><div>&#8212; <em>Filter on &#8220;Azure Interior&#8221;</em> keeps only the rows with the clicked value,
@@ -58,6 +67,147 @@ the standard search, so the user's access rights and companies apply unchanged.<
 <p><strong>Odoo Online</strong> &#8212; the module contains no Python code, only JavaScript, a style sheet and XML
 templates. Besides Odoo.sh and on-premise installations, it can be used on Odoo Online (Custom
 plan): download the zip and load it from <strong>Apps &gt; Import Module</strong>.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The menu works in every backend list, with no setting. The examples below use <strong>Sales &#8594; Orders &#8594;
+Sales Orders</strong>.</p>
+<p><strong>Right-click a cell.</strong> Instead of the browser menu, the module's menu opens at the cursor, in three
+sections: the column (<em>Filter on</em>, <em>Exclude</em>, <em>Group by</em>, <em>Copy value</em>), the related record on a
+many2one cell (<em>Open Customer</em>, <em>Copy name</em>, <em>Copy ID</em>) and the row (<em>Open</em>, <em>Open in new tab</em>).
+Escape, a click elsewhere or scrolling closes it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL and Record sections" src="en/01_meniu_celula.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL and Record sections</span>
+  </div>
+</div>
+<p><strong>Filter on the value.</strong> <em>Filter on &#8220;Ferma Verde SRL&#8221;</em> adds the facet <em>Customer = Ferma Verde SRL</em>
+and keeps only that customer's orders. Remove it with &#215; like any facet; the same filter chosen twice
+gives a single facet.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The facet Customer = Ferma Verde SRL and the three orders of that customer" src="en/02_filtru_valoare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The facet Customer = Ferma Verde SRL and the three orders of that customer</span>
+  </div>
+</div>
+<p><strong>Exclude the value.</strong> <em>Exclude &#8220;Ferma Verde SRL&#8221;</em> adds <em>Customer &#8800; Ferma Verde SRL</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The facet Customer &#8800; Ferma Verde SRL; the orders of the other customers remain" src="en/03_excludere_valoare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The facet Customer &#8800; Ferma Verde SRL; the orders of the other customers remain</span>
+  </div>
+</div>
+<p><strong>Selections use their label.</strong> On a <em>Status</em> cell the menu offers <em>Filter on &#8220;Quotation&#8221;</em>, not the
+technical value.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The menu on a Status cell, with Filter on &#8220;Quotation&#8221; highlighted" src="en/04_filtru_stare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The menu on a Status cell, with Filter on &#8220;Quotation&#8221; highlighted</span>
+  </div>
+</div>
+<p><strong>Empty cells.</strong> On an empty <em>Promised Delivery</em> cell the entries become <em>Filter on &#8220;not set&#8221;</em> and
+<em>Exclude &#8220;not set&#8221;</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The menu on an empty Promised Delivery cell, with Filter on &#8220;not set&#8221; highlighted" src="en/05_filtru_nesetat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The menu on an empty Promised Delivery cell, with Filter on &#8220;not set&#8221; highlighted</span>
+  </div>
+</div>
+<p><strong>Dates keep the whole day.</strong> <em>Filter on</em> an <em>Order Date</em> keeps every order of that day, whatever the
+time, in the user's time zone.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The facet Order Date = 12/11/2026 and the single order of that day" src="en/06_filtru_zi.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The facet Order Date = 12/11/2026 and the single order of that day</span>
+  </div>
+</div>
+<p><strong>Group by the column.</strong> <em>Group by Customer</em> groups the list and adds the group-by facet. The entry is
+shown only on columns that can be grouped and are not grouped already.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The list grouped by Customer: Atelier Lemn SRL, Ferma Verde SRL and Mobila Nord SRL with their totals" src="en/07_grupare_coloana.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The list grouped by Customer: Atelier Lemn SRL, Ferma Verde SRL and Mobila Nord SRL with their totals</span>
+  </div>
+</div>
+<p><strong>Copy the value.</strong> <em>Copy value</em> puts the text of the cell, formatted as on screen, in the clipboard
+and shows <em>Copied to the clipboard</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Total cell highlighted and the Copied to the clipboard notification" src="en/08_copiere_valoare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Total cell highlighted and the Copied to the clipboard notification</span>
+  </div>
+</div>
+<p><strong>Open the related record.</strong> <em>Open Customer</em> opens the customer's form; the breadcrumb leads back to
+the list. <em>Copy name</em> and <em>Copy ID</em> copy its name and database id.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Ferma Verde SRL contact form, opened from the menu, with the Sales Orders / Ferma Verde SRL breadcrumb" src="en/09_inregistrare_legata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Ferma Verde SRL contact form, opened from the menu, with the Sales Orders / Ferma Verde SRL breadcrumb</span>
+  </div>
+</div>
+<p><strong>Open the row.</strong> <em>Open</em> opens the order like a left click, <em>Open in new tab</em> opens it in a new
+browser tab, like Ctrl+click.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Record section of the menu with Open and Open in new tab" src="en/10_sectiune_inregistrare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Record section of the menu with Open and Open in new tab</span>
+  </div>
+</div>
+<p><strong>Lists inside a form.</strong> In a one2many list such as the order lines there is no search bar, so the
+menu keeps only <em>Copy value</em>, <em>Open</em> and the related-record entries.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The order form with the menu open on an order line: Copy value and Open" src="en/11_lista_in_formular.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The order form with the menu open on an order line: Copy value and Open</span>
+  </div>
+</div>
+<p><strong>The browser menu is still there.</strong> Shift, Ctrl or Cmd + right-click, and a right-click in a field
+being edited, open the browser's own menu (copy, paste, open link in new tab).</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>

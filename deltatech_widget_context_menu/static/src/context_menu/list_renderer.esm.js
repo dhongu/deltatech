@@ -137,16 +137,46 @@ patch(ListRenderer.prototype, {
             return;
         }
         const record = findRecord(this.props.list, row.dataset.id);
-        const column = this.allColumns.find((col) => col.id === cell.dataset.columnId);
-        if (!record || record.isInEdition || !column || column.type !== "field") {
+        // The row being edited keeps the browser menu. ``record.isInEdition`` is not used: in an
+        // editable one2many of a form in edition, it is true on every line, not only the open one.
+        if (!record || row.classList.contains("o_selected_row")) {
             return;
         }
-        const sections = this.getContextMenuSections(record, column, cell);
+        const clicked = this.getContextMenuField(record, cell, target);
+        if (!clicked) {
+            return;
+        }
+        const sections = this.getContextMenuSections(record, clicked.column, clicked.element);
         if (!sections.length) {
             return;
         }
         ev.preventDefault();
         this.openContextMenu(ev.clientX, ev.clientY, sections);
+    },
+
+    /**
+     * The clicked field and the element showing its value. A cell can be a single field or a
+     * column group (several fields stacked in one cell, e.g. the lines of a sale order): there,
+     * the field is the one under the cursor, or the only one shown in the cell.
+     */
+    getContextMenuField(record, cell, target) {
+        const column = this.allColumns.find((col) => col.id === cell.dataset.columnId);
+        if (column?.type === "field") {
+            return {column, element: cell};
+        }
+        if (column?.type !== "column_group") {
+            return null;
+        }
+        const visible = this.getVisibleColumnGroupFields(column, record);
+        const fieldElement = target.closest("[data-field-name]");
+        const fieldInfo = fieldElement
+            ? visible.find((info) => info.name === fieldElement.dataset.fieldName)
+            : visible.length === 1 && visible[0];
+        if (!fieldInfo) {
+            return null;
+        }
+        const element = fieldElement || cell.querySelector(`[data-field-name='${fieldInfo.name}']`) || cell;
+        return {column: {...fieldInfo, label: fieldInfo.string}, element};
     },
 
     openContextMenu(x, y, sections) {

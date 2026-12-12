@@ -304,3 +304,36 @@ test("CA13: a list inside a form has no filter or group-by entries", async () =>
     await animationFrame();
     expect(menuItems()).toEqual(["copy_value", "open_related", "copy_name", "copy_id", "open"]);
 });
+
+test("CA13: the menu also opens on the lines of an editable one2many in edition", async () => {
+    await mountView({
+        type: "form",
+        resModel: "order",
+        resId: 1,
+        arch: `<form>
+            <field name="name"/>
+            <field name="line_ids">
+                <list editable="bottom"><field name="name"/><field name="partner_id"/></list>
+            </field>
+        </form>`,
+    });
+    await rightClick(".o_field_x2many .o_data_row .o_data_cell[name='partner_id']");
+    await animationFrame();
+    expect(menuItems()).toEqual(["copy_value", "open_related", "copy_name", "copy_id", "open"]);
+});
+
+test("CA1: in a column group, the menu acts on the field under the cursor", async () => {
+    await mountView({
+        type: "list",
+        resModel: "order",
+        arch: `<list>
+            <field name="name"/>
+            <column string="Customer and status"><field name="partner_id"/><field name="state"/></column>
+        </list>`,
+    });
+    await rightClick(".o_data_row:nth-child(1) .o_column_group_field[data-field-name='state']");
+    await animationFrame();
+    expect(queryFirst(".o_list_context_menu_item[data-item='filter']")).toHaveText("Filter on “Sales Order”");
+    await choose("filter");
+    expect(getFacetTexts()).toEqual(["Status = Sales Order"]);
+});
