@@ -1,0 +1,11 @@
+{
+  "title": "Step Wizard",
+  "online": false,
+  "summary": "Backend wizards as step-by-step assistants",
+  "icon": "clipboard",
+  "features": [
+    "Numbered steps with progress bar",
+    "Next checks the step, Back keeps values",
+    "Summary before the confirm button"
+  ]
+}

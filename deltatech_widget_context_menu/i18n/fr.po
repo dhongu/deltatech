@@ -1,0 +1,148 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_widget_context_menu
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 13:12+0000\n"
+"PO-Revision-Date: 2026-12-12 13:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "%(field)s = %(value)s"
+msgstr "%(field)s = %(value)s"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "%(field)s ≠ %(value)s"
+msgstr "%(field)s ≠ %(value)s"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "%s is not set"
+msgstr "%s n'est pas défini"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "%s is set"
+msgstr "%s est défini"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Copied to the clipboard"
+msgstr "Copié dans le presse-papiers"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Copy ID"
+msgstr "Copier l'ID"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Copy name"
+msgstr "Copier le nom"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Copy value"
+msgstr "Copier la valeur"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Exclude “%s”"
+msgstr "Exclure « %s »"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Exclude “not set”"
+msgstr "Exclure « non défini »"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Filter on “%s”"
+msgstr "Filtrer sur « %s »"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Filter on “not set”"
+msgstr "Filtrer sur « non défini »"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Group by %s"
+msgstr "Regrouper par %s"
+
+#. module: deltatech_widget_context_menu
+#: model:ir.module.module,shortdesc:base.module_deltatech_widget_context_menu
+msgid "List Context Menu"
+msgstr "Menu contextuel de liste"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "No"
+msgstr "Non"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Open"
+msgstr "Ouvrir"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Open %s"
+msgstr "Ouvrir %s"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Open in new tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Record"
+msgstr "Enregistrement"
+
+#. module: deltatech_widget_context_menu
+#: model:ir.module.module,summary:base.module_deltatech_widget_context_menu
+msgid ""
+"Right-click a list cell to filter on its value, exclude it, group by its "
+"column, copy it or open the related record"
+msgstr "Clic droit sur une cellule de liste pour filtrer sur sa valeur, l'exclure, regrouper par sa colonne, la copier ou ouvrir l'enregistrement lié"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "The browser did not allow copying to the clipboard."
+msgstr "Le navigateur n'a pas autorisé la copie dans le presse-papiers."
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
+msgid "Yes"
+msgstr "Oui"
