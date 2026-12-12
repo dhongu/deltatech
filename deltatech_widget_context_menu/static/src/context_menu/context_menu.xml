@@ -11,11 +11,15 @@
                         role="menuitem"
                         class="dropdown-item o_list_context_menu_item d-flex align-items-center"
                         t-att-data-item="item.id"
+                        t-att-class="item.className"
                         t-att-title="item.title"
-                        t-on-click="() => this.select(item)"
+                        t-on-click="(ev) => this.select(item, ev)"
+                        t-on-mouseenter="(ev) => this.onEnter(item, ev)"
+                        t-att-aria-haspopup="item.children ? 'menu' : undefined"
                     >
-                        <i t-if="item.icon" t-att-class="'fa fa-fw me-2 ' + item.icon" />
+                        <i t-if="item.icon" t-att-class="item.icon + ' fa-fw me-2'" />
                         <span class="text-truncate" t-out="item.label" />
+                        <i t-if="item.children" class="fa fa-chevron-right ms-auto ps-2 small" />
                     </button>
                 </t>
             </t>
