@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_widget_context_menu.ListContextMenu">
+        <div class="o_list_context_menu py-1" role="menu">
+            <t t-foreach="this.props.sections" t-as="section" t-key="section_index">
+                <div t-if="section_index" class="dropdown-divider" role="separator" />
+                <h6 t-if="section.title" class="dropdown-header text-truncate" t-out="section.title" />
+                <t t-foreach="section.items" t-as="item" t-key="item.id">
+                    <button
+                        type="button"
+                        role="menuitem"
+                        class="dropdown-item o_list_context_menu_item d-flex align-items-center"
+                        t-att-data-item="item.id"
+                        t-att-title="item.title"
+                        t-on-click="() => this.select(item)"
+                    >
+                        <i t-if="item.icon" t-att-class="'fa fa-fw me-2 ' + item.icon" />
+                        <span class="text-truncate" t-out="item.label" />
+                    </button>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>
