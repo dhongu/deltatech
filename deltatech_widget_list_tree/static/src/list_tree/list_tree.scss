@@ -1,0 +1,56 @@
+// ©  2026 Deltatech
+// See README.rst file on addons root folder for license details
+.o_list_tree_handle {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    min-width: 2.75rem;
+    margin-inline-end: 0.25rem;
+}
+
+.o_list_tree_toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    // Same width as the leaf placeholder and no extra height: the names stay aligned and
+    // the rows with children are as tall as the others.
+    width: 2.75rem;
+    padding: 0;
+    border: 0;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: $o-action;
+    }
+}
+
+.o_list_tree_count {
+    font-size: 0.75em;
+    font-weight: normal;
+    color: $text-muted;
+    background: transparent;
+    padding: 0;
+}
+
+.o_list_tree_leaf {
+    display: inline-block;
+    width: 2.75rem;
+}
+
+.o_list_tree_subtotal {
+    font-weight: $font-weight-bold;
+}
+
+.o_list_tree_muted td {
+    font-style: italic;
+}
+
+// Close to the view switcher buttons, as one more view of the list.
+.o_cp_switch_buttons + .o_list_tree_switch {
+    @include media-breakpoint-up(xl) {
+        margin-inline-start: -0.5rem;
+    }
+}
