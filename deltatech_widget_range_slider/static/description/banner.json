@@ -1,0 +1,10 @@
+{
+  "title": "Range Slider Field",
+  "summary": "A from–to interval on one track",
+  "features": [
+    "Two handles for a from and a to field",
+    "Mouse, keyboard and touch",
+    "Handles never cross, limits from record"
+  ],
+  "max_features": 3
+}
