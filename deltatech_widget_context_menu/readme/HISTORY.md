@@ -1,4 +1,7 @@
-## 19.0.1.0.0 (2026-12-12)
+## 19.0.1.1.0 (2026-12-12)
 
-- First release (backport from 20.0): right-click menu in the backend lists, with filter, exclude, group by and copy on
-  the clicked cell, open and copy on many2one cells, and open / open in new tab on the row.
+- Row actions in the right-click menu: duplicate, archive / unarchive, delete and the actions of
+  the list's *Actions* menu (in an *Other actions* submenu), on the clicked row only.
+- An icon on every entry, the same as the list's *Actions* menu for duplicate, archive and delete.
+- Translations in German, French, Spanish, Italian, Dutch, Polish, Portuguese and Bulgarian.
+- Price lowered to 30 EUR.

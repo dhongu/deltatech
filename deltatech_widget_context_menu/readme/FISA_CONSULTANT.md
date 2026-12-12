@@ -6,8 +6,8 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 **Modul:** `deltatech_widget_context_menu`
 **Utilizator principal:** Orice utilizator care lucrează cu liste lungi (agenți de vânzări, contabili,
 magazioneri, consultanți)
-**Prioritate:** 🟢 Scăzută (modul de interfață: nu creează documente, nu are note contabile și nu
-schimbă date; scurtează drumul până la filtre, grupări și înregistrările legate)
+**Prioritate:** 🟢 Scăzută (modul de interfață: nu are note contabile; scurtează drumul până la
+filtre, grupări, înregistrările legate și acțiunile pe rând, care trec prin confirmările standard)
 
 ---
 
@@ -57,7 +57,7 @@ Date minime pentru demonstrație, pe **RO Company**, în RON:
 - produsul **Fereastră PVC**, 1.250 lei, fără taxe;
 - șase comenzi pe 7–11 decembrie: trei pentru Ferma Verde SRL, două pentru Atelier Lemn SRL, una
   pentru Mobila Nord SRL; unele confirmate (Comandă de vânzare), altele rămase Ofertă; trei au
-  **Livrare promisă** completată, trei nu.
+  **Dată livrare** completată, trei nu.
 
 ## 5. Configurare inițială
 
@@ -67,21 +67,25 @@ Date minime pentru demonstrație, pe **RO Company**, în RON:
 ## 6. Flux de utilizare
 
 Pașii 1–10 se fac pe **Vânzări → Comenzi → Comenzi de vânzare**, în vederea listă, după ce scoateți
-din căutare fațeta implicită. Pasul 11 se face pe formularul unei comenzi.
+din căutare fațeta implicită. Coloanele **Stare** și **Dată livrare** sunt opționale și ascunse
+implicit în această listă: afișați-le din butonul de coloane opționale din dreapta antetului. Pasul 11 se face pe formularul unei comenzi, pasul 12 din nou în
+listă, iar pasul 13 pe lista **Clienți** (contactele).
 
 ### Pasul 1 — Meniul la click dreapta pe o celulă
 
 Dați click dreapta pe celula **Client** a unei comenzi Ferma Verde SRL. În locul meniului
-browserului apare, la cursor, meniul modulului, în trei secțiuni:
+browserului apare, la cursor, meniul modulului, în patru secțiuni, fiecare intrare cu iconița ei:
 
 - **Client** (coloana): **Filtrează pe „Ferma Verde SRL”**, **Exclude „Ferma Verde SRL”**,
   **Grupează după Client**, **Copiază valoarea**;
 - **Ferma Verde SRL** (înregistrarea legată): **Deschide Client**, **Copiază numele**, **Copiază ID-ul**;
-- **Înregistrare** (rândul): **Deschide**, **Deschide în tab nou**.
+- **Înregistrare** (rândul): **Deschide**, **Deschide în tab nou**;
+- **Acțiuni** (rândul): **Duplică**, **Șterge** și **Alte acțiuni**, cu acțiunile listei într-un
+  submeniu (pasul 12).
 
 Meniul se închide fără nicio acțiune cu Escape, cu un click în altă parte sau la derularea paginii.
 
-![Lista Comenzi de vânzare cu meniul deschis lângă celula Client a unei comenzi Ferma Verde SRL: secțiunile Client, Ferma Verde SRL și Înregistrare, cu intrările Filtrează pe, Exclude, Grupează după Client, Copiază valoarea, Deschide Client, Copiază numele, Copiază ID-ul, Deschide și Deschide în tab nou](../static/description/01_meniu_celula.png)
+![Lista Comenzi de vânzare cu meniul deschis lângă celula Client a unei comenzi Ferma Verde SRL: secțiunile Client, Ferma Verde SRL, Înregistrare și Acțiuni, fiecare intrare cu iconița ei: Filtrează pe, Exclude, Grupează după Client, Copiază valoarea, Deschide Client, Copiază numele, Copiază ID-ul, Deschide, Deschide în tab nou, apoi Duplică, Șterge și Alte acțiuni cu săgeata spre submeniu](../static/description/01_meniu_celula.png)
 
 ### Pasul 2 — Filtrare pe valoarea din celulă
 
@@ -110,11 +114,11 @@ intern: **Filtrează pe „Ofertă”**. Fațeta rezultată este **Stare = Ofert
 
 ### Pasul 5 — Filtrare pe celulă goală
 
-Dați click dreapta pe o celulă **Livrare promisă** goală. Intrările devin **Filtrează pe „nesetat”**
-și **Exclude „nesetat”**: prima păstrează comenzile fără dată promisă (fațeta **Livrare promisă nu
-este setat**), a doua pe cele cu dată (fațeta **Livrare promisă este setat**).
+Dați click dreapta pe o celulă **Dată livrare** goală. Intrările devin **Filtrează pe „nesetat”**
+și **Exclude „nesetat”**: prima păstrează comenzile fără dată promisă (fațeta **Dată livrare nu
+este setat**), a doua pe cele cu dată (fațeta **Dată livrare este setat**).
 
-![Meniul deschis pe o celulă Livrare promisă goală: intrările Filtrează pe „nesetat” și Exclude „nesetat”; prima este evidențiată](../static/description/05_filtru_nesetat.png)
+![Meniul deschis pe o celulă Dată livrare goală: intrările Filtrează pe „nesetat” și Exclude „nesetat”; prima este evidențiată](../static/description/05_filtru_nesetat.png)
 
 ### Pasul 6 — Filtrare pe aceeași zi
 
@@ -173,10 +177,40 @@ secțiunea înregistrării legate pe coloanele de tip relație.
 
 ![Formularul comenzii, tabul Linii comandă: meniul deschis pe descrierea liniei Fereastră PVC, cu Copiază valoarea și Deschide](../static/description/11_lista_in_formular.png)
 
+### Pasul 12 — Acțiunile pe rând
+
+Dați click dreapta pe orice celulă a celei de-a doua comenzi din listă. Sub **Înregistrare** apare secțiunea
+**Acțiuni**, cu:
+
+- **Duplică**: creează o copie a comenzii și reîncarcă lista;
+- **Arhivează** (sau **Dezarhivează** pe un rând arhivat), doar la modelele care au câmpul
+  *Activ*; comenzile de vânzare nu îl au, deci intrarea nu apare aici;
+- **Șterge**, cu roșu: cere confirmarea standard, apoi șterge doar comanda pe care s-a dat click;
+- **Alte acțiuni**: un submeniu care se deschide lateral, la trecerea cu mouse-ul sau la click, cu
+  acțiunile din meniul **Acțiuni** al listei (aici **Anulează**, **Creează facturi**,
+  **Trimite un email**, **Marchează oferta ca trimisă** etc.), rulate doar pentru comanda pe care s-a dat
+  click. Intrarea lipsește dacă lista nu are astfel de acțiuni.
+
+Acțiunile lucrează pe rândul pe care s-a dat click, chiar dacă alte rânduri sunt bifate. Intrările
+apar doar dacă vederea le permite: o listă fără ștergere nu arată **Șterge**.
+
+![Lista Comenzi de vânzare cu meniul deschis pe celula Număr a celei de-a doua comenzi: secțiunile Număr, Înregistrare și Acțiuni; Duplică, Șterge (cu roșu) și Alte acțiuni sunt evidențiate, iar submeniul deschis lângă Alte acțiuni arată Înregistrare venituri acumulate, Anulează, Creează facturi, Adaugă/Elimină urmăritori, Trimite un email și Marchează oferta ca trimisă](../static/description/12_actiuni_rand.png)
+
+### Pasul 13 — Arhivarea cu confirmare
+
+Deschideți lista **Clienți** (contactele), dați click dreapta pe **Atelier Lemn SRL** și alegeți **Arhivează**.
+Apare dialogul **Confirmare** cu întrebarea „Sigur doriți să arhivați această înregistrare?”.
+După **Arhivează**, contactul iese din listă; pe un contact arhivat (filtrul *Arhivate*), intrarea
+devine **Dezarhivează** și nu mai cere confirmare.
+
+![Lista de clienți cu dialogul Confirmare deschis peste ea: întrebarea Sigur doriți să arhivați această înregistrare? și butoanele Arhivează și Abandonează](../static/description/13_confirmare_arhivare.png)
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu schimbă rapoartele: filtrele și grupările sunt cele ale
-căutării standard și pot fi salvate ca favorite, ca orice altă căutare.
+căutării standard și pot fi salvate ca favorite, ca orice altă căutare. Acțiunile din secțiunea
+**Acțiuni** (de exemplu **Creează factură/facturi**) fac exact ce fac din meniul **Acțiuni** al
+listei, cu aceleași note contabile, doar pentru înregistrarea pe care s-a dat click.
 
 ## 7. Legături cu alte module / declarații
 
@@ -189,8 +223,8 @@ căutării standard și pot fi salvate ca favorite, ca orice altă căutare.
 **Ce e automat:** meniul în toate listele, intrările potrivite tipului coloanei (text, număr, stare,
 da/nu, relație, dată), ascunderea filtrelor și a grupării acolo unde lista nu are căutare.
 
-**Ce rămâne manual:** nimic de configurat. Acțiunile pe rând (duplicare, arhivare, ștergere,
-acțiuni server) nu sunt în această versiune: rămân în meniul **Acțiuni** al listei.
+**Ce rămâne manual:** nimic de configurat. Rapoartele de tipărit nu sunt în meniul de click
+dreapta: rămân în meniul **Tipărire** al listei.
 
 ## 8. Verificări pentru consultant
 
@@ -205,21 +239,27 @@ acțiuni server) nu sunt în această versiune: rămân în meniul **Acțiuni** 
 - [ ] **Copiază valoarea** pune în clipboard textul celulei și afișează **Copiat în clipboard**.
 - [ ] **Deschide Client** deschide fișa clientului, cu revenire în listă din firul de navigare.
 - [ ] **Deschide în tab nou** deschide comanda într-un tab nou.
-- [ ] Shift, Ctrl sau Cmd + click dreapta și click dreapta oriunde pe rândul aflat în editare (nu
-      doar în câmpul editat) deschid meniul browserului (copiere / lipire).
-- [ ] Pe datele de probă ale unei liste goale (rândurile estompate afișate până la prima
-      înregistrare) meniul modulului nu apare.
-- [ ] În **Linii comandă** dintr-o comandă meniul nu are filtrare și grupare.
+- [ ] Shift, Ctrl sau Cmd + click dreapta și click dreapta într-un câmp aflat în editare deschid
+      meniul browserului (copiere / lipire).
+- [ ] În **Linii comandă** dintr-o comandă meniul nu are filtrare, grupare și secțiunea
+      **Acțiuni**.
+- [ ] Cu o altă comandă bifată, **Duplică** din meniu copiază doar comanda pe care s-a dat click.
+- [ ] **Șterge** cere confirmarea și șterge doar rândul pe care s-a dat click.
+- [ ] Pe lista **Clienți**, **Arhivează** cere confirmarea și scoate contactul din listă; pe un contact
+      arhivat apare **Dezarhivează**.
+- [ ] **Alte acțiuni** deschide submeniul cu acțiunile listei; o acțiune din el (de exemplu
+      **Marchează ca trimis**) se aplică doar comenzii pe care s-a dat click.
 
 ## 9. Mesaje de eroare frecvente
 
 | Situație | Cauză | Remediere |
 |---|---|---|
-| Apare meniul browserului, nu cel al modulului | s-a ținut apăsat Shift, Ctrl sau Cmd, sau click-ul a fost pe rândul aflat în editare (oriunde pe rând, nu doar în câmpul editat) | normal: așa rămâne disponibil meniul browserului; salvați sau părăsiți rândul, apoi click dreapta pe o celulă care nu e în editare |
-| Meniul nu apare pe o listă goală | lista afișează date de probă (rânduri estompate), nu înregistrări reale | normal: meniul apare după crearea primei înregistrări |
+| Apare meniul browserului, nu cel al modulului | s-a ținut apăsat Shift, Ctrl sau Cmd, sau click-ul a fost într-un câmp aflat în editare | normal: așa rămâne disponibil meniul browserului; click dreapta simplu pe o celulă care nu e în editare |
 | Nu apar **Filtrează** și **Exclude** | coloana e de un tip care nu se filtrează pe valoare (etichete multiple, imagine, text formatat, câmp calculat fără căutare) sau lista e într-un formular | filtrați din bara de căutare |
 | Nu apare **Grupează după** | coloana nu se poate grupa (câmp calculat nestocat) sau lista e deja grupată după ea | normal |
 | Notificarea „Browserul nu a permis copierea în clipboard.” | browserul blochează clipboardul (adresă fără HTTPS sau permisiune refuzată) | folosiți Odoo prin HTTPS sau permiteți accesul la clipboard pentru site |
+| După **Șterge** pe o comandă confirmată apare un mesaj că o comandă trimisă sau confirmată nu se poate șterge | regula modulului Vânzări, aceeași ca la ștergerea din meniul **Acțiuni** | anulați întâi comanda, apoi ștergeți-o |
+| Lipsesc **Duplică**, **Arhivează** sau **Șterge** | vederea listei nu permite acțiunea, modelul nu are câmpul *Activ* sau lista e într-un formular | folosiți formularul înregistrării |
 | Meniul nu apare pe tabletă sau telefon | pe ecranele tactile nu există click dreapta | folosiți căutarea și meniurile standard |
 
 ## 10. Capturi de ecran
@@ -235,17 +275,19 @@ se poate recrea.
 
 | Fișier | Ce arată |
 |---|---|
-| `01_meniu_celula.png` | meniul deschis pe celula Client, cu cele trei secțiuni |
+| `01_meniu_celula.png` | meniul deschis pe celula Client, cu cele patru secțiuni |
 | `02_filtru_valoare.png` | fațeta Client = Ferma Verde SRL și lista filtrată |
 | `03_excludere_valoare.png` | fațeta Client ≠ Ferma Verde SRL |
 | `04_filtru_stare.png` | meniul pe celula Stare, cu eticheta Ofertă |
-| `05_filtru_nesetat.png` | meniul pe o celulă Livrare promisă goală |
+| `05_filtru_nesetat.png` | meniul pe o celulă Dată livrare goală |
 | `06_filtru_zi.png` | fațeta Data comenzii = 11.12.2026 |
 | `07_grupare_coloana.png` | lista grupată după Client |
 | `08_copiere_valoare.png` | notificarea Copiat în clipboard |
 | `09_inregistrare_legata.png` | fișa clientului deschisă din meniu |
 | `10_sectiune_inregistrare.png` | secțiunea Înregistrare: Deschide și Deschide în tab nou |
 | `11_lista_in_formular.png` | meniul redus pe liniile comenzii |
+| `12_actiuni_rand.png` | secțiunea Acțiuni: Duplică, Șterge și submeniul Alte acțiuni |
+| `13_confirmare_arhivare.png` | confirmarea arhivării unui contact |
 
 Capturile în engleză (`static/description/en/`) și GIF-ul demo (`static/description/en/demo.gif`)
 sunt pentru pagina din Odoo Apps și `readme/USAGE.md`.
@@ -257,6 +299,8 @@ sunt pentru pagina din Odoo Apps și `readme/USAGE.md`.
 - Filtrele adăugate din meniu sunt fațete obișnuite: se combină cu celelalte filtre și se pot salva
   ca favorite.
 - Pe datele cu oră, filtrul ia toată ziua, nu ora exactă.
+- Secțiunea **Acțiuni** lucrează doar pe rândul pe care s-a dat click, nu pe rândurile bifate:
+  pentru mai multe înregistrări deodată rămâne meniul **Acțiuni** al listei.
 - Meniul browserului rămâne la Shift/Ctrl/Cmd + click dreapta: merită spus, pentru cine folosește
   „Deschide linkul în tab nou” sau traducerea browserului.
 - Unele texte din capturi vin netraduse din Odoo („2 records” la grupare); nu țin de modul.

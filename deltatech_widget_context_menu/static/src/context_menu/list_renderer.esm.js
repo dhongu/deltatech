@@ -1,7 +1,7 @@
 /** @odoo-module **/
 // ©  2026 Deltatech
 // See README.rst file on addons root folder for license details
-import {onMounted, onWillUnmount} from "@odoo/owl";
+import {onMounted, onWillUnmount, toRaw} from "@odoo/owl";
 import {browser} from "@web/core/browser/browser";
 import {_t} from "@web/core/l10n/translation";
 import {formatDate, serializeDate, serializeDateTime} from "@web/core/l10n/dates";
@@ -108,6 +108,7 @@ patch(ListRenderer.prototype, {
         });
         this.onContextMenu = this.onContextMenu.bind(this);
         this.closeContextMenu = this.closeContextMenu.bind(this);
+        this.onContextMenuScroll = this.onContextMenuScroll.bind(this);
         onMounted(() => {
             this.contextMenuRoot = this.rootRef.el;
             this.contextMenuRoot?.addEventListener("contextmenu", this.onContextMenu);
@@ -172,7 +173,7 @@ patch(ListRenderer.prototype, {
         anchor.style.top = `${y}px`;
         document.body.appendChild(anchor);
         this.contextMenuAnchor = anchor;
-        browser.addEventListener("scroll", this.closeContextMenu, {capture: true});
+        browser.addEventListener("scroll", this.onContextMenuScroll, {capture: true});
         browser.addEventListener("resize", this.closeContextMenu);
         this.contextMenuPopover.open(anchor, {sections});
     },
@@ -184,8 +185,23 @@ patch(ListRenderer.prototype, {
         this.removeContextMenuAnchor();
     },
 
+    /**
+     * A scroll moves the cell away from the menu, which stays at the cursor: close it. A scroll
+     * of an element holding the menu itself (or inside the menu) leaves them together.
+     */
+    onContextMenuScroll(ev) {
+        const target = ev.target;
+        if (target?.nodeType === Node.ELEMENT_NODE) {
+            const menus = document.querySelectorAll(".o_list_context_menu_popover");
+            if ([...menus].some((menu) => target.contains(menu) || menu.contains(target))) {
+                return;
+            }
+        }
+        this.closeContextMenu();
+    },
+
     removeContextMenuAnchor() {
-        browser.removeEventListener("scroll", this.closeContextMenu, {capture: true});
+        browser.removeEventListener("scroll", this.onContextMenuScroll, {capture: true});
         browser.removeEventListener("resize", this.closeContextMenu);
         this.contextMenuAnchor?.remove();
         this.contextMenuAnchor = null;
@@ -219,6 +235,7 @@ patch(ListRenderer.prototype, {
             valueItems.length && {title: fieldLabel, items: valueItems},
             this.getContextMenuRelatedSection(field, value, fieldLabel),
             this.getContextMenuRecordSection(record),
+            this.getContextMenuRowActionSection(record),
         ].filter(Boolean);
     },
 
@@ -235,7 +252,7 @@ patch(ListRenderer.prototype, {
             items.push(
                 {
                     id: "filter",
-                    icon: "fa-filter",
+                    icon: "fa fa-filter",
                     label: isEmpty ? _t("Filter on “not set”") : _t("Filter on “%s”", shown),
                     title: condition.label,
                     onSelect: () =>
@@ -248,7 +265,7 @@ patch(ListRenderer.prototype, {
                 },
                 {
                     id: "exclude",
-                    icon: "fa-ban",
+                    icon: "fa fa-ban",
                     label: isEmpty ? _t("Exclude “not set”") : _t("Exclude “%s”", shown),
                     title: condition.label,
                     onSelect: () =>
@@ -264,7 +281,7 @@ patch(ListRenderer.prototype, {
         if (this.canContextMenuGroupBy(searchModel, name)) {
             items.push({
                 id: "group_by",
-                icon: "fa-bars",
+                icon: "fa fa-bars",
                 label: _t("Group by %s", fieldLabel),
                 onSelect: () => searchModel.createNewGroupBy(name),
             });
@@ -280,7 +297,7 @@ patch(ListRenderer.prototype, {
         return [
             {
                 id: "copy_value",
-                icon: "fa-clipboard",
+                icon: "fa fa-clipboard",
                 label: _t("Copy value"),
                 onSelect: () => this.copyContextMenuText(text),
             },
@@ -296,19 +313,19 @@ patch(ListRenderer.prototype, {
             items: [
                 {
                     id: "open_related",
-                    icon: "fa-external-link",
+                    icon: "fa fa-external-link",
                     label: _t("Open %s", fieldLabel),
                     onSelect: () => this.openContextMenuRelated(field.relation, value.id),
                 },
                 {
                     id: "copy_name",
-                    icon: "fa-clipboard",
+                    icon: "fa fa-clipboard",
                     label: _t("Copy name"),
                     onSelect: () => this.copyContextMenuText(value.display_name || ""),
                 },
                 {
                     id: "copy_id",
-                    icon: "fa-hashtag",
+                    icon: "fa fa-hashtag",
                     label: _t("Copy ID"),
                     onSelect: () => this.copyContextMenuText(String(value.id)),
                 },
@@ -323,7 +340,7 @@ patch(ListRenderer.prototype, {
         const items = [
             {
                 id: "open",
-                icon: "fa-folder-open-o",
+                icon: "fa fa-folder-open-o",
                 label: _t("Open"),
                 onSelect: () => this.props.openRecord(record),
             },
@@ -331,12 +348,25 @@ patch(ListRenderer.prototype, {
         if (!this.isX2Many && record.resId) {
             items.push({
                 id: "open_new_tab",
-                icon: "fa-clone",
+                icon: "fa fa-window-restore",
                 label: _t("Open in new tab"),
                 onSelect: () => this.props.openRecord(record, {newWindow: true}),
             });
         }
         return {title: _t("Record"), items};
+    },
+
+    /**
+     * Duplicate, archive, delete and the bound actions, given by the list controller of this
+     * list. A list without one (x2many in a form) gets no section.
+     */
+    getContextMenuRowActionSection(record) {
+        const rowActions = this.env.listContextMenuRowActions;
+        if (this.isX2Many || !rowActions || toRaw(rowActions.list()) !== toRaw(this.props.list)) {
+            return null;
+        }
+        const items = rowActions.getItems(record);
+        return items.length ? {title: _t("Actions"), items} : null;
     },
 
     canContextMenuGroupBy(searchModel, fieldName) {
