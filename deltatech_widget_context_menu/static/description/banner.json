@@ -1,0 +1,10 @@
+{
+  "title": "List Context Menu",
+  "summary": "Right-click a list cell to act on its value",
+  "features": [
+    "Filter on or exclude the clicked value",
+    "Group the list by the clicked column",
+    "Copy the value, open the related record"
+  ],
+  "online": true
+}
