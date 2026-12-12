@@ -108,7 +108,7 @@ action is shown only if the user can already do it from the standard interface.
 | Module type | Data-only (no Python code) | Nothing needs a server model; this keeps it importable on Odoo Online, like `deltatech_list_view`. |
 | Suite | `deltatech` | Generic web UI; `deltatech_list_view` (same renderer) is there. |
 | Separate module (D1) | New module `deltatech_widget_context_menu`, not an extension of `deltatech_list_view` | Decided 2026-12-12: `deltatech_list_view` stays free; the menu is priced and installed on demand. |
-| Price (D2) | Paid, 45 EUR | Decided 2026-12-12: right-click modules on Odoo Apps for 19/20 cost 45–90 EUR and none filters, excludes or groups on the clicked value. |
+| Price (D2) | Paid, 30 EUR | Decided 2026-12-12: below every paid right-click module on Odoo Apps for 19/20 (45–90 EUR, none filters, excludes or groups on the clicked value) and in line with the suite's UI modules (12–39 EUR). |
 | First version (D3) | Cell + many2one + *Open* / *Open in new tab* (CA1–CA14) | Decided 2026-12-12: the cell menu is the selling point; row actions on data go to the next version. |
 | Native menu escape | Shift / Ctrl / Cmd + right-click, and editing inputs | Keeps copy/paste, spell check, „open link in new tab”. |
 | x2many lists in forms | Reduced menu (CA13) | There is no search model to filter or group on. |
