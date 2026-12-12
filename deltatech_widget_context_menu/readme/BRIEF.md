@@ -84,8 +84,8 @@ action is shown only if the user can already do it from the standard interface.
   *Filtrează pe „Azure Interior”*, *Copiază valoarea*), and de, fr, es, it, nl, pl, pt, bg.
 - **CA15** (20.0.1.1): Right-click on any cell of a row in a list view with a search bar
   → a section *Actions* with *Duplicate* (if the view allows it), *Archive* or *Unarchive* (if
-  the model has an editable *Active* field), *Delete* (if the view allows it), then the model's
-  server and window actions from the list's *Actions* menu.
+  the model has an editable *Active* field), *Delete* (if the view allows it), then *Other actions*,
+  a submenu with the model's server and window actions from the list's *Actions* menu.
 - **CA16:** *Duplicate* → a copy of the clicked record is created and the list reloads with it;
   only the clicked row is copied, even when other rows are selected.
 - **CA17:** *Archive* → the standard confirmation dialog; after *Archive* the record leaves the
@@ -134,6 +134,7 @@ action is shown only if the user can already do it from the standard interface.
 | Row actions (20.0.1.1) | Act on the clicked row only, not on the selection; reuse the list's own calls (`duplicateRecords`, `action_archive`, `web_unlink`, the bound actions of the view) and its confirmation dialogs | Requested 2026-12-12 as the planned 20.0.1.1; the clicked row is what the user points at, and the standard dialogs keep the same safety as the *Actions* menu. |
 | Where the row actions come from | The list controller passes them to the renderer through the environment | Only the controller knows the view's bound actions and confirmations; x2many lists in forms have no list controller, so they get no *Actions* section (CA20). |
 | Icons | Odoo 20 `oi` icons (Material Symbols subset), the same as the list's *Actions* menu for duplicate, archive and delete | Odoo 20 no longer ships Font Awesome; the same icons make the entries recognisable. |
+| List actions in a submenu | *Other actions* opens them at the side, on hover or click | A sales order list binds about ten actions: inline, they made the menu longer than the screen. |
 | Column groups | The menu acts on the field under the cursor in a column group (e.g. the sale order lines) | Odoo 20 stacks several fields in one cell; the clicked field is the one the user means. |
 | Language | Code and docs in English, `i18n/ro.po` | Suite convention for Apps Store modules. |
 

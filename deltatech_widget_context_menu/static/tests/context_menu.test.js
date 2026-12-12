@@ -2,6 +2,7 @@
 import {describe, expect, test} from "@odoo/hoot";
 import {
     click,
+    hover,
     manuallyDispatchProgrammaticEvent,
     queryAll,
     queryAllTexts,
@@ -381,12 +382,40 @@ test("CA15: the Actions section lists duplicate, archive, delete and the bound a
         "duplicate",
         "archive",
         "delete",
-        "action_99",
+        "more_actions",
     ]);
     expect(queryAllTexts(".o_list_context_menu .dropdown-header")).toEqual(["Name", "Record", "Actions"]);
     expect(".o_list_context_menu_item[data-item='delete']").toHaveClass("text-danger");
     expect(".o_list_context_menu_item[data-item='delete'] .oi[data-icon='delete']").toHaveCount(1);
-    expect(".o_list_context_menu_item .oi[data-icon]").toHaveCount(10);
+    expect(".o_list_context_menu_item > .oi.me-2[data-icon]").toHaveCount(10);
+    expect(".o_list_context_menu_item[data-item='action_99']").toHaveCount(0);
+});
+
+test("CA15: the list's actions open in a submenu, on hover or on click", async () => {
+    await mountView({
+        type: "list",
+        resModel: "tag",
+        arch: TAG_ARCH,
+        actionMenus: {
+            action: [
+                {id: 99, name: "Mark as VIP"},
+                {id: 98, name: "Send"},
+            ],
+            print: [],
+        },
+    });
+    await openMenu(1, "name");
+    await hover(".o_list_context_menu_item[data-item='more_actions']");
+    await animationFrame();
+    expect(".o_list_context_menu").toHaveCount(2);
+    expect(queryAllTexts(".o_list_context_menu:last .o_list_context_menu_item")).toEqual(["Mark as VIP", "Send"]);
+    await hover(".o_list_context_menu_item[data-item='duplicate']");
+    await animationFrame();
+    expect(".o_list_context_menu").toHaveCount(1);
+    await choose("more_actions");
+    expect(".o_list_context_menu").toHaveCount(2);
+    await choose("more_actions");
+    expect(".o_list_context_menu").toHaveCount(2);
 });
 
 test("CA16: duplicate copies only the clicked row", async () => {
@@ -458,7 +487,9 @@ test("CA19: a bound action runs on the clicked record only", async () => {
     await click(".o_data_row:nth-child(1) .o_list_record_selector input");
     await animationFrame();
     await openMenu(2, "name");
+    await choose("more_actions");
     await choose("action_99");
+    expect(".o_list_context_menu").toHaveCount(0);
     expect.verifySteps(["99 tag 2 [2]"]);
 });
 
