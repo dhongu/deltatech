@@ -4,7 +4,7 @@ Sales Orders**.
 **Right-click a cell.** Instead of the browser menu, the module's menu opens at the cursor, in four
 sections: the column (*Filter on*, *Exclude*, *Group by*, *Copy value*), the related record on a
 many2one cell (*Open Customer*, *Copy name*, *Copy ID*), the row (*Open*, *Open in new tab*) and
-the row actions (*Duplicate*, *Delete* and the list's actions). Escape, a click elsewhere or scrolling closes it.
+the row actions (*Duplicate*, *Delete*, *Other actions*). Escape, a click elsewhere or scrolling closes it.
 
 ![Sales Orders list with the menu open on the Customer cell of a Ferma Verde SRL order: the Customer, Ferma Verde SRL, Record and Actions sections, each entry with its icon](static/description/en/01_meniu_celula.png)
 
@@ -58,11 +58,12 @@ menu keeps only *Copy value*, *Open* and the related-record entries.
 
 ![The order form with the menu open on an order line: Copy value and Open](static/description/en/11_lista_in_formular.png)
 
-**Row actions.** The *Actions* section runs *Duplicate*, *Archive* / *Unarchive*, *Delete* and the
-actions of the list's *Actions* menu on the clicked row only, even when other rows are selected.
+**Row actions.** The *Actions* section runs *Duplicate*, *Archive* / *Unarchive* and *Delete* on the
+clicked row only, even when other rows are selected. *Other actions* opens a submenu, on hover or
+click, with the actions of the list's *Actions* menu, also run on the clicked row only.
 Entries the view does not allow are not shown; sales orders have no *Active* field, so no *Archive*.
 
-![The menu on order S00030 with the Actions section: Duplicate, Delete in red, then Cancel, Create invoice(s), Send an email, Confirm Orders and the other actions of the list](static/description/en/12_actiuni_rand.png)
+![The menu on the second order with the Actions section: Duplicate, Delete in red and Other actions, whose submenu shows Cancel, Create invoice(s), Send an email, Confirm Orders and the other actions of the list](static/description/en/12_actiuni_rand.png)
 
 **Confirmation.** *Archive* and *Delete* ask for the same confirmation as the list's *Actions* menu;
 *Unarchive* does not.

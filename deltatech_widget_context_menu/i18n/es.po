@@ -154,6 +154,12 @@ msgstr "Abrir en una pestaña nueva"
 
 #. module: deltatech_widget_context_menu
 #. odoo-javascript
+#: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_controller.esm.js:0
+msgid "Other actions"
+msgstr "Otras acciones"
+
+#. module: deltatech_widget_context_menu
+#. odoo-javascript
 #: code:addons/deltatech_widget_context_menu/static/src/context_menu/list_renderer.esm.js:0
 msgid "Record"
 msgstr "Registro"

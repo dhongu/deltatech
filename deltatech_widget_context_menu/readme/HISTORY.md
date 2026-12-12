@@ -1,7 +1,8 @@
 ## 20.0.1.1.0 (2026-12-12)
 
 - Row actions in the right-click menu: duplicate, archive / unarchive, delete and the actions of
-  the list's *Actions* menu, on the clicked row only.
+  the list's *Actions* menu (in an *Other actions* submenu), on the clicked row only.
+- Icons from the Odoo 20 set on every entry.
 - Translations in German, French, Spanish, Italian, Dutch, Polish, Portuguese and Bulgarian.
 
 ## 20.0.1.0.0 (2026-12-12)

@@ -13,7 +13,9 @@
                         t-att-data-item="item.id"
                         t-att-class="item.className"
                         t-att-title="item.title"
-                        t-on-click="() => this.select(item)"
+                        t-on-click="(ev) => this.select(item, ev)"
+                        t-on-mouseenter="(ev) => this.onEnter(item, ev)"
+                        t-att-aria-haspopup="item.children ? 'menu' : undefined"
                     >
                         <i
                             t-if="item.icon"
@@ -22,6 +24,7 @@
                             t-att-data-icon="item.icon"
                         />
                         <span class="text-truncate" t-out="item.label" />
+                        <i t-if="item.children" class="oi ms-auto ps-2" data-icon="chevron_forward" />
                     </button>
                 </t>
             </t>

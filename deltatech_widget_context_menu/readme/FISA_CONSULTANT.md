@@ -79,11 +79,12 @@ browserului apare, la cursor, meniul modulului, în patru secțiuni, fiecare int
   **Grupează după Client**, **Copiază valoarea**;
 - **Ferma Verde SRL** (înregistrarea legată): **Deschide Client**, **Copiază numele**, **Copiază ID-ul**;
 - **Înregistrare** (rândul): **Deschide**, **Deschide în tab nou**;
-- **Acțiuni** (rândul): **Duplică**, **Șterge** și acțiunile listei (pasul 12).
+- **Acțiuni** (rândul): **Duplică**, **Șterge** și **Alte acțiuni**, cu acțiunile listei într-un
+  submeniu (pasul 12).
 
 Meniul se închide fără nicio acțiune cu Escape, cu un click în altă parte sau la derularea paginii.
 
-![Lista Comenzi de vânzare cu meniul deschis lângă celula Client a unei comenzi Ferma Verde SRL: secțiunile Client, Ferma Verde SRL, Înregistrare și Acțiuni, fiecare intrare cu iconița ei: Filtrează pe, Exclude, Grupează după Client, Copiază valoarea, Deschide Client, Copiază numele, Copiază ID-ul, Deschide, Deschide în tab nou, apoi Duplică, Șterge și acțiunile listei](../static/description/01_meniu_celula.png)
+![Lista Comenzi de vânzare cu meniul deschis lângă celula Client a unei comenzi Ferma Verde SRL: secțiunile Client, Ferma Verde SRL, Înregistrare și Acțiuni, fiecare intrare cu iconița ei: Filtrează pe, Exclude, Grupează după Client, Copiază valoarea, Deschide Client, Copiază numele, Copiază ID-ul, Deschide, Deschide în tab nou, apoi Duplică, Șterge și Alte acțiuni cu săgeata spre submeniu](../static/description/01_meniu_celula.png)
 
 ### Pasul 2 — Filtrare pe valoarea din celulă
 
@@ -177,21 +178,22 @@ secțiunea înregistrării legate pe coloanele de tip relație.
 
 ### Pasul 12 — Acțiunile pe rând
 
-Dați click dreapta pe orice celulă a comenzii S00030. Sub **Înregistrare** apare secțiunea
+Dați click dreapta pe orice celulă a celei de-a doua comenzi din listă. Sub **Înregistrare** apare secțiunea
 **Acțiuni**, cu:
 
 - **Duplică**: creează o copie a comenzii și reîncarcă lista;
 - **Arhivează** (sau **Dezarhivează** pe un rând arhivat), doar la modelele care au câmpul
   *Activ*; comenzile de vânzare nu îl au, deci intrarea nu apare aici;
 - **Șterge**, cu roșu: cere confirmarea standard, apoi șterge doar comanda pe care s-a dat click;
-- acțiunile din meniul **Acțiuni** al listei (aici **Anulează**, **Creează factură/facturi**,
+- **Alte acțiuni**: un submeniu care se deschide lateral, la trecerea cu mouse-ul sau la click, cu
+  acțiunile din meniul **Acțiuni** al listei (aici **Anulează**, **Creează factură/facturi**,
   **Trimite un email**, **Confirmă comenzile** etc.), rulate doar pentru comanda pe care s-a dat
-  click.
+  click. Intrarea lipsește dacă lista nu are astfel de acțiuni.
 
 Acțiunile lucrează pe rândul pe care s-a dat click, chiar dacă alte rânduri sunt bifate. Intrările
 apar doar dacă vederea le permite: o listă fără ștergere nu arată **Șterge**.
 
-![Lista Comenzi de vânzare cu meniul deschis pe celula Număr a comenzii S00030: secțiunile Număr, Înregistrare și Acțiuni; Duplică și Șterge (cu roșu) sunt evidențiate, urmate de Anulează, Creează factură/facturi, Adaugă/Elimină urmăritori, Trimite un email, Marchează ca trimis, Confirmă comenzile, Livrează și Închide facturarea](../static/description/12_actiuni_rand.png)
+![Lista Comenzi de vânzare cu meniul deschis pe celula Număr a celei de-a doua comenzi: secțiunile Număr, Înregistrare și Acțiuni; Duplică, Șterge (cu roșu) și Alte acțiuni sunt evidențiate, iar submeniul deschis lângă Alte acțiuni arată Anulează, Creează factură/facturi, Adaugă/Elimină urmăritori, Trimite un email, Marchează ca trimis, Confirmă comenzile, Livrează și Închide facturarea](../static/description/12_actiuni_rand.png)
 
 ### Pasul 13 — Arhivarea cu confirmare
 
@@ -244,8 +246,8 @@ dreapta: rămân în meniul **Tipărire** al listei.
 - [ ] **Șterge** cere confirmarea și șterge doar rândul pe care s-a dat click.
 - [ ] Pe lista **Clienți**, **Arhivează** cere confirmarea și scoate contactul din listă; pe un contact
       arhivat apare **Dezarhivează**.
-- [ ] O acțiune din secțiunea **Acțiuni** (de exemplu **Marchează ca trimis**) se aplică doar
-      comenzii pe care s-a dat click.
+- [ ] **Alte acțiuni** deschide submeniul cu acțiunile listei; o acțiune din el (de exemplu
+      **Marchează ca trimis**) se aplică doar comenzii pe care s-a dat click.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -283,7 +285,7 @@ se poate recrea.
 | `09_inregistrare_legata.png` | fișa clientului deschisă din meniu |
 | `10_sectiune_inregistrare.png` | secțiunea Înregistrare: Deschide și Deschide în tab nou |
 | `11_lista_in_formular.png` | meniul redus pe liniile comenzii |
-| `12_actiuni_rand.png` | secțiunea Acțiuni: Duplică, Șterge și acțiunile listei |
+| `12_actiuni_rand.png` | secțiunea Acțiuni: Duplică, Șterge și submeniul Alte acțiuni |
 | `13_confirmare_arhivare.png` | confirmarea arhivării unui contact |
 
 Capturile în engleză (`static/description/en/`) și GIF-ul demo (`static/description/en/demo.gif`)

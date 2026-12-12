@@ -59,12 +59,17 @@ patch(ListController.prototype, {
                 onSelect: () => this.deleteRecordsWithConfirmation({body: deleteConfirmationMessage}, [record]),
             });
         }
-        for (const action of this.props.info.actionMenus?.action || []) {
+        const actions = (this.props.info.actionMenus?.action || []).map((action) => ({
+            id: `action_${action.id}`,
+            label: action.name,
+            onSelect: () => this.executeContextMenuAction(action, record),
+        }));
+        if (actions.length) {
             items.push({
-                id: `action_${action.id}`,
-                icon: "play_arrow",
-                label: action.name,
-                onSelect: () => this.executeContextMenuAction(action, record),
+                id: "more_actions",
+                icon: "settings",
+                label: _t("Other actions"),
+                children: actions,
             });
         }
         return items;
