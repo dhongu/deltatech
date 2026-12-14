@@ -1,4 +1,4 @@
-Go to *Settings → General Settings → Permissions*. Under *Minimum Password Length* the module
+Go to *Settings → General Settings → Permissions*. Right after *Minimum Password Length* the module
 adds:
 
 - *Password Complexity*: minimum upper case letters, lower case letters, digits and special

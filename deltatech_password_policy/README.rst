@@ -16,8 +16,11 @@ Password Policy
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_password_policy
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_password_policy/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Odoo checks only the minimum length of a password. This module adds the
 password rules that an internal security policy or an audit usually asks
@@ -28,7 +31,8 @@ signup):
   letters, digits and special characters. Letters with diacritics count
   as letters.
 - **Personal data**: the password may not contain the login, the user's
-  name, the e-mail name or the company name.
+  name, the e-mail name or the company name (words of at least 4
+  characters).
 - **Common passwords**: an editable list (prefilled with the most used
   Romanian and English passwords) is refused, also when digits or
   symbols are added at the end (``Parola123!``).
@@ -50,7 +54,7 @@ rule it breaks.
 Configuration
 =============
 
-Go to *Settings → General Settings → Permissions*. Under *Minimum
+Go to *Settings → General Settings → Permissions*. Right after *Minimum
 Password Length* the module adds:
 
 - *Password Complexity*: minimum upper case letters, lower case letters,
@@ -73,24 +77,92 @@ users.
 Usage
 =====
 
-**Changing a password.** In the *Change password* dialog, the strength
-meter stays *Weak* while a required character type is missing; its
-tooltip lists the rules. A password that breaks a rule is refused with a
-message that names every rule it breaks. The same check runs on the
-portal security page, on the website signup and on the reset password
-page.
+**Setting the rules.** Go to *Settings → General Settings →
+Permissions*. Right after *Minimum Password Length*, the *Password
+Complexity* block sets the minimum upper case letters, lower case
+letters, digits and special characters (0 = no rule).
+
+|Settings, Permissions section: the Password Complexity block with
+Minimum Upper Case Letters 1, Minimum Lower Case Letters 0, Minimum
+Digits 2 and Minimum Special Characters 1|
+
+*Forbid Personal Data* refuses passwords containing the login, a word of
+the user's name, the e-mail name or a word of the company name. *Block
+Common Passwords* refuses the listed passwords, also with digits or
+symbols added at the end; when it is turned on with an empty list, the
+list is filled with the most used Romanian and English passwords.
+
+|Settings: Forbid Personal Data and Block Common Passwords are checked,
+with the list of common passwords below|
+
+*Password Expiry and History* sets the days after which a password
+expires and how many previous passwords cannot be reused. *Account
+Lockout* sets the wrong passwords in a row before the account is locked
+and the lock duration in minutes (0 = until an administrator unlocks
+it).
+
+|Settings: password expires after 90 days, last 3 passwords remembered,
+account locked after 5 failed attempts for 15 minutes|
+
+**Changing a password.** Odoo first asks for the current password. In
+the *Change password* dialog, the strength meter stays *Weak* while a
+required character type is missing; its tooltip lists the rules.
+
+|Change Password dialog: a long lower case password, the meter shows
+Weak|
+
+With upper case letters, digits and a symbol the meter turns *Strong*.
+
+|Change Password dialog: the new password has an upper case letter,
+digits and a symbol, the meter shows Strong|
+
+A password that breaks a rule is refused with a message that names every
+rule it breaks. The same check runs on the portal security page, on the
+website signup and on the reset password page.
+
+|Error dialog: missing upper case letters, digits and special
+characters, and the password contains the login|
 
 **Expired password.** A user whose password expired logs in as usual and
 is sent to the *Reset password* page with the message *Your password has
 expired*. After the new password is saved, the user logs in again.
 Expiry is enforced on the web login only; API keys keep working.
 
+|Reset password page with the warning Your password has expired, Please
+choose a new password|
+
 **Locked account.** After the configured number of wrong passwords, the
 login is refused with *Your account is locked…*, even with the right
-password. On the user form, tab *Security*, the administrator sees the
-date of the last password change, the failed attempts and the lock date,
-and can press *Unlock*. A successful login and a new password (for
-example through *Reset password*) also reset the counter.
+password.
+
+|Login page with the message Your account is locked after too many
+failed login attempts|
+
+On the user form, tab *Security*, the administrator sees the date of the
+last password change, the failed attempts and the lock date, and can
+press *Unlock*.
+
+|User form, Security tab: Password Policy shows the last password
+change, 5 failed login attempts, the lock date and the Unlock button|
+
+After *Unlock* the counter is reset. A successful login and a new
+password (for example through *Reset password*) also reset it. An
+account without failed attempts shows only the date of the last password
+change.
+
+|User form, Security tab: Password Policy shows only the date of the
+last password change|
+
+.. |Settings, Permissions section: the Password Complexity block with Minimum Upper Case Letters 1, Minimum Lower Case Letters 0, Minimum Digits 2 and Minimum Special Characters 1| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/01_setari_complexitate.png
+.. |Settings: Forbid Personal Data and Block Common Passwords are checked, with the list of common passwords below| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/02_setari_parole_uzuale.png
+.. |Settings: password expires after 90 days, last 3 passwords remembered, account locked after 5 failed attempts for 15 minutes| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/03_setari_expirare_blocare.png
+.. |Change Password dialog: a long lower case password, the meter shows Weak| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/04_schimbare_parola_slaba.png
+.. |Change Password dialog: the new password has an upper case letter, digits and a symbol, the meter shows Strong| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/05_schimbare_parola_puternica.png
+.. |Error dialog: missing upper case letters, digits and special characters, and the password contains the login| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/06_parola_refuzata.png
+.. |Reset password page with the warning Your password has expired, Please choose a new password| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/07_parola_expirata.png
+.. |Login page with the message Your account is locked after too many failed login attempts| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/08_cont_blocat_login.png
+.. |User form, Security tab: Password Policy shows the last password change, 5 failed login attempts, the lock date and the Unlock button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/09_utilizator_cont_blocat.png
+.. |User form, Security tab: Password Policy shows only the date of the last password change| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_password_policy/static/description/en/10_utilizator_deblocat.png
 
 Changelog
 =========

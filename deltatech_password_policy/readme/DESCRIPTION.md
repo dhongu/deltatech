@@ -5,7 +5,7 @@ internal security policy or an audit usually asks for, and enforces them for eve
 - **Complexity**: a minimum number of upper case letters, lower case letters, digits and special
   characters. Letters with diacritics count as letters.
 - **Personal data**: the password may not contain the login, the user's name, the e-mail name or
-  the company name.
+  the company name (words of at least 4 characters).
 - **Common passwords**: an editable list (prefilled with the most used Romanian and English
   passwords) is refused, also when digits or symbols are added at the end (`Parola123!`).
 - **Expiry**: after a number of days the user is sent, at login, to the page where a new

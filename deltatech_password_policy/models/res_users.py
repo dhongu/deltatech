@@ -140,7 +140,7 @@ class ResUsers(models.Model):
         if counts["upper"] < params["min_upper"]:
             failures.append(
                 self.env._(
-                    "Your password must contain at least %(minimum)d upper case letters and only has %(count)d.",
+                    "Upper case letters: at least %(minimum)d required, %(count)d found.",
                     minimum=params["min_upper"],
                     count=counts["upper"],
                 )
@@ -148,7 +148,7 @@ class ResUsers(models.Model):
         if counts["lower"] < params["min_lower"]:
             failures.append(
                 self.env._(
-                    "Your password must contain at least %(minimum)d lower case letters and only has %(count)d.",
+                    "Lower case letters: at least %(minimum)d required, %(count)d found.",
                     minimum=params["min_lower"],
                     count=counts["lower"],
                 )
@@ -156,7 +156,7 @@ class ResUsers(models.Model):
         if counts["digit"] < params["min_digit"]:
             failures.append(
                 self.env._(
-                    "Your password must contain at least %(minimum)d digits and only has %(count)d.",
+                    "Digits: at least %(minimum)d required, %(count)d found.",
                     minimum=params["min_digit"],
                     count=counts["digit"],
                 )
@@ -164,8 +164,7 @@ class ResUsers(models.Model):
         if counts["special"] < params["min_special"]:
             failures.append(
                 self.env._(
-                    "Your password must contain at least %(minimum)d special characters "
-                    "(neither letters nor digits) and only has %(count)d.",
+                    "Special characters (neither letters nor digits): at least %(minimum)d required, %(count)d found.",
                     minimum=params["min_special"],
                     count=counts["special"],
                 )
@@ -206,7 +205,7 @@ class ResUsers(models.Model):
         for user in users:
             failures += user._check_password_complexity(user.password)
         if failures:
-            raise UserError("\n\n ".join(dict.fromkeys(failures)))
+            raise UserError("\n\n".join(dict.fromkeys(failures)))
         super()._set_password()
         if not users:
             return

@@ -8,7 +8,7 @@
             <xpath expr="//div[@name='auth']" position="after">
                 <div name="password_policy" class="d-flex mt-3" groups="base.group_system">
                     <div class="col-7 col-sm-6 col-lg-3 d-flex flex-column">
-                        <label for="password_write_date" string="Password Policy" class="o_form_label" />
+                        <span class="o_form_label">Password Policy</span>
                         <span class="text-muted">Last change and failed logins.</span>
                     </div>
                     <div class="d-flex flex-column my-auto">

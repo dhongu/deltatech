@@ -31,10 +31,10 @@ export class ComplexityPolicy extends ConcretePolicy {
 
     get rules() {
         return [
-            ["upper", this.min_upper, _t("at least %s upper case letters", this.min_upper)],
-            ["lower", this.min_lower, _t("at least %s lower case letters", this.min_lower)],
-            ["digit", this.min_digit, _t("at least %s digits", this.min_digit)],
-            ["special", this.min_special, _t("at least %s special characters", this.min_special)],
+            ["upper", this.min_upper, _t("upper case letters: min. %s", this.min_upper)],
+            ["lower", this.min_lower, _t("lower case letters: min. %s", this.min_lower)],
+            ["digit", this.min_digit, _t("digits: min. %s", this.min_digit)],
+            ["special", this.min_special, _t("special characters: min. %s", this.min_special)],
         ].filter(([, minimum]) => minimum > 0);
     }
 

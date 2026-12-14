@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 08:20+0000\n"
-"PO-Revision-Date: 2026-12-14 08:12+0000\n"
+"POT-Creation-Date: 2026-12-14 08:46+0000\n"
+"PO-Revision-Date: 2026-12-14 08:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ro\n"
@@ -45,9 +45,14 @@ msgstr "<span class=\"me-1\">Parolă schimbată la</span>"
 
 #. module: deltatech_password_policy
 #: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
-msgid "<span class=\"text-muted\">Last change and failed logins.</span>"
+msgid ""
+"<span class=\"o_form_label\">Password Policy</span>\n"
+"                        <span class=\"text-muted\">Last change and failed "
+"logins.</span>"
 msgstr ""
-"<span class=\"text-muted\">Ultima schimbare și autentificările eșuate.</span>"
+"<span class=\"o_form_label\">Politica de parole</span>\n"
+"                        <span class=\"text-muted\">Ultima schimbare și "
+"autentificările eșuate.</span>"
 
 #. module: deltatech_password_policy
 #: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
@@ -93,6 +98,12 @@ msgid "Config Settings"
 msgstr "Setări de configurare"
 
 #. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid "Digits: at least %(minimum)d required, %(count)d found."
+msgstr "Cifre: sunt necesare cel puțin %(minimum)d, are %(count)d."
+
+#. module: deltatech_password_policy
 #: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__display_name
 msgid "Display Name"
@@ -133,6 +144,12 @@ msgstr "Blochează contul după parole greșite consecutive (0 = fără blocare)
 #: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__password_lock_date
 msgid "Locked On"
 msgstr "Blocat la"
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid "Lower case letters: at least %(minimum)d required, %(count)d found."
+msgstr "Litere mici: sunt necesare cel puțin %(minimum)d, are %(count)d."
 
 #. module: deltatech_password_policy
 #: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_min_digit
@@ -234,11 +251,6 @@ msgid "Password Expiry and History"
 msgstr "Expirarea și istoricul parolei"
 
 #. module: deltatech_password_policy
-#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
-msgid "Password Policy"
-msgstr "Politica de parole"
-
-#. module: deltatech_password_policy
 #: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
 msgid ""
 "Refuse passwords containing the login, the user's name, e-mail or company "
@@ -268,6 +280,16 @@ msgid ""
 msgstr ""
 "0 păstrează contul blocat până când un administrator îl deblochează sau "
 "utilizatorul își resetează parola."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Special characters (neither letters nor digits): at least %(minimum)d "
+"required, %(count)d found."
+msgstr ""
+"Caractere speciale (nici litere, nici cifre): sunt necesare cel puțin %"
+"(minimum)d, are %(count)d."
 
 #. module: deltatech_password_policy
 #: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_history
@@ -310,6 +332,12 @@ msgid "Unlock"
 msgstr "Deblochează"
 
 #. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid "Upper case letters: at least %(minimum)d required, %(count)d found."
+msgstr "Litere mari: sunt necesare cel puțin %(minimum)d, are %(count)d."
+
+#. module: deltatech_password_policy
 #: model:ir.model,name:deltatech_password_policy.model_res_users
 msgid "User"
 msgstr "Utilizator"
@@ -339,45 +367,6 @@ msgstr "Parola trebuie să difere de ultimele %(count)d parole."
 #. odoo-python
 #: code:addons/deltatech_password_policy/models/res_users.py:0
 msgid ""
-"Your password must contain at least %(minimum)d digits and only has %"
-"(count)d."
-msgstr ""
-"Parola trebuie să conțină cel puțin %(minimum)d cifre și are doar %(count)d."
-
-#. module: deltatech_password_policy
-#. odoo-python
-#: code:addons/deltatech_password_policy/models/res_users.py:0
-msgid ""
-"Your password must contain at least %(minimum)d lower case letters and only "
-"has %(count)d."
-msgstr ""
-"Parola trebuie să conțină cel puțin %(minimum)d litere mici și are doar %"
-"(count)d."
-
-#. module: deltatech_password_policy
-#. odoo-python
-#: code:addons/deltatech_password_policy/models/res_users.py:0
-msgid ""
-"Your password must contain at least %(minimum)d special characters (neither "
-"letters nor digits) and only has %(count)d."
-msgstr ""
-"Parola trebuie să conțină cel puțin %(minimum)d caractere speciale (nici "
-"litere, nici cifre) și are doar %(count)d."
-
-#. module: deltatech_password_policy
-#. odoo-python
-#: code:addons/deltatech_password_policy/models/res_users.py:0
-msgid ""
-"Your password must contain at least %(minimum)d upper case letters and only "
-"has %(count)d."
-msgstr ""
-"Parola trebuie să conțină cel puțin %(minimum)d litere mari și are doar %"
-"(count)d."
-
-#. module: deltatech_password_policy
-#. odoo-python
-#: code:addons/deltatech_password_policy/models/res_users.py:0
-msgid ""
 "Your password must not contain your login, your name, your e-mail or your "
 "company name."
 msgstr ""
@@ -386,23 +375,23 @@ msgstr ""
 #. module: deltatech_password_policy
 #. odoo-javascript
 #: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
-msgid "at least %s digits"
-msgstr "cel puțin %s cifre"
+msgid "digits: min. %s"
+msgstr "cifre: minimum %s"
 
 #. module: deltatech_password_policy
 #. odoo-javascript
 #: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
-msgid "at least %s lower case letters"
-msgstr "cel puțin %s litere mici"
+msgid "lower case letters: min. %s"
+msgstr "litere mici: minimum %s"
 
 #. module: deltatech_password_policy
 #. odoo-javascript
 #: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
-msgid "at least %s special characters"
-msgstr "cel puțin %s caractere speciale"
+msgid "special characters: min. %s"
+msgstr "caractere speciale: minimum %s"
 
 #. module: deltatech_password_policy
 #. odoo-javascript
 #: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
-msgid "at least %s upper case letters"
-msgstr "cel puțin %s litere mari"
+msgid "upper case letters: min. %s"
+msgstr "litere mari: minimum %s"
