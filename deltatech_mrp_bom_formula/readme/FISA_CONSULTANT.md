@@ -165,6 +165,16 @@ codurile greșite și sintaxa, dar un rezultat negativ, nenumeric sau o împăr�
 variantă apar abia la explodarea LDM-ului: la crearea comenzii de producție sau, pentru kituri, la confirmarea
 comenzii de vânzare ori a livrării. Documentul respectiv nu se poate salva până nu corectați formula.
 
+Pe LDM-ul unui semifabricat, o formulă poate citi o caracteristică pe care semifabricatul nu o poartă, ci o
+moștenește de la produsul finit (de exemplu `ceil(2500 / num["latime"])` pe un kit fără atribute). La salvare,
+valoarea ei nu se cunoaște și stă la 0, așa că verificarea face distincția:
+
+- codurile inexistente și sintaxa greșită se resping **la salvare**, ca pe orice LDM;
+- o împărțire la zero, un rezultat negativ sau nenumeric **nu** opresc salvarea dacă formula citește o
+  caracteristică moștenită: formula se verifică abia la explodare, cu valoarea reală a produsului finit;
+- dacă formula citește doar caracteristici pe care le poartă chiar produsul LDM-ului, valorile de probă sunt
+  reale și aceste erori se semnalează la salvare.
+
 ![Fereastra Validation Error: formula componentei Tabla otel se referă la grosime, care nu este codul de formulă al niciunui atribut; butonul Close](screenshots/04_eroare_formula_invalida.png)
 
 ### Note de monografie și raportare
@@ -215,6 +225,9 @@ implicită **Periodic (at closing)**, notele de stoc nu apar la fiecare comandă
 - [ ] Pe kituri imbricate, semifabricatul preia caracteristica produsului finit.
 - [ ] Niciun semifabricat cu LDM „Fabricați acest produs" nu folosește în formulă un atribut al produsului finit.
 - [ ] O formulă pusă doar pe kitul imbricat se aplică și când linia rădăcină n-are formulă.
+- [ ] O formulă care împarte la o caracteristică moștenită de la produsul finit (de exemplu
+      `ceil(2500 / num["latime"])`) se salvează pe LDM-ul semifabricatului, iar comanda de producție a
+      produsului finit arată cantitatea calculată cu valoarea reală.
 - [ ] Componentele fără formulă au rămas la cantitatea inițială.
 
 ## 9. Mesaje de eroare frecvente
@@ -224,9 +237,9 @@ Mesajele apar în engleză (modulul nu are traducere în română).
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | The quantity formula of the component … refers to …, which is not the formula code of any attribute. | codul din formulă nu există pe niciun atribut (greșeală de tipar) | corectați codul după **Formula Code** al atributului |
-| The quantity formula of the component … could not be evaluated: … | sintaxă greșită (o paranteză sau un operator lipsă) sau împărțire la zero, de obicei la un **Numeric Value** necompletat | rescrieți formula ca o singură expresie; completați valoarea numerică |
+| The quantity formula of the component … could not be evaluated: … | sintaxă greșită (o paranteză sau un operator lipsă) sau împărțire la zero, de obicei la un **Numeric Value** necompletat; pentru o caracteristică moștenită de la produsul finit, împărțirea la zero apare la explodare (crearea comenzii), nu la salvare | rescrieți formula ca o singură expresie; completați valoarea numerică pe varianta produsului finit |
 | The quantity formula of the component … must return a number, but it returned … | formula întoarce un text, de exemplu `attr["finisaj"]` | comparați valoarea și întoarceți un număr: `0.8 if attr["finisaj"] == "galvanizat" else 0.1` |
-| The quantity formula of the component … returned the negative quantity … | rezultatul e negativ pentru configurația de probă sau pentru varianta fabricată | limitați rezultatul, de exemplu cu `max(0, ...)` |
+| The quantity formula of the component … returned the negative quantity … | rezultatul e negativ pentru configurația de probă sau pentru varianta fabricată (pentru o caracteristică moștenită, doar la explodare) | limitați rezultatul, de exemplu cu `max(0, ...)` |
 | The formula code … is already used by the attribute … Formula codes must be unique. | două atribute au același **Formula Code** | alegeți un cod diferit pe unul dintre ele |
 
 ## 10. Capturi de ecran
