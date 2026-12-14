@@ -185,6 +185,16 @@ spre Raft A1).
    rezervată, chiar dacă în rădăcină există marfă: aceasta trebuie întâi pusă la raft.
 3. **Mergeți mai departe**: **Validează** livrarea după pregătirea mărfii.
 
+**Rezervarea mai multor livrări deodată** (selectate în listă și rezervate împreună, sau prin
+planificator) respectă opțiunea pe fiecare livrare în parte:
+
+- excluderea rădăcinii se aplică doar livrărilor al căror tip de operație are **Avoid Root Location on
+  Reservation** bifat, fiecare pe propria locație sursă; o livrare de alt tip din același lot rezervă
+  normal, inclusiv din `WH/Stock`;
+- livrările se rezervă în ordinea în care intră în lot (la planificator: prioritate, apoi dată). Când
+  stocul de pe rafturi nu ajunge pentru toate, marfa o primește prima livrare din ordine, indiferent dacă
+  tipul ei are sau nu opțiunea bifată.
+
 ![Livrarea WH/OUT/00101 către Utilaje Agricole Demo SRL, starea Pregătit, cu fereastra Operații detaliate: Produs FILT-01 Filtru ulei hidraulic, Necesar 6,00 Unități; un singur rând cu Ridică de la WH/Stock/Raft A3 (1) și Cantitate 6,00](../static/description/08_livrare_rezervata_de_pe_raft.png)
 
 ### Note de monografie și raportare
@@ -226,6 +236,9 @@ stocului.
 - [ ] O recepție dusă manual pe un raft fără loc este blocată la **Validează** cu mesajul de depășire.
 - [ ] Pe tipul **Livrare** cu **Avoid Root Location on Reservation** bifat, **Ridică de la** arată doar
       rafturi, nu `WH/Stock`.
+- [ ] Rezervate împreună, o livrare cu **Avoid Root Location on Reservation** bifat și una de alt tip
+      de livrare, fără opțiune, din aceeași locație sursă: prima ia doar de pe rafturi, a doua poate lua
+      și din `WH/Stock`.
 - [ ] Transferurile tipului cu **Evită regulile de așezare** păstrează destinația aleasă de operator.
 - [ ] Un utilizator *Inventar / Utilizator* poate valida un transfer spre un raft cu capacitate.
 

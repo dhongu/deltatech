@@ -1,3 +1,12 @@
+## 20.0.1.1.6 (2026-12-14)
+
+- Reserving several deliveries in one call (mass reservation, scheduler) no longer
+  excludes the warehouse root for deliveries whose operation type has *Avoid root location
+  on reservation* disabled. The exclusion applies only to the moves of flagged operation
+  types, per source location, and the moves keep their reservation order (priority,
+  date), so with insufficient stock the first move in the batch is still served first
+  (#3984).
+
 ## 20.0.1.1.5 (2026-12-07)
 
 - Port of 19.0.1.1.6: consultant sheet with screenshots and a demo GIF; usage in English
