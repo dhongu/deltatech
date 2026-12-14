@@ -4,11 +4,11 @@
     "name": "Password Policy",
     "summary": "Password complexity (upper/lower case, digits, symbols), personal data and "
     "common passwords blocked, password expiry, history and account lockout",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
-    "category": "Hidden/Tools",
+    "category": "Extra Tools",
     "depends": [
         # standard length rule, password_meter widget and the Settings block extended here
         "auth_password_policy",
