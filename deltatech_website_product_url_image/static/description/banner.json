@@ -6,5 +6,6 @@
     "Load main image directly from URL",
     "Load extra images via URL name field",
     "Auto-saves filename, stores image locally"
-  ]
+  ],
+  "screenshot": "abstract"
 }

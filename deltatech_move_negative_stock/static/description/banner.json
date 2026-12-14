@@ -6,5 +6,6 @@
     "One-click refill of a location",
     "Quantities that bring stock to zero",
     "Daily email to the location manager"
-  ]
+  ],
+  "screenshot": "abstract"
 }

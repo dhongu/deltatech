@@ -6,5 +6,6 @@
     "Mouse, keyboard and touch",
     "Handles never cross, limits from record"
   ],
-  "max_features": 3
+  "max_features": 3,
+  "screenshot": "abstract"
 }

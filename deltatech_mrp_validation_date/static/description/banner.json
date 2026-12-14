@@ -6,5 +6,6 @@
     "Auto-set date on Mark as Done",
     "Readonly date field on production order",
     "Full traceability of completions"
-  ]
+  ],
+  "screenshot": "abstract"
 }

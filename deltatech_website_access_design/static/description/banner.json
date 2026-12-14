@@ -2,5 +2,6 @@
   "title": "Website Designer Access",
   "summary": "Hide Contacts, Sales & Invoicing menus from website-only users",
   "icon": "user",
-  "features": ["Dedicated access group", "Hides Contacts and Sales", "Hides Invoicing Customers/Vendors"]
+  "features": ["Dedicated access group", "Hides Contacts and Sales", "Hides Invoicing Customers/Vendors"],
+  "screenshot": {"file": "static/description/en/04_website_designer.png", "crop": [0, 0, 847]}
 }

@@ -3,5 +3,6 @@
   "summary": "A dedicated list view for pricelist lines",
   "icon": "trend",
   "features": ["List view of all pricelist rules", "Advanced search and filtering", "Edit prices without Sales Admin"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }
