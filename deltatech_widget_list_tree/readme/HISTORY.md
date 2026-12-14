@@ -1,3 +1,7 @@
+## 20.0.1.0.1 (2026-12-14)
+
+- Category *Extra Tools* instead of *Hidden/Tools*, so the module is listed on the Odoo Apps Store.
+
 ## 20.0.1.0.0 (2026-12-10)
 
 - First release: the list of a hierarchical model shown as a tree, with a “Tree” button next to

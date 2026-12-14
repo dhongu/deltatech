@@ -1,3 +1,7 @@
+## 20.0.1.0.1 (2026-12-14)
+
+- Category *Extra Tools* instead of *Hidden/Tools*, so the module is listed on the Odoo Apps Store.
+
 ## 20.0.1.0.0 (2026-12-10)
 
 - First release: virtual scrolling of the ungrouped list with a **Grid** button and the
