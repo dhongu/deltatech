@@ -304,3 +304,79 @@ class TestDeltatechCompetitorsPrice(TransactionCase):
         self.assertTrue(self._fetch_html(line, html))
         self.assertAlmostEqual(line.last_price, 12.0, places=2)
         self.assertEqual(line.currency_id, ron)
+
+    # --- schema.org type forms in JSON-LD (issue #3991) ---
+
+    def _extract_jsonld(self, *nodes):
+        fake_extruct = types.SimpleNamespace(
+            extract=lambda html_text, syntaxes=None, base_url="": {"json-ld": list(nodes), "microdata": []}
+        )
+        with patch(
+            "odoo.addons.deltatech_competitors_price.models.competitor_price.extruct",
+            fake_extruct,
+        ):
+            return self.Model._extract_price_from_structured_data("<html></html>")
+
+    def _product(self, product_type, offer):
+        return {"@context": "https://schema.org", "@type": product_type, "name": "Audit", "offers": offer}
+
+    def test_jsonld_compact_product_type(self):
+        offer = {"@type": "Offer", "price": "19.99", "priceCurrency": "EUR"}
+        self.assertEqual(self._extract_jsonld(self._product("Product", offer)), (19.99, "EUR"))
+
+    def test_jsonld_full_iri_product_type(self):
+        offer = {"@type": "https://schema.org/Offer", "price": "19.99", "priceCurrency": "EUR"}
+        for product_type in ("https://schema.org/Product", "http://schema.org/Product", "schema:Product"):
+            with self.subTest(product_type=product_type):
+                self.assertEqual(self._extract_jsonld(self._product(product_type, offer)), (19.99, "EUR"))
+
+    def test_jsonld_product_type_list(self):
+        offer = {"@type": "Offer", "price": "19.99", "priceCurrency": "EUR"}
+        node = self._product(["https://schema.org/Thing", "https://schema.org/Product"], offer)
+        self.assertEqual(self._extract_jsonld(node), (19.99, "EUR"))
+
+    def test_jsonld_full_iri_aggregate_offer(self):
+        offer = {
+            "@type": "https://schema.org/AggregateOffer",
+            "lowPrice": "15.50",
+            "highPrice": "25.00",
+            "priceCurrency": "RON",
+        }
+        node = self._product("https://schema.org/Product", offer)
+        self.assertEqual(self._extract_jsonld(node), (15.50, "RON"))
+
+    def test_jsonld_full_iri_product_in_graph(self):
+        offer = {"@type": "https://schema.org/Offer", "price": "42", "priceCurrency": "EUR"}
+        graph = {"@context": "https://schema.org", "@graph": [self._product("https://schema.org/Product", offer)]}
+        self.assertEqual(self._extract_jsonld(graph), (42.0, "EUR"))
+
+    def test_jsonld_unrelated_namespace_is_not_product(self):
+        offer = {"@type": "Offer", "price": "19.99", "priceCurrency": "EUR"}
+        for product_type in ("https://example.org/Product", "ex:Product", "https://schema.org.evil/Product"):
+            with self.subTest(product_type=product_type):
+                self.assertEqual(self._extract_jsonld(self._product(product_type, offer)), (None, None))
+
+    def test_full_iri_product_fetch_end_to_end(self):
+        # Reproduction from the issue: full-IRI Product must not end in "Price not found on page"
+        line = self._create_line()
+        offer = {"@type": "https://schema.org/Offer", "price": "19.99", "priceCurrency": "EUR"}
+        fake_extruct = types.SimpleNamespace(
+            extract=lambda html_text, syntaxes=None, base_url="": {
+                "json-ld": [self._product("https://schema.org/Product", offer)],
+                "microdata": [],
+            }
+        )
+        with (
+            patch(
+                "odoo.addons.deltatech_competitors_price.models.competitor_price.requests.get",
+                lambda url, headers=None, timeout=None, **kw: _fake_response("<html><body></body></html>"),
+            ),
+            patch(
+                "odoo.addons.deltatech_competitors_price.models.competitor_price.extruct",
+                fake_extruct,
+            ),
+        ):
+            ok = line._do_fetch()
+        self.assertTrue(ok)
+        self.assertEqual(line.fetch_status, "OK")
+        self.assertAlmostEqual(line.last_price, 19.99, places=2)
