@@ -6,5 +6,6 @@
     "Card Payment button on orders and invoices",
     "Exact settlement of grouped bank transfers",
     "Expected Receipts register with Late filter"
-  ]
+  ],
+  "screenshot": "abstract"
 }

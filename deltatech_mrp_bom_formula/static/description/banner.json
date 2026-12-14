@@ -6,5 +6,6 @@
     "One BoM line instead of one per variant",
     "Formulas on attribute codes and values",
     "Validated on save, not in production"
-  ]
+  ],
+  "screenshot": "abstract"
 }

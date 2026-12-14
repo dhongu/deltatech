@@ -6,5 +6,6 @@
     "Uninvoiced POS orders, no duplicates",
     "Cost from the closed POS session",
     "Commissions on POS sales (optional)"
-  ]
+  ],
+  "screenshot": "abstract"
 }

@@ -7,5 +7,6 @@
     "Numbered steps with progress bar",
     "Next checks the step, Back keeps values",
     "Summary before the confirm button"
-  ]
+  ],
+  "screenshot": "abstract"
 }

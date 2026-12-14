@@ -6,5 +6,6 @@
     "Group the list by the clicked column",
     "Copy the value, open the related record"
   ],
-  "online": true
+  "online": true,
+  "screenshot": "abstract"
 }

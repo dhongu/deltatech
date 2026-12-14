@@ -8,5 +8,6 @@
     "Search shows matches in their branches"
   ],
   "max_features": 4,
-  "online": true
+  "online": true,
+  "screenshot": "abstract"
 }

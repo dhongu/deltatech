@@ -6,5 +6,6 @@
     "Assign authorized users per warehouse",
     "Blocks validation for unauthorized users",
     "No list set = standard Odoo rights apply"
-  ]
+  ],
+  "screenshot": "abstract"
 }
