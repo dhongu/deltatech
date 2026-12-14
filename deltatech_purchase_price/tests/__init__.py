@@ -11,3 +11,4 @@ from . import test_migration_last_purchase_price
 from . import test_screenshots
 from . import test_receipt_seller_uom
 from . import test_force_price_variants
+from . import test_seller_discount
