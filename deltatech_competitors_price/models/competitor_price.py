@@ -26,6 +26,43 @@ except Exception:  # pragma: no cover - optional at runtime
 
 MAX_REDIRECTS = 5
 
+# Prefixes under which schema.org types may appear in JSON-LD / Microdata
+SCHEMA_ORG_PREFIXES = (
+    "https://schema.org/",
+    "http://schema.org/",
+    "https://www.schema.org/",
+    "http://www.schema.org/",
+    "schema:",
+)
+
+
+def _schema_org_type_name(value):
+    """Return the local schema.org type name (``Product``) for a type value.
+
+    Accepts the compact form (``Product``) and the schema.org full IRI
+    (``https://schema.org/Product``, ``schema:Product``). Types from any other
+    namespace return None, so they are never mistaken for schema.org types.
+    """
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    for prefix in SCHEMA_ORG_PREFIXES:
+        if value.startswith(prefix):
+            return value[len(prefix) :]
+    if ":" in value or "/" in value:
+        return None
+    return value
+
+
+def _is_schema_org_type(obj, wanted):
+    """True when the node's @type (string or list) is the schema.org type ``wanted``."""
+    if not isinstance(obj, dict):
+        return False
+    types = obj.get("@type") or obj.get("type")
+    if not isinstance(types, list):
+        types = [types]
+    return any(_schema_org_type_name(t) == wanted for t in types)
+
 
 def _resolve_host_ips(host, port):
     """Return every IP address the host name resolves to."""
@@ -112,14 +149,6 @@ class DeltatechCompetitorPrice(models.Model):
                 return []
             return val if isinstance(val, list) else [val]
 
-        def is_type(obj, wanted):
-            t = obj.get("@type") or obj.get("type")
-            if not t:
-                return False
-            if isinstance(t, list):
-                return wanted in t
-            return t == wanted
-
         # JSON-LD first (usually richest)
         for item in as_list(data.get("json-ld")):
             # Some pages provide graph
@@ -128,13 +157,15 @@ class DeltatechCompetitorPrice(models.Model):
             for node in nodes:
                 if not isinstance(node, dict):
                     continue
-                if is_type(node, "Product"):
+                if _is_schema_org_type(node, "Product"):
                     offers = as_list(node.get("offers"))
                     for offer in offers:
+                        if not isinstance(offer, dict):
+                            continue
                         # Offer or AggregateOffer
                         currency = offer.get("priceCurrency") or node.get("priceCurrency")
                         price = offer.get("price")
-                        if price is None and offer.get("@type") == "AggregateOffer":
+                        if price is None and _is_schema_org_type(offer, "AggregateOffer"):
                             price = offer.get("lowPrice") or offer.get("highPrice")
                         if price is not None:
                             try:

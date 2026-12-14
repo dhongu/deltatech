@@ -1,3 +1,7 @@
+## 20.0.1.0.6 (2026-12-14)
+
+- JSON-LD prices are now found when the product type is written as the full schema.org IRI (`https://schema.org/Product`, `schema:Product`) or as a list of types; the same applies to `AggregateOffer`. Types from other namespaces are still ignored.
+
 ## 20.0.1.0.5 (2026-12-14)
 
 - Fix: a page that states its price only in HTML metadata (Open Graph `product:price:currency`,
