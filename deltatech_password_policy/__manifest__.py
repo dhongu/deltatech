@@ -32,5 +32,6 @@
     "price": 39.00,
     "currency": "EUR",
     "development_status": "Beta",
+    "consultant_sheet": "full",
     "maintainers": ["dhongu"],
 }
