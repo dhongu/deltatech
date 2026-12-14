@@ -58,7 +58,7 @@ internal security policy or an audit usually asks for, and enforces them for eve
 (internal, portal and website signup):</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">Complexity</span><div>a minimum number of upper case letters, lower case letters, digits and special
   characters. Letters with diacritics count as letters.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">Personal data</span><div>the password may not contain the login, the user's name, the e-mail name or
-  the company name.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">Common passwords</span><div>an editable list (prefilled with the most used Romanian and English
+  the company name (words of at least 4 characters).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">Common passwords</span><div>an editable list (prefilled with the most used Romanian and English
   passwords) is refused, also when digits or symbols are added at the end (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Parola123!</code>).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">Expiry</span><div>after a number of days the user is sent, at login, to the page where a new
   password is set.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">History</span><div>the last passwords cannot be reused.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100"><span class="fw-bold">Account lockout</span><div>after a number of wrong passwords in a row the account is locked for a
   while or until an administrator unlocks it.</div></div></li></ul>
@@ -67,7 +67,7 @@ refused password gets a message that names every rule it breaks.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-configure" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <h2 class="fw-bold mb-3" style="border:none;border-left:4px solid #57B952;padding-left:16px;font-size:24px;letter-spacing:-0.3px;line-height:1.2;">Configuration</h2>
-<p>Go to <em>Settings &#8594; General Settings &#8594; Permissions</em>. Under <em>Minimum Password Length</em> the module
+<p>Go to <em>Settings &#8594; General Settings &#8594; Permissions</em>. Right after <em>Minimum Password Length</em> the module
 adds:</p>
 <ul>
 <li><em>Password Complexity</em>: minimum upper case letters, lower case letters, digits and special
@@ -86,18 +86,31 @@ installation date for existing users.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <h2 class="fw-bold mb-3" style="border:none;border-left:4px solid #57B952;padding-left:16px;font-size:24px;letter-spacing:-0.3px;line-height:1.2;">Usage</h2>
-<p><strong>Changing a password.</strong> In the <em>Change password</em> dialog, the strength meter stays <em>Weak</em> while a
-required character type is missing; its tooltip lists the rules. A password that breaks a rule
-is refused with a message that names every rule it breaks. The same check runs on the portal
-security page, on the website signup and on the reset password page.</p>
-<p><strong>Expired password.</strong> A user whose password expired logs in as usual and is sent to the
-<em>Reset password</em> page with the message <em>Your password has expired</em>. After the new password is
-saved, the user logs in again. Expiry is enforced on the web login only; API keys keep working.</p>
+<p><strong>Setting the rules.</strong> Go to <em>Settings &#8594; General Settings &#8594; Permissions</em>. Right after <em>Minimum
+Password Length</em>, the <em>Password Complexity</em> block sets the minimum upper case letters, lower case
+letters, digits and special characters (0 = no rule).</p>
+<p><em>Forbid Personal Data</em> refuses passwords containing the login, a word of the user's name, the
+e-mail name or a word of the company name. <em>Block Common Passwords</em> refuses the listed passwords,
+also with digits or symbols added at the end; when it is turned on with an empty list, the list is
+filled with the most used Romanian and English passwords.</p>
+<p><em>Password Expiry and History</em> sets the days after which a password expires and how many previous
+passwords cannot be reused. <em>Account Lockout</em> sets the wrong passwords in a row before the account
+is locked and the lock duration in minutes (0 = until an administrator unlocks it).</p>
+<p><strong>Changing a password.</strong> Odoo first asks for the current password. In the <em>Change password</em>
+dialog, the strength meter stays <em>Weak</em> while a required character type is missing; its tooltip
+lists the rules. With upper case letters, digits and a symbol the meter turns <em>Strong</em>.</p>
+<p>A password that breaks a rule is refused with a message that names every rule it breaks. The same
+check runs on the portal security page, on the website signup and on the reset password page.</p>
+<p><strong>Expired password.</strong> A user whose password expired logs in as usual and is sent to the <em>Reset
+password</em> page with the message <em>Your password has expired</em>. After the new password is saved, the
+user logs in again. Expiry is enforced on the web login only; API keys keep working.</p>
 <p><strong>Locked account.</strong> After the configured number of wrong passwords, the login is refused with
-<em>Your account is locked&#8230;</em>, even with the right password. On the user form, tab <em>Security</em>,
-the administrator sees the date of the last password change, the failed attempts and the lock
-date, and can press <em>Unlock</em>. A successful login and a new password (for example through
-<em>Reset password</em>) also reset the counter.</p>
+<em>Your account is locked&#8230;</em>, even with the right password.</p>
+<p>On the user form, tab <em>Account Security</em>, the <em>Password Policy</em> block shows the administrator the
+date of the last password change, the failed attempts and the lock date, with the <em>Unlock</em> button.
+After <em>Unlock</em> the counter is reset. A successful login and a new password (for example through
+<em>Reset password</em>) also reset it. An account without failed attempts shows only the date of the
+last password change.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <h2 class="fw-bold mb-3" style="border:none;border-left:4px solid #57B952;padding-left:16px;font-size:24px;letter-spacing:-0.3px;line-height:1.2;">Versions</h2>
