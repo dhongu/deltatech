@@ -255,7 +255,9 @@ not shown in the views of this module; they are meant for reports or a warehouse
 <li>Reserving several deliveries in one call (mass reservation, scheduler) no longer
   excludes the warehouse root for deliveries whose operation type has <em>Avoid root location
   on reservation</em> disabled. The exclusion applies only to the moves of flagged operation
-  types, per source location (#3984).</li>
+  types, per source location, and the moves keep their reservation order (priority,
+  date), so with insufficient stock the first move in the batch is still served first
+  (#3984).</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-07)</span></h2>
 <ul>

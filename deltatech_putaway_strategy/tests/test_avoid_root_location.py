@@ -215,7 +215,8 @@ class TestAvoidRootLocationBatchReservation(TransactionCase):
         self.flagged_type = out_type.copy(dict(vals, name="Batch Flagged", avoid_root_location_on_reservation=True))
         self.normal_type = out_type.copy(dict(vals, name="Batch Normal", avoid_root_location_on_reservation=False))
 
-    def _confirmed_move(self, picking_type, location, qty=5):
+    def _confirmed_move(self, picking_type, location, qty=5, product=None):
+        product = product or self.product
         picking = (
             self.env["stock.picking"]
             .sudo()
@@ -232,8 +233,8 @@ class TestAvoidRootLocationBatchReservation(TransactionCase):
             .sudo()
             .create(
                 {
-                    "product_id": self.product.id,
-                    "uom_id": self.product.uom_id.id,
+                    "product_id": product.id,
+                    "uom_id": product.uom_id.id,
                     "product_uom_qty": qty,
                     "picking_id": picking.id,
                     "location_id": location.id,
@@ -291,3 +292,60 @@ class TestAvoidRootLocationBatchReservation(TransactionCase):
         self.assertTrue(all(marker for marker, _exclude in seen), "Contextul apelantului s-a pierdut")
         self.assertIn(None, [exclude for _marker, exclude in seen], "Mișcarea fără flag a primit excluderea")
         self.assertIn([self.root_loc.id], [exclude for _marker, exclude in seen])
+
+    def _shelf_only_product(self, qty):
+        """Produs cu stoc doar pe un raft de sub rădăcină: accesibil ambelor livrări,
+        deci cele două concurează pentru aceeași marfă."""
+        shelf = (
+            self.env["stock.location"]
+            .sudo()
+            .create({"name": "BATCH-SHELF", "usage": "internal", "location_id": self.root_loc.id})
+        )
+        product = self.env["product.product"].sudo().create({"name": "Test Batch Shelf", "is_storable": True})
+        self.Quant._update_available_quantity(product, shelf, qty)
+        return product
+
+    def test_batch_insufficient_stock_respects_order_flagged_first(self):
+        """Stoc insuficient: rezervarea urmează ordinea din recordset, nu politica de excludere."""
+        product = self._shelf_only_product(5)
+        flagged_move = self._confirmed_move(self.flagged_type, self.root_loc, product=product)
+        normal_move = self._confirmed_move(self.normal_type, self.root_loc, product=product)
+
+        (flagged_move | normal_move)._action_assign()
+
+        self.assertEqual(flagged_move.quantity, 5, "Prima mișcare din lot trebuie servită prima")
+        self.assertEqual(normal_move.quantity, 0)
+
+    def test_batch_insufficient_stock_respects_order_normal_first(self):
+        """Contra-probă: cu ordinea inversată, mișcarea fără flag primește marfa."""
+        product = self._shelf_only_product(5)
+        flagged_move = self._confirmed_move(self.flagged_type, self.root_loc, product=product)
+        normal_move = self._confirmed_move(self.normal_type, self.root_loc, product=product)
+
+        (normal_move | flagged_move)._action_assign()
+
+        self.assertEqual(normal_move.quantity, 5, "Prima mișcare din lot trebuie servită prima")
+        self.assertEqual(flagged_move.quantity, 0)
+
+    def test_split_by_root_exclusion_keeps_order_and_merges_runs(self):
+        """Secvențele consecutive cu aceeași politică se unesc; ordinea rămâne neschimbată."""
+        normal_1 = self._confirmed_move(self.normal_type, self.root_loc)
+        flagged_1 = self._confirmed_move(self.flagged_type, self.root_loc)
+        flagged_2 = self._confirmed_move(self.flagged_type, self.root_loc)
+        flagged_other = self._confirmed_move(self.flagged_type, self.other_root)
+        normal_2 = self._confirmed_move(self.normal_type, self.root_loc)
+        moves = normal_1 | flagged_1 | flagged_2 | flagged_other | normal_2
+
+        chunks = moves._split_by_root_exclusion()
+
+        self.assertEqual(
+            [(chunk.ids, exclude) for chunk, exclude in chunks],
+            [
+                (normal_1.ids, []),
+                ((flagged_1 | flagged_2).ids, self.root_loc.ids),
+                (flagged_other.ids, self.other_root.ids),
+                (normal_2.ids, []),
+            ],
+        )
+        empty = self.env["stock.move"]
+        self.assertEqual([(c.ids, e) for c, e in empty._split_by_root_exclusion()], [([], [])])
