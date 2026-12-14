@@ -1,3 +1,10 @@
+## 20.0.1.0.3 (2026-12-14)
+
+- A price change on a shared product now pushes to each open POS the values of that POS's own
+  company: the company-dependent cost (`standard_price`) and the taxes are read in the destination
+  company. Before, the POS of another company received the cost of the company that saved the
+  price (#4105).
+
 ## 20.0.1.0.2 (2026-10-28)
 
 - Migrated to Odoo 20.0. The test closing an empty POS session uses `close_session_from_ui()`

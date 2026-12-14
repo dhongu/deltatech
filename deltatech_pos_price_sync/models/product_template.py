@@ -32,6 +32,13 @@ class ProductTemplate(models.Model):
             templates = self.filtered(lambda t, c=config: not t.company_id or t.company_id == c.company_id)
             if not templates:
                 continue
-            data = self._load_pos_data_read(templates, config)
+            # Read in the destination config's company: standard_price is company-dependent and
+            # the core loader filters taxes on env.company, so reading in the writer's company
+            # would push company A's cost/taxes to the POS of company B (#4105). sudo() because
+            # the writer may not have access to that company; these are the same values the
+            # destination POS loads anyway, and company-restricted templates are filtered above.
+            company = config.company_id
+            loader = self.env["product.template"].sudo().with_company(company)
+            data = loader._load_pos_data_read(templates.sudo().with_company(company), config)
             if data:
                 config._notify("PRICE_SYNCHRONISATION", {"product.template": data})
