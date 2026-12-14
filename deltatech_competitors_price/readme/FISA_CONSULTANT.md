@@ -61,6 +61,8 @@ produsul și mergeți în tabul **Prețuri concurenți**. Adăugați câte o lin
 
 Salvați produsul.
 
+![Produsul Imprimantă laser monocrom A4, tabul Prețuri concurenți evidențiat, cu coloanele Concurent și URL produs marcate; cinci linii, de la Magazin Alfa la Magazin Omega, ultima încă nepreluată](../static/description/01_produs_tab_preturi_concurenti.png)
+
 ### Pasul 2 — Preluarea prețului
 
 Pe linia concurentului apăsați **Preia**. Odoo descarcă pagina și caută prețul, mai întâi în datele
@@ -82,6 +84,11 @@ Regula pentru monedă:
 - dacă prețul a fost ghicit din elementele paginii (fără metadate) sau pagina nu declară moneda,
   linia își păstrează moneda pe care o avea.
 
+Coloanele opționale (**Moneda**, **Preluare automată**) se afișează din pictograma de la capătul
+din dreapta al antetului tabelului.
+
+![Tabul Prețuri concurenți cu coloana Moneda afișată: Magazin Alfa 1.149,99 lei în RON cu stare OK, Magazin Beta 229,90 € în EUR cu stare OK și butonul Preia evidențiat, Magazin Delta cu Prețul nu a fost găsit pe pagină, Magazin Gama cu Monedă necunoscută pe pagină: XYZ, păstrând RON; antetele Moneda și Preluare stare sunt evidențiate](../static/description/02_preluare_pret.png)
+
 ### Pasul 3 — Compararea cu prețul propriu
 
 1. **Găsiți** în tabul **Prețuri concurenți** coloanele **Ultimul preț** și **Ultima preluare**
@@ -89,8 +96,10 @@ Regula pentru monedă:
 2. **Verificați** că **Preluare stare** este „OK” și că data preluării este recentă; deschideți
    adresa concurentului și confirmați că prețul preluat este prețul real de vânzare (nu un preț vechi,
    un preț redus de pe altă variantă sau rata lunară).
-3. **Treceți mai departe** — comparați cu **Prețul de vânzare** al produsului din tabul
+3. **Treceți mai departe** — comparați cu **Preț vânzare** al produsului din tabul
    **Informații generale** și decideți ajustarea prețului propriu (modulul nu schimbă prețul automat).
+
+![Tabul Informații generale al produsului, cu câmpul Preț vânzare 1.199,00 lei evidențiat, de comparat cu prețurile concurenților](../static/description/03_comparare_pret_propriu.png)
 
 ### Pasul 4 — Marcarea liniilor pentru preluare programată
 
@@ -98,6 +107,8 @@ Bifați **Preluare automată** (coloană opțională, ascunsă implicit) pe lini
 actualizate periodic. Atenție: modulul **nu** include o acțiune programată; bifa doar marchează
 liniile pentru o automatizare care poate fi adăugată ulterior. Până atunci, preluarea se face manual,
 cu **Preia**, linie cu linie.
+
+![Tabul Prețuri concurenți cu coloanele Moneda și Preluare automată afișate; antetul Preluare automată este evidențiat, iar bifa e pusă pe liniile Magazin Alfa și Magazin Beta](../static/description/04_preluare_automata.png)
 
 ### Note de monografie și raportare
 
@@ -151,10 +162,18 @@ verificarea prețului găsit și decizia de preț.
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text** — nu are capturi de ecran. Pașii din secțiunea 6 descriu ecranele prin
-etichetele lor reale din interfață. Dacă se decide ulterior completarea cu capturi, se rulează
-skill-ul `fisa-screenshots`, care generează imaginile din `tests/test_screenshots.py` (mixinul
-`ScreenshotCase`), în română, iar secțiunile 6 și 10 se actualizează în consecință.
+Capturile (`static/description/`) se generează automat din `tests/test_screenshots.py`, cu mixinul
+`ScreenshotCase` din `deltatech_doc_screenshots` (import defensiv). Sunt în **limba română**, pe
+compania demo „Demo Tehnică de Birou SRL” în RON; aceleași ecrane în engleză stau în
+`static/description/en/`. Prețurile de pe capturi sunt preluate cu metoda reală a modulului, pe
+pagini de test servite fără rețea (adrese `.example`, concurenți fictivi).
+
+| Nr. | Fișier | Ce arată |
+|-----|--------|----------|
+| 1 | `01_produs_tab_preturi_concurenti.png` | Tabul **Prețuri concurenți**, cu coloanele **Concurent** și **URL produs** |
+| 2 | `02_preluare_pret.png` | Rezultatul preluării: preț în RON, preț în EUR, preț negăsit, monedă necunoscută |
+| 3 | `03_comparare_pret_propriu.png` | **Preț vânzare** al produsului, pentru comparație |
+| 4 | `04_preluare_automata.png` | Coloana **Preluare automată**, bifată pe două linii |
 
 ## 11. Observații pentru manual
 
