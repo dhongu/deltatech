@@ -67,9 +67,20 @@ Pe linia concurentului apăsați **Preia**. Odoo descarcă pagina și caută pre
 structurate ale paginii (informațiile de produs pe care site-urile le publică pentru motoarele de
 căutare), apoi în elementele de preț din pagină. Pe linie se completează:
 - **Ultimul preț** — prețul găsit;
-- **Moneda** — moneda găsită pe pagină, dacă există în Odoo (coloană opțională, ascunsă implicit);
+- **Moneda** — moneda declarată de pagină lângă preț (coloană opțională, ascunsă implicit);
 - **Ultima preluare** — data și ora preluării;
 - **Preluare stare** — „OK” la succes sau motivul eșecului (ex. „Prețul nu a fost găsit pe pagină”).
+
+Regula pentru monedă:
+- moneda se ia doar din aceeași sursă ca prețul: datele structurate ale paginii, metadatele de produs
+  (`product:price:currency` / `og:price:currency`) sau marcajul schema.org (`priceCurrency`);
+- dacă pagina declară o monedă, linia primește acea monedă, chiar dacă înainte avea alta
+  (ex. o linie în RON pe o pagină în EUR trece pe EUR); moneda este găsită și dacă e arhivată în Odoo;
+- dacă pagina declară o monedă care nu există în Odoo, nici arhivată, preluarea este respinsă:
+  **Preluare stare** arată „Monedă necunoscută pe pagină: COD”, iar prețul și moneda anterioare
+  rămân neschimbate;
+- dacă prețul a fost ghicit din elementele paginii (fără metadate) sau pagina nu declară moneda,
+  linia își păstrează moneda pe care o avea.
 
 ### Pasul 3 — Compararea cu prețul propriu
 
@@ -99,8 +110,10 @@ Prețurile concurenței sunt doar informative.
 |---|---|---|
 | `product` | fișa produsului (șablon), unde se afișează tabul **Prețuri concurenți** | dependență (manifest) |
 
-Ce este automat: descărcarea paginii, extragerea prețului și a monedei, completarea datei și a
-stării preluării, refuzarea adreselor interne/nepublice.
+Ce este automat: descărcarea paginii, extragerea prețului și a monedei (moneda doar din metadatele
+aceleiași surse ca prețul — date structurate, Open Graph `og:price` / `product:price`, schema.org
+`itemprop`; la prețul ghicit din elementele paginii moneda liniei nu se schimbă), completarea datei
+și a stării preluării, refuzarea adreselor interne/nepublice.
 Ce rămâne manual: introducerea concurenților și a adreselor, lansarea preluării (**Preia**),
 verificarea prețului găsit și decizia de preț.
 
@@ -115,7 +128,12 @@ verificarea prețului găsit și decizia de preț.
 - [ ] O adresă internă (ex. `http://localhost` sau o adresă IP privată) este refuzată, cu motivul
       în **Preluare stare**.
 - [ ] O adresă care nu începe cu `http`/`https` este refuzată.
-- [ ] Moneda liniei se actualizează când pagina publică moneda (ex. RON, EUR).
+- [ ] Moneda liniei se aliniază cu moneda declarată de pagină: o linie în RON preluată de pe o
+      pagină în EUR trece pe EUR (și invers), inclusiv când moneda e arhivată în Odoo.
+- [ ] O pagină care declară o monedă inexistentă în Odoo dă **Preluare stare** = „Monedă
+      necunoscută pe pagină: COD”, iar **Ultimul preț** și **Moneda** anterioare rămân neschimbate.
+- [ ] O pagină fără monedă declarată (sau cu prețul ghicit din elementele paginii) păstrează moneda
+      liniei.
 - [ ] Prețul de vânzare al produsului nu este modificat de preluare.
 
 ## 9. Mesaje de eroare frecvente
@@ -127,6 +145,7 @@ verificarea prețului găsit și decizia de preț.
 | „The product URL must be an http(s) address: …” | Adresa nu începe cu `http://` sau `https://` | Copiați adresa completă din browser |
 | „The product URL points to a non-public address …” / „Cannot resolve the host …” | Adresă internă, privată sau domeniu inexistent | Folosiți adresa publică a site-ului concurentului |
 | Mesaj de eroare HTTP (ex. 403, 404) în **Preluare stare** | Pagina nu mai există sau site-ul blochează cererile automate | Actualizați adresa sau verificați manual prețul |
+| „Monedă necunoscută pe pagină: COD” (în **Preluare stare**) | Pagina declară o monedă care nu există în Odoo, nici arhivată | Activați sau adăugați moneda în lista **Monede** din Odoo, ori verificați manual pagina |
 | „Missing requests/lxml libraries; cannot fetch.” | Bibliotecile Python lipsesc pe server | Instalarea bibliotecilor de către administratorul serverului |
 | Preț greșit (ex. rata lunară sau prețul altui produs) | Pagina nu are date structurate, iar prețul a fost ghicit din elementele paginii | Verificați manual; folosiți adresa exactă a variantei produsului |
 
