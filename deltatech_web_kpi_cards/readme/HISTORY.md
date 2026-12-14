@@ -1,3 +1,7 @@
+## 20.0.1.2.2 (2026-12-14)
+
+- Category *Extra Tools* instead of *Hidden/Tools*, so the module is listed on the Odoo Apps Store.
+
 ## 20.0.1.2.1 (2026-11-14)
 
 - Apps Store banner: the "Odoo Online" badge shows that the module has no Python code and installs on
