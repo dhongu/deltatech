@@ -5,10 +5,10 @@
     "name": "Grid Table",
     "summary": "Virtual scrolling through tens of thousands of list rows, totals over the whole search "
     "and frozen left columns remembered per user",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
-    "category": "Hidden/Tools",
+    "category": "Extra Tools",
     "license": "OPL-1",
     "consultant_sheet": "full",
     "price": 39.00,
