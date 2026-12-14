@@ -2,7 +2,12 @@ This module pushes live product price changes to Point of Sale sessions that are
 
 Key features:
 
-- Detects `list_price`/`standard_price` changes on products available in POS.
-- Pushes a live bus notification to every open POS session, reusing the same channel pattern as `deltatech_pos_stock`.
-- The POS frontend merges the fresh price straight into the in-memory model, without a page reload.
-- Fixes the "changed the price, cashier still sees the old one even after F5" issue: a POS session that stays open never re-runs the write_date-based sync on reload.
+- Detects the changes of the sales price (`list_price`) and of the cost (`standard_price`) saved on
+  a product available in POS.
+- Pushes a live bus notification to every open POS session that sells the product, reusing the
+  same channel pattern as `deltatech_pos_stock`. For a product shared between companies, each
+  register receives the cost of its own company.
+- The POS frontend merges the fresh price straight into the in-memory model, without a page
+  reload: the next line put on the order has the new price.
+- Without it, a register that stays open all day keeps selling at the old price until the
+  cashier reloads the page.
