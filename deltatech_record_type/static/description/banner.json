@@ -4,5 +4,5 @@
   "icon": "clipboard",
   "features": ["Types for orders and invoices", "Default values per type", "Users and stock routes per type"],
   "lang": "en",
-  "screenshot": false
+  "screenshot": "abstract"
 }

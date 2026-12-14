@@ -7,5 +7,6 @@
     "No setup, works out of the box"
   ],
   "max_features": 3,
-  "online": true
+  "online": true,
+  "screenshot": "abstract"
 }

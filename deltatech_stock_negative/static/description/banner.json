@@ -7,5 +7,5 @@
     "Allow exceptions per location",
     "Serial number availability check"
   ],
-  "screenshot": false
+  "screenshot": "abstract"
 }

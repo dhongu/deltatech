@@ -7,5 +7,6 @@
     "Min, max, average of last 12 months",
     "Values computed from vendor bills",
     "Refreshed by a scheduled action"
-  ]
+  ],
+  "screenshot": "abstract"
 }

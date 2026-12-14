@@ -3,5 +3,6 @@
   "summary": "Default delivery address for website users",
   "icon": "truck",
   "lang": "en",
-  "features": ["Default address set per website user", "Pre-selected at checkout", "Fewer address selection errors"]
+  "features": ["Default address set per website user", "Pre-selected at checkout", "Fewer address selection errors"],
+  "screenshot": "abstract"
 }
