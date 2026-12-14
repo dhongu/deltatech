@@ -67,6 +67,13 @@ without a formula keeps its quantity unchanged.
 Changelog
 =========
 
+20.0.1.0.3 (2026-12-14)
+-----------------------
+
+- Fixed #3982: a quantity formula on a nested kit bill of material was
+  ignored when no line of the root bill had a formula. Component
+  quantities now follow the formulas at every kit level.
+
 20.0.1.0.2 (2026-10-22)
 -----------------------
 
