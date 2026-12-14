@@ -193,6 +193,46 @@ class TestBomFormula(TransactionCase):
         # The kit line carries no formula, the nested line reads the width of the root variant.
         self.assertAlmostEqual(quantities[self.zinc], 2.5)
 
+    def _create_frame_kit(self, qty_formula):
+        """Return a semi-finished product without attributes, with a kit bill of the given formula."""
+        frame = self.env["product.product"].create({"name": "Frame", "is_storable": True})
+        self.env["stock.warehouse.orderpoint"].search([("product_id", "=", frame.id)]).unlink()
+        self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": frame.product_tmpl_id.id,
+                "product_qty": 1.0,
+                "type": "phantom",
+                "bom_line_ids": [
+                    Command.create({"product_id": self.zinc.id, "product_qty": 1.0, "qty_formula": qty_formula})
+                ],
+            }
+        )
+        self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.zinc).unlink()
+        self.env["mrp.bom.line"].create({"bom_id": self.bom.id, "product_id": frame.id, "product_qty": 1.0})
+        return frame
+
+    def test_inherited_reciprocal_formula_is_saved(self):
+        # The frame carries no width: on save the root width is unknown and stands at 0, which
+        # must not reject a formula dividing by it (#3983).
+        self._create_frame_kit("ceil(2500 / num['width'])")
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+        self.assertAlmostEqual(quantities[self.zinc], 2.0)
+
+    def test_inherited_formula_with_unknown_code_is_rejected(self):
+        with self.assertRaisesRegex(ValidationError, "thickness"):
+            self._create_frame_kit("num['width'] / num['thickness']")
+
+    def test_inherited_formula_invalid_for_a_variant_is_reported_on_explosion(self):
+        self._create_frame_kit("num['width'] - 2000")
+        with self.assertRaisesRegex(ValidationError, "negative"):
+            self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+
+    def test_division_by_zero_on_own_attribute_is_rejected_on_save(self):
+        # The width is a characteristic of the product of the bill, so its sample value is real.
+        line = self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.sheet)
+        with self.assertRaisesRegex(ValidationError, "division by zero"):
+            line.qty_formula = "1 / (num['width'] - 1000)"
+
     def test_manufacturing_order_uses_the_formula(self):
         variant = self._get_variant("Galvanized", "1250 mm")
         production = self.env["mrp.production"].create(

@@ -2,11 +2,16 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
+import ast
 import math
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.safe_eval import safe_eval
+
+
+class FormulaValueError(ValidationError):
+    """A formula is well formed, but its result is invalid for the given configuration."""
 
 
 class MrpBom(models.Model):
@@ -165,8 +170,9 @@ class MrpBomLine(models.Model):
             result = safe_eval(self.qty_formula, self._get_formula_eval_context(attr, num))
         except Exception as err:
             # safe_eval swallows the original exception and re-raises a ValueError, so the
-            # missing key has to be recovered from the context to report it plainly.
-            original = err.__context__
+            # missing key has to be recovered from the context to report it plainly. A division
+            # by zero is let through as it is.
+            original = err if isinstance(err, ArithmeticError) else err.__context__
             if isinstance(original, KeyError):
                 raise ValidationError(
                     self.env._(
@@ -176,7 +182,9 @@ class MrpBomLine(models.Model):
                         code=original.args[0] if original.args else "",
                     )
                 ) from err
-            raise ValidationError(
+            # An arithmetic error depends on the values, not on how the formula is written.
+            error_class = FormulaValueError if isinstance(original, ArithmeticError) else ValidationError
+            raise error_class(
                 self.env._(
                     "The quantity formula of the component %(product)s could not be evaluated: %(error)s",
                     product=self.product_id.display_name,
@@ -184,7 +192,7 @@ class MrpBomLine(models.Model):
                 )
             ) from err
         if not isinstance(result, int | float) or isinstance(result, bool):
-            raise ValidationError(
+            raise FormulaValueError(
                 self.env._(
                     "The quantity formula of the component %(product)s must return a number, but it "
                     "returned %(result)s.",
@@ -193,7 +201,7 @@ class MrpBomLine(models.Model):
                 )
             )
         if result < 0:
-            raise ValidationError(
+            raise FormulaValueError(
                 self.env._(
                     "The quantity formula of the component %(product)s returned the negative quantity %(result)s.",
                     product=self.product_id.display_name,
@@ -201,6 +209,19 @@ class MrpBomLine(models.Model):
                 )
             )
         return float(result)
+
+    def _get_formula_template_values(self):
+        """Return the formula codes and sample values the product of the bill itself carries."""
+        self.ensure_one()
+        attr, num = {}, {}
+        for line in self.bom_id.product_tmpl_id.valid_product_template_attribute_line_ids:
+            attribute_code = line.attribute_id.code
+            value = line.product_template_value_ids[:1]
+            if not attribute_code or not value:
+                continue
+            attr[attribute_code] = value.product_attribute_value_id.code or False
+            num[attribute_code] = value.product_attribute_value_id.numeric_value
+        return attr, num
 
     def _get_formula_sample_values(self):
         """Build a plausible attribute configuration to smoke test a formula on save.
@@ -211,17 +232,56 @@ class MrpBomLine(models.Model):
         """
         self.ensure_one()
         attr, num = self.env["product.attribute"]._get_formula_defaults()
-        for line in self.bom_id.product_tmpl_id.valid_product_template_attribute_line_ids:
-            attribute_code = line.attribute_id.code
-            value = line.product_template_value_ids[:1]
-            if not attribute_code or not value:
-                continue
-            attr[attribute_code] = value.product_attribute_value_id.code or False
-            num[attribute_code] = value.product_attribute_value_id.numeric_value
+        own_attr, own_num = self._get_formula_template_values()
+        attr.update(own_attr)
+        num.update(own_num)
         return attr, num
+
+    def _formula_reads_root_configuration(self):
+        """Tell whether the formula may read a value the product of the bill does not carry.
+
+        Such a value is inherited from the root product when the bill is exploded, so on save it
+        is only a neutral placeholder. A key that is not a literal cannot be resolved here and is
+        assumed to be inherited.
+        """
+        self.ensure_one()
+        try:
+            tree = ast.parse(self.qty_formula.strip(), mode="eval")
+        except SyntaxError:
+            return False
+        own_codes = set(self._get_formula_template_values()[1])
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Subscript):
+                container, key = node.value, node.slice
+            elif (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Attribute)
+                and node.func.attr == "get"
+                and node.args
+            ):
+                container, key = node.func.value, node.args[0]
+            else:
+                continue
+            if not (isinstance(container, ast.Name) and container.id in ("attr", "num")):
+                continue
+            if not isinstance(key, ast.Constant) or key.value not in own_codes:
+                return True
+        return False
 
     @api.constrains("qty_formula")
     def _check_qty_formula(self):
+        """Smoke test a formula on save.
+
+        Syntax errors, forbidden constructs and unknown attribute codes are always reported.
+        An error that only follows from the sample values (a division by zero, a negative or
+        non numeric result) is reported only when the formula reads nothing but the
+        characteristics of the product of the bill: a value inherited from the root product is
+        unknown on save, and the explosion checks the result against the real configuration.
+        """
         for line in self.filtered("qty_formula"):
             attr, num = line._get_formula_sample_values()
-            line._get_formula_quantity(attr, num)
+            try:
+                line._get_formula_quantity(attr, num)
+            except FormulaValueError:
+                if not line._formula_reads_root_configuration():
+                    raise
