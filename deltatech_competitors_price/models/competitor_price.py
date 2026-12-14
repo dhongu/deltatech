@@ -181,25 +181,47 @@ class DeltatechCompetitorPrice(models.Model):
 
         return None, None
 
+    def _first_xpath_value(self, tree, expr):
+        for val in tree.xpath(expr):
+            txt = (val if isinstance(val, str) else str(val)).strip()
+            if txt:
+                return txt
+        return None
+
     def _extract_price_from_tree(self, tree):
-        # Try common selectors
+        """Heuristic HTML parsing.
+
+        Returns (price: float|None, currency: str|None). The currency is taken only from
+        metadata that belongs to the same source as the amount (Open Graph product meta,
+        schema.org itemprop); the generic class-based heuristic returns no currency.
+        """
+        # Try common selectors, as (value, currency) pairs
         candidates = []
-        # 1) meta price
-        meta_price = tree.xpath("//meta[@property='product:price:amount']/@content")
+        # 1) meta price (Open Graph product / og price)
+        meta_price = tree.xpath(
+            "//meta[@property='product:price:amount']/@content | //meta[@property='og:price:amount']/@content"
+        )
         if meta_price:
-            candidates.extend(meta_price)
+            meta_currency = self._first_xpath_value(
+                tree,
+                "//meta[@property='product:price:currency']/@content | //meta[@property='og:price:currency']/@content",
+            )
+            candidates.extend((val, meta_currency) for val in meta_price)
         # 2) itemprop price
         itemprop_price = tree.xpath("//*[@itemprop='price']/@content | //*[@itemprop='price']/text()")
         if itemprop_price:
-            candidates.extend(itemprop_price)
+            itemprop_currency = self._first_xpath_value(
+                tree, "//*[@itemprop='priceCurrency']/@content | //*[@itemprop='priceCurrency']/text()"
+            )
+            candidates.extend((val, itemprop_currency) for val in itemprop_price)
         # 3) elements with class containing price
         class_price = tree.xpath(
             "//*[contains(translate(@class, 'PRICE', 'price'), 'price')]/@data-price | //*[contains(translate(@class, 'PRICE', 'price'), 'price')]/text()"
         )
         if class_price:
-            candidates.extend(class_price)
+            candidates.extend((val, None) for val in class_price)
         # Clean and parse numbers
-        for val in candidates:
+        for val, currency in candidates:
             if not val:
                 continue
             txt = (val if isinstance(val, str) else str(val)).strip()
@@ -232,10 +254,10 @@ class DeltatechCompetitorPrice(models.Model):
                 keep = keep.replace(",", ".")
             # else: only dot present or only digits
             try:
-                return float(keep)
+                return float(keep), currency
             except Exception:
                 continue
-        return None
+        return None, None
 
     def _get_public_url(self, url, headers):
         """GET a public URL; redirects are followed manually so each hop is validated."""
@@ -279,7 +301,7 @@ class DeltatechCompetitorPrice(models.Model):
             # Fallback: parse HTML heuristically
             if price is None and lxml_html is not None:
                 tree = lxml_html.fromstring(resp.content)
-                price = self._extract_price_from_tree(tree)
+                price, currency_code = self._extract_price_from_tree(tree)
 
             if price is None:
                 status = self.env._("Price not found on page")
@@ -297,10 +319,22 @@ class DeltatechCompetitorPrice(models.Model):
                 "fetch_status": self.env._("OK"),
             }
             if currency_code:
-                Currency = self.env["res.currency"]
-                currency = Currency.search([("name", "=", currency_code)], limit=1)
-                if currency:
-                    vals["currency_id"] = currency.id
+                # the page states its currency: never label the amount with another one
+                currency_code = str(currency_code).strip().upper()
+                currency = (
+                    self.env["res.currency"]
+                    .with_context(active_test=False)
+                    .search([("name", "=", currency_code)], limit=1)
+                )
+                if not currency:
+                    self.write(
+                        {
+                            "fetch_status": self.env._("Unknown currency on page: %s", currency_code),
+                            "last_fetch": fields.Datetime.now(),
+                        }
+                    )
+                    return False
+                vals["currency_id"] = currency.id
             self.write(vals)
             return True
         except Exception as e:

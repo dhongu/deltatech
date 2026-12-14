@@ -232,3 +232,75 @@ class TestDeltatechCompetitorsPrice(TransactionCase):
         ron = self.env["res.currency"].search([("name", "=", "RON")], limit=1)
         if ron:
             self.assertEqual(line.currency_id.id, ron.id)
+
+    # --- currency stated by HTML metadata (issue #3989) ---
+
+    def _currency(self, code):
+        currency = self.env["res.currency"].with_context(active_test=False).search([("name", "=", code)], limit=1)
+        self.assertTrue(currency, f"{code} currency missing from base data")
+        return currency
+
+    def _fetch_html(self, line, html):
+        with patch(
+            "odoo.addons.deltatech_competitors_price.models.competitor_price.requests.get",
+            lambda url, headers=None, timeout=None, **kw: _fake_response(html),
+        ):
+            return line.action_fetch_price()
+
+    def _og_page(self, amount, currency):
+        return (
+            "<html><head>"
+            f'<meta property="product:price:amount" content="{amount}">'
+            f'<meta property="product:price:currency" content="{currency}">'
+            "</head><body></body></html>"
+        )
+
+    def test_html_meta_currency_ron_line_eur_page(self):
+        ron, eur = self._currency("RON"), self._currency("EUR")
+        line = self._create_line()
+        line.currency_id = ron
+        self.assertTrue(self._fetch_html(line, self._og_page("19.99", "EUR")))
+        self.assertEqual(line.fetch_status, "OK")
+        self.assertAlmostEqual(line.last_price, 19.99, places=2)
+        self.assertEqual(line.currency_id, eur)
+
+    def test_html_meta_currency_eur_line_ron_page(self):
+        ron, eur = self._currency("RON"), self._currency("EUR")
+        line = self._create_line()
+        line.currency_id = eur
+        self.assertTrue(self._fetch_html(line, self._og_page("99.90", "RON")))
+        self.assertEqual(line.fetch_status, "OK")
+        self.assertAlmostEqual(line.last_price, 99.90, places=2)
+        self.assertEqual(line.currency_id, ron)
+
+    def test_html_itemprop_currency(self):
+        ron, eur = self._currency("RON"), self._currency("EUR")
+        line = self._create_line()
+        line.currency_id = ron
+        html = (
+            '<html><body><div><span itemprop="price" content="45.50">45,50</span>'
+            '<meta itemprop="priceCurrency" content="eur"></div></body></html>'
+        )
+        self.assertTrue(self._fetch_html(line, html))
+        self.assertAlmostEqual(line.last_price, 45.50, places=2)
+        self.assertEqual(line.currency_id, eur)
+
+    def test_html_unknown_currency_is_rejected(self):
+        ron = self._currency("RON")
+        line = self._create_line()
+        line.write({"currency_id": ron.id, "last_price": 10.0})
+        self.assertFalse(self._fetch_html(line, self._og_page("19.99", "XXQ")))
+        self.assertNotEqual(line.fetch_status, "OK")
+        self.assertIn("XXQ", line.fetch_status)
+        # the previous observation is kept untouched
+        self.assertAlmostEqual(line.last_price, 10.0, places=2)
+        self.assertEqual(line.currency_id, ron)
+
+    def test_html_meta_without_currency_keeps_line_currency(self):
+        ron = self._currency("RON")
+        line = self._create_line()
+        line.currency_id = ron
+        html = '<html><head><meta property="product:price:amount" content="12.00"></head></html>'
+        self.assertTrue(self._fetch_html(line, html))
+        self.assertAlmostEqual(line.last_price, 12.0, places=2)
+        self.assertEqual(line.currency_id, ron)
