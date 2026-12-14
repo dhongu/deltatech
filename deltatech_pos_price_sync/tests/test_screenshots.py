@@ -129,7 +129,7 @@ class TestPosPriceSyncScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
 
     def _shots(self):
         coffee_card = f".product-screen article[data-product-id='{self.coffee.id}']"
-        add_coffee = f"document.querySelector(\"{coffee_card}\").click();"
+        add_coffee = f'document.querySelector("{coffee_card}").click();'
         # The backend save of the new price, made while the register stays open (as from another tab).
         save_new_price = f"""
             await fetch('/web/dataset/call_kw/product.template/write', {{

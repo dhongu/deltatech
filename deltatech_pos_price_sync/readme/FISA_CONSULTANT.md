@@ -74,6 +74,8 @@ Produse**, sau din **Inventar** / **Vânzări**), schimbă **Preț vânzare** (�
 La salvare, modulul trimite prețul nou la toate casele deschise care vând produsul. Același lucru se
 întâmplă la schimbarea câmpului **Cost** din formularul produsului. Pe casă, costul se vede în
 fereastra **Info produs** (Cost și Marjă) și contează la listele de prețuri calculate din cost.
+La un produs partajat între mai multe companii, fiecare casă primește costul și taxele propriei
+companii (vezi secțiunea 7).
 
 ![Formularul produsului Cafea boabe 1 kg în backend: câmpul Preț vânzare, evidențiat, are noua valoare 82,56 lei, adică 99,90 lei cu taxe incluse, înainte de salvare](../static/description/02_pret_nou_produs.png)
 
@@ -104,7 +106,10 @@ Modulul nu generează note contabile și nu schimbă rapoartele. Vânzările se 
 **Ce e automat:** trimiterea prețului de vânzare și a costului la salvarea produsului, către toate
 casele deschise care vând produsul. La un produs al unei singure companii, prețul ajunge doar la
 casele acelei companii. La un produs partajat între companii, fiecare casă primește costul propriei
-companii, nu pe al companiei din care s-a salvat prețul.
+companii, nu pe al companiei din care s-a salvat prețul. Tot în compania casei se aleg și
+taxele produsului: la o companie cu sucursale, dintre taxele de pe produs casa le primește pe ale
+propriei companii (sau ale companiei-mamă, dacă ea nu are), nu pe ale companiei din care s-a
+salvat prețul.
 
 **Ce rămâne manual:**
 - liniile deja puse în bon își păstrează prețul; casierul le reface dacă e nevoie;
@@ -124,6 +129,9 @@ companii, nu pe al companiei din care s-a salvat prețul.
 - [ ] Un produs al companiei A nu ajunge la casele companiei B.
 - [ ] La un produs partajat cu cost diferit în companiile A și B, salvarea prețului din A lasă casei
   din B costul companiei B.
+- [ ] La o companie cu sucursale și un produs cu taxe în mai multe companii, salvarea prețului din
+  altă companie lasă casei sucursalei taxele propriei companii (bonul are aceeași cotă de TVA ca
+  înainte de salvare).
 - [ ] Un utilizator care are acces doar la compania A poate salva prețul unui produs partajat chiar
   dacă o casă a companiei B e deschisă.
 
@@ -166,8 +174,8 @@ Regenerare:
 - De explicat casierului că liniile deja puse în bon nu se schimbă singure și de ce.
 - De precizat că se trimit doar prețul de vânzare și costul din formularul produsului; reducerile
   din listele de prețuri apar după reîncărcarea casei.
-- La firmele cu mai multe companii și produse partajate: fiecare casă primește costul propriei
-  companii.
+- La firmele cu mai multe companii și produse partajate: fiecare casă primește costul și taxele
+  propriei companii, oricare ar fi compania din care s-a salvat prețul.
 
 ---
 
