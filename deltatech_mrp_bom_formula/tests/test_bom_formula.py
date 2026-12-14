@@ -218,6 +218,22 @@ class TestBomFormula(TransactionCase):
         quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
         self.assertAlmostEqual(quantities[self.zinc], 2.0)
 
+    def test_inherited_value_read_with_get_is_saved(self):
+        self._create_frame_kit("1250 / num.get('width', 0)")
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+        self.assertAlmostEqual(quantities[self.zinc], 1.0)
+
+    def test_non_literal_key_is_treated_as_inherited(self):
+        # The code cannot be resolved without evaluating the formula, so it may be inherited.
+        self._create_frame_kit("[1250 / num[code] for code in ['width']][0]")
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+        self.assertAlmostEqual(quantities[self.zinc], 1.0)
+
+    def test_own_attribute_read_with_get_is_checked_on_save(self):
+        line = self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.sheet)
+        with self.assertRaisesRegex(ValidationError, "division by zero"):
+            line.qty_formula = "1 / (num.get('width', 0) - 1000)"
+
     def test_inherited_formula_with_unknown_code_is_rejected(self):
         with self.assertRaisesRegex(ValidationError, "thickness"):
             self._create_frame_kit("num['width'] / num['thickness']")
