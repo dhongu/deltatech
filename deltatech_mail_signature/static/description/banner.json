@@ -6,5 +6,6 @@
     "Template with fields: name, phone, company",
     "Empty lines disappear by themselves",
     "Generate for all users in one click"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/04_semnatura_utilizator.png", "crop": [0, 0, 761]}
 }

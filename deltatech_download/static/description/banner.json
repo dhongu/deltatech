@@ -2,5 +2,6 @@
   "title": "Download File",
   "summary": "Open PDF reports directly in a new browser tab",
   "icon": "file",
-  "features": ["Open PDF in new tab instantly", "Direct download flag per report", "No viewer — saves file directly"]
+  "features": ["Open PDF in new tab instantly", "Direct download flag per report", "No viewer — saves file directly"],
+  "screenshot": {"file": "static/description/en/02_raport_tab_nou.png", "crop": [0, 0, 1000]}
 }
