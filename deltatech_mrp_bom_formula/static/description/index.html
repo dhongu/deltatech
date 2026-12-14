@@ -60,8 +60,11 @@ the component line, evaluated against the configuration of the product being man
 <li>a <strong>Formula Code</strong> on attributes and attribute values, used as identifier in formulas</li>
 <li>a <strong>Numeric Value</strong> on attribute values, for measurable characteristics such as a length</li>
 <li>a <strong>Quantity Formula</strong> on the bill of material component line</li>
-<li>formulas are validated when saved, not when the manufacturing order is created</li>
-<li>on nested bills, the configuration of the root product stays available</li>
+<li>formulas are checked when saved against a sample configuration, so typos and syntax errors
+are caught early; a result that is invalid only for a specific variant is reported when the
+bill of material is exploded, for example when the manufacturing order is created</li>
+<li>on nested kit (phantom) bills, the configuration of the root product stays available, and
+the formulas apply at every kit level</li>
 </ul>
 </li>
 </ul>
