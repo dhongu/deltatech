@@ -7,5 +7,6 @@
     "Search invoices by product vendor",
     "No Python: importable on Odoo Online"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

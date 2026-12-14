@@ -6,5 +6,6 @@
     "Yearly buy/sell history on product form",
     "Region & supplier filters in analysis",
     "Auto-refresh via daily cron job"
-  ]
+  ],
+  "screenshot": "abstract"
 }

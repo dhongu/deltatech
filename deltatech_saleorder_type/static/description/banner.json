@@ -3,5 +3,6 @@
   "summary": "Manage multiple sale order types (obsolete)",
   "edition": "community",
   "icon": "clipboard",
-  "features": ["Custom sale order types", "Built on the record type base module"]
+  "features": ["Custom sale order types", "Built on the record type base module"],
+  "screenshot": "abstract"
 }

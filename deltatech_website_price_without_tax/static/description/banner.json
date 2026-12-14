@@ -6,5 +6,6 @@
     "Display price excl. tax on product page",
     "Base unit price without tax widget",
     "Works with all tax configurations"
-  ]
+  ],
+  "screenshot": "abstract"
 }

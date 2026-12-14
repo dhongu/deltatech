@@ -3,5 +3,6 @@
   "summary": "Fiscal receipt settings for invoices",
   "icon": "file",
   "module_icon": false,
-  "features": ["Receipt journal set in settings", "ECR code on journals", "Printed-receipt flag on invoices"]
+  "features": ["Receipt journal set in settings", "ECR code on journals", "Printed-receipt flag on invoices"],
+  "screenshot": "abstract"
 }

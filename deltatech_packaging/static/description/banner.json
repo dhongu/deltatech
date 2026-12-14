@@ -6,5 +6,6 @@
     "Splits quantity into full packages",
     "Uses package type of the product packaging",
     "Remainder goes in a last package"
-  ]
+  ],
+  "screenshot": "abstract"
 }

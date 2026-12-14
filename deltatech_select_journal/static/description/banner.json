@@ -6,5 +6,6 @@
     "Journal and payment terms wizard on invoice",
     "Currency rate set in the wizard",
     "Reversal journal on the journal"
-  ]
+  ],
+  "screenshot": "abstract"
 }

@@ -6,5 +6,6 @@
     "One-click refill of a location",
     "Quantities that bring stock to zero",
     "Lines you can edit before validating"
-  ]
+  ],
+  "screenshot": "abstract"
 }

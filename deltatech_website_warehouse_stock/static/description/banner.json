@@ -3,5 +3,6 @@
   "summary": "Stock per warehouse on the product page",
   "icon": "box",
   "lang": "en",
-  "features": ["Stock shown for each warehouse", "Out of stock / Available labels", "Configurable stock threshold"]
+  "features": ["Stock shown for each warehouse", "Out of stock / Available labels", "Configurable stock threshold"],
+  "screenshot": "abstract"
 }
