@@ -1,0 +1,12 @@
+{
+  "title": "Password Policy",
+  "summary": "Strong passwords, expiry and account lockout",
+  "features": [
+    "Upper/lower case, digits, symbols",
+    "Blocks names and common passwords",
+    "Password expiry and history",
+    "Account lockout after failed logins"
+  ],
+  "max_features": 4,
+  "screenshot": "abstract"
+}
