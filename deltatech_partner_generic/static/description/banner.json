@@ -6,5 +6,6 @@
     "Generic partner per company",
     "No validated invoice to the generic partner",
     "Restricted journals and edit protection"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/02_jurnal_restrictie_generic.png", "crop": [0, 0, 685]}
 }
