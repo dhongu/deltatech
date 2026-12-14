@@ -169,6 +169,22 @@ class TestFleetMapSheet(FleetCommon):
         form.save()
         self.assertEqual(draft.date_begin, self.day.replace(hour=10))
 
+    def test_onchange_successive_dates_in_one_form(self):
+        # several edits of the sheet dates before saving must not add up the
+        # moves already applied to the draft routes (#3987)
+        sheet = self._sheet()
+        draft = self._route_log(sheet, 10, 9)
+        form = Form(sheet)
+        for days in (1, 2):
+            day = self.day + timedelta(days=days)
+            form.date_start = day.replace(hour=6)
+            form.date_end = day.replace(hour=18)
+        # a change of the end only does not move the routes again
+        form.date_end = day.replace(hour=20)
+        form.save()
+        self.assertEqual(draft.date_begin, day.replace(hour=9))
+        self.assertEqual(draft.date_end, day.replace(hour=10))
+
     def test_vehicle_change_reaches_lines_and_odometers(self):
         sheet = self._sheet()
         route_log = self._route_log(sheet, 100, 7)
