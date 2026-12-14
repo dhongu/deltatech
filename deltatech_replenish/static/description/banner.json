@@ -7,5 +7,6 @@
     "Safe upgrade path from Odoo 18.0",
     "No duplicate fields, no conflicts",
     "Vendor selection now native in Odoo 19"
-  ]
+  ],
+  "screenshot": "abstract"
 }

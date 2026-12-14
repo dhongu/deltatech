@@ -6,5 +6,6 @@
     "Automated e-mail after the sale order",
     "Optional cron job, off by default",
     "Ready-made follow-up e-mail template"
-  ]
+  ],
+  "screenshot": "abstract"
 }

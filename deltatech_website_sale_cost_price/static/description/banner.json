@@ -6,5 +6,6 @@
     "Blocks cart if price is below cost",
     "Set your own minimum margin %",
     "Tax-aware, multi-currency compare"
-  ]
+  ],
+  "screenshot": "abstract"
 }

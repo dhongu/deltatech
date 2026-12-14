@@ -6,5 +6,6 @@
     "Auto-create invoice on picking done",
     "Auto-post invoice (no manual step)",
     "Cron groups pickings by sale order"
-  ]
+  ],
+  "screenshot": "abstract"
 }

@@ -3,5 +3,6 @@
   "summary": "Faster and more reliable background jobs",
   "icon": "gear",
   "features": ["Parallel workers, no blocking", "Savepoint per job", "Cron and external API runners"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

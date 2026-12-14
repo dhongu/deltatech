@@ -5,5 +5,6 @@
     "Automatic activity on unconfirmed orders",
     "Configurable delay and activity type",
     "Scheduled background check"
-  ]
+  ],
+  "screenshot": "abstract"
 }

@@ -3,5 +3,6 @@
   "summary": "Transition module, now part of Generic Partner",
   "icon": "user",
   "features": ["Merged into Generic Partner", "Install deltatech_partner_generic", "Upgrade-safe, no manual steps"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }
