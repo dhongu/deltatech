@@ -18,6 +18,7 @@
         ],
     },
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "none",
     "development_status": "Beta",
     "maintainers": ["dhongu"],
 }
