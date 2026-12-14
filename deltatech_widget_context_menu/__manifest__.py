@@ -5,10 +5,10 @@
     "name": "List Context Menu",
     "summary": "Right-click a list cell to filter on its value, exclude it, group by its column, copy it "
     "or open the related record",
-    "version": "19.0.1.1.0",
+    "version": "19.0.1.1.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
-    "category": "Hidden/Tools",
+    "category": "Extra Tools",
     "license": "OPL-1",
     "price": 30.00,
     "currency": "EUR",
