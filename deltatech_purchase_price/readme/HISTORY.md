@@ -1,3 +1,13 @@
+## 20.0.1.2.16 (2026-12-14)
+
+- **Fix: the forced price at validation updates only the vendor price that applies to the line**
+  (#4103). With "Force price at validation" on, confirming a purchase order or posting a vendor
+  bill rewrote every price of the vendor on the template: the prices of the other variants and
+  the quantity tiers. Now only one row is updated: the row of the bought variant (or the
+  template row when the variant has none), valid at the document date and for its company, and
+  the highest quantity tier reached by the line quantity. Buying 1 unit of variant A no longer
+  changes the price of variant B or the price from 100 units.
+
 ## 20.0.1.2.15 (2026-12-03)
 
 - **Fix: the receipt no longer overwrites the vendor price with a price in the wrong unit.**

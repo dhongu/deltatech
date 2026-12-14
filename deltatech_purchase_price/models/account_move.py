@@ -18,21 +18,28 @@ class AccountMove(models.Model):
             for move in purchase_invoices:
                 from_currency = move.currency_id
                 company = move.company_id
-                for line in move.invoice_line_ids:
-                    seller_ids = line.product_id.seller_ids or line.product_id.product_tmpl_id.seller_ids
-                    price_unit = line.price_unit
-                    for seller in seller_ids:
-                        if seller.partner_id == move.partner_id.commercial_partner_id:
-                            to_currency = seller.currency_id or self.env.user.company_id.currency_id
-                            seller_price_unit = from_currency._convert(
-                                price_unit,
-                                to_currency,
-                                company,
-                                fields.Date.today(),
-                            )
-                            # the supplier price is expressed in the unit of the supplier pricing row
-                            seller_uom = seller.uom_id or line.product_id.uom_id
-                            if line.product_uom_id and line.product_uom_id != seller_uom:
-                                seller_price_unit = line.product_uom_id._compute_price(seller_price_unit, seller_uom)
-                            seller.write({"price": seller_price_unit})
+                partner = move.partner_id.commercial_partner_id
+                for line in move.invoice_line_ids.filtered("product_id"):
+                    # only the pricing row that applies to this line (variant, quantity tier,
+                    # company, validity dates) is updated, never the sibling rows (issue #4103)
+                    seller = line.product_id.with_company(company)._get_seller_to_force_price(
+                        partner,
+                        line.quantity,
+                        move.invoice_date or move.date,
+                        line.product_uom_id,
+                    )
+                    if not seller:
+                        continue
+                    to_currency = seller.currency_id or company.currency_id
+                    seller_price_unit = from_currency._convert(
+                        line.price_unit,
+                        to_currency,
+                        company,
+                        fields.Date.today(),
+                    )
+                    # the supplier price is expressed in the unit of the supplier pricing row
+                    seller_uom = seller.uom_id or line.product_id.uom_id
+                    if line.product_uom_id and line.product_uom_id != seller_uom:
+                        seller_price_unit = line.product_uom_id._compute_price(seller_price_unit, seller_uom)
+                    seller.write({"price": seller_price_unit})
         return res
