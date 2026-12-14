@@ -260,3 +260,39 @@ class TestStockQuantReport(TransactionCase):
         self.assertFalse(fields_info["list_price"].get("aggregator"))
         self.assertFalse(fields_info["price_reseller"].get("aggregator"))
         self.assertEqual(fields_info["qty"].get("aggregator"), "sum")
+
+    def test_09_list_price_includes_variant_extra(self):
+        """RESELLER-006: the list price is the variant price, including the attribute extra price"""
+        attribute = self.env["product.attribute"].create({"name": "Test Size", "create_variant": "always"})
+        value_s, value_l = self.env["product.attribute.value"].create(
+            [
+                {"name": "S", "attribute_id": attribute.id},
+                {"name": "L", "attribute_id": attribute.id},
+            ]
+        )
+        template = self.env["product.template"].create(
+            {
+                "name": "Test Variant Product",
+                "is_storable": True,
+                "list_price": 100.0,
+                "attribute_line_ids": [
+                    (0, 0, {"attribute_id": attribute.id, "value_ids": [(6, 0, [value_s.id, value_l.id])]}),
+                ],
+            }
+        )
+        template.attribute_line_ids.product_template_value_ids.filtered(
+            lambda v: v.product_attribute_value_id == value_l
+        ).price_extra = 50.0
+        variant_l = template.product_variant_ids.filtered(
+            lambda p: p.product_template_attribute_value_ids.product_attribute_value_id == value_l
+        )
+        self.env["stock.quant"].with_context(inventory_mode=True).create(
+            {"product_id": variant_l.id, "location_id": self.stock_location.id, "inventory_quantity": 3.0}
+        ).action_apply_inventory()
+
+        report = self._create_report()
+        report.compute_data_for_report()
+        line = report.lines_ids.filtered(lambda l: l.product_id == variant_l)
+        self.assertEqual(line.list_price, 150.0)
+        self.assertEqual(line.price_reseller, 135.0)
+        self.assertLessEqual(line.price_reseller, line.list_price)

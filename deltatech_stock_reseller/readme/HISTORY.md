@@ -1,3 +1,7 @@
+## 19.0.1.0.9 (2026-12-14)
+
+- Fix: the *List Price* column shows the variant sales price, including the attribute extra price, the same base the reseller price is computed from (RESELLER-006).
+
 ## 19.0.1.0.8 (2026-12-14)
 
 - Fix: the reseller price is the price for one unit; it no longer applies the pricelist volume rules (*Min. Quantity*) for the whole free stock (RESELLER-004).
