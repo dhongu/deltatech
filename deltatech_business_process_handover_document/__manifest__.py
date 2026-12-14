@@ -5,10 +5,11 @@
 {
     "name": "Business Process Handover Document",
     "summary": "Print a PDF handover document for a business project and its developments",
-    "version": "20.0.0.0.8",
+    "version": "20.0.0.0.9",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
+    "consultant_sheet": "simple",
     "category": "Generic Modules/Other",
     "depends": ["deltatech_business_process"],
     "data": [
