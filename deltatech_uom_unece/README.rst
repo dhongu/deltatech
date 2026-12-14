@@ -166,6 +166,13 @@ invoices (CIUS-RO included) all read it through
 Changelog
 =========
 
+20.0.1.0.2 (2026-12-14)
+-----------------------
+
+- Fixed the Romanian names of the UNECE "Bag" package codes (X43, X44,
+  XBG, X5L, X5M, XTT, XX\*, ...): they were translated as "Cutie" or
+  "Geanta"; now "Sac, ...", with diacritics.
+
 20.0.1.0.1 (2026-11-04)
 -----------------------
 

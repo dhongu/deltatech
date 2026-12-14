@@ -105,7 +105,7 @@ Unități și ambalaje*, respectiv *Inventar → Configurare → Unități și a
    (*Rec 20*) sau un ambalaj (*Rec 21*, coduri cu prefixul `X`). Filtrele **Unități (Rec 20)** și
    **Ambalaje (Rec 21)** din căutare restrâng lista; puteți căuta și după cod sau nume (ex. `cutie`).
 2. **Verificați** că ați ales tipul corect: o unitate care ambalează o cantitate (cutie, sac, palet)
-   ia un cod de ambalaj (`XBX` Cutie, `XBG` Geanta, adică sac, `XPX` Palet; căutați după cod sau după denumirea ANAF, care nu e mereu cea uzuală), iar o unitate de măsură propriu-zisă
+   ia un cod de ambalaj (`XBX` Cutie, `XBG` Sac, `XPX` Palet; căutați după cod sau după denumire), iar o unitate de măsură propriu-zisă
    (kg, m, m²) ia un cod Rec 20 (`KGM`, `MTR`, `MTK`). Pentru e-Transport, alegeți un cod de cel mult
    3 caractere.
 
