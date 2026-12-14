@@ -8,5 +8,5 @@
     "Splits lines when a shelf is full",
     "Prefer the shelf already holding stock"
   ],
-  "screenshot": false
+  "screenshot": "abstract"
 }

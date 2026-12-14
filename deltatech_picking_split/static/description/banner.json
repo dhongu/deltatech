@@ -4,5 +4,5 @@
   "icon": "truck",
   "features": ["Manual backorder generation", "Choose the quantity to keep", "Validated on the server side"],
   "lang": "en",
-  "screenshot": false
+  "screenshot": "abstract"
 }
