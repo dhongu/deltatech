@@ -8,5 +8,6 @@
     "Carried through manufacturing"
   ],
   "max_features": 4,
-  "eu": true
+  "eu": true,
+  "screenshot": {"file": "static/description/en/12_factura_dds.png", "crop": [0, 0, 1000]}
 }

@@ -2,5 +2,6 @@
   "title": "Business Process Mining",
   "summary": "See how your processes really run, against the reference flow",
   "icon": "trend",
-  "features": ["Process map and variants", "Bottlenecks with top driver", "Conformance and SLA breaches"]
+  "features": ["Process map and variants", "Bottlenecks with top driver", "Conformance and SLA breaches"],
+  "screenshot": {"file": "static/description/en/02_flux_referinta.png", "crop": [0, 0, 1000]}
 }
