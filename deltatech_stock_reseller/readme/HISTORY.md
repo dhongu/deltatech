@@ -1,3 +1,9 @@
+## 19.0.1.0.8 (2026-12-14)
+
+- Fix: the reseller price is the price for one unit; it no longer applies the pricelist volume rules (*Min. Quantity*) for the whole free stock (RESELLER-004).
+- Fix: the *Description* column shows the internal product description as plain text, without HTML tags (RESELLER-003).
+- Fix: on grouped rows the *List Price* and *Reseller price* columns are no longer summed (RESELLER-005).
+
 ## 19.0.1.0.7 (2026-10-22)
 
 - Listed on Odoo Apps as *Stock Report for Resellers* (was *Stock Report Reseller*). The technical name `deltatech_stock_reseller` does not change.
