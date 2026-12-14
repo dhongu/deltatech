@@ -2,16 +2,21 @@ The sale price is computed as **last purchase price × (1 + trade markup / 100)*
 
 1. Go to **Settings → Purchase**, section **Products**, and choose the options:
 
-   - **Update product price**: at receipt, the vendor price on the product's *Purchase* tab is
-     replaced with the purchase order price (vendor lines without a minimum quantity above 1 and
-     without a validity period);
+   - **Update product price**: at receipt, the vendor price and discount on the product's *Purchase*
+     tab are replaced with the price and discount of the purchase order line (vendor lines without a
+     minimum quantity above 1 and without a validity period). The vendor keeps the price before
+     discount: a line at 110.00 with 10% discount is received at 99.00 net and leaves the vendor at
+     110.00 with 10%;
    - **Update list price**: the sales price is recomputed from the last purchase price and the
      trade markup: at receipt, when the markup is set on several products, and when you change the
      markup or the last purchase price on the product;
    - **Add supplier to product**: the vendor and its price are added to the product when a purchase
      order is confirmed;
    - **Force supplier price at PO and bill confirmation**: the vendor price is also updated when the
-     purchase order is confirmed and when the vendor bill is posted.
+     purchase order is confirmed and when the vendor bill is posted. The price and the discount of
+     the line are written together, so an order confirmed at 100.00 with 20% discount leaves the
+     vendor at 100.00 with 20%, and the next quotation is again 80.00 net. All the lines of that
+     vendor are updated, including those with a minimum quantity or a validity period.
 
    ![Purchase settings, Products section: Update product price and Update list price are checked and marked 1 and 2](static/description/en/01_setari_achizitii.png)
 
@@ -28,8 +33,8 @@ The sale price is computed as **last purchase price × (1 + trade markup / 100)*
    ![Products list with two products selected and the Set Trade Markup dialog: Selected Line checked, Trade Markup 30.00 and the Set button](static/description/en/03_wizard_adaos.png)
 
 4. Confirm a purchase order and validate its receipt. For each product received on the order, the
-   **Last Purchase Price** becomes the order unit price, converted to the company currency and to the
-   product unit of measure. Receipts without a purchase order do not change prices.
+   **Last Purchase Price** becomes the order unit price after discount, converted to the company
+   currency and to the product unit of measure. Receipts without a purchase order do not change prices.
 
    ![Validated receipt from the vendor, 20.00 units received](static/description/en/04_receptie_validata.png)
 
