@@ -12,8 +12,8 @@
       - _purchase.add_supplier_to_product_ - if set to True, the supplier and the price will be automatically added to
         the supplier info of the product, if set to False, the supplier is not added to the product (existing vendor
         lines may still be updated by the other options)
-      - _purchase.force_price_at_validation_ - if set to True, the price and discount of the vendor lines are also
-        updated when the purchase order is confirmed and when the vendor bill is posted
+      - _purchase.force_price_at_validation_ - if set to True, the price and discount of the vendor line that applies
+        to the document line are also updated when the purchase order is confirmed and when the vendor bill is posted
       - _purchase.update_list_price_ - if set to True, the list price will be updated according to trade markup value.
         If set to False, the list price will not be updated.
       - _sale.list_price_round_ - decimal number to which the list price is rounded

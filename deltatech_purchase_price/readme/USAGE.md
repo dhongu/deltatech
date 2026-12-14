@@ -13,10 +13,13 @@ The sale price is computed as **last purchase price × (1 + trade markup / 100)*
    - **Add supplier to product**: the vendor and its price are added to the product when a purchase
      order is confirmed;
    - **Force supplier price at PO and bill confirmation**: the vendor price is also updated when the
-     purchase order is confirmed and when the vendor bill is posted. The price and the discount of
-     the line are written together, so an order confirmed at 100.00 with 20% discount leaves the
-     vendor at 100.00 with 20%, and the next quotation is again 80.00 net. All the lines of that
-     vendor are updated, including those with a minimum quantity or a validity period.
+     purchase order is confirmed and when the vendor bill is posted. For each line, only one vendor
+     row is updated: the row of the purchased variant (or the template row when the variant has
+     none), valid at the document date and for its company, with the highest minimum quantity
+     reached by the line quantity. Other variants, other quantity tiers, expired rows and rows of
+     another company are left unchanged. The price and the discount of the line are written
+     together, so an order confirmed at 100.00 with 20% discount leaves the vendor at 100.00 with
+     20%, and the next quotation is again 80.00 net.
 
    ![Purchase settings, Products section: Update product price and Update list price are checked and marked 1 and 2](static/description/en/01_setari_achizitii.png)
 

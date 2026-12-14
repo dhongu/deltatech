@@ -101,11 +101,16 @@ Deschideți **Setări → Achiziții**, secțiunea **Produse**:
   fila **Achiziții** a produsului (comportamentul standard Odoo; debifat, nu se mai adaugă);
 - **Forțează prețul furnizorului la confirmarea comenzii și a facturii** — prețul furnizorului se
   actualizează deja la confirmarea comenzii și la validarea facturii furnizorului, nu doar la
-  recepție. Pe linia furnizorului se scriu împreună **prețul** liniei (înainte de reducere) și
-  **reducerea** ei: o comandă confirmată la 100,00 lei cu 20% reducere lasă furnizorul la 100,00 lei
-  cu 20%, deci următoarea cerere de ofertă pornește tot de la 80,00 lei net. Cu această opțiune se
-  actualizează toate liniile acelui furnizor din fila **Achiziții**, inclusiv cele cu cantitate
-  minimă sau perioadă de valabilitate. O linie fără reducere șterge reducerea veche a furnizorului.
+  recepție. Pentru fiecare linie a documentului se actualizează **o singură linie de furnizor**:
+  cea a variantei cumpărate (sau linia șablonului, dacă varianta n-are una proprie), valabilă la
+  data documentului și pentru compania lui, cu cea mai mare cantitate minimă atinsă de cantitatea
+  liniei. Dacă cantitatea nu atinge nicio treaptă, se actualizează treapta cea mai mică. Liniile
+  celorlalte variante, celelalte trepte de cantitate, liniile expirate și cele ale altei companii
+  nu se modifică.
+  Pe linia furnizorului se scriu împreună **prețul** liniei (înainte de reducere) și **reducerea**
+  ei: o comandă confirmată la 100,00 lei cu 20% reducere lasă furnizorul la 100,00 lei cu 20%, deci
+  următoarea cerere de ofertă pornește tot de la 80,00 lei net. O linie fără reducere șterge
+  reducerea veche a furnizorului.
 
 Salvați. Opțiunile intră în vigoare doar după **Salvează**, chiar dacă la prima deschidere unele
 apar deja bifate.
@@ -238,13 +243,20 @@ de listă** e debifat; înregistrarea diferențelor de preț la evidența la pre
       produs (10,00 → 12,50) lasă prețul de vânzare la 13,00 lei și schimbă adaosul la 4,00.
 - [ ] Un produs fără adaos (0) nu își schimbă prețul de vânzare la recepție.
 - [ ] La o comandă în altă monedă, ultimul preț de achiziție apare convertit în lei.
+- [ ] Cu **Forțează prețul furnizorului…** bifat, furnizorul având varianta A la 10,00, varianta B
+      la 30,00 și varianta A de la 100 buc. la 8,00: confirmarea unei comenzi de 1 buc. din A la
+      12,00 schimbă doar prețul lui A în 12,00; B rămâne la 30,00, iar treapta de 100 buc. la 8,00.
+- [ ] Cu aceeași opțiune, o comandă de 150 buc. din A la 7,00 schimbă doar treapta de 100 buc.
+      (7,00); prețul de 10,00 al lui A rămâne neschimbat. La validarea facturii furnizorului
+      rezultatul e același.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Prețul de vânzare nu se schimbă la recepție | **Actualizează prețul de listă** e debifat, adaosul produsului e 0 sau recepția nu vine dintr-o comandă de achiziție | bifați opțiunea, completați adaosul, recepționați pe comandă |
-| Prețul furnizorului nu se actualizează | **Actualizează prețul produsului** e debifat, linia furnizorului are cantitate minimă peste 1 ori perioadă de valabilitate sau linia comenzii are reducere 100% | bifați opțiunea; la recepție, liniile cu cantitate minimă sau perioadă se actualizează de mână (cu **Forțează prețul furnizorului…**, se actualizează și ele, la confirmarea comenzii și a facturii) |
+| Prețul furnizorului nu se actualizează | **Actualizează prețul produsului** e debifat, linia furnizorului are cantitate minimă peste 1 ori perioadă de valabilitate sau linia comenzii are reducere 100% | bifați opțiunea; la recepție, liniile cu cantitate minimă sau perioadă se actualizează de mână |
+| Cu **Forțează prețul furnizorului…** bifat, prețul unei linii de furnizor nu s-a schimbat la confirmarea comenzii sau a facturii | linia e a altei variante, are o treaptă de cantitate pe care comanda n-a atins-o (există o treaptă mai potrivită), a expirat sau nu a început la data documentului ori e a altei companii | este comportamentul așteptat: se actualizează doar linia care se aplică documentului; celelalte linii se modifică de mână |
 | Prețul de vânzare s-a schimbat fără recepție | cu **Actualizează prețul de listă** bifat, ultimul preț de achiziție sau adaosul a fost modificat de mână pe produs | este comportamentul așteptat; debifați opțiunea dacă prețul de vânzare se stabilește de mână |
 | Prețul furnizorului (110,00) e mai mare decât **Ultimul preț de achiziție** (99,00) după recepție | linia comenzii avea reducere: ultimul preț de achiziție e prețul net, iar furnizorul păstrează prețul înainte de reducere și reducerea, separat (110,00 cu 10% = 99,00 net) | este comportamentul așteptat; comparați prețul net al furnizorului, nu prețul lui înainte de reducere |
 | Adaosul arată o valoare absurdă (de exemplu −99%) | a fost calculat cu un ultim preț de achiziție greșit | corectați **Ultimul preț de achiziție**: adaosul se recalculează |
