@@ -7,6 +7,7 @@ import logging
 
 from odoo import api, fields, models
 from odoo.tools import float_compare
+from odoo.tools.mail import html_to_inner_content
 
 # Get the logger
 _logger = logging.getLogger(__name__)
@@ -44,7 +45,8 @@ class StockQuantReport(models.TransientModel):
         reseller_currency = self.pricelist_id.currency_id or self.env.company.currency_id
 
         for product in products:
-            price_reseller = self.pricelist_id._get_product_price(product, product.free_qty)
+            # the reseller price is the unit price, not the volume price for the whole free stock
+            price_reseller = self.pricelist_id._get_product_price(product, 1.0)
             qty_text = False
             if self.show_thresholds and product.free_qty > 0.0:
                 if (
@@ -62,7 +64,7 @@ class StockQuantReport(models.TransientModel):
             lines_values += [
                 {
                     "report_id": self.id,
-                    "description": product.description,
+                    "description": html_to_inner_content(product.description) or False,
                     "product_id": product.id,
                     "qty": product.free_qty,
                     "qty_text": qty_text,
@@ -143,8 +145,9 @@ class StockQuantReportValue(models.TransientModel):
 
     categ_id = fields.Many2one("product.category", string="Internal Category", readonly=True)
 
-    list_price = fields.Monetary("List Price", currency_field="list_currency_id")
-    price_reseller = fields.Monetary("Reseller price", currency_field="reseller_currency_id")
+    # unit prices: a sum on the group rows has no meaning
+    list_price = fields.Monetary("List Price", currency_field="list_currency_id", aggregator=False)
+    price_reseller = fields.Monetary("Reseller price", currency_field="reseller_currency_id", aggregator=False)
 
     list_currency_id = fields.Many2one("res.currency")
     reseller_currency_id = fields.Many2one("res.currency")

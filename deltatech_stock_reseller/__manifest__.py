@@ -5,7 +5,7 @@
 {
     "name": "Stock Report for Resellers",
     "summary": "Stock report for resellers, with pricelist prices and stock level labels",
-    "version": "19.0.1.0.7",
+    "version": "19.0.1.0.8",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules",

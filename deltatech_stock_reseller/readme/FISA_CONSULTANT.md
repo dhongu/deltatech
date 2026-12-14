@@ -27,9 +27,8 @@ Modulul nu are temei legal specific: este un raport comercial. Context pentru co
 - Raportul arată **cantitatea disponibilă** (stocul fizic din locație minus cantitățile deja rezervate
   pentru livrări), nu stocul scriptic total; produsele fără cantitate disponibilă nu apar.
 - Prețul de revânzător se calculează din lista de prețuri a partenerului, **fără TVA** dacă prețurile
-  de listă sunt fără TVA (așa cum sunt de regulă în Odoo). Atenție: prețul se calculează pentru
-  **întreaga cantitate disponibilă**, nu pentru o bucată; dacă lista de prețuri are reguli cu
-  **Cantitate minimă** (reduceri de volum), prețul afișat poate include reducerea de volum.
+  de listă sunt fără TVA (așa cum sunt de regulă în Odoo). Prețul este cel pentru **o bucată**:
+  regulile listei de prețuri cu **Cantitate minimă** (reduceri de volum) nu se aplică în raport.
 - Raportul nu modifică stocul, prețurile sau contabilitatea; datele lui sunt temporare.
 
 ## 3. Utilizatori și roluri
@@ -115,9 +114,8 @@ disponibilă în locație.
    - **Preț revânzător** este prețul de listă cu reducerea din lista de prețuri (de exemplu, 79,00 lei
      → 67,15 lei la -15%);
    - lipsesc produsele fără stoc disponibil și cele cu tot stocul rezervat pentru livrări;
-   - coloana **Descriere** preia descrierea internă a produsului; dacă aceasta are formatare, apare cu
-     etichetele HTML (de exemplu `<p>...</p>`), deci nu o includeți în exportul pentru partener (vezi
-     secțiunea 11).
+   - coloana **Descriere** preia descrierea internă a produsului, ca text simplu (fără formatare);
+     verificați că nu conține informații interne înainte de a o include în exportul pentru partener.
 3. **Exportați**: bifați rândurile (caseta din antetul listei le selectează pe toate), apoi
    **Acțiuni → Export** și alegeți coloanele de trimis partenerului. Dacă trimiteți doar textul de
    nivel de stoc, **nu includeți coloana Cantitate** în export.
@@ -129,8 +127,7 @@ disponibilă în locație.
 În bara de căutare, din meniul de filtre, secțiunea **Grupează după**, alegeți **Categorie produs** (sau **Produs**).
 Produsele se adună sub câte un rând de categorie, cu numărul de produse și totalul cantității; un clic
 pe rândul categoriei îi desfășoară produsele. Pe rândul categoriei, coloanele **Preț revânzător** și
-**Preț listă** arată suma prețurilor unitare ale produselor, o cifră fără semnificație comercială: nu o
-folosiți. Butonul de vizualizare **Pivot** din dreapta-sus permite analiza cantităților pe categorii și
+**Preț listă** rămân goale (sunt prețuri unitare, nu se adună). Butonul de vizualizare **Pivot** din dreapta-sus permite analiza cantităților pe categorii și
 produse.
 
 ![Același raport grupat după Categorie produs (1): grupul Accesorii, cu 3 produse, este desfășurat și arată totalul cantității 142,00 și cele trei produse ale lui; grupul Laptopuri, cu 2 produse, este restrâns, cu totalul 17,00](../static/description/04_raport_grupat_categorie.png)
@@ -160,14 +157,17 @@ praguri, refolosirea unui raport identic deja generat (când reîmprospătarea e
 - [ ] Meniul *Vânzări → Raportare → Locație stoc* deschide fereastra raportului.
 - [ ] La alegerea partenerului, **Listă de prețuri revânzător** se completează cu lista din fișa lui.
 - [ ] Raportul conține doar produsele cu cantitate disponibilă în locația aleasă și în sublocațiile ei.
-- [ ] **Preț revânzător** = prețul din lista de prețuri (ex. -15% față de **Preț listă**).
+- [ ] **Preț revânzător** = prețul din lista de prețuri (ex. -15% față de **Preț listă**), pentru o
+      bucată, chiar dacă stocul depășește cantitatea minimă a unei reguli de volum.
+- [ ] Coloana **Descriere** nu conține etichete HTML.
 - [ ] Fără listă de prețuri, **Preț revânzător** = **Preț listă**, în moneda companiei.
 - [ ] Cu **Afișează text în loc de stoc**: cantitatea egală cu pragul 1 primește **Text prag 1**,
       cantitatea egală cu pragul 2 primește **Text prag 2**, cantitățile mai mari **Text peste
       pragul 2**.
 - [ ] Debifând **Reîmprospătează raportul**, un raport cu aceleași opțiuni se redeschide fără
       recalculare; cu alt partener, altă listă de prețuri sau alte praguri se generează unul nou.
-- [ ] Gruparea după **Categorie produs** și exportul funcționează din lista raportului.
+- [ ] Gruparea după **Categorie produs** și exportul funcționează din lista raportului; pe rândul de
+      grup, coloanele de preț sunt goale.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -205,13 +205,11 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Subliniați că raportul arată **cantitatea disponibilă** (fără rezervări), nu stocul total.
 - Recomandați textele de nivel de stoc pentru rapoartele trimise partenerilor și excluderea coloanei
   **Cantitate** din export în acest caz.
-- Prețul de revânzător se calculează pentru întreaga cantitate disponibilă: la listele de prețuri cu
-  reduceri pe cantitate minimă, verificați prețurile înainte de a trimite raportul.
+- Prețul de revânzător este prețul pentru o bucată: reducerile de volum (cantitate minimă) din lista
+  de prețuri nu apar în raport; menționați-le separat partenerului, dacă e cazul.
 - Pragurile sunt inclusive: o cantitate egală cu pragul primește textul acelui prag.
-- Coloana **Descriere** afișează descrierea internă a produsului cu etichetele HTML (de exemplu
-  `<p>Garanție <b>24 luni</b></p>`): excludeți-o din export sau ascundeți-o din lista de coloane
-  opționale până la corectarea modulului.
-- Sumele de preț pe rândurile de grup nu au sens comercial (sunt sume de prețuri unitare).
+- Coloana **Descriere** afișează descrierea internă a produsului ca text simplu (de exemplu
+  „Garanție 24 luni"); fiind descrierea internă, verificați-o înainte de a o trimite partenerului.
 - Explicați bifa **Reîmprospătează raportul**: lăsați-o bifată, cu excepția redeschiderii rapide a unui
   raport tocmai generat.
 
