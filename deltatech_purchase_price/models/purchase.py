@@ -116,7 +116,9 @@ class PurchaseOrder(models.Model):
                             seller_uom = seller.uom_id or line.product_id.uom_id
                             if line.uom_id and line.uom_id != seller_uom:
                                 seller_price_unit = line.uom_id._compute_price(seller_price_unit, seller_uom)
-                            seller.write({"price": seller_price_unit})
+                            # the forced price is the gross price of the line: the discount of the
+                            # line is kept with it, otherwise the negotiated net price is lost (#4104)
+                            seller.write({"price": seller_price_unit, "discount": line.discount})
         return res
 
 
