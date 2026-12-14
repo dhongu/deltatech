@@ -24,16 +24,24 @@ class StockMove(models.Model):
         """
         start_time = time.time()
 
-        # Excluderea se calculează per livrare, nu global pe recordset: dacă
-        # `_action_assign` primește mișcări din mai multe tipuri de operație, doar
-        # locațiile tipurilor care au flagul activ trebuie excluse.
-        exclude_location_ids = self.picking_id.filtered(
-            lambda p: p.picking_type_id.code == "outgoing" and p.picking_type_id.avoid_root_location_on_reservation
-        ).location_id.ids
-        if exclude_location_ids:
-            self = self.with_context(exclude_location_ids=exclude_location_ids)
+        # Excluderea se aplică per livrare, nu global pe recordset: `_action_assign` poate
+        # primi într-un singur apel mișcări din mai multe tipuri de operație (rezervare în
+        # masă, planificator). Contextul se pune doar pe mișcările livrărilor cu flag activ,
+        # grupate pe locația sursă a livrării, ca fiecare grup să-și excludă doar propria
+        # rădăcină. Mișcările fără flag se rezervă fără excludere (issue #3984).
+        def _avoids_root(move):
+            picking_type = move.picking_id.picking_type_id
+            return picking_type.code == "outgoing" and picking_type.avoid_root_location_on_reservation
 
-        res = super()._action_assign(force_qty=force_qty)
+        flagged = self.filtered(_avoids_root)
+        normal = self - flagged
+        res = None
+        if normal or not flagged:
+            res = super(StockMove, normal)._action_assign(force_qty=force_qty)
+        for source_location, moves in flagged.grouped(lambda m: m.picking_id.location_id).items():
+            res = super(StockMove, moves.with_context(exclude_location_ids=source_location.ids))._action_assign(
+                force_qty=force_qty
+            )
         # Apelăm splitarea pe toate liniile de mișcare implicate
         # Facem o buclă până când nu mai sunt necesare splitări
 
