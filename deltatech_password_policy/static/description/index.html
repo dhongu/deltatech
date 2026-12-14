@@ -52,12 +52,16 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Odoo checks only the minimum length of a password. This module adds the password rules that an
 internal security policy or an audit usually asks for, and enforces them for every user
 (internal, portal and website signup):</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Complexity</span><div>a minimum number of upper case letters, lower case letters, digits and special
   characters. Letters with diacritics count as letters.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Personal data</span><div>the password may not contain the login, the user's name, the e-mail name or
-  the company name.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-lock" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Common passwords</span><div>an editable list (prefilled with the most used Romanian and English
+  the company name (words of at least 4 characters).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-lock" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Common passwords</span><div>an editable list (prefilled with the most used Romanian and English
   passwords) is refused, also when digits or symbols are added at the end (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Parola123!</code>).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Expiry</span><div>after a number of days the user is sent, at login, to the page where a new
   password is set.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div><span class="fw-bold">History</span><div>the last passwords cannot be reused.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Account lockout</span><div>after a number of wrong passwords in a row the account is locked for a
   while or until an administrator unlocks it.</div></div></div></li></ul>
@@ -66,7 +70,7 @@ refused password gets a message that names every rule it breaks.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-configure" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-cogs" style="margin-right:6px;" aria-hidden="true"></span>Configuration</span></div>
-<p>Go to <em>Settings &#8594; General Settings &#8594; Permissions</em>. Under <em>Minimum Password Length</em> the module
+<p>Go to <em>Settings &#8594; General Settings &#8594; Permissions</em>. Right after <em>Minimum Password Length</em> the module
 adds:</p>
 <ul>
 <li><em>Password Complexity</em>: minimum upper case letters, lower case letters, digits and special
@@ -85,18 +89,131 @@ installation date for existing users.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
-<p><strong>Changing a password.</strong> In the <em>Change password</em> dialog, the strength meter stays <em>Weak</em> while a
-required character type is missing; its tooltip lists the rules. A password that breaks a rule
-is refused with a message that names every rule it breaks. The same check runs on the portal
-security page, on the website signup and on the reset password page.</p>
-<p><strong>Expired password.</strong> A user whose password expired logs in as usual and is sent to the
-<em>Reset password</em> page with the message <em>Your password has expired</em>. After the new password is
-saved, the user logs in again. Expiry is enforced on the web login only; API keys keep working.</p>
+<p><strong>Setting the rules.</strong> Go to <em>Settings &#8594; General Settings &#8594; Permissions</em>. Right after <em>Minimum
+Password Length</em>, the <em>Password Complexity</em> block sets the minimum upper case letters, lower case letters,
+digits and special characters (0 = no rule).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Settings, Permissions section: the Password Complexity block with Minimum Upper Case Letters 1, Minimum Lower Case Letters 0, Minimum Digits 2 and Minimum Special Characters 1" src="en/01_setari_complexitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Settings, Permissions section: the Password Complexity block with Minimum Upper Case Letters 1, Minimum Lower Case Letters 0, Minimum Digits 2 and Minimum Special Characters 1</span>
+  </div>
+</div>
+<p><em>Forbid Personal Data</em> refuses passwords containing the login, a word of the user's name, the
+e-mail name or a word of the company name. <em>Block Common Passwords</em> refuses the listed passwords,
+also with digits or symbols added at the end; when it is turned on with an empty list, the list is
+filled with the most used Romanian and English passwords.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Settings: Forbid Personal Data and Block Common Passwords are checked, with the list of common passwords below" src="en/02_setari_parole_uzuale.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Settings: Forbid Personal Data and Block Common Passwords are checked, with the list of common passwords below</span>
+  </div>
+</div>
+<p><em>Password Expiry and History</em> sets the days after which a password expires and how many previous
+passwords cannot be reused. <em>Account Lockout</em> sets the wrong passwords in a row before the account
+is locked and the lock duration in minutes (0 = until an administrator unlocks it).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Settings: password expires after 90 days, last 3 passwords remembered, account locked after 5 failed attempts for 15 minutes" src="en/03_setari_expirare_blocare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Settings: password expires after 90 days, last 3 passwords remembered, account locked after 5 failed attempts for 15 minutes</span>
+  </div>
+</div>
+<p><strong>Changing a password.</strong> Odoo first asks for the current password. In the <em>Change password</em> dialog, the strength meter stays <em>Weak</em> while a
+required character type is missing; its tooltip lists the rules.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Change Password dialog: a long lower case password, the meter shows Weak" src="en/04_schimbare_parola_slaba.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Change Password dialog: a long lower case password, the meter shows Weak</span>
+  </div>
+</div>
+<p>With upper case letters, digits and a symbol the meter turns <em>Strong</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Change Password dialog: the new password has an upper case letter, digits and a symbol, the meter shows Strong" src="en/05_schimbare_parola_puternica.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Change Password dialog: the new password has an upper case letter, digits and a symbol, the meter shows Strong</span>
+  </div>
+</div>
+<p>A password that breaks a rule is refused with a message that names every rule it breaks. The same
+check runs on the portal security page, on the website signup and on the reset password page.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Error dialog: missing upper case letters, digits and special characters, and the password contains the login" src="en/06_parola_refuzata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Error dialog: missing upper case letters, digits and special characters, and the password contains the login</span>
+  </div>
+</div>
+<p><strong>Expired password.</strong> A user whose password expired logs in as usual and is sent to the <em>Reset
+password</em> page with the message <em>Your password has expired</em>. After the new password is saved, the
+user logs in again. Expiry is enforced on the web login only; API keys keep working.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Reset password page with the warning Your password has expired, Please choose a new password" src="en/07_parola_expirata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Reset password page with the warning Your password has expired, Please choose a new password</span>
+  </div>
+</div>
 <p><strong>Locked account.</strong> After the configured number of wrong passwords, the login is refused with
-<em>Your account is locked&#8230;</em>, even with the right password. On the user form, tab <em>Security</em>,
-the administrator sees the date of the last password change, the failed attempts and the lock
-date, and can press <em>Unlock</em>. A successful login and a new password (for example through
-<em>Reset password</em>) also reset the counter.</p>
+<em>Your account is locked&#8230;</em>, even with the right password.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Login page with the message Your account is locked after too many failed login attempts" src="en/08_cont_blocat_login.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Login page with the message Your account is locked after too many failed login attempts</span>
+  </div>
+</div>
+<p>On the user form, tab <em>Security</em>, the administrator sees the date of the last password change, the
+failed attempts and the lock date, and can press <em>Unlock</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="User form, Security tab: Password Policy shows the last password change, 5 failed login attempts, the lock date and the Unlock button" src="en/09_utilizator_cont_blocat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">User form, Security tab: Password Policy shows the last password change, 5 failed login attempts, the lock date and the Unlock button</span>
+  </div>
+</div>
+<p>After <em>Unlock</em> the counter is reset. A successful login and a new password (for example through
+<em>Reset password</em>) also reset it. An account without failed attempts shows only the date of the
+last password change.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="User form, Security tab: Password Policy shows only the date of the last password change" src="en/10_utilizator_deblocat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">User form, Security tab: Password Policy shows only the date of the last password change</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>

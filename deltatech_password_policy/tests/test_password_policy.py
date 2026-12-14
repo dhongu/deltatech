@@ -81,8 +81,8 @@ class TestPasswordComplexity(PasswordPolicyCommon):
         with self.assertRaises(UserError) as error:
             self.set_password("secretword")
         message = str(error.exception)
-        self.assertIn("upper case letters", message)
-        self.assertIn("digits", message)
+        self.assertIn("Upper case letters", message)
+        self.assertIn("Digits", message)
         self.set_password("Secretword42")
 
     def test_ca3_special_and_diacritics(self):
