@@ -1,0 +1,417 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_password_policy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 08:12+0000\n"
+"PO-Revision-Date: 2026-12-14 08:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "0 = no rule."
+msgstr "0 = fără regulă."
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid ""
+"<i class=\"fa fa-lock text-danger me-1\" title=\"Locked\"/>\n"
+"                            <span class=\"fw-bold text-danger me-1\">Account locked on</span>"
+msgstr ""
+"<i class=\"fa fa-lock text-danger me-1\" title=\"Blocat\"/>\n"
+"                            <span class=\"fw-bold text-danger me-1\">Cont blocat la</span>"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid "<span class=\"me-1\">Failed login attempts:</span>"
+msgstr "<span class=\"me-1\">Încercări de autentificare eșuate:</span>"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid "<span class=\"me-1\">Password changed on</span>"
+msgstr "<span class=\"me-1\">Parolă schimbată la</span>"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid "<span class=\"text-muted\">Last change and failed logins.</span>"
+msgstr ""
+"<span class=\"text-muted\">Ultima schimbare și autentificările "
+"eșuate.</span>"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid ""
+"<span invisible=\"not password_expired\" class=\"badge text-bg-warning "
+"ms-2\">Expired</span>"
+msgstr ""
+"<span invisible=\"not password_expired\" class=\"badge text-bg-warning "
+"ms-2\">Expirată</span>"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__password_locked
+msgid "Account Locked"
+msgstr "Cont blocat"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "Account Lockout"
+msgstr "Blocarea contului"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_expire_days
+msgid ""
+"After this number of days from the last change, the user must set a new "
+"password at login. Set to 0 to disable."
+msgstr ""
+"După acest număr de zile de la ultima schimbare, utilizatorul trebuie să-și "
+"seteze o parolă nouă la autentificare. 0 dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_block_common
+msgid "Block Common Passwords"
+msgstr "Blochează parolele uzuale"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_blocked_list
+msgid "Common Passwords"
+msgstr "Parole uzuale"
+
+#. module: deltatech_password_policy
+#: model:ir.model,name:deltatech_password_policy.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__password_failed_count
+msgid "Failed Login Attempts"
+msgstr "Încercări de autentificare eșuate"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_forbid_personal
+msgid "Forbid Personal Data"
+msgstr "Interzice datele personale"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_lock_attempts
+msgid "Lock Account After Failed Attempts"
+msgstr "Blochează contul după încercări eșuate"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_lock_minutes
+msgid "Lock Duration (Minutes)"
+msgstr "Durata blocării (minute)"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "Lock the account after wrong passwords in a row (0 = no lock)."
+msgstr "Blochează contul după parole greșite consecutive (0 = fără blocare)."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__password_lock_date
+msgid "Locked On"
+msgstr "Blocat la"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_min_digit
+msgid "Minimum Digits"
+msgstr "Minimum cifre"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_min_lower
+msgid "Minimum Lower Case Letters"
+msgstr "Minimum litere mici"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_min_special
+msgid "Minimum Special Characters"
+msgstr "Minimum caractere speciale"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_min_upper
+msgid "Minimum Upper Case Letters"
+msgstr "Minimum litere mari"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "Minimum number of characters of each type (0 = no rule)."
+msgstr "Numărul minim de caractere de fiecare tip (0 = fără regulă)."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_min_special
+msgid ""
+"Minimum number of characters that are neither letters nor digits (space "
+"included), set to 0 to disable."
+msgstr ""
+"Numărul minim de caractere care nu sunt nici litere, nici cifre (inclusiv "
+"spațiul); 0 dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_min_digit
+msgid "Minimum number of digits, set to 0 to disable."
+msgstr "Numărul minim de cifre; 0 dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_min_lower
+msgid "Minimum number of lower case letters, set to 0 to disable."
+msgstr "Numărul minim de litere mici; 0 dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_min_upper
+msgid "Minimum number of upper case letters, set to 0 to disable."
+msgstr "Numărul minim de litere mari; 0 dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_lock_attempts
+msgid ""
+"Number of wrong passwords in a row after which the account is locked. Set to"
+" 0 to disable."
+msgstr ""
+"Numărul de parole greșite consecutive după care contul se blochează. 0 "
+"dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "One password per line"
+msgstr "O parolă pe rând"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_blocked_list
+msgid "One password per line."
+msgstr "O parolă pe rând."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid "Only administrators can unlock accounts."
+msgstr "Doar administratorii pot debloca conturi."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__password_write_date
+msgid "Password Changed On"
+msgstr "Parolă schimbată la"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "Password Complexity"
+msgstr "Complexitatea parolei"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_users__password_expired
+msgid "Password Expired"
+msgstr "Parolă expirată"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_expire_days
+msgid "Password Expires After (Days)"
+msgstr "Parola expiră după (zile)"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid "Password Expiry and History"
+msgstr "Expirarea și istoricul parolei"
+
+#. module: deltatech_password_policy
+#: model:ir.module.module,shortdesc:base.module_deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid "Password Policy"
+msgstr "Politica de parole"
+
+#. module: deltatech_password_policy
+#: model:ir.module.module,summary:base.module_deltatech_password_policy
+msgid ""
+"Password complexity (upper/lower case, digits, symbols), personal data and "
+"common passwords blocked, password expiry, history and account lockout"
+msgstr ""
+"Complexitatea parolei (litere mari/mici, cifre, simboluri), blocarea datelor"
+" personale și a parolelor uzuale, expirarea parolei, istoric și blocarea "
+"contului"
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid ""
+"Refuse passwords containing the login, the user's name, e-mail or company "
+"name."
+msgstr ""
+"Refuză parolele care conțin login-ul, numele utilizatorului, e-mailul sau "
+"numele companiei."
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.res_config_settings_view_form
+msgid ""
+"Refuse the listed passwords, also with digits or symbols added at the end."
+msgstr ""
+"Refuză parolele din listă, și când au cifre sau simboluri adăugate la "
+"sfârșit."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,field_description:deltatech_password_policy.field_res_config_settings__password_history
+msgid "Remember Last Passwords"
+msgstr "Reține ultimele parole"
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_lock_minutes
+msgid ""
+"Set to 0 to keep the account locked until an administrator unlocks it or the"
+" user resets the password."
+msgstr ""
+"0 păstrează contul blocat până când un administrator îl deblochează sau "
+"utilizatorul își resetează parola."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_history
+msgid ""
+"The new password must differ from the last passwords of the user. Set to 0 "
+"to disable."
+msgstr ""
+"Parola nouă trebuie să difere de ultimele parole ale utilizatorului. 0 "
+"dezactivează regula."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_block_common
+msgid ""
+"The password may not be one of the listed passwords, case ignored, also when"
+" digits or symbols are added at the end."
+msgstr ""
+"Parola nu poate fi una din parolele din listă, indiferent de majuscule, nici"
+" cu cifre sau simboluri adăugate la sfârșit."
+
+#. module: deltatech_password_policy
+#: model:ir.model.fields,help:deltatech_password_policy.field_res_config_settings__password_forbid_personal
+msgid ""
+"The password may not contain the login, a word of the user's name, the "
+"e-mail name or a word of the company name (words of at least 4 characters, "
+"case ignored)."
+msgstr ""
+"Parola nu poate conține login-ul, un cuvânt din numele utilizatorului, "
+"numele din e-mail sau un cuvânt din numele companiei (cuvinte de cel puțin 4"
+" caractere, indiferent de majuscule)."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid "This password is too common, please choose another one."
+msgstr "Această parolă este prea uzuală, alegeți alta."
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.view_users_form
+msgid "Unlock"
+msgstr "Deblochează"
+
+#. module: deltatech_password_policy
+#: model:ir.model,name:deltatech_password_policy.model_res_users
+msgid "User"
+msgstr "Utilizator"
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Your account is locked after too many failed login attempts. Try again "
+"later, reset your password or contact your administrator."
+msgstr ""
+"Contul este blocat după prea multe încercări de autentificare eșuate. "
+"Încercați mai târziu, resetați parola sau contactați administratorul."
+
+#. module: deltatech_password_policy
+#: model_terms:ir.ui.view,arch_db:deltatech_password_policy.reset_password
+msgid "Your password has expired. Please choose a new password."
+msgstr "Parola a expirat. Alegeți o parolă nouă."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid "Your password must be different from your last %(count)d passwords."
+msgstr "Parola trebuie să difere de ultimele %(count)d parole."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Your password must contain at least %(minimum)d digits and only has "
+"%(count)d."
+msgstr ""
+"Parola trebuie să conțină cel puțin %(minimum)d cifre și are doar %(count)d."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Your password must contain at least %(minimum)d lower case letters and only "
+"has %(count)d."
+msgstr ""
+"Parola trebuie să conțină cel puțin %(minimum)d litere mici și are doar "
+"%(count)d."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Your password must contain at least %(minimum)d special characters (neither "
+"letters nor digits) and only has %(count)d."
+msgstr ""
+"Parola trebuie să conțină cel puțin %(minimum)d caractere speciale (nici "
+"litere, nici cifre) și are doar %(count)d."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Your password must contain at least %(minimum)d upper case letters and only "
+"has %(count)d."
+msgstr ""
+"Parola trebuie să conțină cel puțin %(minimum)d litere mari și are doar "
+"%(count)d."
+
+#. module: deltatech_password_policy
+#. odoo-python
+#: code:addons/deltatech_password_policy/models/res_users.py:0
+msgid ""
+"Your password must not contain your login, your name, your e-mail or your "
+"company name."
+msgstr ""
+"Parola nu poate conține login-ul, numele, e-mailul sau numele companiei."
+
+#. module: deltatech_password_policy
+#. odoo-javascript
+#: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
+msgid "at least %s digits"
+msgstr "cel puțin %s cifre"
+
+#. module: deltatech_password_policy
+#. odoo-javascript
+#: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
+msgid "at least %s lower case letters"
+msgstr "cel puțin %s litere mici"
+
+#. module: deltatech_password_policy
+#. odoo-javascript
+#: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
+msgid "at least %s special characters"
+msgstr "cel puțin %s caractere speciale"
+
+#. module: deltatech_password_policy
+#. odoo-javascript
+#: code:addons/deltatech_password_policy/static/src/js/password_policy_field.esm.js:0
+msgid "at least %s upper case letters"
+msgstr "cel puțin %s litere mari"
