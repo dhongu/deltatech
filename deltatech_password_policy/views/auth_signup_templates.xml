@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="reset_password" inherit_id="auth_signup.reset_password">
+        <xpath expr="//form[hasclass('oe_reset_password_form')]" position="before">
+            <p t-if="password_expired and not message" class="alert alert-warning" role="status">
+                Your password has expired. Please choose a new password.
+            </p>
+        </xpath>
+    </template>
+</odoo>
