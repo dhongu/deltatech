@@ -4,7 +4,7 @@
 {
     "name": "BoM Quantity Formulas",
     "summary": "Compute BoM component quantities from product attribute values",
-    "version": "20.0.1.0.2",
+    "version": "20.0.1.0.3",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",

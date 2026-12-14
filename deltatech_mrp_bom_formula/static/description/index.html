@@ -60,8 +60,11 @@ the component line, evaluated against the configuration of the product being man
 <li>a <strong>Formula Code</strong> on attributes and attribute values, used as identifier in formulas</li>
 <li>a <strong>Numeric Value</strong> on attribute values, for measurable characteristics such as a length</li>
 <li>a <strong>Quantity Formula</strong> on the bill of material component line</li>
-<li>formulas are validated when saved, not when the manufacturing order is created</li>
-<li>on nested bills, the configuration of the root product stays available</li>
+<li>formulas are checked when saved against a sample configuration, so typos and syntax errors
+are caught early; a result that is invalid only for a specific variant is reported when the
+bill of material is exploded, for example when the manufacturing order is created</li>
+<li>on nested kit (phantom) bills, the configuration of the root product stays available, and
+the formulas apply at every kit level</li>
 </ul>
 </li>
 </ul>
@@ -77,6 +80,12 @@ usual mathematical builtins. A line without a formula keeps its quantity unchang
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-14)</span></h2>
+<ul>
+<li>Fixed #3982: a quantity formula on a nested kit bill of material was
+  ignored when no line of the root bill had a formula. Component
+  quantities now follow the formulas at every kit level.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>BoM Quantity Formulas</em> (was <em>MRP BoM Formula</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_mrp_bom_formula</code> does not change.</li>
