@@ -6,5 +6,6 @@
     "Redirect emails by sender or recipient",
     "Body text substitution on all messages",
     "Per-model email routing rules"
-  ]
+  ],
+  "screenshot": "abstract"
 }

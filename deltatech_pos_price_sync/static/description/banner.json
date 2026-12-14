@@ -6,5 +6,6 @@
     "Instant price refresh, no reload needed",
     "Detects price changes as they happen",
     "Fixes stale prices on open sessions"
-  ]
+  ],
+  "screenshot": "abstract"
 }

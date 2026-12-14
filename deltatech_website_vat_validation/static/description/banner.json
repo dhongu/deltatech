@@ -3,5 +3,6 @@
   "summary": "No duplicate customers from the website checkout",
   "icon": "clipboard",
   "lang": "en",
-  "features": ["Duplicate tax codes blocked", "Duplicate e-mails blocked", "Price display setting kept"]
+  "features": ["Duplicate tax codes blocked", "Duplicate e-mails blocked", "Price display setting kept"],
+  "screenshot": "abstract"
 }
