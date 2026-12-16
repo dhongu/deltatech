@@ -56,6 +56,8 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds a <strong>Print Labels</strong> button to the price change document. It opens the product labels wizard of
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code> with one line for each product of the document, so the shelf labels of
 all the products with a new price can be printed at once.</p>
+<p>On a price change of type <em>In pricelist</em>, the wizard proposes the pricelist of the document, so the
+labels show the price confirmed in that pricelist instead of the general sales price.</p>
 <p>The module adds the <strong>Shelf label with price</strong> layout (product name, price including taxes in the
 currency of the selected price list, code and unit of measure), proposed by default from the
 document; any other label layout can be chosen.</p>
@@ -81,7 +83,7 @@ are installed.</p>
 <ol start="2">
 <li>Click <strong>Print Labels</strong>. The <strong>Product Labels</strong> wizard opens with one line for each product of
    the document, the warehouse of the document and the <strong>Shelf label with price</strong> layout. Leave
-   <strong>Price List</strong> empty to print the current sales price; adjust <strong>Label Qty</strong> if needed, then
+   <strong>Price List</strong> empty to print the current sales price (on an <em>In pricelist</em> document, see step 3); adjust <strong>Label Qty</strong> if needed, then
    click <strong>Print</strong>.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -95,23 +97,47 @@ are installed.</p>
   </div>
 </div>
 <ol start="3">
+<li>On a document of type <strong>In pricelist</strong>, the wizard proposes the <strong>Price List</strong> targeted by the
+   document lines (or the document default pricelist), so the labels show the price confirmed in
+   that pricelist instead of the general sales price. When the document lines target several
+   pricelists, the <strong>Price List</strong> stays empty and becomes required: choose the pricelist to print,
+   remove the lines of the products that are not in it, print, then open the wizard again for the
+   other pricelist.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Labels wizard opened from CLP000002, a document of type In pricelist: Price List Promo&#539;ii magazin proposed and the thermos line at 79.00, the price confirmed in the pricelist" src="en/03_asistent_lista_preturi.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Labels wizard opened from CLP000002, a document of type In pricelist: Price List Promo&#539;ii magazin proposed and the thermos line at 79.00, the price confirmed in the pricelist</span>
+  </div>
+</div>
+<ol start="4">
 <li>Each shelf label shows the product name, the price including taxes with the currency symbol,
    the internal reference (or barcode) and the unit of measure. The currency is the one of the
    selected price list, or the product currency when no price list is selected.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Two shelf labels: the mug at 47.19 lei and the thermos at 107.69 lei, VAT included, with their internal references" src="en/03_etichete_raft.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Two shelf labels: the mug at 47.19 lei and the thermos at 107.69 lei, VAT included, with their internal references" src="en/04_etichete_raft.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
-          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Two shelf labels: the mug at 47.19 lei and the thermos at 107.69 lei, VAT included, with their internal references</span>
   </div>
 </div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
+<ul>
+<li><strong>Print Labels</strong> on an <em>In pricelist</em> price change proposes the pricelist of the document, so the
+  labels show the price just confirmed instead of the general sales price. When the documents target
+  several pricelists, the pricelist must be chosen in the wizard before printing (#4112).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
 <ul>
 <li>The <strong>Shelf label with price</strong> layout prints the currency of the label line (the currency of the

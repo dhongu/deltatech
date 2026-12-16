@@ -19,7 +19,9 @@ produsele afectate, cu prețul nou cu TVA. Fără ajutor, gestionarul caută pro
 produs** (`deltatech_price_change`) și asistentul de etichete (`deltatech_product_labels`): pe
 document apare butonul **Tipărește etichete**, care deschide asistentul cu **toate produsele din
 document** deodată, cu depozitul documentului și cu un format nou, **Etichetă de raft cu preț**,
-care arată numele produsului, prețul cu TVA, codul și unitatea de măsură.
+care arată numele produsului, prețul cu TVA, codul și unitatea de măsură. La un document de tip
+**În lista de prețuri**, asistentul preia și **lista de prețuri** a documentului, astfel încât
+eticheta arată prețul confirmat în listă, nu prețul general de vânzare.
 
 ## 2. Bază legală și context
 
@@ -55,7 +57,10 @@ fișa `deltatech_price_change`):
 
 - depozitul **Magazin Centru** (cod `MAG`);
 - documentul de modificare preț **CLP000001**, tip **Din modificările de preț**, depozitul Magazin
-  Centru, cu cele două produse.
+  Centru, cu cele două produse;
+- lista de prețuri **Promoții magazin** și documentul **CLP000002**, tip **În lista de prețuri**,
+  cu **Listă de prețuri implicită** = Promoții magazin și o linie: termosul, de la 89,00 la
+  **79,00** (95,59 lei cu TVA 21%), confirmat.
 
 ## 5. Configurare inițială
 
@@ -65,13 +70,15 @@ fișa `deltatech_price_change`):
    taxele de vânzare ale produsului.
 3. Verificați formatul de hârtie al imprimantei: **Etichetă de raft cu preț** are etichete de
    7 × 3,5 cm, așezate una lângă alta pe formatul de hârtie implicit al companiei (de regulă A4).
+4. Nu este nimic de configurat pentru listele de prețuri: la documentele **În lista de prețuri**,
+   asistentul propune automat lista de prețuri a documentului.
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Butonul „Tipărește etichete” pe documentul de modificare preț
 
 Deschideți documentul din **Vânzări → Produse → Modificare preț produs** (de exemplu CLP000001).
-În antetul documentului, lângă **Confirmă**, apare butonul **Tipărește etichete**. El apare doar
+În antetul documentului apare butonul **Tipărește etichete** (pe **Ciornă**, lângă **Confirmă**). El apare doar
 când documentul are linii, deci și pe **Ciornă**; tipăriți etichetele după confirmare, când lista
 produselor este definitivă.
 
@@ -84,8 +91,9 @@ Apăsați **Tipărește etichete**. Se deschide fereastra **Etichete produs**, c
 - **Format** — **Etichetă de raft cu preț**, propus implicit; se poate alege orice alt format de
   etichetă din `deltatech_product_labels` (de exemplu coala A4 3x8 sau etichetele termice);
 - **Depozit** — depozitul documentului (**Magazin Centru**);
-- **Listă de prețuri** — lăsați-o goală: cu o listă de prețuri aleasă, eticheta arată prețul din
-  listă și nu mai corespunde procesului-verbal;
+- **Listă de prețuri** — goală la documentele **În produs** și **Din modificările de preț**, unde
+  prețul nou este prețul de vânzare al produsului; la documentele **În lista de prețuri**, lista
+  documentului (vezi pasul 3);
 - câte o linie pentru **fiecare produs** din document, cu **Nr. etich.** = 1 și **Preț** = prețul
   de vânzare curent al produsului, **fără TVA** (cu o listă de prețuri aleasă, prețul din listă, în
   moneda listei).
@@ -98,14 +106,37 @@ Modificați **Nr. etich.** dacă produsul stă în mai multe locuri pe raft, apo
 
 ![Fereastra Etichete produs deschisă peste document: Depozit Magazin Centru, Format Etichetă de raft cu preț (1), Listă de prețuri goală (2), câte o linie pentru cană (39,00) și termos (89,00) cu Nr. etich. 1, și butonul Tipărește (3)](../static/description/02_asistent_etichete.png)
 
-### Pasul 3 — Etichetele de raft tipărite
+### Pasul 3 — Document „În lista de prețuri”: lista documentului propusă
+
+Deschideți documentul **CLP000002** (tip **În lista de prețuri**, confirmat) și apăsați
+**Tipărește etichete**. Asistentul completează singur **Listă de prețuri** cu lista țintită de
+liniile documentului (**Promoții magazin**); dacă o linie nu are listă, se ia **Listă de prețuri
+implicită** a documentului.
+
+**Găsiți în asistent:** câmpul **Listă de prețuri** = Promoții magazin și, pe linia termosului,
+**Preț** = **79,00**, prețul confirmat în listă, nu prețul general de vânzare (89,00).
+
+**Verificați:** prețul din linie este egal cu **Preț nou** din documentul de modificare. Nu goliți
+lista de prețuri: fără ea, eticheta ar arăta prețul general de vânzare. Asistentul arată prețul în
+vigoare **azi**: dacă linia documentului are o dată de început a valabilității în viitor, tipăriți
+etichetele începând cu acea dată; până atunci asistentul arată prețul vechi.
+
+Dacă documentul **În lista de prețuri** are linii pe **mai multe liste de prețuri**, asistentul nu
+mai alege singur: **Listă de prețuri** rămâne goală și devine **obligatorie**, iar **Tipărește** dă
+eroare până alegeți lista ale cărei prețuri se tipăresc. Prețul din lista aleasă se aplică tuturor
+liniilor din asistent, deci ștergeți liniile produselor care nu sunt în lista aleasă, tipăriți, apoi
+redeschideți asistentul pentru cealaltă listă.
+
+![Asistentul Etichete produs deschis din CLP000002, document În lista de prețuri: câmpul Listă de prețuri completat cu Promoții magazin (1) și linia termosului cu Preț 79,00, prețul confirmat în listă (2)](../static/description/03_asistent_lista_preturi.png)
+
+### Pasul 4 — Etichetele de raft tipărite
 
 Se generează un PDF cu câte o etichetă pentru fiecare unitate din **Nr. etich.**. Fiecare etichetă
 are, de sus în jos: **numele produsului**, **prețul cu TVA**, mare, aliniat la dreapta, cu simbolul
 monedei prețului, iar jos **referința internă** (sau codul de bare, dacă referința lipsește) și, în dreapta,
 **unitatea de măsură** urmată de „· TVA inclus”.
 
-![Două etichete de raft: Cană ceramică 350 ml la 47,19 lei, cu codul CAN-350, și Termos inox 0,5 l la 107,69 lei, cu codul TRM-050; jos, unitatea de măsură Unități urmată de TVA inclus](../static/description/03_etichete_raft.png)
+![Două etichete de raft: Cană ceramică 350 ml la 47,19 lei, cu codul CAN-350, și Termos inox 0,5 l la 107,69 lei, cu codul TRM-050; jos, unitatea de măsură Unități urmată de TVA inclus](../static/description/04_etichete_raft.png)
 
 **Găsiți pe etichete:** cana cu **47,19 lei**, termosul cu **107,69 lei**.
 
@@ -114,8 +145,9 @@ asistent sau, fără listă de prețuri, moneda produsului (a companiei). Dacă 
 listă de prețuri în EUR, eticheta arată prețul din listă **cu simbolul €**, nu cu simbolul lei.
 
 **Verificați:** prețul de pe fiecare etichetă este egal cu coloana **Preț nou cu TVA** din
-procesul-verbal de modificare a prețurilor (fișa `deltatech_price_change`, pasul 6). Abia apoi
-tipăriți pe hârtia de etichete și înlocuiți etichetele de pe raft.
+procesul-verbal de modificare a prețurilor (fișa `deltatech_price_change`, pasul 6). Pentru
+CLP000002, eticheta termosului arată **95,59 lei**, prețul din lista Promoții magazin cu TVA. Abia
+apoi tipăriți pe hârtia de etichete și înlocuiți etichetele de pe raft.
 
 ### Note de monografie și raportare
 
@@ -131,10 +163,11 @@ magazinele cu evidență la preț de vânzare) se tratează în documentul de mo
 
 Ce este automat: instalarea modulului lângă cele două module, lista produselor din document (fără
 dubluri, cu toate variantele unui șablon), depozitul documentului, formatul **Etichetă de raft cu
-preț**.
+preț** și, la documentele **În lista de prețuri** cu o singură listă, **Listă de prețuri** a
+documentului.
 
-Ce rămâne manual: corectarea **Nr. etich.**, alegerea altui format, tipărirea și schimbarea fizică
-a etichetelor de pe raft.
+Ce rămâne manual: corectarea **Nr. etich.**, alegerea altui format, alegerea listei de prețuri când
+documentul are linii pe mai multe liste, tipărirea și schimbarea fizică a etichetelor de pe raft.
 
 ## 8. Verificări pentru consultant
 
@@ -149,14 +182,20 @@ a etichetelor de pe raft.
 - [ ] Eticheta are mențiunea „TVA inclus” lângă unitatea de măsură.
 - [ ] Cu o **Listă de prețuri** în EUR aleasă în asistent, eticheta arată prețul din listă cu
       simbolul €; fără listă de prețuri, simbolul este cel al monedei companiei (lei).
+- [ ] La CLP000002 (**În lista de prețuri**), asistentul propune **Listă de prețuri** = Promoții
+      magazin, linia termosului are **Preț** 79,00, iar eticheta arată 95,59 lei.
+- [ ] La un document cu linii pe două liste de prețuri diferite, **Listă de prețuri** rămâne goală
+      și obligatorie, iar **Tipărește** fără listă dă mesajul de eroare din secțiunea 9.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | Butonul **Tipărește etichete** lipsește | Documentul nu are linii, sau `deltatech_product_labels` nu este instalat | Aduceți liniile în document; instalați `deltatech_product_labels` (puntea se instalează singură) |
-| Prețul de pe etichetă diferă de procesul-verbal | În asistent este aleasă o **Listă de prețuri**, sau produsul are altă taxă de vânzare | Goliți **Listă de prețuri**; verificați taxa de vânzare a produsului |
-| Eticheta arată alt simbol de monedă decât lei (de exemplu €) | În asistent este aleasă o **Listă de prețuri** în altă monedă; eticheta tipărește prețul și moneda listei | Goliți **Listă de prețuri** pentru prețul în lei al procesului-verbal |
+| Prețul de pe etichetă diferă de procesul-verbal | La un document **În produs** sau **Din modificările de preț**, în asistent a fost aleasă manual o **Listă de prețuri**; sau produsul are altă taxă de vânzare | Goliți **Listă de prețuri** la aceste tipuri de document (la **În lista de prețuri** păstrați lista propusă); verificați taxa de vânzare a produsului |
+| Documentele de modificare preț țintesc mai multe liste de prețuri. Alegeți lista de prețuri ale cărei prețuri se tipăresc pe etichete. | Documentul **În lista de prețuri** are linii pe liste de prețuri diferite, iar **Listă de prețuri** a rămas goală în asistent | Alegeți în asistent lista de prețuri dorită, ștergeți liniile produselor din celelalte liste și apăsați din nou **Tipărește**; pentru celelalte liste, redeschideți asistentul |
+| **Preț** din asistent diferă de **Preț nou** la un document **În lista de prețuri** | Linia documentului are data de început a valabilității în viitor: asistentul arată prețul în vigoare azi | Tipăriți etichetele începând cu data de început a valabilității |
+| Eticheta arată alt simbol de monedă decât lei (de exemplu €) | În asistent este aleasă o **Listă de prețuri** în altă monedă; eticheta tipărește prețul și moneda listei | La documentele **În produs** și **Din modificările de preț**, goliți **Listă de prețuri** pentru prețul în lei al procesului-verbal; la **În lista de prețuri**, moneda este cea a listei documentului |
 | Prețul de pe etichetă este fără TVA (egal cu prețul de listă) | Produsul nu are nicio taxă de vânzare | Completați taxa de vânzare pe produs |
 | Etichetele se decalează pe coală | Formatul de hârtie al imprimantei nu corespunde (eticheta are 7 × 3,5 cm) | Folosiți hârtie de etichete potrivită sau alegeți un format cu dimensiune fixă (A4 3x8, termice) |
 
@@ -167,7 +206,9 @@ Capturile sunt în `static/description/`, în ordinea pașilor din secțiunea 6:
 1. `01_document_buton_etichete.png` — documentul CLP000001, cu butonul **Tipărește etichete**.
 2. `02_asistent_etichete.png` — asistentul **Etichete produs**, cu formatul **Etichetă de raft cu
    preț**, lista de prețuri goală și cele două produse.
-3. `03_etichete_raft.png` — etichetele de raft tipărite, cu prețurile cu TVA 47,19 și 107,69 lei
+3. `03_asistent_lista_preturi.png` — asistentul deschis din CLP000002, cu lista de prețuri
+   Promoții magazin propusă și prețul 79,00.
+4. `04_etichete_raft.png` — etichetele de raft tipărite, cu prețurile cu TVA 47,19 și 107,69 lei
    (randarea HTML a raportului).
 
 Sunt **generate automat** de testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
@@ -184,7 +225,8 @@ aceleași ecrane în engleză ajung în `static/description/en/`, pentru `readme
 Descrieți modulul în capitolul despre modificarea prețurilor, ca ultimul pas al fluxului: prețul
 se schimbă, se întocmește documentul și procesul-verbal, apoi **Tipărește etichete** dă etichetele
 noi pentru toate produsele dintr-un singur gest. Insistați pe verificarea prețului de pe etichetă
-cu procesul-verbal și pe lăsarea goală a listei de prețuri. Modulul nu are meniu propriu și nu
+cu procesul-verbal; la documentele **În lista de prețuri**, lista documentului este propusă automat
+și trebuie păstrată, iar la linii pe mai multe liste se alege una. Modulul nu are meniu propriu și nu
 trebuie instalat separat.
 
 ---
