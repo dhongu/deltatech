@@ -370,6 +370,26 @@ O a doua reaprovizionare pentru același produs, pe aceeași referință deja ex
 
 ![Asistentul de reaprovizionare cu Grupare](screenshots/15_reaprovizionare_grupare.png)
 
+### Pasul 15 — Anularea unui inventar în desfășurare
+
+Când o numărare trebuie abandonată (comisie greșită, locație numărată din nou de la zero):
+1. Accesați **Inventar → Operații → Ajustări → Documente inventariere** și deschideți documentul
+   **În desfășurare**.
+2. Apăsați **Anulează inventar** și confirmați mesajul de avertizare.
+
+Documentul revine în **Ciornă** și liniile lui se șterg. Odată cu ele, modulul renunță și la
+numărarea scrisă pe cantitățile din stoc (quant-uri) la pornire și la completarea liniilor:
+cantitatea numărată, indicatorul „numărat”, utilizatorul alocat și legătura cu documentul. Stocul
+nu se modifică.
+
+Efectul pe **Inventar → Operații → Ajustări → Inventariere fizică**: produsele din documentul anulat
+nu mai apar în filtrul **Pentru Aplicare** și nu mai au **Cantitate faptică**, deci cantitatea abandonată nu
+mai poate fi aplicată din greșeală de acolo. Pentru o numărare nouă, porniți din nou documentul sau
+completați cantitatea direct în **Inventariere fizică**.
+
+Excepție: dacă același produs, în aceeași locație, este numărat și pe un alt document **În
+desfășurare**, numărarea de pe quant rămâne, pentru că aparține celuilalt document.
+
 ### Note de monografie și raportare
 
 Nota se generează la validare, câte una pe grupul de mișcări validate, în jurnalul de stoc al
@@ -452,6 +472,10 @@ referă.
       corectă.
 - [ ] Un document **În desfășurare** sau **Validat** nu poate fi șters, doar unul în ciornă.
       **Anulează inventar** readuce documentul în *Ciornă* și îi șterge liniile.
+- [ ] După **Anulează inventar** pe un document În desfășurare cu o cantitate numărată (de exemplu
+      12 față de stocul de 10), produsul nu mai apare în filtrul **Pentru Aplicare** din **Inventariere
+      fizică**, **Cantitate faptică** e goală și stocul rămâne 10. Pe un produs numărat și pe alt
+      document În desfășurare, numărarea celuilalt document rămâne.
 - [ ] Un utilizator fără grupul „Poate actualiza cantitățile" primește eroare la **Aplică** pe
       **Inventariere fizică**, dacă ajustarea are diferență.
 - [ ] **Notă inventar** apare ca referință pe mișcarea generată și se golește după aplicare.
@@ -470,6 +494,7 @@ referă.
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
 | „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare sau Validat | **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge; un document validat nu se șterge |
+| După anularea unui inventar, produsul încă apare în **Pentru Aplicare** în Inventariere fizică, cu cantitatea numărată pe documentul anulat | Versiune a modulului mai veche de 20.0.2.10.10, la care anularea nu golea numărarea de pe quant-uri; sau produsul e numărat și pe un alt document În desfășurare | Actualizați modulul; pe quant-urile rămase apăsați **Golește** în Inventariere fizică, nu **Aplică**. Dacă există alt document În desfășurare, numărarea îi aparține acestuia |
 | „There is already one inventory adjustment line for this product…" | Linie duplicată pentru aceeași combinație produs / locație / lot / pachet / proprietar | Corectați cantitatea pe linia existentă |
 | „You can only adjust storable products." | Produs consumabil sau serviciu adăugat pe inventar | Marcați produsul ca stocabil sau scoateți-l din inventar |
 | „You cannot set a negative product quantity in an inventory line…" | Cantitate numărată negativă pe o linie | Corectați cantitatea la 0 sau la valoarea numărată |
