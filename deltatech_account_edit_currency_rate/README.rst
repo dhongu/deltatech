@@ -53,6 +53,27 @@ Usage
 - The amounts in company currency will be updated according to the new
   rate.
 
+Not intended for Romanian companies
+-----------------------------------
+
+Do not use the custom rate on the invoices of companies that keep their
+books in Romania:
+
+- A foreign currency transaction is recorded in accounting at the
+  exchange rate communicated by the National Bank of Romania (BNR) on
+  the date of the transaction (OMFP 1802/2014, point 319). If the rate
+  on the invoice is wrong, correct the invoice date or the BNR rate in
+  the currency table, not the invoice.
+- Art. 290 (2) of the Fiscal Code also allows the ECB rate, or the rate
+  of the settlement bank when the contract provides for it, but only for
+  the VAT taxable base. This module applies one rate to the whole
+  invoice, including the journal entry, so it does not cover that case.
+- On imports of goods, the customs rate belongs to the customs import
+  declaration (DVI), not to the supplier invoice, which stays at the BNR
+  rate.
+
+The module does not check the rate entered by the user.
+
 **Table of contents**
 
 .. contents::
@@ -60,6 +81,15 @@ Usage
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-16)
+-----------------------
+
+- Description: the module is not intended for Romanian companies, where
+  invoices are recorded at the BNR rate (OMFP 1802/2014, point 319).
+- Help text on the field and consultant sheet corrected accordingly:
+  Art. 290 of the Fiscal Code is no longer presented as the rule for the
+  invoice rate.
 
 20.0.1.0.3 (2026-10-22)
 -----------------------

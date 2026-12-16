@@ -1,3 +1,8 @@
+## 20.0.1.0.4 (2026-12-16)
+
+- Description: the module is not intended for Romanian companies, where invoices are recorded at the BNR rate (OMFP 1802/2014, point 319).
+- Help text on the field and consultant sheet corrected accordingly: Art. 290 of the Fiscal Code is no longer presented as the rule for the invoice rate.
+
 ## 20.0.1.0.3 (2026-10-22)
 
 - Listed on Odoo Apps as *Custom Invoice Exchange Rate* (was *Edit Currency Rate*). The technical name `deltatech_account_edit_currency_rate` does not change.
