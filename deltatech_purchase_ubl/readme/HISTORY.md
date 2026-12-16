@@ -1,3 +1,10 @@
+## 19.0.1.5.8 (2026-12-16)
+
+- The vendor bill no longer takes or keeps a reverse charge tax when the document charges the VAT
+  (category S with a positive rate). The tax was searched by rate only, so "21% reverse charge"
+  matched a 21% document and the bill was recorded without the VAT of the supplier. The difference
+  between the order and the document is still reported in the import result.
+
 ## 19.0.1.5.7 (2026-12-12)
 
 - `deltatech_widget_log` is installed from the `deltatech` repository, as it is not published on the wheelhouse: the suites that take `deltatech_purchase_ubl` from git could not install it.
