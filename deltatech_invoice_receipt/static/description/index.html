@@ -117,6 +117,13 @@ bill.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft bill after the first confirmation: the Purchases smart button with the generated order is highlighted and the Disc.% column shows the discount of the toner line</span>
   </div>
 </div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Partially Matched Bill</h3>
+<p>If a storable product on an unmatched bill line is already on a purchase order linked to the bill, with a line not
+matched to this bill or with a quantity left to bill, <strong>Confirm</strong> stops, lists the products and changes nothing.
+Match the bill lines with <strong>Purchase Matching</strong>, then click <strong>Confirm</strong> again. For a real additional quantity,
+update the purchase order first.</p>
+<p>When the order line is already fully billed through this bill, a further line with the same product, such as free
+goods, is added to the order as a new line.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Confirm the Order and Post the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Bill</span></h2>
 <ol>
 <li>Click the <strong>Purchases</strong> smart button. The order is a request for quotation with the vendor, the bill
@@ -231,6 +238,12 @@ The return transfer is validated manually.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
+<ul>
+<li>[FIX] Confirming a partially matched vendor bill no longer adds again, on the linked purchase order, a product
+  that is already ordered. The bill stays in draft and the message lists the products to match. A product whose
+  order line is already fully billed through the same bill (e.g. free goods) is still added as a new line.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
 <ul>
 <li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
