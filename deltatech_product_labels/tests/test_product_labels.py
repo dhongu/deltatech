@@ -234,6 +234,40 @@ class TestProductLabels(TransactionCase):
         # quantity is forced to 1 for product context according to implementation
         self.assertTrue(all(l.quantity == 1 for l in wiz_p.label_lines))
 
+    def test_lots_only_selected_warehouse_with_stock(self):
+        """Only the lots with positive stock in the selected warehouse are proposed (#4113)"""
+        Quant = self.env["stock.quant"]
+        wh_a = self.env["stock.warehouse"].create({"name": "WH Labels A", "code": "WLA"})
+        wh_b = self.env["stock.warehouse"].create({"name": "WH Labels B", "code": "WLB"})
+        lot_local, lot_other, lot_depleted = (
+            self.env["stock.lot"].create({"name": name, "product_id": self.stock_product.id})
+            for name in ("LBL-LOCAL", "LBL-OTHER", "LBL-DEPLETED")
+        )
+        # the same lot in two locations of warehouse A gives a single lot, with the total quantity
+        shelf_a = self.env["stock.location"].create({"name": "Shelf", "location_id": wh_a.lot_stock_id.id})
+        Quant._update_available_quantity(self.stock_product, wh_a.lot_stock_id, 2.0, lot_id=lot_local)
+        Quant._update_available_quantity(self.stock_product, shelf_a, 1.0, lot_id=lot_local)
+        Quant._update_available_quantity(self.stock_product, wh_b.lot_stock_id, 3.0, lot_id=lot_other)
+        # received and taken out: the zero quant stays until the quant cleanup
+        Quant._update_available_quantity(self.stock_product, wh_a.lot_stock_id, 1.0, lot_id=lot_depleted)
+        Quant._update_available_quantity(self.stock_product, wh_a.lot_stock_id, -1.0, lot_id=lot_depleted)
+        self.assertTrue(Quant.search([("lot_id", "=", lot_depleted.id), ("quantity", "=", 0)]))
+
+        layout = self.env.ref("deltatech_product_labels.report_product_product_label")
+        for model, record in (("product.product", self.stock_product), ("product.template", self.stock_tmpl)):
+            wiz = (
+                self.env["product.product.label"]
+                .with_context(active_model=model, active_ids=record.ids, warehouse=wh_a.id)
+                .create({"layout_id": layout.id})
+            )
+            self.assertEqual(wiz.warehouse_id, wh_a)
+            wiz.print_only_lots = True
+            wiz.onchange_lots_option()
+            self.assertEqual(wiz.label_lines.mapped("lot"), ["LBL-LOCAL"], model)
+            expected_qty = 1 if model == "product.product" else 3
+            self.assertEqual(wiz.label_lines.quantity, expected_qty, model)
+            self.assertEqual(len(wiz._get_print_lines()), expected_qty, model)
+
     def test_label_line_helpers(self):
         # Create wizard and a line
         wiz = (
