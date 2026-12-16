@@ -22,9 +22,9 @@ Sale Delivery Status
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_picking_status/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_picking_status
-    :alt: 6 automated tests · 100% code coverage
+    :alt: 5 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -56,6 +56,64 @@ former own status are rewritten on the standard one.
 .. contents::
    :local:
 
+Usage
+=====
+
+**Deliver an order**
+
+1. Confirm the quotation. Its delivery is created and the order is **Not
+   Delivered**.
+
+   |Quotation S00301 with the Confirm button|
+
+2. On the delivery, set the quantity that ships and click **Validate**.
+
+   |Delivery of order S00302: demand 10, quantity 6, with the Validate
+   button|
+
+3. When less than the demand ships, **Create Backorder** keeps the rest
+   to deliver and the order becomes **Partially Delivered**.
+
+   |Create Backorder dialog|
+
+**Follow the delivery status**
+
+1. The **Delivery Status** column shows by default in the sales orders:
+   blue for not delivered or started, orange for partially delivered,
+   green for fully delivered and red for cancelled.
+
+   |Sales Orders list with the Delivery Status column|
+
+2. The same column shows in the quotations. A quotation that is not
+   confirmed has no delivery status.
+
+   |Quotations list with the Delivery Status column|
+
+3. The **Delivery in Progress** filter lists the orders still to
+   deliver. **Partially Delivered** and **Fully Delivered** are separate
+   filters.
+
+   |Sales Orders list with the Delivery in Progress filter|
+
+4. **Group By → Delivery Status** splits the orders by status, cancelled
+   deliveries included.
+
+   |Sales Orders list grouped by Delivery Status|
+
+5. Each change of the status is logged in the chatter of the order, with
+   its date and user.
+
+   |Order S00304 with the delivery status changes in the chatter|
+
+.. |Quotation S00301 with the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/01_confirmare_comanda.png
+.. |Delivery of order S00302: demand 10, quantity 6, with the Validate button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/02_validare_livrare.png
+.. |Create Backorder dialog| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/03_livrare_restanta.png
+.. |Sales Orders list with the Delivery Status column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/04_lista_comenzi.png
+.. |Quotations list with the Delivery Status column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/05_lista_oferte.png
+.. |Sales Orders list with the Delivery in Progress filter| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/06_filtru_livrare_in_curs.png
+.. |Sales Orders list grouped by Delivery Status| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/07_grupare_stare_livrare.png
+.. |Order S00304 with the delivery status changes in the chatter| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/08_istoric_stare_livrare.png
+
 Changelog
 =========
 
@@ -68,6 +126,7 @@ Changelog
 - The new *Cancelled* delivery status (all the deliveries of the order
   are cancelled) is shown in red in the quotation list, like in the
   standard order list.
+- Usage instructions, screenshots and an animated demo added.
 - Requires an Odoo 20 build from 15 December 2026 or later.
 
 20.0.2.0.3 (2026-11-11)
