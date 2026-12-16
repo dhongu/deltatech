@@ -125,6 +125,13 @@ cost only for a product that has no valued stock yet.</li>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
+<ul>
+<li><em>Cancel Inventory</em> / <em>Set to Draft</em> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">action_cancel_draft</code>) now refuses a validated inventory
+  adjustment. Called through RPC on a done document, it deleted the count lines and set the
+  document to draft, which then allowed deleting it while its done stock moves stayed in place,
+  without any link to the inventory document. Correct a validated inventory with a new one (#4114).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
 <ul>
 <li>The <em>Production Lot</em> and <em>Package</em> columns of the inventory reports (<em>Inventory Diff</em> and
@@ -195,20 +202,6 @@ cost only for a product that has no valued stock yet.</li>
 <li>The <strong>Merge</strong> wizard proposes the current date, not the date the server was started.</li>
 <li>The chatter message of <strong>Confirm Stock</strong> shows the location again (broken placeholder).</li>
 <li>Romanian translations completed; the group <em>Can update quantities</em> is now translated as such.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.9.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-14)</span></h2>
-<ul>
-<li><strong>Grupare</strong> is available again in the product replenishment wizard (<em>product.replenish</em>).
-  The field existed in 18.0 as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">group_id</code> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">procurement.group</code>), removed during the 19.0 port because
-  the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">procurement.group</code> model no longer exists in core &#8212; it has now been replaced with the new O19 mechanism,
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.reference</code> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">reference_ids</code> on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.move</code>).</li>
-<li>The grouping is filled in <strong>automatically, once per day and per warehouse</strong>: all replenishments launched
-  on the same day, from the same warehouse, receive the same reference and thus end up on a single
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock.picking</code>, instead of a separate document per product. The field remains editable, if a
-  different manual grouping is wanted.</li>
-<li>The anti-duplication guard is kept, but it is now per product+reference (not per reference, as it was in
-  18.0 per group) &#8212; otherwise the automatic daily grouping would block the replenishment of the second
-  product on the same day.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
