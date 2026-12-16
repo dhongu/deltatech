@@ -108,6 +108,7 @@ nu afișează un mesaj la corectare: operatorul observă noua cantitate pe linie
 - [ ] Cu Cantitate multiplă 1 (sau 0) și Cantitate minimă 0, cantitatea nu este modificată.
 - [ ] Pe un produs cu mai multe variante, grupul **Cantitate** nu apare pe fișa produsului, dar apare pe formularul variantei.
 - [ ] Cu o unitate de măsură pe linie diferită de cea a produsului, regulile se aplică convertite.
+- [ ] Pe un produs fără reguli, schimbarea unității de măsură pe o linie salvată (1 Unitate → Duzină) păstrează cantitatea 1 după salvare.
 
 ## 9. Mesaje de eroare frecvente
 

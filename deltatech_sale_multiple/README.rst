@@ -82,6 +82,10 @@ valid multiple. With a minimum of 10 and a multiple of 5, a request for
 7 becomes 10, 12 becomes 15 and 20 stays 20. Zero or negative quantities
 are left unchanged.
 
+Changing only the unit of measure of a line keeps the quantity entered
+(12 Units changed to Pack of 6 becomes 12 packs); the rules are then
+checked in the new unit.
+
 |Quotation for Ferma Verde SRL with two Cutie șuruburi M8 lines:
 quantities automatically corrected to 10.00 (7 requested, raised to the
 minimum) and 15.00 (12 requested, rounded up to the multiple of 5)|
@@ -91,6 +95,15 @@ minimum) and 15.00 (12 requested, rounded up to the multiple of 5)|
 
 Changelog
 =========
+
+19.0.1.1.8 (2026-12-16)
+-----------------------
+
+- [FIX] Changing only the unit of measure on a saved sale line no longer
+  converts the quantity (1 Unit changed to Dozens was saved as 0.08
+  Dozens, although the form showed 1). The quantity entered is kept, as
+  in standard Odoo; the minimum and the multiple still apply, converted
+  to the new unit.
 
 19.0.1.1.7 (2026-12-03)
 -----------------------
