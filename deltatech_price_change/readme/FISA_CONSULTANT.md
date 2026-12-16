@@ -128,9 +128,9 @@ Deschideți **Vânzări → Produse → Modificare preț produs → Nou**. Compl
 - **Tip** = **Din modificările de preț**;
 - **Data** — documentul preia modificările din jurnal **până la această dată inclusiv**;
 - **Depozit** și **Locație** — gestiunea pentru care se face procesul-verbal; cantitățile se
-  calculează pe locația aleasă (în exemplu **MAG/Stock**). Alegeți-le înainte de confirmare: cât
-  documentul este **Ciornă**, schimbarea lor recalculează cantitățile și valorile liniilor, iar după
-  confirmare nu se mai pot modifica.
+  calculează pe locația aleasă (în exemplu **MAG/Stock**), doar din stocul aflat direct în ea, fără
+  sublocații. Alegeți-le înainte de confirmare: cât documentul este **Ciornă**, schimbarea lor
+  recalculează cantitățile și valorile liniilor, iar după confirmare nu se mai pot modifica.
 
 Salvați, apoi apăsați **Aduce modificările de preț** ①.
 
@@ -142,11 +142,12 @@ Documentul primește câte o linie pentru fiecare rând din jurnal care nu e în
 tabelul înainte de confirmare:
 
 - **Dată**, **Șablon produs**, **Preț vechi**, **Preț nou** — aceleași valori ca în jurnal (pasul 2);
-- **Cantitate** — stocul produsului în locația documentului (cana 40, termosul 15). Cât documentul
-  este **Ciornă**, cantitatea se recalculează când schimbați **Depozit** sau **Locație**; vânzările
-  și recepțiile de după aducerea liniilor nu o schimbă pe ecran, dar la **Confirmă** cantitatea și
-  valorile se iau din nou din stocul curent. Procesul-verbal arată deci stocul din momentul
-  confirmării: confirmați documentul la data inventarierii mărfii reetichetate;
+- **Cantitate** — stocul produsului aflat direct în locația documentului, fără sublocațiile ei
+  (cana 40, termosul 15). Cât documentul este **Ciornă**, cantitatea se recalculează când schimbați
+  **Depozit** sau **Locație**; vânzările și recepțiile de după aducerea liniilor nu o schimbă pe
+  ecran, dar la **Confirmă** cantitatea și valorile se iau din nou din stocul curent.
+  Procesul-verbal arată deci stocul din momentul confirmării: confirmați documentul la data
+  inventarierii mărfii reetichetate;
 - **Valoare veche** = cantitate × preț vechi, **Valoare nouă** = cantitate × preț nou,
   **Diferență** = diferența lor. Cana: 40 × 35,00 = 1.400,00 → 40 × 39,00 = 1.560,00, diferență
   **160,00**; termosul: 15 × 79,00 = 1.185,00 → 15 × 89,00 = 1.335,00, diferență **150,00**;
@@ -180,7 +181,10 @@ produse: prețurile erau deja schimbate. În jurnal, rândurile documentului au 
 rând nou, de la prețul din document.
 
 Dacă documentul nu are **Locație**, la confirmare modulul creează câte un document subordonat pentru
-fiecare locație internă care are stoc din produsele lui, vizibile în tabul **Depozite**.
+fiecare locație internă care are stoc din produsele lui, vizibile în tabul **Depozite**. Fiecare
+document subordonat cuprinde doar stocul aflat direct în locația lui: la locațiile imbricate (de
+exemplu **MAG/Stock** și sublocația **MAG/Stock/Raft 1**), stocul sublocației apare numai în
+documentul ei, nu și în cel al locației părinte.
 
 ![Documentul CLP000001 confirmat, în starea „Efectuat”](screenshots/05_document_confirmat.png)
 
@@ -312,6 +316,9 @@ schimbarea etichetelor, nota contabilă a diferenței la magazinele cu evidenț�
       **Diferență** pe stocul noii locații.
 - [ ] La **Confirmă**, cantitatea ia stocul curent al locației (o vânzare făcută între aducerea
       liniilor și confirmare se vede în cantitate), iar **Depozit** și **Locație** devin doar-citire.
+- [ ] La un document fără locație, cu stoc în locații imbricate (de exemplu 5 buc. direct în
+      **MAG/Stock** și 9 buc. în **MAG/Stock/Raft 1**), documentele subordonate au 5 și 9 buc.,
+      nu 14 și 9: suma cantităților lor este stocul total (14), iar suma diferențelor nu se dublează.
 - [ ] Totalurile: valoare veche 2.585,00, valoare nouă 2.895,00, diferență 310,00; în PV, diferența
       cu TVA 375,10.
 - [ ] La confirmare documentul primește un număr `CLP…`, iar prețurile produselor nu se schimbă.
@@ -340,7 +347,7 @@ schimbarea etichetelor, nota contabilă a diferenței la magazinele cu evidenț�
 | **Aduce modificările de preț** nu adaugă nicio linie | Nu există modificări neincluse într-un document până la data documentului | Verificați lista **Modificări preț de listă** cu filtrul **Neincluse într-un document** și data documentului |
 | Butonul **Aduce modificările de preț** nu apare | Documentul nu este de tip **Din modificările de preț** sau nu mai este **Ciornă** | Alegeți tipul corect pe un document nou |
 | O modificare de preț lipsește din jurnal | Prețul a revenit în aceeași zi la valoarea inițială, a fost scris de un document **În produs** sau s-a făcut înainte de instalarea modulului | Primele două cazuri sunt intenționate. O modificare de dinainte de instalare nu se mai poate aduce în modul (documentul **În produs** propune ca preț vechi prețul curent): documentați-o în afara modulului |
-| **Cantitate** = 0 pe o linie | Produsul nu are stoc în locația documentului | Cât documentul e **Ciornă**, corectați **Locație**: cantitatea se recalculează singură. După confirmare locația nu se mai poate schimba; faceți un document nou. Fără locație, la confirmare se creează documente pe fiecare locație cu stoc |
+| **Cantitate** = 0 pe o linie | Produsul nu are stoc direct în locația documentului (poate fi doar în sublocațiile ei, care nu se numără) | Cât documentul e **Ciornă**, corectați **Locație** (sau alegeți sublocația cu stoc): cantitatea se recalculează singură. După confirmare locația nu se mai poate schimba; faceți un document nou. Fără locație, la confirmare se creează documente pe fiecare locație cu stoc |
 | Butonul **Tipărește etichete** lipsește | `deltatech_product_labels` nu este instalat | Instalați-l; puntea `deltatech_price_change_label` se instalează singură |
 
 ## 10. Capturi de ecran

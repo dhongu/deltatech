@@ -1,3 +1,10 @@
+## 20.0.1.2.6 (2026-12-16)
+
+- The documents created per location at confirmation no longer count the stock of the child
+  locations: with nested internal locations, the child stock was counted both in the parent's
+  document and in its own. The quantity of a document with a location is now the stock placed
+  directly in that location (#4109).
+
 ## 20.0.1.2.5 (2026-12-16)
 
 - The line quantity follows the warehouse and location of the document: changing them on a draft
