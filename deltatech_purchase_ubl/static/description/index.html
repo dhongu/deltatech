@@ -59,6 +59,13 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
+<ul>
+<li>The vendor bill no longer takes or keeps a reverse charge tax when the document charges the VAT
+  (category S with a positive rate). The tax was searched by rate only, so "21% reverse charge"
+  matched a 21% document and the bill was recorded without the VAT of the supplier. The difference
+  between the order and the document is still reported in the import result.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
 <ul>
 <li>The warning shown before import on an order that already has lines now matches what the
@@ -153,20 +160,6 @@
 <li>New extension point for the lines the automatic import could not match, used by
   <em>Purchase UBL AI Product Matching</em>.</li>
 <li>Port of 19.0.1.4.13 (dhongu/deltatech#3688).</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.4.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
-<ul>
-<li>Fixed: the check for an existing vendor bill with the same supplier invoice
-  number looked at every company the user had access to. It now looks only in
-  the company of the purchase order.</li>
-<li>Fixed: updating the vendor price of a product variant could overwrite the
-  vendor price row of another variant of the same product, or a row of another
-  company. Only the row of the imported variant in the order's company (or a
-  row shared between companies) is updated now; a new row is created otherwise.</li>
-<li>Fixed: the unit code SET was mapped to a unit that does not exist in Odoo and
-  was handled as Units. A unit named "Set" is used when one is defined. A
-  unit code that is not recognised is now reported in the import log.</li>
-<li>Port of 19.0.1.4.12 (dhongu/deltatech#3561).</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
