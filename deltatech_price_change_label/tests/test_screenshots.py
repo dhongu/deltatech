@@ -6,7 +6,8 @@
 # în RON.
 #
 # Scenariul din fișă: cana 35,00 -> 39,00 lei și termosul 79,00 -> 89,00 lei, cu TVA 21%, în
-# documentul de modificare preț al depozitului Magazin Centru.
+# documentul de modificare preț al depozitului Magazin Centru; apoi termosul 89,00 -> 79,00 lei în
+# lista de prețuri „Promoții magazin", în documentul „În lista de prețuri" CLP000002.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
@@ -14,6 +15,7 @@
 #       --test-tags=fise_screenshots --stop-after-init
 import unittest
 
+from odoo import Command
 from odoo.tests import tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -83,12 +85,35 @@ class TestPriceChangeLabelScreenshots(AccountTestInvoicingCommon, ScreenshotCase
         cls.change.action_load_price_changes()
         cls.change.action_confirm()
 
+        cls.pricelist = env["product.pricelist"].create({"name": "Promoții magazin", "company_id": company.id})
+        cls.pricelist_change = env["product.price.change"].create(
+            {
+                "type": "pricelist",
+                "warehouse_id": cls.warehouse.id,
+                "default_pricelist_id": cls.pricelist.id,
+                "line_ids": [
+                    Command.create(
+                        {
+                            "product_id": cls.termos.product_variant_id.id,
+                            "pricelist_id": cls.pricelist.id,
+                            "old_price": 89.0,
+                            "new_price": 79.0,
+                        }
+                    )
+                ],
+            }
+        )
+        cls.pricelist_change.action_confirm()
+
         action = cls.change.action_print_labels()
         cls.wizard = env["product.product.label"].with_context(**action["context"]).create({})
         cls.act_change = env.ref("deltatech_price_change.action_deltatech_price_change").id
 
     def _shots(self):
         form = f"action={self.act_change}&id={self.change.id}&model=product.price.change&view_type=form"
+        pricelist_form = (
+            f"action={self.act_change}&id={self.pricelist_change.id}&model=product.price.change&view_type=form"
+        )
         return [
             {
                 "url": form,
@@ -109,7 +134,16 @@ class TestPriceChangeLabelScreenshots(AccountTestInvoicingCommon, ScreenshotCase
                 ],
                 "eval": "document.activeElement && document.activeElement.blur()",
             },
-            self.report_shot("deltatech_price_change_label.shelf_label", self.wizard, "03_etichete_raft.png"),
+            {
+                "url": pricelist_form,
+                "name": "03_asistent_lista_preturi.png",
+                "wait": ".o_form_view",
+                "click_btn": "button[name='action_print_labels']",
+                "wait_after": ".modal .o_form_view",
+                "highlight": [".modal div[name='pricelist_id']", ".modal div[name='label_lines'] tr.o_data_row"],
+                "eval": "document.activeElement && document.activeElement.blur()",
+            },
+            self.report_shot("deltatech_price_change_label.shelf_label", self.wizard, "04_etichete_raft.png"),
         ]
 
     def test_capture_fise(self):
