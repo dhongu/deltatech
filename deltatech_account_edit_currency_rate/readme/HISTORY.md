@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-16)
+
+- Description: the module is not intended for Romanian companies, where invoices are recorded at the BNR rate (OMFP 1802/2014, point 319).
+
 ## 19.0.1.0.5 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
