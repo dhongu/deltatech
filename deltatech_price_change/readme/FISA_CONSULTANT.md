@@ -232,7 +232,19 @@ Același document are și două tipuri mai vechi, în care **documentul schimbă
 - **În produs** — completați manual produsele și prețul nou; la **Confirmă** prețul nou se scrie în
   produse. Aceste modificări nu mai apar și în jurnal: documentul este propria lor evidență;
 - **În lista de prețuri** — prețul nou se scrie la confirmare ca preț fix într-o listă de prețuri,
-  cu perioada de valabilitate (**Dată început**, **Dată sfârșit**).
+  cu perioada de valabilitate (**Dată început**, **Dată sfârșit**). Documentul schimbă doar
+  **prețul obișnuit** al produsului: regula din listă cu **Cantitate minimă** cel mult 1 și aceleași
+  date de valabilitate se actualizează (sau se creează, dacă nu există). Dacă lista are mai multe
+  astfel de reguli pentru același produs (de exemplu, una cu cantitate minimă 0 și una cu 1),
+  documentul păstrează una singură, cu prețul nou, și le șterge pe celelalte. Celelalte reguli rămân
+  neschimbate:
+  - **treptele de cantitate** — de exemplu, prețul de 80,00 lei de la 10 buc. rămâne și după ce
+    prețul obișnuit trece de la 100,00 la 110,00 lei;
+  - pe un document **pe șablon de produs**, **regulile variantelor** — o variantă cu preț special de
+    75,00 lei își păstrează prețul, chiar dacă prețul șablonului devine 120,00 lei.
+
+  Dacă vreți să schimbați și o treaptă de cantitate sau prețul unei variante, o faceți direct în
+  lista de prețuri.
 
 ### Note de monografie și raportare
 
@@ -298,6 +310,12 @@ schimbarea etichetelor, nota contabilă a diferenței la magazinele cu evidenț�
 - [ ] PV-ul arată prețurile cu TVA corecte (42,35 / 47,19 și 95,59 / 107,69) și locurile de semnătură.
 - [ ] **Tipărește etichete** propune depozitul documentului și formatul **Etichetă de raft cu preț**.
 - [ ] Prețul de pe etichetă = coloana **Preț nou cu TVA** din PV.
+- [ ] La tipul **În lista de prețuri**, după confirmare prețul obișnuit (regula cu cantitate minimă
+      cel mult 1) are valoarea nouă (100,00 → 110,00), iar treapta de la 10 buc. rămâne la 80,00.
+- [ ] Un document **În lista de prețuri** pe șablon de produs nu atinge regula unei variante: varianta
+      cu preț special rămâne la 75,00, chiar dacă prețul șablonului devine 120,00.
+- [ ] Dacă produsul are în listă două reguli de preț obișnuit (cantitate minimă 0 și 1, aceleași
+      date), după confirmare rămâne una singură, cu prețul nou.
 - [ ] Un agent de vânzări vede jurnalul și documentele, dar nu le poate confirma.
 - [ ] La evidența la preț de vânzare, nota manuală are Dr 371 = **Diferență cu TVA** din PV (375,10),
       Cr 378 = **Valoare diferență** (310,00) și Cr 4428 = diferența lor (65,10), pe analiticul de
