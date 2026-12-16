@@ -453,22 +453,35 @@ class PurchaseInvoiceImportMixin(models.AbstractModel):
             )
         return messages
 
+    @api.model
+    def _has_reverse_charge_tax(self, taxes):
+        """One of the taxes has a negative VAT repartition line: the buyer self-assesses the VAT."""
+        return any(line.repartition_type == "tax" and line.factor_percent < 0 for line in taxes.repartition_line_ids)
+
     def _apply_xml_taxes_to_bill(self, bill, mapped_lines):
         """Override bill line taxes with the tax percentage declared in the source document.
 
         Each bill line takes the rate of the source line matched to its purchase order line;
         lines without that link fall back to the product, when all its source lines agree.
+
+        A standard rated source line (category S) charges the VAT, so its bill line never takes
+        or keeps a reverse charge tax of the same rate: that one cancels the VAT of the supplier.
         """
         pct_by_purchase_line = {}
         pct_by_product = {}
+        vat_charged_by_purchase_line = {}
+        vat_charged_by_product = {}
         for ml in mapped_lines:
             product = ml.get("product")
             tax_pct = self._source_tax_percent(ml)
             if not product or tax_pct is None:
                 continue
+            vat_charged = tax_pct > 0 and (ml.get("tax_category") or "").upper() == "S"
             if ml.get("purchase_line"):
                 pct_by_purchase_line[ml["purchase_line"].id] = tax_pct
+                vat_charged_by_purchase_line[ml["purchase_line"].id] = vat_charged
             pct_by_product.setdefault(product.id, set()).add(tax_pct)
+            vat_charged_by_product[product.id] = vat_charged_by_product.get(product.id, True) and vat_charged
 
         if not pct_by_purchase_line and not pct_by_product:
             return
@@ -478,23 +491,28 @@ class PurchaseInvoiceImportMixin(models.AbstractModel):
                 continue
             if line.purchase_line_id and line.purchase_line_id.id in pct_by_purchase_line:
                 pct = pct_by_purchase_line[line.purchase_line_id.id]
+                vat_charged = vat_charged_by_purchase_line[line.purchase_line_id.id]
             elif len(pct_by_product.get(line.product_id.id, ())) == 1:
                 pct = next(iter(pct_by_product[line.product_id.id]))
+                vat_charged = vat_charged_by_product[line.product_id.id]
             else:
                 continue
             if line.tax_ids and all(tax.amount_type == "percent" for tax in line.tax_ids):
-                if line.currency_id.compare_amounts(sum(line.tax_ids.mapped("amount")), pct) == 0:
+                same_rate = line.currency_id.compare_amounts(sum(line.tax_ids.mapped("amount")), pct) == 0
+                if same_rate and not (vat_charged and self._has_reverse_charge_tax(line.tax_ids)):
                     continue
-            tax = self.env["account.tax"].search(
-                [
-                    ("type_tax_use", "=", "purchase"),
-                    ("amount_type", "=", "percent"),
-                    ("amount", "=", pct),
-                    ("company_id", "=", bill.company_id.id),
-                    ("active", "=", True),
-                ],
-                limit=1,
-            )
+            domain = [
+                ("type_tax_use", "=", "purchase"),
+                ("amount_type", "=", "percent"),
+                ("amount", "=", pct),
+                ("company_id", "=", bill.company_id.id),
+                ("active", "=", True),
+            ]
+            if vat_charged:
+                domain.append(
+                    ("repartition_line_ids", "not any", [("repartition_type", "=", "tax"), ("factor_percent", "<", 0)])
+                )
+            tax = self.env["account.tax"].search(domain, limit=1)
             if tax and tax.ids != line.tax_ids.ids:
                 line.tax_ids = [(6, 0, [tax.id])]
 

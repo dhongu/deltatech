@@ -198,6 +198,8 @@ Din fereastra de rezultat apăsați **Vezi factura furnizor** (sau deschideți-o
 **Facturi furnizor** de pe comandă). Factura este în ciornă și are completate din XML: **Referință** (numărul
 facturii furnizorului), **Data facturii**, **Data scadenței** și **Document sursă** (referința
 comenzii din XML). Cotele de TVA ale liniilor sunt aliniate cu procentele din XML.
+Dacă XML-ul are categoria S cu cotă pozitivă, linia primește taxa standard, nu una cu taxare inversă
+de aceeași cotă; diferența față de comandă rămâne semnalată în rezultatul importului.
 1. **Găsiți** totalul facturii și comparați-l cu totalul din XML-ul furnizorului.
 2. **Verificați** că furnizorul, numărul și data sunt corecte și că fiecare linie are cota de TVA din
    factura primită (atenție la liniile cu 0% — vezi secțiunea 9). **Referință** este numărul facturii
