@@ -43,7 +43,7 @@ Modulul nu folosește conturi contabile. Datele minime pentru demo:
 1. Instalați modulul `deltatech_sale_multiple` (depinde de `sale_stock`); nu există setări globale.
 2. Deschideți produsul: **Vânzări → Produse → Produse**.
 3. Pe fila **Vânzări**, în grupul **Cantitate**, completați **Cantitate multiplă** și **Cantitate minimă**.
-4. Regulile se exprimă în unitatea de măsură implicită a produsului; pe linia comenzii se convertesc automat în unitatea aleasă acolo.
+4. Regulile se exprimă în unitatea de măsură implicită a produsului; pe linia comenzii, minimul și multiplul se convertesc automat în unitatea aleasă acolo. Cantitatea introdusă pe linie nu se convertește la schimbarea unității.
 
 ## 6. Flux de utilizare
 
@@ -79,6 +79,16 @@ Cu minimul 10 și multiplul 5: 7 devine 10, 12 devine 15, 20 rămâne 20. Dacă 
 (ex. minim 12, multiplu 5), 7 devine 15, primul multiplu de cel puțin 12. Cantitățile zero sau
 negative nu sunt modificate.
 
+**Schimbarea unității de măsură pe linie.** Dacă schimbați numai unitatea de măsură, cantitatea
+introdusă se păstrează, ca în Odoo standard: 1 Unitate schimbată în Duzină rămâne 1 (o duzină).
+Minimul și multiplul se convertesc în noua unitate, apoi se verifică. De exemplu, la un produs cu
+minimul 12 și multiplul 6 unități:
+
+- 12 unități schimbate în Pachet de 6 devin 12 pachete (minimul este acum de 2 pachete, deci cantitatea rămâne);
+- 3 pachete schimbate în unități devin 12 unități: cantitatea 3 este sub minim și se ridică la 12.
+
+După schimbarea unității, verificați cantitatea de pe linie: aceeași cifră înseamnă altă cantitate de marfă.
+
 ![Oferta pentru Ferma Verde SRL, cu două linii Cutie șuruburi M8: cantitățile au fost corectate automat la 10,00 (cerut 7, ridicat la minim) și 15,00 (cerut 12, rotunjit la multiplul de 5)](../static/description/02_comanda_cantitati_corectate.png)
 
 ### Note de monografie și raportare
@@ -107,7 +117,8 @@ nu afișează un mesaj la corectare: operatorul observă noua cantitate pe linie
 - [ ] O linie cu cantitatea 20 rămâne 20.
 - [ ] Cu Cantitate multiplă 1 (sau 0) și Cantitate minimă 0, cantitatea nu este modificată.
 - [ ] Pe un produs cu mai multe variante, grupul **Cantitate** nu apare pe fișa produsului, dar apare pe formularul variantei.
-- [ ] Cu o unitate de măsură pe linie diferită de cea a produsului, regulile se aplică convertite.
+- [ ] Cu o unitate de măsură pe linie diferită de cea a produsului, minimul și multiplul se aplică convertite în unitatea liniei.
+- [ ] Pe un produs cu minimul 12 și multiplul 6, o linie de 12 unități schimbată în Pachet de 6 rămâne cu cantitatea 12 (pachete).
 - [ ] Pe un produs fără reguli, schimbarea unității de măsură pe o linie salvată (1 Unitate → Duzină) păstrează cantitatea 1 după salvare.
 
 ## 9. Mesaje de eroare frecvente
