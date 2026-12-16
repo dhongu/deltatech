@@ -75,6 +75,8 @@ Deschideți documentul din **Vânzări → Produse → Modificare preț produs**
 când documentul are linii, deci și pe **Ciornă**; tipăriți etichetele după confirmare, când lista
 produselor este definitivă.
 
+![Documentul de modificare preț CLP000001 în starea Efectuat, cu liniile canei 35,00 → 39,00 și termosului 79,00 → 89,00; butonul Tipărește etichete din antet este evidențiat](../static/description/01_document_buton_etichete.png)
+
 ### Pasul 2 — Asistentul „Etichete produs” deschis din document
 
 Apăsați **Tipărește etichete**. Se deschide fereastra **Etichete produs**, completată singură:
@@ -85,7 +87,8 @@ Apăsați **Tipărește etichete**. Se deschide fereastra **Etichete produs**, c
 - **Listă de prețuri** — lăsați-o goală: cu o listă de prețuri aleasă, eticheta arată prețul din
   listă și nu mai corespunde procesului-verbal;
 - câte o linie pentru **fiecare produs** din document, cu **Nr. etich.** = 1 și **Preț** = prețul
-  de vânzare curent al produsului, **fără TVA**.
+  de vânzare curent al produsului, **fără TVA** (cu o listă de prețuri aleasă, prețul din listă, în
+  moneda listei).
 
 **Verificați:** fiecare produs apare o singură dată, chiar dacă are mai multe linii în document (de
 exemplu, două modificări în zile diferite). Dacă o linie a documentului este pe un **șablon** de
@@ -93,14 +96,22 @@ produs cu variante, asistentul propune câte o linie pentru **fiecare variantă*
 
 Modificați **Nr. etich.** dacă produsul stă în mai multe locuri pe raft, apoi apăsați **Tipărește**.
 
+![Fereastra Etichete produs deschisă peste document: Depozit Magazin Centru, Format Etichetă de raft cu preț (1), Listă de prețuri goală (2), câte o linie pentru cană (39,00) și termos (89,00) cu Nr. etich. 1, și butonul Tipărește (3)](../static/description/02_asistent_etichete.png)
+
 ### Pasul 3 — Etichetele de raft tipărite
 
 Se generează un PDF cu câte o etichetă pentru fiecare unitate din **Nr. etich.**. Fiecare etichetă
 are, de sus în jos: **numele produsului**, **prețul cu TVA**, mare, aliniat la dreapta, cu simbolul
-monedei, iar jos **referința internă** (sau codul de bare, dacă referința lipsește) și, în dreapta,
+monedei prețului, iar jos **referința internă** (sau codul de bare, dacă referința lipsește) și, în dreapta,
 **unitatea de măsură** urmată de „· TVA inclus”.
 
+![Două etichete de raft: Cană ceramică 350 ml la 47,19 lei, cu codul CAN-350, și Termos inox 0,5 l la 107,69 lei, cu codul TRM-050; jos, unitatea de măsură Unități urmată de TVA inclus](../static/description/03_etichete_raft.png)
+
 **Găsiți pe etichete:** cana cu **47,19 lei**, termosul cu **107,69 lei**.
+
+Moneda tipărită este moneda în care s-a calculat prețul: cea a **Listei de prețuri** alese în
+asistent sau, fără listă de prețuri, moneda produsului (a companiei). Dacă alegeți, de exemplu, o
+listă de prețuri în EUR, eticheta arată prețul din listă **cu simbolul €**, nu cu simbolul lei.
 
 **Verificați:** prețul de pe fiecare etichetă este egal cu coloana **Preț nou cu TVA** din
 procesul-verbal de modificare a prețurilor (fișa `deltatech_price_change`, pasul 6). Abia apoi
@@ -136,6 +147,8 @@ a etichetelor de pe raft.
 - [ ] Pe etichete, cana are 47,19 lei și termosul 107,69 lei, egale cu prețurile cu TVA din
       procesul-verbal.
 - [ ] Eticheta are mențiunea „TVA inclus” lângă unitatea de măsură.
+- [ ] Cu o **Listă de prețuri** în EUR aleasă în asistent, eticheta arată prețul din listă cu
+      simbolul €; fără listă de prețuri, simbolul este cel al monedei companiei (lei).
 
 ## 9. Mesaje de eroare frecvente
 
@@ -143,21 +156,28 @@ a etichetelor de pe raft.
 |---|---|---|
 | Butonul **Tipărește etichete** lipsește | Documentul nu are linii, sau `deltatech_product_labels` nu este instalat | Aduceți liniile în document; instalați `deltatech_product_labels` (puntea se instalează singură) |
 | Prețul de pe etichetă diferă de procesul-verbal | În asistent este aleasă o **Listă de prețuri**, sau produsul are altă taxă de vânzare | Goliți **Listă de prețuri**; verificați taxa de vânzare a produsului |
+| Eticheta arată alt simbol de monedă decât lei (de exemplu €) | În asistent este aleasă o **Listă de prețuri** în altă monedă; eticheta tipărește prețul și moneda listei | Goliți **Listă de prețuri** pentru prețul în lei al procesului-verbal |
 | Prețul de pe etichetă este fără TVA (egal cu prețul de listă) | Produsul nu are nicio taxă de vânzare | Completați taxa de vânzare pe produs |
 | Etichetele se decalează pe coală | Formatul de hârtie al imprimantei nu corespunde (eticheta are 7 × 3,5 cm) | Folosiți hârtie de etichete potrivită sau alegeți un format cu dimensiune fixă (A4 3x8, termice) |
 
 ## 10. Capturi de ecran
 
-Fișa este, deocamdată, **doar text**: nu are capturi de ecran. Capturile planificate, în ordinea
-pașilor din secțiunea 6:
+Capturile sunt în `static/description/`, în ordinea pașilor din secțiunea 6:
 
-1. `01_document_buton_etichete.png` — documentul CLP000001, cu butonul „Tipărește etichete”.
-2. `02_asistent_etichete.png` — asistentul „Etichete produs” cu formatul „Etichetă de raft cu preț”.
-3. `03_etichete_raft.png` — etichetele de raft tipărite, cu prețurile cu TVA 47,19 și 107,69 lei.
+1. `01_document_buton_etichete.png` — documentul CLP000001, cu butonul **Tipărește etichete**.
+2. `02_asistent_etichete.png` — asistentul **Etichete produs**, cu formatul **Etichetă de raft cu
+   preț**, lista de prețuri goală și cele două produse.
+3. `03_etichete_raft.png` — etichetele de raft tipărite, cu prețurile cu TVA 47,19 și 107,69 lei
+   (randarea HTML a raportului).
 
-Ele se pot genera ulterior cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
-`ScreenshotCase` din `l10n_ro_doc_screenshots`; captura 3 din randarea HTML a raportului), în limba
-română, după care se leagă în pașii din secțiunea 6.
+Sunt **generate automat** de testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`, import defensiv), în română, pe compania „Demo Magazin SRL” în RON;
+aceleași ecrane în engleză ajung în `static/description/en/`, pentru `readme/USAGE.md`. Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_price_change_label,l10n_ro,deltatech_doc_screenshots \
+    --test-tags=fise_screenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 

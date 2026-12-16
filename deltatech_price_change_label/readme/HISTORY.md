@@ -1,3 +1,9 @@
+## 20.0.1.0.4 (2026-12-16)
+
+- The **Shelf label with price** layout prints the currency of the label line (the currency of the
+  selected pricelist) instead of the currency of the product: a price from an EUR pricelist was
+  printed with the company currency symbol (#4111).
+
 ## 20.0.1.0.3 (2026-11-08)
 
 - New module icon (ported from 19.0); the Apps Store main image shows it.
