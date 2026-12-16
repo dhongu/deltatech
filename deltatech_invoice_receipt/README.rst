@@ -56,8 +56,7 @@ transfer to the vendor when the order is confirmed, with the return
 operation type of the receipt. Increasing the negative quantity later
 adds only the difference to the return.
 
-Limitations
------------
+**Limitations**
 
 - The automatic purchase order and receipt work only for vendor bills;
   vendor credit notes are not processed when posted.
@@ -94,8 +93,22 @@ bill.
 with the generated order is highlighted and the Disc.% column shows the
 discount of the toner line|
 
+Partially Matched Bill
+~~~~~~~~~~~~~~~~~~~~~~
+
+If a storable product on an unmatched bill line is already on a purchase
+order linked to the bill, with a line not matched to this bill or with a
+quantity left to bill, **Confirm** stops, lists the products and changes
+nothing. Match the bill lines with the **PO Matching** smart button,
+then click **Confirm** again. For a real additional quantity, update the
+purchase order first.
+
+When the order line is already fully billed through this bill, a further
+line with the same product, such as free goods, is added to the order as
+a new line.
+
 Confirm the Order and Post the Bill
------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Click the **Purchases** smart button. The order is a request for
    quotation with the vendor, the bill reference, the products,
@@ -116,7 +129,7 @@ quantities|
 |Posted vendor bill, state Posted, one line of 5 units with 21% tax|
 
 Receipt Validated with the Bill
--------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When the bill is posted, the receipt of the order is validated with the
 ordered quantities and the stock valuation entry, when there is one,
@@ -136,7 +149,7 @@ VAT debit, vendors credit|
 credit, journal Stock Valuation|
 
 Company of the Generated Order
-------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The order takes the company of the bill, whatever company is active when
 you click **Confirm**. Check it in the **Other Information** tab of the
@@ -146,7 +159,7 @@ order, field **Company**.
 company of the bill|
 
 Negative Quantities on a Purchase Order
----------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 A line with a negative quantity of a storable product on a purchase
 order creates a separate return transfer to the vendor when the order is
@@ -174,8 +187,17 @@ Validate button|
 Changelog
 =========
 
-20.0.2.0.6 (2026-12-03)
+20.0.2.0.7 (2026-12-16)
 -----------------------
+
+- [FIX] Port of 19.0.2.0.9: confirming a partially matched vendor bill
+  no longer adds again, on the linked purchase order, a product that is
+  already ordered. The bill stays in draft and the message lists the
+  products to match. A product whose order line is already fully billed
+  through the same bill (e.g. free goods) is still added as a new line.
+
+20.0.2.0.6 (2026-12-03)
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Port of 19.0.2.0.6: the purchase order generated from a vendor bill
   takes the company of the bill, not the active company (#3539).
@@ -183,7 +205,7 @@ Changelog
   screenshots and demo GIF added; screenshot tests added (#3539).
 
 20.0.2.0.5 (2026-11-06)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Port of 19.0.2.0.4: the discount of the bill line is copied to the
   purchase order line generated from the bill (5 x 100 with 10% discount
@@ -191,7 +213,7 @@ Changelog
   description.
 
 20.0.2.0.4 (2026-11-03)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Description rewritten from the code: the purchase order created from
   the bill stays a request for quotation and must be confirmed before
@@ -202,7 +224,7 @@ Changelog
 - Summary typo fixed; banner corrected.
 
 20.0.2.0.3 (2026-10-08)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Returns to the vendor from negative purchase lines: the quantity
   already returned is now subtracted from the requested return (it was
@@ -210,7 +232,7 @@ Changelog
   of 2). Port of the 19.0 fix.
 
 20.0.2.0.2 (2026-10-01)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Migration to 20.0, including the automatic receipt fix (RECEIPT-001).
   Adapted to the Odoo 20 API: units of measure on purchase lines and
@@ -221,7 +243,7 @@ Changelog
   expressed.
 
 19.0.2.0.2 (2026-10-01)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Automatic receipt no longer deletes the receipt moves (RECEIPT-001):
   the ordered quantity is set on each move with a demand and the move is
@@ -229,7 +251,7 @@ Changelog
   in stock.
 
 19.0.2.0.1 (2026-09-29)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Own module icon, instead of the generic gears it had.
 

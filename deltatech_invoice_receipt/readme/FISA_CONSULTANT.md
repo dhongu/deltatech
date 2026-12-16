@@ -92,9 +92,13 @@ achiziție), apoi apăsați **Confirmă**.
 ![Formularul facturii de furnizor în ciornă pentru Papetărie Distribuție SRL, referința FF-2026-0101, două linii cu produse stocabile, fără document de achiziție; butonul Confirmă și Data facturii sunt marcate](static/description/01_factura_furnizor.png)
 
 **Factură asociată parțial:** dacă un produs stocabil de pe o linie neasociată există deja pe o
-comandă legată de factură, confirmarea se oprește înainte de a adăuga linii. Verificați cantitățile
-și recepțiile, apoi folosiți „Potrivire achiziții”. Pentru o cantitate suplimentară reală,
+comandă legată de factură, pe o linie neasociată acestei facturi sau cu cantitate rămasă de facturat,
+confirmarea se oprește înainte de a adăuga linii. Verificați cantitățile
+și recepțiile, apoi folosiți butonul **Potrivire CA** (Potrivire achiziție). Pentru o cantitate suplimentară reală,
 actualizați întâi comanda și asociați linia. Nu validați recepția doar pentru a elimina mesajul.
+
+Dacă linia din comandă e deja facturată integral prin această factură, o linie în plus cu același
+produs (de exemplu marfă gratuită) se adaugă pe comandă ca linie nouă.
 
 ### Pasul 2 — Comanda de achiziție se generează din factură
 
@@ -199,7 +203,6 @@ transferului de retur; configurarea categoriilor și a conturilor de stoc; notel
 
 - [ ] Pe o comandă cu A și B, legați doar A de factură. Confirmați: factura rămâne în ciornă,
   B nu se dublează și recepția rămâne neschimbată. Asociați B înainte de a reîncerca.
-
 - [ ] Factura are **Data facturii**; fără ea, **Confirmă** dă eroare.
 - [ ] La prima **Confirmă**, factura rămâne ciornă, apare butonul **Achiziții** și o notă cu legătura către comandă.
 - [ ] Comanda generată e **Cerere de ofertă** și are compania facturii (tab **Alte informații → Companie**).
@@ -217,6 +220,7 @@ transferului de retur; configurarea categoriilor și a conturilor de stoc; notel
 |---|---|---|
 | Vă rugăm să introduceți data facturii | **Confirmă** pe o factură de furnizor fără **Data facturii** | Completați data facturii |
 | Please confirm purchase order before posting invoice (notificare; titlul *Confirm purchase order*) | Comanda generată e încă cerere de ofertă | Deschideți comanda din butonul **Achiziții**, apăsați **Confirmă comanda**, apoi **Confirmă** pe factură. Textul notificării nu e tradus în română |
+| Produse aflate deja pe o comandă de achiziție asociată: … | Factură asociată parțial: produsul de pe o linie neasociată există pe comanda legată, pe o linie neasociată facturii sau cu cantitate rămasă de facturat | Asociați linia facturii cu linia comenzii din butonul **Potrivire CA**, apoi **Confirmă**. Pentru o cantitate suplimentară, actualizați întâi comanda |
 | Solicitarea de transfer nu poate fi validată! | Recepția nu poate fi rezervată la postare (de exemplu configurare de locații) | Verificați recepția și configurarea depozitului |
 
 ## 10. Capturi de ecran

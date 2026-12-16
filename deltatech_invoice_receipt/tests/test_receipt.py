@@ -167,6 +167,28 @@ class TestAccountInvoice(TransactionCase):
         self.assertEqual(len(order.order_line), 2)
         self.assertEqual(invoice.invoice_line_ids.purchase_line_id, order.order_line)
 
+    def test_partial_bill_adds_extra_line_of_fully_billed_product(self):
+        """The order line is fully billed here: free goods of the same product are an addition."""
+        order = self._create_confirmed_purchase()
+        original = order.order_line
+        invoice = self._partial_bill(order, [self.product])
+        invoice.add_to_purchase()
+        extra = order.order_line - original
+        self.assertEqual(len(extra), 1)
+        self.assertEqual(extra.product_qty, 2)
+        self.assertEqual(original.product_qty, 5)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, original | extra)
+
+    def test_partial_bill_blocks_product_with_quantity_left_to_bill(self):
+        """10 ordered, 5 matched: the other bill line belongs to the quantity already ordered."""
+        order = self._create_confirmed_purchase(qty=10)
+        original = order.order_line
+        invoice = self._partial_bill(order, [self.product])
+        with self.assertRaisesRegex(UserError, "Test Product"):
+            invoice.action_post()
+        self.assertEqual(order.order_line, original)
+        self.assertEqual(original.product_qty, 10)
+
     def _assert_received(self, purchase_order, qty, location=None):
         receipts = purchase_order.picking_ids.filtered(lambda p: p.picking_type_id.code == "incoming")
         self.assertEqual(receipts.mapped("state"), ["done"], "The receipt should be validated, without backorder.")
