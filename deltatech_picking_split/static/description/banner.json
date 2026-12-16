@@ -3,5 +3,6 @@
   "summary": "Create backorders manually, on your terms",
   "icon": "truck",
   "features": ["Manual backorder generation", "Choose the quantity to keep", "Validated on the server side"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

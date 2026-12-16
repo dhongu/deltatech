@@ -16,11 +16,14 @@ Payment Terms in Working Days
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_payment_term_working_days
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_payment_term_working_days/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_payment_term_working_days
-    :alt: 12 automated tests · 93% code coverage
+    :alt: 14 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module lets a payment term count its days in working days instead
 of calendar days, and move a due date that falls on a weekend or on a
@@ -83,11 +86,23 @@ entered by hand.
 Usage
 =====
 
+Public holidays
+---------------
+
+The working days skip the weekends and the public holidays of the
+company: the time off with no resource, entered for each year (see
+Configuration).
+
+|Resource Time Off list with the 16 Romanian public holidays of 2026,
+from New Year to the second day of Christmas, with no resource and no
+working schedule|
+
 Counting a payment term in working days
 ---------------------------------------
 
-1. Go to **Accounting > Configuration > Payment Terms** and open or
-   create a payment term.
+1. Go to **Invoicing > Configuration > Payment Terms** (**Accounting >
+   Configuration > Payment Terms** with Accounting) and open or create a
+   payment term.
 
 2. On each line under **Due Terms**, choose **Count**:
 
@@ -105,11 +120,13 @@ Counting a payment term in working days
 4. Save. The new due dates apply to the invoices and bills created or
    reset to draft from now on; posted invoices keep their due dates.
 
-|Payment term with a line in working days, a line in calendar days and
-the option to move to the next working day|
+|Payment term with a first line counted in Working Days, a second one in
+Calendar Days, Move to the Next Working Day ticked and the Preview for
+April 9, 2026 with the installments due on April 16 and May 11, 2026|
 
 The **Preview** on the right shows the due dates computed with the
-company calendar for the example date.
+company calendar for the example date (today by default; April 9, 2026
+in the screenshot).
 
 Examples
 --------
@@ -137,10 +154,18 @@ With a Monday-to-Friday schedule and the 2026 Romanian public holidays:
 An invoice of Thursday 09.04.2026 with the term above: the first
 installment (3 working days) skips Good Friday, Easter and Easter Monday
 and falls due on 16.04.2026; the second one (30 calendar days, Saturday
-09.05.2026) moves to Monday 11.05.2026. The printed invoice lists both
-due dates.
+09.05.2026) moves to Monday 11.05.2026. On the **Journal Items** tab of
+the invoice, show the optional **Due Date** column: each receivable line
+carries the due date of its installment.
 
-|Printed invoice with the installments and their due dates|
+|Invoice of April 9 on the Journal Items tab: the income on 704000, the
+VAT on 442700 and the two receivable lines of 605.00 lei due on Apr 16
+and May 11, the due dates highlighted|
+
+The printed invoice lists both installments with their due dates.
+
+|Printed invoice, in the language of the Romanian customer, with the
+installments due on 16.04.2026 and 11.05.2026|
 
 Legal ceiling
 -------------
@@ -150,14 +175,28 @@ the invoice date, a warning is shown on the payment term. The overdue
 days, and the late payment interest, are still counted in calendar days
 from the day after the (moved) due date.
 
-|Warning on a payment term of 45 working days|
+|Payment term of 45 working days with the yellow warning that a line
+counted in working days may exceed 60 calendar days after the invoice
+date|
 
-.. |Payment term with a line in working days, a line in calendar days and the option to move to the next working day| image:: https://apps.odoocdn.com/apps/assets/20.0/deltatech_payment_term_working_days/working_days_payment_term.png
-.. |Printed invoice with the installments and their due dates| image:: https://apps.odoocdn.com/apps/assets/20.0/deltatech_payment_term_working_days/working_days_invoice_due_dates.png
-.. |Warning on a payment term of 45 working days| image:: https://apps.odoocdn.com/apps/assets/20.0/deltatech_payment_term_working_days/working_days_legal_warning.png
+.. |Resource Time Off list with the 16 Romanian public holidays of 2026, from New Year to the second day of Christmas, with no resource and no working schedule| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term_working_days/static/description/en/01_sarbatori_legale.png
+.. |Payment term with a first line counted in Working Days, a second one in Calendar Days, Move to the Next Working Day ticked and the Preview for April 9, 2026 with the installments due on April 16 and May 11, 2026| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term_working_days/static/description/en/02_termen_zile_lucratoare.png
+.. |Invoice of April 9 on the Journal Items tab: the income on 704000, the VAT on 442700 and the two receivable lines of 605.00 lei due on Apr 16 and May 11, the due dates highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term_working_days/static/description/en/04_factura_scadente.png
+.. |Printed invoice, in the language of the Romanian customer, with the installments due on 16.04.2026 and 11.05.2026| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term_working_days/static/description/en/05_factura_tiparita.png
+.. |Payment term of 45 working days with the yellow warning that a line counted in working days may exceed 60 calendar days after the invoice date| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term_working_days/static/description/en/03_avertisment_plafon_legal.png
 
 Changelog
 =========
+
+20.0.1.0.2 (2026-12-01)
+-----------------------
+
+- Docs: consultant sheet (``readme/FISA_CONSULTANT.md``, in Romanian)
+  with five screenshots of the flow: public holidays, payment term,
+  legal ceiling warning, journal items of the invoice with the due dates
+  and printed invoice. The same screenshots in English for
+  ``readme/USAGE.md``, plus the demo GIF of the Apps page (port of
+  19.0.1.0.2, screenshots regenerated on Odoo 20). No code change.
 
 20.0.1.0.1 (2026-10-12)
 -----------------------

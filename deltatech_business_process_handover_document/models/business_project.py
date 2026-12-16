@@ -10,6 +10,10 @@ class BusinessProject(models.Model):
         help="If set, the handover document only includes processes (and their tests) "
         "in this implementation stage. Leave empty to include all processes.",
     )
+    handover_hide_duration = fields.Boolean(
+        string="Hide Development Duration",
+        help="If checked, the Duration column is left out of the Custom Developments table in the handover document.",
+    )
     handover_process_ids = fields.Many2many(
         "business.process",
         string="Handover Processes",

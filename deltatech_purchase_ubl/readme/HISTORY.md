@@ -1,4 +1,52 @@
-## 20.0.1.4.16 (2026-11-02)
+## 20.0.1.5.4 (2026-12-11)
+
+- The warning shown before import on an order that already has lines now matches what the
+  import does: the existing lines that match the source document are updated and the source
+  lines for products not on the order are added as new order lines. It used to say that new
+  lines would not be added.
+
+## 20.0.1.5.3 (2026-12-08)
+
+- An electronic bill (e.g. received from the Romanian SPV) is no longer linked to a purchase
+  order that has nothing to invoice yet. Odoo replaced the bill lines with the order lines at
+  the quantity still to invoice: on an order billed on received quantities, before the receipt
+  (or dropship transfer) is validated, that is zero, so the bill stayed as an empty draft and
+  the order read as invoiced. The bill now keeps the lines of the document.
+- When the bill does take the order lines, it keeps the supplier's invoice number in the
+  reference instead of the order's vendor reference (often empty).
+- Consultant sheet: step 8 (electronic bill received from the SPV), checks and symptom for
+  the empty SPV bill.
+
+## 20.0.1.5.2 (2026-12-03)
+
+- The automatic import from an attached XML now runs in a savepoint: when the import fails
+  (for example the receipt is refused by Valuation Guard), the order lines and vendor prices
+  changed so far are rolled back instead of staying half applied. The error is logged, noted
+  in the chatter and a review activity is scheduled; attaching the XML is not blocked.
+  Refs #3863.
+
+## 20.0.1.5.1 (2026-11-20)
+
+- A price declared per 100 or 1,000 units (`BaseQuantity`) is no longer taken as the price of
+  one unit on the order line and in the vendor prices (fix in `deltatech_account_ubl_import`), unless the line total shows that the program filled
+  `BaseQuantity` wrongly (e.g. with the line quantity): then the price is kept and a warning is logged.
+  Fixes #3590.
+- Importing a partial invoice on an order already invoiced in part no longer overwrites the
+  ordered quantity with the quantity of the invoice: the ordered quantity is never lowered below
+  the quantity already invoiced plus the quantity of the document (a line already fully invoiced
+  is left as it is), and importing the same
+  invoice again does not change it. The vendor bill takes the quantity of the document for
+  products billed on ordered quantities; for products billed on received quantities a warning
+  reports the difference. Fixes #3591.
+
+## 20.0.1.5.0 (2026-11-20)
+
+- The UBL reader and the product matcher moved to the new base module
+  `deltatech_account_ubl_import`, installed automatically as a dependency. They are now shared
+  with the vendor bill review (`deltatech_vendor_bill_ubl_review`). The import works as before;
+  `purchase.invoice.import.mixin` keeps its name, so the modules that extend it are unchanged.
+
+## 20.0.1.4.22 (2026-11-02)
 
 - Fixed: importing an invoice with *Update vendor prices* checked no longer resets the lead time
   (`delay`) of the existing vendor line to 1 day; only the price (converted to the line unit), currency and code are updated.

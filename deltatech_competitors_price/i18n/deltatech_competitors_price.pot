@@ -144,3 +144,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_competitors_price.field_deltatech_competitor_price__product_url
 msgid "Product URL"
 msgstr ""
+
+#. module: deltatech_competitors_price
+#. odoo-python
+#: code:addons/deltatech_competitors_price/models/competitor_price.py:0
+msgid "Unknown currency on page: %s"
+msgstr ""

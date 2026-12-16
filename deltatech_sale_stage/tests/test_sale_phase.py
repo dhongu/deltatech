@@ -100,10 +100,17 @@ class TestSaleOrder(common.TransactionCase):
 
     def test_onchange_phase_id(self):
         # Test the onchange_phase_id method
+        # comanda nefacturată nu poate primi faza „facturată”
         self.sale_order.phase_id = self.phase_invoiced
-        self.sale_order.invoice_status = "invoiced"
+        self.sale_order.invoice_status = "to invoice"
         with self.assertRaises(UserError):
             self.sale_order.onchange_phase_id()
+
+    def test_onchange_phase_id_invoiced(self):
+        # comanda complet facturată poate primi faza „facturată”
+        self.sale_order.phase_id = self.phase_invoiced
+        self.sale_order.invoice_status = "invoiced"
+        self.sale_order.onchange_phase_id()
 
     def test_action_confirm(self):
         # Test the action_confirm method
@@ -151,3 +158,25 @@ class TestSaleOrderInvoicedPhase(AccountTestInvoicingCommon):
         invoice.action_post()
         self.assertEqual(order.invoice_status, "invoiced")
         self.assertEqual(order.phase_id, self.phase_invoiced)
+
+    def test_phase_action_ignores_caller_active_ids(self):
+        # acțiunea fazei lucrează doar pe comanda curentă, nu pe active_ids ale apelantului
+        model = self.env["ir.model"]._get("sale.order")
+        action = self.env["ir.actions.server"].create(
+            {
+                "name": "Phase action",
+                "model_id": model.id,
+                "state": "code",
+                "code": "records.write({'note': 'ran %s' % len(records)})",
+            }
+        )
+        self.phase_confirmed.action_id = action
+        vals = {
+            "partner_id": self.partner_a.id,
+            "order_line": [(0, 0, {"product_id": self.service.id, "product_uom_qty": 1})],
+        }
+        order = self.env["sale.order"].create(vals)
+        other = self.env["sale.order"].create(vals)
+        order.with_context(active_ids=[order.id, other.id]).write({"phase_id": self.phase_confirmed.id})
+        self.assertEqual(order.note and "ran 1" in order.note, True)
+        self.assertNotIn("ran", other.note or "")

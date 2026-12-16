@@ -16,11 +16,14 @@ Template BoMs for Variants
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_bom
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_mrp_bom/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2081%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_mrp_bom
     :alt: 10 automated tests · 81% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module enhances the management of Bills of Materials (BoM) in Odoo
 by introducing a template-based approach for product variants. It
@@ -79,6 +82,12 @@ configuration.
 
 Changelog
 =========
+
+20.0.1.0.8 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Template BoMs for Variants* (was *MRP Bom*).
+  The technical name ``deltatech_mrp_bom`` does not change.
 
 20.0.1.0.7 (2026-10-08)
 -----------------------

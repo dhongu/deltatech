@@ -6,5 +6,6 @@
     "Lines must come from a sale or purchase",
     "Block quantities above the demand",
     "Exemption group for chosen users"
-  ]
+  ],
+  "screenshot": "abstract"
 }

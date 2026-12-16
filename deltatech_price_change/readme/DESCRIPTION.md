@@ -17,9 +17,13 @@ and its report (the price change minutes).
   the document date that are not in another document, one line for each product and day, with the
   stock quantity and the old, new and difference amounts. The confirmation does not write any
   price, the prices are already changed.
+- The line quantity is the stock in the document's warehouse and location: changing them on a
+  draft recomputes the quantities, and the confirmation takes the stock at that moment. Warehouse
+  and location are read-only once the document is done.
 - Type *In product*: the new prices are written in the products at confirmation.
 - Type *In pricelist*: the new prices are written as fixed prices in the pricelists at
-  confirmation.
+  confirmation. Only the ordinary price rule of the product (minimum quantity at most 1, same
+  validity dates) is replaced; the quantity tiers and the rules of the variants are kept.
 - At confirmation, a document without a location is split into one document for each internal
   location with stock of its products.
 - The report shows the prices with and without taxes, the amounts and the signatures.

@@ -16,11 +16,14 @@ Payment Term Rate Wizard
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_payment_term
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2099%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_payment_term/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_payment_term
-    :alt: 11 automated tests · 99% code coverage
+    :alt: 15 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module helps finance and sales teams quickly generate structured
 installment payment terms in Odoo, eliminating the need to manually
@@ -35,20 +38,26 @@ dates automatically.
   amount/percentage, number of installments, day of the month) generates
   a full ``account.payment.term`` schedule in one click.
 - **Percentage and fixed-amount modes** — supports both percent-based
-  and fixed-value installment plans; the last line always uses the
-  "balance" type to absorb rounding.
+  and fixed-value installment plans; the last line takes the remainder,
+  so rounding differences are absorbed and the percentages always add up
+  to 100%.
+- **Rates on a chosen day of the month** — the advance is due on the
+  invoice date and each rate on the selected day of the following
+  months, through an **Extra Months** offset on the payment term lines.
 - **Installment indicator on invoices** — the ``In Rates`` computed
   field on ``account.move`` flags invoices whose payment term contains
   more than one line, allowing easy filtering and reporting.
 - **Installment indicator on sale orders** — same flag
   (``Sale in Rates``) on ``sale.order`` so the sales team can identify
   orders with split payment terms at a glance.
-- **Quick access from multiple documents** — a **Rates** smart button on
-  invoices and on partner forms opens the related journal entries for
-  that payment schedule.
-- **Wizard bound to Sale Order and Invoice** — the action is available
-  directly from the action menu of sale orders and invoices, so terms
-  can be regenerated without leaving the document.
+- **Rates at a glance** — a **Rates** smart button on customer invoices
+  lists the receivable lines of the invoice, one per rate, with due date
+  and residual; on the partner form it lists the open rates of the
+  partner's posted invoices.
+- **Wizard in the Actions menu of Sale Orders and Invoices** — the
+  wizard can also be started from the Actions menu of sale orders and
+  invoices; it then creates a new payment term, to be selected on the
+  document.
 
 **Table of contents**
 
@@ -58,63 +67,138 @@ dates automatically.
 Usage
 =====
 
-Generating a payment term from the Payment Terms form
------------------------------------------------------
+Generating the installments of a payment term
+---------------------------------------------
 
-1. Go to **Accounting > Configuration > Payment Terms**.
-2. Open an existing payment term or create a new one.
-3. Click the **Create Rate** button in the form header.
-4. Fill in the wizard fields:
+1. Go to **Invoicing > Configuration > Payment Terms** (or **Accounting
+   > Configuration > Payment Terms**), open a payment term or create a
+   new one with just its name, and click **Create Rate** in the form
+   header.
 
-   - **Name** — label for the payment term.
-   - **Type** — choose ``Percent`` (installments as a percentage of the
-     total) or ``Fixed Amount`` (installments as a fixed monetary
-     value).
-   - **Advance** — down-payment amount or percentage due immediately
-     (day 0).
-   - **Number of rates** — how many installments follow the advance.
-   - **Rate Value** — fixed monetary value per installment (visible only
-     when Type = Fixed Amount).
-   - **Day of the Month** — calendar day on which each installment falls
-     due (e.g. ``15`` means every 15th of the month).
+   |Payment term form with its default single line (100% Percent, 0 days
+   after invoice date) and the Create Rate button highlighted|
 
-5. Click **Apply**. The existing lines are replaced with the generated
-   schedule. The last line is automatically set to "balance" to absorb
-   any rounding difference.
+2. The **Payment Term Rate Wizard** takes the name of the term. Fill in:
 
-Generating a payment term from a Sale Order
--------------------------------------------
+   - **Type** — ``Percent`` (advance and rates as a percentage of the
+     invoice total) or ``Fixed Amount`` (advance and rates as amounts in
+     the invoice currency);
+   - **Day of the Month** — the day each rate falls due (e.g. ``15``);
+     days 29–31 fall on the last day of shorter months;
+   - **Number of rates** — how many rates follow the advance; it starts
+     from the current number of lines minus one, so it is 0 on a new
+     term;
+   - **Advance** — percentage (0–100) or amount due on the invoice date;
+   - **Rate Value** — amount of each rate, shown only with
+     ``Fixed Amount``.
 
-1. Open a sale order (**Sales > Orders > Orders**).
-2. From the **Action** menu (cog icon), select **Payment Term Rate
-   Wizard**.
-3. Complete the wizard as described above and click **Apply**. The
-   ``Sale in Rates`` indicator on the order is updated automatically.
+   Click **Apply**. The existing lines of the term are replaced.
 
-Generating a payment term from an Invoice
------------------------------------------
+   |Rate wizard filled with Type Percent, Day of the Month 15, Number of
+   rates 3, Advance 30 and the Apply button highlighted|
 
-1. Open a customer invoice (**Accounting > Customers > Invoices**).
-2. From the **Action** menu, select **Payment Term Rate Wizard**.
-3. Complete the wizard and click **Apply**. The ``In Rates`` field on
-   the invoice reflects whether the assigned term has more than one
-   installment line.
+3. The term now has the advance, due on the invoice date, and one line
+   per rate, due on the selected day of each following month ("Days end
+   of month on the" due type, moved by the **Extra Months** column added
+   by the module). Rates are rounded down and the last line takes the
+   remainder, so the lines always add up to 100%. Check the amounts and
+   dates in the **Preview** before using the term. With
+   ``Fixed Amount``, the last rate is the remainder of the invoice, not
+   the **Rate Value**.
 
-Viewing installment entries from an Invoice
--------------------------------------------
+   |Generated payment term: a 30% advance on the invoice date and three
+   23.33% rates on the 15th with Extra Months 0, 1 and 2, and the
+   Preview with the four due dates|
 
-On any posted invoice that uses a multi-line payment term, click the
-**Rates** smart button (top-right button box) to open the related
-journal entries for that payment schedule.
-
-Viewing installment entries from a Partner
+Using the term on sale orders and invoices
 ------------------------------------------
 
-On any partner form, click the **Rates** smart button to see all journal
-entries linked to installment payment terms for that partner.
+4. Select the term in **Payment Terms** on a sale order (**Sales >
+   Orders > Orders**). The **Sale in Rates** flag is set automatically
+   when the term has more than one line; it is stored, so it can be used
+   in filters and groupings. The term passes from the order to its
+   invoice.
+
+   |Confirmed sale order with the generated payment term and the Sale in
+   Rates flag highlighted|
+
+5. On the customer invoice (**Invoicing > Customers > Invoices**), the
+   **In Rates** flag shows the same thing, and the **Rates** smart
+   button appears on customer invoices and credit notes.
+
+   |Posted customer invoice with the In Rates flag and the Rates smart
+   button highlighted|
+
+6. Click **Rates** to list the receivable lines of the invoice, one per
+   rate, with their due date, amount and residual. The debit total is
+   the invoice total; the residual of a rate drops as payments are
+   reconciled with it.
+
+   |Rates of the invoice: four receivable lines, the advance due on the
+   invoice date and three rates on the 15th of the following months,
+   totalling the invoice amount|
+
+Following the open rates of a customer
+--------------------------------------
+
+7. The **Rates** smart button is also on the partner form (**Invoicing >
+   Customers > Customers**).
+
+   |Customer form with the Rates smart button highlighted|
+
+8. It lists the open (not reconciled) receivable due lines of the
+   partner's posted invoices, whatever their payment term. Overdue rates
+   show their due date in red; a fully paid rate leaves the list.
+
+   |Open rates of the customer from two invoices, with the overdue
+   advance of last month's invoice and the total residual still to
+   collect|
+
+Running the wizard from a sale order or an invoice
+--------------------------------------------------
+
+The wizard is also in the **Actions** (gear) menu of sale orders and
+invoices. Started from there, it creates a **new** payment term with the
+name entered in the wizard; the term is not set on the document, so
+select it afterwards in its **Payment Terms** field. To change an
+existing term, start from the payment term form.
+
+.. |Payment term form with its default single line (100% Percent, 0 days after invoice date) and the Create Rate button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/01_termen_plata_generare_rate.png
+.. |Rate wizard filled with Type Percent, Day of the Month 15, Number of rates 3, Advance 30 and the Apply button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/02_asistent_rate.png
+.. |Generated payment term: a 30% advance on the invoice date and three 23.33% rates on the 15th with Extra Months 0, 1 and 2, and the Preview with the four due dates| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/03_termen_plata_rate_generate.png
+.. |Confirmed sale order with the generated payment term and the Sale in Rates flag highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/04_comanda_vanzare_in_rate.png
+.. |Posted customer invoice with the In Rates flag and the Rates smart button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/05_factura_in_rate.png
+.. |Rates of the invoice: four receivable lines, the advance due on the invoice date and three rates on the 15th of the following months, totalling the invoice amount| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/06_factura_lista_rate.png
+.. |Customer form with the Rates smart button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/07_partener_buton_rate.png
+.. |Open rates of the customer from two invoices, with the overdue advance of last month's invoice and the total residual still to collect| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_payment_term/static/description/en/08_partener_lista_rate.png
 
 Changelog
 =========
+
+20.0.2.0.8 (2026-12-01)
+-----------------------
+
+- Consultant sheet (``readme/FISA_CONSULTANT.md``) with screenshots
+  generated by ``tests/test_screenshots.py`` (RO for the sheet, EN for
+  the usage page, plus the demo GIF). The usage page and the description
+  now say what the code does: the wizard started from a sale order or an
+  invoice creates a new payment term that is not set on the document,
+  and the partner **Rates** button lists all open receivable due lines
+  of posted invoices. Romanian translation completed (wizard title,
+  Apply/Cancel, Percent/Fixed Amount, Extra Months, constraint
+  messages); the **Extra Months** column of the payment term lines is
+  wider, so its label is no longer cut.
+
+20.0.2.0.7 (2026-12-01)
+-----------------------
+
+- Fix the rates wizard (forward-port of 19.0.2.0.8): the selected "Day
+  of the Month" was ignored and every rate fell 30, 60, 90... days after
+  the invoice date. The rates now use the "Days end of month on the" due
+  type with a new "Extra Months" offset on the payment term lines, so
+  rate N is due on the selected day of the N-th month after the invoice
+  (clamped to the month end, e.g. day 31 gives February 28/29). The
+  advance stays due on the invoice date.
 
 20.0.2.0.6 (2026-10-11)
 -----------------------

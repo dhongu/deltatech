@@ -19,9 +19,9 @@ Delivery and Payment
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_delivery_and_payment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-24%20automated%20tests%20%C2%B7%2099%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_delivery_and_payment
-    :alt: 21 automated tests · 100% code coverage
+    :alt: 24 automated tests · 99% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -43,8 +43,11 @@ Features
   maximum. An empty limit is not checked.
 - **Restrictions by customer tags**: a delivery method or a payment
   provider can be hidden from the customers that have one of its tags.
-  The tags of the customer's company (the commercial partner) are read
-  for both.
+  For payment providers the tags of the customer and of the customer's
+  company are read; for delivery methods, the tags of the customer's
+  company (commercial partner). For payment providers the restriction
+  applies at checkout and also when paying an invoice from the portal or
+  through a payment link.
 - **Check when paying**: the payment provider is checked again when the
   transaction is created, so a provider that is not allowed for the
   order is refused, also in the express checkout. The express checkout
@@ -121,7 +124,8 @@ a provider or a delivery method that is not enabled and published.
    which the provider is no longer offered (a total equal to the limit
    is still allowed; the limit is compared with the total in the order
    currency, without conversion); **Restrict Label** (2) hides the
-   provider from the customers whose **company** has one of the tags.
+   provider from the customers that have one of the tags, at checkout
+   and when paying an invoice from the portal or through a payment link.
 
    |Payment provider form, Restrictions group: Value Limit 1,500.00 and
    Restrict Label|
@@ -129,41 +133,54 @@ a provider or a delivery method that is not enabled and published.
 5. **Tag the customers** — on the customer (**Website → eCommerce →
    Customers**), fill in **Tags** (1).
 
-   |Customer form with the tag Provincie|
+   |Customer Maria Ionescu from Cluj-Napoca: the Tags field with
+   Provincie is highlighted|
 
 **Which tags are read**
 
-For delivery methods and for payment providers the module reads the tags
-of the customer's **company** (the commercial partner). A tag set on a
-company applies to all its contact persons; a tag set only on a contact
-person is not read.
+For delivery methods the module reads the tags of the customer's
+**company** (the commercial partner); for payment providers, the tags of
+the customer and of the customer's **company**. For a contact person of
+a company, a tag set only on the company is enough to hide both.
 
 **What the customer sees in the checkout**
 
-6. **Delivery step** — the **Delivery method** list (1) shows only the
-   methods left after the rules: here the cart weighs 3 kg and the
-   customer has the tag Provincie, so the pallet transport (from 50 kg)
-   and the local courier (hidden for Provincie) are missing.
+6.  **Delivery step** — the **Delivery method** list (1) shows only the
+    methods left after the rules: here the cart weighs 3 kg and the
+    customer has the tag Provincie, so the pallet transport (from 50 kg)
+    and the local courier (hidden for Provincie) are missing.
 
-   |Checkout Address step: only two delivery methods are offered|
+    |Checkout Address step: only two delivery methods are offered|
 
-7. **Payment step with the courier** — the **Payment method** list (1)
-   shows only the providers allowed with the chosen delivery method. The
-   customer sees the **payment method** name (Card, Cash on Delivery),
-   not the provider name from the backend.
+7.  **Payment step with the courier** — the **Payment method** list (1)
+    shows only the providers allowed with the chosen delivery method.
+    The customer sees the **payment method** name (Card, Cash on
+    Delivery), not the provider name from the backend.
 
-   |Checkout Payment step with the courier: Card and Cash on Delivery|
+    |Checkout Payment step with the courier: Card and Cash on Delivery|
 
-8. **Payment step with pickup** — with the pickup method only **Wire
-   Transfer** is left, the only provider allowed on it.
+8.  **Payment step with pickup** — with the pickup method only **Wire
+    Transfer** is left, the only provider allowed on it.
 
-   |Checkout Payment step with the pickup method: only Wire Transfer|
+    |Checkout Payment step with the pickup method: only Wire Transfer|
 
-9. **Above the value limit** — with 10 items the order total, taxes
-   included (2,317.15 lei), is above the 1,500 lei limit of Cash on
-   Delivery, so only **Card** is left.
+9.  **Above the value limit** — with 10 items the order total, taxes
+    included (2,317.15 lei), is above the 1,500 lei limit of Cash on
+    Delivery, so only **Card** is left.
 
-   |Checkout Payment step above the value limit: only Card|
+    |Checkout Payment step above the value limit: only Card|
+
+10. **Resellers without card payment** — put a tag (here *Revânzător
+    B2B*) in **Restrict Label** of the card provider and set it on the
+    reseller **company** only (1). Its contact persons no longer see
+    **Card** at checkout, nor when they pay an invoice from the portal
+    or through a payment link.
+
+    |Reseller company Auto Distribuție SRL: the Tags field with
+    Revânzător B2B is highlighted; the Contacts tab lists Andrei Pop|
+
+    |Checkout Payment step of the reseller's contact person: only Cash
+    on Delivery, no Card|
 
 **Standard rules that still apply**
 
@@ -194,14 +211,39 @@ person is not read.
 .. |Delivery method form: Weight limits 50.00 - 0.00 kg| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/02_livrare_limite_greutate.png
 .. |Delivery method form, Payment Acquirer tab: Restrict for partners with label with the tag Provincie| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/03_livrare_restrictie_eticheta.png
 .. |Payment provider form, Restrictions group: Value Limit 1,500.00 and Restrict Label| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/04_furnizor_plata_restrictii.png
-.. |Customer form with the tag Provincie| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/05_client_etichete.png
+.. |Customer Maria Ionescu from Cluj-Napoca: the Tags field with Provincie is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/05_client_etichete.png
 .. |Checkout Address step: only two delivery methods are offered| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/06_site_pas_livrare.png
 .. |Checkout Payment step with the courier: Card and Cash on Delivery| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/07_site_plata_curier.png
 .. |Checkout Payment step with the pickup method: only Wire Transfer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/08_site_plata_ridicare.png
 .. |Checkout Payment step above the value limit: only Card| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/09_site_plata_peste_limita.png
+.. |Reseller company Auto Distribuție SRL: the Tags field with Revânzător B2B is highlighted; the Contacts tab lists Andrei Pop| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/10_firma_revanzator_eticheta.png
+.. |Checkout Payment step of the reseller's contact person: only Cash on Delivery, no Card| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_and_payment/static/description/en/11_site_plata_revanzator.png
 
 Changelog
 =========
+
+20.0.2.2.3 (2026-11-20)
+-----------------------
+
+- Description: delivery methods read only the tags of the customer's
+  company; payment providers read the tags of the customer and of the
+  company.
+- Consultant sheet: demo data of the reseller step, which rules apply on
+  invoice payments and payment links. Reseller company in Romanian on
+  the screenshots; clearer image descriptions in USAGE.md.
+- Demo GIF of the checkout in Romanian and English
+  (``static/description/demo.gif``, ``en/demo.gif``).
+
+20.0.2.2.2 (2026-11-20)
+-----------------------
+
+- The tag restriction of a payment provider also reads the tags of the
+  customer's company, so a tag set only on the company hides the
+  provider for its contact persons too (as for delivery methods).
+- The tag restriction of a payment provider now also applies when there
+  is no order: paying an invoice from the portal, a payment link, saved
+  payment methods. The value limit and the providers allowed by the
+  delivery method still apply only to a sales order.
 
 20.0.2.2.1 (2026-11-03)
 -----------------------

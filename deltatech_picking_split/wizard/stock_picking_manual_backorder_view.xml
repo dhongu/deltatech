@@ -6,12 +6,9 @@
         <field name="model">stock.picking.manual.backorder</field>
         <field name="arch" type="xml">
             <form>
-                <group>
-
-                </group>
                 <field name="line_ids">
                     <list editable="bottom" create="0" delete="0">
-                        <field name="move_id" invisible="1" force_save="1" />
+                        <field name="move_id" column_invisible="1" force_save="1" />
                         <field name="product_id" force_save="1" />
                         <field name="product_uom_qty" force_save="1" />
                         <field name="kept_qty" />
@@ -19,9 +16,8 @@
                 </field>
 
                 <footer>
-                    <button name="do_create_backorder" string="Apply" type="object" class="oe_highlight" />
-                    or
-                    <button string="Cancel" class="oe_link" special="cancel" />
+                    <button name="do_create_backorder" string="Apply" type="object" class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
                 </footer>
             </form>
         </field>
@@ -29,7 +25,7 @@
 
 
     <record id="action_manual_backorder" model="ir.actions.act_window">
-        <field name="name">Manual backorderr</field>
+        <field name="name">Manual Backorder</field>
         <field name="res_model">stock.picking.manual.backorder</field>
         <field name="binding_model_id" ref="stock.model_stock_picking" />
         <field name="binding_view_types">form</field>

@@ -190,3 +190,25 @@ class TestInvoicePickingCoverage(TransactionCase):
             bill.update_pickings()
             self.assertEqual(receipt.account_move_id, bill)
             self.assertEqual(receipt.to_invoice, still_to_bill)
+
+    def test_backorder_does_not_inherit_to_invoice(self):
+        """A partial delivery with backorder: the backorder is not flagged to invoice (#3915)."""
+        order = self._sale_order(self.product_a)
+        picking = order.picking_ids
+        picking.move_ids.quantity = 6.0
+        picking.move_ids.picked = True
+        action = picking.button_validate()
+        # the backorder wizard is returned, nothing validated yet
+        self.assertEqual(picking.state, "assigned")
+        self.assertFalse(picking.to_invoice)
+        wizard = (
+            self.env["stock.backorder.confirmation"]
+            .with_context(**action["context"])
+            .create({"pick_ids": [(6, 0, picking.ids)]})
+        )
+        wizard.process()
+        self.assertEqual(picking.state, "done")
+        self.assertTrue(picking.to_invoice)
+        backorder = order.picking_ids - picking
+        self.assertEqual(len(backorder), 1)
+        self.assertFalse(backorder.to_invoice)

@@ -1,3 +1,17 @@
+## 20.0.1.3.3 (2026-12-16)
+
+- **Print lots only** proposes only the lots with stock in the selected warehouse, from both the
+  product and the product template. From the product variant it also proposed the lots of other
+  warehouses and the lots with zero stock, each with a label to print. A lot found in several
+  locations of the warehouse gives a single label line.
+
+## 20.0.1.3.2 (2026-11-27)
+
+- A barcode that is not a valid EAN-13 is printed on the label as it is, in Code128. It was
+  drawn as EAN-13, which recomputes the last digit: an internal code with a wrong check digit
+  came out as a different code, sometimes another product's (5555500000372 printed as
+  5555500000371), and a code with letters stopped the report.
+
 ## 20.0.1.3.1 (2026-10-22)
 
 - Without a price list, the price on the labels uses the currency of the product (of its company).

@@ -8,6 +8,7 @@ class PaymentForecast(models.Model):
     _name = "payment.forecast"
     _description = "Payment forecast"
     _order = "id desc"
+    _rec_name = "move_id"
 
     days = fields.Char(string="Days")
     company_id = fields.Many2one("res.company", string="Company", index=True, default=lambda self: self.env.company)
@@ -19,7 +20,8 @@ class PaymentForecast(models.Model):
     move_due_date = fields.Date(string="Invoice due date")
     move_amount = fields.Monetary("Invoice amount", currency_field="currency_id")
     journal_id = fields.Many2one("account.journal", string="Journal")
-    move_type = fields.Selection([("incoming", "Incoming"), ("outgoing", "Outgoing")])
+    # the keys follow the wizard (customer invoices are "outgoing"); the labels follow the money
+    move_type = fields.Selection([("incoming", "Vendor payments"), ("outgoing", "Customer receipts")])
 
     # will be used for theoretical amount reporting
     move_amount_residual = fields.Monetary("Invoice amount residual", currency_field="currency_id")

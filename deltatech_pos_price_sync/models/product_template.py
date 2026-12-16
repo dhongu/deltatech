@@ -14,7 +14,9 @@ class ProductTemplate(models.Model):
         templates_to_notify = (
             self.filtered("available_in_pos") if PRICE_FIELDS & vals.keys() else self.env["product.template"]
         )
-        res = super().write(vals)
+        # A template standard_price write reaches product.product.write through the
+        # inverse; tell the variant hook to stay quiet, the template notifies once (#4106).
+        res = super(ProductTemplate, self.with_context(pos_price_sync_skip_variant=True)).write(vals)
         templates_to_notify._notify_pos_price_change()
         return res
 
@@ -32,6 +34,21 @@ class ProductTemplate(models.Model):
             templates = self.filtered(lambda t, c=config: not t.company_id or t.company_id == c.company_id)
             if not templates:
                 continue
-            data = self._load_pos_data_read(templates, config)
-            if data:
-                config._notify("PRICE_SYNCHRONISATION", {"product.template": data})
+            # Read in the destination config's company: standard_price is company-dependent and
+            # the core loader filters taxes on env.company, so reading in the writer's company
+            # would push company A's cost/taxes to the POS of company B (#4105). sudo() because
+            # the writer may not have access to that company; these are the same values the
+            # destination POS loads anyway, and company-restricted templates are filtered above.
+            company = config.company_id
+            loader = self.env["product.template"].sudo().with_company(company)
+            data = loader._load_pos_data_read(templates.sudo().with_company(company), config)
+            if not data:
+                continue
+            payload = {"product.template": data}
+            # The order line cost (pos_order_line.getTotalCost) reads product.product.standard_price,
+            # the company-dependent value the variant owns: push the variants too (#4106).
+            variants = templates.sudo().with_company(company).product_variant_ids
+            if variants:
+                variant_loader = self.env["product.product"].sudo().with_company(company)
+                payload["product.product"] = variant_loader._load_pos_data_read(variants, config)
+            config._notify("PRICE_SYNCHRONISATION", payload)

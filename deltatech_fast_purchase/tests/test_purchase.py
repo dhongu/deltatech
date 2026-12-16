@@ -2,12 +2,14 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
+from odoo.exceptions import UserError
 from odoo.tests import Form, tagged
-from odoo.tests.common import TransactionCase
+
+from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 
 @tagged("post_install", "-at_install")
-class TestPurchase(TransactionCase):
+class TestPurchase(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -101,6 +103,46 @@ class TestPurchase(TransactionCase):
         self.assertEqual(picking.state, "done")
         self.assertFalse(picking.notice)
 
+    def test_purchase_sent_confirm_to_invoice(self):
+        # FASTPUR-001: o cerere de oferta trimisa (sent) trebuie confirmata, receptionata si facturata
+        po = self._create_po()
+        po.write({"state": "sent"})
+        action = po.action_button_confirm_to_invoice()
+        self._check_received_and_billed(po, action)
+
+    def test_purchase_receive_method_confirm_to_invoice(self):
+        # politica de facturare pe cantitatea receptionata
+        (self.product_a | self.product_b).write({"purchase_method": "receive"})
+        po = self._create_po()
+        action = po.action_button_confirm_to_invoice()
+        self._check_received_and_billed(po, action)
+
+    def test_purchase_to_approve_stops(self):
+        # comanda care necesita aprobare nu trebuie receptionata si nici facturata
+        company = self.env.company
+        company.write({"po_double_validation": "two_step", "po_double_validation_amount": 1})
+        user = self.env["res.users"].create(
+            {
+                "name": "Purchase User",
+                "login": "fast_purchase_user",
+                "company_id": company.id,
+                "company_ids": [(6, 0, company.ids)],
+                "group_ids": [(6, 0, [self.env.ref("purchase.group_purchase_user").id])],
+            }
+        )
+        po = self._create_po()
+        with self.assertRaisesRegex(UserError, "could not be confirmed"):
+            po.with_user(user).action_button_confirm_to_invoice()
+        self.assertFalse(po.picking_ids)
+        self.assertFalse(po.invoice_ids)
+
+    def test_purchase_nothing_to_bill(self):
+        po = self._create_po()
+        po.action_button_confirm_to_invoice()
+        with self.assertRaisesRegex(UserError, "nothing to bill"):
+            po.action_button_confirm_to_invoice()
+        self.assertEqual(len(po.invoice_ids), 1)
+
     def test_picking_view_invoice(self):
         po = self._create_po()
         po.action_button_confirm_to_invoice()
@@ -108,8 +150,21 @@ class TestPurchase(TransactionCase):
         action = picking.action_view_invoice()
         self.assertEqual(action.get("res_id"), po.invoice_ids.id)
 
+    def test_picking_view_invoice_without_bill(self):
+        # receptie efectuata pe aviz, comanda inca nefacturata: butonul Factura nu deschide nimic
+        po = self._create_po()
+        po.button_confirm()
+        po.action_button_confirm_notice()
+        picking = po.picking_ids
+        picking.move_ids.picked = True
+        picking._action_done()
+        self.assertEqual(picking.state, "done")
+        self.assertFalse(po.invoice_ids)
+        self.assertFalse(picking.action_view_invoice())
+
     def test_picking_view_invoice_without_purchase(self):
-        picking_type = self.env.ref("stock.picking_type_in")
+        warehouse = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1)
+        picking_type = warehouse.in_type_id
         picking = self.env["stock.picking"].create(
             {
                 "picking_type_id": picking_type.id,

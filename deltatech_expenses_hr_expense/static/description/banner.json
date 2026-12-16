@@ -7,5 +7,6 @@
     "Send selected expenses to a report",
     "No double booking, released on cancel"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

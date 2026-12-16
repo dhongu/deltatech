@@ -51,12 +51,14 @@ Utilizatori**, secțiunea **„Decont Cheltuieli"**. Fiecare rol îl include pe 
 
 | Rol | Ce poate face |
 |---|---|
-| **Angajat** | vede și completează doar deconturile proprii |
+| **Angajat** | vede și completează doar deconturile proprii; le creează și le deschide fără drepturi contabile și fără acces la jurnale: jurnalul de numerar și jurnalul de diurnă se propun automat, iar la schimbarea modului de decontare i se alege jurnalul potrivit (casă sau bancă), fără a-i da drepturi pe jurnale |
 | **Aprobator** | vede toate deconturile; apasă **Avans** (aprobă și contabilizează acordarea avansului) |
 | **Contabil** | apasă **Validează** (contabilizează decontul) și **Invalidare**; poate șterge deconturi în Ciornă |
 
 Administratorii (grupul „Setări") primesc automat rolul de Contabil. Fără rolul potrivit,
-butoanele respective nu apar pe formular.
+butoanele respective nu apar pe formular. La fel, câmpurile de jurnal (**Jurnal de plată**, **Jurnal
+card firmă**, **Jurnal avansuri (542)** și **Jurnal diurnă**) apar doar utilizatorilor cu rolul Contabil
+sau cu drept de citire în contabilitate (`account.group_account_readonly`); Angajatul nu le vede.
 
 Meniul decontului se află în aplicația Facturare/Contabilitate, deci utilizatorul are nevoie și de un
 drept de acces în Facturare. Butonul „Deconturi" de pe fișa angajatului apare doar utilizatorilor care
@@ -154,10 +156,12 @@ Date minime pentru demo:
 
 Meniul este **Facturare → Furnizori → Decont Cheltuieli** (cu Enterprise: **Contabilitate →
 Furnizori → Decont Cheltuieli**). Apăsați **Nou**, alegeți **angajatul**, **modul de decontare**
-(implicit **Numerar**) și **jurnalul de plată** (jurnalul de numerar), completați **data avansului** (implicit data de azi),
+(implicit **Numerar**) și, dacă vedeți câmpul (Contabil sau drept de citire în contabilitate; Angajatul
+nu îl vede, iar jurnalul de numerar se propune automat), **jurnalul de plată**, completați **data avansului** (implicit data de azi),
 **data cheltuielii** (data decontului; se completează din data avansului dacă e goală), **ordinul de
 deplasare**, **avansul** acordat și, dacă e cazul, **diurna** (sumă/zi și număr de zile). În tabul
-„Alte informații" verificați **jurnalul de avansuri (542)**.
+„Alte informații" contabilul verifică **jurnalul de avansuri (542)** și **jurnalul de diurnă** (câmpuri
+ascunse Angajatului).
 
 **Moneda decontului** (câmpul **„Monedă"**, în antet, după jurnale; apare utilizatorilor cu
 monede multiple activate) se preia din registrul de casă ales: moneda registrului, sau moneda
@@ -192,8 +196,9 @@ contravaloarea în lei la cursul BNR din data avansului (casa este 5314).
 
 Adăugați liniile de cheltuieli: dată, referință (ce s-a cumpărat), **Total** = suma de pe bon sau
 factură, **cu TVA inclus**, taxa de achiziție, furnizor și contul de cheltuială. Modulul extrage
-baza și TVA-ul din total, oricum ar fi configurată taxa („inclusă în preț" sau „pe deasupra"); cu o
-taxă „pe deasupra" poate apărea o rotunjire de 1 ban față de bon. Alegeți cota corectă la data
+baza și TVA-ul din total, oricum ar fi configurată taxa („inclusă în preț" sau „pe deasupra"), iar
+totalul chitanței rămâne cel de pe bon. Cu o singură taxă procentuală „pe deasupra” (repartiție 100%),
+diferența de 1 ban dintre baza rotunjită și TVA-ul recalculat se absoarbe în TVA-ul chitanței. Alegeți cota corectă la data
 operațiunii (de ex. cazarea are 11%) și puneți taxă doar dacă documentul dă drept de deducere:
 factura sau un bon fiscal de cel mult 100 euro cu **codul de TVA al firmei** tipărit. Un bon fără cod
 de TVA sau peste 100 euro se introduce fără taxă, iar TVA-ul rămâne în cheltuială (pentru sume mari
@@ -205,14 +210,21 @@ pentru deplasări schimbați-l în **625**. Pe liniile „Plată furnizor” con
 completează automat cu **„Cont de plătit”** al furnizorului (401) și e doar pentru citire; dacă
 linia revine pe „Cheltuieli”, primește din nou contul implicit de cheltuieli.
 
-Taxa se completează doar pe liniile „Cheltuieli”. Pe „Plată furnizor” câmpul **Taxe** e doar pentru
-citire și se golește la schimbarea tipului: factura plătită are deja TVA-ul înregistrat, iar suma
-plătită este totalul liniei.
+Taxa se completează doar pe liniile „Cheltuieli”. Pe „Plată furnizor” și pe „Diurnă” câmpul **Taxe**
+e doar pentru citire și se golește la schimbarea tipului: factura plătită are deja TVA-ul înregistrat,
+iar diurna nu are TVA; suma liniei este totalul ei. Pe „Diurnă” contul se completează automat cu
+**„Cont diurnă”** al decontului (625 implicit) și se poate schimba pe linie (alegeți-l după ce ați completat celelalte câmpuri ale liniei), iar furnizorul nu e
+obligatoriu (nota se face pe angajat); furnizorul rămâne obligatoriu doar pe „Plată furnizor”.
 
 Fiecare linie are un **tip**:
 
 - **Cheltuieli** — justificată cu bon/factură; la validare se generează o **chitanță de achiziție** și
   decontarea din avans (vezi mai jos);
+- **Diurnă** — diurna unei deplasări, fără chitanță și fără TVA; se introduce direct suma liniei
+  (de ex. mai multe linii pentru mai multe deplasări, alături de diurna din antet, zile × sumă pe zi).
+  La validare, liniile de acest tip se contabilizează **Dr 625 = Cr 542** cu angajatul ca partener,
+  în aceeași notă cu diurna din antet. Se adună în **„Total Diurnă”** și, la „Card de firmă”, intră
+  în suma datorată angajatului;
 - **Plată furnizor** — angajatul a achitat direct o datorie a firmei către un furnizor (fără chitanță
   proprie și fără TVA pe linie); la validare se generează nota `Dr 401 = Cr 542`, pe totalul liniei, cu firma furnizorului pe 401 (chiar
   dacă pe linie e o persoană de contact a lui), care stinge facturile furnizorului ca o plată:
@@ -338,7 +350,10 @@ cheltuială 121 la 5,10 lei, cu plata suplimentară de 21: 542 este zero în val
   firmă: **Dr 401 = Cr 5125** al jurnalului cardului), câte o linie 401 pentru fiecare factură aleasă,
   reconciliată cu ea (fără facturi alese: cu cele mai vechi facturi deschise); restul nealocat:
   **Dr 4092 = Cr 401**;
-- **Diurnă** (la validare): **Dr 625 = Cr 542** (totalul diurnei), cu data cheltuielii;
+- **Diurnă** (la validare): **Dr 625 = Cr 542** (totalul diurnei), cu data cheltuielii; o singură
+  notă, cu câte o linie de debit pentru diurna din antet și pentru fiecare linie de tip „Diurnă”
+  (pe contul liniei, implicit 625) și un singur credit 542 pe total; în valută, creditul 542 este
+  egal cu suma debitelor, la cursul din data cheltuielii;
 - **Diferență** (la validare), cu data cheltuielii (a decontului), ca soldul 542 al angajatului să
   devină **zero**:
   - angajatul restituie restul avansului: **Dr 5311 = Cr 542** (în modul Virament: **Dr 5125 = Cr 542**);
@@ -498,8 +513,10 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] „Jurnal avansuri (542)" are contul implicit 542.
 - [ ] În modul Numerar, acordarea avansului produce nota Dr 542 = Cr 5311.
 - [ ] Utilizatorii au rolurile potrivite (Angajat / Aprobator / Contabil).
+- [ ] Angajatul fără grup contabil creează și deschide decontul fără eroarea „You are not allowed to access 'Journal'", iar câmpurile de jurnal nu apar pe formularul lui (le vede Contabilul).
 - [ ] Liniile de deplasare au contul 625, nu 623 implicit.
 - [ ] Un bon de 555 lei cu TVA 11% dă bază 500 și TVA 55; „Total chitanțe" este egal cu suma bonurilor.
+- [ ] Un bon de 199,85 lei cu TVA 21% „pe deasupra” dă bază 165,17 și TVA 34,68; chitanța are totalul 199,85, iar cu un avans tot de 199,85 lei nu apare nicio notă de diferență, iar 542 se închide la zero.
 - [ ] Diferența = cheltuieli + diurnă − avans (negativă = angajatul restituie).
 - [ ] Nota de diferență din casă are data decontului, nu data avansului.
 - [ ] O linie „Plată furnizor” are contul 401 din „Cont de plătit” al furnizorului, fără taxe, iar nota Dr 401 = Cr 542 e pe totalul liniei.
@@ -508,6 +525,7 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] Partea nealocată a plății trece pe 4092 (Dr 4092 = Cr 401), iar pe 401 nu rămâne sold debitor.
 - [ ] O plată furnizor fără facturi alese, mai mică decât facturile deschise, stinge întâi factura cea mai veche.
 - [ ] După invalidarea decontului, facturile plătite din el revin la „Neplătit”.
+- [ ] O linie de tip „Diurnă” nu are TVA, are contul 625 (din „Cont diurnă”), nu cere furnizor, iar la validare nota Dr 625 = Cr 542 cu angajatul se adună cu diurna din antet și linia intră în „Total Diurnă”.
 - [ ] Diurna se încadrează în plafonul fiscal sau surplusul a fost transmis la salarizare.
 - [ ] După validare, soldul contului 542 al angajatului este zero.
 - [ ] Virament: avansul ajunge pe 5125 (plăți în curs), nu pe contul băncii, iar jurnalul de plată este de bancă.
@@ -551,6 +569,7 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 | „… is paid with a company card: it has no advance …" | Mod Card de firmă cu avans diferit de zero | Lăsați avansul 0; retragerea de numerar cu cardul este un decont separat în modul Virament |
 | „The journal … is in <monedă>, but the expenses deduction … is in <monedă>." | Jurnalul de plată sau al cardului este în altă monedă decât decontul (jurnalul în valută primește doar note în moneda lui) | Alegeți un jurnal în moneda decontului; moneda decontului urmează jurnalul ales, deci nu o schimbați manual după aceea |
 | „The expenses deduction … is paid with a company card in <monedă>: the per diem is paid from the payment journal …, which is in <monedă>." | Mod Card de firmă cu jurnal de plată (cel din care se plătește diurna) într-o altă valută decât cardul | Alegeți un jurnal de plată în moneda cardului sau în moneda companiei |
+| „Select an expense account for the per diem line ...” („Alegeți un cont de cheltuieli pentru linia de diurnă ...”) | Linie de tip „Diurnă” al cărei cont a fost golit manual | Completați contul liniei (625) |
 | Plata furnizor rămâne cu sold debitor pe 401 | Planul de conturi nu are un cont 4092 | Creați contul 4092 sau reclasificați manual |
 | „Factura ... este alocată pe mai multe linii pentru ..., mai mult decât restul ei de plată ...” | Aceeași factură e aleasă pe mai multe linii „Plată furnizor” ale decontului, cu sume care împreună depășesc restul ei de plată | Micșorați sumele alocate pe linii |
 | „Factura ... trebuie să fie postată și să aibă o sumă alocată pozitivă.” | Factura aleasă a fost trecută în ciornă sau anulată, ori suma alocată e zero | Scoateți factura sau completați o sumă alocată pozitivă; repostați factura dacă e cazul |
@@ -561,7 +580,8 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 | „O factură poate fi alocată o singură dată pe o linie de plată furnizor.” | Aceeași factură a fost aleasă de două ori pe linie | Păstrați un singur rând pentru factură, cu suma totală alocată |
 | „Set the gain and loss exchange rate accounts (765/665) in the accounting settings of the company …" | Decont în valută cu diferență de curs la validare, iar compania nu are setate conturile de diferențe de curs | Setați conturile de câștig/pierdere din diferențe de curs (765/665) în Contabilitate → Configurare → Setări |
 | Contravaloarea în lei a unei note în valută este neașteptată | Cursul BNR lipsește sau este vechi pentru data notei (Odoo ia cursul zilei precedente) | Actualizați cursurile valutare și reluați decontul (Invalidare, apoi Avans / Validează) |
-| „Total chitanțe" diferă cu 1 ban de bon | Taxă „pe deasupra": TVA-ul se recalculează pe baza rotunjită | Folosiți o taxă „inclusă în preț" pentru potrivire exactă |
+| „The generated receipt does not match the gross amount of line ...” („Chitanța generată nu se potrivește cu suma brută a liniei ...”) | Linie cu o singură taxă procentuală „pe deasupra”, la care chitanța generată diferă de bon cu mai mult de 1 ban sau are alt grup de taxe (de ex. o poziție fiscală care schimbă taxa) | Verificați taxa liniei și poziția fiscală a furnizorului; folosiți o taxă „inclusă în preț” sau corectați taxa, apoi validați din nou |
+| „Total chitanțe" diferă cu 1 ban de bon | Linie cu mai multe taxe sau cu o taxă „pe deasupra” care nu e procentuală simplă (repartiție diferită de 100%): TVA-ul se recalculează pe baza rotunjită | Folosiți o taxă „inclusă în preț" pentru potrivire exactă |
 
 Pentru mesajele legate de preluarea cheltuielilor standard (`hr_expense`), vezi fișa modulului
 `deltatech_expenses_hr_expense`.
