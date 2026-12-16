@@ -202,51 +202,11 @@ class ProductPriceChange(models.Model):
                         {"list_price": line.new_price}
                     )
         for change in self.filtered(lambda ch: ch.type == "pricelist"):
-            pricelist_lines = []
             for line in change.line_ids:
                 if line.product_id and not line.price_change_id.use_product_template:
-                    # delete lines with the same product variant if found
-                    domain = [
-                        ("pricelist_id", "=", line.pricelist_id.id),
-                        ("product_id", "=", line.product_id.id),
-                        ("date_start", "=", line.pricelist_date_start),
-                        ("date_end", "=", line.pricelist_date_end),
-                    ]
-                    to_delete_lines = self.env["product.pricelist.item"].search(domain)
-                    to_delete_lines.unlink()
-                    price_list_vals = {
-                        "applied_on": "0_product_variant",
-                        "base": "list_price",
-                        "compute_price": "fixed",
-                        "pricelist_id": line.pricelist_id.id,
-                        "fixed_price": line.new_price,
-                        "product_id": line.product_id.id,
-                        "date_start": line.pricelist_date_start,
-                        "date_end": line.pricelist_date_end,
-                    }
-                    pricelist_lines.append(price_list_vals)
+                    line._set_pricelist_price("0_product_variant", "product_id", line.product_id)
                 if line.product_template_id and line.price_change_id.use_product_template:
-                    # delete lines with the same product variant if found
-                    domain = [
-                        ("pricelist_id", "=", line.pricelist_id.id),
-                        ("product_tmpl_id", "=", line.product_template_id.id),
-                        ("date_start", "=", line.pricelist_date_start),
-                        ("date_end", "=", line.pricelist_date_end),
-                    ]
-                    to_delete_lines = self.env["product.pricelist.item"].search(domain)
-                    to_delete_lines.unlink()
-                    price_list_vals = {
-                        "applied_on": "1_product",
-                        "base": "list_price",
-                        "compute_price": "fixed",
-                        "pricelist_id": line.pricelist_id.id,
-                        "fixed_price": line.new_price,
-                        "product_tmpl_id": line.product_template_id.id,
-                        "date_start": line.pricelist_date_start,
-                        "date_end": line.pricelist_date_end,
-                    }
-                    pricelist_lines.append(price_list_vals)
-            self.env["product.pricelist.item"].create(pricelist_lines)
+                    line._set_pricelist_price("1_product", "product_tmpl_id", line.product_template_id)
         return True
 
     def unlink(self):
@@ -372,3 +332,38 @@ class ProductPriceChangeLine(models.Model):
             else:
                 self.old_price = self.pricelist_id._get_product_price(product=product_template, quantity=1)
             self.new_price = self.old_price
+
+    def _set_pricelist_price(self, applied_on, product_field, product):
+        """Write the new price as the ordinary fixed price of the product in the pricelist.
+
+        Only the rule of the ordinary price is replaced: the same level (variant or product), a
+        minimum quantity of at most one unit and the same validity dates. The quantity tiers and,
+        for a product, the rules of its variants are kept.
+        """
+        self.ensure_one()
+        Item = self.env["product.pricelist.item"]
+        rules = Item.search(
+            [
+                ("pricelist_id", "=", self.pricelist_id.id),
+                ("applied_on", "=", applied_on),
+                (product_field, "=", product.id),
+                ("min_quantity", "<=", 1),
+                ("date_start", "=", self.pricelist_date_start),
+                ("date_end", "=", self.pricelist_date_end),
+            ]
+        )
+        rules[1:].unlink()
+        vals = {
+            "applied_on": applied_on,
+            "base": "list_price",
+            "compute_price": "fixed",
+            "pricelist_id": self.pricelist_id.id,
+            "fixed_price": self.new_price,
+            product_field: product.id,
+            "date_start": self.pricelist_date_start,
+            "date_end": self.pricelist_date_end,
+        }
+        if rules:
+            rules[:1].write(vals)
+        else:
+            Item.create(vals)

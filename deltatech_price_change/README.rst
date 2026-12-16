@@ -51,7 +51,9 @@ minutes).
 - Type *In product*: the new prices are written in the products at
   confirmation.
 - Type *In pricelist*: the new prices are written as fixed prices in the
-  pricelists at confirmation.
+  pricelists at confirmation. Only the ordinary price rule of the
+  product (minimum quantity at most 1, same validity dates) is replaced;
+  the quantity tiers and the rules of the variants are kept.
 - At confirmation, a document without a location is split into one
   document for each internal location with stock of its products.
 - The report shows the prices with and without taxes, the amounts and
@@ -72,6 +74,14 @@ only the lines related to that pricelist will be printed.
 
 Changelog
 =========
+
+20.0.1.2.4 (2026-12-16)
+-----------------------
+
+- Type *In pricelist*: confirming the document replaces only the
+  ordinary fixed price of the product (minimum quantity at most 1, same
+  validity dates); the quantity tiers and, for a product, the rules of
+  its variants are kept (#4107).
 
 20.0.1.2.3 (2026-11-08)
 -----------------------

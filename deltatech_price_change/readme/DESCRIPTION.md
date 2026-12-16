@@ -19,7 +19,8 @@ and its report (the price change minutes).
   price, the prices are already changed.
 - Type *In product*: the new prices are written in the products at confirmation.
 - Type *In pricelist*: the new prices are written as fixed prices in the pricelists at
-  confirmation.
+  confirmation. Only the ordinary price rule of the product (minimum quantity at most 1, same
+  validity dates) is replaced; the quantity tiers and the rules of the variants are kept.
 - At confirmation, a document without a location is split into one document for each internal
   location with stock of its products.
 - The report shows the prices with and without taxes, the amounts and the signatures.
