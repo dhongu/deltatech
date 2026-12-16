@@ -87,6 +87,9 @@ Changelog
 
 - Description: the module is not intended for Romanian companies, where
   invoices are recorded at the BNR rate (OMFP 1802/2014, point 319).
+- Help text on the field and consultant sheet corrected accordingly:
+  Art. 290 of the Fiscal Code is no longer presented as the rule for the
+  invoice rate.
 
 19.0.1.0.5 (2026-12-11)
 -----------------------
