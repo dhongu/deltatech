@@ -5,15 +5,9 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_quotation_tree" />
         <field name="arch" type="xml">
-            <field name="invoice_status" position="before">
-                <field
-                    name="delivery_status"
-                    widget="badge"
-                    decoration-success="delivery_status == 'full'"
-                    decoration-warning="delivery_status == 'partial'"
-                    decoration-info="delivery_status in ['pending', 'started']"
-                    optional="show"
-                />
+            <field name="delivery_status" position="attributes">
+                <attribute name="optional">show</attribute>
+                <attribute name="decoration-danger">delivery_status == 'cancel'</attribute>
             </field>
         </field>
     </record>
