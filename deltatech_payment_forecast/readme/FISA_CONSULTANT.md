@@ -116,8 +116,13 @@ Meniu: **Facturare → Raportare → Forecast plăți / încasări → Raport fo
 **Custom** este rularea manuală de la pasul 1, celelalte grupuri sunt rulările programate. În
 grupul deschis, fiecare rând este o factură: **Partener**, **Factură**, **Tip mișcare financiară**
 (*Încasări clienți* sau *Plăți furnizori*), **Dată factură**, **Dată scadență factură**, **Valoare
-totală factură**, **Sold deschis factură** și **Valoare prognozată plată/încasare**. Rândurile nu se
+totală factură**, **Sold deschis factură** și **Valoare prognozată plată/încasare**, plus coloana
+opțională **Nr. zile** (afișată implicit, se poate ascunde din meniul coloanelor). Rândurile nu se
 creează și nu se modifică manual: le scrie doar rularea prognozei.
+
+În căutare se poate filtra după **Partener** și **Nr. zile**, iar filtrul **Rulare manuală** păstrează
+doar liniile **Custom**. Când raportul se deschide din **Calculează forecast**, acest filtru este deja
+aplicat; scoateți-l din bara de căutare ca să vedeți și rulările programate.
 
 **Verificați:**
 - apar toate facturile deschise scadente până la data de sfârșit (în exemplu, factura lui Alfa
@@ -141,9 +146,10 @@ factură** este 9.680,00 lei, iar **Valoare prognozată plată/încasare** este 
 
 ### Pasul 4 — Pivotul: scadent față de prognozat
 
-Din **Raport forecast**, treceți pe vizualizarea **Pivot**. Alegeți la **Indicatori** **Sold deschis
-factură** și **Valoare prognozată plată/încasare**, pe rânduri **Tip mișcare financiară** și
-**Partener**, iar pe coloane **Nr. zile**.
+Din **Raport forecast**, treceți pe vizualizarea **Pivot**. Pivotul apare implicit cu indicatorii
+**Sold deschis factură** și **Valoare prognozată plată/încasare**, pe rânduri **Tip mișcare
+financiară** și pe coloane **Nr. zile**. Pentru detaliul pe parteneri, deschideți rândurile tipului
+de mișcare după **Partener**.
 
 **Găsiți pe ecran:** pentru fiecare orizont (coloana **Custom** și coloana **60**), suma scadentă
 (sold deschis) lângă suma care se așteaptă să intre sau să iasă (valoarea prognozată). Coloana
@@ -164,13 +170,12 @@ Din pivot se poate exporta tabelul în Excel (butonul de descărcare **XLSX** di
 
 ### Pasul 5 — Graficul prognozei
 
-Treceți pe vizualizarea **Grafic** cu indicatorul **Valoare prognozată plată/încasare**, grupat după
-**Partener** și **Nr. zile**.
+Treceți pe vizualizarea **Grafic**. Graficul apare implicit cu bare nestivuite, cu indicatorul
+**Valoare prognozată plată/încasare**, grupat după **Partener** și **Nr. zile**.
 
 **Verificați:** pentru fiecare partener apar două bare alăturate, câte una pe orizont (**60** și
 **Custom**); barele clienților sunt pozitive, ale furnizorilor negative; la Beta Retail apare doar
-bara orizontului **60**, pentru că pe **Custom** valoarea prognozată este 0. Dacă barele apar
-suprapuse (stivuite), dezactivați butonul **Stivuit** din bara graficului.
+bara orizontului **60**, pentru că pe **Custom** valoarea prognozată este 0.
 
 ![Graficul cu bare al valorii prognozate pe parteneri, pentru orizonturile Custom și 60: barele clienților pozitive, ale furnizorilor negative, Beta Retail doar pe orizontul 60](../static/description/05_grafic_prognoza.png)
 
@@ -199,9 +204,9 @@ plățile (istoricul de plată). Pentru o analiză exactă:
 Ce este automat: selecția facturilor deschise, întârzierea medie pe partener, suma prognozată,
 înlocuirea rulării anterioare a aceleiași companii.
 
-Ce rămâne manual: rularea prognozei (sau crearea acțiunii programate), reconcilierea plăților cu
-facturile, alegerea indicatorilor și grupărilor în pivot și grafic, interpretarea facturilor în valută
-și a avansurilor.
+Ce rămâne manual: rularea prognozei pe un orizont ales (orizontul de 60 de zile îl reîmprospătează
+zilnic acțiunea programată instalată de modul), reconcilierea plăților cu facturile, alte grupări în
+pivot și grafic decât cele implicite, interpretarea facturilor în valută și a avansurilor.
 
 ## 8. Verificări pentru consultant
 
@@ -216,7 +221,11 @@ facturile, alegerea indicatorilor și grupărilor în pivot și grafic, interpre
 - [ ] În pivot, pe **Încasări clienți** / **Custom**: 24.620,00 lei sold deschis și 14.940,00 lei
       prognozat.
 - [ ] O a doua rulare manuală nu dublează liniile **Custom** și nu atinge liniile altor companii.
-- [ ] Cu acțiunea programată creată, rularea ei produce grupul **Nr. zile** = orizontul ales.
+- [ ] Acțiunea programată **Payment forecast: 60 days** există și este activă (**Setări → Tehnic →
+      Automatizare → Acțiuni programate**).
+- [ ] Rularea ei (butonul **Rulează manual**) produce grupul **Nr. zile** = 60 pentru fiecare
+      companie, inclusiv pentru cele în care OdooBot nu este membru.
+- [ ] **Calculează forecast** deschide raportul cu filtrul **Rulare manuală** aplicat.
 
 ## 9. Mesaje de eroare frecvente
 
