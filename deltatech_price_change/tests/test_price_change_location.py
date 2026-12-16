@@ -14,8 +14,12 @@ class TestPriceChangeLocation(TransactionCase):
         )
         warehouse = cls.env["stock.warehouse"].search([("company_id", "=", cls.env.company.id)], limit=1)
         Location = cls.env["stock.location"]
-        cls.location_a = Location.create({"name": "A", "usage": "internal", "location_id": warehouse.view_location_id.id})
-        cls.location_b = Location.create({"name": "B", "usage": "internal", "location_id": warehouse.view_location_id.id})
+        cls.location_a = Location.create(
+            {"name": "A", "usage": "internal", "location_id": warehouse.view_location_id.id}
+        )
+        cls.location_b = Location.create(
+            {"name": "B", "usage": "internal", "location_id": warehouse.view_location_id.id}
+        )
         Quant = cls.env["stock.quant"]
         Quant._update_available_quantity(cls.product, cls.location_a, 5)
         Quant._update_available_quantity(cls.product, cls.location_b, 9)
