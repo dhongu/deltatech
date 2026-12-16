@@ -138,6 +138,8 @@ class ProductPriceChange(models.Model):
         for change in self:
             if change.name == "/":
                 change.name = self.env["ir.sequence"].next_by_code("price.change") or "/"
+        # the stock may have moved since the lines were added: the document keeps the quantity at confirmation
+        self.filtered(lambda ch: ch.state == "draft").line_ids._compute_quantity()
         self.write({"state": "done"})
         # aici se actualizeaza si preturile din produse
 
@@ -298,7 +300,12 @@ class ProductPriceChangeLine(models.Model):
             line.old_price_incl = taxes.compute_all(line.old_price, currency, product=product)["total_included"]
             line.new_price_incl = taxes.compute_all(line.new_price, currency, product=product)["total_included"]
 
-    @api.depends("product_id", "product_template_id")
+    @api.depends(
+        "product_id",
+        "product_template_id",
+        "price_change_id.location_id",
+        "price_change_id.warehouse_id",
+    )
     def _compute_quantity(self):
         for line in self:
             product = line.product_id or line.product_template_id
