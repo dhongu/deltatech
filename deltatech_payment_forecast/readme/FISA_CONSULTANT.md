@@ -76,7 +76,7 @@ Date minime pentru demo:
 2. Dați grupul **Forecast plăți / încasări** utilizatorilor care fac prognoza (secțiunea 3).
 3. Verificați că încasările și plățile se **reconciliază** cu facturile: doar facturile reconciliate
    integral intră în istoric. O plată rămasă nereconciliată pe cont nu scurtează întârzierea medie.
-4. Prognoza recurentă: modulul instalează acțiunea programată **Payment forecast: 60 days**, activă,
+4. Prognoza recurentă: modulul instalează acțiunea programată **Forecast plăți / încasări: 60 de zile**, activă,
    care rulează zilnic și înlocuiește, pentru fiecare companie, liniile cu **Nr. zile** = 60. Pentru
    alt orizont, modificați sau duplicați acțiunea în **Setări → Tehnic → Automatizare → Acțiuni
    programate** (codul `model.get_forecast_cron(60)`, 60 = orizontul în zile).
@@ -221,7 +221,7 @@ pivot și grafic decât cele implicite, interpretarea facturilor în valută și
 - [ ] În pivot, pe **Încasări clienți** / **Custom**: 24.620,00 lei sold deschis și 14.940,00 lei
       prognozat.
 - [ ] O a doua rulare manuală nu dublează liniile **Custom** și nu atinge liniile altor companii.
-- [ ] Acțiunea programată **Payment forecast: 60 days** există și este activă (**Setări → Tehnic →
+- [ ] Acțiunea programată **Forecast plăți / încasări: 60 de zile** există și este activă (**Setări → Tehnic →
       Automatizare → Acțiuni programate**).
 - [ ] Rularea ei (butonul **Rulează manual**) produce grupul **Nr. zile** = 60 pentru fiecare
       companie, inclusiv pentru cele în care OdooBot nu este membru.
