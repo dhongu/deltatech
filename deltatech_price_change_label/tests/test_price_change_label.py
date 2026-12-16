@@ -1,6 +1,8 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 
+from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -61,3 +63,54 @@ class TestPriceChangeLabel(TransactionCase):
         html = html.decode()
         self.assertIn(currency.symbol, html)
         self.assertNotIn(company_currency.symbol, html)
+
+    def _create_pricelist_change(self, product, pricelists, new_price=40):
+        """A confirmed 'In pricelist' price change, one line for each pricelist"""
+        change = self.env["product.price.change"].create(
+            {
+                "type": "pricelist",
+                "default_pricelist_id": pricelists[0].id,
+                "line_ids": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "pricelist_id": pricelist.id,
+                            "old_price": 100,
+                            "new_price": new_price,
+                        }
+                    )
+                    for pricelist in pricelists
+                ],
+            }
+        )
+        change.action_confirm()
+        return change
+
+    def _open_wizard(self, change, **vals):
+        action = change.action_print_labels()
+        return self.env["product.product.label"].with_context(**action["context"]).create(vals)
+
+    def test_labels_keep_document_pricelist(self):
+        product = self.env["product.product"].create({"name": "Test pricelist label", "list_price": 100})
+        pricelist = self.env["product.pricelist"].create({"name": "Test label pricelist"})
+        change = self._create_pricelist_change(product, pricelist)
+        self.assertEqual(pricelist._get_product_price(product, quantity=1), 40)
+
+        wizard = self._open_wizard(change)
+        self.assertEqual(wizard.pricelist_id, pricelist)
+        self.assertFalse(wizard.pricelist_required)
+        self.assertEqual(wizard.label_lines.price, 40)
+
+    def test_several_pricelists_require_a_choice(self):
+        product = self.env["product.product"].create({"name": "Test pricelists label", "list_price": 100})
+        pricelists = self.env["product.pricelist"].create([{"name": "Test label A"}, {"name": "Test label B"}])
+        change = self._create_pricelist_change(product, pricelists)
+
+        wizard = self._open_wizard(change)
+        self.assertFalse(wizard.pricelist_id)
+        self.assertTrue(wizard.pricelist_required)
+        with self.assertRaises(UserError):
+            wizard.print_labels()
+
+        wizard.pricelist_id = pricelists[1]
+        self.assertEqual(wizard.label_lines.price, 40)

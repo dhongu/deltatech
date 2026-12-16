@@ -1,3 +1,9 @@
+## 20.0.1.0.5 (2026-12-16)
+
+- **Print Labels** on an *In pricelist* price change proposes the pricelist of the document, so the
+  labels show the price just confirmed instead of the general sales price. When the documents target
+  several pricelists, the pricelist must be chosen in the wizard before printing (#4112).
+
 ## 20.0.1.0.4 (2026-12-16)
 
 - The **Shelf label with price** layout prints the currency of the label line (the currency of the
