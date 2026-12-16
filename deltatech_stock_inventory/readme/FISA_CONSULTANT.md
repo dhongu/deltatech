@@ -390,6 +390,8 @@ completați cantitatea direct în **Inventariere fizică**.
 Excepție: dacă același produs, în aceeași locație, este numărat și pe un alt document **În
 desfășurare**, numărarea de pe quant rămâne, pentru că aparține celuilalt document.
 
+![Inventar în desfășurare, cu butonul Anulează inventar](screenshots/16_anulare_inventar.png)
+
 ### Note de monografie și raportare
 
 Nota se generează la validare, câte una pe grupul de mișcări validate, în jurnalul de stoc al
@@ -528,6 +530,7 @@ compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din sec�
 | 13 | `13_confirmare_stoc.png` | Asistentul **Confirmă inventar** |
 | 14 | `14_kanban_stoc_depozite.png` | Kanban de produse cu stocul pe `WH` / `WH2` |
 | 15 | `15_reaprovizionare_grupare.png` | Asistentul de reaprovizionare, cu **Grupare** |
+| 16 | `16_anulare_inventar.png` | Inventarul **Not ok** În desfășurare, cu butonul **Anulează inventar** |
 
 Orele din interfață și din PDF pot diferi între capturi: browserul care le generează rulează pe alt
 fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al utilizatorului.
