@@ -14,7 +14,8 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 Scadența unei facturi spune când **ar trebui** plătită, nu când plătește partenerul în realitate.
 Modulul estimează ce încasări de la clienți și ce plăți către furnizori vor avea loc **până la o
 dată aleasă**, pe baza obiceiului de plată al fiecărui partener: media zilelor dintre data contabilă
-a facturii și data plății, pe facturile lui achitate integral în ultimele 365 de zile. O factură al cărei
+a facturii și data plății, ponderată cu valoarea facturilor, pe facturile lui achitate integral în
+ultimele 365 de zile. O factură al cărei
 partener plătește de obicei mai târziu decât data aleasă rămâne în raport cu soldul ei, dar cu
 suma prognozată **0**. Rezultatul este un raport (listă, pivot, grafic) cu care trezoreria vede
 diferența dintre „ce e scadent” și „ce va intra/ieși efectiv”. Este util firmelor cu mulți clienți
@@ -149,7 +150,8 @@ factură** este 9.680,00 lei, iar **Valoare prognozată plată/încasare** este 
 Din **Raport forecast**, treceți pe vizualizarea **Pivot**. Pivotul apare implicit cu indicatorii
 **Sold deschis factură** și **Valoare prognozată plată/încasare**, pe rânduri **Tip mișcare
 financiară** și pe coloane **Nr. zile**. Pentru detaliul pe parteneri, deschideți rândurile tipului
-de mișcare după **Partener**.
+de mișcare după **Partener**. Dacă ați deschis raportul din **Calculează forecast**, scoateți întâi
+filtrul **Rulare manuală** din bara de căutare, altfel apare doar coloana **Custom**.
 
 **Găsiți pe ecran:** pentru fiecare orizont (coloana **Custom** și coloana **60**), suma scadentă
 (sold deschis) lângă suma care se așteaptă să intre sau să iasă (valoarea prognozată). Coloana
@@ -171,7 +173,8 @@ Din pivot se poate exporta tabelul în Excel (butonul de descărcare **XLSX** di
 ### Pasul 5 — Graficul prognozei
 
 Treceți pe vizualizarea **Grafic**. Graficul apare implicit cu bare nestivuite, cu indicatorul
-**Valoare prognozată plată/încasare**, grupat după **Partener** și **Nr. zile**.
+**Valoare prognozată plată/încasare**, grupat după **Partener** și **Nr. zile**. Ca și la pivot, fără
+filtrul **Rulare manuală** în bara de căutare, ca să apară ambele orizonturi.
 
 **Verificați:** pentru fiecare partener apar două bare alăturate, câte una pe orizont (**60** și
 **Custom**); barele clienților sunt pozitive, ale furnizorilor negative; la Beta Retail apare doar
@@ -216,6 +219,10 @@ pivot și grafic decât cele implicite, interpretarea facturilor în valută și
 - [ ] Factura unui partener care plătește în 75 de zile, emisă acum 20 de zile, are **Valoare
       prognozată plată/încasare** = 0 pe orizontul de 30 de zile și tot soldul pe cel de 60.
 - [ ] Un partener fără facturi plătite integral în ultimele 365 de zile intră cu tot soldul.
+- [ ] Întârzierea medie este ponderată cu valoarea: un client cu o factură de 10.000 lei plătită în
+      100 de zile și două facturi de 10 lei plătite în aceeași zi are o întârziere de circa 100 de
+      zile (nu 33, cât ar da media simplă), deci o factură nouă emisă azi are **Valoare prognozată
+      plată/încasare** = 0 pe orizontul de 60 de zile.
 - [ ] Factura plătită parțial apare cu restul de plată (6.050,00 − 2.000,00 = 4.050,00 lei).
 - [ ] Facturile furnizor și notele de credit client au sume negative.
 - [ ] În pivot, pe **Încasări clienți** / **Custom**: 24.620,00 lei sold deschis și 14.940,00 lei
