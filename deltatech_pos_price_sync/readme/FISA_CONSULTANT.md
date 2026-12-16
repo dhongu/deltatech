@@ -72,7 +72,8 @@ Produse**, sau din **Inventar** / **Vânzări**), schimbă **Preț vânzare** (�
 82,56 lei fără TVA, adică 99,90 lei cu TVA) și salvează.
 
 La salvare, modulul trimite prețul nou la toate casele deschise care vând produsul. Același lucru se
-întâmplă la schimbarea câmpului **Cost** din formularul produsului. Pe casă, costul se vede în
+întâmplă la schimbarea câmpului **Cost** din formularul produsului, dar și la costul schimbat
+direct pe variantă (vezi Pasul 4). Pe casă, costul se vede în
 fereastra **Info produs** (Cost și Marjă) și contează la listele de prețuri calculate din cost.
 La un produs partajat între mai multe companii, fiecare casă primește costul și taxele propriei
 companii (vezi secțiunea 7).
@@ -89,6 +90,18 @@ liniile existente, ca bonul în lucru să nu se schimbe sub ochii casierului și
 bonul trebuie emis la prețul nou, casierul șterge linia veche și pune produsul din nou.
 
 ![Același ecran de vânzare, după salvare și fără reîncărcare: bonul are linia veche Cafea boabe 1 kg la 89,90 lei și linia nouă, evidențiată, la 99,90 lei; totalul este 189,80 lei](../static/description/03_pos_pret_actualizat.png)
+
+### Pasul 4 — Costul schimbat pe variantă sau la recepție ajunge și el la casă
+
+Costul nu se schimbă doar din formularul produsului. El se poate schimba și direct pe variantă:
+- salvat din formularul variantei (**Inventar → Produse → Variante produs**, câmpul **Cost**);
+- adus printr-un import;
+- recalculat automat la validarea unei recepții (**Inventar → Operațiuni → Recepții**), când
+  categoria produsului folosește costul mediu (AVCO).
+
+În toate aceste cazuri, modulul trimite costul nou la casele deschise care vând produsul, la fel ca
+la Pasul 2. Pe casa deschisă, fereastra **Info produs** arată noul cost și noua marjă, iar costul
+liniilor de bon puse după schimbare se calculează cu el. Prețul de vânzare nu se schimbă.
 
 ### Note de monografie și raportare
 
@@ -123,6 +136,9 @@ salvat prețul.
   linie de bon să aibă prețul nou, fără reîncărcarea paginii POS.
 - [ ] Linia pusă în bon înainte de schimbare își păstrează prețul vechi.
 - [ ] După schimbarea câmpului **Cost**, **Info produs** pe casa deschisă arată noul cost și noua marjă.
+- [ ] După schimbarea costului direct pe variantă (din formularul variantei sau la validarea unei
+  recepții pe un produs cu cost mediu), **Info produs** pe casa deschisă arată noul cost și noua
+  marjă, fără reîncărcarea paginii POS.
 - [ ] Schimbarea altui câmp al produsului (ex. numele) nu trimite nimic la casă.
 - [ ] Un produs fără bifa **Punct de vânzare** nu se trimite.
 - [ ] Un produs al companiei A nu ajunge la casele companiei B.
@@ -170,8 +186,9 @@ Regenerare:
 ## 11. Observații pentru manual
 
 - De explicat casierului că liniile deja puse în bon nu se schimbă singure și de ce.
-- De precizat că se trimit doar prețul de vânzare și costul din formularul produsului; reducerile
-  din listele de prețuri apar după reîncărcarea casei.
+- De precizat că se trimit prețul de vânzare și costul, oricum s-ar schimba costul: din formularul
+  produsului, din formularul variantei, prin import sau la recepție (evaluarea stocului).
+  Reducerile din listele de prețuri apar după reîncărcarea casei.
 - La firmele cu mai multe companii și produse partajate: fiecare casă primește costul și taxele
   propriei companii, oricare ar fi compania din care s-a salvat prețul.
 
