@@ -72,7 +72,10 @@ class TestStockPickingAndSaleOrder(TransactionCase):
         self.sale_order.action_confirm()
         self.sale_order.picking_ids.action_cancel()
         self.assertEqual(self.sale_order.state, "sale")
-        self.assertFalse(self.sale_order.delivery_status)
+        # Odoo has a "cancel" delivery status since December 2026; it was empty before
+        selection = dict(self.env["sale.order"]._fields["delivery_status"]._description_selection(self.env))
+        expected = "cancel" if "cancel" in selection else False
+        self.assertEqual(self.sale_order.delivery_status, expected)
 
     def test_search_filters(self):
         self.sale_order.action_confirm()
