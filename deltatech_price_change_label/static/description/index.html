@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -51,13 +56,68 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds a <strong>Print Labels</strong> button to the price change document. It opens the product labels wizard of
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code> with one line for each product of the document, so the shelf labels of
 all the products with a new price can be printed at once.</p>
-<p>The module adds the <strong>Shelf label with price</strong> layout (product name, price including taxes, code
-and unit of measure), proposed by default from the document; any other label layout can be chosen.</p>
+<p>The module adds the <strong>Shelf label with price</strong> layout (product name, price including taxes in the
+currency of the selected price list, code and unit of measure), proposed by default from the
+document; any other label layout can be chosen.</p>
 <p>The module installs by itself when both <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_price_change</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code>
 are installed.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Open the price change document from <strong>Sales &#8594; Products &#8594; Product Price Change</strong>. When the
+   document has lines, the <strong>Print Labels</strong> button appears in its header.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Price change document CLP000001 in the Done state, with the mug changed from 35.00 to 39.00 and the thermos from 79.00 to 89.00; the Print Labels button in the header is highlighted" src="en/01_document_buton_etichete.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Price change document CLP000001 in the Done state, with the mug changed from 35.00 to 39.00 and the thermos from 79.00 to 89.00; the Print Labels button in the header is highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>Click <strong>Print Labels</strong>. The <strong>Product Labels</strong> wizard opens with one line for each product of
+   the document, the warehouse of the document and the <strong>Shelf label with price</strong> layout. Leave
+   <strong>Price List</strong> empty to print the current sales price; adjust <strong>Label Qty</strong> if needed, then
+   click <strong>Print</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Labels wizard: Warehouse Magazin Centru, Layout Shelf label with price, empty Price List, one line for the mug (39.00) and one for the thermos (89.00), each with Label Qty 1" src="en/02_asistent_etichete.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Labels wizard: Warehouse Magazin Centru, Layout Shelf label with price, empty Price List, one line for the mug (39.00) and one for the thermos (89.00), each with Label Qty 1</span>
+  </div>
+</div>
+<ol start="3">
+<li>Each shelf label shows the product name, the price including taxes with the currency symbol,
+   the internal reference (or barcode) and the unit of measure. The currency is the one of the
+   selected price list, or the product currency when no price list is selected.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Two shelf labels: the mug at 47.19 lei and the thermos at 107.69 lei, VAT included, with their internal references" src="en/03_etichete_raft.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Two shelf labels: the mug at 47.19 lei and the thermos at 107.69 lei, VAT included, with their internal references</span>
+  </div>
+</div>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
+<ul>
+<li>The <strong>Shelf label with price</strong> layout prints the currency of the label line (the currency of the
+  selected pricelist) instead of the currency of the product: a price from an EUR pricelist was
+  printed with the company currency symbol (#4111).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-08)</span></h2>
 <ul>
 <li>New module icon (ported from 19.0); the Apps Store main image shows it.</li>
