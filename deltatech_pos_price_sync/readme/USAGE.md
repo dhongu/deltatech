@@ -25,5 +25,5 @@ Notes:
   between companies, each register receives the cost of its own company.
 - Pricelist changes (discounts, customer prices) are not pushed; they show after the register
   page is reloaded.
-- A cost updated automatically on the variant (for example by stock valuation on a receipt) is
-  not pushed; only the cost saved on the product form is.
+- A cost changed directly on the variant (saved on the variant form, imported, or updated by
+  stock valuation on a receipt) is pushed as well.

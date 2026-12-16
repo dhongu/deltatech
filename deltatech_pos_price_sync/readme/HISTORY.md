@@ -1,3 +1,10 @@
+## 20.0.1.0.4 (2026-12-16)
+
+- A cost written directly on the variant (`product.product.standard_price`: variant form, import,
+  stock valuation on a receipt) is now pushed to the open POS sessions too; before, only a cost
+  saved on the template was. A template write still pushes once per POS, not twice. The push now
+  also carries the variants (`product.product`), whose cost the order line uses (#4106).
+
 ## 20.0.1.0.3 (2026-12-14)
 
 - A price change on a shared product now pushes to each open POS the values of that POS's own

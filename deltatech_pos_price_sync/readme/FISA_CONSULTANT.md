@@ -104,8 +104,9 @@ Modulul nu generează note contabile și nu schimbă rapoartele. Vânzările se 
 | `deltatech_pos_price_lock` | blochează modificarea prețului de către casier; prețul trimis de acest modul vine din backend, nu de la casier |
 
 **Ce e automat:** trimiterea prețului de vânzare și a costului la salvarea produsului, către toate
-casele deschise care vând produsul. La un produs al unei singure companii, prețul ajunge doar la
-casele acelei companii. La un produs partajat între companii, fiecare casă primește costul propriei
+casele deschise care vând produsul. Se trimite și costul actualizat direct pe variantă: salvat din
+formularul variantei, importat sau recalculat de evaluarea stocului la o recepție. La un produs al
+unei singure companii, prețul ajunge doar la casele acelei companii. La un produs partajat între companii, fiecare casă primește costul propriei
 companii, nu pe al companiei din care s-a salvat prețul. Tot în compania casei se aleg și
 taxele produsului: la o companie cu sucursale, dintre taxele de pe produs casa le primește pe ale
 propriei companii (sau ale companiei-mamă, dacă ea nu are), nu pe ale companiei din care s-a
@@ -115,8 +116,6 @@ salvat prețul.
 - liniile deja puse în bon își păstrează prețul; casierul le reface dacă e nevoie;
 - schimbările din **listele de prețuri** (reduceri, prețuri pe client) nu se trimit: se văd după
   reîncărcarea casei;
-- costul actualizat automat pe variantă (de exemplu de evaluarea stocului la o recepție) nu se
-  trimite: se trimite doar costul salvat din formularul produsului.
 
 ## 8. Verificări pentru consultant
 
@@ -144,7 +143,6 @@ Modulul nu afișează mesaje proprii. Simptome posibile:
 | Casa vinde tot la prețul vechi | Linia a fost pusă în bon înainte de schimbare | Ștergeți linia și puneți produsul din nou |
 | Casa vinde tot la prețul vechi, la o linie nouă | Produsul nu are bifa **Punct de vânzare**, casa a pierdut conexiunea cu serverul sau s-a schimbat o listă de prețuri, nu prețul produsului | Verificați bifa și conexiunea; reîncărcați pagina POS |
 | Casa vinde tot la prețul vechi, deși notificarea a ajuns | Casa folosește o listă de prețuri cu preț fix sau cu formulă pentru produs; regula listei are prioritate | Modificați prețul în lista de prețuri; schimbarea se vede după reîncărcarea casei |
-| Costul de pe casă nu urmează costul din stoc | Costul a fost actualizat automat pe variantă (evaluarea stocului), nu salvat din formularul produsului | Comportament așteptat; dacă trebuie să ajungă imediat la casă, salvați costul din formularul produsului |
 | Casa nu primește nimic după instalarea modulului | Pagina POS era deschisă înainte de instalare | Reîncărcați o dată pagina POS |
 
 ## 10. Capturi de ecran

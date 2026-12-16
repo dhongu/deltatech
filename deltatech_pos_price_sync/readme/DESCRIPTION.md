@@ -2,8 +2,9 @@ This module pushes live product price changes to Point of Sale sessions that are
 
 Key features:
 
-- Detects the changes of the sales price (`list_price`) and of the cost (`standard_price`) saved on
-  a product available in POS.
+- Detects the changes of the sales price (`list_price`) and of the cost (`standard_price`) of a
+  product available in POS, including a cost written directly on the variant (variant form,
+  import, stock valuation).
 - Pushes a live bus notification to every open POS session that sells the product, reusing the
   same channel pattern as `deltatech_pos_stock`. For a product shared between companies, each
   register receives the cost of its own company.
