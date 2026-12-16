@@ -309,9 +309,13 @@ class ProductPriceChangeLine(models.Model):
     def _compute_quantity(self):
         for line in self:
             product = line.product_id or line.product_template_id
+            change = line.price_change_id
+            # a location document holds only the stock placed directly in its location, as at its generation:
+            # the stock of the child locations belongs to their own documents
             line.quantity = product.with_context(
-                warehouse_id=line.price_change_id.warehouse_id.id,
-                location=line.price_change_id.location_id.id,
+                warehouse_id=change.warehouse_id.id,
+                location=change.location_id.id,
+                strict=bool(change.location_id),
             ).qty_available
 
     @api.onchange("product_id", "pricelist_id", "product_template_id")
