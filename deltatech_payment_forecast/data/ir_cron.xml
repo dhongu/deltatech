@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ir_cron_payment_forecast_60" model="ir.cron">
+        <field name="name">Payment forecast: 60 days</field>
+        <field name="model_id" ref="model_payment_forecast_wizard" />
+        <field name="state">code</field>
+        <field name="code">model.get_forecast_cron(60)</field>
+        <field name="user_id" ref="base.user_root" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True" />
+    </record>
+</odoo>

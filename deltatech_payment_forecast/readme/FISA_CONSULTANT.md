@@ -14,7 +14,8 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 Scadența unei facturi spune când **ar trebui** plătită, nu când plătește partenerul în realitate.
 Modulul estimează ce încasări de la clienți și ce plăți către furnizori vor avea loc **până la o
 dată aleasă**, pe baza obiceiului de plată al fiecărui partener: media zilelor dintre data contabilă
-a facturii și data plății, pe facturile lui achitate integral în ultimele 365 de zile. O factură al cărei
+a facturii și data plății, ponderată cu valoarea facturilor, pe facturile lui achitate integral în
+ultimele 365 de zile. O factură al cărei
 partener plătește de obicei mai târziu decât data aleasă rămâne în raport cu soldul ei, dar cu
 suma prognozată **0**. Rezultatul este un raport (listă, pivot, grafic) cu care trezoreria vede
 diferența dintre „ce e scadent” și „ce va intra/ieși efectiv”. Este util firmelor cu mulți clienți
@@ -52,8 +53,8 @@ Modulul nu înregistrează nimic în contabilitate. Citește:
 
 | Cont | Rol în prognoză |
 |---|---|
-| 4111 „Clienți” | istoricul de plată al clienților (și analiticele 4111.xx) |
-| 401 „Furnizori” | istoricul de plată al furnizorilor (și analiticele 401.xx) |
+| conturile de tip **Creanțe** (4111 „Clienți”, 4118 etc.) | istoricul de plată al clienților |
+| conturile de tip **Datorii** (401 „Furnizori”, 404 etc.) | istoricul de plată al furnizorilor |
 
 Ce intră în raport: facturile client, facturile furnizor și notele de credit (client și furnizor)
 **postate**, **neplătite sau plătite parțial**, cu **scadența până la data de sfârșit**, ale
@@ -76,11 +77,10 @@ Date minime pentru demo:
 2. Dați grupul **Forecast plăți / încasări** utilizatorilor care fac prognoza (secțiunea 3).
 3. Verificați că încasările și plățile se **reconciliază** cu facturile: doar facturile reconciliate
    integral intră în istoric. O plată rămasă nereconciliată pe cont nu scurtează întârzierea medie.
-4. Opțional, prognoza recurentă: modulul nu instalează o acțiune programată. Un administrator poate
-   crea una în **Setări → Tehnic → Automatizare → Acțiuni programate**, pe modelul
-   `payment.forecast.wizard`, cu codul `model.get_forecast_cron(60)` (60 = orizontul în zile).
-   Fiecare rulare înlocuiește, pentru fiecare companie a utilizatorului acțiunii, liniile cu
-   **Nr. zile** = 60.
+4. Prognoza recurentă: modulul instalează acțiunea programată **Forecast plăți / încasări: 60 de zile**, activă,
+   care rulează zilnic și înlocuiește, pentru fiecare companie, liniile cu **Nr. zile** = 60. Pentru
+   alt orizont, modificați sau duplicați acțiunea în **Setări → Tehnic → Automatizare → Acțiuni
+   programate** (codul `model.get_forecast_cron(60)`, 60 = orizontul în zile).
 
 ## 6. Flux de utilizare
 
@@ -93,14 +93,14 @@ Se deschide fereastra **Generează forecast nou** cu două câmpuri:
 - **Dată sfârșit** — orizontul prognozei (implicit azi); în exemplu, azi + 30 de zile;
 - **Companie** — compania ale cărei facturi și istoric se folosesc.
 
-Apăsați **Calculează forecast**. Fereastra se închide; prognoza se deschide din meniul de la pasul 2.
+Apăsați **Calculează forecast**. Fereastra se închide și se deschide raportul, filtrat pe rularea manuală.
 
 ![Fereastra Generează forecast nou peste raportul gol: Dată sfârșit azi plus 30 de zile și compania Demo Distribuție SRL, cu butonul Calculează forecast marcat](../static/description/01_generare_forecast.png)
 
 Ce face calculul, pentru fiecare factură deschisă scadentă până la **Dată sfârșit**:
-1. ia **întârzierea medie** a partenerului: media zilelor dintre data contabilă a facturii (câmpul **Dată**) și data plății, pe
-   facturile lui plătite integral, cu data în ultimele 365 de zile (clienți pe 4111, furnizori pe
-   401);
+1. ia **întârzierea medie** a partenerului: media zilelor dintre data contabilă a facturii (câmpul **Dată**) și data plății,
+   ponderată cu valoarea, pe facturile lui plătite integral, cu data în ultimele 365 de zile
+   (clienți pe conturile de creanțe, furnizori pe conturile de datorii);
 2. dacă **data contabilă a facturii + întârzierea medie** cade după **Dată sfârșit**, suma prognozată este **0**;
    altfel este soldul deschis al facturii;
 3. un partener **fără istoric** intră cu tot soldul deschis.
@@ -117,8 +117,13 @@ Meniu: **Facturare → Raportare → Forecast plăți / încasări → Raport fo
 **Custom** este rularea manuală de la pasul 1, celelalte grupuri sunt rulările programate. În
 grupul deschis, fiecare rând este o factură: **Partener**, **Factură**, **Tip mișcare financiară**
 (*Încasări clienți* sau *Plăți furnizori*), **Dată factură**, **Dată scadență factură**, **Valoare
-totală factură**, **Sold deschis factură** și **Valoare prognozată plată/încasare**. Rândurile nu se
+totală factură**, **Sold deschis factură** și **Valoare prognozată plată/încasare**, plus coloana
+opțională **Nr. zile** (afișată implicit, se poate ascunde din meniul coloanelor). Rândurile nu se
 creează și nu se modifică manual: le scrie doar rularea prognozei.
+
+În căutare se poate filtra după **Partener** și **Nr. zile**, iar filtrul **Rulare manuală** păstrează
+doar liniile **Custom**. Când raportul se deschide din **Calculează forecast**, acest filtru este deja
+aplicat; scoateți-l din bara de căutare ca să vedeți și rulările programate.
 
 **Verificați:**
 - apar toate facturile deschise scadente până la data de sfârșit (în exemplu, factura lui Alfa
@@ -142,9 +147,11 @@ factură** este 9.680,00 lei, iar **Valoare prognozată plată/încasare** este 
 
 ### Pasul 4 — Pivotul: scadent față de prognozat
 
-Din **Raport forecast**, treceți pe vizualizarea **Pivot**. Alegeți la **Indicatori** **Sold deschis
-factură** și **Valoare prognozată plată/încasare**, pe rânduri **Tip mișcare financiară** și
-**Partener**, iar pe coloane **Nr. zile**.
+Din **Raport forecast**, treceți pe vizualizarea **Pivot**. Pivotul apare implicit cu indicatorii
+**Sold deschis factură** și **Valoare prognozată plată/încasare**, pe rânduri **Tip mișcare
+financiară** și pe coloane **Nr. zile**. Pentru detaliul pe parteneri, deschideți rândurile tipului
+de mișcare după **Partener**. Dacă ați deschis raportul din **Calculează forecast**, scoateți întâi
+filtrul **Rulare manuală** din bara de căutare, altfel apare doar coloana **Custom**.
 
 **Găsiți pe ecran:** pentru fiecare orizont (coloana **Custom** și coloana **60**), suma scadentă
 (sold deschis) lângă suma care se așteaptă să intre sau să iasă (valoarea prognozată). Coloana
@@ -165,13 +172,13 @@ Din pivot se poate exporta tabelul în Excel (butonul de descărcare **XLSX** di
 
 ### Pasul 5 — Graficul prognozei
 
-Treceți pe vizualizarea **Grafic** cu indicatorul **Valoare prognozată plată/încasare**, grupat după
-**Partener** și **Nr. zile**.
+Treceți pe vizualizarea **Grafic**. Graficul apare implicit cu bare nestivuite, cu indicatorul
+**Valoare prognozată plată/încasare**, grupat după **Partener** și **Nr. zile**. Ca și la pivot, fără
+filtrul **Rulare manuală** în bara de căutare, ca să apară ambele orizonturi.
 
 **Verificați:** pentru fiecare partener apar două bare alăturate, câte una pe orizont (**60** și
 **Custom**); barele clienților sunt pozitive, ale furnizorilor negative; la Beta Retail apare doar
-bara orizontului **60**, pentru că pe **Custom** valoarea prognozată este 0. Dacă barele apar
-suprapuse (stivuite), dezactivați butonul **Stivuit** din bara graficului.
+bara orizontului **60**, pentru că pe **Custom** valoarea prognozată este 0.
 
 ![Graficul cu bare al valorii prognozate pe parteneri, pentru orizonturile Custom și 60: barele clienților pozitive, ale furnizorilor negative, Beta Retail doar pe orizontul 60](../static/description/05_grafic_prognoza.png)
 
@@ -193,16 +200,16 @@ plățile (istoricul de plată). Pentru o analiză exactă:
 |---|---|
 | `account` | facturile, notele de credit, plățile și reconcilierea din care se citesc soldurile |
 | `deltatech_average_payment_period` | zilele de plată pe fiecare linie de factură reconciliată, din care se calculează întârzierea medie a partenerului |
-| `l10n_ro` | planul de conturi cu 4111 „Clienți” și 401 „Furnizori”, pe care se filtrează istoricul |
-| Acțiuni programate (standard) | opțional, prognoza recurentă pe un orizont fix (secțiunea 5, pasul 4) |
+| Planul de conturi | tipul contului (Creanțe / Datorii), după care se filtrează istoricul |
+| Acțiuni programate (standard) | prognoza recurentă pe 60 de zile (secțiunea 5, pasul 4) |
 | Declarații ANAF | nu există legătură: modulul nu scrie în contabilitate |
 
 Ce este automat: selecția facturilor deschise, întârzierea medie pe partener, suma prognozată,
 înlocuirea rulării anterioare a aceleiași companii.
 
-Ce rămâne manual: rularea prognozei (sau crearea acțiunii programate), reconcilierea plăților cu
-facturile, alegerea indicatorilor și grupărilor în pivot și grafic, interpretarea facturilor în valută
-și a avansurilor.
+Ce rămâne manual: rularea prognozei pe un orizont ales (orizontul de 60 de zile îl reîmprospătează
+zilnic acțiunea programată instalată de modul), reconcilierea plăților cu facturile, alte grupări în
+pivot și grafic decât cele implicite, interpretarea facturilor în valută și a avansurilor.
 
 ## 8. Verificări pentru consultant
 
@@ -212,12 +219,20 @@ facturile, alegerea indicatorilor și grupărilor în pivot și grafic, interpre
 - [ ] Factura unui partener care plătește în 75 de zile, emisă acum 20 de zile, are **Valoare
       prognozată plată/încasare** = 0 pe orizontul de 30 de zile și tot soldul pe cel de 60.
 - [ ] Un partener fără facturi plătite integral în ultimele 365 de zile intră cu tot soldul.
+- [ ] Întârzierea medie este ponderată cu valoarea: un client cu o factură de 10.000 lei plătită în
+      100 de zile și două facturi de 10 lei plătite în aceeași zi are o întârziere de circa 100 de
+      zile (nu 33, cât ar da media simplă), deci o factură nouă emisă azi are **Valoare prognozată
+      plată/încasare** = 0 pe orizontul de 60 de zile.
 - [ ] Factura plătită parțial apare cu restul de plată (6.050,00 − 2.000,00 = 4.050,00 lei).
 - [ ] Facturile furnizor și notele de credit client au sume negative.
 - [ ] În pivot, pe **Încasări clienți** / **Custom**: 24.620,00 lei sold deschis și 14.940,00 lei
       prognozat.
 - [ ] O a doua rulare manuală nu dublează liniile **Custom** și nu atinge liniile altor companii.
-- [ ] Cu acțiunea programată creată, rularea ei produce grupul **Nr. zile** = orizontul ales.
+- [ ] Acțiunea programată **Forecast plăți / încasări: 60 de zile** există și este activă (**Setări → Tehnic →
+      Automatizare → Acțiuni programate**).
+- [ ] Rularea ei (butonul **Rulează manual**) produce grupul **Nr. zile** = 60 pentru fiecare
+      companie, inclusiv pentru cele în care OdooBot nu este membru.
+- [ ] **Calculează forecast** deschide raportul cu filtrul **Rulare manuală** aplicat.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -225,9 +240,8 @@ facturile, alegerea indicatorilor și grupărilor în pivot și grafic, interpre
 |---|---|---|
 | Meniul **Forecast plăți / încasări** lipsește | Utilizatorul nu are grupul modulului | Adăugați grupul (secțiunea 3) |
 | Raportul este gol după **Calculează forecast** | Nicio factură deschisă scadentă până la data de sfârșit, sau altă companie aleasă | Verificați **Dată sfârșit** și **Companie** |
-| Toate facturile unui client intră integral, deși plătește târziu | Plățile nu sunt reconciliate cu facturile, sau clientul e pe alt cont decât 4111 (ex. 4118, 413) | Reconciliați plățile; vezi limitările din secțiunea 11 |
-| Lipsesc liniile rulării programate | Nu există acțiune programată sau aceasta e inactivă | Creați/activați acțiunea (secțiunea 5, pasul 4) |
-| Pivotul sau graficul arată doar **Număr** | Vizualizările nu au indicatori impliciți | Alegeți indicatorii la **Indicatori** (pasul 4) |
+| Toate facturile unui client intră integral, deși plătește târziu | Plățile nu sunt reconciliate cu facturile | Reconciliați plățile; vezi limitările din secțiunea 11 |
+| Lipsesc liniile rulării programate | Acțiunea programată a fost dezactivată sau nu a rulat încă | Activați-o sau rulați-o manual (secțiunea 5, pasul 4) |
 
 ## 10. Capturi de ecran
 
@@ -262,10 +276,8 @@ plătit** până la o dată, după obiceiul fiecărui partener; diferența dintr
 - o factură a cărei plată estimată depășește data de sfârșit primește **0**; suma nu se mută pe o
   perioadă următoare, iar facturile scadente după data de sfârșit nu intră deloc, chiar dacă
   partenerul plătește de obicei înainte de scadență;
-- istoricul se ia doar de pe conturile al căror cod conține **4111** sau **401**. Partenerii
-  urmăriți pe 4118 „Clienți incerți sau în litigiu” (tocmai rău-platnicii), 413 „Efecte de primit
-  de la clienți”, 403/405 „Efecte de plătit” sau 404 „Furnizori de imobilizări” nu au istoric și
-  intră cu tot soldul;
+- istoricul se ia de pe conturile de tip **Creanțe** / **Datorii** ale facturilor; un partener ale
+  cărui facturi nu sunt reconciliate cu plățile nu are istoric și intră cu tot soldul;
 - ultimele 365 de zile se socotesc de la data rulării, nu de la data de sfârșit;
 - sumele sunt în lei la cursul facturii, iar avansurile nereconciliate nu scad soldul (secțiunea 6).
 
