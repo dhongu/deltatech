@@ -1,3 +1,9 @@
+## 20.0.2.0.7 (2026-12-16)
+
+- [FIX] Port of 19.0.2.0.9: confirming a partially matched vendor bill no longer adds again, on the linked purchase
+  order, a product that is already ordered. The bill stays in draft and the message lists the products to match. A
+  product whose order line is already fully billed through the same bill (e.g. free goods) is still added as a new line.
+
 ## 20.0.2.0.6 (2026-12-03)
 
 - Port of 19.0.2.0.6: the purchase order generated from a vendor bill takes the company of the bill, not the active company (#3539).

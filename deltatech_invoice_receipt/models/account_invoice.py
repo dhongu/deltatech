@@ -61,7 +61,25 @@ class AccountInvoice(models.Model):
                 lambda line: line.product_id.type == "consu" and line.product_id.is_storable is True
             )
             if lines_without_purchase:
-                # trebuie sa verific daca sunt produse stocabile ?
+                # An unmatched bill line is not necessarily a new purchase.
+                # Check all linked orders before adding any lines or creating a new RFQ.
+                # An order line fully billed through this bill cannot be matched again, so a further
+                # bill line with the same product (e.g. free goods) is a real addition.
+                matched_lines = invoice.invoice_line_ids.purchase_line_id
+                open_lines = purchase_order.order_line.filtered(
+                    lambda line: line.product_id
+                    and (line not in matched_lines or line.uom_id.compare(line.qty_invoiced, line.product_qty) < 0)
+                )
+                conflicts = lines_without_purchase.product_id & open_lines.product_id
+                if conflicts:
+                    raise UserError(
+                        self.env._(
+                            "Products already on a linked purchase order: %(products)s. "
+                            "Match the bill lines to the existing order lines before posting. "
+                            "For additional quantities, update the purchase order first.",
+                            products=", ".join(conflicts.mapped("display_name")),
+                        )
+                    )
 
                 if len(purchase_order) != 1:
                     purchase_order = (
