@@ -1,17 +1,19 @@
 name: pacioli
 
-# Pacioli's pre-check of a PR labelled needs-pacioli (Argus adds it when the PR touches
-# accounting entries, accounts or taxes): a proposed verdict with the Dr/Cr findings, as a
-# PR comment, when the label is added and on every new head while it stays. Advisory: the
-# verdict that opens Argus's gate ("## Verificare Pacioli") is still a person's, who also
-# removes the label. The job and the script live in terrabit-solutions/ci-agents, the rules
-# in terrabit-claude.
+# Pacioli's check of a PR labelled needs-pacioli (Argus adds it when the PR touches
+# accounting entries, accounts or taxes): the verdict with the Dr/Cr findings, as a PR
+# comment, when the label is added and on every new head while it stays. OK or Fără obiect
+# takes the label off. When Pacioli is not sure, the consultant gets a review request, and
+# their review starts Pacioli again with the answer. The job and the scripts live in
+# terrabit-solutions/ci-agents, the rules in terrabit-claude.
 
 on:
   pull_request:
     types: [labeled, synchronize, reopened]
     branches:
       - "20.0"
+  pull_request_review:
+    types: [submitted]
 
 jobs:
   pacioli:
