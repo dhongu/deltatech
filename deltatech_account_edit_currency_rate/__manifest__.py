@@ -4,7 +4,7 @@
 
 {
     "name": "Custom Invoice Exchange Rate",
-    "version": "20.0.1.0.3",
+    "version": "20.0.1.0.4",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
