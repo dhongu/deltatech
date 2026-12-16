@@ -99,9 +99,20 @@ Costul nu se schimbă doar din formularul produsului. El se poate schimba și di
 - recalculat automat la validarea unei recepții (**Inventar → Operațiuni → Recepții**), când
   categoria produsului folosește costul mediu (AVCO).
 
+În exemplu, managerul deschide varianta **Cafea boabe 1 kg**, schimbă **Cost** de la 50,00 lei la
+55,00 lei și salvează.
+
+![Formularul variantei Cafea boabe 1 kg în backend: câmpul Cost, evidențiat, are noua valoare 55,00 lei, înainte de salvare](../static/description/04_cost_varianta.png)
+
 În toate aceste cazuri, modulul trimite costul nou la casele deschise care vând produsul, la fel ca
-la Pasul 2. Pe casa deschisă, fereastra **Info produs** arată noul cost și noua marjă, iar costul
-liniilor de bon puse după schimbare se calculează cu el. Prețul de vânzare nu se schimbă.
+la Pasul 2. Pe casa rămasă deschisă, fără reîncărcarea paginii, fereastra **Info produs** (apăsare
+lungă pe produs) arată noul cost și noua marjă. Costul liniilor din bon se calculează și el cu noul
+cost, chiar și la liniile puse înainte de salvare. Prețul de vânzare nu se schimbă.
+
+Costul și marja se văd pe casă doar dacă în configurarea casei e bifată opțiunea **Marje și costuri**
+(**Punct de vânzare → Configurare → Setări**).
+
+![Casa deschisă, fereastra Info produs pentru Cafea boabe 1 kg: la Financiare, Cost 55,00 lei și Marjă 27,56 lei (33.38%); la Comandă, Cost total 110,00 lei pentru cele două linii din bon](../static/description/05_pos_info_cost.png)
 
 ### Note de monografie și raportare
 
@@ -166,7 +177,8 @@ Modulul nu afișează mesaje proprii. Simptome posibile:
 Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
 `deltatech_doc_screenshots`, import defensiv), în română, pe compania demo „Magazin Demo SRL” în RON,
 cu casa „Magazin Centru”. Prețul nou e salvat după ce pagina casei e deja încărcată, iar captura 3 arată
-prețul primit prin notificare, fără nicio reîncărcare după salvare. Aceleași ecrane în engleză stau în `static/description/en/` pentru
+prețul primit prin notificare, fără nicio reîncărcare după salvare. La fel, costul variantei din
+captura 4 e salvat pe variantă cu casa deschisă, iar captura 5 arată costul primit prin notificare. Aceleași ecrane în engleză stau în `static/description/en/` pentru
 `readme/USAGE.md`.
 
 | Fișier | Ce arată |
@@ -174,6 +186,8 @@ prețul primit prin notificare, fără nicio reîncărcare după salvare. Acelea
 | `01_pos_pret_vechi.png` | Bonul cu produsul la prețul curent |
 | `02_pret_nou_produs.png` | **Preț vânzare** nou în formularul produsului |
 | `03_pos_pret_actualizat.png` | Aceeași casă, după salvare și fără reîncărcare: linia veche la prețul vechi, linia nouă la prețul nou |
+| `04_cost_varianta.png` | **Cost** nou în formularul variantei |
+| `05_pos_info_cost.png` | Aceeași casă, după salvarea costului pe variantă: **Info produs** cu noul cost și noua marjă, pe produs și pe bon |
 
 Regenerare:
 

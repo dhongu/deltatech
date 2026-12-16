@@ -19,6 +19,19 @@ marked as available in the Point of Sale.
 
    ![Same sales screen, after the save and without a reload: the old line at 89.90 lei and the new line, highlighted, at 99.90 lei; the total is 189.80 lei](static/description/en/03_pos_pret_actualizat.png)
 
+4. A cost changed directly on the variant is pushed too: saved on the variant form
+   (*Inventory > Products > Product Variants*), imported, or updated by stock valuation when a
+   receipt is validated (average cost). In the example, the *Cost* of the variant goes from
+   50.00 lei to 55.00 lei.
+
+   ![Variant form of Cafea boabe 1 kg: the Cost field, highlighted, holds the new value 55.00 lei, before saving](static/description/en/04_cost_varianta.png)
+
+   On the register that stayed open, without a reload, the *Product Info* window (long press on the
+   product) shows the new cost and margin, and the order cost uses it as well. Cost and margin show
+   on the register only when the *Margins & Costs* option is enabled in the Point of Sale settings.
+
+   ![Open register, Product Info window of Cafea boabe 1 kg: under Financials, Cost 55.00 lei and Margin 27.56 lei (33.38%); under Order, Total Cost 110.00 lei for the two order lines](static/description/en/05_pos_info_cost.png)
+
 Notes:
 
 - A product of one company is pushed only to that company's registers. For a product shared
