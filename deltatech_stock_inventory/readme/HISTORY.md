@@ -1,3 +1,10 @@
+## 20.0.2.10.10 (2026-12-16)
+
+- *Cancel Inventory* / *Set to Draft* (`action_cancel_draft`) now refuses a validated inventory
+  adjustment. Called through RPC on a done document, it deleted the count lines and set the
+  document to draft, which then allowed deleting it while its done stock moves stayed in place,
+  without any link to the inventory document. Correct a validated inventory with a new one (#4114).
+
 ## 20.0.2.10.9 (2026-12-11)
 
 - The *Production Lot* and *Package* columns of the inventory reports (*Inventory Diff* and
