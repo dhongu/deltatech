@@ -4,6 +4,8 @@
 # Screenshots for the consultant sheet (RO) and readme/USAGE.md (EN): a receipt with the old price,
 # the new sales price on the product form, and the same open register receiving the new price live,
 # without a reload (the line added before keeps the old price, the new line takes the new one).
+# Then a cost saved directly on the variant (product.product.standard_price) and the Product Info
+# window of the open register showing it (#4106).
 #
 # Run:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
@@ -56,6 +58,8 @@ PRODUCTS = [
     ("Zahăr 1 kg", 5.29, (96, 92, 84)),
 ]
 NEW_PRICE = 82.56
+OLD_COST = 50.0
+NEW_COST = 55.0
 
 
 def _picture(colour):
@@ -100,7 +104,9 @@ class TestPosPriceSyncScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
                     "image_1920": _picture(colour),
                 }
             )
-        cls.coffee = cls.products[0].product_tmpl_id
+        cls.coffee_variant = cls.products[0]
+        cls.coffee_variant.standard_price = OLD_COST
+        cls.coffee = cls.coffee_variant.product_tmpl_id
 
         card = env["pos.payment.method"].create(
             {"name": "Card", "type": "bank", "journal_id": cls.company_data["default_journal_bank"].id}
@@ -110,6 +116,8 @@ class TestPosPriceSyncScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
                 "name": "Magazin Centru",
                 "payment_method_ids": [Command.set(card.ids)],
                 "iface_tax_included": "total",
+                # Product Info shows Cost and Margin only with this setting (captura 05).
+                "is_margins_costs_accessible_to_every_user": True,
             }
         )
         cls.config.open_ui()
@@ -143,6 +151,28 @@ class TestPosPriceSyncScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
             const tmpl = () => window.posmodel.models['product.template'].get({self.coffee.id});
             await until(() => tmpl().list_price === {NEW_PRICE}, 'PRICE_SYNCHRONISATION');
         """
+        # The cost saved on the variant (product.product), not on the template, then the Product Info
+        # window of the open register: Cost comes from the template, Total Cost from the order lines'
+        # variant, so both pushed records must carry the new cost.
+        save_variant_cost = f"""
+            await fetch('/web/dataset/call_kw/product.product/write', {{
+                method: 'POST',
+                headers: {{'Content-Type': 'application/json'}},
+                body: JSON.stringify({{jsonrpc: '2.0', method: 'call', params: {{
+                    model: 'product.product', method: 'write',
+                    args: [[{self.coffee_variant.id}], {{standard_price: {NEW_COST}}}], kwargs: {{}},
+                }}}}),
+            }});
+            const models = window.posmodel.models;
+            await until(
+                () => models['product.product'].get({self.coffee_variant.id}).standard_price === {NEW_COST}
+                    && models['product.template'].get({self.coffee.id}).standard_price === {NEW_COST},
+                'PRICE_SYNCHRONISATION variant cost'
+            );
+            await window.posmodel.onProductInfoClick(models['product.template'].get({self.coffee.id}));
+            await wait('.modal-content .section-financials');
+            await sleep(800);
+        """
         return [
             self._pos(
                 "01_pos_pret_vechi.png",
@@ -172,6 +202,27 @@ class TestPosPriceSyncScreenshots(AccountTestInvoicingCommon, ScreenshotCase or 
                 + "await until(() => document.querySelectorAll('.order-container .orderline').length > 1,"
                 + " 'second line'); await sleep(600);",
                 [".order-container .orderline:last-of-type"],
+            ),
+            {
+                "url": f"model=product.product&id={self.coffee_variant.id}&view_type=form",
+                "name": "04_cost_varianta.png",
+                "wait": ".o_form_view div[name='standard_price'] input",
+                "timeout": 60000,
+                "eval": f"""async () => {{
+                    const input = document.querySelector("div[name='standard_price'] input");
+                    const ro = (document.documentElement.lang || '').startsWith('ro');
+                    input.value = ro ? '{NEW_COST:.2f}'.replace('.', ',') : '{NEW_COST:.2f}';
+                    input.dispatchEvent(new Event('input', {{bubbles: true}}));
+                    input.dispatchEvent(new Event('change', {{bubbles: true}}));
+                    await new Promise((r) => setTimeout(r, 600));
+                }}""",
+                "highlight": ["div:has(> div[name='standard_price'])"],
+                "settle": 1200,
+            },
+            self._pos(
+                "05_pos_info_cost.png",
+                save_variant_cost,
+                [".modal-content .section-financials", ".modal-content .section-order"],
             ),
         ]
 

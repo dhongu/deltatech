@@ -72,7 +72,8 @@ Produse**, sau din **Inventar** / **Vânzări**), schimbă **Preț vânzare** (�
 82,56 lei fără TVA, adică 99,90 lei cu TVA) și salvează.
 
 La salvare, modulul trimite prețul nou la toate casele deschise care vând produsul. Același lucru se
-întâmplă la schimbarea câmpului **Cost** din formularul produsului. Pe casă, costul se vede în
+întâmplă la schimbarea câmpului **Cost** din formularul produsului, dar și la costul schimbat
+direct pe variantă (vezi Pasul 4). Pe casă, costul se vede în
 fereastra **Info produs** (Cost și Marjă) și contează la listele de prețuri calculate din cost.
 La un produs partajat între mai multe companii, fiecare casă primește costul și taxele propriei
 companii (vezi secțiunea 7).
@@ -90,6 +91,29 @@ bonul trebuie emis la prețul nou, casierul șterge linia veche și pune produsu
 
 ![Același ecran de vânzare, după salvare și fără reîncărcare: bonul are linia veche Cafea boabe 1 kg la 89,90 lei și linia nouă, evidențiată, la 99,90 lei; totalul este 189,80 lei](../static/description/03_pos_pret_actualizat.png)
 
+### Pasul 4 — Costul schimbat pe variantă sau la recepție ajunge și el la casă
+
+Costul nu se schimbă doar din formularul produsului. El se poate schimba și direct pe variantă:
+- salvat din formularul variantei (**Inventar → Produse → Variante produs**, câmpul **Cost**);
+- adus printr-un import;
+- recalculat automat la validarea unei recepții (**Inventar → Operațiuni → Recepții**), când
+  categoria produsului folosește costul mediu (AVCO).
+
+În exemplu, managerul deschide varianta **Cafea boabe 1 kg**, schimbă **Cost** de la 50,00 lei la
+55,00 lei și salvează.
+
+![Formularul variantei Cafea boabe 1 kg în backend: câmpul Cost, evidențiat, are noua valoare 55,00 lei, înainte de salvare](../static/description/04_cost_varianta.png)
+
+În toate aceste cazuri, modulul trimite costul nou la casele deschise care vând produsul, la fel ca
+la Pasul 2. Pe casa rămasă deschisă, fără reîncărcarea paginii, fereastra **Info produs** (apăsare
+lungă pe produs) arată noul cost și noua marjă. Costul liniilor din bon se calculează și el cu noul
+cost, chiar și la liniile puse înainte de salvare. Prețul de vânzare nu se schimbă.
+
+Costul și marja se văd pe casă doar dacă în configurarea casei e bifată opțiunea **Marje și costuri**
+(**Punct de vânzare → Configurare → Setări**).
+
+![Casa deschisă, fereastra Info produs pentru Cafea boabe 1 kg: la Financiare, Cost 55,00 lei și Marjă 27,56 lei (33.38%); la Comandă, Cost total 110,00 lei pentru cele două linii din bon](../static/description/05_pos_info_cost.png)
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu schimbă rapoartele. Vânzările se contabilizează la
@@ -104,8 +128,9 @@ Modulul nu generează note contabile și nu schimbă rapoartele. Vânzările se 
 | `deltatech_pos_price_lock` | blochează modificarea prețului de către casier; prețul trimis de acest modul vine din backend, nu de la casier |
 
 **Ce e automat:** trimiterea prețului de vânzare și a costului la salvarea produsului, către toate
-casele deschise care vând produsul. La un produs al unei singure companii, prețul ajunge doar la
-casele acelei companii. La un produs partajat între companii, fiecare casă primește costul propriei
+casele deschise care vând produsul. Se trimite și costul actualizat direct pe variantă: salvat din
+formularul variantei, importat sau recalculat de evaluarea stocului la o recepție. La un produs al
+unei singure companii, prețul ajunge doar la casele acelei companii. La un produs partajat între companii, fiecare casă primește costul propriei
 companii, nu pe al companiei din care s-a salvat prețul. Tot în compania casei se aleg și
 taxele produsului: la o companie cu sucursale, dintre taxele de pe produs casa le primește pe ale
 propriei companii (sau ale companiei-mamă, dacă ea nu are), nu pe ale companiei din care s-a
@@ -115,8 +140,6 @@ salvat prețul.
 - liniile deja puse în bon își păstrează prețul; casierul le reface dacă e nevoie;
 - schimbările din **listele de prețuri** (reduceri, prețuri pe client) nu se trimit: se văd după
   reîncărcarea casei;
-- costul actualizat automat pe variantă (de exemplu de evaluarea stocului la o recepție) nu se
-  trimite: se trimite doar costul salvat din formularul produsului.
 
 ## 8. Verificări pentru consultant
 
@@ -124,6 +147,9 @@ salvat prețul.
   linie de bon să aibă prețul nou, fără reîncărcarea paginii POS.
 - [ ] Linia pusă în bon înainte de schimbare își păstrează prețul vechi.
 - [ ] După schimbarea câmpului **Cost**, **Info produs** pe casa deschisă arată noul cost și noua marjă.
+- [ ] După schimbarea costului direct pe variantă (din formularul variantei sau la validarea unei
+  recepții pe un produs cu cost mediu), **Info produs** pe casa deschisă arată noul cost și noua
+  marjă, fără reîncărcarea paginii POS.
 - [ ] Schimbarea altui câmp al produsului (ex. numele) nu trimite nimic la casă.
 - [ ] Un produs fără bifa **Punct de vânzare** nu se trimite.
 - [ ] Un produs al companiei A nu ajunge la casele companiei B.
@@ -144,7 +170,6 @@ Modulul nu afișează mesaje proprii. Simptome posibile:
 | Casa vinde tot la prețul vechi | Linia a fost pusă în bon înainte de schimbare | Ștergeți linia și puneți produsul din nou |
 | Casa vinde tot la prețul vechi, la o linie nouă | Produsul nu are bifa **Punct de vânzare**, casa a pierdut conexiunea cu serverul sau s-a schimbat o listă de prețuri, nu prețul produsului | Verificați bifa și conexiunea; reîncărcați pagina POS |
 | Casa vinde tot la prețul vechi, deși notificarea a ajuns | Casa folosește o listă de prețuri cu preț fix sau cu formulă pentru produs; regula listei are prioritate | Modificați prețul în lista de prețuri; schimbarea se vede după reîncărcarea casei |
-| Costul de pe casă nu urmează costul din stoc | Costul a fost actualizat automat pe variantă (evaluarea stocului), nu salvat din formularul produsului | Comportament așteptat; dacă trebuie să ajungă imediat la casă, salvați costul din formularul produsului |
 | Casa nu primește nimic după instalarea modulului | Pagina POS era deschisă înainte de instalare | Reîncărcați o dată pagina POS |
 
 ## 10. Capturi de ecran
@@ -152,7 +177,8 @@ Modulul nu afișează mesaje proprii. Simptome posibile:
 Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
 `deltatech_doc_screenshots`, import defensiv), în română, pe compania demo „Magazin Demo SRL” în RON,
 cu casa „Magazin Centru”. Prețul nou e salvat după ce pagina casei e deja încărcată, iar captura 3 arată
-prețul primit prin notificare, fără nicio reîncărcare după salvare. Aceleași ecrane în engleză stau în `static/description/en/` pentru
+prețul primit prin notificare, fără nicio reîncărcare după salvare. La fel, costul variantei din
+captura 4 e salvat pe variantă cu casa deschisă, iar captura 5 arată costul primit prin notificare. Aceleași ecrane în engleză stau în `static/description/en/` pentru
 `readme/USAGE.md`.
 
 | Fișier | Ce arată |
@@ -160,6 +186,8 @@ prețul primit prin notificare, fără nicio reîncărcare după salvare. Acelea
 | `01_pos_pret_vechi.png` | Bonul cu produsul la prețul curent |
 | `02_pret_nou_produs.png` | **Preț vânzare** nou în formularul produsului |
 | `03_pos_pret_actualizat.png` | Aceeași casă, după salvare și fără reîncărcare: linia veche la prețul vechi, linia nouă la prețul nou |
+| `04_cost_varianta.png` | **Cost** nou în formularul variantei |
+| `05_pos_info_cost.png` | Aceeași casă, după salvarea costului pe variantă: **Info produs** cu noul cost și noua marjă, pe produs și pe bon |
 
 Regenerare:
 
@@ -172,8 +200,9 @@ Regenerare:
 ## 11. Observații pentru manual
 
 - De explicat casierului că liniile deja puse în bon nu se schimbă singure și de ce.
-- De precizat că se trimit doar prețul de vânzare și costul din formularul produsului; reducerile
-  din listele de prețuri apar după reîncărcarea casei.
+- De precizat că se trimit prețul de vânzare și costul, oricum s-ar schimba costul: din formularul
+  produsului, din formularul variantei, prin import sau la recepție (evaluarea stocului).
+  Reducerile din listele de prețuri apar după reîncărcarea casei.
 - La firmele cu mai multe companii și produse partajate: fiecare casă primește costul și taxele
   propriei companii, oricare ar fi compania din care s-a salvat prețul.
 

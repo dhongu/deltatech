@@ -1,3 +1,15 @@
+## 20.0.1.2.5 (2026-12-16)
+
+- The line quantity follows the warehouse and location of the document: changing them on a draft
+  recomputes the quantities and amounts, and the confirmation takes the stock at that moment.
+  Warehouse and location are read-only once the document is done (#4108).
+
+## 20.0.1.2.4 (2026-12-16)
+
+- Type *In pricelist*: confirming the document replaces only the ordinary fixed price of the
+  product (minimum quantity at most 1, same validity dates); the quantity tiers and, for a
+  product, the rules of its variants are kept (#4107).
+
 ## 20.0.1.2.3 (2026-11-08)
 
 - New module icon (ported from 19.0); the Apps Store main image shows it.

@@ -34,7 +34,9 @@ that are already open.
 Key features:
 
 - Detects the changes of the sales price (``list_price``) and of the
-  cost (``standard_price``) saved on a product available in POS.
+  cost (``standard_price``) of a product available in POS, including a
+  cost written directly on the variant (variant form, import, stock
+  valuation).
 - Pushes a live bus notification to every open POS session that sells
   the product, reusing the same channel pattern as
   ``deltatech_pos_stock``. For a product shared between companies, each
@@ -107,6 +109,25 @@ you sell at the till marked as available in the Point of Sale.
    at 89.90 lei and the new line, highlighted, at 99.90 lei; the total
    is 189.80 lei|
 
+4. A cost changed directly on the variant is pushed too: saved on the
+   variant form (*Inventory > Products > Product Variants*), imported,
+   or updated by stock valuation when a receipt is validated (average
+   cost). In the example, the *Cost* of the variant goes from 50.00 lei
+   to 55.00 lei.
+
+   |Variant form of Cafea boabe 1 kg: the Cost field, highlighted, holds
+   the new value 55.00 lei, before saving|
+
+   On the register that stayed open, without a reload, the *Product
+   Info* window (long press on the product) shows the new cost and
+   margin, and the order cost uses it as well. Cost and margin show on
+   the register only when the *Margins & Costs* option is enabled in the
+   Point of Sale settings.
+
+   |Open register, Product Info window of Cafea boabe 1 kg: under
+   Financials, Cost 55.00 lei and Margin 27.56 lei (33.38%); under
+   Order, Total Cost 110.00 lei for the two order lines|
+
 Notes:
 
 - A product of one company is pushed only to that company's registers.
@@ -114,16 +135,28 @@ Notes:
   cost of its own company.
 - Pricelist changes (discounts, customer prices) are not pushed; they
   show after the register page is reloaded.
-- A cost updated automatically on the variant (for example by stock
-  valuation on a receipt) is not pushed; only the cost saved on the
-  product form is.
+- A cost changed directly on the variant (saved on the variant form,
+  imported, or updated by stock valuation on a receipt) is pushed as
+  well.
 
 .. |Register sales screen: the order holds one Cafea boabe 1 kg line at 89.90 lei, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_price_sync/static/description/en/01_pos_pret_vechi.png
 .. |Product form of Cafea boabe 1 kg: the Sales Price field, highlighted, holds the new value 82.56 lei, that is 99.90 lei incl. taxes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_price_sync/static/description/en/02_pret_nou_produs.png
 .. |Same sales screen, after the save and without a reload: the old line at 89.90 lei and the new line, highlighted, at 99.90 lei; the total is 189.80 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_price_sync/static/description/en/03_pos_pret_actualizat.png
+.. |Variant form of Cafea boabe 1 kg: the Cost field, highlighted, holds the new value 55.00 lei, before saving| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_price_sync/static/description/en/04_cost_varianta.png
+.. |Open register, Product Info window of Cafea boabe 1 kg: under Financials, Cost 55.00 lei and Margin 27.56 lei (33.38%); under Order, Total Cost 110.00 lei for the two order lines| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_pos_price_sync/static/description/en/05_pos_info_cost.png
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-16)
+-----------------------
+
+- A cost written directly on the variant
+  (``product.product.standard_price``: variant form, import, stock
+  valuation on a receipt) is now pushed to the open POS sessions too;
+  before, only a cost saved on the template was. A template write still
+  pushes once per POS, not twice. The push now also carries the variants
+  (``product.product``), whose cost the order line uses (#4106).
 
 20.0.1.0.3 (2026-12-14)
 -----------------------
