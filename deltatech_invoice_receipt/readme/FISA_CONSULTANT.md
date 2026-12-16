@@ -91,6 +91,11 @@ achiziție), apoi apăsați **Confirmă**.
 
 ![Formularul facturii de furnizor în ciornă pentru Papetărie Distribuție SRL, referința FF-2026-0101, două linii cu produse stocabile, fără document de achiziție; butonul Confirmă și Data facturii sunt marcate](static/description/01_factura_furnizor.png)
 
+**Factură asociată parțial:** dacă un produs stocabil de pe o linie neasociată există deja pe o
+comandă legată de factură, confirmarea se oprește înainte de a adăuga linii. Verificați cantitățile
+și recepțiile, apoi folosiți „Potrivire achiziții”. Pentru o cantitate suplimentară reală,
+actualizați întâi comanda și asociați linia. Nu validați recepția doar pentru a elimina mesajul.
+
 ### Pasul 2 — Comanda de achiziție se generează din factură
 
 La prima apăsare pe **Confirmă**, modulul pune pe o comandă liniile stocabile fără comandă: furnizorul,
@@ -191,6 +196,9 @@ validarea recepției la postare, transferul de retur pentru linii negative.
 transferului de retur; configurarea categoriilor și a conturilor de stoc; notele de credit furnizor.
 
 ## 8. Verificări pentru consultant
+
+- [ ] Pe o comandă cu A și B, legați doar A de factură. Confirmați: factura rămâne în ciornă,
+  B nu se dublează și recepția rămâne neschimbată. Asociați B înainte de a reîncerca.
 
 - [ ] Factura are **Data facturii**; fără ea, **Confirmă** dă eroare.
 - [ ] La prima **Confirmă**, factura rămâne ciornă, apare butonul **Achiziții** și o notă cu legătura către comandă.
