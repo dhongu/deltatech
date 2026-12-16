@@ -1,3 +1,9 @@
+## 20.0.1.2.5 (2026-12-16)
+
+- The line quantity follows the warehouse and location of the document: changing them on a draft
+  recomputes the quantities and amounts, and the confirmation takes the stock at that moment.
+  Warehouse and location are read-only once the document is done (#4108).
+
 ## 20.0.1.2.4 (2026-12-16)
 
 - Type *In pricelist*: confirming the document replaces only the ordinary fixed price of the
