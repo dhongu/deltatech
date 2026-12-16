@@ -192,8 +192,9 @@ opționale din dreapta tabelului. Debifarea opțiunii nu readuce liniile iniția
 redeschideți asistentul.
 
 Opțiunea are efect doar din produs: din comenzi și transferuri nu schimbă liniile. Deschisă din
-**varianta** de produs (**Inventar → Produse → Variante produs**), propune câte o etichetă pe lot,
-din toate depozitele.
+**varianta** de produs (**Inventar → Produse → Variante produs**), propune aceleași loturi, tot din
+depozitul ales, dar cu câte o etichetă pe lot. Loturile epuizate (stoc 0) și cele din alte depozite nu
+apar; un lot aflat în mai multe locații ale depozitului apare o singură dată, cu stocul total.
 
 ![Asistentul cu „Doar pentru loturi” bifat: o linie pe fiecare lot din stoc](screenshots/09_asistent_doar_loturi.png)
 
