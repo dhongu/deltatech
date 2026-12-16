@@ -191,6 +191,8 @@ Din fereastra de rezultat apăsați **Vezi factura furnizor** (sau deschideți-o
 **Facturi furnizor** de pe comandă). Factura este în ciornă și are completate din XML: **Referință** (numărul
 facturii furnizorului), **Data facturii**, **Data scadenței** și **Document sursă** (referința
 comenzii din XML). Cotele de TVA ale liniilor sunt aliniate cu procentele din XML.
+Dacă XML-ul are categoria S cu cotă pozitivă, linia primește taxa standard, nu una cu taxare inversă
+de aceeași cotă; diferența față de comandă rămâne semnalată în rezultatul importului.
 1. **Găsiți** totalul facturii și comparați-l cu totalul din XML-ul furnizorului.
 2. **Verificați** că furnizorul, numărul și data sunt corecte și că fiecare linie are cota de TVA din
    factura primită (atenție la liniile cu 0% — vezi secțiunea 9). **Referință** este numărul facturii
@@ -292,6 +294,9 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 - [ ] Pe o comandă neconfirmată, factura nu se creează și jurnalul explică motivul.
 - [ ] Verificarea totalului apare în jurnal, pe valoarea fără TVA și pe totalul cu TVA.
 - [ ] O linie cu altă cotă de TVA decât în factură produce avertismentul de cotă TVA.
+- [ ] Pe o comandă cu taxă cu taxare inversă de 21% și un XML cu categoria S la 21%, linia facturii are
+      taxa standard de 21%, TVA-ul furnizorului este înregistrat, iar avertismentul de cotă TVA rămâne
+      în jurnal.
 - [ ] O notă de credit XML nu modifică comanda și este semnalată în jurnal.
 - [ ] La importul automat cu linii neasociate apare activitatea „Import SPV necesită verificare”.
 - [ ] La un import automat eșuat (de ex. recepție refuzată), liniile și prețurile furnizorului ale
@@ -322,7 +327,7 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 | „Factura furnizor există deja pentru această referință de factură (…)” | Factura a fost deja importată | Nu e nevoie de acțiune; folosiți **Vezi factura furnizor** |
 | Nota „Automatic UBL import of … failed and was rolled back: …” în istoricul comenzii | Importul automat a eșuat (de ex. recepție refuzată de Valuation Guard) și a fost anulat; comanda nu s-a modificat | Corectați cauza indicată în notă, apoi relansați importul manual (pașii 1–6) |
 | „Atenție: recepția … nu a putut fi validată; verificați-o manual.” | Cantitățile nu pot fi setate (de ex. produs cu lot/serie) | Completați și validați recepția manual |
-| „Cota TVA diferă pe … linie(i) …” | Furnizorul nu are poziția fiscală potrivită (intracomunitar / import), deci comanda a luat TVA-ul intern | Setați poziția fiscală pe furnizor și pe comandă, apoi creați factura |
+| „Cota TVA diferă pe … linie(i) …” | Furnizorul nu are poziția fiscală potrivită (intracomunitar / import), deci comanda a luat TVA-ul intern; sau comanda are o taxă cu taxare inversă, iar XML-ul are categoria S cu cotă pozitivă (furnizorul a facturat TVA) | Setați poziția fiscală pe furnizor și pe comandă, apoi creați factura; în cazul taxării inverse, factura primește singură taxa standard de aceeași cotă (dacă există în companie), iar avertismentul rămâne pentru comandă: verificați taxa liniilor facturii și corectați taxa de pe comandă |
 | Total fără TVA corect, total cu TVA diferit | Cotele de TVA ale comenzii diferă de cele din factură | Verificați poziția fiscală și taxele liniilor |
 | Factură XML în altă monedă decât comanda | Prețurile din XML se scriu în moneda comenzii, fără conversie | Importați doar pe o comandă în aceeași monedă ca factura |
 | „BaseQuantity … nu corespunde totalului liniei; prețul a fost luat ca preț unitar” | Programul furnizorului a completat greșit cantitatea de bază a prețului | Verificați totalul liniei de pe comandă față de factură; dacă prețul unitar e greșit, corectați-l pe comandă |
