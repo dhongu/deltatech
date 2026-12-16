@@ -21,8 +21,10 @@ class TestPriceChangeLabel(TransactionCase):
 
     def test_shelf_label_prints_pricelist_currency(self):
         company_currency = self.env.company.currency_id
-        currency = self.env["res.currency"].with_context(active_test=False).search(
-            [("id", "!=", company_currency.id), ("symbol", "!=", company_currency.symbol)], limit=1
+        currency = (
+            self.env["res.currency"]
+            .with_context(active_test=False)
+            .search([("id", "!=", company_currency.id), ("symbol", "!=", company_currency.symbol)], limit=1)
         )
         currency.active = True
         product = self.env["product.product"].create({"name": "Shelf currency", "list_price": 100, "taxes_id": False})
