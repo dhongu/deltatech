@@ -22,9 +22,9 @@ Sale Delivery Status
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_picking_status/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_picking_status
-    :alt: 5 automated tests · 100% code coverage
+    :alt: 6 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -58,6 +58,17 @@ former own status are rewritten on the standard one.
 
 Changelog
 =========
+
+20.0.2.0.4 (2026-12-16)
+-----------------------
+
+- Fix the delivery status shown twice in the quotation list: Odoo 20 now
+  has its own column there, so the module shows the standard one by
+  default instead of adding another.
+- The new *Cancelled* delivery status (all the deliveries of the order
+  are cancelled) is shown in red in the quotation list, like in the
+  standard order list.
+- Requires an Odoo 20 build from 15 December 2026 or later.
 
 20.0.2.0.3 (2026-11-11)
 -----------------------

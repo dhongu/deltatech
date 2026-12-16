@@ -57,6 +57,10 @@ Valorile **Stării livrării** (calculate de Odoo din livrări):
 | *Started* | livrare începută | albastru |
 | **Livrat parțial** (*Partially Delivered*) | o parte din cantitate livrată | portocaliu |
 | **Livrat în întregime** (*Fully Delivered*) | toată cantitatea livrată | verde |
+| *Cancelled* | toate livrările comenzii sunt anulate | roșu |
+
+Modulul cere o versiune Odoo 20 din 15 decembrie 2026 sau mai nouă: de atunci există starea
+*Cancelled*, iar lista de oferte are coloana standard **Stare livrare**.
 
 ## 5. Configurare inițială
 
@@ -78,10 +82,11 @@ Agentul confirmă comenzile în **Vânzări → Comenzi → Oferte**. Depozitul 
 
 Agentul deschide **Vânzări → Comenzi → Comenzi** (sau **Oferte**).
 
-1. **Găsește pe ecran** — coloana **Stare livrare**, cu eticheta colorată (în lista de oferte apare
-   înaintea coloanei **Stare facturare**); coloana se poate ascunde din selectorul de coloane.
+1. **Găsește pe ecran** — coloana **Stare livrare**, cu eticheta colorată (este coloana
+   standard Odoo, pe care modulul o afișează implicit); coloana se poate ascunde din selectorul de coloane.
 2. **Verifică** — comanda livrată integral are eticheta verde *Fully Delivered*, cea livrată parțial
-   portocaliu *Partially Delivered*, cea nelivrată albastru *Not Delivered*.
+   portocaliu *Partially Delivered*, cea nelivrată albastru *Not Delivered*. O comandă confirmată cu toate
+   livrările anulate are eticheta roșie *Cancelled*.
 3. **Treci mai departe** — aplicați filtrele din Pasul 3.
 
 ### Pasul 3 — Filtre și grupare
@@ -91,6 +96,8 @@ Agentul deschide **Vânzări → Comenzi → Comenzi** (sau **Oferte**).
 - **Livrare în curs** — comenzile nelivrate, începute sau livrate parțial;
 - **Livrat parțial** — doar comenzile livrate parțial;
 - **Livrat în întregime** — comenzile livrate complet.
+
+Comenzile cu starea *Cancelled* nu apar în niciunul dintre aceste filtre; le găsiți prin gruparea de mai jos.
 
 În **Grupare după** apare **Stare livrare**. Verificați că numărul de comenzi din fiecare grup
 corespunde situației livrărilor din Pasul 1. Lista filtrată se poate exporta cu **Acțiuni → Export**.
@@ -126,6 +133,7 @@ vechiul câmp (semnalate în jurnalul serverului).
   livrate integral.
 - [ ] Filtrul **Livrat parțial** arată doar comenzile cu restanță.
 - [ ] Filtrul **Livrat în întregime** arată doar comenzile livrate complet.
+- [ ] O comandă confirmată cu toate livrările anulate are starea *Cancelled*, cu roșu, în ambele liste.
 - [ ] Gruparea **Stare livrare** împarte corect comenzile.
 - [ ] Validarea unei livrări adaugă în discuția comenzii schimbarea stării.
 - [ ] După actualizarea de pe 19.0, un filtru favorit pe „Picking Status” funcționează pe noua stare.
