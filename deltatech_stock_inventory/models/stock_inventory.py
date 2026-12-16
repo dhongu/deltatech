@@ -214,7 +214,18 @@ class Inventory(models.Model):
             inventory.line_ids._generate_moves()
 
     def action_cancel_draft(self):
-        # self.mapped('move_ids')._action_cancel()
+        # A validated inventory has done stock moves: resetting it would delete its count
+        # lines and make the document deletable, without reversing the stock adjustment.
+        done_inventories = self.filtered(lambda inv: inv.state == "done")
+        if done_inventories:
+            raise UserError(
+                self.env._(
+                    "You cannot cancel or reset to draft the validated inventory adjustment(s): %s. "
+                    "Their stock moves are already done; create a new inventory adjustment "
+                    "to correct the quantities.",
+                    ", ".join(done_inventories.mapped("display_name")),
+                )
+            )
         self.line_ids.unlink()
         self.write({"state": "draft"})
 
