@@ -73,7 +73,33 @@ class TestSaleMultiple(TransactionCase):
         self.product.write({"qty_multiple": 6.0, "qty_minim": 12.0})
         line = self._create_line(quantity=12.0)
         line.write({"product_uom_id": pack_of_six.id})
-        self.assertEqual(line.product_uom_qty, 2.0)
+        self.assertEqual(line.product_uom_qty, 12.0, "12 packs satisfy the rules: the quantity is kept")
+
+        # minimum 120 units = 20 packs
+        line = self._create_line(quantity=12.0)
+        self.product.write({"qty_multiple": 0.0, "qty_minim": 120.0})
+        line.write({"product_uom_id": pack_of_six.id})
+        self.assertEqual(line.product_uom_qty, 20.0, "Raised to the minimum, converted to packs")
+
+    def test_changing_uom_keeps_quantity_without_rules(self):
+        dozen = self.env.ref("uom.product_uom_dozen")
+        product = self.env["product.product"].create({"name": "No Rules Product", "list_price": 10.0})
+        line = self._create_line(product=product, quantity=1.0)
+        line.write({"product_uom_id": dozen.id})
+        self.assertEqual(line.product_uom_qty, 1.0)
+
+    def test_changing_uom_in_form_saves_displayed_quantity(self):
+        self.env.user.group_ids += self.env.ref("uom.group_uom")
+        dozen = self.env.ref("uom.product_uom_dozen")
+        product = self.env["product.product"].create({"name": "No Rules Product", "list_price": 10.0})
+        line = self._create_line(product=product, quantity=1.0)
+        with Form(self.order) as order_form:
+            with order_form.order_line.edit(0) as line_form:
+                line_form.product_uom_id = dozen
+                displayed = line_form.product_uom_qty
+        self.assertEqual(displayed, 1.0)
+        self.assertEqual(line.product_uom_qty, displayed)
+        self.assertEqual(line.product_uom_id, dozen)
 
     def test_template_minimum_tracks_variant(self):
         self.product.qty_minim = 17.0
