@@ -32,23 +32,23 @@ invoices up to an end date, from how fast each partner usually pays.
 - **Generate the forecast**: The *Generate payment forecast* menu opens
   a window with *End Date* and *Company*. *Compute forecast* stores a
   line for each posted, unpaid or partly paid invoice, bill or credit
-  note due by that date.
+  note due by that date and opens the report on that run.
 - **Payment estimate**: A partner's usual delay is the average payment
-  time of its invoices from the last 365 days. If the invoice accounting
-  date plus that delay falls after the end date, the line's *Payment
-  amount* is zero; otherwise it is the open amount.
+  time of its invoices from the last 365 days, weighted by amount. If
+  the invoice accounting date plus that delay falls after the end date,
+  the line's *Payment amount* is zero; otherwise it is the open amount.
 - **Report**: *Payment forecast report* lists partner, invoice, dates,
   amount and open amount in company currency, with form, pivot and graph
   views and grouping by *Days* and *Move type*.
 - **Snapshots**: A manual run replaces the earlier *Custom* lines of its
-  company. The wizard method ``get_forecast_cron(days)`` refreshes, for
-  each company of the user, the snapshot labeled with that number of
-  days; the scheduled action is not included.
+  company. The scheduled action *Payment forecast: 60 days* refreshes
+  daily, for each company, the snapshot labeled *60*; other horizons use
+  ``get_forecast_cron(days)``.
 
 The module depends on *Invoicing* and *Average Payment Period*, and the
 *Payment forecast* group sees the menus. The payment history comes from
-accounts with code 4111 (customers) or 401 (suppliers), as in the
-Romanian chart; a partner without history counts in full.
+the receivable (customers) and payable (suppliers) accounts, on any
+chart of accounts; a partner without history counts in full.
 
 **Table of contents**
 
@@ -65,18 +65,20 @@ Generating the forecast
    forecast** (**Accounting > Reporting > ...** with the Enterprise
    Accounting app).
 2. In **Payment Forecast Wizard**, set the **End Date** (the forecast
-   horizon) and the **Company**, then press **Compute forecast**.
+   horizon) and the **Company**, then press **Compute forecast**. The
+   report opens on the lines of this run.
 
 |Payment Forecast Wizard with the End Date and the Company, and the
 Compute forecast button|
 
 For each posted, unpaid or partly paid invoice, vendor bill or credit
 note due by the end date, the module takes the partner's average payment
-delay (accounting date to payment date, on its fully reconciled invoices
-of the last 365 days). If the accounting date plus that delay falls
-after the end date, the **Payment amount** is 0; otherwise it is the
-open amount. A partner without payment history counts in full. A new
-manual run replaces the previous *Custom* lines of the same company.
+delay (accounting date to payment date, weighted by amount, on its fully
+reconciled invoices of the last 365 days). If the accounting date plus
+that delay falls after the end date, the **Payment amount** is 0;
+otherwise it is the open amount. A partner without payment history
+counts in full. A new manual run replaces the previous *Custom* lines of
+the same company.
 
 Reading the report
 ------------------
@@ -118,12 +120,11 @@ horizons|
 Scheduled forecast
 ------------------
 
-The module does not install a scheduled action. To refresh a forecast on
-a fixed horizon, create one in **Settings > Technical > Automation >
-Scheduled Actions** on the model ``payment.forecast.wizard``, with the
-code ``model.get_forecast_cron(60)`` (60 = horizon in days). Each run
-replaces, for each company of the action's user, the lines whose
-**Days** is that number.
+The module installs the scheduled action **Payment forecast: 60 days**,
+which runs daily and replaces, for each company, the lines whose
+**Days** is 60. For another horizon, edit its code in **Settings >
+Technical > Automation > Scheduled Actions**
+(``model.get_forecast_cron(60)``, 60 = horizon in days) or duplicate it.
 
 Limits
 ------
@@ -132,9 +133,9 @@ Limits
   due date. A payment expected after the end date gives 0; it is not
   moved to a later period, and invoices due after the end date are left
   out.
-- The payment history only uses accounts whose code contains 4111
-  (customers) or 401 (suppliers), as in the Romanian chart of accounts.
-  Partners on other receivable or payable accounts count in full.
+- The payment history uses the receivable and payable accounts of the
+  invoices; partners whose invoices are not reconciled with their
+  payments count in full.
 - Amounts are in company currency at the invoice rate. Unreconciled down
   payments do not reduce the open amount.
 
@@ -146,6 +147,18 @@ Limits
 
 Changelog
 =========
+
+19.0.0.0.7 (2026-12-16)
+-----------------------
+
+- A scheduled action *Payment forecast: 60 days* is installed and runs
+  daily for every company, also those OdooBot is not a member of.
+- The report has its own form, pivot and graph views; *Compute forecast*
+  opens the report on the manual run, and the list shows the *Days*
+  column.
+- The payment history uses the receivable and payable accounts by type,
+  so it works with any chart of accounts (it matched codes containing
+  4111 or 401). A partner's delay is weighted by the invoice amounts.
 
 19.0.0.0.6 (2026-12-01)
 -----------------------
