@@ -23,10 +23,15 @@ update the purchase order first.
 When the order line is already fully billed through this bill, a further line with the same product, such as free
 goods, is added to the order as a new line.
 
+If the bill uses another tax mode (*Tax Incl.* / *Tax Excl.*) than the single purchase order its other lines come
+from, **Confirm** stops and adds nothing. While the bill is a draft, switch it to the order's tax mode, correct the
+unit prices (they are not recalculated) and click **Confirm** again.
+
 ## Confirm the Order and Post the Bill
 
 1. Click the **Purchases** smart button. The order is a request for quotation with the vendor, the bill
-   reference, the products, quantities, prices, discounts and taxes of the bill.
+   reference, the tax mode (*Tax Incl.* / *Tax Excl.*), the products, quantities, prices, discounts and taxes
+   of the bill. Its untaxed amount, taxes and total match the bill.
 2. Click **Confirm Order**.
 
 ![Generated request for quotation: vendor reference, two lines with the discount column; the Confirm Order button and the vendor reference are highlighted](static/description/en/03_comanda_generata.png)

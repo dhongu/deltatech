@@ -33,12 +33,13 @@ when the bill is posted.
 **Purchase order created from the bill.** When you click **Confirm** on
 a vendor bill, every line with a storable product that is not linked to
 a purchase order is put on a purchase order: a new order with the
-vendor, the bill date, the bill reference, the fiscal position and the
-currency of the bill, or, when the other lines of the bill already come
-from a single purchase order, that order. The order lines take the
-product, unit, quantity, unit price, discount and taxes of the bill
-lines, and the bill lines are linked to them. A note with a link to the
-new order is posted on the bill.
+vendor, the bill date, the bill reference, the fiscal position, the
+currency and the tax mode (prices tax included or excluded) of the bill,
+or, when the other lines of the bill already come from a single purchase
+order, that order. The order lines take the product, unit, quantity,
+unit price, discount and taxes of the bill lines, and the bill lines are
+linked to them. A note with a link to the new order is posted on the
+bill.
 
 **Confirm the order, then post the bill.** A new order is created as a
 request for quotation, so posting stops with the message *Please confirm
@@ -107,12 +108,20 @@ When the order line is already fully billed through this bill, a further
 line with the same product, such as free goods, is added to the order as
 a new line.
 
+If the bill uses another tax mode (*Tax Incl.* / *Tax Excl.*) than the
+single purchase order its other lines come from, **Confirm** stops and
+adds nothing. While the bill is a draft, switch it to the order's tax
+mode, correct the unit prices (they are not recalculated) and click
+**Confirm** again.
+
 Confirm the Order and Post the Bill
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Click the **Purchases** smart button. The order is a request for
-   quotation with the vendor, the bill reference, the products,
-   quantities, prices, discounts and taxes of the bill.
+   quotation with the vendor, the bill reference, the tax mode (*Tax
+   Incl.* / *Tax Excl.*), the products, quantities, prices, discounts
+   and taxes of the bill. Its untaxed amount, taxes and total match the
+   bill.
 2. Click **Confirm Order**.
 
 |Generated request for quotation: vendor reference, two lines with the
@@ -187,13 +196,23 @@ Validate button|
 Changelog
 =========
 
-20.0.2.0.8 (2026-12-17)
+20.0.2.0.9 (2026-12-17)
 -----------------------
 
 - [FIX] When a vendor bill adds its unmatched products to an existing
   purchase order in another currency, the unit price is converted from
   the bill currency to the order currency at the bill date (EUR 100
   becomes USD 50 at a 2:1 rate, not USD 100) (#4130).
+
+20.0.2.0.8 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+- [FIX] The purchase order generated from a vendor bill takes the tax
+  mode of the bill (prices tax included or tax excluded). A tax-included
+  bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41.
+  Adding lines to an existing linked order with a different tax mode is
+  blocked (#4129). Consultant sheet updated (steps 2-3, checks and error
+  messages).
 
 20.0.2.0.7 (2026-12-16)
 ~~~~~~~~~~~~~~~~~~~~~~~

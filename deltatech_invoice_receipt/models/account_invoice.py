@@ -94,8 +94,21 @@ class AccountInvoice(models.Model):
                                 "fiscal_position_id": invoice.fiscal_position_id.id,
                                 "from_invoice_id": invoice.id,
                                 "currency_id": invoice.currency_id.id,  # Preluare Moneda in comanda de achizitie
+                                # The copied unit prices keep their meaning only in the bill's tax mode.
+                                "document_tax_mode": invoice.document_tax_mode,
                                 # "group_id": procurement_group.id
                             }
+                        )
+                    )
+                elif purchase_order.document_tax_mode != invoice.document_tax_mode:
+                    modes = dict(invoice._fields["document_tax_mode"]._description_selection(self.env))
+                    raise UserError(
+                        self.env._(
+                            "The bill uses %(bill_mode)s prices, but purchase order %(order)s uses "
+                            "%(order_mode)s prices. Use the same tax mode on both before posting.",
+                            bill_mode=modes.get(invoice.document_tax_mode),
+                            order=purchase_order.name,
+                            order_mode=modes.get(purchase_order.document_tax_mode),
                         )
                     )
 
