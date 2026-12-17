@@ -131,7 +131,9 @@ Date minime pentru demo (folosite și în capturi):
    liber.
 7. **Prețul de inventar**: parametrul de sistem `stock.use_inventory_price` decide dacă **Prețul**
    de pe linie valorizează plusurile de inventar. E considerat **adevărat** și atunci când lipsește.
-   Cu parametrul activ:
+   **Prețul** propus pe linie este costul produsului **în compania inventarului**, nu în compania
+   activă din selectorul de companii: la un produs comun, cu cost diferit pe companii, contează
+   compania documentului. Cu parametrul activ:
    - la **FIFO** și **cost mediu**, plusul intră în stoc la **Prețul** liniei (valoarea mișcării =
      cantitatea în plus × Preț). Costul mediu se recalculează ponderat, iar stocul existent **nu** se
      reevaluează;
@@ -176,7 +178,8 @@ Apăsați **Pornire inventar**. Documentul trece **În desfășurare** și se ge
 fiecare combinație produs / locație / lot / pachet / proprietar care are stoc. Fiecare linie are:
 - **Disponibil** — stocul scriptic la momentul pornirii;
 - **Cantitate Fizică** — precompletată conform alegerii de la pasul 2;
-- **Preț** — costul produsului, editabil; valorizează plusul de inventar (secțiunea 5, punctul 7);
+- **Preț** — costul produsului în compania inventarului, editabil; valorizează plusul de inventar
+  (secțiunea 5, punctul 7);
 - **E Ok** — nebifat pe liniile generate.
 
 Se deschide direct lista de linii, editabilă.
@@ -213,8 +216,9 @@ Alte acțiuni utile:
   (↻), care recitește stocul scriptic și costul unitar;
 - din meniul **Acțiuni** al liniilor selectate: **Setează cantitățile numărate la 0** și
   **Recalculează cantitatea în stoc** (recitește stocul scriptic);
-- un produs găsit fizic, dar lipsă din listă, se adaugă ca linie nouă. Modulul respinge a doua linie
-  pentru aceeași combinație produs / locație / lot / pachet / proprietar.
+- un produs găsit fizic, dar lipsă din listă, se adaugă ca linie nouă; **Prețul** ei se propune tot
+  din costul produsului în compania inventarului. Modulul respinge a doua linie pentru aceeași
+  combinație produs / locație / lot / pachet / proprietar.
 
 ![Liniile după numărare: minus pe Șurub M8, plus pe Vopsea albă 5L](screenshots/05_linii_numarate.png)
 
@@ -496,6 +500,9 @@ referă.
 - [ ] Pe un produs pe cost mediu, un plus cu **Preț** modificat pe linie intră la acest preț, iar
       costul mediu se recalculează ponderat. Stocul existent nu se reevaluează, iar validarea nu
       creează nicio înregistrare de reevaluare.
+- [ ] Pe un inventar al companiei B, creat cu compania A activă, **Prețul** liniilor (generate sau
+      adăugate manual) este costul produsului din B; la validare, costul produsului din B nu preia
+      costul din A.
 - [ ] Referința notei contabile și a mișcărilor este numele documentului de inventar.
 - [ ] Pe un inventar cu mai multe locații, raportul **Diferențe inventar** arată fiecare minus o
       singură dată, sub locația lui.
