@@ -143,7 +143,8 @@ msgstr ""
 #: code:addons/deltatech_expenses_hr_expense/models/deltatech_expenses_deduction.py:0
 msgid ""
 "The following expenses cannot be added to this expenses deduction (different"
-" employee or company, ineligible state or already posted): %s"
+" employee or company, ineligible state, already posted or paid by the "
+"company): %s"
 msgstr ""
 
 #. module: deltatech_expenses_hr_expense
