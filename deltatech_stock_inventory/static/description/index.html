@@ -125,6 +125,14 @@ cost only for a product that has no valued stock yet.</li>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>The inventory line <em>Price</em> is read from the product cost of the inventory company, not of the
+  active company. Generated lines, manually added lines and the price onchange read the cost of the
+  company selected in the user's switcher, so an inventory for another company started at that
+  company's cost and, on validation, a standard-cost product with no stock in the inventory company
+  got its cost overwritten and the adjustment valued at the wrong cost (#4117).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
 <ul>
 <li><em>Cancel Inventory</em> on an in-progress inventory now also discards its pending count on the stock
@@ -179,10 +187,6 @@ cost only for a product that has no valued stock yet.</li>
   conflict is resolved. The inventory stays in progress until the <em>Conflict in Inventory Adjustment</em>
   wizard is confirmed, and then the same document is finalized (no second document is created) and
   the note reaches the inventory move.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
-<ul>
-<li>Own module icon, instead of the generic gears it had.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

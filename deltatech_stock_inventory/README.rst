@@ -163,6 +163,17 @@ Usage
 Changelog
 =========
 
+20.0.2.10.12 (2026-12-17)
+-------------------------
+
+- The inventory line *Price* is read from the product cost of the
+  inventory company, not of the active company. Generated lines,
+  manually added lines and the price onchange read the cost of the
+  company selected in the user's switcher, so an inventory for another
+  company started at that company's cost and, on validation, a
+  standard-cost product with no stock in the inventory company got its
+  cost overwritten and the adjustment valued at the wrong cost (#4117).
+
 20.0.2.10.11 (2026-12-17)
 -------------------------
 
