@@ -13,6 +13,8 @@ the value and weight of the order and the tags of the customer.
   one of its tags. For payment providers the tags of the customer and of the customer's company are read; for
   delivery methods, the tags of the customer's company (commercial partner). For payment providers the restriction
   applies at checkout and also when paying an invoice from the portal or through a payment link.
+- **Enforced on the server**: the restrictions of a payment provider are checked again when the eCommerce checkout
+  creates the payment transaction, so a provider that the rules exclude cannot be used by sending its id directly.
 
 ## Configuration
 

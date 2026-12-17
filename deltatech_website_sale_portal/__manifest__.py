@@ -19,4 +19,5 @@
     "installable": True,
     "development_status": "Production/Stable",
     "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

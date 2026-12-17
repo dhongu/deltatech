@@ -70,13 +70,19 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 .. |maintainer-cojocariudaniel1| image:: https://github.com/cojocariudaniel1.png?size=40px
     :target: https://github.com/cojocariudaniel1
     :alt: cojocariudaniel1
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-cojocariudaniel1| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| |maintainer-cojocariudaniel1| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_generic_partner_restriction>`_ project on GitHub.
 

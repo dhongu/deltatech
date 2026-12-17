@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_vehicle_series_list" model="ir.ui.view">
+        <field name="name">vehicle.series.list</field>
+        <field name="model">vehicle.series</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="brand_id" />
+                <field name="name" />
+                <field name="type_id" optional="show" />
+                <field name="year_from" optional="show" options="{'enable_formatting': false}" />
+                <field name="year_to" optional="show" options="{'enable_formatting': false}" />
+            </list>
+        </field>
+    </record>
+    <record id="view_vehicle_series_form" model="ir.ui.view">
+        <field name="name">vehicle.series.form</field>
+        <field name="model">vehicle.series</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="fa-cubes">
+                            <field name="product_count" widget="statinfo" string="Parts" />
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. 6000 - 30" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="brand_id" />
+                            <field name="type_id" />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="year_from" options="{'enable_formatting': false}" />
+                            <field name="year_to" options="{'enable_formatting': false}" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Models" name="models">
+                            <field name="model_ids" context="{'default_brand_id': brand_id}">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="name" />
+                                    <field name="brand_id" column_invisible="1" />
+                                    <field name="type_id" />
+                                    <field name="year_from" options="{'enable_formatting': false}" />
+                                    <field name="year_to" options="{'enable_formatting': false}" />
+                                    <field name="attribute_value_ids" widget="many2many_tags" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_vehicle_series_search" model="ir.ui.view">
+        <field name="name">vehicle.series.search</field>
+        <field name="model">vehicle.series</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="brand_id" />
+                <field name="type_id" />
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]" />
+                <group>
+                    <filter string="Brand" name="group_brand" context="{'group_by': 'brand_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_vehicle_series" model="ir.actions.act_window">
+        <field name="name">Vehicle Series</field>
+        <field name="res_model">vehicle.series</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a series</p>
+            <p>A series or generation groups related models, e.g. John Deere 6000 - 30 or Volkswagen Golf VIII.</p>
+        </field>
+    </record>
+</odoo>

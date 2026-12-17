@@ -19,11 +19,14 @@ Picking Split
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_picking_split
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_picking_split/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_picking_split
-    :alt: 5 automated tests · 79% code coverage
+    :alt: 11 automated tests · 83% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 In standard Odoo a backorder is created when a transfer is validated
 with less than the full quantity. This module lets the warehouse
@@ -34,30 +37,129 @@ only part of an order can ship today.
 - **Split from the transfer**: An action in the *Action* menu of a
   transfer opens a window with one row per line, showing the demand and
   an editable **Kept** quantity.
-- **Sensible default**: The proposed kept quantity is the available or
-  the reserved quantity, whichever is higher, converted to the unit of
-  measure of the line and never below zero or above the demand.
+- **Sensible default**: The proposed kept quantity is the whole demand
+  when free stock plus planned receipts cover it, otherwise the reserved
+  quantity, in the unit of measure of the line and never below zero or
+  above the demand.
 - **New backorder transfer**: Whatever is not kept goes to a new
   transfer, created as a copy of the original and linked to it as its
-  backorder. A line with nothing kept moves whole; a line kept in part
-  is split, and its new part starts in Draft.
+  backorder. A line with nothing kept moves whole, with its reservation;
+  a line kept in part is split, and its new part starts in Draft,
+  unreserved.
+- **Reservation kept**: When a line keeps less than its reserved
+  quantity, the kept quantity stays reserved on the original transfer.
 - **Trace on the original**: A message with a link to the new transfer
   is posted on the original one.
 - **Safeguards**: The window refuses a kept quantity below zero or above
-  the demand, a line that no longer belongs to the transfer, and a
-  transfer that is already done or cancelled.
+  the demand, a line that no longer belongs to the transfer, a transfer
+  that is already done or cancelled, a split where every line keeps
+  nothing and a split where every line keeps its whole demand.
 
 The module depends only on *Inventory* and is available to the Inventory
-users. It does not reserve the new transfer. At least one line must keep
-some quantity: if every kept quantity is zero, nothing is changed.
+users. It does not reserve the new part of split lines; lines moved
+whole keep their reservation.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Splitting a Transfer
+--------------------
+
+1. Go to **Inventory > Operations > Transfers > Deliveries** (or any
+   other transfer type) and open a transfer that is not yet **Done** or
+   **Cancelled**.
+2. Click the gear next to the transfer name (the **Action** menu) and
+   select **Manual Backorder**.
+
+|Delivery in the Ready state with three lines, one partly available and
+one not available; the Action menu is open and Manual Backorder is
+highlighted, above the standard Split action|
+
+3. The **Manual Backorder** window lists every line with its **Demand**
+   and an editable **Kept** quantity. The proposed **Kept** quantity, in
+   the unit of measure of the line, is the whole demand when free stock
+   plus planned receipts cover it, otherwise the reserved quantity. On a
+   delivery, check it: it may include goods not yet arrived. On a
+   receipt, the lines are fully reserved, so the proposal is the whole
+   demand.
+4. Change **Kept** where needed: the full demand keeps the line in the
+   transfer, 0 moves the whole line to the backorder, and a value in
+   between splits the line.
+5. Click **Apply**.
+
+|Manual Backorder window: Product, Demand and Kept columns, with the
+proposals 10 → 6, 8 → 8 and 12 → 0; the Kept column and the Apply button
+are highlighted|
+
+The original transfer keeps only the kept quantities, still reserved,
+and stays **Ready**. A message with a link to the new backorder is
+posted in the chatter.
+
+|Original delivery after the split, Ready: the Demand column
+(highlighted) shows the kept quantities, still reserved; the chatter
+message links to the new backorder|
+
+The backorder is a copy of the original transfer (partner, operation
+type, source document) with **Back Order of** set to it. It holds the
+lines kept at 0 and the remaining part of the split lines. The new part
+of a split line starts in **Draft**, unreserved: click **Mark as Todo**
+and, on a delivery, **Check Availability** when the goods are in stock.
+Lines moved whole keep their state and reservation, so a backorder
+holding only such lines is **Ready** or **Waiting** at once.
+
+|New backorder in Draft: Back Order of points to the original delivery;
+the Demand column (highlighted) shows the moved quantities, 12 and 4,
+both Not Available|
+
+When the Split Is Refused
+-------------------------
+
+The window changes nothing and shows a message when every line keeps its
+whole demand, when every line keeps nothing, when a kept quantity is
+below 0 or above the current demand of the line, when a line no longer
+belongs to the transfer, or when the transfer is already done or
+cancelled.
+
+|Invalid Operation dialog over the Manual Backorder window: Nothing to
+move: every line keeps its whole demand|
+
+.. |Delivery in the Ready state with three lines, one partly available and one not available; the Action menu is open and Manual Backorder is highlighted, above the standard Split action| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_split/static/description/en/01_livrare_meniu_actiune.png
+.. |Manual Backorder window: Product, Demand and Kept columns, with the proposals 10 → 6, 8 → 8 and 12 → 0; the Kept column and the Apply button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_split/static/description/en/02_fereastra_restanta_manuala.png
+.. |Original delivery after the split, Ready: the Demand column (highlighted) shows the kept quantities, still reserved; the chatter message links to the new backorder| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_split/static/description/en/03_livrare_dupa_impartire.png
+.. |New backorder in Draft: Back Order of points to the original delivery; the Demand column (highlighted) shows the moved quantities, 12 and 4, both Not Available| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_split/static/description/en/04_restanta_noua.png
+.. |Invalid Operation dialog over the Manual Backorder window: Nothing to move: every line keeps its whole demand| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_picking_split/static/description/en/05_impartire_refuzata.png
+
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-02)
+-----------------------
+
+- Fixed: when every line kept its whole demand, the wizard still created
+  an empty backorder and posted its link on the transfer. It now refuses
+  the split, as it does when every line keeps nothing (before, that case
+  silently did nothing).
+- Fixed: keeping less than the reserved quantity removed the whole
+  reservation of the line, so a Ready transfer went back to Waiting. The
+  kept quantity is now reserved again on the lines that were reserved
+  before the split.
+- The *Action* menu entry and the window title read *Manual Backorder*
+  (was *Manual backorderr*); the window has no empty block and no "or"
+  between the buttons, and the hidden move column no longer shows as an
+  empty column.
+- Fixed: the message posted on the original transfer showed its HTML as
+  text, so the link to the backorder could not be opened. It is now a
+  working link.
+- Romanian translation refreshed from a new template: the chatter
+  message and the Apply button are translated again, with the Odoo terms
+  (Restanță, Necesar, Păstrat).
+- Consultant sheet (FISA_CONSULTANT.md, in Romanian) with screenshots,
+  usage steps with screenshots for the Apps Store page and a demo GIF.
 
 19.0.1.0.5 (2026-11-11)
 -----------------------

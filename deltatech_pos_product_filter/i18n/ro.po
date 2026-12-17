@@ -15,8 +15,3 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: deltatech_pos_product_filter
-#: model_terms:ir.ui.view,arch_db:deltatech_pos_product_filter.view_pos_order_filter
-msgid "Product"
-msgstr "Produs"

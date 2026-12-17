@@ -2,9 +2,9 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 {
-    "name": "Sale → Purchase RFQ (Alternative Purchase Orders)",
+    "name": "Sale → Purchase RFQ",
     "summary": "Create Purchase RFQ(s) from Sales Quotations and link them back to the quote.",
-    "version": "19.0.1.1.3",
+    "version": "19.0.1.1.4",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules/Stock",

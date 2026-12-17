@@ -63,8 +63,8 @@ Pragul de vânzare este costul înmulțit cu (1 + marja / 100):
 
 Câmpurile adăugate de modul, pe site (în *Setări*, secțiunea **eCommerce**):
 
-- **Prețul de cost include TVA**: spune dacă costul din produs e păstrat cu TVA inclus (vezi limitarea
-  din secțiunea 9);
+- **Prețul de cost include TVA**: spune dacă **Cost** din produs este o sumă brută, cu TVA inclus (bifat), sau
+  netă, fără TVA (nebifat); nu depinde de setarea „preț cu TVA inclus” a taxelor;
 - **Marjă preț de cost %**: marja minimă peste cost, în procente (0 = prețul trebuie doar să nu fie
   sub cost).
 
@@ -85,9 +85,9 @@ Câmpurile adăugate de modul, pe site (în *Setări*, secțiunea **eCommerce**)
 
 1. Bifați **Evită vânzarea produsului cu preț zero** (opțiunea standard Odoo). Abia după bifare apar
    câmpurile modulului, în dreapta.
-2. Lăsați **Prețul de cost include TVA** nebifat: costul din produs este, uzual, fără TVA. Pe un site
-   cu prețurile afișate fără TVA, bifa nu scoate TVA-ul din cost (vezi secțiunea 9), deci nu o
-   folosiți acolo.
+2. Lăsați **Prețul de cost include TVA** nebifat: costul din produs este, uzual, fără TVA. Bifați-o doar dacă
+   ați trecut în **Cost** o sumă cu TVA; modulul scoate sau adaugă TVA-ul la comparație, după cum
+   afișează site-ul prețurile (cu sau fără TVA).
 3. Completați **Marjă preț de cost %** (de exemplu 10). Cu 0, se oprește doar vânzarea sub cost.
 4. Apăsați **Salvează**.
 
@@ -102,9 +102,11 @@ Câmpurile adăugate de modul, pe site (în *Setări*, secțiunea **eCommerce**)
    este sub pragul de 40,00 × 1,10 = 44,00 lei, deci produsul nu se va putea cumpăra online.
 
 Comparația se face cu prețul pe care îl vede clientul în magazin, adică după aplicarea listei de
-prețuri a site-ului (inclusiv reducerile ei), nu doar cu **Preț vânzare** din produs. La produsele cu
-variante, pagina produsului și adăugarea în coș compară prețul și costul fiecărei variante; lista din
-magazin nu ascunde butonul de coș la aceste produse (vezi secțiunea 9).
+prețuri a site-ului (inclusiv reducerile ei), nu doar cu **Preț vânzare** din produs. Prețul și costul se
+compară pe aceeași bază în pagina produsului, în listă și la adăugarea în coș: cu TVA dacă site-ul
+afișează prețurile cu TVA, fără TVA în caz contrar. La produsele cu variante, pagina produsului și
+adăugarea în coș compară prețul și costul fiecărei variante; lista din magazin ascunde butonul de coș
+doar dacă prețul e sub costul **tuturor** variantelor.
 
 ![Formularul produsului Cablu HDMI 2 m, tabul Informații generale: Preț vânzare (1) 42,00 lei, cu TVA 21% (= 50,82 lei cu taxe incluse), și Cost (2) 40,00 lei](../static/description/02_produs_pret_cost.png)
 
@@ -168,8 +170,13 @@ răspunsul la cererile venite prin **Contactați-ne**.
 - [ ] O reducere din lista de prețuri a site-ului care duce prețul sub prag oprește vânzarea.
 - [ ] Debifarea **Evită vânzarea produsului cu preț zero** dezactivează și verificarea costului.
 - [ ] Verificarea în magazin se face ca vizitator (fereastră privată), nu ca administrator Odoo.
-- [ ] Dacă site-ul afișează prețurile **cu TVA**, verificați lista de produse și adăugarea în coș
-      pentru produsele aflate aproape de prag (vezi secțiunea 9).
+- [ ] Pe un site cu prețurile afișate **cu TVA**, un produs aproape de prag are același rezultat pe
+      pagina produsului, în listă și la adăugarea în coș (ex.: preț 79, cost 60, TVA 21%, marjă 10%:
+      se vinde peste tot).
+- [ ] Pe un site cu prețurile afișate **fără TVA**, cu **Prețul de cost include TVA** bifat și
+      **Cost** = 120 cu TVA 20%, pragul este 100 (înainte de marjă), nu 120.
+- [ ] La un produs cu variante, butonul de coș din listă dispare doar dacă prețul e sub costul
+      tuturor variantelor; la o variantă sub prag, adăugarea în coș rămâne blocată.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -182,16 +189,8 @@ Modulul nu afișează mesaje proprii: semnalul pentru client este lipsa prețulu
 | Produsul se vinde deși e sub cost | Costul produsului este 0 sau **Evită vânzarea produsului cu preț zero** este debifat | Completați costul; bifați opțiunea în *Setări* |
 | Câmpurile modulului nu apar în *Setări* | **Evită vânzarea produsului cu preț zero** nu este bifat | Bifați opțiunea; câmpurile apar imediat |
 | Administratorul poate adăuga în coș un produs oprit | Utilizatorii din grupul *Setări* sunt exceptați la adăugarea în coș | Testați ca vizitator, în fereastră privată |
-| Produs cu mai multe variante, sub prag, are buton de coș în listă | În listă se verifică produsul în ansamblu, al cărui cost e 0 când are mai multe variante | Oprirea se vede pe pagina produsului (**Contactați-ne**) și la adăugarea în coș |
-| Pe un site cu prețuri afișate **fără TVA**, cu **Prețul de cost include TVA** bifat, produse corect prețuite sunt oprite | Comportament greșit al modulului: TVA-ul nu se scade din cost, iar pragul iese mai mare cu cota TVA | Lăsați bifa nebifată și țineți costul fără TVA |
-| Pe un site cu prețuri afișate **cu TVA**, un produs apropiat de prag are **Adaugă în coș** pe pagina lui, dar nu și în listă, iar clientul nu-l poate pune în coș | Comportament greșit al modulului (vezi mai jos) | Până la corectare: țineți prețurile cu o rezervă față de prag sau afișați prețurile fără TVA |
-
-**Limitare cunoscută (prețuri afișate cu TVA).** Când site-ul afișează prețurile cu TVA, iar costul e
-fără TVA, pagina produsului compară prețul cu TVA cu costul plus TVA (corect), dar lista de produse și
-adăugarea în coș compară prețul **fără** TVA cu costul **plus** TVA. Exemplu: preț 79 lei, cost 60 lei,
-TVA 21%, marjă 10%: pagina produsului permite vânzarea (95,59 ≥ 79,86), dar lista ascunde butonul de
-coș, iar clientul primește refuz la adăugarea în coș (79 < 79,86). Nu sunt afectate produsele al căror
-preț fără TVA este cel puțin cost × (1 + marjă) × (1 + cota TVA); în exemplu, cel puțin 79,86 lei.
+| Produs cu mai multe variante are buton de coș în listă, deși o variantă e sub prag | Lista ascunde butonul doar când prețul e sub costul tuturor variantelor | Oprirea variantei se vede pe pagina produsului (**Contactați-ne**) și la adăugarea în coș |
+| Produse corect prețuite sunt oprite, cu **Prețul de cost include TVA** bifat | **Cost** din produs este de fapt fără TVA | Debifați opțiunea sau treceți costul cu TVA |
 
 ## 10. Capturi de ecran
 
@@ -224,8 +223,8 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Menționați că regula ține cont de reducerile din lista de prețuri a site-ului: o promoție agresivă
   poate opri vânzarea unor produse.
 - Recomandați verificarea în fereastră privată: ca administrator, unele verificări nu se aplică.
-- Pentru site-urile cu prețuri afișate cu TVA, păstrați nota din secțiunea 9 până la corectarea
-  modulului.
+- Explicați că bifa **Prețul de cost include TVA** descrie costul din produs (brut sau net), iar
+  comparația se face pe baza în care site-ul afișează prețurile (cu sau fără TVA).
 
 ---
 

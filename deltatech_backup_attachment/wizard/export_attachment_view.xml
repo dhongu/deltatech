@@ -9,12 +9,23 @@
                     <field name="state" invisible="1" />
                     <field name="name" invisible="1" />
                     <group invisible="state!='choose'" string="Export">
-                        <group>
-                            <field name="domain" widget="domain" />
-                        </group>
+                        <field name="domain" widget="domain" options="{'model': 'ir.attachment'}" />
                     </group>
                     <div invisible="state!='get'">
                         <h2>Export Complete</h2>
+                        <p>
+                            Exported attachments: <field name="exported_count" class="oe_inline" />
+                        </p>
+                        <p invisible="not skipped_url_count">
+                            URL attachments skipped (no binary content): <field
+                                name="skipped_url_count"
+                                class="oe_inline"
+                            />
+                        </p>
+                        <div class="alert alert-warning" role="alert" invisible="not missing_info">
+                            <p class="fw-bold mb-1">Attachments without readable content (not included in the archive):</p>
+                            <field name="missing_info" nolabel="1" />
+                        </div>
                     </div>
                     <footer invisible="state!='choose'">
                         <button name="do_export" string="Apply" type="object" class="oe_highlight" />

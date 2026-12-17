@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Multi-company: a case belongs to the company of its case record. -->
+    <record model="ir.rule" id="business_process_case_comp_rule">
+        <field name="name">Process mining case multi-company</field>
+        <field name="model_id" ref="model_business_process_case" />
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+    <record model="ir.rule" id="business_process_event_comp_rule">
+        <field name="name">Process mining event multi-company</field>
+        <field name="model_id" ref="model_business_process_event" />
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+    <record model="ir.rule" id="business_process_variant_comp_rule">
+        <field name="name">Process mining variant multi-company</field>
+        <field name="model_id" ref="model_business_process_variant" />
+        <field name="domain_force">['|',('company_id','=',False),('company_id', 'in', company_ids)]</field>
+    </record>
+    <record model="ir.rule" id="business_process_case_attribute_comp_rule">
+        <field name="name">Process mining case attribute multi-company</field>
+        <field name="model_id" ref="model_business_process_case_attribute" />
+        <field
+            name="domain_force"
+        >['|',('case_id.company_id','=',False),('case_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record model="ir.rule" id="business_process_case_sla_comp_rule">
+        <field name="name">Process mining case SLA multi-company</field>
+        <field name="model_id" ref="model_business_process_case_sla" />
+        <field
+            name="domain_force"
+        >['|',('case_id.company_id','=',False),('case_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

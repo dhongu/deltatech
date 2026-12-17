@@ -26,6 +26,11 @@ msgid "Cantitate Disponibilă"
 msgstr ""
 
 #. module: deltatech_warehouse_map
+#: model:ir.actions.act_window,name:deltatech_warehouse_map.action_location_open_quants
+msgid "Current Stock"
+msgstr ""
+
+#. module: deltatech_warehouse_map
 #: model:ir.model.fields,field_description:deltatech_warehouse_map.field_stock_location__display_name
 msgid "Display Name"
 msgstr ""

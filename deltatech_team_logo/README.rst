@@ -68,6 +68,13 @@ logo is used.
 Changelog
 =========
 
+19.0.1.0.4 (2026-11-25)
+-----------------------
+
+- Field help texts (Logo on the sales team, Sales Team on the transfer)
+  are now written in English in the source and translated into Romanian
+  through ``i18n/ro.po``, so they follow the user's language.
+
 19.0.1.0.3 (2026-10-22)
 -----------------------
 
@@ -105,6 +112,14 @@ Authors
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+
+Current maintainer:
+
+|maintainer-dhongu| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_team_logo>`_ project on GitHub.
 

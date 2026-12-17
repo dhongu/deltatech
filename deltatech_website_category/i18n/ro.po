@@ -18,19 +18,19 @@ msgstr ""
 #. module: deltatech_website_category
 #: model:ir.model.fields,field_description:deltatech_website_category.field_product_public_category__active
 msgid "Active"
-msgstr ""
+msgstr "Activ"
 
 #. module: deltatech_website_category
 #: model:ir.model.fields,help:deltatech_website_category.field_product_public_category__active
 msgid ""
 "If unchecked, it will allow you to hide the category without removing it."
-msgstr ""
+msgstr "Dacă este debifat, categoria este ascunsă fără a fi ștearsă."
 "Daca nu este bifat, va permite sa ascundeti categoria fara a o sterge."
 
 #. module: deltatech_website_category
 #: model:ir.model.fields,help:deltatech_website_category.field_product_public_category__website_url
 msgid "The full URL to access the document through the website."
-msgstr ""
+msgstr "Adresa URL completă pentru accesarea documentului prin site."
 "URL-ul complet pentru a accesa documentul prin intermediul site-ului web."
 
 #. module: deltatech_website_category
@@ -41,4 +41,4 @@ msgstr "Categorie produs website"
 #. module: deltatech_website_category
 #: model:ir.model.fields,field_description:deltatech_website_category.field_product_public_category__website_url
 msgid "Website URL"
-msgstr ""
+msgstr "URL site web"

@@ -22,11 +22,8 @@ Side Panel
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_web_side_panel/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_web_side_panel/tests
-    :alt: 3 automated tests
 
-|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 A technical module: a panel on the right of a kanban or a list that
 shows the form of the record the user selected, without leaving the
@@ -47,6 +44,12 @@ screen.
   change its width; the width is remembered in the browser.
 - **Small screens keep the usual views** — below the extra-large
   breakpoint the click opens the form as before.
+
+**Odoo Online** — the module contains no Python code, only JavaScript, a
+style sheet and XML templates. Besides Odoo.sh and on-premise
+installations, it can be used on Odoo Online (Custom plan): download the
+zip and load it from **Apps > Import Module**. The panel shows up in the
+views that use ``side_panel_kanban`` or ``side_panel_list``.
 
 **Table of contents**
 
@@ -102,6 +105,32 @@ use the arrow keys):
 
 Changelog
 =========
+
+19.0.1.3.1 (2026-11-16)
+-----------------------
+
+- Empty ``__init__.py`` restored: the OCA tools (manifestoo,
+  oca-checks-odoo-module) do not recognize a module without it, so the
+  CI of the suites that depend on this module failed. The module still
+  has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: ``"online": true`` in
+  ``static/description/banner.json`` (the banner no longer infers it
+  from the missing ``.py`` files).
+
+19.0.1.3.0 (2026-11-16)
+-----------------------
+
+- Data-only module, available on Odoo Online: the empty ``__init__.py``
+  and the Python test runners (``tests/test_js.py``,
+  ``tests/test_screenshots.py``) were removed. Odoo Apps treats any
+  ``.py`` file as Python code and showed the module as not available on
+  Odoo Online. The module can now be loaded on Odoo Online from **Apps >
+  Import Module**. The JavaScript tests
+  (``static/tests/side_panel.test.js``) stay in the module and run with
+  the web unit tests (``/web/tests?filter=deltatech_web_side_panel``).
+- The asset paths in the manifest are listed file by file instead of
+  with glob wildcards: the import of a module zip refuses ``*`` and
+  ``**`` in the asset paths.
 
 19.0.1.2.0 (2026-11-13)
 -----------------------

@@ -1,3 +1,12 @@
+## 19.0.0.0.10 (2026-12-14)
+
+- New *Hide Development Duration* checkbox in the project's Handover Options: when checked,
+  the Duration column is left out of the Custom Developments table in the handover document.
+
+## 19.0.0.0.9 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.0.8 (2026-10-22)
 
 - Listed on Odoo Apps as *Business Process Handover Document* (was *Business process handover document*), with the same title on the Apps banner.

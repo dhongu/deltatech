@@ -90,6 +90,70 @@ class TestPurchaseAddExtraLineScreenshots(AccountTestInvoicingCommon, Screenshot
         cls.order_confirmed = cls._make_order(5)
         cls.order_confirmed.button_confirm()
 
+        # Pașii 7–9 — garanția SGR (serviciu) pe bere cumpărată la bax de 12 doze.
+        # Unitatea de măsură a liniei e afișată doar utilizatorilor cu grupul „unități de măsură"
+        uom_group = env.ref("uom.group_uom")
+        env.user.group_ids = [Command.link(uom_group.id)]
+        env.ref("base.user_admin").group_ids = [Command.link(uom_group.id)]
+        uom_unit = env.ref("uom.product_uom_unit")
+        cls.uom_bax = env["uom.uom"].create(
+            {"name": "Bax 12 doze", "relative_factor": 12, "relative_uom_id": uom_unit.id}
+        )
+        cls.beer_vendor = env["res.partner"].create(
+            {"name": "Bere Distribuție SRL", "country_id": env.ref("base.ro").id, "supplier_rank": 1}
+        )
+        # garanția SGR este în afara sferei TVA (art. 315^5 alin. 2 Cod fiscal): fără taxă;
+        # politica „cantități comandate" e aleasă intenționat — linia urmează totuși recepția
+        # contul garanțiilor plătite furnizorilor, ca în l10n_ro_sgr (Dr 461002 la achiziție)
+        cls.sgr_account = env["account.account"].create(
+            {"code": "461002", "name": "Garanții SGR plătite furnizorilor", "account_type": "asset_current"}
+        )
+        cls.sgr = env["product.product"].create(
+            {
+                "name": "Garanție SGR",
+                "type": "service",
+                "standard_price": 0.5,
+                "purchase_method": "purchase",
+                "uom_id": uom_unit.id,
+                "supplier_taxes_id": [Command.clear()],
+                "taxes_id": [Command.clear()],
+                "property_account_expense_id": cls.sgr_account.id,
+                "seller_ids": [Command.create({"partner_id": cls.beer_vendor.id, "price": 0.5})],
+            }
+        )
+        # bunul principal se recepționează manual (fără purchase_stock), pe cantități recepționate
+        cls.beer = env["product.product"].create(
+            {
+                "name": "Bere blondă 0,5 L doză",
+                "type": "consu",
+                "standard_price": 4.0,
+                "purchase_method": "receive",
+                "uom_id": uom_unit.id,
+                "uom_ids": [Command.set(cls.uom_bax.ids)],
+                "seller_ids": [Command.create({"partner_id": cls.beer_vendor.id, "price": 4.0})],
+                "extra_product_id": cls.sgr.id,
+                "extra_percent": 0.0,
+                "extra_qty": 1.0,
+            }
+        )
+
+        # Pasul 7 — 20 de baxuri de 12 doze → 240 de garanții
+        cls.rfq_bax = cls._make_beer_order(20)
+
+        # Pasul 8 — recepție parțială: 8 baxuri din 20 → 96 de garanții recepționate
+        cls.order_partial = cls._make_beer_order(20)
+        cls.order_partial.button_confirm()
+        cls._beer_line(cls.order_partial).qty_received = 8
+
+        # Pasul 9 — factura furnizorului după aceeași recepție parțială
+        cls.order_billed = cls._make_beer_order(20)
+        cls.order_billed.button_confirm()
+        cls._beer_line(cls.order_billed).qty_received = 8
+        cls.order_billed.action_create_invoice()
+        cls.bill = cls.order_billed.invoice_ids[:1]
+        # o ciornă cu data facturii completată, ca în captură să nu apară câmpul obligatoriu gol
+        cls.bill.invoice_date = cls.bill.date
+
     @classmethod
     def _make_order(cls, qty):
         order = cls.env["purchase.order"].create(
@@ -102,6 +166,30 @@ class TestPurchaseAddExtraLineScreenshots(AccountTestInvoicingCommon, Screenshot
         return order
 
     @classmethod
+    def _make_beer_order(cls, qty):
+        order = cls.env["purchase.order"].create(
+            {
+                "partner_id": cls.beer_vendor.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": cls.beer.id,
+                            "product_uom_id": cls.uom_bax.id,
+                            "product_qty": qty,
+                            "price_unit": 48.0,
+                        }
+                    )
+                ],
+            }
+        )
+        order.order_line.check_extra_product()
+        return order
+
+    @classmethod
+    def _beer_line(cls, order):
+        return order.order_line.filtered(lambda li: li.product_id == cls.beer)
+
+    @classmethod
     def _main_line(cls, order):
         return order.order_line.filtered(lambda li: li.product_id == cls.motor)
 
@@ -112,6 +200,14 @@ class TestPurchaseAddExtraLineScreenshots(AccountTestInvoicingCommon, Screenshot
     def test_capture_fise(self):
         # celula de preț unitar a liniei suplimentare (al doilea rând din lista de linii)
         extra_price_cell = "tr.o_data_row:nth-child(2) td[name='price_unit']"
+        # tooltip-ul furnizorului (link pe documentul confirmat) ar rămâne deschis în captură
+        hide_tooltips = (
+            "const s=document.createElement('style');"
+            "s.textContent='.o-tooltip,.popover,.tooltip{display:none !important}';"
+            "document.head.appendChild(s)"
+        )
+        po_action = self.env.ref("purchase.purchase_form_action")
+        bill_action = self.env.ref("account.action_move_in_invoice_type")
         self.capture_screenshots(
             [
                 # 1. Configurarea liniei suplimentare pe fișa produsului principal
@@ -177,6 +273,36 @@ class TestPurchaseAddExtraLineScreenshots(AccountTestInvoicingCommon, Screenshot
                     "settle": 3000,
                     "full": True,
                 },
+                # 7. Bere la bax de 12 doze: linia de garanție SGR în bucăți (20 × 12 = 240)
+                {
+                    "url": f"action={po_action.id}&id={self.rfq_bax.id}&model=purchase.order&view_type=form",
+                    "name": "07_comanda_um_bax.png",
+                    "wait": ".o_form_view",
+                    "highlight": ["tr.o_data_row:nth-child(1) td[name='product_uom_id']", "tr.o_data_row:nth-child(2)"],
+                    "settle": 2500,
+                    "full": True,
+                },
+                # 8. Recepție parțială: 8 baxuri → 96 de garanții recepționate, metoda „Linia principală"
+                {
+                    "url": f"action={po_action.id}&id={self.order_partial.id}&model=purchase.order&view_type=form",
+                    "name": "08_receptie_partiala.png",
+                    "wait": ".o_form_view",
+                    "eval": hide_tooltips,
+                    "highlight": [
+                        "tr.o_data_row:nth-child(1) td[name='qty_received']",
+                        "tr.o_data_row:nth-child(2) td[name='qty_received']",
+                    ],
+                    "settle": 3000,
+                    "full": True,
+                },
+                # 9. Factura furnizorului parțială: 8 baxuri de bere + 96 de garanții
+                dict(
+                    self.account_move_shot(self.bill, "09_factura_partiala.png", click_tab="Invoice Lines"),
+                    url=f"action={bill_action.id}&id={self.bill.id}&model=account.move&view_type=form",
+                    eval=hide_tooltips,
+                    highlight=["tr.o_data_row:nth-child(2)"],
+                    settle=3000,
+                ),
             ],
             viewport=(1600, 1100),
         )

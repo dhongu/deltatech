@@ -1,3 +1,7 @@
+## 19.0.0.0.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.0.7 (2026-10-22)
 
 - After the price also with the boxed call to action: the block goes right under the box

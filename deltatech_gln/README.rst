@@ -16,9 +16,9 @@ Partner GLN
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_gln
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_gln
-    :alt: 1 automated test · 100% code coverage
+    :alt: 5 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_tests|
 
@@ -47,8 +47,12 @@ Key Features
    - Ensures that GLN data is easily accessible and editable for each
      business location.
 
-2. **Compatibility Layer**:
+2. **Compatibility Layer** (since 19.0.1.2.0):
 
+   - ``gln`` is a related field on the standard
+     ``global_location_number`` (``account_add_gln``), without its own
+     column; reading or writing ``gln`` reads or writes the standard
+     GLN.
    - Acts as a bridge for legacy configurations that require the
      ``deltatech_gln`` dependency.
    - Supports the migration of GLN data to the newer ``account_add_gln``
@@ -70,6 +74,29 @@ Usage
 
 Changelog
 =========
+
+19.0.1.2.0 (2026-11-26)
+-----------------------
+
+- **Deprecated.** ``gln`` is now a bridge: a related field
+  (``readonly=False``) on the standard ``global_location_number`` of
+  ``account_add_gln``, without its own column, so code and data that
+  still read or write ``gln`` keep working. The module depends on
+  ``account_add_gln``.
+- The migration copies ``gln`` into the standard field where that one is
+  empty; when both are set and differ, the standard value is kept and
+  each partner is logged. The old ``gln`` column is left in the
+  database, untouched, as a backup.
+- The partner form shows the standard GLN on every partner, not only on
+  delivery addresses; the duplicate *GLN* field (and the "same label"
+  warning at every load) is gone.
+- The EDI modules (``deltatech_edi`` and its connectors) no longer
+  depend on this module. It is not migrated to 20.0, where the GLN is
+  part of ``account``.
+- No consultant sheet (``consultant_sheet: none``): a deprecated
+  technical bridge, without a screen or a flow of its own; the GLN a
+  consultant sets up is the standard field, described in the sheet of
+  ``deltatech_edi``.
 
 19.0.1.1.1
 ----------

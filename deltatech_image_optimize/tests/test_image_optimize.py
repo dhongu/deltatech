@@ -427,3 +427,19 @@ class TestImageOptimize(TransactionCase):
         att = self.env["ir.attachment"].create({"name": "link", "type": "url", "url": "https://example.com/a.png"})
         self.assertFalse(att.store_fname)
         self.assertFalse(att._dt_image_shared_file())
+
+    def test_replaced_image_is_optimized_again(self):
+        """Înlocuirea imaginii pe același atașament golește marcajul."""
+        if Image is None:
+            self.skipTest("Pillow not available")
+        ICP = self.env["ir.config_parameter"].sudo()
+        ICP.set_param("deltatech_image_optimize.min_size", "1")
+        ICP.set_param("deltatech_image_optimize.target_fields", "image_1920")
+        partner = self.env["res.partner"].create({"name": "Image Replace Test", "image_1920": self._make_big_jpeg()})
+        self.env["ir.attachment"]._dt_image_optimize_run(limit=50)
+        self.assertTrue(self._image_attachment(partner).deltatech_image_optimized)
+
+        partner.write({"image_1920": self._make_big_jpeg()})
+        self.assertFalse(self._image_attachment(partner).deltatech_image_optimized)
+        stats = self.env["ir.attachment"]._dt_image_optimize_run(limit=50)
+        self.assertGreaterEqual(stats["optimized"], 1)

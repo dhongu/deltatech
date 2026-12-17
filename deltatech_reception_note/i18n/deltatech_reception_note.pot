@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:24+0000\n"
-"PO-Revision-Date: 2026-07-31 10:24+0000\n"
+"POT-Creation-Date: 2026-12-02 02:54+0000\n"
+"PO-Revision-Date: 2026-12-02 02:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -224,4 +224,30 @@ msgstr ""
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
 msgid "or"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: code:addons/deltatech_reception_note/wizard/reception_note.py:0
+msgid "Select at least one purchase order."
+msgstr ""
+
+#. module: deltatech_reception_note
+#: model:ir.model,name:deltatech_reception_note.model_reception_note_consumption
+msgid "Quantity taken from an RFQ line by a reception note"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__consumption_ids
+msgid "Consumed RFQ quantities"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: model:ir.model.fields,help:deltatech_reception_note.field_purchase_order__consumption_ids
+msgid "Quantities taken from the sent RFQs when this reception note was confirmed"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: code:addons/deltatech_reception_note/models/purchase.py:0
+#, python-format
+msgid "The receipt of the reception note %s is already validated, so the note cannot be cancelled."
 msgstr ""

@@ -5,7 +5,7 @@
 {
     "name": "Stock Picking Report",
     "summary": "Report with positions from picking lists",
-    "version": "19.0.1.0.10",
+    "version": "19.0.1.0.11",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules",

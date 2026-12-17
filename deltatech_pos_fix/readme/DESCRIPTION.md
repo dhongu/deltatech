@@ -11,11 +11,11 @@ This fix is applied both in the POS interface (JavaScript) and when generating i
 - Corrects unit price recalculation in POS when taxes change through the fiscal position.
 - Ensures consistency between the Sales module and POS regarding the treatment of included taxes.
 - Adapts the unit price on invoice lines generated from POS orders to reflect the correct tax mapping.
-- Reconciles the invoice of a POS order paid in cash with change, when the POS receivable account is the
-  customer's receivable account (4111 in the Romanian chart of accounts); without the fix the invoice stays unpaid.
 
 ## Installation
 
 1. Copy the module into the addons folder.
 2. Update the module list in Odoo.
 3. Install the `deltatech_pos_fix` module.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

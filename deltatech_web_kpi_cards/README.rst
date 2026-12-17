@@ -99,6 +99,12 @@ is the number of rows the click opens.
 Changelog
 =========
 
+19.0.1.2.1 (2026-11-14)
+-----------------------
+
+- Apps Store banner: the "Odoo Online" badge shows that the module has
+  no Python code and installs on Odoo Online.
+
 19.0.1.2.0 (2026-09-30)
 -----------------------
 

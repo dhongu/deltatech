@@ -122,6 +122,7 @@ class TestUblImportCreditNote(TransactionCase):
         self.assertEqual(len(self.product.seller_ids), seller_count, "Vendor prices are not updated")
         self.assertIn("is a credit note", wizard.log)
         self.assertIn("text-warning", wizard.log_html)
+        self.assertEqual(wizard.log_json["entries"][-1]["level"], "warning")
         self.assertTrue(wizard.has_warning)
 
     def test_credit_note_document_is_not_billed(self):

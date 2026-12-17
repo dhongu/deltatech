@@ -37,7 +37,9 @@ class ProductImageDuplicate(models.Model):
     # mereu write_date, pentru adresa imaginii; fără el lista nu se deschide
     write_date = fields.Datetime(readonly=True)
     sample_image = fields.Binary(string="Image", compute="_compute_sample", compute_sudo=True)
-    product_names = fields.Char(string="Used On", compute="_compute_sample", compute_sudo=True)
+    product_names = fields.Char(
+        string="Used On", compute="_compute_sample", compute_sudo=True, search="_search_product_names"
+    )
 
     # === COMPUTE METHODS ===#
 
@@ -47,6 +49,29 @@ class ProductImageDuplicate(models.Model):
             group.sample_image = images[:1].image_256 or False
             names = images.mapped(lambda image: image.product_tmpl_id.display_name or image.display_name)
             group.product_names = ", ".join(dict.fromkeys(name for name in names if name))
+
+    def _search_product_names(self, operator, value):
+        """Grupurile care conțin cel puțin o imagine a unui produs potrivit.
+
+        Caută pe toate imaginile, nu doar pe cele 10 din eticheta de afișare.
+        """
+        negative = operator in ("not ilike", "not like", "!=", "not in")
+        positive_operator = {"not ilike": "ilike", "not like": "like", "!=": "=", "not in": "in"}.get(
+            operator, operator
+        )
+        images = (
+            self.env["product.image"]
+            .sudo()
+            .search(
+                [
+                    "|",
+                    ("product_tmpl_id", positive_operator, value),
+                    ("product_variant_id", positive_operator, value),
+                    ("image_checksum", "!=", False),
+                ]
+            )
+        )
+        return [("image_checksum", "not in" if negative else "in", images.mapped("image_checksum"))]
 
     # === SETUP ===#
 

@@ -1,3 +1,19 @@
+## 19.0.1.9.22 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.1.9.21 (2026-12-10)
+
+- Test evaluations of steps with the same name keep their own step on import, both from a JSON file
+  and from the process library. The JSON export writes the step code on each evaluation, and the
+  import finds the step by that code. Re-importing updates each evaluation instead of merging them.
+- A file exported with an older version, where several steps of a process have the same name, is
+  refused with a message naming the process and the step: re-export it, or rename the steps uniquely.
+
+## 19.0.1.9.20 (2026-12-07)
+
+- The title of the "Import from library" dialog is shown in the user's language.
+
 ## 19.0.1.9.19 (2026-10-22)
 
 - Listed on Odoo Apps as *Business Process Management* (was *Business process*). The technical name `deltatech_business_process` does not change.

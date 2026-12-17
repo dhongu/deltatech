@@ -6,13 +6,16 @@ cart automatically.
 
 **Pallet price on the product page.** For products with a minimum pallet
 quantity, the product page shows a line such as *When buying 10 units, the
-price is ...*, where the price is the minimum pallet quantity at the sales
-price plus the price of the pallet product.
+price is ...*, where the price is the minimum pallet quantity at the shop
+price plus the shop price of the pallet product. Both use the same basis as
+the unit price shown on the page: the website pricelist (including quantity
+rules), the fiscal position, the tax display setting and the website currency.
 
 **Pallet lines in the cart.** Each time a product is added to the cart or its
 quantity is changed, the pallet lines are recalculated: one line per pallet
-product, with the number of full pallets needed by all the cart lines that
-use that pallet. A quantity below one full pallet adds no pallet. When the
+product, with the full pallets of each cart line that uses that pallet,
+added up. Each line counts only its full pallets, so a quantity below one
+full pallet adds no pallet. When the
 last product that needs a pallet is removed from the cart, its pallet line is
 removed too.
 

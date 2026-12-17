@@ -16,11 +16,14 @@ SMS Custom Gateway
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sms
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sms/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sms
-    :alt: 7 automated tests · 95% code coverage
+    :alt: 12 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Send the SMS messages that Odoo generates through your own SMS provider
 account instead of Odoo IAP credits. Two providers are supported:
@@ -65,7 +68,8 @@ Limitations
 - Delivery reports are not received from the provider: a sent SMS stays
   *Pending* and never reaches *Delivered*.
 - The SMS account registration and sender-name verification flows of
-  Odoo IAP do not work while this module is installed.
+  Odoo IAP are not replaced by the module: they keep calling Odoo IAP as
+  usual.
 
 **Table of contents**
 
@@ -74,6 +78,15 @@ Limitations
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-02)
+-----------------------
+
+- The provider refusal reason now reaches the failed SMS notification
+  (``failure_reason``, decoded to text).
+- Standard IAP calls (account create/verify/update_sender) no longer
+  fail with ``KeyError: messages``; a non-JSON Wapi error no longer
+  raises.
 
 19.0.1.0.3 (2026-11-03)
 -----------------------

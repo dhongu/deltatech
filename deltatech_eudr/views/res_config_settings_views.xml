@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_eudr" model="ir.ui.view">
+        <field name="name">res.config.settings.form.eudr</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='production_lot_info']" position="after">
+                <block title="EUDR (Deforestation Regulation)" name="eudr_setting_container">
+                    <setting id="eudr_role" string="Role and checks" help="Default role of the company and what happens when a receipt has no EUDR data">
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="eudr_role" class="col-lg-4 o_light_label" />
+                                <field name="eudr_role" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_is_sme" class="col-lg-4 o_light_label" />
+                                <field name="eudr_is_sme" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_eori" class="col-lg-4 o_light_label" />
+                                <field name="eudr_eori" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_missing_policy" class="col-lg-4 o_light_label" />
+                                <field name="eudr_missing_policy" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="eudr_traces"
+                        string="TRACES web service"
+                        help="EU information system credentials, used to verify reference and verification numbers"
+                        groups="base.group_system"
+                    >
+                        <div class="content-group">
+                            <div class="row mt-2">
+                                <label for="eudr_traces_environment" class="col-lg-4 o_light_label" />
+                                <field name="eudr_traces_environment" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_traces_username" class="col-lg-4 o_light_label" />
+                                <field name="eudr_traces_username" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_traces_auth_key" class="col-lg-4 o_light_label" />
+                                <field name="eudr_traces_auth_key" password="True" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_traces_client_id" class="col-lg-4 o_light_label" />
+                                <field name="eudr_traces_client_id" />
+                            </div>
+                            <div class="row">
+                                <label for="eudr_traces_key_expiry" class="col-lg-4 o_light_label" />
+                                <field name="eudr_traces_key_expiry" />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -33,6 +33,9 @@
                         </h2>
                         <t t-set="locations" t-value="o.line_ids.mapped('location_id')" />
                         <t t-foreach="locations" t-as="location">
+                            <t t-set="loc_lines" t-value="o.line_ids.filtered(lambda l: l.location_id == location)" />
+                            <t t-set="show_lot" t-value="any(loc_lines.mapped('prod_lot_id'))" />
+                            <t t-set="show_package" t-value="any(loc_lines.mapped('package_id'))" />
                             <t t-call="deltatech_stock_inventory.report_inventory_header_location" />
                             <table class="table table-sm">
                                 <thead>
@@ -124,6 +127,9 @@
                         </h2>
                         <t t-set="locations" t-value="o.line_ids.mapped('location_id')" />
                         <t t-foreach="locations" t-as="location">
+                            <t t-set="loc_lines" t-value="o.line_ids.filtered(lambda l: l.location_id == location)" />
+                            <t t-set="show_lot" t-value="any(loc_lines.mapped('prod_lot_id'))" />
+                            <t t-set="show_package" t-value="any(loc_lines.mapped('package_id'))" />
                         <t t-call="deltatech_stock_inventory.report_inventory_header_location" />
                         <table class="table table-sm">
                             <thead>
@@ -173,10 +179,10 @@
             <th>
                 <strong>Product</strong>
             </th>
-            <th>
+            <th t-if="show_lot">
                 <strong>Production Lot</strong>
             </th>
-            <th>
+            <th t-if="show_package">
                 <strong>Package</strong>
             </th>
             <th class="text-end">
@@ -207,10 +213,10 @@
             <td>
                 <span t-field="line.product_id" />
             </td>
-            <td>
+            <td t-if="show_lot">
                 <span t-field="line.prod_lot_id" />
             </td>
-            <td>
+            <td t-if="show_package">
                 <span t-field="line.package_id" />
             </td>
             <td class="text-end">
@@ -250,8 +256,8 @@
             <td>
                 <strong>Total general</strong>
             </td>
-            <td />
-            <td />
+            <td t-if="show_lot" />
+            <td t-if="show_package" />
             <td class="text-end" />
             <td class="text-end" />
             <td>

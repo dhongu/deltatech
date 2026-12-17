@@ -33,8 +33,7 @@ in Odoo, focusing on performance, reliability, and flexibility in job
 execution. Here's a detailed breakdown of the features:
 ``deltatech_queue_job``
 
-Key Features
-============
+**Key Features**
 
 1. **Optimized Concurrency and Locking**:
 
@@ -93,8 +92,7 @@ Key Features
    - Buttons for "Cron Trigger", "Process", and "Process Background" are
      always accessible from the job list header.
 
-Optimized for Odoo.sh
-=====================
+**Optimized for Odoo.sh**
 
 This module is specifically designed to address common challenges on the
 Odoo.sh platform:
@@ -112,8 +110,7 @@ Odoo.sh platform:
 - **Transactional Safety**: Savepoints isolate individual job failures,
   ensuring that one failing job doesn't roll back the entire batch.
 
-Performance Benefits
-====================
+**Performance Benefits**
 
 This module is essential for high-volume Odoo environments. By
 decoupling the job runner from the standard Odoo cron schedule and
@@ -170,7 +167,7 @@ To process jobs every minute using an external service like
 **API Endpoints**
 
 Process Queue (External)
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 **POST** ``/api/v1/queue/process``
 
@@ -275,19 +272,19 @@ Changelog
   screenshots in RO and EN.
 
 19.0.1.4.5 (2026-10-17)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - QUEUE-003: removed the legacy ``/run_jobs`` route. It called a runner
   method that does not exist and always answered with a server error;
   external callers use ``/api/v1/queue/process``.
 
 19.0.1.4.4 (2026-10-09)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Apps Store banner (banner.json).
 
 19.0.1.4.3 (2026-10-02)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Security: the module shipped the same API key on every installation
   (``sk_live_CHANGE_ME_...``) and the public ``/api/v1/queue/process``
@@ -300,7 +297,7 @@ Changelog
   "Unauthorized".
 
 19.0.1.4.2
-==========
+----------
 
 - Fix: the API runner (``/queue_job/process``, "Process (Thread)")
   reported failed jobs as successful. ``_process()`` catches the job
@@ -311,15 +308,15 @@ Changelog
   ``postponed``, and the endpoint returns the two new keys too.
 
 19.0.1.4.1
-==========
+----------
 
 - Own module icon, instead of the generic gears it had.
 
 Changelog
-=========
+---------
 
 19.0.1.4.0
-----------
+~~~~~~~~~~
 
 - Fix: jobs cancelled through the dependency chain are now removed by
   the autovacuum cron. ``Job.cancel_dependent_jobs()`` cancels them with
@@ -340,7 +337,7 @@ Changelog
   ones worth keeping for diagnosis.
 
 19.0.1.3.0
-----------
+~~~~~~~~~~
 
 - Fix: ``_cron_trigger`` debounce actually works now. It used to compare
   against ``search(..., limit=1)`` with no ordering and no future
@@ -357,7 +354,7 @@ Changelog
   18.0 (18.0.1.3.0).
 
 19.0.1.2.0
-----------
+~~~~~~~~~~
 
 - When a new job is created, automatically move older jobs left in the
   ``failed`` state that share the same ``identity_key`` to

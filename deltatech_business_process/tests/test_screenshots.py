@@ -378,6 +378,13 @@ class TestBusinessProcessScreenshots(ScreenshotCase or object):
                 "06_proces_responsabili.png",
                 click_tab="Responsabil",
             ),
+            # Pasul 3: AC01 e în Proiectare; butonul de stare „Pornire test" îl trece în Test
+            self._form(
+                self.act_process,
+                self.p_purchase,
+                "17_proces_proiectare.png",
+                highlight=["button[name='button_start_test']"],
+            ),
             {
                 "url": f"action={self.act_process.id}&view_type=list",
                 "name": "07_pornire_teste.png",
@@ -397,6 +404,13 @@ class TestBusinessProcessScreenshots(ScreenshotCase or object):
                 self.issue,
                 "09_issue.png",
                 highlight=["button[name='button_in_progress']"],
+            ),
+            # Pasul 7: CT01 e Gata; „Trecere producție" îl trece în Producție
+            self._form(
+                self.act_process,
+                self.p_einvoice,
+                "18_proces_gata_productie.png",
+                highlight=["button[name='button_go_live']"],
             ),
             {
                 "url": f"action={self.act_report.id}&view_type=pivot",

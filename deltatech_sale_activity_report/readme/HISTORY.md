@@ -1,3 +1,7 @@
+## 19.0.1.2.3 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.2 (2026-11-03)
 
 - Summary corrected: the module keeps a separate activity journal per order, user and day, not a

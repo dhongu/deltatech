@@ -54,10 +54,10 @@ Modulul nu impune conturi. Linia extra este o linie normală de comandă, deci l
 
 - `707` / `704` — venituri din vânzarea mărfurilor / prestări de servicii, după natura produsului extra;
 - `4427` — TVA colectată, conform taxei setate pe produsul extra;
-- `461.SGR` — doar în scenariul SGR, unde produsul extra este garanția de ambalaj (contul vine din
-  configurarea făcută de `l10n_ro_sgr`, nu din acest modul). Atenție: este un **cont de creanță**
-  (clasa 4), nu de venit — garanția nu se regăsește în veniturile din contul de profit și pierdere;
-  se stinge la decontarea periodică cu administratorul SGR.
+- `462102` (Garanții SGR încasate de la clienți) — doar în scenariul SGR, unde produsul extra este
+  garanția de ambalaj (contul vine din configurarea făcută de `l10n_ro_sgr`, nu din acest modul).
+  Atenție: este un **cont de datorie** (clasa 4), nu de venit — garanția nu se regăsește în veniturile
+  din contul de profit și pierdere; regularizarea lui este descrisă în fișa `l10n_ro_sgr`.
 
 Date minime pentru demo (cele două scenarii folosite și în capturi):
 - companie românească cu localizarea contabilă instalată și perioadă deschisă;
@@ -65,12 +65,18 @@ Date minime pentru demo (cele două scenarii folosite și în capturi):
   serviciu „Serviciu montaj și punere în funcțiune", cu **Procent suplimentar = 10** și **Cantitate suplimentară = 1**;
 - **scenariul cu multiplicator**: produs principal „Bax bere blondă 6 × 0,5 L" (42 lei) + produs extra
   „Ambalaj carton nereturnabil" (0,50 lei), cu **Procent suplimentar = 0** și **Cantitate suplimentară = 6**;
+- **scenariul cu livrare și unitate de măsură**: produs principal „Suc carbogazos 0,5 L" (4 lei/buc,
+  vândut în unitatea **Bax 12**, politică de facturare „cantități livrate") + produs extra de tip
+  **serviciu** „Garanție ambalaj SGR" (0,50 lei/buc, **fără taxă** — în afara sferei TVA, cont `462102`), cu
+  **Procent suplimentar = 0** și **Cantitate suplimentară = 1**;
 - un client și o listă de prețuri în RON.
 
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_sale_add_extra_line` pe baza demo (dependențe: `sale`, `website_sale`, `stock`).
-2. Creați produsul **extra** ca produs vandabil obișnuit, cu prețul de listă și taxa corecte.
+2. Creați produsul **extra** ca produs vandabil obișnuit, cu prețul de listă și taxa corecte. Alegeți
+   tipul **Serviciu** dacă linia extra trebuie livrată și facturată odată cu produsul principal
+   (garanție, taxă, montaj); un produs de tip bun își păstrează livrarea proprie.
 3. Deschideți **produsul principal** și, în fila **Vânzări**, completați grupul **Linie suplimentară**:
    - **Produs suplimentar** — produsul care se adaugă automat;
    - **Procent suplimentar** — procentul din prețul liniei principale; lăsați **0** dacă produsul extra
@@ -94,7 +100,7 @@ cantitate, apoi salvați.
 cu **Procent suplimentar = 10** (montajul costă 10% din prețul centralei) și **Cantitate suplimentară = 1** (un montaj
 pentru fiecare centrală vândută).
 
-![Configurarea Linie suplimentară pe produsul principal](screenshots/01_configurare_produs.png)
+![Fila Vânzări a produsului Centrală termică 24 kW, grupul Linie suplimentară: Serviciu montaj și punere în funcțiune, Procent suplimentar 10, Cantitate suplimentară 1](screenshots/01_configurare_produs.png)
 
 ### Pasul 2 — Comanda de vânzare: linia extra apare automat
 
@@ -103,13 +109,14 @@ cantitatea dorită. Imediat ce părăsiți linia, modulul inserează **a doua li
 poziționată direct sub linia principală.
 
 Ce găsiți pe ecran și ce trebuie să verificați:
-- linia extra are **cantitatea** = cantitatea liniei principale × **Cantitate suplimentară** — în captură,
-  2 centrale → 2 montaje;
-- linia extra are **prețul unitar** = prețul liniei principale × **Procent suplimentar** / 100 — în captură,
-  450,00 lei, adică 10% din 4.500,00 lei;
+- linia extra are **cantitatea** = cantitatea liniei principale, exprimată în unitatea de măsură a
+  produsului principal, × **Cantitate suplimentară** — în captură, 2 centrale (în bucăți) → 2 montaje.
+  Dacă linia principală este în altă unitate (bax, duzină), cantitatea se convertește întâi — vezi pasul 7;
+- linia extra are **prețul unitar** = prețul **unei unități de produs** al liniei principale ×
+  **Procent suplimentar** / 100 — în captură, 450,00 lei, adică 10% din 4.500,00 lei;
 - linia extra stă imediat sub linia principală (nu la finalul comenzii).
 
-![Comanda cu linia extra generată automat](screenshots/02_comanda_linie_extra.png)
+![Ofertă cu 2 centrale termice la 4.500,00 lei și linia de montaj generată automat dedesubt: 2 bucăți la 450,00 lei](screenshots/02_comanda_linie_extra.png)
 
 > Linia apare imediat în formular, dar există efectiv în bază **după salvarea comenzii** — este
 > generată de mecanismul de recalculare al formularului. Nu o considerați pierdută dacă părăsiți
@@ -117,7 +124,8 @@ Ce găsiți pe ecran și ce trebuie să verificați:
 
 ### Pasul 3 — Multiplicatorul de cantitate
 
-Cantitatea liniei extra urmează întotdeauna linia principală, înmulțită cu **Cantitate suplimentară**. Captura
+Cantitatea liniei extra urmează întotdeauna linia principală (convertită în unitatea de măsură a
+produsului principal), înmulțită cu **Cantitate suplimentară**. Captura
 arată un al doilea produs, configurat pentru ambalaje: „Bax bere blondă 6 × 0,5 L", cu **Cantitate suplimentară = 6**
 (șase ambalaje per bax) și **Procent suplimentar = 0**.
 
@@ -131,14 +139,14 @@ Verificați pe ecran:
 > Dacă produsul extra este o **garanție SGR**, valoarea ei este în afara sferei TVA (art. 315^5 alin. 2)
 > și taxa de pe produsul extra trebuie configurată corespunzător — vezi modulul `l10n_ro_sgr`.
 
-![Cantitatea liniei extra urmează linia principală](screenshots/03_cantitate_sincronizata.png)
+![Ofertă cu 10 baxuri de bere la 42,00 lei și 60 de ambalaje de carton (10 × 6) la 0,50 lei](screenshots/03_cantitate_sincronizata.png)
 
 ### Pasul 4 — Preț negociat manual pe linia extra
 
 Sunt situații în care prețul calculat nu se potrivește și operatorul trebuie să impună un preț
 negociat. Modificați **prețul unitar direct pe linia extra** și salvați.
 
-De la versiunea **19.0.1.1.0** (modul livrat: 19.0.1.2.0), prețul introdus manual **rămâne**: nu mai este rescris de recalculul
+De la versiunea **19.0.1.1.0** (modul livrat: 19.0.1.7.0), prețul introdus manual **rămâne**: nu mai este rescris de recalculul
 automat. În captură, montajul a fost negociat la **300,00 lei** în loc de 450,00 lei, iar cantitatea
 centralelor a fost apoi urcată la **3**.
 
@@ -155,7 +163,7 @@ Verificați pe ecran, după salvare:
 > automat: cu procent, prin ștergerea liniei extra (pasul 5); fără procent, prețul revine la cel din
 > lista de prețuri dacă schimbați produsul liniei sau ștergeți linia.
 
-![Preț manual păstrat pe linia extra](screenshots/04_pret_manual.png)
+![Ofertă cu 3 centrale; linia de montaj are cantitatea 3 și prețul negociat manual de 300,00 lei](screenshots/04_pret_manual.png)
 
 ### Pasul 5 — Revenirea la prețul calculat automat
 
@@ -170,28 +178,93 @@ Verificați: linia reapărută are din nou prețul = procent × prețul liniei p
 > negociat este încă în vigoare, pe a doua linia extra a fost ștearsă și regenerată. Comparați valorile
 > din coloana **Preț unitar** a liniei de montaj: 300,00 lei în captura 4, 450,00 lei în captura 5.
 
-![Linia extra regenerată cu prețul calculat](screenshots/05_revenire_pret_calculat.png)
+![Ofertă cu 2 centrale; linia de montaj regenerată după ștergere are din nou prețul calculat de 450,00 lei](screenshots/05_revenire_pret_calculat.png)
 
 > Ștergerea funcționează și în sens invers: dacă ștergeți **linia principală**, modulul șterge automat
 > și linia extra asociată, ca să nu rămână orfană în comandă.
 
 ### Pasul 6 — Facturarea comenzii
 
-Confirmați comanda și creați factura (**Creează factură**). Linia extra ajunge pe factură ca linie
-normală, cu produsul, cantitatea și prețul din comandă.
+Confirmați comanda și creați factura: **Vânzări → Comenzi → Comenzi**, deschideți comanda,
+**Creează factura**. Linia extra ajunge pe factură ca linie normală, cu produsul și prețul din comandă.
+
+**Cantitatea** liniei extra de pe factură nu este neapărat cea din comandă. Când produsul extra este un
+**serviciu** (montaj, garanție, taxă), linia extra se facturează **odată cu linia principală**: cantitatea
+de facturat urmează ce are de facturat linia principală, oricare ar fi politica de facturare a
+produsului extra. Concret:
+- dacă produsul principal se facturează pe **cantități comandate** (cazul centralei din captură),
+  factura preia toată cantitatea comandată: 2 montaje × 450,00 lei = 900,00 lei;
+- dacă produsul principal se facturează pe **cantități livrate**, factura preia doar extra-ul
+  cantității livrate — vezi pașii 7–9.
 
 Ce verificați pe factura ciornă, înainte de postare:
-- linia extra este prezentă, cu prețul din comandă (450,00 lei) și valoarea corespunzătoare
-  (900,00 lei pentru 2 montaje). Coloana **Cantitate** nu este afișată implicit pe liniile de factură;
-  o puteți activa din selectorul de coloane (pictograma din capătul dreapta al capului de tabel);
-- **contul** fiecărei linii — el vine din **categoria produsului**, nu din acest modul. În captură
-  ambele linii merg pe `707000 Venituri din vânzarea mărfurilor`, pentru că produsul extra folosește
-  categoria implicită; dacă montajul trebuie să meargă pe `704`, se schimbă categoria produsului extra
-  (sau conturile ei), nu configurarea liniei extra;
+- linia extra este prezentă, cu prețul din comandă (450,00 lei) și cantitatea corespunzătoare liniei
+  principale facturate (aici 2 montaje, 900,00 lei) — verificați coloana **Cantitate**;
+- **contul** fiecărei linii — el vine din **produsul** sau din **categoria lui**, nu din acest modul.
+  În captură centrala merge pe `707000 Venituri din vânzarea mărfurilor`, iar montajul, prestare de
+  servicii, pe `704000 Venituri din servicii prestate`, setat ca cont de venit pe produsul de montaj;
 - taxa aplicată este cea a produsului extra — relevant în scenariul SGR, unde garanția este exclusă
   din baza TVA, în timp ce produsul principal poartă TVA 21%.
 
-![Factura cu linia extra preluată din comandă](screenshots/06_factura_linie_extra.png)
+![Factură ciornă: 2 centrale × 4.500,00 lei pe 707000 și 2 montaje × 450,00 lei (900,00 lei) pe 704000, cu TVA 21%](screenshots/06_factura_linie_extra.png)
+
+### Pasul 7 — Produs vândut la bax: conversia cantității și livrarea parțială
+
+Pregătiți unitatea de vânzare: în **Setări → Inventar**, blocul produselor, bifați **Unități de măsură și ambalaje**, apoi, cu
+linkul **Unități și ambalaje** de sub opțiune, creați unitatea **Bax 12** (12 × **Unități**). Pe
+produsul principal, în fila **Vânzări**, adăugați-o în câmpul **Impachetare**. Apoi creați comanda: **Vânzări → Comenzi → Oferte → Nou**, produsul
+principal în unitatea **Bax 12**, apoi **Confirmă**. Coloana **Unitate** apare pe liniile comenzii
+doar dacă utilizatorul are activată gestiunea unităților de măsură.
+
+Cantitatea liniei extra se calculează în **unitatea de măsură a produsului principal**, nu în cea a
+liniei: 20 de baxuri de câte 12 sticle de suc = 240 de sticle → **240 de garanții** (× **Cantitate
+suplimentară** = 1). Prețul procentual urmează aceeași regulă: se aplică pe prețul **unei sticle**,
+nu al baxului. Exemplu separat (alt produs, configurat cu procent): cu sticla la 10 lei (bax 120 lei) și **Procent suplimentar = 10**, linia
+extra are 240 × 1,00 leu = 240,00 lei — exact 10% din valoarea celor 20 de baxuri (2.400,00 lei).
+
+Livrați apoi o parte din marfă: **Livrare** (butonul din capul comenzii) → pe transfer introduceți
+cantitatea livrată efectiv (în captură 5 baxuri) → **Validează** → creați un transfer restant pentru
+rest. Reveniți pe comandă și verificați linia de garanție:
+- **Livrat** = 60 (5 baxuri × 12) — linia de garanție nu are livrare proprie; cantitatea ei livrată
+  este cea a liniei principale, convertită. Câmpul nu se poate edita pe linia extra;
+- metoda de livrare a liniei extra este **„Main Line"** (câmp tehnic, care nu apare pe formular;
+  efectul lui se vede în coloana **Livrat**). Ea se aplică doar produselor extra de tip **serviciu**;
+- **Facturat** urmează la fel linia principală. Captura arată comanda **după crearea facturii de la
+  pasul 8**, de aceea **Facturat** este deja 5 baxuri / 60 de garanții.
+
+> În captură, garanția are politica de facturare „cantități comandate" — deliberat. Fără acest modul,
+> o asemenea linie ar fi ajuns integral (240 de garanții) pe prima factură a unei comenzi livrate
+> parțial. Din versiunea 19.0.1.7.0, linia extra de tip serviciu urmează linia principală.
+
+![Comandă confirmată: 20 Bax 12 suc carbogazos la 48,00 lei și 240 de garanții SGR în unități, fără taxă; după livrarea a 5 baxuri, garanția are Livrat 60 și Facturat 60](screenshots/07_comanda_bax_livrare_partiala.png)
+
+### Pasul 8 — Factura după livrarea parțială
+
+Din comandă, **Vânzări → Comenzi → Comenzi** → comanda → **Creează factura**. Factura ciornă conține
+doar ce s-a livrat:
+- 5 baxuri de suc × 48,00 lei = 240,00 lei, cu TVA 21%;
+- **60 de garanții** × 0,50 lei = **30,00 lei**, fără TVA (garanția SGR este în afara sferei TVA,
+  art. 315^5 alin. 2 Cod fiscal), pe contul `462102` — nu 240 de garanții, câte are comanda.
+
+Restul de 15 baxuri și cele 180 de garanții aferente se facturează la livrarea lor, pe factura
+următoare.
+
+![Factură ciornă după livrarea parțială: 5 Bax 12 suc (240,00 lei, TVA 21%) și 60 de garanții SGR × 0,50 = 30,00 lei pe 462102, fără TVA](screenshots/08_factura_livrare_partiala.png)
+
+### Pasul 9 — Returul pe nota de credit
+
+Dacă clientul returnează marfă deja facturată, garanția ei se întoarce odată cu ea. Captura folosește
+o comandă identică, **livrată integral** (20 de baxuri) și **facturată integral** (factura postată, cu
+240 de garanții) — pe nota de credit ea apare jos, ca „Debit nealocat". Pe livrarea validată apăsați
+**Retur**; pe transferul de retur creat completați cantitatea returnată (în captură
+2 baxuri) și validați-l. Apoi, din comandă, **Creează factura**: Odoo propune o **notă de credit** ciornă,
+cu:
+- 2 baxuri de suc × 48,00 lei = 96,00 lei, cu TVA 21%;
+- **24 de garanții** × 0,50 lei = **12,00 lei**, fără TVA, pe `462102`.
+
+Pe comandă, linia de garanție arată acum **Livrat** = 216 (18 baxuri × 12), ca linia principală.
+
+![Notă de credit ciornă după returul a 2 baxuri: 2 Bax 12 suc (96,00 lei, TVA 21%) și 24 de garanții SGR × 0,50 = 12,00 lei pe 462102, fără TVA](screenshots/09_nota_credit_retur.png)
 
 ### Note de monografie și raportare
 
@@ -200,9 +273,15 @@ cea a unei facturi obișnuite de vânzare, cu produsul extra pe propriul cont de
 
 - **Dr 4111** (clienți) **= Cr 707/704** (venit produs principal) **+ Cr 707/704** (venit produs extra)
   **+ Cr 4427** (TVA colectată, pe cotele fiecărei linii);
-- în scenariul **SGR**, linia extra creditează **461.SGR** (creanță față de administratorul SGR) cu o
-  taxă de 0%, pentru că garanția este **în afara sferei TVA** (art. 315^5 alin. 2 Cod fiscal) — deci
+- în scenariul **SGR**, linia extra creditează **462102** (garanții SGR încasate de la clienți, cont de
+  datorie) cu taxa SGR de 0% din `l10n_ro_sgr` (categoria E la e-Factura; produsul demo din capturi nu
+  are nicio taxă, cu același efect contabil), pentru că garanția este **în afara sferei TVA** (art. 315^5 alin. 2 Cod fiscal) — deci
   nu contribuie la 4427; configurarea vine din `l10n_ro_sgr`;
+- **factura parțială** de la pasul 8: **Dr 4111** 320,40 lei **= Cr 707** 240,00 lei (suc) **+ Cr 462102**
+  30,00 lei (garanție) **+ Cr 4427** 50,40 lei (TVA 21% pe suc);
+- **nota de credit** de la retur (pasul 9) stornează proporțional factura, cu semn minus (în roșu):
+  **Dr 4111 = Cr 707** (−96,00 lei suc) **+ Cr 462102** (−12,00 lei garanție) **+ Cr 4427** (−20,16 lei
+  TVA aferentă sucului); în Odoo apare ca înregistrare inversă (Dr 707 / 462102 / 4427 = Cr 4111);
 - în **D300** și **D394**, linia extra intră ca orice linie de factură, prin tag-urile taxei
   configurate pe produsul extra. Nu există tratament special și nici marcaj propriu al modulului.
 
@@ -217,8 +296,10 @@ cea a unei facturi obișnuite de vânzare, cu produsul extra pe propriul cont de
 | `deltatech_purchase_add_extra_line` | același mecanism pe comanda de achiziție | modul separat, independent |
 | `l10n_ro_sgr` | folosește acest mecanism pentru garanția de ambalaj SGR | consumator |
 
-Ce este automat: inserarea liniei extra, cantitatea (× **Cantitate suplimentară**), prețul (procent din linia
-principală), ștergerea liniei extra împreună cu linia principală, păstrarea prețului introdus manual.
+Ce este automat: inserarea liniei extra, cantitatea (convertită în unitatea produsului principal,
+× **Cantitate suplimentară**), prețul (procent din prețul unitar al produsului principal), ștergerea
+liniei extra împreună cu linia principală, păstrarea prețului introdus manual, livrarea și facturarea
+liniei extra de tip serviciu odată cu linia principală (inclusiv pe nota de credit, la retur).
 
 Ce rămâne manual: configurarea produsului extra și a taxei lui, verificarea liniei pe factură,
 alegerea prețului atunci când procentul nu se potrivește.
@@ -242,6 +323,13 @@ alegerea prețului atunci când procentul nu se potrivește.
 4. **Fără procent (Procent suplimentar = 0)**, prețul liniei extra este cel calculat standard de Odoo pentru
    produsul respectiv: se aplică lista de prețuri a clientului, valuta comenzii și unitatea de măsură.
    Până la versiunea 19.0.1.1.0 se folosea prețul de listă brut, care ignora lista de prețuri și valuta.
+5. **Doar linia extra de tip serviciu urmează livrările liniei principale.** O linie extra cu
+   **bunuri** (ambalajul de carton din pasul 3, de exemplu) își păstrează livrările proprii, prin
+   transferul de stoc, și se facturează după propria politică de facturare.
+6. **Liniile extra create înainte de actualizarea la 19.0.1.7.0 își păstrează comportamentul vechi**,
+   inclusiv cele din ofertele încă neconfirmate atunci. Ele nu trec pe metoda „Main Line": dacă au
+   politica „cantități comandate", se facturează în continuare integral, indiferent de livrări.
+   Comportamentul nou se aplică liniilor extra create după actualizare.
 
 ## 8. Verificări pentru consultant
 
@@ -249,14 +337,23 @@ alegerea prețului atunci când procentul nu se potrivește.
 - [ ] Grupul **Linie suplimentară** este vizibil în fila **Vânzări** a produsului, pentru rolul de test.
 - [ ] La adăugarea produsului principal în comandă, linia extra apare imediat, sub linia principală.
 - [ ] Cantitatea liniei extra = cantitatea liniei principale × **Cantitate suplimentară**.
-- [ ] Prețul liniei extra = prețul liniei principale × **Procent suplimentar** / 100.
+- [ ] Cu produsul principal vândut în altă unitate (bax), cantitatea extra este convertită în
+      unitatea produsului: 20 baxuri de 12 × 1 → 240.
+- [ ] Prețul liniei extra = prețul liniei principale × **Procent suplimentar** / 100; la o linie în
+      baxuri, procentul se aplică pe prețul unei bucăți, iar totalul extra rămâne procentul din valoarea liniei.
 - [ ] Cu **Procent suplimentar = 0**, prețul liniei extra respectă lista de prețuri și valuta comenzii.
 - [ ] Un preț introdus manual pe linia extra rămâne după salvare și după modificarea cantității sau a
       prețului liniei principale.
 - [ ] După ștergerea liniei extra, aceasta se regenerează cu prețul calculat automat.
 - [ ] Ștergerea liniei principale șterge și linia extra asociată.
 - [ ] Linia extra ajunge pe factură cu contul de venit și taxa produsului extra.
-- [ ] Dacă produsul extra este o garanție SGR, taxa lui este în afara sferei TVA (nu 21%).
+- [ ] La o livrare parțială, linia extra de tip serviciu are **Livrat** egal cu cantitatea livrată a
+      liniei principale (convertită), iar factura conține doar extra-ul cantității livrate (5 baxuri → 60 de garanții).
+- [ ] După un retur al mărfii facturate, nota de credit conține și linia extra pentru cantitatea
+      returnată (2 baxuri → 24 de garanții).
+- [ ] O linie extra cu bunuri își păstrează livrarea proprie (nu urmează linia principală).
+- [ ] Dacă produsul extra este o garanție SGR, poartă taxa SGR de 0% în afara sferei TVA (din
+      `l10n_ro_sgr`), nu 21%.
 - [ ] Adăugarea produsului principal în coșul din magazinul online generează linia extra, iar
       modificarea cantității din coș o sincronizează.
 - [ ] S-a comunicat clientului că linia extra se generează la editarea comenzii în interfață și în
@@ -274,8 +371,9 @@ Modulul nu ridică mesaje de eroare proprii; problemele se manifestă ca **compo
 | Prețul liniei extra nu se mai actualizează | Prețul a fost modificat manual pe linia extra — comportament dorit de la 19.0.1.1.0 | Ștergeți linia extra; se regenerează cu prețul calculat |
 | Prețul introdus manual este rescris | Modul la o versiune anterioară lui 19.0.1.1.0 | Actualizați modulul; scriptul de migrare preia prețurile liniilor existente |
 | Cantitatea liniei extra nu urmează linia principală | **Cantitate suplimentară** este 0 sau necompletat | Setați **Cantitate suplimentară** (implicit 1); valoarea 0 este tratată ca 1 |
-| În coșul din site nu apare linia extra | Modul la o versiune anterioară lui 19.0.1.2.0 (se lega de `_cart_update`, metodă inexistentă în Odoo 19); sau produsul principal nu are **Produs suplimentar** completat | Actualizați modulul la 19.0.1.2.0 și verificați configurarea produsului |
+| În coșul din site nu apare linia extra | Modul la o versiune anterioară lui 19.0.1.2.0 (se lega de `_cart_update`, metodă inexistentă din Odoo 19); sau produsul principal nu are **Produs suplimentar** completat | Actualizați modulul la versiunea curentă (19.0.1.7.0) și verificați configurarea produsului |
 | Linia extra ștearsă din coș reapare imediat | Comportament dorit — coșul resincronizează liniile la fiecare actualizare (limitarea 2 din secțiunea 7) | Nu este o eroare; dacă produsul extra nu trebuie vândut online, scoateți-l din configurarea produsului principal |
+| Factura are altă cantitate extra decât cea livrată (de ex. toate garanțiile comenzii pe prima factură parțială) | Linia extra a fost creată înainte de actualizarea la 19.0.1.7.0, sau produsul extra este bun (nu serviciu) și se facturează după propria politică | La comenzile vechi, corectați cantitatea pe factura ciornă; pentru comenzile noi, configurați produsul extra ca **serviciu**. Verificați și unitatea de măsură: cantitatea extra se calculează în unitatea produsului principal (bax de 12 → 12 bucăți) |
 | În POS prețul liniei extra nu respectă procentul | Extensia POS sincronizează doar cantitatea | Configurați produsul extra la prețul final dorit, cu procentul pe 0 |
 
 ## 10. Capturi de ecran
@@ -292,6 +390,9 @@ planul de conturi RO:
 | 4 | `screenshots/04_pret_manual.png` | Montaj negociat manual la 300,00 lei, păstrat după urcarea cantității la 3 |
 | 5 | `screenshots/05_revenire_pret_calculat.png` | Linia extra regenerată după ștergere, cu prețul calculat (450,00 lei) |
 | 6 | `screenshots/06_factura_linie_extra.png` | Factura ciornă cu linia de montaj preluată din comandă, pe contul de venit al produsului |
+| 7 | `screenshots/07_comanda_bax_livrare_partiala.png` | Comandă de 20 de baxuri de suc carbogazos (Bax 12) cu 240 de garanții SGR în bucăți; 5 baxuri livrate → 60 de garanții livrate și facturate |
+| 8 | `screenshots/08_factura_livrare_partiala.png` | Factura ciornă după livrarea parțială: 5 baxuri și 60 de garanții (30,00 lei, fără TVA) |
+| 9 | `screenshots/09_nota_credit_retur.png` | Nota de credit ciornă după returul a 2 baxuri: 24 de garanții (12,00 lei, fără TVA) |
 
 Regenerare (planul de conturi RO este necesar pentru conturile din captura facturii):
 

@@ -3,5 +3,6 @@
   "summary": "Load RFQ lines from a vendor file",
   "icon": "file",
   "features": ["Match by vendor product code", "Vendor prices or prices from the file", "Mapping saved per vendor"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

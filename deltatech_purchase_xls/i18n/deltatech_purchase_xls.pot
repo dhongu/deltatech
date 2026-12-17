@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:24+0000\n"
-"PO-Revision-Date: 2026-07-31 10:24+0000\n"
+"POT-Creation-Date: 2026-12-11 18:58+0000\n"
+"PO-Revision-Date: 2026-12-11 18:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -191,6 +191,20 @@ msgid "Purchase Order Line"
 msgstr ""
 
 #. module: deltatech_purchase_xls
+#. odoo-python
+#: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
+msgid "Row %(row)s: the quantity \"%(quantity)s\" is not a number."
+msgstr ""
+
+#. module: deltatech_purchase_xls
+#. odoo-python
+#: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
+msgid ""
+"Row %(row)s: the unit price cannot be computed from the amount %(amount)s "
+"because the quantity is zero."
+msgstr ""
+
+#. module: deltatech_purchase_xls
 #: model:ir.model.fields,field_description:deltatech_purchase_xls.field_import_purchase_line__search_by_default_code
 msgid "Search by internal code"
 msgstr ""
@@ -216,20 +230,6 @@ msgstr ""
 #. module: deltatech_purchase_xls
 #. odoo-python
 #: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
-msgid "Row %(row)s: the quantity \"%(quantity)s\" is not a number."
-msgstr ""
-
-#. module: deltatech_purchase_xls
-#. odoo-python
-#: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
-msgid ""
-"Row %(row)s: the unit price cannot be computed from the amount %(amount)s "
-"because the quantity is zero."
-msgstr ""
-
-#. module: deltatech_purchase_xls
-#. odoo-python
-#: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
 msgid "The file has no rows to import."
 msgstr ""
 
@@ -237,6 +237,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
 msgid "The order is in the %s state"
+msgstr ""
+
+#. module: deltatech_purchase_xls
+#. odoo-python
+#: code:addons/deltatech_purchase_xls/wizard/import_purchase_line.py:0
+msgid ""
+"The supplier code %(code)s of %(vendor)s matches several products: "
+"%(products)s. Set the product variant on the vendor pricelist."
 msgstr ""
 
 #. module: deltatech_purchase_xls

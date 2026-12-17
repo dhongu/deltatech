@@ -41,3 +41,38 @@ msgstr ""
 #: model:ir.model,name:deltatech_sale_xls.model_sale_order_line
 msgid "Sales Order Line"
 msgstr ""
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"Line %(line)s of order %(order)s is on several rows of the file. Each line "
+"can be updated by one row only: add the new line in the order first."
+msgstr ""
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"Product %(product)s is on %(count)s lines of order %(order)s, so the row "
+"cannot be matched to a single line. Add the External ID column (export the "
+"lines with it) or the Description column to identify the line."
+msgstr ""
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"The ID of this row is not a line of order %(order)s: the line was deleted "
+"after the export, or the file belongs to another order. Remove the row, or "
+"clear its ID to match it by product."
+msgstr ""
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"The file has more rows for product %(product)s than the %(count)s line(s) of"
+" order %(order)s that have it. Add the External ID column (export the lines "
+"with it) to identify the line of each row."
+msgstr ""

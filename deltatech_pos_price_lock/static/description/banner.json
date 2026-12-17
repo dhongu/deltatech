@@ -3,5 +3,6 @@
   "summary": "Fixed prices at the till, managers included",
   "icon": "bag",
   "edition": "community",
-  "features": ["Block price changes per register", "Numpad Price key disabled", "Pricelists and taxes still apply"]
+  "features": ["Block price changes per register", "Numpad Price key disabled", "Pricelists and taxes still apply"],
+  "screenshot": "abstract"
 }
