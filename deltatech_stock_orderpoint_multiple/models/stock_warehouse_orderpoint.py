@@ -1,7 +1,7 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.tools import float_compare, float_is_zero
 
 
@@ -24,6 +24,11 @@ class StockWarehouseOrderpoint(models.Model):
         "CHECK(qty_multiple >= 0)",
         "Multiple Quantity must be greater than or equal to zero.",
     )
+
+    @api.depends("qty_multiple")
+    def _compute_qty_to_order_computed(self):
+        # the stored "To Order" follows the multiple too, not only min/max/product
+        return super()._compute_qty_to_order_computed()
 
     def _get_multiple_rounded_qty(self, qty_to_order):
         """EXTENDS 'stock' - restaura rotunjirea prin `qty_multiple`.
