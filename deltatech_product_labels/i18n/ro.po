@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2025-02-06 10:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -18,22 +19,22 @@ msgstr ""
 #. module: deltatech_product_labels
 #: model:ir.model.fields.selection,name:deltatech_product_labels.selection__ir_actions_report__zpl_dpmm__6
 msgid "152 dpi"
-msgstr ""
+msgstr "152 dpi"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields.selection,name:deltatech_product_labels.selection__ir_actions_report__zpl_dpmm__8
 msgid "203 dpi"
-msgstr ""
+msgstr "203 dpi"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields.selection,name:deltatech_product_labels.selection__ir_actions_report__zpl_dpmm__12
 msgid "300 dpi"
-msgstr ""
+msgstr "300 dpi"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields.selection,name:deltatech_product_labels.selection__ir_actions_report__zpl_dpmm__24
 msgid "600 dpi"
-msgstr ""
+msgstr "600 dpi"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__auto_generate_lots
@@ -43,12 +44,12 @@ msgstr "Generează loturile automat"
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__barcode_image
 msgid "Barcode Image"
-msgstr ""
+msgstr "Imaginea codului de bare"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__can_generate_lots
 msgid "Can Generate Lots"
-msgstr ""
+msgstr "Poate genera loturi"
 
 #. module: deltatech_product_labels
 #: model_terms:ir.ui.view,arch_db:deltatech_product_labels.product_product_label_view_form
@@ -59,13 +60,13 @@ msgstr "Anulează"
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__create_uid
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__create_date
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__currency_id
@@ -75,7 +76,7 @@ msgstr "Monedă"
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__customer_id
 msgid "Customer"
-msgstr ""
+msgstr "Client"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_ir_actions_report__display_name
@@ -84,7 +85,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__display_name
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_template__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nume afișat"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_ir_actions_report__id
@@ -93,7 +94,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__id
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_template__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_product_labels
 #: model_terms:ir.ui.view,arch_db:deltatech_product_labels.product_product_label_view_form
@@ -124,13 +125,13 @@ msgstr "Etichete"
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__write_uid
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare efectuată de"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__write_date
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Data ultimei actualizări"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__layout_id
@@ -201,7 +202,7 @@ msgstr "Produs"
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__label_id
 msgid "Product Label"
-msgstr ""
+msgstr "Etichetă produs"
 
 #. module: deltatech_product_labels
 #: model:ir.actions.act_window,name:deltatech_product_labels.action_action_product_product_label
@@ -242,12 +243,12 @@ msgstr "Etichete produs A4 3x8 (70x37 mm)"
 #. module: deltatech_product_labels
 #: model:ir.model,name:deltatech_product_labels.model_ir_actions_report
 msgid "Report Action"
-msgstr ""
+msgstr "Acțiune raport"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__layout_type
 msgid "Report Type"
-msgstr ""
+msgstr "Tipul raportului"
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,help:deltatech_product_labels.field_ir_actions_report__zpl_dpmm
@@ -287,6 +288,10 @@ msgid ""
 "browser PDF means the report will be rendered using Wkhtmltopdf and "
 "downloaded by the user."
 msgstr ""
+"Tipul raportului care va fi generat; fiecare tip folosește o metodă proprie "
+"de generare. HTML înseamnă că raportul se deschide direct în browser, iar "
+"PDF înseamnă că raportul este generat cu Wkhtmltopdf și descărcat de "
+"utilizator."
 
 #. module: deltatech_product_labels
 #: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label__use_location

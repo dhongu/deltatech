@@ -107,3 +107,65 @@ class TestPaymentForecastBugs(AccountTestInvoicingCommon):
         invoice = self._create_invoice(self.company_a, 100)
         line = self._run_wizard(self.company_a).filtered(lambda r: r.move_id == invoice)
         self.assertAlmostEqual(line.payment_amount_forecasted, 100.0)
+
+    # ------------------------------------------------------------------
+    # issue #4094
+    def _pay_old_invoice(self, amount, days_ago, payment_days):
+        invoice = self._create_invoice(self.company_a, amount, invoice_date=self.today - relativedelta(days=days_ago))
+        self.env["account.payment.register"].with_context(active_model="account.move", active_ids=invoice.ids).create(
+            {"payment_date": invoice.invoice_date + relativedelta(days=payment_days)}
+        ).action_create_payments()
+        return invoice
+
+    def test_4094_scheduled_action_installed(self):
+        cron = self.env.ref("deltatech_payment_forecast.ir_cron_payment_forecast_60")
+        self.assertTrue(cron.active)
+        self.assertEqual(cron.model_id.model, "payment.forecast.wizard")
+        self.assertIn("get_forecast_cron(60)", cron.code)
+
+    def test_4094_scheduled_action_all_companies(self):
+        """The scheduled action runs as OdooBot, who may not be a member of every company"""
+        invoice_b = self._create_invoice(self.company_b, 200)
+        root = self.env.ref("base.user_root")
+        root.company_ids = [Command.unlink(self.company_b.id)]
+        cron = self.env.ref("deltatech_payment_forecast.ir_cron_payment_forecast_60")
+        cron.ir_actions_server_id.with_user(root).run()
+        lines = self.env["payment.forecast"].search([("days", "=", "60")])
+        self.assertIn(invoice_b, lines.move_id)
+
+    def test_4094_wizard_opens_report(self):
+        self._create_invoice(self.company_a, 100)
+        wizard = self.env["payment.forecast.wizard"].create({"date_to": self.today, "company_id": self.company_a.id})
+        action = wizard.get_forecast_lines()
+        self.assertEqual(action["res_model"], "payment.forecast")
+        self.assertEqual(action["context"], {"search_default_days_custom": 1})
+
+    def test_4094_report_views_exist(self):
+        action = self.env.ref("deltatech_payment_forecast.action_payment_forecats_report")
+        for view_type in action.view_mode.split(","):
+            view = self.env["payment.forecast"].get_view(view_type=view_type)
+            self.assertTrue(view["id"], f"no {view_type} view for the payment forecast")
+
+    def test_4094_history_on_any_receivable_code(self):
+        """The payment history is found by account type, not by a 4111 code"""
+        self.company_data["default_account_receivable"].code = "121000"
+        self._pay_old_invoice(100, days_ago=150, payment_days=100)
+        self.env.flush_all()
+        invoice = self._create_invoice(self.company_a, 100)
+        line = self._run_wizard(self.company_a).filtered(lambda r: r.move_id == invoice)
+        # the partner pays in 100 days: nothing expected by today
+        self.assertEqual(line.payment_amount_forecasted, 0.0)
+
+    def test_4094_history_weighted_by_amount(self):
+        """A small invoice paid at once must not hide the delay of a large one"""
+        self._pay_old_invoice(10000, days_ago=200, payment_days=100)
+        self._pay_old_invoice(10, days_ago=150, payment_days=0)
+        self._pay_old_invoice(10, days_ago=140, payment_days=0)
+        self.env.flush_all()
+        invoice = self._create_invoice(self.company_a, 100)
+        wizard = self.env["payment.forecast.wizard"].create(
+            {"date_to": self.today + relativedelta(days=60), "company_id": self.company_a.id}
+        )
+        # plain average: 33 days, weighted average: ~100 days
+        estimated = wizard.get_estimated_payment_date(invoice)
+        self.assertGreater(estimated, self.today + relativedelta(days=90))

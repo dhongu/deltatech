@@ -1,8 +1,16 @@
-## 19.0.1.0.2 (2026-11-28)
+## 19.0.1.0.3 (2026-12-17)
 
 - Fix: a company working schedule without any working time (or public holidays
   covering a whole year) no longer hangs the due date computation or yields a
   non-working due date. A configuration error is raised instead.
+
+## 19.0.1.0.2 (2026-12-01)
+
+- Docs: consultant sheet (`readme/FISA_CONSULTANT.md`, in Romanian) with five
+  screenshots of the flow: public holidays, payment term, legal ceiling warning,
+  journal items of the invoice with the due dates and printed invoice. The same
+  screenshots in English for `readme/USAGE.md`, plus the demo GIF of the Apps
+  page. No code change.
 
 ## 19.0.1.0.1 (2026-10-12)
 

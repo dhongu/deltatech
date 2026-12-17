@@ -1,3 +1,7 @@
+## 19.0.0.0.9 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.0.8 (2026-10-22)
 
 - Listed on Odoo Apps as *Batch Transfer Extension* (was *Batch Transfer*). The technical name `deltatech_batch_transfer` does not change.

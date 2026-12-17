@@ -21,11 +21,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
+  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -33,18 +35,18 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Controls the changes of the products' sale price, with a dated and numbered price change document
 and its report (the price change minutes).</p>
 <p><strong>Log of list price changes</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Every change of the list price of a product (by hand, by import or by another module) is logged
-  in <em>Sales &gt; Products &gt; List Price Changes</em> and on the product form (<strong>Price History</strong> button).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>One log line is kept for each product and day: the old price is the price before the first
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Every change of the list price of a product (by hand, by import or by another module) is logged
+  in <em>Sales &gt; Products &gt; List Price Changes</em> and on the product form (<strong>Price History</strong> button).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>One log line is kept for each product and day: the old price is the price before the first
   change of the day, the new price is the current one. If the price comes back to the price of the
-  previous day, the log line is removed.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-history" style="" aria-hidden="true"></span></span><div>A log line already taken in a confirmed document is not changed any more; a new change on the
+  previous day, the log line is removed.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>A log line already taken in a confirmed document is not changed any more; a new change on the
   same day starts a new log line.</div></div></li></ul>
 <p><strong>Price change document</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Type <em>From price changes</em>: the <strong>Load Price Changes</strong> button brings in the logged changes up to
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Type <em>From price changes</em>: the <strong>Load Price Changes</strong> button brings in the logged changes up to
   the document date that are not in another document, one line for each product and day, with the
   stock quantity and the old, new and difference amounts. The confirmation does not write any
-  price, the prices are already changed.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Type <em>In product</em>: the new prices are written in the products at confirmation.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Type <em>In pricelist</em>: the new prices are written as fixed prices in the pricelists at
-  confirmation.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>At confirmation, a document without a location is split into one document for each internal
-  location with stock of its products.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-bar-chart" style="" aria-hidden="true"></span></span><div>The report shows the prices with and without taxes, the amounts and the signatures.</div></div></li></ul>
+  price, the prices are already changed.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Type <em>In product</em>: the new prices are written in the products at confirmation.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Type <em>In pricelist</em>: the new prices are written as fixed prices in the pricelists at
+  confirmation.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>At confirmation, a document without a location is split into one document for each internal
+  location with stock of its products.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-bar-chart" style="" aria-hidden="true"></span></span><div>The report shows the prices with and without taxes, the amounts and the signatures.</div></div></li></ul>
 <p>The labels of the changed products can be printed from the document with
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_price_change_label</code>, which installs by itself together with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code>.</p>
 <p>Can print price changes from product template. If a system parameter is set -
@@ -61,25 +63,26 @@ pricelist will be printed.</p>
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

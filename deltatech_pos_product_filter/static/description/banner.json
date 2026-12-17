@@ -3,5 +3,6 @@
   "online": true,
   "summary": "Search POS orders by product name instantly",
   "icon": "bag",
-  "features": ["Filter orders by product name", "Quick lookup in order history", "Works on all POS sessions"]
+  "features": ["Filter orders by product name", "Quick lookup in order history", "Works on all POS sessions"],
+  "screenshot": "abstract"
 }

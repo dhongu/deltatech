@@ -1,0 +1,94 @@
+.o_step_wizard {
+    --step-wizard-marker-size: 2rem;
+    --step-wizard-line: var(--border-color, #{$border-color});
+
+    .o_step_wizard_progress {
+        counter-reset: none;
+        gap: 0;
+        padding: 0;
+    }
+
+    .o_step_wizard_step {
+        position: relative;
+        flex: 1 1 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        min-width: 0;
+
+        // connecting line between markers
+        &:not(:first-child)::before {
+            content: "";
+            position: absolute;
+            top: calc(var(--step-wizard-marker-size) / 2);
+            right: 50%;
+            width: 100%;
+            height: 2px;
+            background: var(--step-wizard-line);
+            z-index: 0;
+        }
+
+        &.o_step_done:not(:first-child)::before,
+        &.o_step_current:not(:first-child)::before {
+            background: $o-action;
+        }
+    }
+
+    .o_step_wizard_marker {
+        position: relative;
+        z-index: 1;
+        width: var(--step-wizard-marker-size);
+        height: var(--step-wizard-marker-size);
+        border-radius: 50%;
+        border: 2px solid var(--step-wizard-line);
+        background: $o-view-background-color;
+        color: $text-muted;
+        font-weight: bold;
+        line-height: 1;
+        padding: 0;
+
+        &:disabled {
+            opacity: 1;
+        }
+    }
+
+    .o_step_wizard_title {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: $text-muted;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+        padding: 0 0.25rem;
+    }
+
+    .o_step_current {
+        .o_step_wizard_marker {
+            border-color: $o-action;
+            background: $o-action;
+            color: $white;
+        }
+        .o_step_wizard_title {
+            color: $o-main-text-color;
+            font-weight: bold;
+        }
+    }
+
+    .o_step_done .o_step_wizard_marker {
+        border-color: $o-action;
+        color: $o-action;
+    }
+
+    .o_step_reachable .o_step_wizard_marker {
+        cursor: pointer;
+        &:hover {
+            border-color: $o-action;
+        }
+    }
+
+    .o_step_wizard_progress_small .progress {
+        height: 4px;
+    }
+}

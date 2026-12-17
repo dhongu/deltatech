@@ -108,3 +108,23 @@ class TestMailRedirect(MailCommon):
         self.user_employee.company_id.email = False
         with self.assertRaises(UserError):
             self.customer.with_user(self.user_employee).message_post(body="Hello")
+
+    def _author_of_other_company(self, email):
+        other = self.env["res.company"].create({"name": "Other Co", "email": email})
+        author = self.env["res.partner"].create(
+            {"name": "External Author", "email": "author@example.com", "company_id": other.id}
+        )
+        return other, author
+
+    def test_company_email_uses_author_company(self):
+        self.env["ir.config_parameter"].set_param("mail.use_company_email", True)
+        other, author = self._author_of_other_company("other@example.com")
+        self.assertNotEqual(self.user_employee.company_id, other)
+        message = self.customer.with_user(self.user_employee).message_post(body="Hello", author_id=author.id)
+        self.assertEqual(message.email_from, tools.formataddr((other.name, other.email)))
+
+    def test_company_email_author_company_missing_email_raises(self):
+        self.env["ir.config_parameter"].set_param("mail.use_company_email", True)
+        _other, author = self._author_of_other_company(False)
+        with self.assertRaises(UserError):
+            self.customer.with_user(self.user_employee).message_post(body="Hello", author_id=author.id)

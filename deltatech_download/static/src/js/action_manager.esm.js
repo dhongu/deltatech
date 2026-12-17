@@ -40,31 +40,25 @@ async function pdfReportHandler(action, options, env) {
             }
         }
         // COPY actionManager._triggerDownload
+        let pdfWindow = null;
         env.services.ui.block();
         try {
-            var pdfWindow = window.open(url_, "_blank");
+            pdfWindow = window.open(url_, "_blank");
             if (pdfWindow) {
                 try {
                     pdfWindow.document.title = "Download";
                 } catch {
-                    // Cross-origin or popup blocker
+                    // Cross-origin document
                 }
             }
         } finally {
             env.services.ui.unblock();
         }
-        const onClose = options.onClose;
-        if (action.close_on_report_download) {
-            env.services.action.doAction({type: "ir.actions.act_window_close"}, {onClose});
-            return true;
-        } else if (onClose) {
-            onClose();
-        }
-        // DIFF: need to inform success to the original method. Otherwise it
-        // will think our hook function did nothing and run the original
-        // method.
-        // return Promise.resolve(true);
-        return true;
+        // The native action service runs onClose / close_on_report_download
+        // when a handler returns a truthy value, so it must not be done here.
+        // If the popup was blocked, return false to fall back to the
+        // standard download.
+        return Boolean(pdfWindow);
     }
 }
 

@@ -56,6 +56,12 @@ Limitations
 Changelog
 =========
 
+19.0.1.0.4 (2026-12-08)
+-----------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
 19.0.1.0.3 (2026-11-03)
 -----------------------
 
@@ -93,10 +99,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_trade_markup>`_ project on GitHub.
 

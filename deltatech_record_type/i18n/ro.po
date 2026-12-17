@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2025-01-30 14:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -59,13 +60,13 @@ msgstr "Confirmat fără tip comandă"
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__create_uid
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type_default_values__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creat de"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__create_date
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type_default_values__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creat la"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__default_values_ids
@@ -103,7 +104,7 @@ msgstr "Valoare câmp"
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__id
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type_default_values__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields.selection,name:deltatech_record_type.selection__record_type_default_values__field_type__id
@@ -142,19 +143,19 @@ msgstr "Înregistrare jurnal"
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__write_uid
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type_default_values__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare efectuată de"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__write_date
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type_default_values__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Data ultimei actualizări"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__model
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type_default_values__model_id
 msgid "Model"
-msgstr ""
+msgstr "Model"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_record_type__name
@@ -234,17 +235,17 @@ msgstr "Linie comenzi de vânzare"
 #: model:ir.model.fields,field_description:deltatech_record_type.field_account_move__show_invoice_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_account_payment__show_invoice_type
 msgid "Show Invoice Type"
-msgstr ""
+msgstr "Afișează tipul facturii"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_purchase_order__show_po_type
 msgid "Show Po Type"
-msgstr ""
+msgstr "Afișează tipul comenzii de achiziție"
 
 #. module: deltatech_record_type
 #: model:ir.model.fields,field_description:deltatech_record_type.field_sale_order__show_so_type
 msgid "Show So Type"
-msgstr ""
+msgstr "Afișează tipul comenzii de vânzare"
 
 #. module: deltatech_record_type
 #. odoo-python

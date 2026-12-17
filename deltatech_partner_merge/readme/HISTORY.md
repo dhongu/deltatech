@@ -1,3 +1,7 @@
+## 19.0.1.2.2 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.1 (2026-11-03)
 
 - Description: the stand-alone SQL scripts are kept in the source repository of the suite and are

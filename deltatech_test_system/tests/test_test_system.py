@@ -61,6 +61,7 @@ class TestTestSystem(TransactionCase):
         with patch.object(type(self.settings), "neutralize_database", new=lambda self: _fake_neutralize_database()):
             # Enable neutralization and persist values
             self.settings.database_is_neutralized = True
+            self.settings.confirm_neutralization = True
             self.settings.set_values()
 
         # After enabling, parameter should be True

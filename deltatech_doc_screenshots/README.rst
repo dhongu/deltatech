@@ -19,9 +19,9 @@ Doc Screenshots
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_doc_screenshots/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_doc_screenshots/tests
-    :alt: 8 automated tests
+    :alt: 13 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -197,6 +197,18 @@ not reference it from ``readme/*.md`` as well, or it appears twice.
 
 Changelog
 =========
+
+19.0.1.5.2 (2026-12-06)
+-----------------------
+
+- ``highlight``: the outline and the numbered badge are now drawn in a
+  layer attached to ``body`` (maximum ``z-index``), positioned from
+  ``getBoundingClientRect`` and followed on every frame, instead of
+  inside the highlighted element. They are no longer clipped by
+  containers with ``overflow`` (status bar, lists, scrollable content),
+  covered by neighbouring rows or lost on an OWL re-render, and they
+  also work on ``<input>`` elements. The badge stays in the top-left
+  corner.
 
 19.0.1.5.1 (2026-11-24)
 -----------------------

@@ -125,7 +125,7 @@ INFRA_PREFIXES = (
 
 
 def load_manifests():
-    """Return {addon_name: manifest_dict} for the addons at the repo root."""
+    """Return {addon_name: manifest_dict} for the installable addons at the repo root."""
     manifests = {}
     for entry in sorted(os.listdir(".")):
         path = os.path.join(entry, "__manifest__.py")
@@ -133,12 +133,19 @@ def load_manifests():
             continue
         with open(path, encoding="utf-8") as handle:
             try:
-                manifests[entry] = ast.literal_eval(handle.read())
+                manifest = ast.literal_eval(handle.read())
             except (SyntaxError, ValueError) as err:
                 # An unreadable manifest must not silently shrink the test
                 # selection: report it and treat the addon as dependency-less.
                 print(f"::warning file={path}::unreadable manifest: {err}", file=sys.stderr)
-                manifests[entry] = {}
+                manifest = {}
+        # A not-installable addon (`installable: False`) is invisible to manifestoo
+        # and cannot be installed: selecting it fails the whole shard with
+        # "not found in addons path". Leave it out, as if it did not exist.
+        if isinstance(manifest, dict) and not manifest.get("installable", True):
+            print(f"{entry}: not installable, left out of the test selection.")
+            continue
+        manifests[entry] = manifest
     return manifests
 
 

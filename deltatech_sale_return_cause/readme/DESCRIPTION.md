@@ -4,7 +4,7 @@ Features
 ========
 
 * **Return Cause Tracking**: Easily assign a predefined reason for each return directly on the Sale Order. Reasons include quality issues, shipping errors, client mistakes, and more.
-* **Automatic Return Amount Calculation**: The module can automatically calculate the total returned value by summing up the posted credit notes related to the Sale Order invoices.
+* **Automatic Return Amount Calculation**: The module can automatically calculate the total returned value by summing up the posted credit notes related to the Sale Order invoices, shown as a positive amount. When a credit note covers several orders (grouped invoice), each order gets only the part of its own lines.
 * **Return Date Logging**: Automatically records the date when a return cause is first assigned to an order.
 * **Daily Automated Updates**: A scheduled action (cron) runs daily to re-verify and update return amounts for orders within the last year, ensuring data accuracy.
 * **Integrated Reporting**:

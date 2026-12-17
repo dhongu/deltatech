@@ -46,9 +46,11 @@ class TestAccountMove(TransactionCase):
         self.assertEqual(invoice.state, "posted")
 
     def test_03_in_invoice_storable_no_po(self):
+        # _post, not action_post: deltatech_invoice_receipt overrides action_post on vendor bills
+        # (it creates a draft purchase order and stops), while the check lives in _post
         bill = self._create_move("in_invoice", self.product_storable)
         with self.assertRaisesRegex(UserError, "only from a purchase order"):
-            bill.action_post()
+            bill._post()
 
     def test_04_out_invoice_storable_no_so_check_off(self):
         self.env.company.check_storable_sale_source = False
@@ -60,7 +62,7 @@ class TestAccountMove(TransactionCase):
         """The vendor bill check is independent of the customer invoice check"""
         self.env.company.check_storable_purchase_source = False
         bill = self._create_move("in_invoice", self.product_storable)
-        bill.action_post()
+        bill._post()
         self.assertEqual(bill.state, "posted")
 
     def test_06_out_invoice_and_refund_from_so(self):

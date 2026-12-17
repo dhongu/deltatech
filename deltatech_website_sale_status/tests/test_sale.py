@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase
+from odoo.tools.safe_eval import safe_eval
 
 
 class TestSale(TransactionCase):
@@ -70,3 +71,13 @@ class TestSale(TransactionCase):
         with patch.object(type(so), "_fields", fields_without_purchase):
             so._compute_stage()
         self.assertEqual(so.stage, "waiting")
+
+
+class TestUnpaidOrdersAction(TransactionCase):
+    def test_unpaid_orders_action_domain_fields_exist(self):
+        """The Unpaid Orders action must be usable: its domain only uses existing fields."""
+        action = self.env.ref("website_sale.action_view_unpaid_quotation_tree")
+        self.assertIn("payment_status", action.domain)
+        self.assertIn("payment_status", self.env["sale.order"]._fields)
+        orders = self.env["sale.order"].search(safe_eval(action.domain))
+        self.assertIsNotNone(orders)

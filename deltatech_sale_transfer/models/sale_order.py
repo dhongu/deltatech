@@ -39,67 +39,55 @@ class SaleOrder(models.Model):
                 reference_ids = self.env["stock.reference"]
 
             picking = self.env["stock.picking"]
-            # all quantities below are in the product unit (product.uom_id); for repeated
-            # product lines, track the destination stock already counted as covering previous
-            # lines and the source stock already requested from the other warehouse
-            dest_used = {}
-            source_used = {}
+            # All quantities below are in the product unit (product.uom_id) and are computed once
+            # per product, before any transfer move is created (the new moves raise the forecast).
+            # The shortage comes from the forecast of the order warehouse: after confirmation it
+            # already includes the delivery of this order and the commitments of other orders, so
+            # stock reserved for other deliveries is not counted as cover and the quantities of
+            # this order are not counted twice. At the source only the free stock can be taken.
+            products = order.order_line.product_id.filtered("is_storable")
+            dest_products = products.with_context(warehouse_id=order.warehouse_id.id)
+            source_products = products.with_context(warehouse_id=warehouse.id)
+            shortage = {product.id: max(-product.virtual_available, 0.0) for product in dest_products}
+            source_free = {product.id: max(product.free_qty, 0.0) for product in source_products}
             for line in order.order_line:
-                if not line.product_id.is_storable:
+                product = line.product_id
+                if not product.is_storable:
                     continue
 
-                product = line.product_id.with_context(warehouse_id=order.warehouse_id.id)
-                product_uom = line.product_id.uom_id
+                product_uom = product.uom_id
                 product_qty = line.product_uom_id._compute_quantity(line.product_uom_qty, product_uom)
+                qty = min(product_qty, shortage[product.id], source_free[product.id])
+                if float_compare(qty, 0.0, precision_digits=precision) <= 0:
+                    continue
+                shortage[product.id] -= qty
+                source_free[product.id] -= qty
 
-                qty_available = product.qty_available
-                if qty_available < 0:
-                    qty_available = 0
-
-                if (
-                    float_compare(
-                        product.virtual_available,
-                        product_qty,
-                        precision_digits=precision,
-                    )
-                    == -1
-                ):
-                    dest_free = max(qty_available - dest_used.get(product.id, 0.0), 0.0)
-                    dest_used[product.id] = dest_used.get(product.id, 0.0) + min(product_qty, dest_free)
-                    demand = product_qty - dest_free
-                    if float_compare(demand, 0.0, precision_digits=precision) <= 0:
-                        continue
-                    source_available = line.product_id.with_context(warehouse_id=warehouse.id).qty_available
-                    source_available -= source_used.get(product.id, 0.0)
-                    if float_compare(source_available, 0.0, precision_digits=precision) > 0:
-                        if not picking:
-                            picking = self.env["stock.picking"].create(
-                                {
-                                    "partner_id": order.partner_id.id,
-                                    "location_id": location_source.id,
-                                    "location_dest_id": location_dest.id,
-                                    "picking_type_id": pick_type.id,
-                                    "origin": order.name,
-                                }
-                            )
-
-                        qty = min(demand, source_available)
-                        source_used[product.id] = source_used.get(product.id, 0.0) + qty
-
-                        move_vals = {
-                            "state": "confirmed",
-                            "product_id": line.product_id.id,
-                            "picking_id": picking.id,
-                            "product_uom": product_uom.id,
-                            "product_uom_qty": qty,
-                            # stock.move.name a fost eliminat in 19.0;
-                            # descrierea se calculeaza din produs (description_picking)
+                if not picking:
+                    picking = self.env["stock.picking"].create(
+                        {
+                            "partner_id": order.partner_id.id,
                             "location_id": location_source.id,
                             "location_dest_id": location_dest.id,
+                            "picking_type_id": pick_type.id,
+                            "origin": order.name,
                         }
-                        if reference_ids:
-                            move_vals["reference_ids"] = [Command.set(reference_ids.ids)]
-                        self.env["stock.move"].create(move_vals)
+                    )
+
+                move_vals = {
+                    "state": "confirmed",
+                    "product_id": product.id,
+                    "picking_id": picking.id,
+                    "product_uom": product_uom.id,
+                    "product_uom_qty": qty,
+                    # stock.move.name a fost eliminat in 19.0;
+                    # descrierea se calculeaza din produs (description_picking)
+                    "location_id": location_source.id,
+                    "location_dest_id": location_dest.id,
+                }
+                if reference_ids:
+                    move_vals["reference_ids"] = [Command.set(reference_ids.ids)]
+                self.env["stock.move"].create(move_vals)
 
             if picking:
                 picking.message_post_with_source(
@@ -109,7 +97,7 @@ class SaleOrder(models.Model):
                 )
                 picking.action_assign()
 
-                message = self.env._("Transfer document %s was generated") % picking.name
+                message = self.env._("Transfer document %s was generated", picking.name)
                 order.message_post(body=message)
 
                 # order.picking_ids.message_post(body=message)

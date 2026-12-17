@@ -80,6 +80,10 @@ Nu se folosesc conturi contabile. Date minime pentru demo:
    aplicației pe **Auto** (implicit), Terrabit Connect pornește în română pentru `ro_RO` și în engleză
    pentru orice altă limbă. Odoo trimite limba la fiecare heartbeat; dacă partenerul nu are limbă,
    trimite `en_US`.
+6. Joburile în **Eroare** se păstrează 7 zile (parametrul `deltatech_tc.error_ttl_days`; înainte de
+   versiunea 19.0.1.3.0 erau 90). O eroare repetată rămâne oricum în ultimul ei job, cu numărul de
+   repetări și data primei apariții. Parametrul `deltatech_tc.group_errors` (implicit `1`) grupează
+   erorile repetate; cu `0` fiecare job în eroare rămâne separat.
 
 ## 6. Flux de utilizare
 
@@ -150,6 +154,10 @@ stația, **Tip job** și **Stare**:
 - **Finalizat** (rând verde) — executat cu succes;
 - **Eroare** (rând roșu) — stația a raportat o eroare.
 
+La joburile în **Eroare**, coloana **Repetări** arată de câte ori a apărut aceeași eroare, iar
+coloana **Prima eroare** (ascunsă implicit, se afișează din meniul coloanelor opționale) data primei
+apariții.
+
 Filtrele **În așteptare**, **Preluat**, **Finalizat** și **Eroare** și grupările după stație, tip și
 stare ajută la urmărire. Un job rămâne **În așteptare** dacă pe stație nu e activată preluarea
 joburilor (`TERRABIT_POLL_JOBS=1`, vezi `CONFIGURE.md`).
@@ -171,6 +179,13 @@ preluare (15 minute implicit): joburile care nu schimbă nimic dacă se repetă 
 `GET`/`HEAD`) se oferă din nou stației; celelalte rămân **Preluat**, pentru că s-ar putea să se fi
 executat deja. Înainte de **Reîncearcă** pe un astfel de job, verificați pe aparat sau la ANAF dacă
 operația a avut loc.
+
+**Erorile repetate.** Când un job pică la fel ca un job anterior aflat încă în **Eroare** (aceeași
+stație, același tip de job, același modul care l-a cerut și același mesaj de eroare), jobul nou
+preia contorul celor vechi, iar acestea se șterg. În listă rămâne un singur job, cu **Repetări** = de
+câte ori a apărut eroarea și **Prima eroare** = când a început. Tab-ul **Eroare** al formularului
+arată ambele câmpuri deasupra mesajului. Un alt mesaj sau altă stație rămâne job separat.
+**Reîncearcă** readuce **Repetări** la 1 și golește **Prima eroare**.
 
 ![Formularul unui job HTTP request (LAN), de tip Cerere HTTP (rețea locală), în starea Eroare, cu tab-ul Eroare deschis și mesajul host 192.168.1.60 is not in TERRABIT_HTTP_ALLOW; butonul Reîncearcă din antet este evidențiat 1](../static/description/05_job_eroare.png)
 
@@ -212,7 +227,10 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 - [ ] Un utilizator cu rolul **Operator** nu vede meniul **Setări → Terrabit Connect**.
 - [ ] După **Regenerează cheia**, stația nu se mai conectează până la importul noului `station.conf`.
 - [ ] Un job în **Eroare** are mesajul în tab-ul **Eroare**, iar **Reîncearcă** îl readuce **În
-  așteptare**.
+  așteptare**, cu **Repetări** = 1 și **Prima eroare** goală.
+- [ ] Aceeași eroare repetată (de exemplu un aparat care nu răspunde) lasă un singur job în
+  **Eroare**, cu **Repetări** egal cu numărul de apariții și **Prima eroare** = prima; un alt mesaj
+  de eroare rămâne job separat. Joburile în **Eroare** mai vechi de 7 zile dispar la curățare.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -220,6 +238,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 |---|---|---|
 | Joburile rămân **În așteptare** | Preluarea joburilor nu e activată pe stație | Setați `TERRABIT_POLL_JOBS=1` în profilul stației |
 | **Văzut ultima dată** nu se actualizează | Cheie greșită sau regenerată, stație arhivată, adresă Odoo greșită | Descărcați din nou `station.conf` și importați-l; verificați că stația e activă |
+| Un job în **Eroare** are **Repetări** mai mare de 1, iar joburile anterioare cu aceeași eroare nu mai apar în listă | Aceeași eroare s-a repetat (de exemplu aparatul sau rețeaua nu răspunde); se păstrează doar ultimul job, cu contorul și **Prima eroare** | Comportament intenționat: remediați cauza (rețea, aparat); **Prima eroare** arată de când durează problema |
 | Jobul HTTP în **Eroare**: aparatul nu e în lista permisă | Aparatul nu e în `TERRABIT_HTTP_ALLOW` pe calculatorul stației | Adăugați adresa aparatului în profilul stației |
 | „Un job HTTP are nevoie de „url” în parametri.” (*An HTTP job needs a 'url' in its payload.*) | Jobul HTTP nu are adresă | Corectați modulul sau parametrii jobului |
 | Pagină negăsită la **Descarcă config** | Utilizatorul nu este Manager Terrabit Connect sau stația este a altei companii | Dați rolul de Manager sau lucrați în compania stației |

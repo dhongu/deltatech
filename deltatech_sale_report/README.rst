@@ -10,18 +10,24 @@ Sale Report Additional Info
    !! source digest: sha256:b467134f9b2627ef60d52bbaabaed4ead209e10f03e9570ffaa8c14a1e6ec1a5
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Production/Stable
+    :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_report
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_report/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_report
+    :alt: 6 automated tests · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
-Salespeople who analyze sales by customer sometimes need the customer's
-email address next to the figures. This module adds it to the sales
-analysis report as a *Partner Email* field.
+Sales managers who analyze sales by customer sometimes need the
+customer's email address next to the figures. This module adds it to the
+sales analysis report as a *Partner Email* field.
 
 - **New report field**: *Partner Email* is added to the model behind the
   sales analysis (``sale.report``) as a text field, read in the same
@@ -30,20 +36,83 @@ analysis report as a *Partner Email* field.
   the order. Nothing is copied onto the order, so a changed email also
   appears on past orders.
 - **Filter and group**: The email is also part of the grouping of the
-  report query, so the report can be filtered or grouped by it. The
-  module adds no column, filter or menu, so the field is picked by hand,
-  for example in a custom filter or grouping.
+  report query, so the report can be filtered or grouped by it (sales
+  managers only). The module adds no column, filter or menu, so the
+  field is picked by hand, for example in a custom filter or grouping.
 
-The module depends on *Sales* (``sale``) and has no groups or access
-rules of its own: whoever can open the report can read the emails.
+The module depends on *Sales* (``sale``). The email is personal data, so
+the field is restricted to the *Sales / Administrator* group (sales
+managers): other users can still open and use the report, but they
+cannot read, filter or group by the email, and an explicit attempt is
+refused with an access error. The module adds no groups of its own.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Usage
+-----
+
+The sales analysis gets a *Partner Email* field, available to **Sales /
+Administrator** users only.
+
+1. Open *Sales → Reporting → Sales* and switch to the **Pivot** view
+   (table icon, top right).
+
+   |Sales analysis in pivot view|
+
+2. Open the search bar menu (the arrow at the right of the bar). Under
+   **Group By**, pick **Partner Email** in the **Custom Group** list.
+   The rows are grouped by customer email, with totals per address. For
+   a filter, use **Filters → Custom Filter...**, field **Partner
+   Email**.
+
+   |Sales analysis grouped by Partner Email|
+
+3. Salespeople (without the **Administrator** role) still use the
+   analysis as before, but **Partner Email** is not in their **Custom
+   Group** list, and an explicit read, filter or grouping on it is
+   refused with an access error.
+
+   |Salesperson view: Partner Email missing from Custom Group|
+
+The email shown is the current one from the customer's contact, not a
+copy kept on the order.
+
+.. |Sales analysis in pivot view| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_report/static/description/en/01_analiza_vanzari.png
+.. |Sales analysis grouped by Partner Email| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_report/static/description/en/02_grupare_email.png
+.. |Salesperson view: Partner Email missing from Custom Group| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_report/static/description/en/03_agent_fara_email.png
+
 Changelog
 =========
+
+19.0.0.0.5 (2026-12-03)
+-----------------------
+
+- Consultant sheet: screenshots of the sales analysis, the grouping by
+  Partner Email and the salesman's view without the field (RO in
+  ``static/description/``, EN in ``static/description/en/``); added
+  ``readme/USAGE.md``; UI labels and the salesman's access path
+  corrected (#4091).
+
+19.0.0.0.4 (2026-12-03)
+-----------------------
+
+- Development status lowered from Production/Stable to Beta (young
+  module on 19.0); file headers name the real author; the internal
+  review note removed from ``readme/`` (kept in git history) (#4091).
+
+19.0.0.0.3 (2026-11-30)
+-----------------------
+
+- Security: the Partner Email field of the sales analysis is now
+  restricted to the Sales / Administrator group (sales managers); other
+  users can no longer read, filter or group by customer emails. Added
+  tests, including a negative access test.
 
 19.0.0.0.2 (2026-11-11)
 -----------------------
@@ -77,13 +146,16 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 .. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
     :target: https://github.com/VoicuStefan2001
     :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-VoicuStefan2001| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_report>`_ project on GitHub.
 

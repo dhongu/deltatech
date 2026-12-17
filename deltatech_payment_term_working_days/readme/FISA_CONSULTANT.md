@@ -4,190 +4,291 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 # Fișă Modul: Termene de plată în zile lucrătoare
 
 **Modul:** `deltatech_payment_term_working_days`
-**Utilizator principal:** Contabil / responsabil cu facturarea și cu încasările
-**Prioritate:** 🟡 Medie (scadența facturilor, a ratelor și a rapoartelor de creanțe și datorii; fără note contabile proprii)
+**Utilizator principal:** Contabil clienți/furnizori, responsabil contracte comerciale
+**Prioritate:** 🟡 Medie (necesar unde contractele stabilesc scadența în zile lucrătoare sau cer
+mutarea scadenței de pe zilele nelucrătoare)
 
 ---
 
 ## 1. Scop business
 
-Odoo standard numără zilele unui termen de plată doar calendaristic: un termen de „3 zile” la o factură
-de vineri cade luni, iar unul de 30 de zile poate cădea sâmbăta sau de Crăciun. Modulul permite:
+Odoo standard numără zilele unui termen de plată doar în zile calendaristice: o factură cu „3 zile”
+emisă vineri ajunge scadentă luni, iar una cu 30 de zile poate ajunge scadentă într-o sâmbătă sau
+de Crăciun. Multe contracte comerciale spun însă „plata în 5 zile lucrătoare” sau „dacă scadența
+cade într-o zi nelucrătoare, plata se face în prima zi lucrătoare”. Modulul permite ca fiecare
+linie a unui termen de plată să numere zilele **calendaristice** sau **lucrătoare** și, opțional,
+mută orice scadență care cade într-o zi nelucrătoare pe următoarea zi lucrătoare. Zilele lucrătoare
+vin din programul de lucru al companiei și din sărbătorile legale introduse în Odoo, deci se țin
+cont și de sărbătorile mobile (Paștele, Rusaliile).
 
-- numărarea zilelor fiecărei linii a termenului în **Zile calendaristice** (comportamentul standard,
-  implicit) sau în **Zile lucrătoare**; un plan cu rate poate combina ambele;
-- opțiunea **Mută pe următoarea zi lucrătoare**, care mută pe prima zi lucrătoare orice scadență ce
-  cade într-o zi nelucrătoare (linii calendaristice sau lucrătoare);
-- folosirea **programului de lucru** al companiei și a sărbătorilor legale ale ei (inclusiv cele mobile:
-  Paște, Rusalii), pentru orice an;
-- un **avertisment** pe termen când o linie în zile lucrătoare poate depăși 60 de zile calendaristice.
-
-Scadența calculată e cea folosită peste tot: scadența facturii, a fiecărei rate, rapoartele de
-creanțe și datorii pe vechime și urmăririle.
+Modulul nu creează meniuri, rapoarte sau note contabile proprii: schimbă doar data scadenței
+calculată pe facturi și pe liniile de creanță/datorie.
 
 ## 2. Bază legală și context
 
-- Directiva 2011/7/UE privind combaterea întârzierii la plată în tranzacțiile comerciale, transpusă prin
-  OG 13/2011 și Legea 72/2013: între profesioniști, termenul de plată nu depășește 60 de zile
-  calendaristice decât dacă părțile au convenit altfel, expres și fără abuz. De aceea modulul avertizează
-  la liniile în zile lucrătoare care pot depăși 60 de zile calendaristice.
-- Sărbătorile legale în România: Codul muncii, art. 139. Modulul **citește** sărbătorile, nu le creează.
-- Zilele de întârziere și dobânda de întârziere rămân calendaristice, numărate de la ziua următoare
-  scadenței (mutate).
+- **Legea nr. 72/2013** privind combaterea întârzierii în executarea obligațiilor de plată între
+  profesioniști, care transpune **Directiva 2011/7/UE**: termenul de plată convenit între
+  profesioniști are, ca regulă, un plafon de **60 de zile calendaristice**, socotit de la primirea
+  facturii (sau a bunurilor/serviciilor). Un termen mai lung e permis doar dacă e convenit expres în
+  contract și nu e abuziv față de creditor; la autoritățile contractante plafonul e mai scurt. Pe
+  acest plafon se bazează avertismentul din formularul termenului de plată: modulul îl socotește,
+  prudent, de la data facturii și doar avertizează, nu blochează.
+- **Codul civil, regulile de calcul al termenelor** — termenul care se împlinește într-o zi
+  nelucrătoare se prelungește până la sfârșitul primei zile lucrătoare care urmează. Regula se aplică
+  oricum, prin lege; opțiunea **Mută pe următoarea zi lucrătoare** doar aliniază scadența din Odoo
+  la ea.
+- **Codul muncii, art. 139** — lista zilelor de sărbătoare legală nelucrătoare. Modulul nu o
+  conține: sărbătorile se introduc în Odoo pentru fiecare an (vezi secțiunea 5).
+
+Zilele de întârziere și dobânda penalizatoare se calculează în continuare în zile calendaristice,
+din ziua de după scadența (eventual mutată); modulul nu le schimbă.
 
 ## 3. Utilizatori și roluri
 
-| Rol | Ce face |
-|---|---|
-| Contabil (Facturare / Contabilitate) | Configurează termenele de plată, emite facturile |
-| Administrator / HR | Întreține programul de lucru al companiei și sărbătorile legale (timp liber fără resursă) |
+Contabilul sau administratorul funcțional configurează termenele de plată și sărbătorile;
+operatorii de facturare și contabilii de clienți/furnizori folosesc termenele pe facturi și
+urmăresc scadențele.
 
-Scadența se calculează pentru oricine facturează; sărbătorile sunt citite cu drepturi extinse, deci
-utilizatorul care facturează nu are nevoie de acces la modulul de timp liber.
+Roluri recomandate pentru testare:
+- Administrator funcțional (cu modul dezvoltator): introduce sărbătorile legale și programul de lucru
+- Utilizator operațional (Facturare): creează și postează facturi cu termenul de plată
+- Contabil/manager: verifică scadențele pe elementele de jurnal și în rapoartele de restanțe
 
 ## 4. Conturi și date implicate
 
-Modulul nu postează note contabile. Datele pe care le folosește:
+Modulul nu generează note contabile și nu impune conturi. Data scadenței calculată de el se scrie
+pe liniile de creanță sau de datorie ale facturii:
 
-| Date | Unde se întreține |
-|---|---|
-| Termenul de plată: câmpul **Numărare** pe fiecare linie, opțiunea **Mută pe următoarea zi lucrătoare** | Contabilitate → Configurare → Termeni de plată |
-| Programul de lucru al companiei (zilele lucrătoare) | Setări → Tehnic → Resurse → Programe de lucru (mod dezvoltator) |
-| Sărbătorile legale (timp liber al companiei, **fără resursă**) | Setări → Tehnic → Resurse → Timp liber al resurselor (sau Concedii → Configurare → Sărbători legale, dacă aplicația Concedii e instalată) |
+- `4111` — Clienți: câte o linie pe fiecare rată a termenului de plată, cu scadența ei;
+- `401` — Furnizori: la facturile de furnizor, la fel.
 
-Fără program de lucru pe companie, zile lucrătoare sunt de luni până vineri.
+Date minime pentru demo:
+- o companie cu program de lucru luni–vineri, cu fusul orar Europe/Bucharest;
+- sărbătorile legale ale anului, introduse fără resursă (în exemplu: cele 16 zile din 2026);
+- un termen de plată cu o linie în zile lucrătoare și una în zile calendaristice, cu opțiunea de
+  mutare bifată („Avans 50% în 3 zile lucrătoare, rest la 30 de zile”);
+- un termen de 45 de zile lucrătoare, pentru avertismentul de plafon;
+- o factură de client emisă **joi, 09.04.2026**, înainte de Paști, cu primul termen.
 
 ## 5. Configurare inițială
 
-1. Instalați modulul `deltatech_payment_term_working_days` (depinde de `account` și `resource`).
-2. Verificați că compania are programul de lucru corect (zilele și orele lucrătoare).
-3. Introduceți sărbătorile legale ale anului, ca timp liber **fără resursă**. Un timp liber legat de alt
-   program de lucru sau de altă companie este ignorat. Adăugați sărbătorile fiecărui an nou înainte
-   ca facturile lui să ajungă la scadență (cele mobile se schimbă anual).
-4. Pentru companiile românești, sărbătorile din Codul muncii (inclusiv Paștele ortodox și Rusaliile)
-   se pot genera pentru un an întreg cu asistentul modulului `l10n_ro_hr_pontaj`, sau se introduc de mână.
-
-**Atenție:** programul de lucru al companiei trebuie să aibă cel puțin un interval de lucru, iar
-sărbătorile să nu acopere un an întreg; altfel scadența nu poate fi calculată și apare o eroare de
-configurare (secțiunea 9).
+1. Verificați programul de lucru al companiei: **Setări → Tehnic → Resursă → Programe de lucru**
+   (modul dezvoltator). Zilele lucrătoare sunt zilele din program; fără program, sunt lucrătoare
+   zilele de luni până vineri.
+2. Introduceți sărbătorile legale ale anului (pasul 1 din flux), **fără resursă**.
+3. Instalați modulul. Liniile termenelor existente rămân pe **Zile calendaristice**, deci
+   comportamentul standard nu se schimbă până nu modificați un termen.
+4. Verificați că programul are cel puțin un interval de lucru și că sărbătorile nu acoperă un an
+   întreg; altfel scadența nu se poate calcula și factura nu se confirmă (pasul 6).
+5. Înainte de sfârșitul fiecărui an, adăugați sărbătorile anului următor: facturile din decembrie
+   au scadențe în ianuarie.
 
 ## 6. Flux de utilizare
 
-### Pasul 1 — Termenul de plată cu zile lucrătoare
+### Pasul 1 — Sărbătorile legale ale companiei
 
-Deschideți **Contabilitate → Configurare → Termeni de plată** și un termen existent sau unul nou. Pe
-fiecare linie din **Termeni de scadență**, la **Numărare**, alegeți:
+**Setări → Tehnic → Resursă → Timp resursă oprit** (modul dezvoltator). Cu aplicația Concediu
+instalată, aceleași înregistrări se văd și în **Concediu → Configurare → Sărbători legale**.
 
-- **Zile calendaristice** — comportamentul standard;
-- **Zile lucrătoare** — zilele de după data facturii (sau de după sfârșitul lunii) sar peste sfârșiturile
-  de săptămână și sărbătorile legale ale companiei.
+Adăugați fiecare sărbătoare cu **Motiv**, **Dată început** și **Dată sfârșit**, lăsând **Resursă**
+gol. Modulul citește doar sărbătorile fără resursă, ale companiei curente sau fără companie, și
+fără program de lucru sau cu programul companiei. Sărbătorile mobile (Paștele, Rusaliile) se
+introduc an de an, cu datele lor.
 
-Numărarea nu se aplică liniilor „în ziua X a lunii următoare”, a căror zi e fixă. Bifați **Mută pe
-următoarea zi lucrătoare** pentru a muta pe prima zi lucrătoare orice scadență căzută într-o zi
-nelucrătoare. Salvați. Scadențele noi se aplică facturilor create sau readuse în ciornă de acum
-înainte; facturile postate își păstrează scadența.
+![Lista Timp resursă oprit cu cele 16 sărbători legale din 2026, de la Anul Nou la A doua zi de Crăciun, fiecare de la 00:00 la 23:59, cu coloanele Resursă și Program de lucru goale](../static/description/01_sarbatori_legale.png)
 
-![Termen de plată cu o linie în zile lucrătoare, una în zile calendaristice și opțiunea de mutare pe următoarea zi lucrătoare](../static/description/working_days_payment_term.png)
+Verificați pe ecran că sărbătorile mobile ale anului (Vinerea Mare, Paștele, A doua zi de Paști,
+Rusaliile) au datele corecte și că nu au completată coloana **Resursă**.
 
-**Previzualizarea** din dreapta arată scadențele calculate cu calendarul companiei pentru data de exemplu.
+### Pasul 2 — Termenul de plată în zile lucrătoare
 
-### Pasul 2 — Factura cu scadență în zile lucrătoare
+**Facturare → Configurare → Termene plată** (în Contabilitate: **Contabilitate → Configurare →
+Termene plată**), deschideți sau creați un termen.
 
-Emiteți factura cu termenul ales. Cu programul luni–vineri și sărbătorile legale din 2026:
+În lista **Termeni de scadență** (liniile în chenare portocalii), alegeți pe fiecare linie, în
+coloana **Numărare**:
+- **Zile calendaristice** — comportamentul standard Odoo;
+- **Zile lucrătoare** — zilele de după data facturii (sau de după sfârșitul lunii) sar peste
+  weekenduri și peste sărbătorile companiei.
 
-| Data facturii | Termen | Scadența |
-|---|---|---|
-| vineri 06.03.2026 | 3 zile lucrătoare | miercuri 11.03.2026 |
-| joi 09.04.2026 | 2 zile lucrătoare | miercuri 15.04.2026 (Vinerea Mare, Paștele și lunea Paștelui sunt sărite) |
-| joi 30.04.2026 | 1 zi lucrătoare | luni 04.05.2026 (1 Mai e sărit) |
-| vineri 06.03.2026 | 15 zile calendaristice, cu mutare | luni 23.03.2026, nu sâmbătă 21.03.2026 |
+Coloana nu apare pe liniile cu scadență „în ziua X a lunii următoare”, unde ziua e fixă.
 
-Într-un plan cu rate, fiecare rată își are scadența ei; factura tipărită le listează pe toate.
+Bifați **Mută pe următoarea zi lucrătoare** (bifa în chenar portocaliu) ca orice scadență care cade într-o zi nelucrătoare
+să treacă pe prima zi lucrătoare de după ea. Opțiunea se aplică tuturor liniilor, calendaristice
+și lucrătoare.
 
-![Factura tipărită cu ratele și scadențele lor](../static/description/working_days_invoice_due_dates.png)
+![Termenul Avans 50% în 3 zile lucrătoare, rest la 30 de zile: prima linie are Numărare Zile lucrătoare, a doua Zile calendaristice, opțiunea Mută pe următoarea zi lucrătoare e bifată, iar Previzualizare arată pentru exemplul din 9 aprilie ratele scadente la 16.04.2026 și 11.05.2026](../static/description/02_termen_zile_lucratoare.png)
+
+Panoul **Previzualizare** calculează scadențele cu calendarul companiei pentru data din
+**Exemplu** (implicit ziua curentă). În captură, exemplul e joi 9 aprilie 2026, ziua facturii de la
+pasul 4: prima rată sare peste Vinerea Mare, Paști și A doua zi de Paști și ajunge la 16.04.2026,
+iar a doua (sâmbătă 09.05.2026) e mutată pe luni 11.05.2026. Odoo standard ar fi dat 12.04.2026
+(duminica de Paști) și 09.05.2026. Schimbați data exemplului ca să verificați un caz cunoscut,
+apoi salvați.
+Termenul modificat se aplică facturilor create sau readuse în ciornă de acum înainte; facturile
+postate își păstrează scadențele.
 
 ### Pasul 3 — Avertismentul de plafon legal
 
-Când o linie în zile lucrătoare poate depăși 60 de zile calendaristice de la data facturii (estimare:
-cinci zile lucrătoare = o săptămână, plus 30 sau 60 de zile la termenele „după sfârșitul lunii”), pe
-termen apare un avertisment. Termenul se poate salva totuși: avertismentul nu blochează.
+Pe un termen cu o linie în zile lucrătoare care poate depăși 60 de zile calendaristice de la data
+facturii, formularul afișează un avertisment galben (evidențiat cu bulina 1). Estimarea socotește 5 zile lucrătoare
+drept o săptămână, plus o lună sau două pentru liniile numărate de la sfârșitul lunii.
 
-![Avertisment pe un termen de 45 de zile lucrătoare](../static/description/working_days_legal_warning.png)
+![Termenul 45 de zile lucrătoare cu avertismentul galben din antet: o linie numărată în zile lucrătoare poate depăși 60 de zile calendaristice de la data facturii, plafonul legal uzual al termenelor de plată între profesioniști; Previzualizare dă scadența 17.06.2026 pentru exemplul din 9 aprilie](../static/description/03_avertisment_plafon_legal.png)
 
-### Pasul 4 — Programul de lucru fără zile lucrătoare
+Pentru exemplul din 9 aprilie, 45 de zile lucrătoare duc la 17.06.2026, adică 69 de zile
+calendaristice. Avertismentul nu blochează salvarea. Păstrați termenul doar dacă e convenit expres
+în contract și nu e abuziv față de creditor (nu la autoritățile contractante); altfel reduceți
+numărul de zile.
+
+### Pasul 4 — Factura cu scadențele mutate
+
+**Facturare → Clienți → Facturi**, creați factura, alegeți **Termeni de plată** și **Data
+facturii**, apoi **Confirmă**. Pe tabul **Elemente jurnal**, afișați coloana **Data scadenței** din
+selectorul de coloane din dreapta listei (în captură titlul ei apare trunchiat, „Data scaden…”).
+
+Găsiți pe ecran liniile de **4111 Clienți**, câte una pe rată (`installment #1`, `installment #2`,
+în chenarele portocalii) și citiți coloana **Data scadenței**. Pentru factura din joi 09.04.2026:
+- rata 1 (3 zile lucrătoare) sare peste Vinerea Mare, Paștele, A doua zi de Paști și weekend:
+  **16 aprilie** (Odoo standard ar fi dat 12 aprilie, duminica de Paști);
+- rata 2 (30 de zile calendaristice) ar cădea sâmbătă 09.05.2026 și e mutată pe **luni 11 mai**.
+
+![Factura INV/2026/00001 din 9 aprilie, tabul Elemente jurnal: venitul pe 704000 Venituri din servicii prestate, TVA pe 442700, iar cele două linii 411100 Clienți de câte 605,00 lei, evidențiate, au în coloana Data scadenței 16 apr. și 11 mai](../static/description/04_factura_scadente.png)
+
+Verificați că suma ratelor egalează totalul facturii (2 × 605,00 = 1.210,00 lei) și că nicio
+scadență nu cade într-un weekend sau într-o sărbătoare din lista de la pasul 1. Etichetele
+`installment #1/#2` vin din Odoo standard, nu din modul.
+
+### Pasul 5 — Factura tipărită
+
+Pe factură, **Tipăriți** (sau **Previzualizare**). Factura tipărită listează ratele cu scadența
+fiecăreia, iar **Data scadenței** din antet este scadența ultimei rate.
+
+![Factura tipărită INV/2026/00001 din 09.04.2026: Data scadenței 11.05.2026 în antet și, sub linii, ratele 1 - Rata din 605,00 lei scadent la 16.04.2026 și 2 - Rata din 605,00 lei scadent la 11.05.2026](../static/description/05_factura_tiparita.png)
+
+Verificați că datele tipărite sunt aceleași cu cele din **Elemente jurnal** (pasul 4) înainte de a
+trimite factura clientului.
+
+### Pasul 6 — Programul de lucru fără zile lucrătoare
 
 Dacă programul de lucru al companiei nu are niciun interval de lucru (sau sărbătorile acoperă un an
-întreg), la confirmarea unei facturi cu termen în zile lucrătoare sau cu mutare pe următoarea zi
-lucrătoare apare o eroare de configurare, în loc ca sistemul să se blocheze. Corectați programul de lucru
-sau sărbătorile (secțiunea 5) și confirmați din nou factura.
+întreg), factura cu termen în zile lucrătoare sau cu mutare pe următoarea zi lucrătoare nu se
+confirmă: apare o eroare de configurare, iar factura rămâne în ciornă.
+
+![La Confirmare, fereastra de eroare spune că nu s-a găsit nicio zi lucrătoare într-un an pentru companie și cere verificarea programului de lucru și a sărbătorilor legale](../static/description/06_program_fara_zile_lucratoare.png)
+
+Corectați programul de lucru sau sărbătorile (secțiunea 5), apoi confirmați din nou factura.
+
+**Atenție:** Odoo păstrează zilele programului de lucru în memoria cache și nu o golește când
+modificați programul. Dacă scadențele se calculează încă după programul vechi, cereți
+administratorului să repornească serverul.
 
 ### Note de monografie și raportare
 
-Modulul nu postează note contabile. Scadența calculată e citită de rapoartele de creanțe și datorii pe
-vechime, de urmăriri și de factura tipărită. Zilele de întârziere și dobânda se numără calendaristic de la
-ziua următoare scadenței (după mutare).
+Modulul nu generează note contabile. Nota facturii rămâne cea standard, de exemplu pentru factura
+din flux:
+
+| Cont | Debit | Credit | Scadență |
+|---|---|---|---|
+| 4111 Clienți (rata 1) | 605,00 | | 16.04.2026 |
+| 4111 Clienți (rata 2) | 605,00 | | 11.05.2026 |
+| 704 Venituri din servicii prestate | | 1.000,00 | |
+| 4427 TVA colectată | | 210,00 | |
+
+Scadențele de pe liniile 4111/401 sunt citite de rapoartele de restanțe (vechimea creanțelor și a
+datoriilor), de urmăririle de plată și de câmpul **Data scadenței** al facturii.
 
 ## 7. Legături cu alte module / declarații
 
 | Modul | Rol |
 |---|---|
-| `account` (standard) | Termenele de plată și scadența facturilor, pe care modulul le extinde |
-| `resource` (standard) | Programul de lucru și timpul liber (sărbători) ale companiei |
-| `l10n_ro_hr_pontaj` | Asistent care generează sărbătorile legale ale unui an |
+| `account` | termenele de plată, facturile și liniile de creanță/datorie cu scadența |
+| `resource` | programul de lucru al companiei și sărbătorile legale (timp oprit fără resursă) |
+| `hr_holidays` (opțional) | meniul **Concediu → Configurare → Sărbători legale** pentru aceleași înregistrări |
+| `account_reports`, `account_followup` (Enterprise, opțional) | rapoartele de restanțe și urmăririle citesc scadențele calculate |
 
-**Ce e automat:** calculul scadenței cu zile lucrătoare și mutarea pe următoarea zi lucrătoare, pentru
-orice an (inclusiv sărbători mobile), avertismentul de plafon.
+**Ce e automat:** numărarea zilelor lucrătoare pe fiecare linie, sărirea peste weekenduri și
+sărbători, mutarea scadenței pe următoarea zi lucrătoare, scadențele ratelor pe factură și pe
+liniile de creanță/datorie, avertismentul de plafon legal.
 
-**Ce rămâne manual:** întreținerea programului de lucru și introducerea sărbătorilor legale ale fiecărui an;
-alegerea liniilor care se numără în zile lucrătoare; decizia dacă un termen peste 60 de zile e acceptabil
-juridic.
+**Ce rămâne manual:** introducerea sărbătorilor legale în fiecare an (cu datele sărbătorilor
+mobile), alegerea numărării pe fiecare linie, decizia de a păstra un termen peste plafonul legal.
+Data reducerii pentru plata anticipată și zilele de întârziere rămân în zile calendaristice.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Pe o linie a termenului, câmpul **Numărare** are **Zile calendaristice** implicit și nu apare la
-      liniile „în ziua X a lunii următoare”.
-- [ ] Un termen de 3 zile lucrătoare la o factură de vineri 06.03.2026 dă scadența miercuri 11.03.2026.
-- [ ] Un termen de 2 zile lucrătoare la factura de joi 09.04.2026 sare peste Vinerea Mare, Paște și lunea
-      Paștelui (scadența 15.04.2026), dacă sărbătorile sunt introduse.
-- [ ] Un termen de 1 zi lucrătoare la joi 30.04.2026 dă luni 04.05.2026 (1 Mai sărit).
-- [ ] Cu **Mută pe următoarea zi lucrătoare**, 15 zile calendaristice de la 06.03.2026 dau luni 23.03.2026,
-      nu sâmbătă 21.03.2026.
-- [ ] La zile lucrătoare după sfârșitul lunii, zilele se numără din ultima zi a lunii.
-- [ ] Un termen cu rate mixte (zile lucrătoare + zile calendaristice) dă fiecărei rate scadența proprie.
-- [ ] Un termen în zile calendaristice, fără mutare, își păstrează scadența standard.
-- [ ] Pe o companie fără program de lucru, zile lucrătoare sunt luni–vineri, iar sărbătorile fără resursă
-      ale companiei se iau în calcul.
-- [ ] Un termen de 45 de zile lucrătoare afișează avertismentul de plafon legal; unul de 20, nu.
-- [ ] Cu programul de lucru al companiei fără niciun interval de lucru, confirmarea unei facturi cu termen
-      în zile lucrătoare (sau cu mutare pe următoarea zi lucrătoare) dă eroarea de configurare, nu se
-      blochează; după corectarea programului, factura se confirmă.
-- [ ] Facturile deja postate nu își schimbă scadența după modificarea termenului.
+- [ ] Programul de lucru al companiei are zilele lucrătoare corecte și fusul orar Europe/Bucharest.
+- [ ] Sărbătorile anului curent și ale anului următor sunt introduse, fără resursă, cu datele
+      corecte pentru Paști și Rusalii.
+- [ ] Pe un termen cu o linie în **Zile lucrătoare**, **Previzualizare** pentru o dată de joi
+      înainte de Paști sare peste Vinerea Mare, Paști și A doua zi de Paști.
+- [ ] Cu **Mută pe următoarea zi lucrătoare** bifat, o linie de 15 zile calendaristice pentru o
+      factură din vineri 06.03.2026 dă luni 23.03.2026 (nu sâmbătă 21.03).
+- [ ] O linie de 45 de zile lucrătoare afișează avertismentul de plafon; una de 30 nu.
+- [ ] Factura postată are pe **Elemente jurnal** câte o linie 4111 pe rată, cu scadențele din
+      previzualizare, iar suma ratelor egalează totalul.
+- [ ] Factura tipărită listează aceleași scadențe.
+- [ ] Cu programul de lucru fără niciun interval de lucru, confirmarea facturii dă eroarea de
+      configurare; după corectarea programului, factura se confirmă.
+- [ ] O factură postată înainte de modificarea termenului își păstrează scadențele; readusă în
+      ciornă și postată din nou, primește scadențele noi.
 
 ## 9. Mesaje de eroare frecvente
 
-| Mesaj | Unde apare | Cauză | Remediere |
-|---|---|---|---|
-| *Nu s-a găsit nicio zi lucrătoare într-un an pentru compania …. Verificați programul de lucru (nu are timp de lucru) și sărbătorile legale.* | fereastră, la confirmarea facturii (sau la calculul scadenței) | programul de lucru al companiei nu are niciun interval de lucru, sau sărbătorile acoperă un an întreg | adăugați intervalele de lucru în programul companiei sau corectați sărbătorile, apoi confirmați din nou factura |
-| Scadența cade într-o zi de sărbătoare | factura | sărbătoarea nu e introdusă pentru acel an, sau e legată de alt program sau de altă companie | introduceți-o ca timp liber al companiei, fără resursă |
+Modulul are un singur mesaj de eroare propriu (primul rând); celelalte situații sunt rezultate neașteptate:
+
+| Mesaj / simptom | Cauză | Remediere |
+|---|---|---|
+| „Nu s-a găsit nicio zi lucrătoare într-un an pentru compania …. Verificați programul de lucru (nu are timp de lucru) și sărbătorile legale.” | programul de lucru al companiei nu are niciun interval de lucru, sau sărbătorile acoperă un an întreg | adăugați intervalele de lucru în program sau corectați sărbătorile, apoi confirmați din nou factura |
+| Scadența cade într-o sărbătoare | sărbătoarea lipsește sau are completată o **Resursă**, alt program de lucru ori altă companie | introduceți sărbătoarea fără resursă, pentru compania facturii, fără program sau cu programul companiei |
+| Scadența cade pe o zi lucrătoare greșită în jurul sărbătorii | fusul orar al programului de lucru nu e Europe/Bucharest, iar sărbătoarea se întinde pe altă zi | setați fusul orar al programului de lucru și reintroduceți sărbătoarea de la 00:00 la 23:59 |
+| Scadențele din ianuarie nu sar peste 1–2 ianuarie | sărbătorile anului următor nu sunt introduse | adăugați sărbătorile anului următor înainte de facturile din decembrie |
+| Coloana **Numărare** lipsește pe o linie | linia are scadența „în ziua X a lunii următoare”, cu zi fixă | normal: pentru aceste linii numărarea nu se aplică; folosiți opțiunea de mutare |
+| Factura postată are scadența veche | termenul a fost modificat după postare | readuceți factura în ciornă și postați-o din nou, dacă e cazul |
+| „O linie numărată în zile lucrătoare poate depăși 60 de zile calendaristice…” | estimarea liniei depășește plafonul legal uzual | reduceți numărul de zile sau păstrați termenul, dacă e convenit expres și nu e abuziv față de creditor |
 
 ## 10. Capturi de ecran
 
-Capturile sunt cele din `static/description/` (interfață în engleză): nu au fost regenerate în română.
+Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`, import defensiv), în română, pe planul de conturi RO, pentru compania
+„Demo Termene SRL” cu sărbătorile legale din 2026:
 
-| Fișier | Ce arată |
+| Fișier | Conținut |
 |---|---|
-| `working_days_payment_term.png` | Termenul de plată cu linie în zile lucrătoare, linie calendaristică și opțiunea de mutare |
-| `working_days_invoice_due_dates.png` | Factura tipărită cu ratele și scadențele lor |
-| `working_days_legal_warning.png` | Avertismentul pe un termen de 45 de zile lucrătoare |
+| `01_sarbatori_legale.png` | lista sărbătorilor legale din 2026, fără resursă |
+| `02_termen_zile_lucratoare.png` | termenul cu o linie în zile lucrătoare, una calendaristică și opțiunea de mutare; previzualizare pentru 09.04.2026 |
+| `03_avertisment_plafon_legal.png` | avertismentul de plafon pe termenul de 45 de zile lucrătoare |
+| `04_factura_scadente.png` | factura din 09.04.2026, Elemente jurnal cu liniile 4111 scadente la 16 apr. și 11 mai |
+| `05_factura_tiparita.png` | factura tipărită, cu ratele și scadențele lor |
+| `06_program_fara_zile_lucratoare.png` | eroarea de la confirmare când programul de lucru nu are zile lucrătoare |
+
+Aceleași ecrane, în engleză, sunt în `static/description/en/` pentru `readme/USAGE.md`, alături de
+GIF-ul demo `en/demo.gif` al paginii Odoo Apps. Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_payment_term_working_days,deltatech_doc_screenshots,l10n_ro \
+    --test-tags=/deltatech_payment_term_working_days:TestPaymentTermWorkingDaysScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
-- Data de reducere pentru plata anticipată rămâne calculată în zile calendaristice.
-- Zilele de întârziere din rapoartele pe vechime și dobânda de întârziere se numără calendaristic; mutarea
-  scadenței pe următoarea zi lucrătoare le păstrează corecte. Numărarea lor în zile lucrătoare nu e
-  planificată.
-- Sărbătorile trebuie introduse în fiecare an, înainte ca facturile anului să ajungă la scadență.
+- Exemplul cu Paștele e cel mai convingător pentru client: păstrați factura din joia dinaintea
+  Paștelui și comparația cu Odoo standard (12 aprilie, duminică, față de 16 aprilie).
+- Insistați pe întreținerea anuală a sărbătorilor: fără ele, modulul socotește sărbătorile drept
+  zile lucrătoare, fără niciun mesaj.
+- Explicați diferența dintre cele două setări: **Numărare** schimbă felul în care se numără zilele
+  pe o linie, iar **Mută pe următoarea zi lucrătoare** mută doar data finală, pe toate liniile.
+- Menționați că zilele de întârziere și dobânzile rămân în zile calendaristice, din ziua de după
+  scadența mutată.
+- Modificarea unui termen nu schimbă facturile deja postate.
 
 ---
 
 © 2026 Terrabit Solutions SRL. Toate drepturile rezervate.
+
+Această fișă este documentația de utilizare a modulului licențiat, destinată clienților și
+consultanților care îl implementează. Este interzisă folosirea ei, integral sau parțial, de
+către persoane sau sisteme de inteligență artificială, pentru a reproduce, reimplementa sau
+dezvolta un modul cu funcționalitate echivalentă, precum și pentru antrenarea modelelor AI.
+Terrabit Solutions SRL își rezervă expres drepturile de extragere de text și date, conform
+art. 4 alin. (3) din Directiva (UE) 2019/790.

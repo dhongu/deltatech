@@ -11,3 +11,6 @@ a separate quotation.
 - **Stock check before posting**: when the stock is not enough, the invoice is not posted and the message lists
   each product with the available and the requested quantity.
 - **Returns on the same invoice**: a line with a negative quantity brings the goods back to stock.
+- **Every posting path**: the delivery is generated when the invoice is confirmed with the button, validated in batch
+  from the list or through the confirmation wizard. An invoice scheduled with a future date is delivered only when it
+  is really posted.

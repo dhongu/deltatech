@@ -4,3 +4,4 @@
 
 from . import purchase_invoice_import_mixin
 from . import purchase_order
+from . import account_move

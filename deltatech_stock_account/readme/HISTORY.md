@@ -1,3 +1,7 @@
+## 19.0.1.0.12 (2026-11-30)
+
+- Fixed #3964: the currency of the transfer amount is now the currency of the transfer's company, not of the company active when the transfer was created (the transfer value is in the company currency).
+
 ## 19.0.1.0.11 (2026-11-28)
 
 - Fixed Romanian translations (#3955): *Amount* is now "Valoare" (was "Sold"); translated the Change Product Price group, the Propagate Accounts action and the cost price access error; ro.po resynchronised with the .pot.

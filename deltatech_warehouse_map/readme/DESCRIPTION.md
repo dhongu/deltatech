@@ -12,7 +12,9 @@ header returns to the parent location.
 **Occupancy colors.** Each bar is filled in proportion to the occupancy of
 that location and shows the percentage and the current quantity. The fill is
 green below 60%, yellow from 60% to 90% and red from 90%. A tooltip shows the
-full location name, the occupancy and the current / maximum quantity.
+full location name, the occupancy and the current / maximum quantity. The
+percentage and the quantity on each bar open *Current Stock*: the stock of
+that location and of its sublocations, grouped by product.
 
 **Cell contents.** When the selected location has no children, the map lists
 the products stored in it with their on-hand quantity.
@@ -37,5 +39,3 @@ rights and multi-company rules apply to the locations and quantities shown.
 
 - There is no menu entry for the map; open it from a location or by URL.
 - The labels of the map page are in Romanian and are not translated.
-- The percentage and quantity links on each bar point to a stock action that
-  no longer exists in Odoo 19, so they do not open the stock of the location.

@@ -8,4 +8,4 @@ from odoo import fields, models
 class PurchaseOrder(models.Model):
     _inherit = "purchase.order"
 
-    from_replenishment = fields.Boolean()
+    from_replenishment = fields.Boolean(copy=False)

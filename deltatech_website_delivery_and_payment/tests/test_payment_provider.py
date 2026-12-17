@@ -3,8 +3,11 @@
 
 from unittest.mock import patch
 
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+
+from odoo.addons.deltatech_website_delivery_and_payment.controllers.payment import PaymentPortal
 
 
 @tagged("post_install", "-at_install")
@@ -283,3 +286,47 @@ class TestWebsiteDeliveryAndPayment(TransactionCase):
 
         result = self._compatible_from_both(company_id=company, partner_id=self.partner_ok.id, amount=10.0)
         self.assertIn(self.provider_with_tag_restriction, result)
+
+    # ---------- server-side enforcement when the transaction is created ----------
+    def _make_tx(self, provider, order):
+        method = self.env["payment.method"].search([("code", "=", "wire_transfer")], limit=1) or self.env[
+            "payment.method"
+        ].create({"name": "Wire", "code": "wire_transfer"})
+        return self.env["payment.transaction"].create(
+            {
+                "provider_id": provider.id,
+                "payment_method_id": method.id,
+                "amount": order.amount_total,
+                "currency_id": order.currency_id.id,
+                "partner_id": order.partner_id.id,
+                "reference": f"TEST-{provider.id}-{order.id}",
+                "sale_order_ids": [(6, 0, order.ids)],
+            }
+        )
+
+    def test_transaction_refused_for_provider_over_value_limit(self):
+        tx = self._make_tx(self.provider_with_limit, self.order_high)
+        with self.assertRaises(ValidationError):
+            PaymentPortal()._validate_transaction_for_order(tx, self.order_high)
+
+    def test_transaction_accepted_under_value_limit(self):
+        tx = self._make_tx(self.provider_with_limit, self.order_low)
+        PaymentPortal()._validate_transaction_for_order(tx, self.order_low)
+
+    def test_transaction_refused_for_provider_not_allowed_by_carrier(self):
+        carrier = self.env["delivery.carrier"].create(
+            {
+                "name": "Carrier allows one provider",
+                "acquirer_allowed_ids": [(6, 0, [self.provider_with_limit.id])],
+                "product_id": self.carrier_product.id,
+            }
+        )
+        self.order_low.carrier_id = carrier
+        tx = self._make_tx(self.provider_with_tag_restriction, self.order_low)
+        with self.assertRaises(ValidationError):
+            PaymentPortal()._validate_transaction_for_order(tx, self.order_low)
+
+    def test_transaction_refused_for_restricted_partner_tag(self):
+        tx = self._make_tx(self.provider_with_tag_restriction, self.order_restricted_partner)
+        with self.assertRaises(ValidationError):
+            PaymentPortal()._validate_transaction_for_order(tx, self.order_restricted_partner)
