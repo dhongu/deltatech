@@ -163,7 +163,7 @@ Usage
 Changelog
 =========
 
-20.0.2.10.11 (2026-12-17)
+20.0.2.10.12 (2026-12-17)
 -------------------------
 
 - The inventory line *Price* is read from the product cost of the
@@ -173,6 +173,17 @@ Changelog
   company started at that company's cost and, on validation, a
   standard-cost product with no stock in the inventory company got its
   cost overwritten and the adjustment valued at the wrong cost (#4117).
+
+20.0.2.10.11 (2026-12-17)
+-------------------------
+
+- *Cancel Inventory* on an in-progress inventory now also discards its
+  pending count on the stock quants (counted quantity, *counted* flag,
+  assigned user and the link to the document). Before, the canceled
+  quantity stayed on the quant and a later *Apply* from the standard
+  adjustment screen posted it into a new validated inventory. Quants
+  also counted by another inventory in progress are left untouched
+  (#4115).
 
 20.0.2.10.10 (2026-12-16)
 -------------------------
