@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.deltatech.password.policy</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="auth_password_policy.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[field[@name='minlength']]" position="after">
+                <setting
+                    id="deltatech_password_complexity"
+                    string="Password Complexity"
+                    help="Minimum number of characters of each type (0 = no rule)."
+                >
+                    <div class="content-group">
+                        <div class="row mt-2">
+                            <label for="password_min_upper" class="col-8 o_light_label" />
+                            <field name="password_min_upper" class="col-4" />
+                        </div>
+                        <div class="row">
+                            <label for="password_min_lower" class="col-8 o_light_label" />
+                            <field name="password_min_lower" class="col-4" />
+                        </div>
+                        <div class="row">
+                            <label for="password_min_digit" class="col-8 o_light_label" />
+                            <field name="password_min_digit" class="col-4" />
+                        </div>
+                        <div class="row">
+                            <label for="password_min_special" class="col-8 o_light_label" />
+                            <field name="password_min_special" class="col-4" />
+                        </div>
+                    </div>
+                </setting>
+                <setting
+                    id="deltatech_password_forbid_personal"
+                    help="Refuse passwords containing the login, the user's name, e-mail or company name."
+                >
+                    <field name="password_forbid_personal" />
+                </setting>
+                <setting
+                    id="deltatech_password_block_common"
+                    help="Refuse the listed passwords, also with digits or symbols added at the end."
+                >
+                    <field name="password_block_common" />
+                    <div class="content-group mt-2" invisible="not password_block_common">
+                        <field
+                            name="password_blocked_list"
+                            placeholder="One password per line"
+                            class="w-100 o_deltatech_password_blocked_list"
+                        />
+                    </div>
+                </setting>
+                <setting
+                    id="deltatech_password_expiry"
+                    string="Password Expiry and History"
+                    help="0 = no rule."
+                >
+                    <div class="content-group">
+                        <div class="row mt-2">
+                            <label for="password_expire_days" class="col-8 o_light_label" />
+                            <field name="password_expire_days" class="col-4" />
+                        </div>
+                        <div class="row">
+                            <label for="password_history" class="col-8 o_light_label" />
+                            <field name="password_history" class="col-4" />
+                        </div>
+                    </div>
+                </setting>
+                <setting
+                    id="deltatech_password_lockout"
+                    string="Account Lockout"
+                    help="Lock the account after wrong passwords in a row (0 = no lock)."
+                >
+                    <div class="content-group">
+                        <div class="row mt-2">
+                            <label for="password_lock_attempts" class="col-8 o_light_label" />
+                            <field name="password_lock_attempts" class="col-4" />
+                        </div>
+                        <div class="row" invisible="not password_lock_attempts">
+                            <label for="password_lock_minutes" class="col-8 o_light_label" />
+                            <field name="password_lock_minutes" class="col-4" />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -13,7 +13,7 @@
                     name="add_to_batch"
                     type="object"
                     string="Add to batch"
-                    invisible="batch_id!=False and state not in ['done','cancel']"
+                    invisible="batch_id or state in ('done', 'cancel')"
                 />
             </button>
         </field>

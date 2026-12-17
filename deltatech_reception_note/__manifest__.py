@@ -3,10 +3,10 @@
 {
     "name": "Batch Reception Note",
     "summary": "Receive vendor deliveries on reception notes drawn from open purchase quantities",
-    "version": "20.0.0.1.7",
+    "version": "20.0.0.1.9",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
-    "support": "odoo@terrabit.ro",
+    "support": "support@terrabit.ro",
     "category": "Stock",
     "external_dependencies": {"python": []},
     "depends": ["purchase_stock"],
@@ -18,5 +18,6 @@
     "license": "LGPL-3",
     "development_status": "Production/Stable",
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "full",
     "maintainers": ["dhongu"],
 }

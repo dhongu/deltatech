@@ -19,9 +19,9 @@ Business Process Management
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_business_process/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-128%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-135%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_business_process
-    :alt: 128 automated tests · 91% code coverage
+    :alt: 135 automated tests · 92% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -180,6 +180,58 @@ License
 
 Changelog
 =========
+
+20.0.1.9.16 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Business Process Management* (was *Business
+  process*). The technical name ``deltatech_business_process`` does not
+  change.
+
+20.0.1.9.15 (2026-10-16)
+------------------------
+
+- Module icon restored from 18.0 (flat checklist in the Odoo palette,
+  transparent background); Apps Store main image regenerated with it.
+
+20.0.1.9.14 (2026-10-15)
+------------------------
+
+- The **Start Test** smart button on the process form now always creates
+  a new user acceptance test and opens it. Before, it opened the
+  existing acceptance test (or the list of them), creating one only when
+  the process had none.
+
+20.0.1.9.13 (2026-10-15)
+------------------------
+
+- Module icon redrawn in the Terrabit house style (clean vector, 100x100
+  viewBox) and Apps Store main image regenerated with it.
+
+20.0.1.9.12 (2026-10-14)
+------------------------
+
+- Creating several business projects in one call (``create`` with a list
+  of values) created only the last one, because the values of the last
+  iteration were passed to ``super().create`` instead of the whole list.
+  All projects are now created, each with its own sequence code. Port of
+  19.0.1.9.7.
+- In the many2one dropdowns, projects, processes, steps, developments,
+  issues, migrations and transactions now show the code in a second,
+  muted column (a step also shows the code of its process, because step
+  codes repeat between imported processes). The display name elsewhere
+  (``[code] name``) is unchanged. Typing the code in the dropdown now
+  finds projects, steps, developments, issues, migrations and
+  transactions. A process is now found by its name as well as by its
+  code: its own search looked only at the code, so typing the process
+  name in the dropdown found nothing. Port of 19.0.1.9.8; in 20
+  ``_rec_names_search`` is a tuple.
+- JSON export/import: the process *Description* lost its formatting
+  (lists, bold, paragraphs) on import, because the import stripped every
+  HTML tag. The HTML written by the export is now kept (the Html field
+  still sanitizes it), and a plain-text description (e.g. from a
+  hand-written ``process.json``) is converted to HTML so its line breaks
+  are preserved. Port of 19.0.1.9.12.
 
 20.0.1.9.7 (2026-10-10)
 -----------------------

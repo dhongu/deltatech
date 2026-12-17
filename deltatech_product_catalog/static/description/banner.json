@@ -1,0 +1,7 @@
+{
+  "title": "Product Catalog",
+  "summary": "Print ready product catalogs from your data",
+  "icon": "grid",
+  "features": ["Catalog by product or category", "Photos, codes and prices per item", "PDF export ready for print"],
+  "screenshot": {"file": "static/description/en/03_catalog_produse.png", "crop": [0, 0, 600]}
+}

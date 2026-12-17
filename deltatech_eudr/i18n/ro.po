@@ -1,0 +1,1471 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_eudr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 06:17+0000\n"
+"PO-Revision-Date: 2026-12-10 04:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n!=1 && n%100>=1 && "
+"n%100<=19)) ? 1 : 2);\n"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
+msgid ""
+"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != "
+"'missing'\">EUDR data missing</span>\n"
+"                <span class=\"badge text-bg-danger\" "
+"invisible=\"eudr_status != 'problem'\">TRACES problem</span>"
+msgstr ""
+"<span class=\"badge text-bg-danger\" invisible=\"eudr_status != "
+"'missing'\">Lipsesc datele EUDR</span>\n"
+"                <span class=\"badge text-bg-danger\" "
+"invisible=\"eudr_status != 'problem'\">Problemă TRACES</span>"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
+msgid "<span class=\"o_stat_text\">EUDR</span>"
+msgstr "<span class=\"o_stat_text\">EUDR</span>"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "A filed statement needs its reference number."
+msgstr "O declarație depusă trebuie să aibă numărul de referință."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_traces_environment__acceptance
+msgid "Acceptance (test)"
+msgstr "Acceptanță (test)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_needaction
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_needaction
+msgid "Action Needed"
+msgstr "Intervenție necesară"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__active
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__active
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__activity
+msgid "Activity"
+msgstr "Activitate"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_hs_code_view_search
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_search
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__area_ha
+msgid "Area (ha)"
+msgstr "Suprafață (ha)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_attachment_count
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_attachment_count
+msgid "Attachment Count"
+msgstr "Număr atașamente"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_missing_policy__block
+msgid "Block validation"
+msgstr "Blocare validare"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4418
+msgid "Builders' joinery and carpentry of wood"
+msgstr "Lucrări de tâmplărie și dulgherie pentru construcții, din lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_hs_code__code
+msgid "CN/HS heading as listed in Annex I (2 to 10 digits)."
+msgstr "Poziția NC/HS așa cum apare în Anexa I (între 2 și 10 cifre)."
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4416
+msgid ""
+"Casks, barrels, vats, tubs and other coopers' products and parts thereof, of "
+"wood"
+msgstr ""
+"Butoaie, butii, cuve, putini și alte produse de dogărie și părțile lor, din "
+"lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__cattle
+msgid "Cattle"
+msgstr "Bovine"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__verify_date
+msgid "Checked on"
+msgstr "Verificat la"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__cocoa
+msgid "Cocoa"
+msgstr "Cacao"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__code
+msgid "Code"
+msgstr "Cod"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__coffee
+msgid "Coffee"
+msgstr "Cafea"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__commodity
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_hs_code_view_search
+msgid "Commodity"
+msgstr "Produs de bază"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_res_company
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__company_id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__stock_picking__eudr_status__ok
+msgid "Complete"
+msgstr "Complet"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_search
+msgid "Country"
+msgstr "Țară"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__country_id
+msgid "Country of production"
+msgstr "Țara de producție"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__create_uid
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__create_uid
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__picking_id
+msgid "Created from"
+msgstr "Creat din"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__create_date
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__create_date
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__create_date
+msgid "Created on"
+msgstr "Creat în"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_search_eudr_register
+msgid "Date"
+msgstr "Dată"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
+msgid ""
+"Default role of the company and what happens when a receipt has no EUDR data"
+msgstr ""
+"Rolul implicit al companiei și ce se întâmplă când o recepție nu are date "
+"EUDR"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_search_eudr_register
+msgid "Deliveries"
+msgstr "Livrări"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4413
+msgid "Densified wood"
+msgstr "Lemn densificat"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__name
+msgid "Description"
+msgstr "Descriere"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_account_move__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__activity__domestic
+msgid "Domestic"
+msgstr "Intern"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_role__downstream
+msgid "Downstream operator"
+msgstr "Operator din aval"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "Draft statement %s"
+msgstr "Declarație de depus %s"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_account_bank_statement_line__eudr_statement_ids
+#: model:ir.model.fields,help:deltatech_eudr.field_account_move__eudr_statement_ids
+msgid "Due diligence references of the lots delivered for this invoice."
+msgstr ""
+"Referințele declarațiilor de diligență necesară ale loturilor livrate pentru "
+"această factură."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__statement_type__dds
+msgid "Due diligence statement"
+msgstr "Declarație de diligență necesară (DDS)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_eori
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_eori
+msgid "EORI number"
+msgstr "Număr EORI"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
+msgid ""
+"EU information system credentials, used to verify reference and verification "
+"numbers"
+msgstr ""
+"Datele de acces la sistemul de informații al UE, folosite pentru verificarea "
+"numerelor de referință și de verificare"
+
+#. module: deltatech_eudr
+#: model:ir.ui.menu,name:deltatech_eudr.menu_eudr_config
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.product_template_form_view_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_production_lot_form_eudr
+msgid "EUDR"
+msgstr "EUDR"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
+msgid "EUDR (Deforestation Regulation)"
+msgstr "EUDR (Regulamentul privind defrișările)"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_eudr_hs_code
+msgid "EUDR Annex I heading"
+msgstr "Poziție EUDR din Anexa I"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.report_delivery_document_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.report_invoice_document_eudr
+msgid "EUDR DDS:"
+msgstr "EUDR DDS:"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_product__eudr_hs_code_id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__eudr_hs_code_id
+msgid "EUDR HS heading"
+msgstr "Poziție HS EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.actions.act_window,name:deltatech_eudr.eudr_hs_code_action
+msgid "EUDR HS headings"
+msgstr "Poziții HS EUDR"
+
+#. module: deltatech_eudr
+#: model:res.groups,name:deltatech_eudr.group_eudr_manager
+msgid "EUDR Manager"
+msgstr "Responsabil EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_is_sme
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_is_sme
+msgid "EUDR SME"
+msgstr "IMM EUDR"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/stock_picking.py:0
+msgid ""
+"EUDR data is missing on %(picking)s for: %(details)s.\n"
+"Enter the supplier's due diligence reference or the production places on the "
+"EUDR tab."
+msgstr ""
+"Lipsesc datele EUDR pe %(picking)s pentru: %(details)s.\n"
+"Introduceți referința declarației de diligență necesară a furnizorului sau "
+"locurile de producție în fila EUDR."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__stock_picking__eudr_status__missing
+msgid "EUDR data missing"
+msgstr "Lipsesc datele EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_role
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_role
+msgid "EUDR default role"
+msgstr "Rol EUDR implicit"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_eudr_statement
+msgid "EUDR due diligence statement"
+msgstr "Declarație EUDR de diligență necesară"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_eudr_production_place
+msgid "EUDR production place (plot of land)"
+msgstr "Loc de producție EUDR (parcelă de teren)"
+
+#. module: deltatech_eudr
+#: model:ir.actions.act_window,name:deltatech_eudr.eudr_production_place_action
+msgid "EUDR production places"
+msgstr "Locuri de producție EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.actions.act_window,name:deltatech_eudr.eudr_register_action
+#: model:ir.ui.menu,name:deltatech_eudr.menu_eudr_register
+msgid "EUDR register"
+msgstr "Registru EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_product__eudr_relevant
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__eudr_relevant
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__eudr_relevant
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.product_template_search_view_eudr
+msgid "EUDR relevant"
+msgstr "Relevant EUDR"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/stock_picking.py:0
+#: model:ir.actions.act_window,name:deltatech_eudr.eudr_statement_action
+#: model:ir.model.fields,field_description:deltatech_eudr.field_account_bank_statement_line__eudr_statement_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_account_move__eudr_statement_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__eudr_all_statement_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_statement_ids
+msgid "EUDR statements"
+msgstr "Declarații EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__eudr_statement_ids
+msgid "EUDR statements (own)"
+msgstr "Declarații EUDR (proprii)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__eudr_lot_statement_ids
+msgid "EUDR statements of the lots"
+msgstr "Declarațiile EUDR ale loturilor"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__eudr_statement_ids
+msgid "EUDR statements received"
+msgstr "Declarații EUDR primite"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "Enter the reference and verification numbers returned by TRACES first."
+msgstr ""
+"Introduceți mai întâi numerele de referință și de verificare primite din "
+"TRACES."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__eudr_required
+msgid "Eudr Required"
+msgstr "EUDR obligatoriu"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__eudr_status
+msgid "Eudr Status"
+msgstr "Stare EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__exclusion_note
+msgid "Exclusion Note"
+msgstr "Notă de excludere"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__activity__export
+msgid "Export"
+msgstr "Export"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__reference
+msgid ""
+"External reference of the plot, e.g. the SUMAL APV or the forest management "
+"unit."
+msgstr ""
+"Referința externă a parcelei, de exemplu APV-ul din SUMAL sau unitatea de "
+"producție silvică."
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4411
+msgid "Fibreboard of wood or other ligneous materials"
+msgstr "Plăci din fibre de lemn sau din alte materiale lemnoase"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__state__filed
+msgid "Filed"
+msgstr "Depusă"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__source__own
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
+msgid "Filed by us"
+msgstr "Depusă de noi"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_follower_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_follower_ids
+msgid "Followers"
+msgstr "Persoane interesate"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_partner_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Urmăritori (Parteneri)"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4401
+msgid "Fuel wood; wood in chips or particles; sawdust and wood waste and scrap"
+msgstr ""
+"Lemn pentru foc; lemn sub formă de așchii sau particule; rumeguș, deșeuri și "
+"resturi de lemn"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
+msgid "Geolocation"
+msgstr "Geolocalizare"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__geojson
+msgid "Geolocation (GeoJSON)"
+msgstr "Geolocalizare (GeoJSON)"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Goods"
+msgstr "Mărfuri"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_hs_code__exclusion_note
+msgid ""
+"Goods of this heading that are outside the scope of the regulation (used/"
+"second-hand, waste, packaging, samples)."
+msgstr ""
+"Mărfurile din această poziție care nu intră sub incidența regulamentului "
+"(folosite/la mâna a doua, deșeuri, ambalaje, mostre)."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__hs_code_id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_hs_code_id
+msgid "HS heading"
+msgstr "Poziție HS"
+
+#. module: deltatech_eudr
+#: model:ir.ui.menu,name:deltatech_eudr.menu_eudr_hs_code
+msgid "HS headings"
+msgstr "Poziții HS"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__harvest_date_from
+msgid "Harvest from"
+msgstr "Recoltare de la"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__harvest_date_to
+msgid "Harvest to"
+msgstr "Recoltare până la"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__has_message
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__has_message
+msgid "Has Message"
+msgstr "Are mesaj"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4404
+msgid "Hoopwood; split poles; piles, pickets and stakes; wooden sticks"
+msgstr ""
+"Lemn pentru cercuri; prăjini despicate; pari, țăruși și araci; bețe din lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_account_move__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__message_needaction
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_statement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Dacă este bifată, mesajele noi necesită atenția dumneavoastră."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__message_has_error
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__message_has_sms_error
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_statement__message_has_error
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_statement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Dacă este bifată, unele mesaje au o eroare de livrare."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__activity__import
+msgid "Import"
+msgstr "Import"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__internal_reference
+msgid "Internal Reference"
+msgstr "Referință internă"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_is_follower
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_account_move
+msgid "Journal Entry"
+msgstr "Notă contabilă"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_traces_key_expiry
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_traces_key_expiry
+msgid "Key valid until"
+msgstr "Cheie valabilă până la"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__write_uid
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__write_uid
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__write_date
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__write_date
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Serie"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__lot_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__lot_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Lots"
+msgstr "Loturi"
+
+#. module: deltatech_eudr
+#: model:res.groups,comment:deltatech_eudr.group_eudr_manager
+msgid ""
+"Maintains EUDR statements, production places, Annex I headings and the "
+"register."
+msgstr ""
+"Gestionează declarațiile EUDR, locurile de producție, pozițiile din Anexa I "
+"și registrul."
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Mark as filed"
+msgstr "Marcare ca depusă"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_has_error
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_has_error
+msgid "Message Delivery error"
+msgstr "Eroare livrare mesaj"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_missing_policy
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_missing_policy
+msgid "Missing EUDR data on receipt"
+msgstr "Date EUDR lipsă la recepție"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__net_mass_kg
+msgid "Net mass (kg)"
+msgstr "Masă netă (kg)"
+
+#. module: deltatech_eudr
+#: model_terms:ir.actions.act_window,help:deltatech_eudr.eudr_register_action
+msgid "No movement of EUDR relevant products yet"
+msgstr "Nu există încă mișcări de produse relevante EUDR"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__stock_picking__eudr_status__na
+msgid "Not applicable"
+msgstr "Nu se aplică"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__verify_result__non_existent
+msgid "Not found"
+msgstr "Negăsită"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Not found in TRACES"
+msgstr "Negăsită în TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__verify_result__existing_non_usable
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Not usable"
+msgstr "Neutilizabilă"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_needaction_counter
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Număr de acțiuni"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_has_error_counter
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numărul de erori"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__message_needaction_counter
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_statement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Număr de mesaje care necesită acțiune"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__message_has_error_counter
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_statement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numărul de mesaje cu eroare de livrare"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__oil_palm
+msgid "Oil palm"
+msgstr "Palmier de ulei"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_role__operator
+msgid "Operator"
+msgstr "Operator"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4421
+msgid "Other articles of wood"
+msgstr "Alte articole din lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94018000
+msgid "Other seats (of wood)"
+msgstr "Alte scaune (din lemn)"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94016900
+msgid "Other seats with wooden frames"
+msgstr "Alte scaune cu schelet din lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94016100
+msgid "Other seats with wooden frames, upholstered"
+msgstr "Alte scaune cu schelet din lemn, tapițate"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_940360
+msgid "Other wooden furniture"
+msgstr "Alt mobilier din lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_product__eudr_used_exempt
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__eudr_used_exempt
+msgid "Outside EUDR scope"
+msgstr "În afara domeniului EUDR"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4405
+msgid ""
+"Packaging used only to support, protect or carry another product is excluded."
+msgstr ""
+"Sunt excluse ambalajele folosite exclusiv pentru a susține, a proteja sau a "
+"transporta un alt produs."
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4415
+msgid ""
+"Packing cases, boxes, crates, drums and similar packings; cable-drums; "
+"pallets, box pallets and other load boards, of wood"
+msgstr ""
+"Lăzi, cutii, coșuri, tamburi și ambalaje similare; tamburi pentru cabluri; "
+"paleți simpli, paleți-ladă și alte platforme de încărcare, din lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_48
+msgid "Paper and paperboard; articles of paper pulp, of paper or of paperboard"
+msgstr ""
+"Hârtie și carton; articole din pastă de hârtie, din hârtie sau din carton"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4410
+msgid "Particle board, oriented strand board (OSB) and similar board"
+msgstr "Plăci din particule, plăci cu fibre orientate (OSB) și plăci similare"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_partner_street
+msgid "Partner address"
+msgstr "Adresa partenerului"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_partner_email
+msgid "Partner e-mail"
+msgstr "E-mailul partenerului"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_partner_website
+msgid "Partner website"
+msgstr "Site-ul web al partenerului"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_940391
+msgid "Parts of furniture, of wood"
+msgstr "Părți de mobilier, din lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94019190
+msgid "Parts of seats, of wood (other than for seats of 9401 10)"
+msgstr "Părți de scaune, din lemn (altele decât pentru scaunele de la 9401 10)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__nar
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__supplementary_unit__nar
+msgid "Pieces"
+msgstr "Bucăți"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4412
+msgid "Plywood, veneered panels and similar laminated wood"
+msgstr "Placaj, panouri furniruite și lemn stratificat similar"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94061000
+msgid "Prefabricated buildings of wood"
+msgstr "Construcții prefabricate din lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__producer_id
+msgid "Producer"
+msgstr "Producător"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_product_template
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_search_eudr_register
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/product_template.py:0
+msgid "Product %s is EUDR relevant: choose its Annex I heading."
+msgstr "Produsul %s este relevant EUDR: alegeți poziția sa din Anexa I."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/product_template.py:0
+msgid ""
+"Product %s is EUDR relevant: it must be tracked by lots or serial numbers, "
+"so that due diligence references follow the goods."
+msgstr ""
+"Produsul %s este relevant EUDR: trebuie urmărit pe loturi sau numere de "
+"serie, astfel încât referințele declarațiilor de diligență necesară să "
+"însoțească marfa."
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Mișcări de produs (linie mișcare stoc)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_product_product__eudr_relevant
+#: model:ir.model.fields,help:deltatech_eudr.field_product_template__eudr_relevant
+#: model:ir.model.fields,help:deltatech_eudr.field_stock_lot__eudr_relevant
+msgid ""
+"Product listed in Annex I of Regulation (EU) 2023/1115: origin and due "
+"diligence references are tracked by lot."
+msgstr ""
+"Produs inclus în Anexa I a Regulamentului (UE) 2023/1115: originea și "
+"referințele declarațiilor de diligență necesară se urmăresc pe lot."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_traces_environment__production
+msgid "Production"
+msgstr "Producție"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_production_place.py:0
+msgid ""
+"Production place %(name)s: a plot larger than 4 ha must be described by a "
+"polygon, not by a point."
+msgstr ""
+"Locul de producție %(name)s: o parcelă mai mare de 4 ha trebuie descrisă "
+"printr-un poligon, nu printr-un punct."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_production_place.py:0
+msgid ""
+"Production place %(name)s: geometry type %(type)s is not accepted by the EU "
+"information system. Use Point, MultiPoint, Polygon or MultiPolygon."
+msgstr ""
+"Locul de producție %(name)s: tipul de geometrie %(type)s nu este acceptat de "
+"sistemul de informații al UE. Folosiți Point, MultiPoint, Polygon sau "
+"MultiPolygon."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_production_place.py:0
+msgid "Production place %(name)s: polygons with holes are not accepted."
+msgstr "Locul de producție %(name)s: poligoanele cu goluri nu sunt acceptate."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_production_place.py:0
+msgid "Production place %(name)s: the GeoJSON contains no geometry."
+msgstr "Locul de producție %(name)s: GeoJSON-ul nu conține nicio geometrie."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_production_place.py:0
+msgid ""
+"Production place %(name)s: the geolocation is not valid JSON (%(error)s)."
+msgstr ""
+"Locul de producție %(name)s: geolocalizarea nu este un JSON valid (%"
+"(error)s)."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_production_place.py:0
+msgid "Production place %(name)s: the harvest period ends before it starts."
+msgstr ""
+"Locul de producție %(name)s: perioada de recoltare se încheie înainte să "
+"înceapă."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__production_place_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__eudr_all_production_place_ids
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_picking__eudr_production_place_ids
+#: model:ir.ui.menu,name:deltatech_eudr.menu_eudr_production_place
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Production places"
+msgstr "Locuri de producție"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_lot__eudr_production_place_ids
+msgid "Production places (own)"
+msgstr "Locuri de producție (proprii)"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_47
+msgid "Pulp of wood or of other fibrous cellulosic material"
+msgstr "Pastă din lemn sau din alte materiale fibroase celulozice"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__supplementary_qty
+msgid "Quantity in supplementary unit"
+msgstr "Cantitate în unitatea suplimentară"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4406
+msgid "Railway or tramway sleepers of wood"
+msgstr "Traverse din lemn pentru căi ferate sau de tramvai"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_search_eudr_register
+msgid "Receipts"
+msgstr "Recepții"
+
+#. module: deltatech_eudr
+#: model_terms:ir.actions.act_window,help:deltatech_eudr.eudr_register_action
+msgid ""
+"Receipts and deliveries of EUDR relevant products appear here, with partners "
+"and due diligence references, for the 5-year retention period."
+msgstr ""
+"Aici apar recepțiile și livrările de produse relevante EUDR, cu partenerii "
+"și referințele declarațiilor de diligență necesară, pe perioada de păstrare "
+"de 5 ani."
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
+msgid "Received"
+msgstr "Primite"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__source__received
+msgid "Received from supplier"
+msgstr "Primită de la furnizor"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__reference
+msgid "Reference"
+msgstr "Referință"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_stock_picking__eudr_statement_ids
+msgid ""
+"Reference and verification numbers printed by the supplier on its delivery "
+"note. On validation they are attached to the received lots."
+msgstr ""
+"Numerele de referință și de verificare tipărite de furnizor pe avizul său de "
+"însoțire. La validare, acestea se atașează loturilor recepționate."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__reference
+msgid "Reference number"
+msgstr "Număr de referință"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
+msgid "Role and checks"
+msgstr "Rol și verificări"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__rubber
+msgid "Rubber"
+msgstr "Cauciuc"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_production_place__message_has_sms_error
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Eroare livrare SMS"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94014100
+msgid "Seats convertible into beds, of wood"
+msgstr "Scaune transformabile în paturi, din lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4408
+msgid "Sheets for veneering, for plywood or for similar laminated wood"
+msgstr "Foi pentru furnir, pentru placaj sau pentru lemn stratificat similar"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__statement_type__sd
+msgid "Simplified declaration"
+msgstr "Declarație simplificată"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__source
+msgid "Source"
+msgstr "Sursă"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__soya
+msgid "Soya"
+msgstr "Soia"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__species_common
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_product__eudr_species_common
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__eudr_species_common
+msgid "Species (common name)"
+msgstr "Specie (denumire comună)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__species_scientific
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_product__eudr_species_scientific
+#: model:ir.model.fields,field_description:deltatech_eudr.field_product_template__eudr_species_scientific
+msgid "Species (scientific name)"
+msgstr "Specie (denumire științifică)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__state
+msgid "State"
+msgstr "Stare"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Statement"
+msgstr "Declarație"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid ""
+"Statement %s is linked to stock movements and must be kept for 5 years. "
+"Archive it instead."
+msgstr ""
+"Declarația %s este legată de mișcări de stoc și trebuie păstrată 5 ani. "
+"Arhivați-o în loc s-o ștergeți."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "Statement %s needs both the reference and the verification number."
+msgstr ""
+"Declarația %s trebuie să aibă atât numărul de referință, cât și numărul de "
+"verificare."
+
+#. module: deltatech_eudr
+#: model:ir.ui.menu,name:deltatech_eudr.menu_eudr_statement
+msgid "Statements"
+msgstr "Declarații"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
+msgid "Statements of the lots"
+msgstr "Declarațiile loturilor"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_stock_lot__eudr_all_statement_ids
+msgid "Statements of this lot and of the lots consumed to produce it."
+msgstr ""
+"Declarațiile acestui lot și ale loturilor consumate pentru producerea lui."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_hs_code__supplementary_unit
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__supplementary_unit
+msgid "Supplementary Unit"
+msgstr "Unitate suplimentară"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_hs_code__supplementary_unit
+msgid ""
+"Supplementary unit of the Combined Nomenclature for this heading. A due "
+"diligence statement gives the quantity in this unit besides the net mass."
+msgstr ""
+"Unitatea suplimentară din Nomenclatura Combinată pentru această poziție. O "
+"declarație de diligență necesară dă cantitatea în această unitate, pe lângă "
+"masa netă."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__partner_id
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
+msgid "Supplier"
+msgstr "Furnizor"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_list_eudr_register
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_search_eudr_register
+msgid "Supplier / customer"
+msgstr "Furnizor / client"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
+msgid "Supplier is the operator"
+msgstr "Furnizorul este operatorul"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_94013100
+msgid "Swivel seats with variable height adjustment, of wood"
+msgstr "Scaune pivotante, reglabile pe înălțime, din lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_traces_auth_key
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_traces_auth_key
+msgid "TRACES authentication key"
+msgstr "Cheie de autentificare TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__verify_result
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "TRACES check"
+msgstr "Verificare TRACES"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid ""
+"TRACES credentials are missing for %s. Set them in Inventory > Configuration "
+"> Settings > EUDR."
+msgstr ""
+"Lipsesc datele de acces TRACES pentru %s. Configurați-le în Inventar > "
+"Configurare > Setări > EUDR."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_traces_environment
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_traces_environment
+msgid "TRACES environment"
+msgstr "Mediu TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__stock_picking__eudr_status__problem
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
+msgid "TRACES problem"
+msgstr "Problemă TRACES"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "TRACES returned an unexpected result for %(statement)s: %(result)s"
+msgstr "TRACES a întors un rezultat neprevăzut pentru %(statement)s: %(result)s"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__verify_status
+msgid "TRACES status"
+msgstr "Stare TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_traces_username
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_traces_username
+msgid "TRACES username"
+msgstr "Utilizator TRACES"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.res_config_settings_view_form_eudr
+msgid "TRACES web service"
+msgstr "Serviciu web TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_company__eudr_traces_client_id
+#: model:ir.model.fields,field_description:deltatech_eudr.field_res_config_settings__eudr_traces_client_id
+msgid "TRACES web service client ID"
+msgstr "ID client serviciu web TRACES"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "TRACES: %s"
+msgstr "TRACES: %s"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4419
+msgid "Tableware and kitchenware, of wood"
+msgstr "Articole de masă și de bucătărie, din lemn"
+
+#. module: deltatech_eudr
+#: model:ir.model.constraint,message:deltatech_eudr.constraint_eudr_hs_code_code_uniq
+msgid "The heading must be unique."
+msgstr "Poziția trebuie să fie unică."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "The reference number has at most %s characters."
+msgstr "Numărul de referință are cel mult %s caractere."
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/eudr_statement.py:0
+msgid "The verification number has between %(min)s and %(max)s characters."
+msgstr "Numărul de verificare are între %(min)s și %(max)s caractere."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__state__draft
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_search
+msgid "To be filed"
+msgstr "De depus"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4417
+msgid ""
+"Tools, tool bodies, tool handles, broom or brush bodies and handles, of "
+"wood; boot or shoe lasts and trees, of wood"
+msgstr ""
+"Unelte, monturi și mânere de unelte, monturi și mânere de mături sau perii, "
+"din lemn; calapoade și șanuri pentru încălțăminte, din lemn"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_list_eudr_register
+msgid "Total m³"
+msgstr "Total m³"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_role__trader
+msgid "Trader"
+msgstr "Comerciant"
+
+#. module: deltatech_eudr
+#: model:ir.model,name:deltatech_eudr.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__statement_type
+msgid "Type"
+msgstr "Tip"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.stock_move_line_view_list_eudr_register
+msgid "Unit"
+msgstr "Unitate"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__verify_result__existing_usable
+msgid "Usable"
+msgstr "Utilizabilă"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4403
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4404
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4406
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4407
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4409
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4410
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4411
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4412
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4413
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4414
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4417
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4418
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4419
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4420
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4421
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_940330
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_940340
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_940350
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_940360
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_940391
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_94061000
+msgid "Used or second-hand goods are excluded."
+msgstr "Sunt excluse mărfurile folosite sau la mâna a doua."
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4415
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4416
+msgid ""
+"Used or second-hand goods are excluded. Packaging used only to support, "
+"protect or carry another product is excluded."
+msgstr ""
+"Sunt excluse mărfurile folosite sau la mâna a doua. Sunt excluse ambalajele "
+"folosite exclusiv pentru a susține, a proteja sau a transporta un alt produs."
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_47
+msgid ""
+"Used or second-hand goods are excluded. Recovered (waste and scrap) paper or "
+"paperboard and products derived from it are excluded."
+msgstr ""
+"Sunt excluse mărfurile folosite sau la mâna a doua. Sunt excluse hârtia sau "
+"cartonul recuperate (deșeuri și resturi) și produsele derivate din acestea."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_product_product__eudr_used_exempt
+#: model:ir.model.fields,help:deltatech_eudr.field_product_template__eudr_used_exempt
+msgid ""
+"Used/second-hand goods, waste or packaging used only to support another "
+"product: excluded from Annex I, no EUDR checks."
+msgstr ""
+"Mărfuri folosite/la mâna a doua, deșeuri sau ambalaje folosite exclusiv "
+"pentru a susține un alt produs: excluse din Anexa I, fără verificări EUDR."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_eudr_statement__verification
+msgid "Verification number"
+msgstr "Număr de verificare"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_statement_view_form
+msgid "Verify in TRACES"
+msgstr "Verificare în TRACES"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,field_description:deltatech_eudr.field_stock_move_line__eudr_volume_m3
+msgid "Volume (m³)"
+msgstr "Volum (m³)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_eudr_production_place__geojson
+msgid ""
+"WGS84 coordinates, longitude first. Point, MultiPoint, Polygon or "
+"MultiPolygon; a plot larger than 4 ha must be a polygon."
+msgstr ""
+"Coordonate WGS84, întâi longitudinea. Point, MultiPoint, Polygon sau "
+"MultiPolygon; o parcelă mai mare de 4 ha trebuie să fie un poligon."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__res_company__eudr_missing_policy__warn
+msgid "Warn only"
+msgstr "Doar avertisment"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_4401
+msgid ""
+"Waste within the meaning of Art. 3(1) of Directive 2008/98/EC and packaging "
+"used only to support, protect or carry another product are excluded."
+msgstr ""
+"Sunt excluse deșeurile în sensul art. 3 punctul 1 din Directiva 2008/98/CE "
+"și ambalajele folosite exclusiv pentru a susține, a proteja sau a transporta "
+"un alt produs."
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,exclusion_note:deltatech_eudr.hs_48
+msgid ""
+"Waste, used and recovered goods, packaging, and correspondence or marketing "
+"material accompanying another product or given free of charge are excluded."
+msgstr ""
+"Sunt excluse deșeurile, mărfurile folosite și recuperate, ambalajele, precum "
+"și corespondența sau materialele de marketing care însoțesc un alt produs "
+"ori sunt oferite gratuit."
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.view_picking_form_eudr
+msgid "We are the operator (production places)"
+msgstr "Noi suntem operatorul (locuri de producție)"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields,help:deltatech_eudr.field_stock_picking__eudr_production_place_ids
+msgid ""
+"When the company is the operator (import, own harvest): on validation a "
+"draft statement is created with these places."
+msgstr ""
+"Când compania este operatorul (import, recoltare proprie): la validare se "
+"creează o declarație ciornă cu aceste locuri."
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__commodity__wood
+msgid "Wood"
+msgstr "Lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4402
+msgid "Wood charcoal"
+msgstr "Cărbune de lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4409
+msgid "Wood continuously shaped (tongued, grooved, moulded...)"
+msgstr "Lemn profilat de-a lungul (cu lambă, cu uluc, profilat...)"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4403
+msgid "Wood in the rough"
+msgstr "Lemn brut"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4420
+msgid ""
+"Wood marquetry and inlaid wood; caskets and cases; statuettes and other "
+"ornaments, of wood"
+msgstr ""
+"Lemn marchetat și lemn încrustat; casete și cutii; statuete și alte obiecte "
+"de ornament, din lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4407
+msgid ""
+"Wood sawn or chipped lengthwise, sliced or peeled, of a thickness exceeding "
+"6 mm"
+msgstr ""
+"Lemn tăiat sau despicat longitudinal, tranșat sau derulat, cu o grosime mai "
+"mare de 6 mm"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4405
+msgid "Wood wool; wood flour"
+msgstr "Lână de lemn; făină de lemn"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_4414
+msgid "Wooden frames for paintings, photographs, mirrors or similar objects"
+msgstr ""
+"Rame din lemn pentru tablouri, fotografii, oglinzi sau obiecte similare"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_940330
+msgid "Wooden furniture of a kind used in offices"
+msgstr "Mobilier din lemn de tipul celui utilizat în birouri"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_940350
+msgid "Wooden furniture of a kind used in the bedroom"
+msgstr "Mobilier din lemn de tipul celui utilizat în dormitoare"
+
+#. module: deltatech_eudr
+#: model:eudr.hs.code,name:deltatech_eudr.hs_940340
+msgid "Wooden furniture of a kind used in the kitchen"
+msgstr "Mobilier din lemn de tipul celui utilizat în bucătării"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
+msgid "e.g. SUMAL APV no."
+msgstr "ex. nr. APV SUMAL"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
+msgid "e.g. UP III Valea Mare u.a. 45A"
+msgstr "ex. UP III Valea Mare u.a. 45A"
+
+#. module: deltatech_eudr
+#. odoo-python
+#: code:addons/deltatech_eudr/models/stock_picking.py:0
+msgid "id"
+msgstr "id"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__mtk
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__supplementary_unit__mtk
+msgid "m²"
+msgstr "m²"
+
+#. module: deltatech_eudr
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_hs_code__supplementary_unit__mtq
+#: model:ir.model.fields.selection,name:deltatech_eudr.selection__eudr_statement__supplementary_unit__mtq
+msgid "m³"
+msgstr "m³"
+
+#. module: deltatech_eudr
+#: model_terms:ir.ui.view,arch_db:deltatech_eudr.eudr_production_place_view_form
+msgid ""
+"{\"type\": \"Polygon\", \"coordinates\": [[[24.1, 45.6], [24.2, 45.6], "
+"[24.2, 45.7], [24.1, 45.6]]]}"
+msgstr ""
+"{\"type\": \"Polygon\", \"coordinates\": [[[24.1, 45.6], [24.2, 45.6], "
+"[24.2, 45.7], [24.1, 45.6]]]}"

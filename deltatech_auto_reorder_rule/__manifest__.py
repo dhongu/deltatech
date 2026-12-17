@@ -5,10 +5,11 @@
     "name": "Auto Reorder Rules",
     "category": "Stock",
     "summary": "Automatically create reordering rules for new storable products",
-    "version": "20.0.0.1.11",
+    "version": "20.0.0.1.12",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
+    "consultant_sheet": "simple",
     "depends": ["stock", "purchase_stock", "sale_stock"],
     "data": [
         "security/ir.access.csv",

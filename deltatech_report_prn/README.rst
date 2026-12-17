@@ -52,12 +52,13 @@ On uninstall, PRN reports return to the default type.
 Changelog
 =========
 
-20.0.1.1.3 (2026-11-11)
+20.0.1.1.3 (2026-12-17)
 -----------------------
 
 - Apps Store page: a fuller description (what the module does, the
   problem it solves, its main functions, dependencies and limits). No
   change in behavior.
+- Docs: screenshots of the flow in the consultant sheet.
 
 20.0.1.1.2 (2026-10-22)
 -----------------------

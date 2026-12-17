@@ -47,7 +47,7 @@ Roluri recomandate pentru testare:
 
 Modulul **nu generează note contabile** și nu atinge conturi. Date minime pentru demo:
 
-- categoria **Toate / Electrocasnice**, cu 5 produse vandabile (de exemplu „Fierbător electric
+- categoria **Electrocasnice**, cu 5 produse vandabile (de exemplu „Fierbător electric
   1,7 l”, „Prăjitor de pâine”, „Mixer vertical”, „Cafetieră”, „Storcător”) și un produs nevandabil
   („Piesă de schimb mixer”, cu **Vânzări** debifat);
 - lista **Electrocasnice — feed eMAG**, cu filtrul **Vânzări** este setat și **Categorie produs** este „Electrocasnice”,
@@ -67,6 +67,8 @@ Modulul **nu generează note contabile** și nu atinge conturi. Date minime pent
 Deschideți **Vânzări → Produse → Listă produse**. Ecranul arată listele existente, după **Nume**.
 Apăsați **Nou** pentru o listă nouă.
 
+![Lista listelor de produse](../static/description/01_liste_produse.png)
+
 ### Pasul 2 — Crearea unei liste
 
 În formular completați:
@@ -78,7 +80,12 @@ Apăsați **Nou** pentru o listă nouă.
   produse îndeplinesc regula în acel moment;
 - **Limită** — numărul maxim de produse folosite din listă (implicit 80).
 
-Salvați.
+Salvați. La salvare filtrul **Produse** este validat: un filtru care nu poate fi citit (de exemplu
+scris cu `true` în loc de `True`, cum se întâmplă la import sau prin API) sau care nu este o listă este
+refuzat cu un mesaj de eroare, iar lista nu se salvează. Filtrele create din fereastra de filtre a Odoo
+sunt valide.
+
+![Formularul listei, cu filtrul și limita](../static/description/02_lista_formular_filtru.png)
 
 **Verificați:** numărul de înregistrări afișat sub filtru este 5 (cele cinci produse vandabile din
 categorie); piesa de schimb, care nu se vinde, nu este numărată. Filtrul se aplică pe **variantele**
@@ -93,6 +100,8 @@ peste numărul de produse din nomenclator.
 O listă care nu mai e folosită se arhivează din rotița ⚙ → **Arhivează**; formularul ei primește
 banda roșie **Arhivat** și nu mai apare în **Listă produse**. Înainte de arhivare, verificați că
 lista nu mai este folosită de un feed sau de o integrare.
+
+![Listă arhivată, cu banda Arhivat](../static/description/03_lista_arhivata.png)
 
 ### Note de monografie și raportare
 
@@ -120,6 +129,7 @@ Ce rămâne manual: definirea filtrului și a limitei, arhivarea listelor nefolo
 - [ ] Filtrul **Vânzări** + categoria „Electrocasnice” numără 5 înregistrări în demo.
 - [ ] Un produs nou, vandabil, din categoria „Electrocasnice” crește numărul la 6 fără nicio
       modificare a listei.
+- [ ] Un filtru invalid (de exemplu `[["sale_ok", "=", true]]`, cu `true` în loc de `True`) este refuzat la salvare.
 - [ ] O listă arhivată are banda **Arhivat** și dispare din lista implicită.
 - [ ] Un utilizator dintr-o altă companie nu vede lista creată pe compania demo.
 
@@ -129,21 +139,23 @@ Ce rămâne manual: definirea filtrului și a limitei, arhivarea listelor nefolo
 |---|---|---|
 | Meniul **Listă produse** lipsește | Utilizatorul nu are niciun drept în **Vânzări** | Acordați cel puțin **Vânzări: Utilizator: Numai documente proprii** |
 | Lista nu se poate salva sau modifica (eroare de acces) | Utilizatorul vede listele, dar nu are drepturi de vânzări | Acordați cel puțin **Vânzări: Utilizator: Numai documente proprii** sau lăsați modificarea unui agent de vânzări |
+| „The product domain is not valid (...)” la salvarea listei | Filtrul **Produse** nu poate fi citit (de exemplu JSON `true` în loc de `True`, sintaxă greșită) | Refaceți filtrul din fereastra de filtre a Odoo sau corectați textul |
+| „The product domain must be a list.” la salvarea listei | Filtrul **Produse** este o valoare care nu e listă de condiții | Folosiți o listă de condiții, de exemplu `[("sale_ok", "=", True)]` |
 | Feed-ul are mai puține produse decât arată filtrul | **Limită** este mai mică decât numărul de produse găsite | Măriți **Limită** |
 | Un produs apare de mai multe ori în feed | Produsul are variante, iar lista lucrează pe variante | Comportament normal; restrângeți filtrul la variantele dorite, dacă e nevoie |
 
 ## 10. Capturi de ecran
 
-Fișa este, deocamdată, **doar text**: nu are capturi de ecran. Capturile planificate, în ordinea
-pașilor din secțiunea 6:
+Capturile sunt în `static/description/`, în limba română, pe „RO Company” în RON, și sunt legate
+în pașii din secțiunea 6:
 
-1. `01_liste_produse.png` — lista „Listă produse” din meniul Vânzări.
-2. `02_lista_formular_filtru.png` — formularul listei „Electrocasnice — feed eMAG”, cu filtrul și limita.
-3. `03_lista_arhivata.png` — o listă arhivată, cu banda „Arhivat”.
+1. `01_liste_produse.png` — lista „Listă produse” din meniul Vânzări (pasul 1).
+2. `02_lista_formular_filtru.png` — formularul listei „Electrocasnice — feed eMAG”, cu numele,
+   filtrul (numărul de produse găsite) și limita (pasul 2).
+3. `03_lista_arhivata.png` — o listă arhivată, cu banda „Arhivat” (pasul 3).
 
-Ele se pot genera ulterior cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
-`ScreenshotCase` din `l10n_ro_doc_screenshots`), în limba română, după care se leagă în pașii din
-secțiunea 6.
+Se regenerează cu testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`), prin tag-ul `fise_screenshots`.
 
 ## 11. Observații pentru manual
 

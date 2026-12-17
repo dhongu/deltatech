@@ -1744,8 +1744,8 @@ unece_x1w,X1W,"Drum, wooden",rec21,"Tambur, lemn"
 unece_x2c,X2C,"Barrel, wooden",rec21,"Butoi, lemn"
 unece_x3a,X3A,"Jerrican, steel",rec21,"Jerican, oțel"
 unece_x3h,X3H,"Jerrican, plastic",rec21,"Jerrican, plastic"
-unece_x43,X43,"Bag, super bulk",rec21,"Cutie, super vrac"
-unece_x44,X44,"Bag, polybag",rec21,"Cutie, pungă de polietilenă"
+unece_x43,X43,"Bag, super bulk",rec21,"Sac, super vrac"
+unece_x44,X44,"Bag, polybag",rec21,"Sac, pungă de polietilenă"
 unece_x4a,X4A,"Box, steel",rec21,"Cutie, oțel"
 unece_x4b,X4B,"Box, aluminium",rec21,"Cutie, aluminiu"
 unece_x4c,X4C,"Box, natural wood",rec21,"Cutie, lemn natural"
@@ -1753,9 +1753,9 @@ unece_x4d,X4D,"Box, plywood",rec21,"Cutie, placaj"
 unece_x4f,X4F,"Box, reconstituted wood",rec21,"Cutie, lemn reconstituit"
 unece_x4g,X4G,"Box, fibreboard",rec21,"Cutie, placă de fibre"
 unece_x4h,X4H,"Box, plastic",rec21,"Cutie, plastic"
-unece_x5h,X5H,"Bag, woven plastic",rec21,"Geantă, plastic țesut"
-unece_x5l,X5L,"Bag, textile",rec21,"Cutie, textil"
-unece_x5m,X5M,"Bag, paper",rec21,"Cutie, hârtie"
+unece_x5h,X5H,"Bag, woven plastic",rec21,"Sac, plastic țesut"
+unece_x5l,X5L,"Bag, textile",rec21,"Sac, textil"
+unece_x5m,X5M,"Bag, paper",rec21,"Sac, hârtie"
 unece_x6h,X6H,"Composite packaging, plastic receptacle",rec21,"Ambalaj compozit, recipient din plastic"
 unece_x6p,X6P,"Composite packaging, glass receptacle",rec21,"Ambalaj compozit, recipient din sticlă"
 unece_x7a,X7A,"Case, car",rec21,"Carcasă, mașină"
@@ -1785,7 +1785,7 @@ unece_xbc,XBC,Bottlecrate / bottlerack,rec21,Ladă pentru sticle / suport pentru
 unece_xbd,XBD,Board,rec21,Bord
 unece_xbe,XBE,Bundle,rec21,Pachet
 unece_xbf,XBF,"Balloon, non-protected",rec21,"Balon, neprotejat"
-unece_xbg,XBG,Bag,rec21,Geanta
+unece_xbg,XBG,Bag,rec21,Sac
 unece_xbh,XBH,Bunch,rec21,Buchet
 unece_xbi,XBI,Bin,rec21,Coș
 unece_xbj,XBJ,Bucket,rec21,Găleată
@@ -1851,7 +1851,7 @@ unece_xdv,XDV,"Tray, one layer no cover, cardboard",rec21,"Tavă, un strat făr�
 unece_xdw,XDW,"Tray, two layers no cover, plastic tray",rec21,"Tavă, două straturi fără capac, tavă din plastic"
 unece_xdx,XDX,"Tray, two layers no cover, wooden",rec21,"Tavă, două straturi fără capac, din lemn"
 unece_xdy,XDY,"Tray, two layers no cover, cardboard",rec21,"Tavă, două straturi fără capac, carton"
-unece_xec,XEC,"Bag, plastic",rec21,"Geantă, plastic"
+unece_xec,XEC,"Bag, plastic",rec21,"Sac, plastic"
 unece_xed,XED,"Case, with pallet base",rec21,"Carcasă, cu bază de paleți"
 unece_xee,XEE,"Case, with pallet base, wooden",rec21,"Carcasa, cu bază de palet, din lemn"
 unece_xef,XEF,"Case, with pallet base, cardboard",rec21,"Carcasă, cu baza de palet, carton"
@@ -1870,13 +1870,13 @@ unece_xfp,XFP,Filmpack,rec21,Filmpack
 unece_xfr,XFR,Frame,rec21,Cadru
 unece_xft,XFT,Foodtainer,rec21,Foodtainer
 unece_xfw,XFW,"Cart, flatbed",rec21,"Cărucior, plat"
-unece_xfx,XFX,"Bag, flexible container",rec21,"Geantă, recipient flexibil"
+unece_xfx,XFX,"Bag, flexible container",rec21,"Sac, recipient flexibil"
 unece_xgb,XGB,"Bottle, gas",rec21,"Sticlă, gaz"
 unece_xgi,XGI,Girder,rec21,Grindă
 unece_xgl,XGL,"Container, gallon",rec21,"Recipient, galon"
 unece_xgr,XGR,"Receptacle, glass",rec21,"Recipient, sticlă"
 unece_xgu,XGU,"Tray, containing horizontally stacked flat items",rec21,"Tavă, care conține articole plate stivuite orizontal"
-unece_xgy,XGY,"Bag, gunny",rec21,"Geantă, gunny"
+unece_xgy,XGY,"Bag, gunny",rec21,"Sac, iută"
 unece_xgz,XGZ,"Girders, in bundle/bunch/truss",rec21,"Grinzi, în mănunchi/legătură/îngrijit"
 unece_xha,XHA,"Basket, with handle, plastic",rec21,"Coș, cu mâner, plastic"
 unece_xhb,XHB,"Basket, with handle, wooden",rec21,"Coș, cu mâner, din lemn"
@@ -1896,7 +1896,7 @@ unece_xik,XIK,"Package, cardboard, with bottle grip-holes",rec21,"Pachet, carton
 unece_xil,XIL,"Tray, rigid, lidded stackable (CEN TS 14482:2002)",rec21,"Tavă, rigidă, stivuită cu capac (CEN TS 14482:2002)"
 unece_xin,XIN,Ingot,rec21,Lingou
 unece_xiz,XIZ,"Ingots, in bundle/bunch/truss",rec21,"Lingouri, în legătură/mănunchi/îngrijit"
-unece_xjb,XJB,"Bag, jumbo",rec21,"Geantă, jumbo"
+unece_xjb,XJB,"Bag, jumbo",rec21,"Sac, jumbo"
 unece_xjc,XJC,"Jerrican, rectangular",rec21,"Jerican, dreptunghiular"
 unece_xjg,XJG,Jug,rec21,Ulcior
 unece_xjr,XJR,Jar,rec21,Borcan
@@ -1911,7 +1911,7 @@ unece_xlu,XLU,Lug,rec21,Lug
 unece_xlv,XLV,Liftvan,rec21,Liftvan
 unece_xlz,XLZ,"Logs, in bundle/bunch/truss",rec21,"Bușteni, în legături/mănunchi/îngrijit"
 unece_xma,XMA,"Crate, metal",rec21,"Ladă, metal"
-unece_xmb,XMB,"Bag, multiply",rec21,"Pungă, multiplicare"
+unece_xmb,XMB,"Bag, multiply",rec21,"Sac, multistrat"
 unece_xmc,XMC,"Crate, milk",rec21,"Ladă, lapte"
 unece_xme,XME,"Container, metal",rec21,"Container, metal"
 unece_xmr,XMR,"Receptacle, metal",rec21,"Recipient, metalic"
@@ -2015,7 +2015,7 @@ unece_xtn,XTN,Tin,rec21,Bidon
 unece_xto,XTO,Tun,rec21,Butoi mare
 unece_xtr,XTR,Trunk,rec21,Cufăr
 unece_xts,XTS,Truss,rec21,Legătură
-unece_xtt,XTT,"Bag, tote",rec21,"Cutie, geantă"
+unece_xtt,XTT,"Bag, tote",rec21,"Sac, tip tote"
 unece_xtu,XTU,Tube,rec21,Tub
 unece_xtv,XTV,"Tube, with nozzle",rec21,"Tub, cu duza"
 unece_xtw,XTW,"Pallet, triwall",rec21,"Palet, triwall"
@@ -2058,15 +2058,15 @@ unece_xww,XWW,"Intermediate bulk container, textile, with liner",rec21,"Containe
 unece_xwx,XWX,"Intermediate bulk container, textile, coated and liner",rec21,"Container intermediar pentru vrac, textil, acoperit și căptușeală"
 unece_xwy,XWY,"Intermediate bulk container, plywood, with inner liner",rec21,"Container intermediar pentru vrac, placaj, cu căptușeală interioară"
 unece_xwz,XWZ,"Intermediate bulk container, reconstituted wood, with inner liner",rec21,"Container intermediar pentru vrac, lemn reconstituit, cu căptușeală interioară"
-unece_xxa,XXA,"Bag, woven plastic, without inner coat/liner",rec21,"Geantă, plastic țesut, fără strat/ căptușeală interioară"
-unece_xxb,XXB,"Bag, woven plastic, sift proof",rec21,"Geantă, plastic țesut, rezistentă la cernere"
-unece_xxc,XXC,"Bag, woven plastic, water resistant",rec21,"Geanta, țesut din plastic, rezistentă la apă"
-unece_xxd,XXD,"Bag, plastics film",rec21,"Geanta, folie de plastic"
-unece_xxf,XXF,"Bag, textile, without inner coat/liner",rec21,"Geantă, textil, fără strat/ căptușeală interioară"
-unece_xxg,XXG,"Bag, textile, sift proof",rec21,"Geanta, material textil, rezistent la cernere"
-unece_xxh,XXH,"Bag, textile, water resistant",rec21,"Geanta, textil, rezistenta la apa"
-unece_xxj,XXJ,"Bag, paper, multi-wall",rec21,"Geantă, hârtie, multi-pereți"
-unece_xxk,XXK,"Bag, paper, multi-wall, water resistant",rec21,"Geanta, hartie, multi-perete, rezistenta la apa"
+unece_xxa,XXA,"Bag, woven plastic, without inner coat/liner",rec21,"Sac, plastic țesut, fără strat/căptușeală interioară"
+unece_xxb,XXB,"Bag, woven plastic, sift proof",rec21,"Sac, plastic țesut, rezistent la cernere"
+unece_xxc,XXC,"Bag, woven plastic, water resistant",rec21,"Sac, plastic țesut, rezistent la apă"
+unece_xxd,XXD,"Bag, plastics film",rec21,"Sac, folie de plastic"
+unece_xxf,XXF,"Bag, textile, without inner coat/liner",rec21,"Sac, textil, fără strat/căptușeală interioară"
+unece_xxg,XXG,"Bag, textile, sift proof",rec21,"Sac, textil, rezistent la cernere"
+unece_xxh,XXH,"Bag, textile, water resistant",rec21,"Sac, textil, rezistent la apă"
+unece_xxj,XXJ,"Bag, paper, multi-wall",rec21,"Sac, hârtie, multi-pereți"
+unece_xxk,XXK,"Bag, paper, multi-wall, water resistant",rec21,"Sac, hârtie, multi-pereți, rezistent la apă"
 unece_xya,XYA,"Composite packaging, plastic receptacle in steel drum",rec21,"Ambalaj compozit, recipient din plastic în tambur de oțel"
 unece_xyb,XYB,"Composite packaging, plastic receptacle in steel crate box",rec21,"Ambalaj compozit, recipient din plastic în cutie de oțel"
 unece_xyc,XYC,"Composite packaging, plastic receptacle in aluminium drum",rec21,"Ambalaj compozit, recipient din plastic în tambur de aluminiu"
@@ -2090,7 +2090,7 @@ unece_xyx,XYX,"Composite packaging, glass receptacle in fibreboard box",rec21,"A
 unece_xyy,XYY,"Composite packaging, glass receptacle in expandable plastic pack",rec21,"Ambalaj compozit, recipient din sticlă în ambalaj din plastic extensibil"
 unece_xyz,XYZ,"Composite packaging, glass receptacle in solid plastic pack",rec21,"Ambalaj compozit, recipient din sticlă în ambalaj solid din plastic"
 unece_xza,XZA,"Intermediate bulk container, paper, multi-wall",rec21,"Container intermediar pentru vrac, hârtie, multi-pereți"
-unece_xzb,XZB,"Bag, large",rec21,"Geanta, mare"
+unece_xzb,XZB,"Bag, large",rec21,"Sac, mare"
 unece_xzc,XZC,"Intermediate bulk container, paper, multi-wall, water resistant",rec21,"Container intermediar pentru vrac, hârtie, multi-pereți, rezistent la apă"
 unece_xzd,XZD,"Intermediate bulk container, rigid plastic, with structural equipment, solids",rec21,"Container intermediar pentru vrac, plastic rigid, cu echipament structural, solide"
 unece_xzf,XZF,"Intermediate bulk container, rigid plastic, freestanding, solids",rec21,"Container intermediar pentru vrac, plastic rigid, autoportant, solide"
@@ -2154,7 +2154,7 @@ unece_xoq,XOQ,Pallet 80 X 100 cm,other,Palet 80 X 100 cm
 unece_xor,XOR,Pallet 60 X 100 cm,other,Palet 60 X 100 cm
 unece_xos,XOS,Oneway pallet,other,Palet unic
 unece_xov,XOV,Returnable pallet,other,Palet returnabil
-unece_xow,XOW,"Large bag, pallet sized",other,"Geanta mare, dimensiunea paletului"
+unece_xow,XOW,"Large bag, pallet sized",other,"Sac mare, de dimensiunea paletului"
 unece_xox,XOX,A wheeled pallet with raised rim (81 x 67 x 135),other,Un palet pe roți cu margine ridicată (81 x 67 x 135)
 unece_xoy,XOY,A Wheeled pallet with raised rim (81 x 72 x 135),other,Palet pe roți cu margine ridicată (81 x 72 x 135)
 unece_xoz,XOZ,Wheeled pallet with raised rim ( 81 x 60 x 16),other,Palet cu roți cu jantă ridicată ( 81 x 60 x 16)

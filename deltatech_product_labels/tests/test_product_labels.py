@@ -2,6 +2,7 @@
 # See README.rst file on addons root folder for license details
 
 import base64
+import re
 from unittest.mock import patch
 
 import requests
@@ -233,6 +234,40 @@ class TestProductLabels(TransactionCase):
         # quantity is forced to 1 for product context according to implementation
         self.assertTrue(all(l.quantity == 1 for l in wiz_p.label_lines))
 
+    def test_lots_only_selected_warehouse_with_stock(self):
+        """Only the lots with positive stock in the selected warehouse are proposed (#4113)"""
+        Quant = self.env["stock.quant"]
+        wh_a = self.env["stock.warehouse"].create({"name": "WH Labels A", "code": "WLA"})
+        wh_b = self.env["stock.warehouse"].create({"name": "WH Labels B", "code": "WLB"})
+        lot_local, lot_other, lot_depleted = (
+            self.env["stock.lot"].create({"name": name, "product_id": self.stock_product.id})
+            for name in ("LBL-LOCAL", "LBL-OTHER", "LBL-DEPLETED")
+        )
+        # the same lot in two locations of warehouse A gives a single lot, with the total quantity
+        shelf_a = self.env["stock.location"].create({"name": "Shelf", "location_id": wh_a.lot_stock_id.id})
+        Quant._update_available_quantity(self.stock_product, wh_a.lot_stock_id, 2.0, lot_id=lot_local)
+        Quant._update_available_quantity(self.stock_product, shelf_a, 1.0, lot_id=lot_local)
+        Quant._update_available_quantity(self.stock_product, wh_b.lot_stock_id, 3.0, lot_id=lot_other)
+        # received and taken out: the zero quant stays until the quant cleanup
+        Quant._update_available_quantity(self.stock_product, wh_a.lot_stock_id, 1.0, lot_id=lot_depleted)
+        Quant._update_available_quantity(self.stock_product, wh_a.lot_stock_id, -1.0, lot_id=lot_depleted)
+        self.assertTrue(Quant.search([("lot_id", "=", lot_depleted.id), ("quantity", "=", 0)]))
+
+        layout = self.env.ref("deltatech_product_labels.report_product_product_label")
+        for model, record in (("product.product", self.stock_product), ("product.template", self.stock_tmpl)):
+            wiz = (
+                self.env["product.product.label"]
+                .with_context(active_model=model, active_ids=record.ids, warehouse=wh_a.id)
+                .create({"layout_id": layout.id})
+            )
+            self.assertEqual(wiz.warehouse_id, wh_a)
+            wiz.print_only_lots = True
+            wiz.onchange_lots_option()
+            self.assertEqual(wiz.label_lines.mapped("lot"), ["LBL-LOCAL"], model)
+            expected_qty = 1 if model == "product.product" else 3
+            self.assertEqual(wiz.label_lines.quantity, expected_qty, model)
+            self.assertEqual(len(wiz._get_print_lines()), expected_qty, model)
+
     def test_label_line_helpers(self):
         # Create wizard and a line
         wiz = (
@@ -294,6 +329,21 @@ class TestProductLabels(TransactionCase):
         wiz, html = self._render_labels(product, "deltatech_product_labels.report_product_product_label")
         self.assertFalse(wiz.label_lines[0].barcode_image)
         self.assertIn("No Code Product", html)
+
+    def test_barcode_image_keeps_non_ean13_code(self):
+        # LABEL-003: EAN-13 recomputes the check digit, so only a valid EAN-13 is drawn as EAN-13;
+        # any other barcode must come out unchanged, in Code128, without an error
+        def printed_text(barcode):
+            product = self.env["product.product"].create({"name": f"Product {barcode}", "barcode": barcode})
+            wiz, _html = self._render_labels(product, "deltatech_product_labels.report_product_product_label")
+            svg = base64.b64decode(wiz.label_lines[0].barcode_image.split(",", 1)[1]).decode()
+            return re.findall(r">([^<>]+)</text>", svg)
+
+        # wrong check digit (the valid EAN-13 is 5555500000371), another length, letters
+        for barcode in ("5555500000372", "1234567", "ABC-123/X"):
+            self.assertEqual(printed_text(barcode), [barcode])
+        # a valid EAN-13 keeps the EAN-13 symbology, which prints the digits in groups
+        self.assertEqual(printed_text("5901234123457"), ["5", "901234", "123457"])
 
     def test_generate_lots_label_lines_use_lot_name(self):
         # LABEL-002: generated lot names (no lot_id yet) must reach the label lines

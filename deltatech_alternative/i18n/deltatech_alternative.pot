@@ -36,6 +36,11 @@ msgid "Alternative Code:"
 msgstr ""
 
 #. module: deltatech_alternative
+#: model:ir.actions.server,name:deltatech_alternative.ir_cron_split_alternative_codes_ir_actions_server
+msgid "Alternative: Split multi-code records"
+msgstr ""
+
+#. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_limit
 msgid "Alternative Limit"
 msgstr ""
@@ -118,7 +123,7 @@ msgstr ""
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_length_min
-msgid "Mimim Length"
+msgid "Minimum Length"
 msgstr ""
 
 #. module: deltatech_alternative

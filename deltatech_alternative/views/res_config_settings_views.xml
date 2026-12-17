@@ -7,15 +7,23 @@
         <field name="arch" type="xml">
 
 
-            <xpath expr="//setting[@id='sell_purchase_uom']" position="after">
+            <xpath expr="//app[@name='stock']//setting[@id='sell_purchase_uom']" position="after">
                 <setting
                     id="alternative_search"
                     name="alternative_search"
                     help="Enable searching for alternative products by searching in product name."
                 >
                     <field name="alternative_search" />
-                    <field name="alternative_limit" placeholder="Search limit" />
-                    <field name="alternative_length_min" placeholder="Search minim length code" />
+                    <div class="content-group" invisible="not alternative_search">
+                        <div class="row mt8">
+                            <label for="alternative_limit" class="col-lg-5 o_light_label" />
+                            <field name="alternative_limit" />
+                        </div>
+                        <div class="row">
+                            <label for="alternative_length_min" class="col-lg-5 o_light_label" />
+                            <field name="alternative_length_min" />
+                        </div>
+                    </div>
                 </setting>
                 <setting
                     id="alternative_dropdown_code_first"

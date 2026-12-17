@@ -19,9 +19,9 @@ Refund Purchase
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_purchase_refund
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_purchase_refund
-    :alt: 2 automated tests · 72% code coverage
+    :alt: 3 automated tests · 85% code coverage
 
 |badge1| |badge2| |badge3| |badge_tests|
 
@@ -41,6 +41,14 @@ Refund Purchase
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-10-15)
+-----------------------
+
+- Opening the vendor bills from a purchase order with negative
+  quantities to invoice now proposes a vendor credit note again: the
+  context key is ``default_move_type`` (``default_type`` was ignored
+  since the field rename). Port of 19.0.1.0.3.
 
 19.0.1.0.2 (2026-09-29)
 -----------------------

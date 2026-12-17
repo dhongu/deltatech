@@ -6,5 +6,6 @@
     "Manual rate on Customer Invoices & Bills",
     "Auto-recalculate amounts in company currency",
     "Full multi-currency environment support"
-  ]
+  ],
+  "screenshot": "abstract"
 }

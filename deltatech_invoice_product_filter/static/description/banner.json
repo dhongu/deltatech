@@ -1,5 +1,6 @@
 {
   "title": "Invoice Product Filter",
+  "online": true,
   "summary": "Find invoices by product, also on Odoo Online",
   "icon": "file",
   "features": [
@@ -7,5 +8,6 @@
     "Search invoices by product vendor",
     "No Python: importable on Odoo Online"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/01_cautare_dupa_produs.png", "crop": [0, 0, 792]}
 }

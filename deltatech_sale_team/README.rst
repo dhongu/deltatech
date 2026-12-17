@@ -19,15 +19,39 @@ Sale Team Access Control
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_team/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_team
-    :alt: 9 automated tests · 100% code coverage
+    :alt: 10 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
-- Features:
+Companies organized in shops, branches or channels often want each sales
+team to work on its own documents and to ship from its own warehouse.
+This module adds a *Team Manager* access level and a default warehouse
+for every sales team.
 
-  - Restricting access to sales team
+- **Team Manager group**: The new *Team Manager* group includes the
+  salesperson group (``sales_team.group_sale_salesman``) and is included
+  in ``sales_team.group_sale_salesman_all_leads``. Its members also see
+  the quotations, orders, order lines, sales analysis and invoices of
+  their own sales team, and those with no team. The rule on invoices is
+  read-only.
+- **Own team only**: Members of *Team Manager* who do not have
+  ``sales_team.group_sale_salesman_all_leads`` see only their own team
+  in the list of sales teams.
+- **Personal invoices and contacts**: Users of the salesperson group are
+  limited to invoices where they are the salesperson or none is set, and
+  the users of ``sales_team.group_sale_salesman_all_leads`` see all
+  invoices. Salespeople outside ``sales_team.group_sale_manager`` also
+  see only contacts assigned to them, unassigned, or their own.
+- **Default warehouse**: The sales team form has a *Default Warehouse*
+  field. When a team is chosen on a quotation in the form, the order
+  takes the team's warehouse if there is one.
+
+The module depends on ``sales_team``, Invoicing, Inventory and
+``sale_stock``. The team warehouse is not applied to orders created by
+import or API. Group rules combine, so a wider rule of another group of
+the same user still applies.
 
 **Table of contents**
 
@@ -36,6 +60,19 @@ Sale Team Access Control
 
 Changelog
 =========
+
+20.0.1.0.5 (2026-11-11)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
+
+20.0.1.0.4 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Sale Team Access Control* (was *Sale Team
+  Access*). The technical name ``deltatech_sale_team`` does not change.
 
 20.0.1.0.3 (2026-10-02)
 -----------------------

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_widget_wizard.StepWizardButtons">
+        <t t-set="nb" t-value="this.notebook" />
+        <t t-if="nb">
+            <button
+                t-if="!nb.isFirstStep"
+                type="button"
+                class="btn btn-secondary o_step_wizard_back"
+                t-att-disabled="this.wizard.state.busy"
+                t-on-click="() => this.onBack()"
+            >
+                <i class="oi me-1" data-icon="chevron_left" />Back
+            </button>
+            <button
+                t-if="!nb.isLastStep"
+                type="button"
+                class="btn btn-primary o_step_wizard_next"
+                t-att-disabled="this.wizard.state.busy"
+                t-on-click="() => this.onNext()"
+            >
+                Next<i class="oi ms-1" data-icon="chevron_right" />
+            </button>
+        </t>
+    </t>
+
+    <t t-name="deltatech_widget_wizard.StepWizardNotebook">
+        <div
+            t-if="this.state.currentPage"
+            t-attf-class="o_notebook o_step_wizard d-flex flex-column w-100 {{ this.props.className }}"
+        >
+            <t t-set="steps" t-value="this.steps" />
+            <t t-set="current" t-value="this.currentIndex" />
+            <ol t-if="!this.ui.isSmall" class="o_step_wizard_progress d-flex list-unstyled mb-4">
+                <li
+                    t-foreach="steps"
+                    t-as="step"
+                    t-key="step.id"
+                    class="o_step_wizard_step"
+                    t-att-class="this.stepClass(step_index)"
+                    t-att-data-step-name="step.id"
+                >
+                    <button
+                        type="button"
+                        class="o_step_wizard_marker"
+                        t-att-disabled="step_index === current or !this.isReachable(step_index)"
+                        t-att-aria-current="step_index === current ? 'step' : undefined"
+                        t-att-title="step.title"
+                        t-on-click="() => this.goToStep(step_index)"
+                    >
+                        <i t-if="step_index &lt; current" class="oi o_step_wizard_check" data-icon="check" />
+                        <t t-else="" t-out="step_index + 1" />
+                    </button>
+                    <span class="o_step_wizard_title" t-out="step.title" />
+                </li>
+            </ol>
+            <div t-else="" class="o_step_wizard_progress_small mb-3">
+                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                    <span class="o_step_wizard_small_title fw-bold" t-out="steps[current].title" />
+                    <span class="o_step_wizard_counter text-muted small text-nowrap" t-out="this.stepCounter" />
+                </div>
+                <div class="progress mt-1" role="progressbar" t-att-aria-valuenow="this.percent" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" t-att-style="'width: ' + this.percent + '%'" />
+                </div>
+            </div>
+            <div class="o_step_wizard_content" t-ref="this.activePane">
+                <div t-if="this.isSummary" class="o_step_wizard_summary">
+                    <t t-foreach="this.summarySections" t-as="section" t-key="section.id">
+                        <h5 class="o_step_wizard_summary_title mt-2" t-out="section.title" />
+                        <dl class="row mb-2">
+                            <t t-foreach="section.items" t-as="item" t-key="item.id">
+                                <dt class="col-sm-4 text-muted fw-normal" t-att-data-field="item.name" t-out="item.label" />
+                                <dd class="col-sm-8 o_step_wizard_summary_value" t-att-data-field="item.name">
+                                    <t t-if="item.value" t-out="item.value" />
+                                    <t t-else="">—</t>
+                                </dd>
+                            </t>
+                        </dl>
+                    </t>
+                </div>
+                <t
+                    t-elif="this.page"
+                    t-component="this.page.Component"
+                    t-key="this.state.currentPage"
+                    t-props="this.page.props"
+                />
+                <t t-else="" t-call-slot="{{ this.state.currentPage }}" />
+            </div>
+            <div t-if="!this.env.inDialog" class="o_step_wizard_inline_buttons d-flex gap-1 mt-3">
+                <StepWizardButtons />
+            </div>
+        </div>
+    </t>
+
+</templates>

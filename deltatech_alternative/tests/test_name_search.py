@@ -54,6 +54,26 @@ class TestAlternativeNameSearch(TransactionCase):
         res = self.env["product.template"].name_search("OEMALT-777", limit=None)
         self.assertEqual(self._ids(res), {self.tmpl_sale.id, self.tmpl_nosale.id})
 
+    def test_minimum_length(self):
+        Template = self.env["product.template"]
+        set_int = self.env["ir.config_parameter"].sudo().set_int
+        set_int("alternative.length_min", 12)
+        self.assertFalse(Template.name_search("OEMALT-777"))
+        set_int("alternative.length_min", 10)
+        self.assertEqual(self._ids(Template.name_search("OEMALT-777")), {self.tmpl_sale.id, self.tmpl_nosale.id})
+        self.env["ir.config_parameter"].sudo().search([("key", "=", "alternative.length_min")]).unlink()
+        self.assertFalse(Template.name_search("OE"))
+        self.assertTrue(Template.name_search("OEMALT"))
+
+    def test_alternative_limit(self):
+        Template = self.env["product.template"]
+        set_int = self.env["ir.config_parameter"].sudo().set_int
+        set_int("alternative.limit", 1)
+        self.assertEqual(len(Template.name_search("OEMALT-777")), 1)
+        self.assertEqual(len(Template.name_search("OEMALT-777", limit=None)), 1)
+        set_int("alternative.limit", 0)
+        self.assertEqual(len(Template.name_search("OEMALT-777", limit=None)), 2)
+
     def test_variant_keeps_domain(self):
         Product = self.env["product.product"]
         res = Product.name_search("OEMALT-777")

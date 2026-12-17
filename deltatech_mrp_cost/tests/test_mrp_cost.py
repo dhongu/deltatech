@@ -221,3 +221,24 @@ class TestMrpOrder(TestMrpCommon):
         self.assertIn(f"{finished_value:.2f}", html)
         for move in man_order.move_raw_ids:
             self.assertIn(f"{abs(move.value):.2f}", html)
+
+    def test_create_keeps_given_costs(self):
+        """MRPCOST-003: the BoM only fills the costs not given at creation."""
+        self.bom_1.write({"overhead_amount": 100.0, "duration": 2.0, "net_salary_rate": 20.0})
+        production = self.env["mrp.production"].create(
+            {
+                "product_id": self.product_4.id,
+                "bom_id": self.bom_1.id,
+                "uom_id": self.product_4.uom_id.id,
+                "product_qty": 2.0,
+                "overhead_amount": 40.0,
+                "duration_cost": 3.0,
+            }
+        )
+        self.assertEqual(production.overhead_amount, 40.0)
+        self.assertEqual(production.duration_cost, 3.0)
+        self.assertEqual(production.net_salary_rate, 20.0, "Costs not given come from the BoM")
+
+        amount = production.amount
+        production.overhead_amount = 50.0
+        self.assertAlmostEqual(production.amount, amount + 10.0, msg="The amount follows the costs")

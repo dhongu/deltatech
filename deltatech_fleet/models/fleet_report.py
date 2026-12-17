@@ -17,3 +17,21 @@ class FleetReport(models.Model):
         default="service",
         ondelete={"fuel": "set default"},
     )
+
+    # the standard view reads these tables directly: pending writes must be
+    # flushed before searching it (fuel logs are vehicle services)
+    _depends = {
+        "fleet.vehicle": ["active", "company_id", "driver_id", "fuel_type", "model_id", "name"],
+        "fleet.vehicle.model": ["vehicle_type"],
+        "fleet.vehicle.log.services": ["active", "amount", "date_from", "service_type_id", "state", "vehicle_id"],
+        "fleet.vehicle.log.contract": [
+            "amount",
+            "cost_frequency",
+            "cost_generated",
+            "cost_subtype_id",
+            "date",
+            "expiration_date",
+            "start_date",
+            "vehicle_id",
+        ],
+    }

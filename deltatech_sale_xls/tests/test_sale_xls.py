@@ -134,3 +134,22 @@ class TestSaleXls(TransactionCase):
         on base_import.import), so calling it on sale.order.line raises AttributeError."""
         with self.assertRaises(AttributeError):
             self.env["sale.order.line"]._parse_import_data([["2"]], ["product_uom_qty"], {})
+
+    def test_load_duplicate_product_and_skipped_rows_reported(self):
+        """Two lines with the same product do not crash; skipped rows come back as warnings (#3937)."""
+        order = self._create_order([self.product_a, self.product_a])
+        first = order.order_line[0]
+        fields = ["product_id", "product_uom_qty"]
+        data = [["[XLSA] XLS Product A", "9"], ["[XLSB] XLS Product B", "3"], ["[NOPE] Unknown", "2"]]
+        result = self.env["sale.order.line"].with_context(default_order_id=order.id).load(fields, data)
+        self.assertEqual(first.product_uom_qty, 9.0)
+        warnings = [m["message"] for m in result["messages"] if m["type"] == "warning"]
+        self.assertEqual(len(warnings), 2, result["messages"])
+        self.assertTrue(any("XLSB" in w for w in warnings))
+        self.assertTrue(any("NOPE" in w for w in warnings))
+
+    def test_import_order_by_name(self):
+        order = self._create_order([self.product_a])
+        self.assertEqual(self.env["sale.order.line"]._get_import_order(order.name), order)
+        self.assertEqual(self.env["sale.order.line"]._get_import_order(str(order.id)), order)
+        self.assertFalse(self.env["sale.order.line"]._get_import_order("NU-EXISTA"))

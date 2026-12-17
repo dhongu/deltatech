@@ -186,3 +186,32 @@ class TestMrpConcentration(TransactionCase):
 
         self.assertEqual(self.bom_line_primary.product_qty, 20.0)
         self.assertEqual(self.bom_line_secondary.product_qty, 80.0)
+
+    def test_03_uom_conversion(self):
+        """CONCENTRATION-003: cantitatile se convertesc in UoM-ul fiecarei linii"""
+        uom_g = self.env.ref("uom.product_uom_gram")
+        uom_kg = self.env.ref("uom.product_uom_kgm")
+        self.bom.uom_id = uom_kg
+        self.bom_line_primary.uom_id = uom_g
+        self.bom_line_secondary.uom_id = uom_g
+        self.bom.concentration = 20.0
+        self.bom._onchange_concentration_primary()
+        # 100 kg * 20 / 50 = 40 kg = 40000 g; diluant 60 kg = 60000 g
+        self.assertAlmostEqual(self.bom_line_primary.product_qty, 40000.0)
+        self.assertAlmostEqual(self.bom_line_secondary.product_qty, 60000.0)
+
+        production = self.env["mrp.production"].create(
+            {
+                "product_id": self.product_final.id,
+                "bom_id": self.bom.id,
+                "product_qty": 100.0,
+                "uom_id": uom_kg.id,
+            }
+        )
+        production.concentration = 20.0
+        production._onchange_concentration_primary()
+        move_p = production.move_raw_ids.filtered(lambda m: m.bom_line_id == self.bom_line_primary)
+        move_s = production.move_raw_ids.filtered(lambda m: m.bom_line_id == self.bom_line_secondary)
+        self.assertEqual(move_p.uom_id, uom_g)
+        self.assertAlmostEqual(move_p.product_uom_qty, 40000.0)
+        self.assertAlmostEqual(move_s.product_uom_qty, 60000.0)
