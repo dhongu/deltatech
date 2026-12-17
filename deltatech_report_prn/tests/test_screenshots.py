@@ -60,7 +60,6 @@ class TestReportPrnScreenshots(ScreenshotCase or object):
         cls.partner = env["res.partner"].create(
             {
                 "name": "Ferma Verde SRL",
-                "is_company": True,
                 "ref": "CL00125",
                 "street": "Str. Câmpului nr. 12",
                 "zip": "400001",
