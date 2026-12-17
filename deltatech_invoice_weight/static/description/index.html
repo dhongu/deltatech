@@ -91,18 +91,81 @@ section <em>Units of Measure</em>.</p>
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <p>Set the <strong>Weight</strong> of each product on the product form, <em>Inventory</em> tab, <em>Logistics</em> group. The net weight comes
 from the product net weight field shown by the Romanian stock localization or by Document Weight.</p>
-<p><strong>Sales and purchase orders.</strong> Open the <strong>Weight</strong> tab of a quotation, sales order, request for quotation or purchase
-order: <strong>Gross Weight</strong> and <strong>Net Weight</strong> show the total over the product lines. For example, 10 units of a product
-weighing 1.5 kg gross and 1.2 kg net give 15 kg and 12 kg.</p>
+<p><strong>Sales orders.</strong> Open the <strong>Weight</strong> tab of a quotation or sales order: <strong>Gross Weight</strong> and <strong>Net Weight</strong> show the
+total over the product lines. For example, 10 bags of tile adhesive (25.5 kg gross, 25 kg net) and 4 units of grout
+(5.2 kg gross, 5 kg net) give 275.80 kg and 270.00 kg.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation S00001, Weight tab: Gross Weight 275.80 and Net Weight 270.00, both highlighted" src="en/01_comanda_vanzare_greutate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation S00001, Weight tab: Gross Weight 275.80 and Net Weight 270.00, both highlighted</span>
+  </div>
+</div>
+<p><strong>Automatic update.</strong> When you change the quantity, the product or the unit of measure of a line, or add or remove a
+line, the weights are updated in the form right away and kept on save. With 20 bags of adhesive, they become
+530.80 kg and 520.00 kg.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation S00002 after the adhesive quantity was changed to 20, Weight tab: Gross Weight 530.80 and Net Weight 520.00" src="en/02_comanda_vanzare_recalculata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation S00002 after the adhesive quantity was changed to 20, Weight tab: Gross Weight 530.80 and Net Weight 520.00</span>
+  </div>
+</div>
+<p><strong>Manual correction.</strong> You can type another value in the weight fields. It is kept until the lines change again.
+Changing the weight on the product does not update existing documents.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation S00003, Weight tab: Gross Weight corrected by hand to 340.00 and highlighted, Net Weight still 270.00" src="en/03_corectie_manuala.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation S00003, Weight tab: Gross Weight corrected by hand to 340.00 and highlighted, Net Weight still 270.00</span>
+  </div>
+</div>
+<p><strong>Purchase orders.</strong> The <strong>Weight</strong> tab of a request for quotation or purchase order has the same fields, calculated
+the same way.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Request for quotation P00001, Weight tab: Gross Weight 1,124.00 and Net Weight 1,100.00" src="en/04_comanda_achizitie_greutate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Request for quotation P00001, Weight tab: Gross Weight 1,124.00 and Net Weight 1,100.00</span>
+  </div>
+</div>
 <p><strong>Invoices and bills.</strong> In the <em>Other Info</em> tab, after <em>Fiscal Position</em>, the invoice shows <strong>Gross Weight</strong>,
 <strong>Net Weight</strong> and <strong>Package Weight</strong>. The first two are calculated from the invoice lines; the package weight is
 filled in by hand.</p>
-<p><strong>Automatic update.</strong> When you change the quantity, the product or the unit of measure of a line, or add or remove a
-line, the weights are updated in the form right away and kept on save. With 20 units in the example above, they become 30 kg and 24 kg.</p>
-<p><strong>Manual correction.</strong> You can type another value in the weight fields. It is kept until the lines change again.
-Changing the weight on the product does not update existing documents.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Customer invoice INV/2026/00001, Other Info tab: Gross Weight 275.80, Net Weight 270.00 and Package Weight 0.00 under Fiscal Position" src="en/05_factura_alte_informatii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Customer invoice INV/2026/00001, Other Info tab: Gross Weight 275.80, Net Weight 270.00 and Package Weight 0.00 under Fiscal Position</span>
+  </div>
+</div>
 <p><strong>Printed invoice.</strong> When a customer invoice has a gross weight, the gross and net weights are printed under the payment
 communication. They do not appear on customer credit notes, vendor bills or invoices without a payment reference.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Printed invoice INV/2026/00001: Gross weight 275.80 and New weight 270.00 under the payment communication" src="en/06_factura_pdf.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Printed invoice INV/2026/00001: Gross weight 275.80 and New weight 270.00 under the payment communication</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
@@ -112,6 +175,8 @@ communication. They do not appear on customer credit notes, vendor bills or invo
   recalculated when lines are added, removed or their product, quantity or unit
   change, instead of only when the document is created (#4131). Manual
   corrections stay editable; existing documents keep their stored weights.</li>
+<li>Consultant sheet (readme/FISA_CONSULTANT.md) and usage page with screenshots,
+  generated by tests/test_screenshots.py.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-06)</span></h2>
 <ul>

@@ -37,11 +37,11 @@ Pentru testare sunt suficiente rolurile standard de utilizator în Vânzări, Ac
 
 ## 4. Conturi și date implicate
 
-Nu se generează note contabile. Date necesare pentru demo:
+Nu se generează note contabile. Date folosite în exemplele și capturile fișei:
 
-- un produs de tip **Bunuri** cu **Masă** 1,5 kg și **Greutate netă** 1,2 kg pe bucată;
-- un al doilea produs, cu altă greutate, ca să se vadă adunarea pe mai multe linii;
-- un client și un furnizor.
+- produsul **Adeziv gresie 25 kg**: **Masă** 25,5 kg, greutate netă 25 kg pe sac;
+- produsul **Chit rosturi 5 kg**: **Masă** 5,2 kg, greutate netă 5 kg pe bucată;
+- un client (**Alfa Construct SRL**) și un furnizor (**Beta Materiale SRL**).
 
 ## 5. Configurare inițială
 
@@ -51,40 +51,50 @@ Nu se generează note contabile. Date necesare pentru demo:
 3. Pe fiecare produs, **Vânzări → Produse → Produse**, tabul **Inventar**, grupul **Logistică**: completați **Masă**
    (greutatea brută pe unitatea produsului). **Greutatea netă** se completează în câmpul de greutate netă afișat de
    localizarea românească de stoc sau de `deltatech_document_weight`; modulul acesta nu afișează câmpul pe fișa
-   produsului. Greutatea netă se ia exact
-   cum este scrisă pe produs, fără conversie de unitate.
+   produsului. Greutatea netă se ia exact cum este scrisă pe produs, fără conversie de unitate.
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Comanda de vânzare
 
-**Vânzări → Comenzi → Oferte**, creați o ofertă cu linii de produs. Deschideți tabul **Weight** din partea de jos a formularului: câmpurile **Gross Weight** și **Net Weight** arată suma
-pe toate liniile de produs. Pe comenzi, tabul și câmpurile apar cu etichete în engleză: traducerea română a modulului
-acoperă deocamdată doar câmpurile de pe factură. Liniile fără produs (secțiuni, note) nu intră în calcul.
+**Vânzări → Comenzi → Oferte**, creați o ofertă cu linii de produs. Deschideți tabul **Weight** din partea de jos a
+formularului (eticheta tabului nu are traducere în română): câmpurile **Greutate brută** și **Greutate netă** arată suma
+pe toate liniile de produs. Liniile fără produs (secțiuni, note) nu intră în calcul.
 
-Exemplu: 10 bucăți din produsul de demo dau 15 kg brut și 12 kg net.
+Exemplu: 10 saci de adeziv și 4 bucăți de chit dau 10 × 25,5 + 4 × 5,2 = 275,80 kg brut și 10 × 25 + 4 × 5 = 270,00 kg
+net.
+
+![Oferta S00001 pentru Alfa Construct SRL, tabul Weight deschis: Greutate brută 275,80 și Greutate netă 270,00, ambele câmpuri marcate](../static/description/01_comanda_vanzare_greutate.png)
 
 ### Pasul 2 — Modificarea liniilor
 
-Schimbați cantitatea, produsul sau unitatea de măsură pe o linie, adăugați sau ștergeți o linie. Greutățile din tabul **Weight** se actualizează imediat în formular și se păstrează
-la salvare. În exemplu, la 20 de bucăți totalurile devin 30 kg brut și 24 kg net.
+Schimbați cantitatea, produsul sau unitatea de măsură pe o linie, adăugați sau ștergeți o linie. Greutățile din tabul
+**Weight** se actualizează imediat în formular și se păstrează la salvare. În exemplu, la 20 de saci de adeziv totalurile
+devin 530,80 kg brut și 520,00 kg net.
 
 La o linie într-o altă unitate de măsură, cantitatea se convertește întâi în unitatea produsului (de exemplu, 2 duzini
 dintr-un produs vândut la bucată înseamnă 24 de bucăți).
 
+![Oferta S00002, în care adezivul a fost trecut la 20 de saci (liniile nu sunt în cadru), tabul Weight: Greutate brută 530,80 și Greutate netă 520,00, ambele marcate](../static/description/02_comanda_vanzare_recalculata.png)
+
 ### Pasul 3 — Corecția manuală
 
-Dacă greutatea reală diferă de cea calculată (de exemplu, după cântărire), scrieți valoarea direct în **Gross Weight**
-sau **Net Weight** (pe factură: **Greutate brută**, **Greutate netă**) și salvați. Corecția rămâne pe document până la următoarea modificare a liniilor; atunci
+Dacă greutatea reală diferă de cea calculată (de exemplu, după cântărire), scrieți valoarea direct în **Greutate brută**
+sau **Greutate netă** și salvați. Corecția rămâne pe document până la următoarea modificare a liniilor; atunci
 greutățile se recalculează din linii și corecția se pierde.
 
 Modificarea masei pe fișa produsului **nu** schimbă greutățile documentelor existente; acestea se recalculează doar
 la modificarea liniilor lor.
 
+![Oferta S00003, tabul Weight: Greutate brută corectată de mână la 340,00 și marcată, Greutate netă rămasă la valoarea calculată, 270,00](../static/description/03_corectie_manuala.png)
+
 ### Pasul 4 — Comanda de achiziție
 
 **Achiziții → Comenzi → Cereri de ofertă** (sau **Comenzi de achiziție**): tabul **Weight** al formularului are aceleași
-câmpuri, calculate la fel, din cantitatea și unitatea de măsură ale liniilor.
+câmpuri, calculate la fel, din cantitatea și unitatea de măsură ale liniilor. În exemplu, 40 de saci de adeziv și 20 de
+bucăți de chit dau 1.124,00 kg brut și 1.100,00 kg net.
+
+![Cererea de ofertă P00001 către Beta Materiale SRL, tabul Weight: Greutate brută 1.124,00 și Greutate netă 1.100,00, ambele marcate](../static/description/04_comanda_achizitie_greutate.png)
 
 ### Pasul 5 — Factura de client și factura de furnizor
 
@@ -97,6 +107,8 @@ Pe o factură în ciornă, modificarea liniilor recalculează greutățile. Dup�
 greutățile rămân cele de la postare, cu excepția corecțiilor manuale. Faceți corecția manuală după ce ați terminat
 factura în ciornă: modificările ulterioare ale facturii pot declanșa recalcularea.
 
+![Factura de client INV/2026/00001 postată, tabul Alte informații, grupul Contabilitate: sub Poziție fiscală, Greutate brută 275,80, Greutate netă 270,00 și Greutatea ambalajului 0,00, marcate](../static/description/05_factura_alte_informatii.png)
+
 ### Pasul 6 — Factura tipărită
 
 Tipăriți factura de client postată din butonul **Tipăriți** din antet sau din **⋮** (Acțiuni) → **Tipăriți**. Dacă
@@ -107,6 +119,8 @@ brută este în kg. Dacă greutatea brută este 0, blocul nu apare.
 Blocul stă sub comunicarea de plată, pe care Odoo o tipărește doar pe facturile de client cu referință de plată (și pe
 rambursările de la furnizori). Pe notele de credit către clienți, pe facturile de furnizor și pe facturile fără
 referință de plată greutățile nu se tipăresc, deși sunt calculate pe document.
+
+![Factura INV/2026/00001 tipărită: sub Comunicație plată INV/2026/00001 apar rândurile Gross weight 275,80 și New weight 270,00](../static/description/06_factura_pdf.png)
 
 ### Note de monografie și raportare
 
@@ -121,20 +135,21 @@ Nu se generează note contabile și nu se modifică niciun raport contabil. Greu
 | `purchase` | Comanda de achiziție, pe care se adaugă tabul **Weight** |
 | `account` | Factura, câmpurile din **Alte informații** și raportul tipărit al facturii |
 | `product`, `stock` | Câmpul **Masă** al produsului și unitatea de greutate din setări |
-| `l10n_ro_stock`, `l10n_ro_stock_base`, `deltatech_document_weight` | Afișează pe produs câmpul de greutate netă, din care modulul ia greutatea netă |
-| `deltatech_document_weight` | Alt modul: tipărește greutatea pe fiecare linie și în total, pe ofertă și pe factură. Cu ambele instalate și opțiunea lui de factură bifată, greutatea apare de două ori pe factură |
+| `l10n_ro_stock`, `l10n_ro_stock_base` | Afișează pe produs câmpul de greutate netă, din care modulul ia greutatea netă |
+| `deltatech_document_weight` | Afișează și el câmpul de greutate netă pe produs. Tipărește greutatea pe fiecare linie și în total, pe ofertă și pe factură; cu ambele instalate și opțiunea lui de factură bifată, greutatea apare de două ori pe factură |
 
 **Automat:** calculul și recalcularea greutății brute și nete la modificarea liniilor; tipărirea pe factură.
 **Manual:** completarea greutăților pe produse, corecțiile pe document, greutatea ambalajului.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Produsul are **Masă** și greutate netă completate.
-- [ ] Pe o comandă de vânzare cu 10 bucăți din produsul de demo, tabul **Weight** arată 15 kg brut și 12 kg net.
-- [ ] După schimbarea cantității la 20 și salvare, greutățile devin 30 și 24, fără intervenție manuală.
+- [ ] Produsele au **Masă** și greutate netă completate.
+- [ ] Pe o ofertă cu 10 saci de adeziv și 4 bucăți de chit, tabul **Weight** arată 275,80 kg brut și 270,00 kg net.
+- [ ] După schimbarea cantității de adeziv la 20, greutățile devin 530,80 și 520,00, fără intervenție manuală.
 - [ ] La adăugarea unei linii cu alt produs, totalul crește cu greutatea liniei noi; la ștergerea unei linii, scade.
 - [ ] O linie în duzini dintr-un produs vândut la bucată se calculează pentru 12 bucăți pe duzină.
-- [ ] Aceleași rezultate pe comanda de achiziție și pe factura de furnizor în ciornă.
+- [ ] Aceleași reguli de calcul pe cererea de ofertă (40 de saci și 20 de bucăți: 1.124,00 / 1.100,00) și pe factura de
+  furnizor în ciornă.
 - [ ] O corecție manuală a greutății brute rămâne după salvare și se înlocuiește la următoarea modificare a liniilor.
 - [ ] Schimbarea masei pe produs nu modifică greutățile unei comenzi deja create.
 - [ ] Pe factura de client postată și tipărită apar greutatea brută și cea netă sub comunicarea de plată.
@@ -146,8 +161,8 @@ Modulul nu afișează mesaje de eroare proprii. Situații frecvente:
 
 | Situație | Cauză | Remediere |
 |---|---|---|
-| Greutățile sunt 0 | Produsele nu au masă sau greutate netă completate | Completați **Masă** și greutatea netă pe produs, apoi modificați o linie a documentului ca să se recalculeze |
-| Greutățile nu s-au schimbat după actualizarea produsului | Documentele existente nu se recalculează la schimbarea produsului | Modificați o linie a documentului (de exemplu, recitiți cantitatea) sau corectați greutatea de mână |
+| Greutățile sunt 0 | Produsele nu au masă sau greutate netă completate | Completați **Masă** și greutatea netă pe produs, apoi schimbați cantitatea unei linii și reveniți la valoarea inițială, ca să se recalculeze. Pe factura postată, corectați greutatea de mână |
+| Greutățile nu s-au schimbat după actualizarea produsului | Documentele existente nu se recalculează la schimbarea produsului | Schimbați cantitatea unei linii și reveniți apoi la valoarea inițială, sau corectați greutatea de mână. Pe factura postată, corectați de mână |
 | Corecția manuală a dispărut | Liniile documentului au fost modificate după corecție | Refaceți corecția după ultima modificare a liniilor |
 | Greutatea netă e în altă unitate decât cea brută | Greutatea netă se ia de pe produs fără conversie; cea brută se convertește în kg | Completați greutatea netă pe produs în kg |
 | Greutatea nu apare pe factura tipărită | Greutatea brută a facturii este 0 | Completați masa pe produse sau greutatea brută pe factură |
@@ -156,25 +171,32 @@ Modulul nu afișează mesaje de eroare proprii. Situații frecvente:
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**, fără capturi. Dacă se vor adăuga, capturile planificate, în ordinea pașilor:
+Capturile sunt **generate automat** de `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`, cu import defensiv), în română, pe planul de conturi RO, în `static/description/`:
 
-| # | Fișier planificat | Conținut |
+| # | Fișier | Conținut |
 |---|---|---|
-| 1 | `01_comanda_vanzare_greutate.png` | Comanda de vânzare, tabul Weight, cu greutatea brută și netă calculate |
-| 2 | `02_comanda_vanzare_recalculata.png` | Aceeași comandă după schimbarea cantității, cu greutățile recalculate |
-| 3 | `03_comanda_achizitie_greutate.png` | Comanda de achiziție, tabul Weight |
-| 4 | `04_factura_alte_informatii.png` | Factura, tabul Alte informații, cu cele trei câmpuri de greutate |
-| 5 | `05_factura_pdf.png` | Factura tipărită, cu greutățile sub comunicarea de plată |
+| 1 | `01_comanda_vanzare_greutate.png` | Oferta, tabul Weight, cu greutatea brută și netă calculate din linii |
+| 2 | `02_comanda_vanzare_recalculata.png` | Oferta după schimbarea cantității, cu greutățile recalculate |
+| 3 | `03_corectie_manuala.png` | Oferta cu greutatea brută corectată de mână |
+| 4 | `04_comanda_achizitie_greutate.png` | Cererea de ofertă, tabul Weight |
+| 5 | `05_factura_alte_informatii.png` | Factura, tabul Alte informații, cu cele trei câmpuri de greutate |
+| 6 | `06_factura_pdf.png` | Factura tipărită, cu greutățile sub comunicarea de plată |
 
-Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
-`ScreenshotCase` din `l10n_ro_doc_screenshots`), în română.
+Capturile EN pentru `readme/USAGE.md` au aceleași nume, în `static/description/en/`. Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_invoice_weight,deltatech_doc_screenshots \
+    --test-tags=/deltatech_invoice_weight:TestInvoiceWeightScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
 - Greutățile sunt estimări din datele produsului; nu înlocuiesc cântărirea reală.
 - Pe factura tipărită, eticheta greutății nete apare ca „New weight", iar valorile nu au unitate de măsură.
-- Pe comenzi, tabul **Weight** și câmpurile **Gross Weight** / **Net Weight**, precum și etichetele de pe factura
-  tipărită, nu sunt traduse în română; pe formularul facturii câmpurile apar în română.
+- Tabul **Weight** de pe comenzi și etichetele de pe factura tipărită nu sunt traduse în română; câmpurile apar în
+  română, pe comenzi și pe factură. În capturi mai apar în engleză și câteva etichete standard Odoo fără traducere
+  română (de exemplu **Download**, **Request for Quotation**, **Other Info**); nu țin de acest modul.
 - Greutățile se tipăresc doar pe facturile de client cu referință de plată.
 - La documentele create înainte de versiunea 20.0.1.0.7, greutățile salvate rămân cele vechi până la prima modificare
   a liniilor.
