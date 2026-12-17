@@ -2,6 +2,7 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
+from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import Form, tagged
 
@@ -116,6 +117,27 @@ class TestPurchase(AccountTestInvoicingCommon):
         po = self._create_po()
         action = po.action_button_confirm_to_invoice()
         self._check_received_and_billed(po, action)
+
+    def test_receipt_quantity_below_product_uom_rounding(self):
+        # 1 g of a product kept in kg: the demand is rounded to 0 kg and nothing is reserved
+        self.env["ir.config_parameter"].sudo().set_str("stock.propagate_uom", "1")
+        uom_gram = self.env.ref("uom.product_uom_gram")
+        self.product_a.uom_id = self.env.ref("uom.product_uom_kgm")
+        po = self.env["purchase.order"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "order_line": [
+                    Command.create(
+                        {"product_id": self.product_a.id, "uom_id": uom_gram.id, "product_qty": 1, "price_unit": 1}
+                    )
+                ],
+            }
+        )
+        po.button_confirm()
+        self.assertEqual(po.picking_ids.move_ids.product_qty, 0)
+        po.receipt_to_stock()
+        self.assertEqual(po.picking_ids.state, "done")
+        self.assertEqual(po.order_line.qty_received, 1)
 
     def test_purchase_to_approve_stops(self):
         # comanda care necesita aprobare nu trebuie receptionata si nici facturata
