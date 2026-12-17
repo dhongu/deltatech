@@ -121,6 +121,8 @@ Changelog
 - Apps Store page: a fuller description (what the module does, the
   problem it solves, its main functions, dependencies and limits). No
   change in behavior.
+- The Apps Store banner no longer lists the radius: no form or list
+  shows it.
 
 20.0.1.1.0 (2026-12-08)
 -----------------------
