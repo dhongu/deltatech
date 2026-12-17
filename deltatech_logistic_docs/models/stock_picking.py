@@ -30,7 +30,7 @@ class StockPicking(models.Model):
                 ("res_id", "=", picking.purchase_id.id),
             ]
             domain = Domain.OR([subdomains, domain])
-            subdomains = [("id", "in", picking.sale_id.invoice_ids.message_main_attachment_id.ids)]
+            subdomains = [("id", "in", picking.purchase_id.invoice_ids.message_main_attachment_id.ids)]
             domain = Domain.OR([subdomains, domain])
             invoice_ids += picking.purchase_id.sudo().invoice_ids.ids
         if invoice_ids:
