@@ -399,7 +399,9 @@ class StockDisassembly(models.Model):
             }
         )
         move._action_confirm()
-        taken = move._update_reserved_quantity(
+        # only the own stock: without an owner or owned by the company
+        own_stock = [False, self.company_id.partner_id.id]
+        taken = move.with_context(disassembly_owner_ids=own_stock)._update_reserved_quantity(
             move.product_qty, self.location_id, lot_id=self.lot_id or None, strict=False
         )
         if self.product_id.uom_id.compare(taken, move.product_qty) < 0:
