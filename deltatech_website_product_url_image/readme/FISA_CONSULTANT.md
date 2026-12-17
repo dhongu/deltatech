@@ -16,9 +16,9 @@ sau în feed-ul lui), nu ca fișiere. Fără modul, operatorul descarcă fiecare
 încarcă apoi în Odoo. Modulul `deltatech_website_product_url_image` scurtează pasul: operatorul lipește
 adresa imaginii (`https://...`) în câmpul **Nume fișier imagine** al produsului, iar Odoo descarcă
 imaginea și o pune ca imagine principală a produsului. La fel, într-o imagine suplimentară din **Media
-eCommerce**, adresa scrisă în nume aduce imaginea. Același mecanism funcționează și la actualizarea
-produselor existente prin import din Excel/CSV: coloana **Nume fișier imagine** cu adrese web încarcă
-imaginile.
+eCommerce**, adresa scrisă în nume aduce imaginea. Același mecanism funcționează și la importul din
+Excel/CSV, atât la actualizarea produselor existente, cât și la crearea produselor noi: coloana **Nume
+fișier imagine** cu adrese web încarcă imaginile.
 
 ## 2. Bază legală și context
 
@@ -89,8 +89,8 @@ Apăsați **Tab** sau dați clic în afara câmpului. Odoo descarcă imaginea de
 Salvați produsul. Dacă adresa nu e publică, nu răspunde sau nu întoarce o imagine, câmpul păstrează
 adresa scrisă și imaginea produsului rămâne neschimbată (vezi secțiunea 9).
 
-Pe un produs **nou, încă nesalvat**, încărcarea se face doar la ieșirea din câmp: dacă atunci nu a
-reușit, salvarea nu mai reîncearcă. Salvați întâi produsul, apoi scrieți din nou adresa.
+Pe un produs **nou, încă nesalvat**, încărcarea se face la fel, la ieșirea din câmp. Dacă atunci nu a
+reușit și adresa a rămas în câmp, la **salvarea** produsului Odoo mai încearcă o dată descărcarea.
 
 ![Același produs după ieșirea din câmp: imaginea lămpii apare ca imagine principală (1), iar Nume fișier imagine (2) conține doar numele fișierului lampa-led-10w.png](../static/description/02_imagine_incarcata_produs.png)
 
@@ -103,6 +103,10 @@ reușit, salvarea nu mai reîncearcă. Salvați întâi produsul, apoi scrieți 
 se descarcă în fereastră, iar numele devine numele fișierului (`lampa-led-10w-detaliu.png`). Apăsați
 **Salvează** în fereastra imaginii, apoi salvați produsul: imaginea ajunge în baza de date abia la
 salvarea produsului.
+
+La fel se întâmplă cu o imagine suplimentară **nouă** (**Adăugați media**), cu adresa scrisă în **Nume
+imagine**: imaginea se descarcă la ieșirea din câmp, iar dacă nu a reușit atunci, la salvare Odoo mai
+încearcă o dată.
 
 ![Fereastra Deschide: Imagini/Video suplimentare, deschisă peste produs din Media: Nume imagine (1) a devenit lampa-led-10w-detaliu.png, în dreapta (2) apare imaginea descărcată, lampa cu abajur verde, în locul imaginii gri de dinainte, iar jos butonul Salvează (3)](../static/description/03_imagine_suplimentara_url.png)
 
@@ -125,8 +129,10 @@ Produse*, în listă pictograma roată ⚙ → **Importați înregistrări**, cu
 imaginilor pe câmpul **Nume fișier imagine**. Fiecare rând cu adresă web își descarcă imaginea; un rând
 cu o adresă invalidă se actualizează fără imagine, iar adresa rămâne în câmp.
 
-La **crearea** unui produs nou prin import, adresa se salvează doar ca text, fără imagine. Pentru
-produsele noi, importați întâi produsele, apoi un al doilea fișier, cu ID-ul și adresa imaginii.
+La **crearea** de produse noi prin import (fără coloana **ID**), imaginea se descarcă la fel: fiecare
+rând nou cu adresă web primește imaginea, iar numele fișierului înlocuiește adresa în câmp. Un rând cu
+adresă invalidă (nu duce la o imagine, e internă sau nu răspunde) se creează fără imagine, iar adresa
+rămâne în câmp. Nu mai e nevoie de un al doilea import pentru imagini.
 
 ### Note de monografie și raportare
 
@@ -139,9 +145,9 @@ contabilă asociată.
 |---|---|
 | `website_sale` (eCommerce) | Formularul produsului, grupul Magazin și Media; pagina produsului din magazin |
 | `product` | Imaginea principală a produsului (`image_1920`), folosită și pe documentele de vânzare |
-| Importul standard Odoo | Coloana **Nume fișier imagine** cu adrese web încarcă imaginile produselor existente (actualizare); la produsele create prin import adresa rămâne text |
+| Importul standard Odoo | Coloana **Nume fișier imagine** cu adrese web încarcă imaginile, la produsele existente (actualizare) ca și la cele noi (creare) |
 
-**Ce e automat:** descărcarea imaginii la ieșirea din câmp sau la salvarea unei înregistrări existente, verificarea adresei (publică,
+**Ce e automat:** descărcarea imaginii la ieșirea din câmp, la crearea și la salvarea unei înregistrări (inclusiv prin import), verificarea adresei (publică,
 `http`/`https`, imagine, sub 10 MB), înlocuirea adresei cu numele fișierului.
 
 **Ce rămâne manual:** găsirea adresei imaginii, verificarea vizuală a imaginii și a drepturilor de
@@ -160,8 +166,10 @@ folosire, ordinea imaginilor suplimentare.
 - [ ] O adresă internă (de exemplu, `http://localhost/...` sau `http://192.168.1.10/...`) este refuzată:
       imaginea nu se schimbă.
 - [ ] Un utilizator doar cu drept de citire pe produse nu poate porni descărcarea.
-- [ ] Un import care actualizează produse existente (cu coloana ID), cu coloana **Nume fișier imagine**
-      cu adrese web, încarcă imaginile; un import care creează produse noi păstrează adresa ca text.
+- [ ] Un import cu coloana **Nume fișier imagine** cu adrese web încarcă imaginile, atât la produse
+      existente (cu coloana ID), cât și la produse noi (fără ID); un rând cu adresă invalidă se importă
+      fără imagine, cu adresa rămasă în câmp.
+- [ ] O imagine suplimentară nouă, cu adresa în **Nume imagine**, își descarcă imaginea la ieșirea din câmp sau, dacă atunci nu a reușit, la salvarea produsului.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -172,7 +180,7 @@ imaginea produsului nu se schimbă. Acesta este semnalul pentru operator.
 |---|---|---|
 | Adresa rămâne în câmp, imaginea nu se schimbă | Adresa nu duce la o imagine (pagină HTML, eroare 404, fișier care nu e imagine) | Deschideți adresa în browser; copiați adresa imaginii propriu-zise (clic dreapta pe imagine → *Copiați adresa imaginii*) |
 | Adresa rămâne în câmp, imaginea nu se schimbă | Adresă internă sau privată (`localhost`, `192.168.x.x`, `10.x.x.x`), refuzată din motive de securitate | Folosiți o adresă publică sau încărcați fișierul manual |
-| Adresa rămâne în câmp după cel puțin 15 secunde | Site-ul furnizorului nu răspunde sau serverul Odoo nu are acces la internet | Verificați accesul serverului la internet (firewall); reîncercați |
+| Adresa rămâne în câmp după cel puțin 15 secunde (încă o dată la salvare) | Site-ul furnizorului nu răspunde sau serverul Odoo nu are acces la internet | Verificați accesul serverului la internet (firewall); reîncercați |
 | Adresa rămâne în câmp, imaginea nu se schimbă | Imagine mai mare de 10 MB | Folosiți o variantă mai mică a imaginii |
 | Adresa rămâne în câmp, imaginea nu se schimbă | Utilizatorul nu are drept de modificare pe produse | Acordați dreptul sau cereți unui utilizator cu drept să încarce imaginea |
 | Adresa rămâne în câmp, imaginea nu se schimbă | Adresa fără `http://` sau `https://` la început (de exemplu `www.site.ro/poza.jpg`) | Scrieți adresa completă, cu `https://` |

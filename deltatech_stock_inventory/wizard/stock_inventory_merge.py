@@ -23,6 +23,11 @@ class StockInventoryMerge(models.TransientModel):
     @api.model
     def default_get(self, fields_list):
         defaults = super().default_get(fields_list)
+        active_ids = self.env.context.get("active_ids")
+        if self.env.context.get("active_model") == "stock.inventory" and active_ids:
+            companies = self.env["stock.inventory"].browse(active_ids).company_id
+            if len(companies) == 1:
+                defaults["company_id"] = companies.id
         if "company_id" in defaults and defaults["company_id"]:
             warehouse_id = self.env["stock.warehouse"].search([("company_id", "=", defaults["company_id"])], limit=1)
         else:
@@ -42,6 +47,16 @@ class StockInventoryMerge(models.TransientModel):
         not_done = inventories.filtered(lambda s: s.state != "done")
         if not_done:
             raise UserError(self.env._("All inventories must be in done state to be merged"))
+
+        companies = inventories.company_id
+        if len(companies) > 1:
+            raise UserError(self.env._("You can only merge inventories that belong to the same company."))
+        if self.company_id != companies:
+            raise UserError(
+                self.env._("The company of the merged inventory must match the company of the selected inventories.")
+            )
+        if self.location_id.company_id and self.location_id.company_id != companies:
+            raise UserError(self.env._("The selected location belongs to a different company."))
 
         # create inventory
         if not self.name or self.name == "/":
@@ -75,7 +90,8 @@ class StockInventoryMerge(models.TransientModel):
             inventory.line_ids.write({"inventory_id": result_inventory.id})
             inventory.move_ids.write({"inventory_id": result_inventory.id})
             old_inventory_names.append(inventory.name)
-            inventory.with_context(merge_inventory=True).unlink()
+        result_inventory.line_ids._check_company()
+        inventories.with_context(merge_inventory=True).unlink()
 
         message = self.env._(
             "User %(user_name)s has merged inventories %(inventory_names)s",

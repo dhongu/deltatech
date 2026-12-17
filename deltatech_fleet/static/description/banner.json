@@ -6,5 +6,6 @@
     "Map sheets with routes, odometer & consumption",
     "Fuel logs, fuel cards & reservoir level",
     "Cost per kilometre report per vehicle"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/06_foaie_parcurs_pdf.png", "crop": [0, 0, 1000]}
 }

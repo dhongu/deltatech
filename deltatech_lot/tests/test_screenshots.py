@@ -201,8 +201,8 @@ class TestLotScreenshots(ScreenshotCase or object):
                 "url": f"id={new_lot.id}&model=stock.lot&view_type=form",
                 "name": "06_fisa_lot_locatie.png",
                 "wait": ".o_form_view",
-                # câmpul adăugat de modul (al doilea); primul e cel standard, din grupul Inventar
-                "highlight": ["div[name='location_id'] >> nth=1"],
+                # câmpul standard, din grupul Inventar (vizibil gestionarilor)
+                "highlight": ["div[name='location_id']"],
             },
             # 7. căutarea loturilor după locație
             {

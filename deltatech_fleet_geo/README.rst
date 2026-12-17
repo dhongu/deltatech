@@ -19,46 +19,121 @@ Fleet Geo Coordinates
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_fleet_geo/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_fleet_geo
+    :alt: 6 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Fleet locations and routes have no geographic position, so they cannot
 be matched to a map or a tracking system. This module adds latitude and
-longitude to them as plain stored numbers.
+longitude to them as plain stored numbers, and keeps the current
+position of each vehicle when a GPS connector provides it.
 
-- **Location coordinates**: The location form shows *Latitude* and
-  *Longitude* after the *Type* field, with six decimals each.
+- **Location coordinates**: The form and the list of locations show
+  *Latitude* and *Longitude* after the *Type* field.
 - **Route coordinates**: The route form shows *Latitude from*,
   *Longitude from*, *Latitude to* and *Longitude to* next to the *From*
   and *To* locations. They are read from those locations and cannot be
   edited on the route, so a corrected location updates every route that
   uses it.
-- **Fields without screens**: A *Radius* (default 1.0) on locations and
-  a latitude and longitude on vehicle location entries are stored, but
-  no form or list shows them.
-- **Get location button**: A *Get location* button appears on the
-  vehicle form. It has no group restriction, but its method is empty, so
-  clicking it changes nothing.
+- **Vehicle positions**: *Vehicle Location* entries have a latitude, a
+  longitude and a speed.
+- **Get location button**: The *Get location* button on the vehicle form
+  asks the installed GPS connectors for the current position and keeps
+  it in *Vehicle Location*, one row per vehicle. Without a connector, it
+  only shows a message.
+- **Radius**: A radius (default 1.0) is stored on locations, but no form
+  or list shows it.
 
 The module depends on *Fleet Map Sheets & Fuel* (``deltatech_fleet``)
-and adds no menus, settings or access rights: locations and routes stay
-available to fleet administrators, as defined there. It draws no map,
-looks up no addresses and sends no data to an external service.
+and adds no menus, settings or access rights. It draws no map and looks
+up no addresses. The positions come only from a separate GPS connector
+module.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Locations and routes can be opened only by users with the **Fleet:
+Administrator** role.
+
+1. Go to **Fleet → Fleet → Master data → Locations**. The list is edited
+   in place: after **Type** it shows the **Latitude** and **Longitude**
+   columns. Click **New**, enter the location name and type, then the
+   coordinates in decimal degrees (WGS84), with up to 6 decimals, and
+   save the row.
+
+   |Locations list with the Latitude and Longitude columns highlighted|
+
+2. On the route form (**Fleet → Fleet → Master data → Routes**), under
+   **From** and **To** the route shows **Latitude from**, **Longitude
+   from**, **Latitude to** and **Longitude to**, read-only, taken from
+   the chosen locations. To change them, edit the location. A reverse
+   route created with **(create)** gets the coordinates swapped
+   automatically.
+
+   |Route form with the From and To locations and their coordinates
+   highlighted|
+
+3. On a vehicle (**Fleet → Fleet → Vehicles**), click **Get location**.
+   The module asks the installed GPS connectors for the current position
+   of the vehicle. When no connector tracks the vehicle, a warning says
+   that no GPS connector gave a position and nothing is written.
+
+   |Vehicle form with the Get location button and the warning shown
+   without a GPS connector|
+
+4. When a connector gives the position, it is kept in **Fleet → Fleet →
+   Vehicle Location**, one row per vehicle, with the date, **Latitude**,
+   **Longitude** and **Speed (km/h)**. Clicking **Get location** again
+   updates the same row.
+
+   |Vehicle Location list with the position and speed of a vehicle
+   highlighted|
+
+Notes:
+
+- The module does not talk to any GPS platform by itself: the position
+  comes from a GPS connector installed separately.
+- The **Radius** of a location is stored but not shown on screen; fill
+  it in by import or through an integration.
+- GPS connectors answer through
+  ``fleet.vehicle._gps_current_positions()`` (current position) and
+  ``fleet.vehicle._gps_positions(date_from, date_to)`` (positions in an
+  interval); without a connector both return an empty result.
+
+.. |Locations list with the Latitude and Longitude columns highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/01_coordonate_locatie.png
+.. |Route form with the From and To locations and their coordinates highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/02_coordonate_traseu.png
+.. |Vehicle form with the Get location button and the warning shown without a GPS connector| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/03_preia_locatia_fara_conector.png
+.. |Vehicle Location list with the position and speed of a vehicle highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_fleet_geo/static/description/en/04_locatii_vehicule.png
+
 Changelog
 =========
 
-20.0.1.0.2 (2026-11-11)
+20.0.1.1.1 (2026-12-17)
 -----------------------
 
 - Apps Store page: a fuller description (what the module does, the
   problem it solves, its main functions, dependencies and limits). No
   change in behavior.
+
+20.0.1.1.0 (2026-12-08)
+-----------------------
+
+- New method ``fleet.vehicle._gps_positions(date_from, date_to)``: the
+  GPS connectors return the positions of a vehicle through it, so that
+  maps do not depend on one GPS provider. Without a connector it returns
+  an empty list.
+- The *Get location* button of the vehicle now works: it asks the GPS
+  connectors for the current position (new hook
+  ``fleet.vehicle._gps_current_positions``) and keeps it in *Vehicle
+  Location*, one row per vehicle, with the coordinates and the speed.
+  The lists of locations and vehicle locations show the coordinates.
 
 20.0.1.0.1 (2026-10-22)
 -----------------------

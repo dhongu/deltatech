@@ -18,9 +18,10 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_wizard_form
 msgid "Cancel"
-msgstr "Anuleaza"
+msgstr "Anulează"
 
 #. module: deltatech_payment_forecast
+#: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__company_id
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast_wizard__company_id
 msgid "Company"
 msgstr "Companie"
@@ -28,7 +29,7 @@ msgstr "Companie"
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_wizard_form
 msgid "Compute forecast"
-msgstr "Calculeaza forecast"
+msgstr "Calculează forecast"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__create_uid
@@ -45,7 +46,7 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__currency_id
 msgid "Currency"
-msgstr "Moneda"
+msgstr "Monedă"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__days
@@ -62,7 +63,7 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast_wizard__date_to
 msgid "End Date"
-msgstr "Data sfarsit"
+msgstr "Dată sfârșit"
 
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
@@ -72,12 +73,12 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.ui.menu,name:deltatech_payment_forecast.menu_payment_forecast_report_wizard
 msgid "Generate payment forecast"
-msgstr "Generaza forecast nou"
+msgstr "Generează forecast nou"
 
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
 msgid "Group By"
-msgstr "Grupeaza dupa"
+msgstr "Grupează după"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__id
@@ -88,33 +89,33 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__incoming
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Incoming"
-msgstr "Plati furnizori"
+msgid "Vendor payments"
+msgstr "Plăți furnizori"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_id
 msgid "Invoice"
-msgstr "Factura"
+msgstr "Factură"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_amount
 msgid "Invoice amount"
-msgstr "Valoare totala factura"
+msgstr "Valoare totală factură"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_amount_residual
 msgid "Invoice amount residual"
-msgstr "Sold deschis factura"
+msgstr "Sold deschis factură"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_date
 msgid "Invoice date"
-msgstr "Data factura"
+msgstr "Dată factură"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_due_date
 msgid "Invoice due date"
-msgstr "Data scadenta factura"
+msgstr "Dată scadență factură"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__journal_id
@@ -142,22 +143,18 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_type
 msgid "Move Type"
-msgstr "Tip miscare financiara"
+msgstr "Tip mișcare financiară"
 
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
 msgid "Move type"
-msgstr "Tip miscare financiara"
+msgstr "Tip mișcare financiară"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__outgoing
-msgid "Outgoing"
-msgstr "Incasari clienti"
-
-#. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Outgoinig"
-msgstr "Incasari clienti"
+msgid "Customer receipts"
+msgstr "Încasări clienți"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__partner_id
@@ -172,19 +169,19 @@ msgstr "Raport forecast"
 #. module: deltatech_payment_forecast
 #: model:ir.actions.act_window,name:deltatech_payment_forecast.action_payment_forecats_wizard
 msgid "Payment Forecast Wizard"
-msgstr "Raport forecast"
+msgstr "Generează forecast nou"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__payment_amount_forecasted
 msgid "Payment amount"
-msgstr "Valoare prognozata plata/incasare"
+msgstr "Valoare prognozată plată/încasare"
 
 #. module: deltatech_payment_forecast
 #: model:ir.model,name:deltatech_payment_forecast.model_payment_forecast
 #: model:ir.ui.menu,name:deltatech_payment_forecast.menu_payment_forecast
 #: model:res.groups,name:deltatech_payment_forecast.payment_forecast_manager
 msgid "Payment forecast"
-msgstr "Forecast plati / incasari"
+msgstr "Forecast plăți / încasări"
 
 #. module: deltatech_payment_forecast
 #: model:ir.ui.menu,name:deltatech_payment_forecast.menu_payment_forecast_report
@@ -199,7 +196,7 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_wizard_form
 msgid "Report Options"
-msgstr "Optiuni forecast"
+msgstr "Opțiuni forecast"
 
 #. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_wizard_form

@@ -340,6 +340,22 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
             ]
         )
 
+        # Faza 5b — anularea unui inventar în desfășurare: documentul „Not ok” (Diblu) din faza 4.
+        # Butonul doar se evidențiază, fără click, ca documentul să rămână în lista din faza 6.
+        inv_not_ok = self.env["stock.inventory"].search(
+            [("state", "=", "confirm"), ("line_ids.product_id", "=", self.diblu.id)], limit=1
+        )
+        self.assertTrue(inv_not_ok, "Inventarul pentru liniile Not ok trebuia să fie În desfășurare")
+        self._capture(
+            [
+                self._form(
+                    inv_not_ok,
+                    "16_anulare_inventar.png",
+                    highlight=["button[name='action_cancel_draft']:visible"],
+                ),
+            ]
+        )
+
         # Faza 6 — lista documentelor, cu toate stările ajunse în flux
         self._capture(
             [

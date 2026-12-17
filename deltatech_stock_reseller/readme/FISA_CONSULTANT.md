@@ -161,6 +161,8 @@ praguri, refolosirea unui raport identic deja generat (când reîmprospătarea e
 - [ ] La alegerea partenerului, **Listă de prețuri revânzător** se completează cu lista din fișa lui.
 - [ ] Raportul conține doar produsele cu cantitate disponibilă în locația aleasă și în sublocațiile ei.
 - [ ] **Preț revânzător** = prețul din lista de prețuri (ex. -15% față de **Preț listă**).
+- [ ] La o variantă cu preț extra pe atribut, **Preț listă** include prețul extra (prețul
+      variantei), deci **Preț revânzător** nu depășește **Preț listă** la o listă cu reducere.
 - [ ] Fără listă de prețuri, **Preț revânzător** = **Preț listă**, în moneda companiei.
 - [ ] Cu **Afișează text în loc de stoc**: cantitatea egală cu pragul 1 primește **Text prag 1**,
       cantitatea egală cu pragul 2 primește **Text prag 2**, cantitățile mai mari **Text peste

@@ -1,0 +1,116 @@
+{
+  "code": "PM-DLV",
+  "name": "Delivery (process mining)",
+  "area": "Inventory",
+  "process_group": "Process Mining",
+  "state": "draft",
+  "description": "<p>Outgoing transfer from creation to shipping. Ships the process-mining configuration.</p>",
+  "modules": ["stock"],
+  "steps": [
+    {
+      "name": "Transfer Created",
+      "sequence": 10
+    },
+    {
+      "name": "Transfer Ready",
+      "sequence": 20
+    },
+    {
+      "name": "Transfer Done",
+      "sequence": 30
+    }
+  ],
+  "mining": {
+    "case_model": "stock.picking",
+    "case_domain": "[('picking_type_code', '=', 'outgoing')]",
+    "end_transactions": ["DLV-DONE", "DLV-CAN"],
+    "transactions": [
+      {
+        "code": "DLV-CRE",
+        "name": "Transfer Created",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "create",
+            "domain": "[('picking_type_code', '=', 'outgoing')]"
+          }
+        ]
+      },
+      {
+        "code": "DLV-RDY",
+        "name": "Transfer Ready",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "assigned",
+            "domain": "[('picking_type_code', '=', 'outgoing')]"
+          }
+        ]
+      },
+      {
+        "code": "DLV-DONE",
+        "name": "Transfer Done",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "date",
+            "field": "date_done",
+            "domain": "[('picking_type_code', '=', 'outgoing'), ('state', '=', 'done')]"
+          }
+        ]
+      },
+      {
+        "code": "DLV-CAN",
+        "name": "Transfer Cancelled",
+        "rules": [
+          {
+            "model": "stock.picking",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "cancel",
+            "domain": "[('picking_type_code', '=', 'outgoing')]"
+          }
+        ]
+      }
+    ],
+    "steps": {
+      "Transfer Created": {
+        "transaction": "DLV-CRE"
+      },
+      "Transfer Ready": {
+        "transaction": "DLV-RDY",
+        "optional": true
+      },
+      "Transfer Done": {
+        "transaction": "DLV-DONE"
+      }
+    },
+    "attributes": [
+      {
+        "name": "Operation Type",
+        "field_path": "picking_type_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Customer",
+        "field_path": "partner_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Responsible",
+        "field_path": "user_id",
+        "type": "categorical"
+      }
+    ],
+    "slas": [
+      {
+        "name": "Creation to shipping",
+        "from": "DLV-CRE",
+        "to": "DLV-DONE",
+        "limit_days": 2
+      }
+    ]
+  }
+}

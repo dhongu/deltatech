@@ -6,10 +6,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-10 05:52+0000\n"
+"POT-Creation-Date: 2026-12-02 02:54+0000\n"
 "PO-Revision-Date: 2024-05-10 05:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -17,13 +18,18 @@ msgstr ""
 
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
+msgid "Apply"
+msgstr "Aplică"
+
+#. module: deltatech_reception_note
+#: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
 msgid "Are you sure you want to create a reception note?"
-msgstr "Sunteți sigur că doriți crearea unui RFQ?"
+msgstr "Sigur doriți să creați o notă de recepție?"
 
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
 msgid "Cancel"
-msgstr ""
+msgstr "Anulează"
 
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.purchase_order_form_discount
@@ -35,13 +41,13 @@ msgstr "Confirmă comanda"
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.view_reception_assigned_action
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.view_receptions
 msgid "Create a new reception note"
-msgstr "Crează RFQ"
+msgstr "Creați o notă de recepție nouă"
 
 #. module: deltatech_reception_note
 #: model:ir.actions.act_window,name:deltatech_reception_note.action_reception_note_create
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
 msgid "Create reception note"
-msgstr "Crează RFQ"
+msgstr "Creează notă de recepție"
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__create_uid
@@ -61,9 +67,10 @@ msgstr "Data trimiterii"
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__delivery_note_no
 msgid "Delivery Note No"
-msgstr "Nr. Delivery Note"
+msgstr "Nr. aviz"
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
@@ -71,9 +78,10 @@ msgstr "Nume afișat"
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.purchase_order_search_type
 msgid "Empty"
-msgstr ""
+msgstr "Goale"
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__id
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__id
 msgid "ID"
 msgstr ""
@@ -84,8 +92,8 @@ msgid ""
 "If checked, quantities bigger than those found on rfq's are forced for "
 "reception"
 msgstr ""
-"Dacă este bifat, cantitățile si produsele care nu sunt gasite in RFQ+uri vor"
-" fi forțate înrecepție"
+"Dacă este bifat, cantitățile și produsele care nu se găsesc în cererile Doar "
+"CdO trimise se recepționează forțat."
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__ignore_quantities
@@ -95,12 +103,7 @@ msgstr "Ignoră cantitățile negăsite"
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__is_empty
 msgid "Is empty"
-msgstr ""
-
-#. module: deltatech_reception_note
-#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create____last_update
-msgid "Last Modified on"
-msgstr "Ultima modificare la"
+msgstr "Este goală"
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__write_uid
@@ -115,24 +118,25 @@ msgstr ""
 #. module: deltatech_reception_note
 #: model:ir.model.fields.selection,name:deltatech_reception_note.selection__purchase_order__reception_type__normal
 msgid "Normal"
-msgstr ""
+msgstr "Normală"
 
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.purchase_order_search_type
 msgid "Not empty"
-msgstr ""
+msgstr "Negoale"
 
 #. module: deltatech_reception_note
 #: model:ir.ui.menu,name:deltatech_reception_note.menu_action_reception_note_prepare
 msgid "Prepare reception note"
-msgstr "Note recepție"
+msgstr "Pregătire note de recepție"
 
 #. module: deltatech_reception_note
 #. odoo-python
 #: code:addons/deltatech_reception_note/models/purchase.py:0
-#, python-format
-msgid "Product [{product_code}]{product_name}: quantity: {quantity} {uom}<br />"
-msgstr "Produs [{product_code}]{product_name}: cantitate: {quantity} {uom}<br />"
+msgid ""
+"Product [{product_code}]{product_name}: quantity: {quantity} {uom}<br />"
+msgstr ""
+"Produs [{product_code}]{product_name}: cantitate: {quantity} {uom}<br />"
 
 #. module: deltatech_reception_note
 #: model:ir.model,name:deltatech_reception_note.model_purchase_order
@@ -142,29 +146,28 @@ msgstr "Comandă de achiziție"
 #. module: deltatech_reception_note
 #. odoo-python
 #: code:addons/deltatech_reception_note/models/purchase.py:0
-#, python-format
 msgid "Quantities forced on this reception note:<br />"
 msgstr "Cantități forțate pe această notă de recepție:<br />"
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields.selection,name:deltatech_reception_note.selection__purchase_order__reception_type__rfq_only
 msgid "RFQ Only"
-msgstr "Doar RFQ"
+msgstr "Doar CdO"
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields.selection,name:deltatech_reception_note.selection__purchase_order__reception_type__note
 msgid "Reception Note"
-msgstr "Notă recepție"
+msgstr "Notă de recepție"
 
 #. module: deltatech_reception_note
 #: model:ir.model,name:deltatech_reception_note.model_reception_note_create
 msgid "Reception Note Create Wizard"
-msgstr ""
+msgstr "Asistent creare notă de recepție"
 
 #. module: deltatech_reception_note
 #: model:ir.actions.act_window,name:deltatech_reception_note.prepare_reception_note_action
 msgid "Reception note"
-msgstr "Notă recepție"
+msgstr "Notă de recepție"
 
 #. module: deltatech_reception_note
 #: model:ir.ui.menu,name:deltatech_reception_note.menu_action_reception_notes
@@ -172,7 +175,7 @@ msgstr "Notă recepție"
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.view_reception_assigned_action
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.view_receptions
 msgid "Reception notes"
-msgstr "Note recepție"
+msgstr "Note de recepție"
 
 #. module: deltatech_reception_note
 #: model:ir.actions.act_window,name:deltatech_reception_note.view_reception_assigned_action
@@ -183,12 +186,11 @@ msgstr "Recepții"
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.purchase_order_form_sent
 msgid "Set as sent"
-msgstr "Setează trimis"
+msgstr "Marchează ca trimisă"
 
 #. module: deltatech_reception_note
 #. odoo-python
 #: code:addons/deltatech_reception_note/models/purchase.py:0
-#, python-format
 msgid ""
 "The product [%(default_code)s]%(name)s is not found in a sent RFQ. Tick "
 "'Ignore quantities' to receive it anyway."
@@ -199,7 +201,6 @@ msgstr ""
 #. module: deltatech_reception_note
 #. odoo-python
 #: code:addons/deltatech_reception_note/models/purchase.py:0
-#, python-format
 msgid ""
 "The quantity %(quantity)s of the [%(default_code)s] %(name)s product is not "
 "found in a sent RFQ. Tick 'Ignore quantities' to receive it anyway."
@@ -226,16 +227,16 @@ msgstr "Tip"
 #. module: deltatech_reception_note
 #. odoo-python
 #: code:addons/deltatech_reception_note/models/purchase.py:0
-#, python-format
 msgid "Unable to confirm"
 msgstr "Nu se poate confirma acest tip de comandă"
 
 #. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
-msgid "_Apply"
-msgstr "_Aplică"
-
-#. module: deltatech_reception_note
-#: model_terms:ir.ui.view,arch_db:deltatech_reception_note.view_reception_note_create_form
 msgid "or"
 msgstr "sau"
+
+#~ msgid "Last Modified on"
+#~ msgstr "Ultima modificare la"
+
+#~ msgid "_Apply"
+#~ msgstr "_Aplică"

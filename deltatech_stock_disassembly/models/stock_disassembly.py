@@ -713,10 +713,15 @@ class StockDisassemblyLine(models.Model):
             else:
                 line.location_dest_id = line.disassembly_id.location_dest_id
 
-    @api.depends("product_id")
+    @api.depends("product_id", "product_uom_id")
     def _compute_reference_price(self):
+        # the price is per line unit, like the quantity it is weighted with
         for line in self:
-            line.reference_price = line.product_id.with_company(line.company_id).standard_price
+            product = line.product_id.with_company(line.company_id)
+            price = product.standard_price
+            if line.product_uom_id and product.uom_id:
+                price = product.uom_id._compute_price(price, line.product_uom_id)
+            line.reference_price = price
 
     @api.depends(
         "disassembly_id.value",

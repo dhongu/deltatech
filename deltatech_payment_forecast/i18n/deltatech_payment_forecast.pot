@@ -21,6 +21,7 @@ msgid "Cancel"
 msgstr ""
 
 #. module: deltatech_payment_forecast
+#: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__company_id
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast_wizard__company_id
 msgid "Company"
 msgstr ""
@@ -83,7 +84,7 @@ msgstr ""
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__incoming
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Incoming"
+msgid "Vendor payments"
 msgstr ""
 
 #. module: deltatech_payment_forecast
@@ -140,12 +141,8 @@ msgstr ""
 
 #. module: deltatech_payment_forecast
 #: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__outgoing
-msgid "Outgoing"
-msgstr ""
-
-#. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Outgoinig"
+msgid "Customer receipts"
 msgstr ""
 
 #. module: deltatech_payment_forecast

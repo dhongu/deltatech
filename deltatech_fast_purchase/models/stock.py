@@ -11,5 +11,6 @@ class StockPicking(models.Model):
     notice = fields.Boolean()
 
     def action_view_invoice(self):
-        if self.purchase_id:
+        # fara factura, actiunea standard a comenzii crapa (KeyError pe "context"): nu deschidem nimic
+        if self.purchase_id and self.purchase_id.invoice_ids:
             return self.purchase_id.with_context(create_bill=True, notice=self.notice).action_view_invoice()

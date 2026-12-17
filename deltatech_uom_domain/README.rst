@@ -10,20 +10,23 @@ UoM Domain by Reference
    !! source digest: sha256:c104daecc5f765a0ac60933cf036705026c5bbe314edf7631728e2754019790d
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Beta
+    :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_uom_domain
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_uom_domain/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_uom_domain
-    :alt: 10 automated tests · 100% code coverage
+    :alt: 21 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Până în 18.0, lista de unități de măsură dintr-un document conținea
 toate unitățile din categoria unității produsului: creai o dată „10 buc"
@@ -99,13 +102,140 @@ o achiziție se convertește oricum în unitatea produsului
 nu e activat), iar pe eCommerce numărul de unități disponibile schimbă
 comportamentul butonului „Adaugă în coș".
 
+Unitatea implicită de achiziție
+-------------------------------
+
+Până în 18.0 produsul avea o unitate de achiziție proprie
+(``uom_po_id``). În 19.0 câmpul a dispărut: unitatea de pe comandă vine
+doar de pe linia de furnizor valabilă la data comenzii. Dacă linia
+lipsește (produs nou, creat prin duplicare), a expirat (dată de sfârșit
+depășită) sau e pentru alt furnizor, comanda pune tăcut unitatea
+produsului. Exemplu real: cherestea cumpărată la mc și vândută la bucată
+- 4,894 mc au intrat în stoc ca 4,894 buc, la prețul unui metru cub pe
+bucată.
+
+Modulul adaugă pe produs, în tab-ul Achiziție, câmpul „Unitate implicită
+de achiziție", cu unitățile din arborele unității produsului -
+echivalentul lui ``uom_po_id`` din 18.0. Când e completat:
+
+- linia de furnizor nouă o preia automat;
+- pe comanda de achiziție, linia o preia când furnizorul nu are o linie
+  valabilă (lipsă, expirată sau pentru alt furnizor); linia de furnizor
+  valabilă are prioritate.
+
+Pe ambele linii se pot alege în continuare toate unitățile din același
+arbore, dar nu și unități din alt arbore (metri liniari în ml, bucăți în
+m²).
+
+Liniile de furnizor existente nu se modifică: dacă au altă unitate, se
+corectează manual, odată cu prețul, care e exprimat în unitatea liniei.
+
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Install the module and enable **Units of Measure** in **Inventory →
+Configuration → Settings**. No other configuration is needed: the unit
+lists are widened as soon as the module is installed. A new unit joins a
+tree through its reference unit (for example "Cutie 100 buc", reference
+Units, ratio 100); it does not have to be added to each product.
+
+1. **Set the default purchase unit** — on the product, **Purchase** tab,
+   fill in **Default Purchase Unit** (1) with the unit you buy in. Only
+   units convertible to the product's unit are offered. In the example,
+   the beam is stocked per piece of 0.0384 m³ and has no vendor line.
+
+   |Purchase tab of the product Grindă molid 8x8 cm, 6 m: no vendor
+   line, Default Purchase Unit (1) set to m³|
+
+2. **The request for quotation takes it** — create a request for
+   quotation (**Purchase → Orders → Requests for Quotation**, **New**)
+   and add the product. The line is in **m³** even though the vendor has
+   no pricelist line, and no other unit can be chosen. The proposed
+   price is the cost converted to m³. On receipt, the 4.50 m³ enter the
+   stock converted to pieces; without the module they would have entered
+   as 4.50 pieces.
+
+   |Request for quotation to Gater Bistrița SRL: the line of Grindă
+   molid 8x8 cm, 6 m is 4.50 in the highlighted unit m³, at 1,250.00,
+   amount 5,625.00 lei|
+
+3. **Choose any convertible unit** — for a product without a default
+   purchase unit, the **Unit** list of a request for quotation, purchase
+   order or vendor bill line offers every unit of the product's unit
+   tree. A product in Units with no packaging offers Cutie 100 buc,
+   Dozens, Pack of 6 and Units; it does not offer kg. Standard Odoo
+   would offer only Units. Next to each unit, the list shows what the
+   line quantity would mean in the product's unit (500 Cutie 100 buc =
+   50000 Units): changing the unit does not recalculate the quantity, so
+   correct both together.
+
+   |Request for quotation to Feronerie Nord SRL: the Unit list of the
+   Șurub autoforant 4,2x13 line shows Cutie 100 buc, Dozens, Pack of 6
+   and Units|
+
+4. **Vendor lines** — on the product, **Purchase** tab, the unit of a
+   vendor line can only be the product's unit or a unit of the same
+   tree. A unit from another tree (ml for a cable sold in meters) can no
+   longer be chosen. When the product has a default purchase unit, a new
+   vendor line takes it and its unit cannot be changed. Existing vendor
+   lines are not changed: when you correct their unit, correct their
+   price as well, since the price is expressed in the unit of the line.
+
+   |Purchase tab of the product Șurub autoforant 4,2x13: the Unit list
+   of the Feronerie Nord SRL vendor line shows Units, Pack of 6, Dozens
+   and Cutie 100 buc|
+
+Sales orders, customer invoices and stock moves keep the standard unit
+lists: customer invoices are sent with the UNECE code of the unit, and a
+unit without a mapped code would be declared as a piece.
+
+.. |Purchase tab of the product Grindă molid 8x8 cm, 6 m: no vendor line, Default Purchase Unit (1) set to m³| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_uom_domain/static/description/en/01_produs_um_implicita_achizitie.png
+.. |Request for quotation to Gater Bistrița SRL: the line of Grindă molid 8x8 cm, 6 m is 4.50 in the highlighted unit m³, at 1,250.00, amount 5,625.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_uom_domain/static/description/en/02_cerere_oferta_um_implicita.png
+.. |Request for quotation to Feronerie Nord SRL: the Unit list of the Șurub autoforant 4,2x13 line shows Cutie 100 buc, Dozens, Pack of 6 and Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_uom_domain/static/description/en/03_cerere_oferta_lista_um.png
+.. |Purchase tab of the product Șurub autoforant 4,2x13: the Unit list of the Feronerie Nord SRL vendor line shows Units, Pack of 6, Dozens and Cutie 100 buc| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_uom_domain/static/description/en/04_furnizor_lista_um.png
+
 Changelog
 =========
+
+20.0.1.2.1 (2026-11-03)
+-----------------------
+
+- ``readme/USAGE.md`` for the Apps Store: wider unit lists on purchases,
+  the vendor line restriction and the default purchase unit, with
+  English screenshots in ``static/description/en/``.
+- Consultant sheet ``readme/FISA_CONSULTANT.md`` with Romanian
+  screenshots, generated by ``tests/test_screenshots.py`` in both
+  languages.
+- ``i18n/ro.po``: Romanian translation of *Default Purchase Unit*, its
+  help and the constraint message.
+- ``tests/test_purchase_uom.py``: the test user also gets the Inventory
+  user group, so the product form test passes when ``stock`` is
+  installed in the same run.
+
+20.0.1.2.0 (2026-10-20)
+-----------------------
+
+- Default purchase unit on the product (``purchase_uom_id``, Purchase
+  tab), restricted to the units of the product unit's reference tree, as
+  ``uom_po_id`` was before 19.0. New vendor pricelist lines take it by
+  default, and a purchase order line takes it when the vendor has no
+  valid pricelist line (missing, expired or for another vendor); a valid
+  vendor line keeps priority. Both lines still offer every unit of the
+  same tree (``uom_id`` on both on 20.0). Odoo 19 removed ``uom_po_id``:
+  a new vendor line came out in the product unit, and without a valid
+  vendor line the order fell back to the product unit, so 4.894 m³ of
+  timber were received as 4.894 pieces.
+
+20.0.1.1.2 (2026-10-16)
+-----------------------
+
+- Development status raised from Beta to Production/Stable: the module
+  has been in production use at customers for a long time.
 
 20.0.1.1.1 (2026-10-09)
 -----------------------

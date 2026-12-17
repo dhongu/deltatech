@@ -23,6 +23,8 @@ it to the same currency as **Currency**.
 
 - The setting applies to the whole company: all products use the same price list
   currency; it cannot be chosen per product.
-- On installation every company gets EUR as **Price List Currency**. In a company
-  whose currency is not EUR, the existing sales prices are then read as EUR
-  amounts until the field is changed.
+- On installation, and when a company is created, the **Price List Currency** is the
+  currency of the company, so existing sales prices keep being read in that currency.
+  Choose another currency (for example EUR) only deliberately: the existing prices are
+  then read in the new currency, without conversion. If the field is empty, the product
+  currency is the company currency.
