@@ -1,3 +1,8 @@
+## 20.0.1.0.5 (2026-12-17)
+
+- Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
+- Docs: screenshots of the flow in the consultant sheet.
+
 ## 20.0.1.0.4 (2026-12-04)
 
 - Test: the view arch is read as text even when another installed module (e.g. `l10n_ro_config`) returns it as bytes.
