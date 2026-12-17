@@ -178,14 +178,38 @@ from the day after the (moved) due date.
 counted in working days may exceed 60 calendar days after the invoice
 date|
 
+Working schedule without working days
+-------------------------------------
+
+If the working schedule of the company has no working time, or the
+public holidays cover a whole year, the due date cannot be computed. An
+invoice with such a payment term is not confirmed and a configuration
+error is shown. Correct the working schedule or the public holidays,
+then confirm the invoice again. Odoo keeps the days of the working
+schedule in its cache: if the due dates still follow the old schedule,
+restart the server.
+
+|Error shown when the invoice is confirmed: no working day could be
+found in a year for the company, check its working schedule and its
+public holidays|
+
 .. |Resource Time Off list with the 16 Romanian public holidays of 2026, from New Year to the second day of Christmas, with no resource and no working schedule| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_working_days/static/description/en/01_sarbatori_legale.png
 .. |Payment term with a first line counted in Working Days, a second one in Calendar Days, Move to the Next Working Day ticked and the Preview for April 9, 2026 with the installments due on April 16 and May 11, 2026| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_working_days/static/description/en/02_termen_zile_lucratoare.png
 .. |Invoice of April 9 on the Journal Items tab: the income on 704000, the VAT on 442700 and the two receivable lines of 605.00 lei, highlighted, due on Apr 16 and May 11| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_working_days/static/description/en/04_factura_scadente.png
 .. |Printed invoice, in the language of the Romanian customer, with the installments due on 16.04.2026 and 11.05.2026| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_working_days/static/description/en/05_factura_tiparita.png
 .. |Payment term of 45 working days with the yellow warning that a line counted in working days may exceed 60 calendar days after the invoice date| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_working_days/static/description/en/03_avertisment_plafon_legal.png
+.. |Error shown when the invoice is confirmed: no working day could be found in a year for the company, check its working schedule and its public holidays| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_working_days/static/description/en/06_program_fara_zile_lucratoare.png
 
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-17)
+-----------------------
+
+- Fix: a company working schedule without any working time (or public
+  holidays covering a whole year) no longer hangs the due date
+  computation or yields a non-working due date. A configuration error is
+  raised instead.
 
 19.0.1.0.2 (2026-12-01)
 -----------------------
