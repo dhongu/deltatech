@@ -78,7 +78,9 @@ Date minime pentru demo:
 2. Introduceți sărbătorile legale ale anului (pasul 1 din flux), **fără resursă**.
 3. Instalați modulul. Liniile termenelor existente rămân pe **Zile calendaristice**, deci
    comportamentul standard nu se schimbă până nu modificați un termen.
-4. Înainte de sfârșitul fiecărui an, adăugați sărbătorile anului următor: facturile din decembrie
+4. Verificați că programul are cel puțin un interval de lucru și că sărbătorile nu acoperă un an
+   întreg; altfel scadența nu se poate calcula și factura nu se confirmă (pasul 6).
+5. Înainte de sfârșitul fiecărui an, adăugați sărbătorile anului următor: facturile din decembrie
    au scadențe în ianuarie.
 
 ## 6. Flux de utilizare
@@ -169,6 +171,16 @@ fiecăreia, iar **Data scadenței** din antet este scadența ultimei rate.
 Verificați că datele tipărite sunt aceleași cu cele din **Elemente jurnal** (pasul 4) înainte de a
 trimite factura clientului.
 
+### Pasul 6 — Programul de lucru fără zile lucrătoare
+
+Dacă programul de lucru al companiei nu are niciun interval de lucru (sau sărbătorile acoperă un an
+întreg), factura cu termen în zile lucrătoare sau cu mutare pe următoarea zi lucrătoare nu se
+confirmă: apare o eroare de configurare, iar factura rămâne în ciornă.
+
+![La Confirmare, fereastra de eroare spune că nu s-a găsit nicio zi lucrătoare într-un an pentru companie și cere verificarea programului de lucru și a sărbătorilor legale](../static/description/06_program_fara_zile_lucratoare.png)
+
+Corectați programul de lucru sau sărbătorile (secțiunea 5), apoi confirmați din nou factura.
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile. Nota facturii rămâne cea standard, de exemplu pentru factura
@@ -215,15 +227,18 @@ Data reducerii pentru plata anticipată și zilele de întârziere rămân în z
 - [ ] Factura postată are pe **Elemente jurnal** câte o linie 4111 pe rată, cu scadențele din
       previzualizare, iar suma ratelor egalează totalul.
 - [ ] Factura tipărită listează aceleași scadențe.
+- [ ] Cu programul de lucru fără niciun interval de lucru, confirmarea facturii dă eroarea de
+      configurare; după corectarea programului, factura se confirmă.
 - [ ] O factură postată înainte de modificarea termenului își păstrează scadențele; readusă în
       ciornă și postată din nou, primește scadențele noi.
 
 ## 9. Mesaje de eroare frecvente
 
-Modulul nu ridică mesaje de eroare proprii. Situațiile frecvente sunt rezultate neașteptate:
+Modulul are un singur mesaj de eroare propriu (primul rând); celelalte situații sunt rezultate neașteptate:
 
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
+| „Nu s-a găsit nicio zi lucrătoare într-un an pentru compania …. Verificați programul de lucru (nu are timp de lucru) și sărbătorile legale.” | programul de lucru al companiei nu are niciun interval de lucru, sau sărbătorile acoperă un an întreg | adăugați intervalele de lucru în program sau corectați sărbătorile, apoi confirmați din nou factura |
 | Scadența cade într-o sărbătoare | sărbătoarea lipsește sau are completată o **Resursă**, alt program de lucru ori altă companie | introduceți sărbătoarea fără resursă, pentru compania facturii, fără program sau cu programul companiei |
 | Scadența cade pe o zi lucrătoare greșită în jurul sărbătorii | fusul orar al companiei nu e Europe/Bucharest, iar sărbătoarea se întinde pe altă zi | setați **Fus orar** pe companie (**Setări → Utilizatori & Companii → Companii**) și reintroduceți sărbătoarea de la 00:00 la 23:59 |
 | O sărbătoare introdusă e ignorată | are **Se consideră ca** = **Program de lucru** (de ex. un training) | lăsați **Se consideră ca** = **Absență** pentru sărbătorile legale |
@@ -246,6 +261,7 @@ Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `Sc
 | `03_avertisment_plafon_legal.png` | avertismentul de plafon pe termenul de 45 de zile lucrătoare |
 | `04_factura_scadente.png` | factura din 09.04.2026, Elemente jurnal cu liniile 4111 scadente la 16 apr. și 11 mai |
 | `05_factura_tiparita.png` | factura tipărită, cu ratele și scadențele lor |
+| `06_program_fara_zile_lucratoare.png` | eroarea de la confirmare când programul de lucru nu are zile lucrătoare |
 
 Aceleași ecrane, în engleză, sunt în `static/description/en/` pentru `readme/USAGE.md`, alături de
 GIF-ul demo `en/demo.gif` al paginii Odoo Apps. Regenerare:
