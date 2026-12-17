@@ -27,6 +27,10 @@ If the bill uses another tax mode (*Tax Incl.* / *Tax Excl.*) than the single pu
 from, **Confirm** stops and adds nothing. While the bill is a draft, switch it to the order's tax mode, correct the
 unit prices (they are not recalculated) and click **Confirm** again.
 
+If that single purchase order is in another currency than the bill, the new lines are added to it and the order keeps
+its currency: the unit price is converted from the bill currency at the bill date. For example, with a rate of
+2 EUR = 1 USD, a bill line of EUR 100 is added to a USD order at USD 50.
+
 ## Confirm the Order and Post the Bill
 
 1. Click the **Purchases** smart button. The order is a request for quotation with the vendor, the bill

@@ -1,3 +1,9 @@
+## 20.0.2.0.9 (2026-12-17)
+
+- [FIX] When a vendor bill adds its unmatched products to an existing purchase order in another currency, the unit
+  price is converted from the bill currency to the order currency at the bill date (EUR 100 becomes USD 50 at a 2:1
+  rate, not USD 100) (#4130). Consultant sheet (steps 2-3, checks), description and usage guide updated.
+
 ## 20.0.2.0.8 (2026-12-17)
 
 - [FIX] The purchase order generated from a vendor bill takes the tax mode of the bill (prices tax included or tax

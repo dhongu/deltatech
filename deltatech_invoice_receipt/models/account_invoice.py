@@ -113,6 +113,16 @@ class AccountInvoice(models.Model):
                     )
 
                 for line in lines_without_purchase:
+                    price_unit = line.price_unit
+                    if invoice.currency_id != purchase_order.currency_id:
+                        # A reused order keeps its own currency: convert the bill price at the bill date.
+                        price_unit = invoice.currency_id._convert(
+                            price_unit,
+                            purchase_order.currency_id,
+                            invoice.company_id,
+                            invoice.invoice_date,
+                            round=False,
+                        )
                     line_po = (
                         self.env["purchase.order.line"]
                         .with_company(invoice.company_id)
@@ -124,7 +134,7 @@ class AccountInvoice(models.Model):
                                 "product_id": line.product_id.id,
                                 "uom_id": line.product_uom_id.id,
                                 "name": line.name,
-                                "price_unit": line.price_unit,
+                                "price_unit": price_unit,
                                 "product_qty": line.quantity,
                                 "discount": line.discount,
                                 "tax_ids": [(6, 0, line.tax_ids.ids)],

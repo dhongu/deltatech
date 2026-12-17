@@ -189,6 +189,46 @@ class TestAccountInvoice(TransactionCase):
         self.assertEqual(order.order_line, original)
         self.assertEqual(original.product_qty, 10)
 
+    def test_partial_bill_converts_price_to_reused_order_currency(self):
+        """A foreign-currency bill adds its lines to the reused order at the converted price (#4130)."""
+        company_currency = self.env.company.currency_id
+        foreign = self.env.ref("base.EUR") if company_currency != self.env.ref("base.EUR") else self.env.ref("base.USD")
+        foreign.active = True
+        # 2 foreign units for 1 company unit: 100 on the bill is 50 on the order
+        self.env["res.currency.rate"].create(
+            {"name": "2024-07-31", "rate": 2.0, "currency_id": foreign.id, "company_id": self.env.company.id}
+        )
+        order = self._create_confirmed_purchase()
+        order.order_line.price_unit = 50
+        self.assertEqual(order.currency_id, company_currency)
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "currency_id": foreign.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "purchase_line_id": order.order_line.id,
+                            "product_id": self.product.id,
+                            "quantity": 5,
+                            "price_unit": 100,
+                            "tax_ids": [(5, 0, 0)],
+                        },
+                    ),
+                    (0, 0, {"product_id": new.id, "quantity": 1, "price_unit": 100, "tax_ids": [(5, 0, 0)]}),
+                ],
+            }
+        )
+        invoice.add_to_purchase()
+        added = order.order_line.filtered(lambda line: line.product_id == new)
+        self.assertEqual(len(added), 1, "The existing order is reused.")
+        self.assertAlmostEqual(added.price_unit, 50.0)
+
     def _assert_received(self, purchase_order, qty, location=None):
         receipts = purchase_order.picking_ids.filtered(lambda p: p.picking_type_id.code == "incoming")
         self.assertEqual(receipts.mapped("state"), ["done"], "The receipt should be validated, without backorder.")

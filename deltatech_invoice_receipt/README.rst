@@ -38,8 +38,10 @@ currency and the tax mode (prices tax included or excluded) of the bill,
 or, when the other lines of the bill already come from a single purchase
 order, that order. The order lines take the product, unit, quantity,
 unit price, discount and taxes of the bill lines, and the bill lines are
-linked to them. A note with a link to the new order is posted on the
-bill.
+linked to them. On an existing order in another currency, the unit price
+is converted from the bill currency to the order currency at the bill
+date (EUR 100 becomes USD 50 at a 2:1 rate), and the order keeps its
+currency. A note with a link to the new order is posted on the bill.
 
 **Confirm the order, then post the bill.** A new order is created as a
 request for quotation, so posting stops with the message *Please confirm
@@ -113,6 +115,12 @@ single purchase order its other lines come from, **Confirm** stops and
 adds nothing. While the bill is a draft, switch it to the order's tax
 mode, correct the unit prices (they are not recalculated) and click
 **Confirm** again.
+
+If that single purchase order is in another currency than the bill, the
+new lines are added to it and the order keeps its currency: the unit
+price is converted from the bill currency at the bill date. For example,
+with a rate of 2 EUR = 1 USD, a bill line of EUR 100 is added to a USD
+order at USD 50.
 
 Confirm the Order and Post the Bill
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -196,8 +204,17 @@ Validate button|
 Changelog
 =========
 
-20.0.2.0.8 (2026-12-17)
+20.0.2.0.9 (2026-12-17)
 -----------------------
+
+- [FIX] When a vendor bill adds its unmatched products to an existing
+  purchase order in another currency, the unit price is converted from
+  the bill currency to the order currency at the bill date (EUR 100
+  becomes USD 50 at a 2:1 rate, not USD 100) (#4130). Consultant sheet
+  (steps 2-3, checks), description and usage guide updated.
+
+20.0.2.0.8 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - [FIX] The purchase order generated from a vendor bill takes the tax
   mode of the bill (prices tax included or tax excluded). A tax-included

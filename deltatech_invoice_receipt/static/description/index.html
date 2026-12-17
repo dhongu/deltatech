@@ -67,7 +67,10 @@ reference, the fiscal position, the currency and the tax mode (prices tax includ
 excluded) of the bill, or, when the other
 lines of the bill already come from a single purchase order, that order. The
 order lines take the product, unit, quantity, unit price, discount and taxes of
-the bill lines, and the bill lines are linked to them. A note with a link to the
+the bill lines, and the bill lines are linked to them. On an existing order in
+another currency, the unit price is converted from the bill currency to the order
+currency at the bill date (EUR 100 becomes USD 50 at a 2:1 rate), and the order
+keeps its currency. A note with a link to the
 new order is posted on the bill.</p>
 <p><strong>Confirm the order, then post the bill.</strong> A new order is created as a request
 for quotation, so posting stops with the message <em>Please confirm purchase order
@@ -128,6 +131,9 @@ goods, is added to the order as a new line.</p>
 <p>If the bill uses another tax mode (<em>Tax Incl.</em> / <em>Tax Excl.</em>) than the single purchase order its other lines come
 from, <strong>Confirm</strong> stops and adds nothing. While the bill is a draft, switch it to the order's tax mode, correct the
 unit prices (they are not recalculated) and click <strong>Confirm</strong> again.</p>
+<p>If that single purchase order is in another currency than the bill, the new lines are added to it and the order keeps
+its currency: the unit price is converted from the bill currency at the bill date. For example, with a rate of
+2 EUR = 1 USD, a bill line of EUR 100 is added to a USD order at USD 50.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Confirm the Order and Post the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Bill</span></h2>
 <ol>
 <li>Click the <strong>Purchases</strong> smart button. The order is a request for quotation with the vendor, the bill
@@ -243,6 +249,12 @@ The return transfer is validated manually.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>[FIX] When a vendor bill adds its unmatched products to an existing purchase order in another currency, the unit
+  price is converted from the bill currency to the order currency at the bill date (EUR 100 becomes USD 50 at a 2:1
+  rate, not USD 100) (#4130). Consultant sheet (steps 2-3, checks), description and usage guide updated.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
 <ul>
 <li>[FIX] The purchase order generated from a vendor bill takes the tax mode of the bill (prices tax included or tax
