@@ -133,6 +133,13 @@ Usage
 Changelog
 =========
 
+20.0.1.0.5 (2026-12-17)
+-----------------------
+
+- Removed the unused, fully commented-out ``account_invoice.py``. Added
+  a test for receipts whose quantity is below the rounding of the
+  product unit of measure. No change in behavior.
+
 20.0.1.0.4 (2026-12-10)
 -----------------------
 

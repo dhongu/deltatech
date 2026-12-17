@@ -1,3 +1,7 @@
+## 20.0.1.0.5 (2026-12-17)
+
+- Removed the unused, fully commented-out `account_invoice.py`. Added a test for receipts whose quantity is below the rounding of the product unit of measure. No change in behavior.
+
 ## 20.0.1.0.4 (2026-12-10)
 
 - "Confirm, Receipt and Bill" now also confirms a request for quotation that was already sent; before, it skipped the confirmation and could create a bill with zero quantities (#3387).
