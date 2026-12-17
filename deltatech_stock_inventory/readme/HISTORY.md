@@ -1,3 +1,11 @@
+## 20.0.2.10.11 (2026-12-17)
+
+- *Cancel Inventory* on an in-progress inventory now also discards its pending count on the stock
+  quants (counted quantity, *counted* flag, assigned user and the link to the document). Before,
+  the canceled quantity stayed on the quant and a later *Apply* from the standard adjustment screen
+  posted it into a new validated inventory. Quants also counted by another inventory in progress
+  are left untouched (#4115).
+
 ## 20.0.2.10.10 (2026-12-16)
 
 - *Cancel Inventory* / *Set to Draft* (`action_cancel_draft`) now refuses a validated inventory
