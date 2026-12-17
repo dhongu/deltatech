@@ -63,7 +63,8 @@ purchase order for you, and the receipt is validated when the bill is posted.</p
 <p><strong>Purchase order created from the bill.</strong> When you click <strong>Confirm</strong> on a vendor
 bill, every line with a storable product that is not linked to a purchase order
 is put on a purchase order: a new order with the vendor, the bill date, the bill
-reference, the fiscal position and the currency of the bill, or, when the other
+reference, the fiscal position, the currency and the tax mode (prices tax included or
+excluded) of the bill, or, when the other
 lines of the bill already come from a single purchase order, that order. The
 order lines take the product, unit, quantity, unit price, discount and taxes of
 the bill lines, and the bill lines are linked to them. A note with a link to the
@@ -238,6 +239,12 @@ The return transfer is validated manually.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>[FIX] The purchase order generated from a vendor bill takes the tax mode of the bill (prices tax included or tax
+  excluded). A tax-included bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41. Adding lines to an
+  existing linked order with a different tax mode is blocked (#4129).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
 <ul>
 <li>[FIX] Port of 19.0.2.0.9: confirming a partially matched vendor bill no longer adds again, on the linked purchase

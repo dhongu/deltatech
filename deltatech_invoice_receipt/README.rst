@@ -33,12 +33,13 @@ when the bill is posted.
 **Purchase order created from the bill.** When you click **Confirm** on
 a vendor bill, every line with a storable product that is not linked to
 a purchase order is put on a purchase order: a new order with the
-vendor, the bill date, the bill reference, the fiscal position and the
-currency of the bill, or, when the other lines of the bill already come
-from a single purchase order, that order. The order lines take the
-product, unit, quantity, unit price, discount and taxes of the bill
-lines, and the bill lines are linked to them. A note with a link to the
-new order is posted on the bill.
+vendor, the bill date, the bill reference, the fiscal position, the
+currency and the tax mode (prices tax included or excluded) of the bill,
+or, when the other lines of the bill already come from a single purchase
+order, that order. The order lines take the product, unit, quantity,
+unit price, discount and taxes of the bill lines, and the bill lines are
+linked to them. A note with a link to the new order is posted on the
+bill.
 
 **Confirm the order, then post the bill.** A new order is created as a
 request for quotation, so posting stops with the message *Please confirm
@@ -187,8 +188,17 @@ Validate button|
 Changelog
 =========
 
-20.0.2.0.7 (2026-12-16)
+20.0.2.0.8 (2026-12-17)
 -----------------------
+
+- [FIX] The purchase order generated from a vendor bill takes the tax
+  mode of the bill (prices tax included or tax excluded). A tax-included
+  bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41.
+  Adding lines to an existing linked order with a different tax mode is
+  blocked (#4129).
+
+20.0.2.0.7 (2026-12-16)
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - [FIX] Port of 19.0.2.0.9: confirming a partially matched vendor bill
   no longer adds again, on the linked purchase order, a product that is

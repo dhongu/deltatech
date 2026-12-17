@@ -237,6 +237,44 @@ class TestAccountInvoice(TransactionCase):
 
         self._assert_received(purchase_order, 5, location=warehouse.wh_input_stock_loc_id)
 
+    def _tax_included_bill(self, tax, extra_line_vals=None):
+        line_vals = {"product_id": self.product.id, "quantity": 1, "price_unit": 121, "tax_ids": [(6, 0, tax.ids)]}
+        line_vals.update(extra_line_vals or {})
+        return self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "document_tax_mode": "tax_included",
+                "invoice_line_ids": [(0, 0, line_vals)],
+            }
+        )
+
+    def test_generated_order_keeps_bill_tax_mode(self):
+        """A tax-included bill must not become an order that taxes the gross price again (#4129)."""
+        self.env.company.account_price_include = "tax_excluded"
+        tax = self.Tax.create({"name": "VAT 21", "amount": 21, "type_tax_use": "purchase"})
+        invoice = self._tax_included_bill(tax)
+        self.assertEqual((invoice.amount_untaxed, invoice.amount_tax, invoice.amount_total), (100, 21, 121))
+
+        invoice.add_to_purchase()
+
+        order = self.PurchaseOrder.search([("from_invoice_id", "=", invoice.id)])
+        self.assertEqual(order.document_tax_mode, "tax_included")
+        self.assertEqual(order.order_line.price_unit, 121)
+        self.assertEqual((order.amount_untaxed, order.amount_tax, order.amount_total), (100, 21, 121))
+
+    def test_existing_order_with_other_tax_mode_is_blocked(self):
+        """Lines added to a linked order would change meaning if the order uses another tax mode."""
+        self.env.company.account_price_include = "tax_excluded"
+        order = self._create_confirmed_purchase()
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self._partial_bill(order, [new])
+        invoice.document_tax_mode = "tax_included"
+        with self.assertRaisesRegex(UserError, "same tax mode"):
+            invoice.add_to_purchase()
+        self.assertEqual(len(order.order_line), 1)
+
 
 class TestStockPicking(TransactionCase):
     def setUp(self):
