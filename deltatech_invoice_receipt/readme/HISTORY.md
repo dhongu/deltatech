@@ -2,7 +2,8 @@
 
 - [FIX] The purchase order generated from a vendor bill takes the tax mode of the bill (prices tax included or tax
   excluded). A tax-included bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41. Adding lines to an
-  existing linked order with a different tax mode is blocked (#4129).
+  existing linked order with a different tax mode is blocked (#4129). Consultant sheet updated (steps 2-3,
+  checks and error messages).
 
 ## 20.0.2.0.7 (2026-12-16)
 

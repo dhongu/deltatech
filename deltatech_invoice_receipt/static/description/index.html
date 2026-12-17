@@ -125,10 +125,14 @@ Match the bill lines with the <strong>PO Matching</strong> smart button, then cl
 update the purchase order first.</p>
 <p>When the order line is already fully billed through this bill, a further line with the same product, such as free
 goods, is added to the order as a new line.</p>
+<p>If the bill uses another tax mode (<em>Tax Incl.</em> / <em>Tax Excl.</em>) than the single purchase order its other lines come
+from, <strong>Confirm</strong> stops and adds nothing. While the bill is a draft, switch it to the order's tax mode, correct the
+unit prices (they are not recalculated) and click <strong>Confirm</strong> again.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Confirm the Order and Post the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Bill</span></h2>
 <ol>
 <li>Click the <strong>Purchases</strong> smart button. The order is a request for quotation with the vendor, the bill
-   reference, the products, quantities, prices, discounts and taxes of the bill.</li>
+   reference, the tax mode (<em>Tax Incl.</em> / <em>Tax Excl.</em>), the products, quantities, prices, discounts and taxes
+   of the bill. Its untaxed amount, taxes and total match the bill.</li>
 <li>Click <strong>Confirm Order</strong>.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -243,7 +247,8 @@ The return transfer is validated manually.</p>
 <ul>
 <li>[FIX] The purchase order generated from a vendor bill takes the tax mode of the bill (prices tax included or tax
   excluded). A tax-included bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41. Adding lines to an
-  existing linked order with a different tax mode is blocked (#4129).</li>
+  existing linked order with a different tax mode is blocked (#4129). Consultant sheet updated (steps 2-3,
+  checks and error messages).</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
 <ul>

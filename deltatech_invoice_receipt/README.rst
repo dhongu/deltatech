@@ -108,12 +108,20 @@ When the order line is already fully billed through this bill, a further
 line with the same product, such as free goods, is added to the order as
 a new line.
 
+If the bill uses another tax mode (*Tax Incl.* / *Tax Excl.*) than the
+single purchase order its other lines come from, **Confirm** stops and
+adds nothing. While the bill is a draft, switch it to the order's tax
+mode, correct the unit prices (they are not recalculated) and click
+**Confirm** again.
+
 Confirm the Order and Post the Bill
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Click the **Purchases** smart button. The order is a request for
-   quotation with the vendor, the bill reference, the products,
-   quantities, prices, discounts and taxes of the bill.
+   quotation with the vendor, the bill reference, the tax mode (*Tax
+   Incl.* / *Tax Excl.*), the products, quantities, prices, discounts
+   and taxes of the bill. Its untaxed amount, taxes and total match the
+   bill.
 2. Click **Confirm Order**.
 
 |Generated request for quotation: vendor reference, two lines with the
@@ -195,7 +203,8 @@ Changelog
   mode of the bill (prices tax included or tax excluded). A tax-included
   bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41.
   Adding lines to an existing linked order with a different tax mode is
-  blocked (#4129).
+  blocked (#4129). Consultant sheet updated (steps 2-3, checks and error
+  messages).
 
 20.0.2.0.7 (2026-12-16)
 ~~~~~~~~~~~~~~~~~~~~~~~
