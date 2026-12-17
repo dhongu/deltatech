@@ -263,20 +263,38 @@ class ScreenshotCase(HttpCase):
         Vezi ``activate_ro_lang`` pentru de ce instalarea termenilor rulează mereu. ``en_US``
         e limba sursă a termenilor, deci nu are ce instala: doar se setează pe utilizator.
         No-op dacă limba nu poate fi activată.
+
+        Rulează cu ``sudo()``: e pregătire de test, iar în Odoo 20 testele rulează ca utilizator
+        obișnuit. Încărcarea termenilor scrie traduceri pe toate modelele instalate (ex.
+        ``hr.salary.rule`` cu payroll), deci fără ``sudo()`` dă ``AccessError``. Activarea
+        limbii și setarea ei pe utilizator sunt separate de încărcarea termenilor: dacă termenii
+        nu se pot încărca, limba se setează totuși, ca să nu iasă toate capturile în engleză.
         """
         env = cls.env
         try:
             if code != "en_US":
-                lang = env["res.lang"].with_context(active_test=False).search([("code", "=", code)], limit=1)
-                if lang:
-                    # activează limba (dacă nu e) + încarcă termenii tuturor modulelor instalate
-                    env["base.language.install"].create(
-                        {"lang_ids": [(6, 0, lang.ids)], "overwrite": False}
-                    ).lang_install()
-            (user or env.ref("base.user_admin")).lang = code
+                lang = env["res.lang"].sudo().with_context(active_test=False).search([("code", "=", code)], limit=1)
+                if not lang:
+                    _logger.info("Screenshots: limba %s nu există, rămânem pe EN", code)
+                    return
+                lang.active = True
+                try:
+                    # încarcă termenii tuturor modulelor instalate; savepoint-ul păstrează tranzacția
+                    # validă dacă eroarea vine din baza de date
+                    with env.cr.savepoint():
+                        env["base.language.install"].sudo().create(
+                            {"lang_ids": [(6, 0, lang.ids)], "overwrite": False}
+                        ).lang_install()
+                except Exception:  # noqa: BLE001 - termenii lipsă nu trebuie să anuleze limba
+                    _logger.info(
+                        "Screenshots: încărcarea termenilor pentru %s a eșuat; setăm totuși limba",
+                        code,
+                        exc_info=True,
+                    )
+            (user or env.ref("base.user_admin")).sudo().lang = code
             env.flush_all()
-        except Exception:  # noqa: BLE001 - dacă limba nu e disponibilă, rămânem pe EN
-            _logger.debug("Screenshots: limba %s nu e disponibilă, rămânem pe EN", code, exc_info=True)
+        except Exception:  # noqa: BLE001 - dacă limba nu poate fi setată, rămânem pe EN
+            _logger.info("Screenshots: limba %s nu poate fi setată, rămânem pe EN", code, exc_info=True)
 
     @classmethod
     def force_light_theme(cls):
