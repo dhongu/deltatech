@@ -136,6 +136,17 @@ class TestPaymentTermWorkingDays(AccountTestInvoicingCommon):
         with self.assertRaises(UserError):
             self._invoice(self._term(1, "calendar", postpone=True), "2026-03-06")
 
+    def test_schedule_changed_after_first_invoice(self):
+        # Friday 2026-03-06 + 1 working day = Monday
+        term = self._term(1)
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 9))
+        # the company no longer works on Monday: the next invoice follows the new schedule at once
+        self.calendar.attendance_ids.filtered(lambda att: att.dayofweek == "0").unlink()
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 10))
+        # and Saturday becomes a working day
+        self.calendar.attendance_ids = [Command.create({"dayofweek": "5", "hour_from": 8, "hour_to": 12})]
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 7))
+
     def test_calendar_term_unchanged(self):
         invoice = self._invoice(self._term(3, "calendar"), "2026-03-06")
         self.assertEqual(invoice.invoice_date_due, date(2026, 3, 9))
