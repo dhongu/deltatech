@@ -7,5 +7,5 @@
     "Credit notes and draft vendor bills",
     "Failure reason with Retry button"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/03_factura_client_postata.png", "crop": [0, 0, 520]}
 }
