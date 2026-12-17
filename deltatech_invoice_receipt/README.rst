@@ -187,8 +187,16 @@ Validate button|
 Changelog
 =========
 
-20.0.2.0.7 (2026-12-16)
+20.0.2.0.8 (2026-12-17)
 -----------------------
+
+- [FIX] When a vendor bill adds its unmatched products to an existing
+  purchase order in another currency, the unit price is converted from
+  the bill currency to the order currency at the bill date (EUR 100
+  becomes USD 50 at a 2:1 rate, not USD 100) (#4130).
+
+20.0.2.0.7 (2026-12-16)
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - [FIX] Port of 19.0.2.0.9: confirming a partially matched vendor bill
   no longer adds again, on the linked purchase order, a product that is
