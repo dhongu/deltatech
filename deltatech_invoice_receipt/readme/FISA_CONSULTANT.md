@@ -103,7 +103,8 @@ produs (de exemplu marfă gratuită) se adaugă pe comandă ca linie nouă.
 ### Pasul 2 — Comanda de achiziție se generează din factură
 
 La prima apăsare pe **Confirmă**, modulul pune pe o comandă liniile stocabile fără comandă: furnizorul,
-data facturii, **Referința furnizorului** (referința facturii), poziția fiscală și moneda facturii, iar liniile
+data facturii, **Referința furnizorului** (referința facturii), poziția fiscală, moneda și modul de taxare al
+facturii (prețuri cu TVA inclus sau exclus, badge-ul *Tax Incl.* / *Tax Excl.* de deasupra liniilor), iar liniile
 preiau produsul, unitatea, cantitatea, prețul, discountul și taxele. Factura rămâne **Ciornă** și primește
 butonul inteligent **Achiziții** către comandă, iar pe factură se postează o notă cu legătura către ea.
 
@@ -111,11 +112,24 @@ butonul inteligent **Achiziții** către comandă, iar pe factură se postează 
 
 Comanda are compania **facturii**, nu cea activă în sesiune (vezi pasul 7).
 
+**Modul de taxare:** prețul copiat pe comandă are același înțeles ca pe factură. O factură cu prețuri cu TVA
+inclus (*Tax Incl.*), cu o linie de 121 lei și TVA 21%, dă o comandă tot cu TVA inclus: bază 100, TVA 21,
+total 121, chiar dacă firma lucrează implicit cu prețuri fără TVA.
+
+**Comandă deja legată, cu alt mod de taxare:** dacă celelalte linii ale facturii vin dintr-o **singură** comandă
+care are alt mod de taxare decât factura, iar factura are linii noi cu produse stocabile, **Confirmă** se oprește
+cu mesajul *The bill uses Tax Incl. prices, but purchase order P00012 uses Tax Excl. prices. Use the same tax mode
+on both before posting.* și nu adaugă nicio linie pe comandă. Cât factura e în ciornă, schimbați badge-ul de
+deasupra liniilor (*Tax Incl.* / *Tax Excl.*) la modul comenzii. Prețul unitar nu se recalculează: corectați-l
+ca totalul facturii să rămână cel de pe documentul furnizorului, apoi **Confirmă** din nou. O comandă confirmată
+nu-și mai poate schimba modul de taxare, deci se aliniază factura.
+
 ### Pasul 3 — Verificați comanda generată
 
 **Achiziții → Comenzi → Cereri de ofertă** (sau butonul **Achiziții** de pe factură). Comanda este o
-**cerere de ofertă**, nu e confirmată automat. Verificați furnizorul, referința furnizorului și liniile
-(cantitate, preț, discount, taxe), apoi apăsați **Confirmă comanda**.
+**cerere de ofertă**, nu e confirmată automat. Verificați furnizorul, referința furnizorului, modul de taxare
+(același cu al facturii) și liniile (cantitate, preț, discount, taxe), apoi totalurile: fără taxă, taxe și
+total trebuie să fie cele ale facturii. Apoi apăsați **Confirmă comanda**.
 
 ![Cererea de ofertă generată din factură: furnizor Papetărie Distribuție SRL, referința furnizorului FF-2026-0105, două linii cu coloana de reducere; butonul Confirmă comanda și câmpul Referința furnizorului sunt marcate](static/description/03_comanda_generata.png)
 
@@ -207,6 +221,12 @@ transferului de retur; configurarea categoriilor și a conturilor de stoc; notel
 - [ ] La prima **Confirmă**, factura rămâne ciornă, apare butonul **Achiziții** și o notă cu legătura către comandă.
 - [ ] Comanda generată e **Cerere de ofertă** și are compania facturii (tab **Alte informații → Companie**).
 - [ ] Liniile comenzii au aceeași cantitate, același preț, același discount și aceleași taxe ca linia facturii.
+- [ ] Comanda generată are modul de taxare al facturii (*Tax Incl.* / *Tax Excl.*) și aceleași totaluri: fără
+  taxă, taxe, total. Test: firmă cu prețuri fără TVA, factură *Tax Incl.* de 121 lei cu TVA 21% → comanda are
+  100 + 21 = 121, nu 146,41.
+- [ ] Factură cu o linie potrivită pe o comandă *Tax Excl.* și o linie nouă cu produs stocabil, setată *Tax Incl.*:
+  **Confirmă** se oprește cu mesajul *The bill uses Tax Incl. prices, but purchase order … uses Tax Excl. prices…*,
+  iar comanda rămâne cu liniile inițiale.
 - [ ] A doua **Confirmă** înainte de confirmarea comenzii nu postează factura (notificarea *Please confirm purchase order…*).
 - [ ] După confirmarea comenzii și a doua **Confirmă**, factura e **Postat**, iar recepția e **Efectuat**.
 - [ ] Nota de evaluare a stocului există în jurnalul **Evaluarea stocurilor**, cu valoarea corectă (cantitate × preț, după discount).
@@ -221,6 +241,7 @@ transferului de retur; configurarea categoriilor și a conturilor de stoc; notel
 | Vă rugăm să introduceți data facturii | **Confirmă** pe o factură de furnizor fără **Data facturii** | Completați data facturii |
 | Please confirm purchase order before posting invoice (notificare; titlul *Confirm purchase order*) | Comanda generată e încă cerere de ofertă | Deschideți comanda din butonul **Achiziții**, apăsați **Confirmă comanda**, apoi **Confirmă** pe factură. Textul notificării nu e tradus în română |
 | Produse aflate deja pe o comandă de achiziție asociată: … | Factură asociată parțial: produsul de pe o linie neasociată există pe comanda legată, pe o linie neasociată facturii sau cu cantitate rămasă de facturat | Asociați linia facturii cu linia comenzii din butonul **Potrivire CA**, apoi **Confirmă**. Pentru o cantitate suplimentară, actualizați întâi comanda |
+| The bill uses … prices, but purchase order … uses … prices. Use the same tax mode on both before posting. | Factura are alt mod de taxare (prețuri cu TVA inclus sau exclus) decât singura comandă de achiziție deja legată, iar factura are linii noi cu produse stocabile | Cât factura e în ciornă, schimbați badge-ul *Tax Incl.* / *Tax Excl.* la modul comenzii și corectați prețul unitar (nu se recalculează), ca totalul să rămână cel al furnizorului, apoi **Confirmă**. Exemplu: *The bill uses Tax Incl. prices, but purchase order P00012 uses Tax Excl. prices…*. Textul nu e tradus în română |
 | Solicitarea de transfer nu poate fi validată! | Recepția nu poate fi rezervată la postare (de exemplu configurare de locații) | Verificați recepția și configurarea depozitului |
 
 ## 10. Capturi de ecran
