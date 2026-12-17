@@ -1,3 +1,11 @@
+## 20.0.2.10.14 (2026-12-17)
+
+- The *Merge inventories* wizard now refuses inventories from different companies, a merge company
+  that differs from the company of the selected inventories, and a location of another company. It
+  merged them into one document of the wizard company, so lines of another company took the wizard
+  company while their locations stayed in the other company, and the original documents were
+  deleted. The wizard now proposes the company of the selected inventories (#4134).
+
 ## 20.0.2.10.13 (2026-12-17)
 
 - The daily replenishment grouping (*Grupare*) of *Product Replenish* now includes the company in
