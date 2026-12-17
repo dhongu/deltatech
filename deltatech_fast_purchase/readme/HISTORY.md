@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-17)
+
+- Fixed the receipt of a quantity below the rounding of the product unit of measure (for example 1 g of a product kept in kg) when the system parameter `stock.propagate_uom` is `1`: the receipt is validated again. Version 19.0.1.0.5 left it open, with nothing received.
+
 ## 19.0.1.0.5 (2026-12-17)
 
 - Removed the unreachable `_set_quantity_done` call from `receipt_to_stock` and the unused, fully commented-out `account_invoice.py`. Fixed a typo in the Romanian translation. No change in behavior.
