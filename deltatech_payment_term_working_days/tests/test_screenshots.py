@@ -246,8 +246,6 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
         self.capture_screenshots(self._shots(), viewport=(1500, 1000), **options)
         # 6. a working schedule without any working time: the invoice cannot be confirmed
         self.env.company.resource_calendar_id.attendance_ids.unlink()
-        # Odoo keeps the working hours in the ORM cache and does not clear it with the schedule
-        self.env.registry.clear_cache()
         self.env.flush_all()
         invoices = self.env.ref("account.action_move_out_invoice").id
         self.capture_screenshots(
