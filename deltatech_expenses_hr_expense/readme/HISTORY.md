@@ -1,3 +1,10 @@
+## 19.0.1.1.4 (2026-12-07)
+
+- Only expenses paid by the employee (**Paid By** = Employee) can be taken into an expenses
+  deduction. Expenses paid by the company (**Paid By** = Company) are no longer offered by the
+  wizard and are refused on import: they stay on the standard Expenses flow, which records the
+  company payment, instead of being settled from the employee's cash advance (EXPHR-002).
+
 ## 19.0.1.1.3 (2026-11-24)
 
 - Interface texts (button, wizard, server action, error messages, field helps and the
