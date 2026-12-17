@@ -254,6 +254,19 @@ the synthetic stock account:
 Changelog
 =========
 
+20.0.1.0.2 (2026-12-17)
+-----------------------
+
+- Fixed: the stock of other owners (consignment) in the source location
+  no longer blocks the disassembly. The reservation takes only the own
+  stock of the company (without an owner or owned by the company) before
+  the removal strategy picks the quants, so older consigned stock is
+  left untouched and the own stock is used. If the own stock is not
+  enough, the report shows the "Not enough stock" error (#4133).
+- Consultant sheet: the error table describes the consigned stock left
+  out of the reservation and the "Not enough stock" error when the own
+  stock is not enough.
+
 20.0.1.0.1 (2026-12-17)
 -----------------------
 
