@@ -16,11 +16,14 @@ Invoice Weight
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_weight
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_invoice_weight/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_invoice_weight
     :alt: 8 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Shows the total net and gross weight of the goods on sale orders,
 purchase orders and invoices, and prints the weights on the invoice, for
@@ -49,13 +52,16 @@ not update existing documents.
 
 **Weight on the printed invoice.** When the invoice has a gross weight,
 the gross and net weights are printed under the payment communication.
+Odoo prints that communication only on customer invoices (and vendor
+refunds) with a payment reference, so the weights do not appear on
+customer credit notes or vendor bills.
 
 Configuration
 -------------
 
 Set the **Weight** of each product on the product form, *Inventory* tab.
-The weight unit (kilograms or pounds) is chosen in *Inventory >
-Configuration > Settings*.
+The weight unit (kilograms or pounds) is chosen in *Settings > General
+Settings*, section *Units of Measure*.
 
 Limitations
 -----------
@@ -68,6 +74,38 @@ Limitations
 
 .. contents::
    :local:
+
+Usage
+=====
+
+Set the **Weight** of each product on the product form, *Inventory* tab,
+*Logistics* group. The net weight comes from the product net weight
+field shown by the Romanian stock localization or by Document Weight.
+
+**Sales and purchase orders.** Open the **Weight** tab of a quotation,
+sales order, request for quotation or purchase order: **Gross Weight**
+and **Net Weight** show the total over the product lines. For example,
+10 units of a product weighing 1.5 kg gross and 1.2 kg net give 15 kg
+and 12 kg.
+
+**Invoices and bills.** In the *Other Info* tab, after *Fiscal
+Position*, the invoice shows **Gross Weight**, **Net Weight** and
+**Package Weight**. The first two are calculated from the invoice lines;
+the package weight is filled in by hand.
+
+**Automatic update.** When you change the quantity, the product or the
+unit of measure of a line, or add or remove a line, the weights are
+updated in the form right away and kept on save. With 20 units in the
+example above, they become 30 kg and 24 kg.
+
+**Manual correction.** You can type another value in the weight fields.
+It is kept until the lines change again. Changing the weight on the
+product does not update existing documents.
+
+**Printed invoice.** When a customer invoice has a gross weight, the
+gross and net weights are printed under the payment communication. They
+do not appear on customer credit notes, vendor bills or invoices without
+a payment reference.
 
 Changelog
 =========

@@ -22,13 +22,15 @@ recalculated. Changing the weight on the product does not update existing
 documents.
 
 **Weight on the printed invoice.** When the invoice has a gross weight, the gross
-and net weights are printed under the payment communication.
+and net weights are printed under the payment communication. Odoo prints that
+communication only on customer invoices (and vendor refunds) with a payment
+reference, so the weights do not appear on customer credit notes or vendor bills.
 
 ## Configuration
 
 Set the **Weight** of each product on the product form, *Inventory* tab. The
-weight unit (kilograms or pounds) is chosen in *Inventory > Configuration >
-Settings*.
+weight unit (kilograms or pounds) is chosen in *Settings > General Settings*,
+section *Units of Measure*.
 
 ## Limitations
 
