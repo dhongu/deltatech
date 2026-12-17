@@ -1,3 +1,18 @@
+## 19.0.1.0.17 (2026-12-17)
+
+- Fix: the `DC/` sequence is shared by all companies, so a declaration created
+  in a company other than the one of the install gets a number instead of
+  "New". A migration updates existing databases.
+- Fix (#4092): printing declarations from an invoice no longer fails on lines
+  without a product (free text) or on subsections; they get no declaration.
+- Fix (#4092): *Declaration of Conformity 2* prints the NRC only when the field
+  exists, so it no longer fails without `l10n_ro`.
+- Fix: for a lot with an expiration date and no production date, the quality
+  plan date prints the declaration date instead of staying empty.
+- Romanian wording of the printed declarations corrected (diacritics, and the
+  trade register number labelled as such instead of "CIF").
+- Consultant sheet (`readme/FISA_CONSULTANT.md`), usage page and screenshots.
+
 ## 19.0.1.0.16 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
