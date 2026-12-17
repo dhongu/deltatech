@@ -1,3 +1,7 @@
+## 19.0.1.0.5 (2026-12-17)
+
+- Removed the unreachable `_set_quantity_done` call from `receipt_to_stock` and the unused, fully commented-out `account_invoice.py`. Fixed a typo in the Romanian translation. No change in behavior.
+
 ## 19.0.1.0.4 (2026-12-09)
 
 - "Confirm, Receipt and Bill" now also confirms a request for quotation that was already sent; before, it skipped the confirmation and could create a bill with zero quantities (#3387).
