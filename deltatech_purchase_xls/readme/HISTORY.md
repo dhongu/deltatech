@@ -1,3 +1,7 @@
+## 19.0.1.0.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.7 (2026-11-03)
 
 - Description rewritten from the code: the import is in the Actions menu and the

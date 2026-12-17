@@ -244,6 +244,7 @@ msgid ""
 msgstr ""
 "Persoana căreia i se impută lipsa (4282). Creanța se urmărește pe acest "
 "partener."
+
 #. module: deltatech_cash_statement
 #. odoo-python
 #: code:addons/deltatech_cash_statement/wizard/account_cash_update_balances.py:0

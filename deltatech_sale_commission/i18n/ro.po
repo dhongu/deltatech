@@ -162,7 +162,7 @@ msgstr "ID"
 #. module: deltatech_sale_commission
 #: model:ir.model.fields.selection,name:deltatech_sale_commission.selection__res_config_settings__sale_user_detail__invoice
 msgid "Invoice"
-msgstr "Factura"
+msgstr "Factură"
 
 #. module: deltatech_sale_commission
 #: model:ir.model.fields,field_description:deltatech_sale_commission.field_commission_users__journal_id
@@ -284,7 +284,7 @@ msgid ""
 "                            - Sale order: the salesperson from the Sale Order will get the commission"
 msgstr ""
 "Agentul de vânzări se calculează pe:<br/>\n"
-"                            - Factură: agentul de vânzări din factură va primi comisionul<br/>\n"
+"                            - factura: agentul de vânzări din factura va primi comisionul<br/>\n"
 "                            - Comandă de vânzare: agentul de vânzări din comanda de vânzare va primi comisionul"
 
 #. module: deltatech_sale_commission
@@ -305,6 +305,9 @@ msgid ""
 "The journal %(journal)s belongs to %(journal_company)s, but the commission "
 "rate is set on %(company)s. The margin report would ignore this rate."
 msgstr ""
+"Jurnalul %(journal)s aparține companiei %(journal_company)s, dar rata "
+"comisionului este configurată pentru %(company)s. Raportul de marjă nu va "
+"ține cont de această rată."
 
 #. module: deltatech_sale_commission
 #. odoo-python

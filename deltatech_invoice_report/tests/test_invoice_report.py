@@ -104,8 +104,9 @@ class TestProductInvoiceHistory(TransactionCase):
         self.invoice_out.action_post()
 
     def test_compute_invoice_history(self):
-        # Compute invoice history
-        self.product_template._compute_invoice_history()
+        self.assertFalse(self.product_template.last_invoice_history_computed)
+        self.product_template.refresh_invoice_history()
+        self.assertTrue(self.product_template.last_invoice_history_computed)
         history_records = self.env["product.invoice.history"].search([("template_id", "=", self.product_template.id)])
 
         self.assertEqual(len(history_records), 1)
@@ -113,6 +114,36 @@ class TestProductInvoiceHistory(TransactionCase):
         self.assertEqual(history_record.year, str(fields.Date.today().year))
         self.assertEqual(history_record.qty_in, 10.0)
         self.assertEqual(history_record.qty_out, 5.0)
+
+    def _assert_action_groups_by_year(self, action):
+        """The grouping and the measures of the action exist on the report and the read works."""
+        context = action["context"]
+        report = self.env["account.invoice.report"]
+        for field_name in context["pivot_measures"] + [context["graph_measure"]]:
+            self.assertIn(field_name, report._fields)
+        groups = report.with_context(**context)._read_group(
+            action["domain"], groupby=context["group_by"] + context["pivot_column_groupby"], aggregates=["quantity:sum"]
+        )
+        self.assertTrue(groups)
+        self.assertEqual(sum(quantity for _year, _move_type, quantity in groups), 5.0)
+
+    def test_action_view_invoice_filters_posted(self):
+        """The action opens with the standard "Invoiced" filter, so drafts are left out."""
+        draft = self.invoice_out.copy()
+        self.assertEqual(draft.state, "draft")
+        action = self.product.action_view_invoice()
+        self.assertEqual(action["context"]["search_default_current"], 1)
+        search_view = self.env.ref("account.view_account_invoice_report_search")
+        self.assertIn('name="current"', search_view.arch)
+        domain = action["domain"] + [("state", "not in", ("draft", "cancel"))]
+        quantity = sum(self.env["account.invoice.report"].search(domain).mapped("quantity"))
+        self.assertEqual(quantity, 5.0)
+
+    def test_action_view_invoice_buttons_in_forms(self):
+        for view_ref in ("product.product_template_form_view", "product.product_normal_form_view"):
+            model = "product.template" if "template" in view_ref else "product.product"
+            arch = self.env[model].get_view(self.env.ref(view_ref).id)["arch"]
+            self.assertIn('name="action_view_invoice"', arch)
 
     def test_action_view_invoice_template(self):
         # Test action_view_invoice method on product template
@@ -124,9 +155,7 @@ class TestProductInvoiceHistory(TransactionCase):
                 ("product_id", "in", self.product_template.product_variant_ids.ids),
             ],
         )
-        self.assertIn("context", action)
-        self.assertIn("group_by", action["context"])
-        self.assertIn("measures", action["context"])
+        self._assert_action_groups_by_year(action)
 
     def test_action_view_invoice_product(self):
         # Test action_view_invoice method on product product
@@ -135,9 +164,7 @@ class TestProductInvoiceHistory(TransactionCase):
             action["domain"],
             [("move_type", "in", ["out_invoice", "out_refund"]), ("product_id", "in", self.product.ids)],
         )
-        self.assertIn("context", action)
-        self.assertIn("group_by", action["context"])
-        self.assertIn("measures", action["context"])
+        self._assert_action_groups_by_year(action)
 
 
 @tagged("post_install", "-at_install")
@@ -209,19 +236,6 @@ class TestProductInvoiceHistorySql(AccountTestInvoicingCommon):
             {str(today.year): (0.0, 10.0), str(today.year - 1): (0.0, 3.0)},
         )
 
-    def test_sql_matches_orm_computation(self):
-        self._move("out_invoice", 10)
-        self._move("out_refund", 2)
-        self._move("in_invoice", 7)
-        self._move("in_refund", 1)
-        year = str(fields.Date.today().year)
-        sql_history = self._history()
-        self.template.invoice_history.unlink()
-        self.template._compute_invoice_history()
-        orm_history = {rec.year: (rec.qty_in, rec.qty_out) for rec in self.template.invoice_history}
-        self.assertEqual(sql_history[year], (6.0, 8.0))
-        self.assertEqual(orm_history[year], sql_history[year])
-
     def test_cron_refresh_for_all_products_matches_per_product_refresh(self):
         self._move("out_invoice", 10)
         self._move("out_refund", 2)
@@ -229,3 +243,4 @@ class TestProductInvoiceHistorySql(AccountTestInvoicingCommon):
         year = str(fields.Date.today().year)
         history = self.env["product.invoice.history"].search([("template_id", "=", self.template.id)])
         self.assertEqual([(rec.year, rec.qty_in, rec.qty_out) for rec in history], [(year, 0.0, 8.0)])
+        self.assertTrue(self.template.last_invoice_history_computed)

@@ -6,5 +6,6 @@
     "Format & validate phone at checkout",
     "Country-aware international format",
     "Clear error message on invalid input"
-  ]
+  ],
+  "screenshot": "abstract"
 }

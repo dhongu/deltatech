@@ -16,11 +16,14 @@ Sale Qty Available
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_qty_available
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2073%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_qty_available/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2076%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_qty_available
-    :alt: 7 automated tests · 73% code coverage
+    :alt: 10 automated tests · 76% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Salespeople and warehouse staff need to see at a glance which orders can
 ship. This module computes an *Is ready* flag for open quotations and
@@ -30,8 +33,9 @@ sales orders and shows the ready ones in green in their lists.
   in green. An *Is Ready* filter in the order search returns the ready
   ones.
 - **Quotations**: A draft or sent quotation is ready when stock on hand
-  minus outgoing quantity covers the quantity left to deliver on every
-  line, or on at least one line when the ``picking_policy`` is
+  minus outgoing quantity covers the quantity left to deliver (converted
+  to the stock unit of measure, with lines of the same product added up)
+  on every line, or on at least one line when the ``picking_policy`` is
   ``direct``.
 - **Confirmed orders**: A confirmed order is ready when its transfers
   have reserved stock: any reserved move under ``direct``, every move of
@@ -54,6 +58,17 @@ the quantity at date of an order line is computed.
 
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-02)
+-----------------------
+
+- Fix the "Is ready" check on draft/sent quotations: the quantity of the
+  line is now converted to the stock unit of measure of the product
+  before comparing it with the available stock (Refs #3530).
+- Fix the same stock being reused by several lines with the same
+  product: the demand of the lines is cumulated per product (Refs
+  #3531). For the "direct" policy the result is unchanged (one ready
+  line is enough); for "one" every line must fit in what is left.
 
 19.0.1.0.5 (2026-11-11)
 -----------------------

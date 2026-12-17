@@ -28,10 +28,12 @@ They apply to every user and every company of the database.
 
    ![Body Substitution form: Body Part Echipa Vânzări, Substitution Echipa Demo Mesaje SRL – vanzari@demo-mesaje.ro](static/description/en/04_formular_substitutie_corp.png)
 
-5. **Company email as sender**: set the system parameter `mail.use_company_email` to `True`
-   (**Settings → Technical → Parameters → System Parameters**). Posted messages and queued emails are
-   then sent from the email address of the author's company; an explicit sender (incoming email,
-   template) is kept. The company must have an email address, otherwise posting a message is refused.
+5. **Company email as sender**: tick **Use Company Email** in **Settings → Discuss** (it sets the system
+   parameter `mail.use_company_email`, also visible under **Settings → Technical → Parameters → System
+   Parameters**). Posted messages are then created with the email address of the author's company as
+   sender; an explicit sender (incoming email, template) is kept on the message. Queued emails are
+   always sent from the author's company address when the option is on, whatever sender they had. The
+   company must have an email address, otherwise posting a message is refused.
 
    ![System parameter mail.use_company_email with value True](static/description/en/05_parametru_email_companie.png)
 

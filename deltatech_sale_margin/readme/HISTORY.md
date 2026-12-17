@@ -1,4 +1,13 @@
+## 19.0.1.3.7 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # Changelog
+
+## 19.0.1.3.6 (2026-12-02)
+
+- The daily cost refresh and *Update Purchase Price* with *Price from delivery* no longer overwrite the cost of an invoice line that has no delivery with the current product cost: a cost corrected by hand is kept (dhongu/deltatech#3743).
+- *Update Purchase Price* without *Price from delivery* no longer writes the product cost on credit notes: they take the credit note rule (reversal: cost of the invoice line, price reduction: 0). The unit conversion was already done in 19.0.1.3.4; the cost is stored in the company currency, so no currency conversion is needed (dhongu/deltatech#3742).
 
 ## 19.0.1.3.5 (2026-11-12)
 

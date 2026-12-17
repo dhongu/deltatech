@@ -14,3 +14,5 @@ This module moves only the button:
   it to the cashiers where the shop runs on shifts.
 
 The option is on by default: installing the module is the decision.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

@@ -16,9 +16,9 @@ Purchase Stock
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_purchase_stock
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_stock
-    :alt: 3 automated tests · 100% code coverage
+    :alt: 5 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_tests|
 
@@ -52,6 +52,16 @@ replenishment even after a buyer adds lines by hand.
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-05)
+-----------------------
+
+- Fixed PURSTOCK-001: a duplicated replenishment order kept the
+  replenishment flag, so the copy (a manual order) received the next
+  replenishment lines. The flag is no longer copied.
+- At installation, the draft orders that already hold replenishment
+  lines are flagged, so the replenishment keeps completing them instead
+  of opening new orders (#4547).
 
 19.0.1.0.3 (2026-11-11)
 -----------------------

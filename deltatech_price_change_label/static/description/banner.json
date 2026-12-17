@@ -7,5 +7,6 @@
     "Print Labels from price change document",
     "Shelf label with price and unit",
     "One line per product of the document"
-  ]
+  ],
+  "screenshot": "abstract"
 }

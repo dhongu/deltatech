@@ -1,3 +1,8 @@
+## 19.0.1.1.8 (2026-12-06)
+
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.1.7 (2026-10-25)
 
 - Tests: no longer fail when deltatech_auto_reorder_rule is installed in the same

@@ -78,13 +78,13 @@ msgstr "Definește criteriile și ponderile scorului de vizibilitate"
 #: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_ecommerce_description
 #: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__ecommerce_description
 msgid "Descriere eCommerce (scurtă)"
-msgstr "Descriere eCommerce (scurtă)"
+msgstr "Descriere scurtă pentru comerțul electronic"
 
 #. module: deltatech_product_visibility
 #: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_website_description
 #: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__website_description
 msgid "Descriere website (amplă)"
-msgstr "Descriere website (amplă)"
+msgstr "Descriere amplă pentru site-ul web"
 
 #. module: deltatech_product_visibility
 #: model:ir.model.fields,field_description:deltatech_product_visibility.field_deltatech_product_visibility_criterion__display_name
@@ -186,7 +186,7 @@ msgid ""
 "website."
 msgstr ""
 "Scor 0-100: cât de complet/optimizat este produsul pentru catalogul de pe "
-"website."
+"site-ul web."
 
 #. module: deltatech_product_visibility
 #: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_score
@@ -223,7 +223,7 @@ msgstr "Vizibilitate produs"
 #. module: deltatech_product_visibility
 #: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_form_visibility_detail
 msgid "Vizibilitate website"
-msgstr "Vizibilitate website"
+msgstr "Vizibilitate pe site-ul web"
 
 #. module: deltatech_product_visibility
 #: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility

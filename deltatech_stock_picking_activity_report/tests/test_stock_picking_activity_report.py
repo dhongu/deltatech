@@ -4,6 +4,7 @@ import base64
 import io
 from datetime import date
 
+from freezegun import freeze_time
 from PIL import Image
 
 from odoo.tests import Form, TransactionCase, tagged
@@ -275,12 +276,23 @@ class TestStockPickingActivityReport(TransactionCase):
 
     def test_message_post_logs_and_flags_chatter(self):
         picking = self._new_picking().with_user(self.stock_user)
-        picking.message_post(body="<p>Picking <b>note</b></p>")
+        picking.message_post(body="<p>Picking <b>note</b></p>", message_type="comment")
 
         records = self._records(picking)
         self.assertEqual(len(records), 1)
         self.assertTrue(records.chatter_message)
         self.assertIn("Message: Picking note", records.activity_log)
+
+    def test_automatic_note_does_not_flag_chatter(self):
+        """O notă automată a Odoo nu e un mesaj al operatorului: nu bifează „Mesaj chatter"."""
+        picking = self._new_picking().with_user(self.stock_user)
+        picking.message_post(body="<div>\n    <b>Quantity</b>\n    <ul><li>updated</li></ul>\n</div>")
+
+        records = self._records(picking)
+        self.assertEqual(len(records), 1)
+        self.assertFalse(records.chatter_message)
+        self.assertEqual(records.chatter_message_count, 0)
+        self.assertIn("System note: Quantity updated", records.activity_log)
 
     def test_system_user_does_not_log(self):
         self.assertEqual(self.env.user.login, "__system__")
@@ -395,3 +407,34 @@ class TestStockPickingActivityReport(TransactionCase):
         self.assertTrue(records.has_validated)
         self.assertEqual(records.has_validated_count, 1)
         self.assertEqual(records.exit_product_number, 2.0)
+
+    def test_log_uses_user_timezone(self):
+        """Data și ora jurnalului sunt în fusul utilizatorului, nu ale serverului (UTC)."""
+        self.stock_user.tz = "Europe/Bucharest"
+        picking = self._new_picking().with_user(self.stock_user)
+        # 23:30 UTC pe 2 decembrie = 01:30 pe 3 decembrie, ora României
+        with freeze_time("2026-12-02 23:30:00"):
+            picking.action_confirm()
+
+        record = self._records(picking)
+        self.assertEqual(record.change_date, date(2026, 12, 3))
+        self.assertTrue(record.activity_log.startswith("01:30:00 - "), record.activity_log)
+
+    def test_old_lines_logged_by_name(self):
+        """Valoarea veche a liniilor apare prin numele lor, nu ca recordset tehnic."""
+        picking = self._new_picking().with_user(self.stock_user)
+        move = picking.move_ids
+        picking.write({"move_ids": [(1, move.id, {"product_uom_qty": 2.0})]})
+
+        log = self._records(picking).activity_log
+        self.assertNotIn("stock.move(", log)
+        self.assertIn(f"{move.display_name} -> Update", log)
+
+    def test_record_display_name(self):
+        picking = self._new_picking().with_user(self.stock_user)
+        picking.action_confirm()
+
+        record = self._records(picking)
+        self.assertIn(picking.name, record.display_name)
+        self.assertIn(self.stock_user.name, record.display_name)
+        self.assertNotIn("stock.picking.activity.record", record.display_name)

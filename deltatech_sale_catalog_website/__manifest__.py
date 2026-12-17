@@ -5,7 +5,7 @@
     "name": "Sales Catalog by Website Category",
     "summary": "In the Sales product catalog: show website categories in the "
     "left panel and open the product image full size on click",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.0.5",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -26,4 +26,5 @@
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
     "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

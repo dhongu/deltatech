@@ -16,11 +16,14 @@ Declaration of Conformity
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_dc
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_dc/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_dc
     :alt: 10 automated tests · 89% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Customers often ask suppliers for a declaration that delivered goods
 meet their technical standards. This module stores each product's
@@ -35,27 +38,103 @@ lots, invoices and deliveries.
   and *Lot*. Printing numbers them from the ``DC/`` sequence; by hand,
   you type the number.
 - **Print and create**: The print action on a lot, a posted invoice or a
-  delivery creates the missing declarations and prints them: one per
-  lot, or per product and date without a lot. Services are skipped.
-- **Production date**: The lot's *Production Date* dates its declaration
-  (today when empty) and prints as the quality plan date for lots with
-  an expiration date.
+  delivery creates the missing declarations in the company of that
+  document and prints them: one per lot, or per product and date without
+  a lot. Services are skipped.
+- **Production date**: The lot gets a *Production Date* field. It dates
+  the lot's declaration and, for lots with an expiration date, prints as
+  the quality plan date. When it is empty, the declaration takes today's
+  date.
 - **Second delivery form**: *Declaration of Conformity 2* on a delivery
   prints one declaration for all its lines, with product, quantity, lot,
   use date and storage conditions, and creates no records.
 
 The module depends on Sales, Manufacturing, ``product_expiry`` and
 ``stock_account``. Internal users can edit declarations of their
-companies. The wording is fixed in the templates; the second form reads
-a partner *NRC* field that this module does not add.
+companies. The wording is fixed in the templates.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+1. On the product, open the **Quality Control** tab and fill in
+   *Standard of Company*, *Data Sheet*, *Technical Specification* and
+   *Standards*. The declaration prints only the references that are
+   filled in.
+2. For lot-tracked products, set the *Production Date* on the lot. It
+   dates the declaration of that lot; when it is empty, the declaration
+   takes today's date.
+3. Print the declaration from the lot, the delivery or the posted
+   invoice: **⚙ → Print → Declaration of Conformity**. The first print
+   creates the declaration, numbered from the ``DC/`` sequence, in the
+   company of that document. Later prints reuse it, so a lot keeps one
+   number on every document.
+4. On a delivery, **Declaration of Conformity 2** prints one document
+   for all its lines, with the lot, the best-before date and the storage
+   conditions, and creates no records.
+5. All declarations are listed in **Sales → Products → Declaration of
+   Conformity**.
+
+|Quality Control tab of the product with the four references
+highlighted| |Lot form with the Production Date highlighted|
+|Declaration of Conformity printed from the lot| |Print menu of a
+delivery with the two declarations highlighted| |Declarations printed
+from the delivery, one for the lot and one for the product without a
+lot| |Declaration of Conformity 2 for the whole delivery| |Declarations
+printed from the posted invoice| |List of declarations with number,
+date, product and lot| |Form of a declaration|
+
+Limits:
+
+- Declarations are created when they are printed, not when the delivery
+  or the invoice is validated. A draft or cancelled invoice prints no
+  declaration.
+- The quality references are not copied into the declaration: every
+  print shows the current values of the product.
+- The wording is fixed in the templates. It does not replace the EU
+  declaration of conformity required for CE-marked products.
+
+.. |Quality Control tab of the product with the four references highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/01_produs_control_calitate.png
+.. |Lot form with the Production Date highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/02_lot_data_producere.png
+.. |Declaration of Conformity printed from the lot| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/03_declaratie_din_lot.png
+.. |Print menu of a delivery with the two declarations highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/04_livrare_meniu_tiparire.png
+.. |Declarations printed from the delivery, one for the lot and one for the product without a lot| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/05_declaratie_din_livrare.png
+.. |Declaration of Conformity 2 for the whole delivery| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/06_declaratie_formular_2.png
+.. |Declarations printed from the posted invoice| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/07_declaratie_din_factura.png
+.. |List of declarations with number, date, product and lot| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/08_lista_declaratii.png
+.. |Form of a declaration| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/09_declaratie_formular.png
+
 Changelog
 =========
+
+19.0.1.0.17 (2026-12-17)
+------------------------
+
+- Fix: the ``DC/`` sequence is shared by all companies, so a declaration
+  created in a company other than the one of the install gets a number
+  instead of "New". A migration updates existing databases.
+- Fix (#4092): printing declarations from an invoice no longer fails on
+  lines without a product (free text) or on subsections; they get no
+  declaration.
+- Fix (#4092): *Declaration of Conformity 2* prints the NRC only when
+  the field exists, so it no longer fails without ``l10n_ro``.
+- Fix: for a lot with an expiration date and no production date, the
+  quality plan date prints the declaration date instead of staying
+  empty.
+- Romanian wording of the printed declarations corrected (diacritics,
+  and the trade register number labelled as such instead of "CIF").
+- Consultant sheet (``readme/FISA_CONSULTANT.md``), usage page and
+  screenshots.
+
+19.0.1.0.16 (2026-12-11)
+------------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.15 (2026-11-11)
 ========================
@@ -117,10 +196,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_dc>`_ project on GitHub.
 

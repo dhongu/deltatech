@@ -3,7 +3,6 @@
 # See README.rst file on addons root folder for license details
 
 from odoo import models
-from odoo.tools import float_compare
 
 
 class ProductProduct(models.Model):
@@ -14,9 +13,7 @@ class ProductProduct(models.Model):
         if res:
             website = self.env["website"].get_current_website()
             if website.prevent_zero_price_sale:
-                price = self._get_contextual_price()
-                cost_price = self.product_tmpl_id.sudo()._get_cost_price_for_comparison(self, website)
-                if float_compare(price, cost_price, precision_rounding=website.currency_id.rounding) < 0:
+                if self.product_tmpl_id._is_price_below_cost(self, website):
                     return False
         return res
 
@@ -25,8 +22,6 @@ class ProductProduct(models.Model):
         if res:
             website = self.env["website"].get_current_website()
             if website.prevent_zero_price_sale:
-                price = self._get_contextual_price()
-                cost_price = self.product_tmpl_id.sudo()._get_cost_price_for_comparison(self, website)
-                if float_compare(price, cost_price, precision_rounding=website.currency_id.rounding) < 0:
+                if self.product_tmpl_id._is_price_below_cost(self, website):
                     return self.env.user.has_group("base.group_system")
         return res

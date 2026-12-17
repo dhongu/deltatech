@@ -2135,3 +2135,43 @@ class TestExpenses(TransactionCase):
         self.assertFalse(approver.has_group("account.group_account_readonly"))
         deduction.invalidate_recordset(["employee_balance"])
         self.assertAlmostEqual(deduction.with_user(approver).employee_balance, -60.0)
+
+    def test_migration_employee_per_deduction_company(self):
+        """EXPENSES-003: migrarea mapează angajatul pe compania decontului."""
+        import importlib.util
+        from pathlib import Path
+
+        company2 = self.env["res.company"].create({"name": "Second company"})
+        partner = self.env["res.partner"].create({"name": "Shared Contact"})
+        emp1 = self.env["hr.employee"].create(
+            {"name": "Emp Co1", "work_contact_id": partner.id, "company_id": self.company.id}
+        )
+        vals = {
+            "date_advance": fields.Date.today(),
+            "employee_id": emp1.id,
+            "journal_id": self.cash_journal.id,
+            "expense_journal_id": self.adv_journal.id,
+            "journal_diem_id": self.diary_journal.id,
+            "account_diem_id": self.acc_exp.id,
+        }
+        ded1 = self.env["deltatech.expenses.deduction"].create(vals)
+        ded2 = self.env["deltatech.expenses.deduction"].create(vals)
+        self.env.cr.execute("ALTER TABLE deltatech_expenses_deduction ADD COLUMN x_old_partner_id integer")
+        self.env.cr.execute(
+            "UPDATE deltatech_expenses_deduction SET company_id = %s WHERE id = %s", (company2.id, ded2.id)
+        )
+        self.env.cr.execute(
+            "UPDATE deltatech_expenses_deduction SET x_old_partner_id = %s WHERE id IN %s",
+            (partner.id, tuple((ded1 | ded2).ids)),
+        )
+        path = Path(__file__).parent.parent / "migrations" / "19.0.3.0.0" / "post-migration.py"
+        spec = importlib.util.spec_from_file_location("expenses_post_migration", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.migrate(self.env.cr, "19.0.2.0.0")
+
+        (ded1 | ded2).invalidate_recordset()
+        self.assertEqual(ded1.employee_id, emp1)
+        self.assertNotEqual(ded2.employee_id, emp1)
+        self.assertEqual(ded2.employee_id.company_id, company2)
+        self.assertEqual(ded2.employee_id.work_contact_id, partner)

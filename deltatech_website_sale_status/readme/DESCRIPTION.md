@@ -36,17 +36,15 @@ and on the order form, next to the payment terms. The order search gets the filt
 customer. The stage is also available in the sales analysis report.
 
 **Customer portal**: in *My Account > Sales Orders*, the order list shows the stage as
-a badge and can be filtered by **Open Orders**, **Closed Orders** or by each stage, and
+a badge and can be filtered by **Open Orders**, **Closed Orders** or by stage (Placed, In Process, Waiting availability, Postponed, To Be Delivery, In Delivery, Delivered, Canceled), and
 sorted by **Order Stage**. The **Canceled** and **Closed Orders** filters also list the
 cancelled orders. The pager keeps the selected filter.
 
-**Unpaid Orders**: the menu **Website > eCommerce > Unpaid Orders** also lists the
-confirmed website orders that are not fully paid.
+**Unpaid Orders**: the menu **Website > eCommerce > Orders > Unpaid Orders** also lists the
+confirmed website orders that are not fully paid, by the payment status added by the
+module *deltatech_sale_payment*, a dependency of this module.
 
 ## Limitations
 
 - The **Returned** value exists in the stage list but no rule sets it: a returned
   order is not shown as such.
-- The *Unpaid Orders* domain uses the payment status field added by the module
-  *deltatech_sale_payment*, which is not a dependency. Without that module the menu
-  raises an error.

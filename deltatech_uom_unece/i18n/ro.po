@@ -23,7 +23,8 @@ msgid ""
 "                with the SAF-T schema. Add one only if it is missing from that list."
 msgstr ""
 "Coduri admise la raportare, încărcate din nomenclatorul publicat de ANAF"
-"                odată cu schema SAF-T. Adaugă unul doar dacă lipsește din acea listă."
+"                odată cu schema SAF-T. Adaugă unul doar dacă lipsește din "
+"acea listă."
 
 #. module: deltatech_uom_unece
 #: model_terms:ir.ui.view,arch_db:deltatech_uom_unece.uom_unece_code_view_search
@@ -50,7 +51,9 @@ msgstr "Sursă"
 #: model:ir.model.constraint,message:deltatech_uom_unece.constraint_uom_unece_code_code_format
 msgid ""
 "The UNECE code must be 2 to 4 characters, digits or capital letters only."
-msgstr "Codul UNECE trebuie să aibă între 2 și 4 caractere, doar cifre sau litere mari."
+msgstr ""
+"Codul UNECE trebuie să aibă între 2 și 4 caractere, doar cifre sau litere "
+"mari."
 
 #. module: deltatech_uom_unece
 #: model_terms:ir.ui.view,arch_db:deltatech_uom_unece.uom_unece_code_view_search
@@ -62,7 +65,8 @@ msgstr "Unități (Rec 20)"
 msgid ""
 "Which UN/ECE recommendation the code comes from, as stated by the ANAF "
 "nomenclature."
-msgstr "Din ce recomandare UN/ECE provine codul, conform nomenclatorului ANAF."
+msgstr ""
+"Din ce recomandare UN/ECE provine codul, conform nomenclatorului ANAF."
 
 #. module: deltatech_uom_unece
 #: model:ir.model.fields,field_description:deltatech_uom_unece.field_uom_unece_code__active
@@ -83,7 +87,9 @@ msgstr "Arhivat"
 #: model:ir.model,name:deltatech_uom_unece.model_account_edi_common
 msgid ""
 "Common functions for EDI documents: generate the data, the constraints, etc"
-msgstr "Funcții comune pentru documentele EDI: generarea datelor, a restricțiilor etc."
+msgstr ""
+"Funcții comune pentru documentele EDI: generarea datelor, a restricțiilor "
+"etc."
 
 #. module: deltatech_uom_unece
 #: model:ir.model.fields,field_description:deltatech_uom_unece.field_uom_unece_code__code
@@ -100,7 +106,9 @@ msgstr "Codul trimis ca atribut unitCode, de exemplu KGM pentru kilogram."
 msgid ""
 "Code sent in electronic documents (e-invoice, eTransport) for this unit. "
 "When empty, the code built into Odoo is used."
-msgstr "Codul trimis în documentele electronice (e-Factura, e-Transport) pentru această unitate. Când e gol, se folosește codul predefinit din Odoo."
+msgstr ""
+"Codul trimis în documentele electronice (e-Factura, e-Transport) pentru "
+"această unitate. Când e gol, se folosește codul predefinit din Odoo."
 
 #. module: deltatech_uom_unece
 #: model:ir.model.fields,field_description:deltatech_uom_unece.field_uom_unece_code__create_uid

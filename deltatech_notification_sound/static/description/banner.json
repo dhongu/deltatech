@@ -3,5 +3,6 @@
   "summary": "Audible alerts for backend notifications",
   "icon": "gear",
   "features": ["Different sound per notification type", "On/off option on each user", "No extra UI needed"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

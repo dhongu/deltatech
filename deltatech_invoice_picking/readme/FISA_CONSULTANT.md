@@ -149,8 +149,9 @@ transferurilor interne coloana nu apare).
 
 Se creează factura furnizorului, în ciornă, cu cantitățile recepționate (5 birouri). Numărul facturii
 furnizorului se copiază pe comanda de achiziție, ca **Referință furnizor**, și apare pe butonul
-**Achiziții** al facturii (**P00101 (BM-2026-0457)**). **Referință factură** nu se completează singură
-în Odoo 19: introduceți-o, împreună cu **Data facturii**, înainte de **Confirmă**. O recepție deja
+**Achiziții** al facturii (**P00101 (BM-2026-0457)**). **Referință factură** se completează singură
+cu **Nr. factură furnizor** al recepțiilor facturate (mai multe numere se separă prin virgulă); dacă
+recepțiile nu au număr, rămâne goală și o introduceți de mână. Completați **Data facturii** înainte de **Confirmă**. O recepție deja
 facturată integral nu se mai poate factura a doua oară: Odoo refuză cu mesaj și nu creează o factură
 goală.
 
@@ -191,6 +192,21 @@ facturat**. O notă de credit făcută direct din factură, cu **Notă credit**,
 folosiți butonul de pe retur.
 
 ![Nota de credit RINV/2026/00001 (S00101) a clientului Alfa Construct SRL, în starea Postat: 2 bucăți Scaun ergonomic Nova la 450 lei, total 1.089,00 lei](../static/description/12_nota_credit_retur.png)
+
+### Pasul 12 — Livrare parțială cu comandă restantă (backorder)
+
+Pasul descrie validarea livrării comenzii **S00101** dinaintea Pasului 2, cea din care au rezultat
+cele 6 scaune livrate. În fila **Operații** a livrării, la **Scaun ergonomic Nova** treceți cantitatea 6 (din 10),
+apoi apăsați **Validează**. Odoo deschide asistentul **Creați restanță?** — în acest moment livrarea nu
+este încă validată și nu are **De facturat**. Apăsați **Creați restanță**: livrarea validată (starea
+**Efectuat**) devine **De facturat** și se facturează ca la Pasul 2, cu cele 6 scaune livrate. (Cu **Fără
+restanță**, livrarea primește la fel **De facturat**, iar restul se anulează.) Pentru cele 4 scaune rămase, Odoo creează o **comandă restantă**
+(backorder), o livrare nouă în starea **Pregătit**, care **nu moștenește** bifa: **De facturat** rămâne
+nebifat, iar butonul **Facturează** nu apare. Bifa se pune pe comanda restantă abia când o validați la
+rândul ei (starea **Efectuat**); atunci o facturați separat, pentru cantitatea livrată în acea tranșă
+(la 4 scaune: Dr 4111 2.178 = Cr 707 1.800 + Cr 4427 378, TVA 21%).
+
+![Comanda restantă DC/OUT/00002 a comenzii S00101 (Restanță la DC/OUT/00001), în starea Pregătit: în antet nu apare butonul Facturează, iar în fila Informații suplimentare, Factura e goală și De facturat nu e bifat](../static/description/13_comanda_restanta.png)
 
 ### Note de monografie și raportare
 
@@ -236,10 +252,10 @@ iar contul fiecărei linii vine din configurarea produsului și a categoriei.
 
 **Ce e automat:** cantitățile de pe factură din transferurile alese (convertite în unitatea liniei de
 comandă), legătura transfer → factură, starea **De facturat** după facturare, anulare, ștergere sau
-readucere în ciornă, numărul facturii furnizorului copiat pe comandă.
+readucere în ciornă, numărul facturii furnizorului copiat pe comandă și pe factură, ca **Referință factură**.
 
 **Ce rămâne manual:** alegerea transferurilor de facturat, completarea **Nr. factură furnizor**, a
-câmpurilor **Referință factură** și **Data facturii** pe factura furnizorului, validarea facturii, corecțiile pe factură (care nu se mai propagă pe transfer).
+**Datei facturii** pe factura furnizorului (și a **Referinței factură**, doar când recepțiile n-au număr), validarea facturii, corecțiile pe factură (care nu se mai propagă pe transfer).
 
 ## 8. Verificări pentru consultant
 
@@ -251,12 +267,19 @@ câmpurilor **Referință factură** și **Data facturii** pe factura furnizorul
 - [ ] O livrare facturată doar în parte rămâne **De facturat**, cu legătura către factură.
 - [ ] Pe o recepție fără **Nr. factură furnizor**, **Factură** se oprește cu mesaj; cu numărul completat,
   comanda de achiziție are **Referință furnizor** egală cu el (butonul **Achiziții** al facturii).
+- [ ] Pe factura furnizorului creată din recepție, **Referință factură** este completată cu **Nr. factură
+  furnizor** al recepției (la mai multe recepții, numerele separate prin virgulă).
 - [ ] A doua încercare de facturare a aceleiași recepții e refuzată cu „Recepțiile selectate sunt deja
   facturate".
 - [ ] Lotul efectuat se facturează cu **Facturează**; un lot cu o livrare facturată parțial nu apare ca
   facturat, iar livrarea intră pe factura lotului.
 - [ ] Pe o factură creată din transferuri, modificarea cantității sau ștergerea unei linii de produs
   stocabil este refuzată.
+- [ ] La o livrare parțială (6 din 10 buc.), dacă închideți asistentul **Creați restanță?** cu **Renunță**,
+  livrarea rămâne **Pregătit**, cu **De facturat** nebifat și fără **Facturează**; după **Creați restanță**, doar livrarea **Efectuat** are **De facturat**
+  bifat și butonul **Facturează**, iar comanda restantă (starea **Pregătit**) are **De facturat** nebifat.
+- [ ] Comanda restantă validată ulterior (**Efectuat**) devine **De facturat** și se facturează separat,
+  cu cantitatea ei.
 - [ ] Returul unei livrări facturate apare **De facturat**, fără factură legată, iar livrarea își păstrează
   factura; **Facturează** pe retur creează nota de credit cu cantitatea returnată, iar returul iese din
   filtrul **De facturat**.
@@ -295,7 +318,8 @@ Capturile sunt **generate automat** de `tests/test_screenshots.py` (mixinul `Scr
 9. `09_lot_buton_factura.png` — lotul efectuat, cu butonul **Facturează**;
 10. `10_comanda_facturare_fortata.png` — comanda, cu **Facturează cantitatea comandată**.
 11. `11_retur_de_facturat.png` — returul unei livrări facturate, **De facturat**;
-12. `12_nota_credit_retur.png` — nota de credit emisă din retur.
+12. `12_nota_credit_retur.png` — nota de credit emisă din retur;
+13. `13_comanda_restanta.png` — comanda restantă a livrării parțiale, **De facturat** nebifat.
 
 Regenerare:
 
@@ -309,6 +333,9 @@ Regenerare:
 - Corecțiile făcute pe factură după creare **nu se propagă** pe transfer: dacă factura trebuie
   schimbată, se anulează și se refac din transferurile corecte, sau se anulează și se aduce în ciornă
   (**Anulează**, apoi **Resetare la Ciornă**), ceea ce recalculează starea **De facturat**.
+- **De facturat** apare doar după validarea efectivă a livrării (starea **Efectuat**), nu la deschiderea
+  asistentului **Creați restanță?** (Pasul 12). Comanda restantă nu moștenește bifa: o primește când
+  este validată la rândul ei.
 - Câmpul **Factura** de pe transfer se poate corecta de mână, dar schimbarea lui nu recalculează
   **De facturat**.
 - Retururile se stornează din retur (Pasul 11), nu cu **Notă credit** din factură. Un retur făcut
@@ -316,7 +343,8 @@ Regenerare:
 - Starea **De facturat** a unui transfer facturat parțial ține cont de toate facturile și facturile
   storno ale liniilor de comandă; cantitatea încă nefacturată se atribuie celor mai recente transferuri.
 - Pe facturile furnizorilor, numărul facturii furnizorului se completează pe recepție și ajunge pe
-  comanda de achiziție; pe factură, **Referință factură** se completează încă de mână (issue dhongu/deltatech#3916).
+  comanda de achiziție, iar pe factură, ca **Referință factură** (mai multe numere, separate prin virgulă);
+  dacă recepțiile nu au număr, **Referință factură** rămâne de completat de mână.
 
 ---
 

@@ -5,6 +5,8 @@
 
 from odoo import api, fields, models
 
+from .mrp_bom import convert_concentration_qty
+
 
 class MrpProduction(models.Model):
     """Manufacturing Orders"""
@@ -31,7 +33,9 @@ class MrpProduction(models.Model):
             move_line = self.move_raw_ids.filtered(lambda x: x.bom_line_id == primary_bom_line)
             # cantitatea de baza * concentatia produsului finit / concentratia ingredientului principal
             product_uom_qty = self.product_qty * self.concentration / self.concentration_primary
-            move_line.product_uom_qty = product_uom_qty
+            move_line.product_uom_qty = convert_concentration_qty(
+                product_uom_qty, self.product_uom_id, move_line.product_uom
+            )
 
             # dilution adds the secondary ingredient, concentration produces a by-product:
             # the group not used by the current ratio is set to zero
@@ -39,6 +43,10 @@ class MrpProduction(models.Model):
             secondary_bom_line = self.bom_id.bom_line_ids.filtered(lambda x: x.ingredient_type == "secondary")
             if secondary_bom_line:
                 move_line = self.move_raw_ids.filtered(lambda x: x.bom_line_id in secondary_bom_line)
-                move_line.product_uom_qty = max(diff, 0.0)
+                for move in move_line:
+                    move.product_uom_qty = convert_concentration_qty(
+                        max(diff, 0.0), self.product_uom_id, move.product_uom
+                    )
             # product_qty is computed on stock moves and cannot be written, the demand is product_uom_qty
-            self.move_byproduct_ids.product_uom_qty = max(-diff, 0.0)
+            for move in self.move_byproduct_ids:
+                move.product_uom_qty = convert_concentration_qty(max(-diff, 0.0), self.product_uom_id, move.product_uom)

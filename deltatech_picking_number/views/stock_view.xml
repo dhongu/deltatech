@@ -7,12 +7,15 @@
             <field name="inherit_id" ref="stock.view_picking_form" />
             <field name="arch" type="xml">
                 <button name="action_confirm" position="before">
+                    <field name="request_number" invisible="1" />
+                    <field name="has_request_sequence" invisible="1" />
                     <button
                     name="action_get_number"
                     string="Allocate number"
                     type="object"
                     class="oe_highlight"
                     groups="base.group_user"
+                    invisible="request_number or state == 'cancel' or not has_request_sequence"
                 />
                 </button>
             </field>

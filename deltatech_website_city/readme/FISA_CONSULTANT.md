@@ -55,29 +55,36 @@ Fără conturi contabile. Date minime pentru demo:
 
 ## 6. Flux de utilizare
 
-> Fișă text: pașii nu au capturi de ecran.
-
 ### Pasul 1 — Adresa pe site
 
 Pe site: coș → **Finalizare comandă** → pagina de adresă (sau **Portal → Adresele mele**). Ordinea
-câmpurilor devine: țară → județ → localitate → stradă.
+câmpurilor este: stradă → țară → județ → localitate → cod poștal. Până la alegerea județului, localitatea
+este un câmp text.
+
+![Formularul de adresă din magazin, cu țara, județul și câmpul text Localitate evidențiate, înainte de alegerea județului](../static/description/01_adresa_site.png)
 
 ### Pasul 2 — Județul și localitatea
 
 La alegerea județului, lista **Localitate** se încarcă cu localitățile județului. Dacă județul are
-localități, câmpul text **Oraș** se ascunde și apare lista; dacă nu are, rămâne câmpul text.
+localități, câmpul text **Localitate** se ascunde și apare lista; dacă nu are, rămâne câmpul text.
+
+![După alegerea județului Cluj, câmpul Localitate oferă cele cinci localități definite în județ](../static/description/02_judet_localitati.png)
 
 ### Pasul 3 — Codul poștal
 
 La alegerea unei localități, **Codul poștal** se completează din codul localității. Dacă localitatea
 nu are cod, câmpul se golește (când nu e aleasă nicio localitate) și clientul îl introduce manual.
-Câmpul text **Oraș** se golește la alegerea unei localități.
+Câmpul text al localității se golește la alegerea unei localități.
+
+![Localitatea Florești aleasă din listă și codul poștal 407280 completat automat](../static/description/03_cod_postal.png)
 
 ### Pasul 4 — Schimbarea țării
 
-La **schimbarea țării** pe formular, localitățile și selecția localității anterioare se șterg, iar județele
-se reîncarcă pentru noua țară; până la alegerea unui județ nou apare iarăși câmpul text **Oraș**.
+La **schimbarea țării** pe formular, localitățile și selecția localității anterioare se șterg, la fel
+**Codul poștal** și localitatea scrisă liber, iar județele se reîncarcă pentru noua țară; până la alegerea unui județ nou apare iarăși câmpul text **Localitate**.
 La prima încărcare a unei adrese existente, localitatea salvată se păstrează.
+
+![Țara schimbată în Germania: lista de localități a dispărut, câmpul text Localitate a reapărut gol, iar codul poștal este gol](../static/description/04_schimbare_tara.png)
 
 ### Pasul 5 — Livrarea cu curier cu catalog propriu
 
@@ -87,10 +94,14 @@ se ignoră dacă nu e ales încă curierul, dacă curierul nu are catalog sau da
 localitate în județul ales; pe o adresă de facturare simplă lista rămâne întreagă. O localitate din
 afara catalogului trimisă la salvare este refuzată cu mesajul de la secțiunea 9.
 
+![Adresa de livrare cu un curier cu catalog propriu: lista județului Cluj oferă doar Cluj-Napoca și Turda](../static/description/05_localitati_curier.png)
+
 ### Pasul 6 — Salvarea
 
 La salvare, câmpul text **Oraș** al partenerului se completează cu numele localității alese. Astfel
 factura clientului, etichetele de curier și rapoartele găsesc un oraș completat.
+
+![Adresa salvată la finalizarea comenzii, cu localitatea Florești și codul poștal completate](../static/description/06_adresa_salvata.png)
 
 ## 7. Legături cu alte module
 
@@ -109,9 +120,9 @@ localitatea.
 ## 8. Verificări pentru consultant
 
 - [ ] Țara de test are **Impune localități** bifat; pe formular, localitatea și județul sunt obligatorii.
-- [ ] La alegerea județului apare lista de localități, iar câmpul text **Oraș** dispare.
+- [ ] La alegerea județului apare lista de localități, iar câmpul text **Localitate** dispare.
 - [ ] La alegerea localității, codul poștal se completează din localitate.
-- [ ] La schimbarea țării, lista de localități se golește și selecția se resetează; câmpul text **Oraș** reapare dacă noul județ nu are localități.
+- [ ] La schimbarea țării, lista de localități se golește, iar selecția și codul poștal se resetează; câmpul text **Localitate** reapare dacă noul județ nu are localități.
 - [ ] Deschiderea unei adrese salvate păstrează localitatea salvată.
 - [ ] Cu un curier cu catalog ales, adresa de livrare oferă doar localitățile lui; adresa de facturare le oferă pe toate.
 - [ ] După salvare, partenerul are orașul text completat cu numele localității.
@@ -125,10 +136,21 @@ localitatea.
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**: modulul nu are capturi ale fluxului și nici test `tests/test_screenshots.py`.
-În `static/description/` sunt doar iconița, bannerul și imaginea principală pentru Odoo Apps. Dacă se
-vor adăuga capturi, ele se generează cu skill-ul `fisa-screenshots` și se leagă în pașii 1–5 din
-secțiunea 6.
+Capturile sunt în `static/description/`, în limba română, cu date de test, în ordinea pașilor din
+secțiunea 6:
+
+1. `01_adresa_site.png` — formularul de adresă, înainte de alegerea județului.
+2. `02_judet_localitati.png` — localitățile județului ales.
+3. `03_cod_postal.png` — codul poștal completat din localitate.
+4. `04_schimbare_tara.png` — formularul după schimbarea țării.
+5. `05_localitati_curier.png` — lista restrânsă la catalogul curierului ales.
+6. `06_adresa_salvata.png` — adresa salvată, la finalizarea comenzii.
+
+În capturile 2 și 5, lista este desfășurată pe pagină, ca să se vadă localitățile; pe site se deschide
+la apăsare. Curierul din captura 5 este unul de test, cu un catalog de două localități.
+
+Se regenerează cu testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`).
 
 ## 11. Observații pentru manual
 

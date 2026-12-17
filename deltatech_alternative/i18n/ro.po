@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2023-02-04 06:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -18,7 +19,7 @@ msgstr ""
 #. module: deltatech_alternative
 #: model_terms:ir.ui.view,arch_db:deltatech_alternative.product_template_form_view
 msgid "Alternative"
-msgstr ""
+msgstr "Alternativă"
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_product_catalog__alternative_code
@@ -34,7 +35,7 @@ msgstr "Cod alternativ"
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_limit
 msgid "Alternative Limit"
-msgstr "Limită alternativă"
+msgstr "Limită rezultate"
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_search
@@ -130,7 +131,7 @@ msgstr "Ascuns"
 #: model:ir.model.fields,field_description:deltatech_alternative.field_product_alternative__id
 #: model:ir.model.fields,field_description:deltatech_alternative.field_product_catalog__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_product_catalog__categ_id
@@ -157,7 +158,7 @@ msgstr "Ultima actualizare pe"
 
 #. module: deltatech_alternative
 #: model:ir.model.fields,field_description:deltatech_alternative.field_res_config_settings__alternative_length_min
-msgid "Mimim Length"
+msgid "Minimum Length"
 msgstr "Lungime minimă"
 
 #. module: deltatech_alternative
@@ -316,3 +317,21 @@ msgstr ""
 #: code:addons/deltatech_alternative/models/product.py:0
 msgid "Stock: %(qty)s %(uom)s"
 msgstr "Stoc: %(qty)s %(uom)s"
+
+#. module: deltatech_alternative
+#: model_terms:ir.ui.view,arch_db:deltatech_alternative.view_order_form
+msgid "Alternative Code:"
+msgstr "Cod alternativ:"
+
+#. module: deltatech_alternative
+#: model_terms:ir.ui.view,arch_db:deltatech_alternative.res_config_settings_view_form
+msgid ""
+"Enable searching for alternative products by searching in product name."
+msgstr ""
+"Permite găsirea produselor după codurile alternative, la căutarea după "
+"denumire."
+
+#. module: deltatech_alternative
+#: model:ir.actions.server,name:deltatech_alternative.ir_cron_split_alternative_codes_ir_actions_server
+msgid "Alternative: Split multi-code records"
+msgstr "Coduri alternative: separarea codurilor de pe un rând"

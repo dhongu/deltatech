@@ -1,3 +1,20 @@
+## 19.0.1.0.13 (2026-12-08)
+
+- The History tab shows when the yearly quantities were last computed (by the **Refresh** button or
+  by the nightly cron).
+- Clean-up: removed code that was no longer used in 19.0 (the old ORM computation of the history,
+  the region/supplier grouping of the invoice analysis, a fully commented file) and the
+  `last_sale_date` field, which was never filled; a migration script drops its column
+  (INVOICEHISTORY-002).
+
+## 19.0.1.0.12 (2026-12-02)
+
+- Fix: the **Invoiced** smart button (described as "View Invoices") was missing from the product
+  form, and its action grouped on fields that no longer exist; it now opens the Invoice Analysis
+  on the sales of the product, by year and document type.
+- Fix: the History tab is read-only and lists the most recent year first.
+- Docs: consultant sheet (RO) with screenshots, English usage screenshots and demo GIF.
+
 ## 19.0.1.0.11 (2026-10-14)
 
 - Fix: the invoice history subtracts credit notes (customer and vendor) instead of adding them, and

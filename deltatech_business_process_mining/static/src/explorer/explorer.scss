@@ -1,0 +1,90 @@
+.o_bpm_explorer {
+    .o_bpm_num {
+        width: 80px;
+    }
+    .o_bpm_range {
+        width: 180px;
+    }
+    .o_bpm_kpis .card {
+        min-height: 92px;
+    }
+    .o_bpm_click {
+        cursor: pointer;
+    }
+    .o_bpm_svg_wrap {
+        overflow: auto;
+        max-height: 70vh;
+        background: $o-view-background-color;
+    }
+    .o_bpm_node {
+        fill: $o-view-background-color;
+        stroke: $o-action;
+        stroke-width: 1.5;
+    }
+    .o_bpm_node_title {
+        font-size: 12px;
+        font-weight: 600;
+        fill: $o-main-text-color;
+    }
+    .o_bpm_node_sub,
+    .o_bpm_edge_label,
+    .o_bpm_loop,
+    .o_bpm_axis {
+        font-size: 10px;
+        fill: $o-main-text-color;
+        opacity: 0.75;
+    }
+    .o_bpm_loop {
+        fill: $danger;
+        opacity: 1;
+    }
+    .o_bpm_terminal {
+        fill: $o-gray-700;
+    }
+    .o_bpm_terminal_label {
+        font-size: 9px;
+        fill: #fff;
+    }
+    .o_bpm_dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        vertical-align: middle;
+    }
+    .o_bpm_share {
+        display: inline-block;
+        width: 60px;
+        height: 6px;
+        background: $o-gray-200;
+        margin-right: 4px;
+        vertical-align: middle;
+    }
+    .o_bpm_share_bar {
+        height: 6px;
+        background: $o-action;
+    }
+    .o_bpm_ok,
+    .o_bpm_ok_bg {
+        fill: $success;
+        background: $success;
+    }
+    .o_bpm_bad,
+    .o_bpm_bad_bg {
+        fill: $danger;
+        background: $danger;
+    }
+    .o_bpm_count,
+    .o_bpm_count_bg {
+        fill: rgba($warning, 0.35);
+        background: rgba($warning, 0.35);
+    }
+    .o_bpm_line {
+        fill: none;
+        stroke: $o-action;
+        stroke-width: 2;
+    }
+    .o_bpm_line_bg {
+        background: $o-action;
+    }
+}

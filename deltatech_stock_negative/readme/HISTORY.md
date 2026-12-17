@@ -1,3 +1,7 @@
+## 19.0.2.1.3 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.2.1.2
 
 - *Allow negative stock from Point of Sale* now actually lets Point of Sale receipts

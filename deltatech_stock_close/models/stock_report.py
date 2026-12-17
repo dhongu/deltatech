@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 
 class StorageSheet(models.TransientModel):
@@ -45,8 +46,21 @@ class StorageSheet(models.TransientModel):
             "sm.location_dest_id in %(locations)s",
             "sm.location_id in %(locations)s",
         ]
+        found = False
         for anchor in anchors:
-            sql = sql.replace(anchor, anchor + extra)
+            if anchor in sql:
+                found = True
+                sql = sql.replace(anchor, anchor + extra)
+        if not found:
+            # the base report SQL was reworded: refuse instead of silently
+            # ignoring the "Only active" option
+            raise UserError(
+                self.env._(
+                    "The 'Only active' filter cannot be applied: the SQL of the base storage sheet "
+                    "report no longer contains the expected location predicates. "
+                    "Update module deltatech_stock_close."
+                )
+            )
         return sql
 
     def _get_sql_select_sold_init(self):

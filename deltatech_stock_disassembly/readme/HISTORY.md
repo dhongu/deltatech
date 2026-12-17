@@ -1,3 +1,7 @@
+## 19.0.1.0.2 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.1 (2026-11-20)
 
 - Fix: the cost of the disassembled product is allocated on the actual cost during the validation

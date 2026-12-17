@@ -6,15 +6,12 @@ This module enhances the management of eCommerce public categories on the Odoo w
 Features:
 ---------
 
-- Provides the ability to archive public product categories.
-- Helps maintain a cleaner website navigation by removing obsolete or temporary categories without deleting them.
-- Allows for easy restoration of archived categories if they are needed again in the future.
-- Improves overall website category organization and user experience.
-
-Usage:
-------
-
-1. Navigate to Website > Configuration > eCommerce Categories.
-2. Select one or more categories that you want to archive.
-3. Use the archive/unarchive action on the category form to hide or show it on the website.
-4. Archived categories will not appear in the shop menu or as filter options on the product list page.
+- Provides the ability to archive public product categories, from the *Actions* menu of the
+  eCommerce categories list.
+- Helps maintain a cleaner website navigation by removing obsolete or temporary categories without deleting them:
+  archived categories no longer appear in the shop category menu.
+- Archived categories can be restored at any time: show them with a custom filter on *Active* in the
+  categories list, then use *Unarchive*.
+- Speeds up the shop pages of large catalogs: with the collapsible category list, only the open
+  branch of the category tree is sent with the page, and the subcategories of a collapsed branch are
+  loaded when the visitor expands it. Nothing changes visually.

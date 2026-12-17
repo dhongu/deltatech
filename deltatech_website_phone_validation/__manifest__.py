@@ -13,6 +13,7 @@
     "category": "Generic Modules",
     "depends": ["website_sale", "phone_validation"],
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "full",
     "development_status": "Mature",
     "maintainers": ["dhongu", "VoicuStefan2001"],
 }

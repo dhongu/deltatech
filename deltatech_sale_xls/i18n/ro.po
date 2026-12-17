@@ -227,3 +227,50 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_xls.view_import_purchase_line_form
 msgid "or"
 msgstr ""
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"Line %(line)s of order %(order)s is on several rows of the file. Each line "
+"can be updated by one row only: add the new line in the order first."
+msgstr ""
+"Linia %(line)s a comenzii %(order)s apare pe mai multe rânduri din fișier. "
+"Fiecare linie poate fi actualizată de un singur rând: adăugați întâi linia "
+"nouă în comandă."
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"Product %(product)s is on %(count)s lines of order %(order)s, so the row "
+"cannot be matched to a single line. Add the External ID column (export the "
+"lines with it) or the Description column to identify the line."
+msgstr ""
+"Produsul %(product)s este pe %(count)s linii ale comenzii %(order)s, deci "
+"rândul nu poate fi potrivit cu o singură linie. Adăugați coloana ID extern "
+"(exportați liniile cu ea) sau coloana Descriere ca să identificați linia."
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"The ID of this row is not a line of order %(order)s: the line was deleted "
+"after the export, or the file belongs to another order. Remove the row, or "
+"clear its ID to match it by product."
+msgstr ""
+"ID-ul acestui rând nu este o linie a comenzii %(order)s: linia a fost "
+"ștearsă după export sau fișierul este al altei comenzi. Ștergeți rândul sau "
+"goliți-i ID-ul ca să fie potrivit după produs."
+
+#. module: deltatech_sale_xls
+#. odoo-python
+#: code:addons/deltatech_sale_xls/models/sale_order.py:0
+msgid ""
+"The file has more rows for product %(product)s than the %(count)s line(s) of"
+" order %(order)s that have it. Add the External ID column (export the lines "
+"with it) to identify the line of each row."
+msgstr ""
+"Fișierul are mai multe rânduri pentru produsul %(product)s decât cele "
+"%(count)s linii ale comenzii %(order)s care îl au. Adăugați coloana ID "
+"extern (exportați liniile cu ea) ca să identificați linia fiecărui rând."

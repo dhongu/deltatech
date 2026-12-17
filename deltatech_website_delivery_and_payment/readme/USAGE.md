@@ -69,6 +69,10 @@ contact person of a company, a tag set only on the company is enough to hide bot
 
    ![Checkout Payment step above the value limit: only Card](static/description/en/09_site_plata_peste_limita.png)
 
+   The rules are also enforced when the payment is submitted: if the customer's tags or the provider's value limit change
+   after the page was loaded, or the provider id is sent directly, the request is refused with "This payment method is not
+   available for your order." and no transaction is created.
+
 10. **Resellers without card payment** — put a tag (here *Revânzător B2B*) in **Restrict Label** of the
     card provider and set it on the reseller **company** only (1). Its contact persons no longer see
     **Card** at checkout, nor when they pay an invoice from the portal or through a payment link.

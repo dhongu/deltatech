@@ -3,5 +3,10 @@
   "online": true,
   "summary": "Many2one fields shown as colored badges",
   "icon": "grid",
-  "features": ["Colored badge, like many2many_tags", "Pick the color right from the badge", "Custom color_field option"]
+  "features": [
+    "Colored badge, like many2many_tags",
+    "Pick the color right from the badge",
+    "Custom color_field option"
+  ],
+  "screenshot": "abstract"
 }

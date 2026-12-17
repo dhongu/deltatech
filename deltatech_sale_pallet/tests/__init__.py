@@ -4,3 +4,4 @@
 
 from . import test_sale
 from . import test_pallet_issues
+from . import test_screenshots

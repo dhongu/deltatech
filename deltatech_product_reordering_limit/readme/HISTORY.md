@@ -1,3 +1,7 @@
+## 19.0.1.0.7 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.6 (2026-10-22)
 
 - Listed on Odoo Apps as *Product Reordering Limits* (was *Product Reordering Limit*). The technical name `deltatech_product_reordering_limit` does not change.

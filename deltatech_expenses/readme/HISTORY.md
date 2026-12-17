@@ -1,4 +1,15 @@
+## 19.0.3.12.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # Changelog
+
+## 19.0.3.12.7 (2026-12-03)
+
+- Fix: the 19.0.3.0.0 migration from partners to employees now works per deduction company: the
+  employee is searched and created in the company of the deduction and the update only touches the
+  deductions of that company, instead of giving one employee to the deductions of all companies
+  that share a work contact (#3385).
 
 ## 19.0.3.12.6 (2026-11-28)
 

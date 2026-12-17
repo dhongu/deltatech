@@ -30,7 +30,7 @@ msgstr "Validare automată a transferului la confirmarea comenzii"
 #. module: deltatech_sale_transfer
 #: model:ir.model.fields,field_description:deltatech_sale_transfer.field_stock_warehouse__group_transfer_with_delivery
 msgid "Group Transfer With Delivery"
-msgstr ""
+msgstr "Grupează transferul cu livrarea"
 
 #. module: deltatech_sale_transfer
 #. odoo-python

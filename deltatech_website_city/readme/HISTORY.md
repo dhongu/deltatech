@@ -1,6 +1,15 @@
-## 19.0.1.2.6 (2026-11-28)
+## 19.0.1.2.8 (2026-12-17)
 
 - Fix: changing the country on the address form kept the localities and the selection of the previous country, and hid the free-text city. The localities are now cleared and the selection reset when the country changes; an existing address keeps its locality on the first load.
+- Docs: consultant sheet (`readme/FISA_CONSULTANT.md`, in Romanian) with screenshots of the flow.
+
+## 19.0.1.2.7 (2026-12-10)
+
+- Polish translation (i18n/pl.po). No functional change.
+
+## 19.0.1.2.6 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
 
 ## 19.0.1.2.5 (2026-10-09)
 

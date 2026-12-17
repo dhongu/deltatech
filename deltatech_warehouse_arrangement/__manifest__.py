@@ -5,7 +5,7 @@
     "name": "Warehouse Arrangement",
     "category": "Stock",
     "summary": "Manages warehouse locations, parallel to standard Odoo locations",
-    "version": "19.0.0.1.8",
+    "version": "19.0.0.1.10",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",

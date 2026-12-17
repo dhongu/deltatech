@@ -71,3 +71,25 @@ class TestPalletIssues(TransactionCase):
         self.assertEqual(template.pallet_price, 30 + 10 * 6)
         template.pallet_qty_min = 5
         self.assertEqual(template.pallet_price, 30 + 5 * 6)
+
+    def test_pallet_status_uses_commercial_partner(self):
+        # #4544: invoice issued to a child invoice address must still show the customer's pallets
+        self.pallet.categ_id = self.env["product.category"].create({"name": "Pallets", "pallet": True})
+        invoice_address = self.env["res.partner"].create(
+            {"name": "Test Pallet Invoice", "type": "invoice", "parent_id": self.partner.id}
+        )
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "partner_invoice_id": invoice_address.id,
+                "order_line": [(0, 0, {"product_id": self.pallet.id, "product_uom_qty": 2})],
+            }
+        )
+        order.action_confirm()
+        self.env.flush_all()  # sale.report is a SQL view
+        invoice = self.env["account.move"].create({"move_type": "out_invoice", "partner_id": invoice_address.id})
+
+        action = invoice.show_pallets_status()
+        lines = self.env["sale.report"].search(action["domain"])
+        self.assertTrue(lines)
+        self.assertEqual(lines.order_reference, order)
