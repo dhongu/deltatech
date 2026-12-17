@@ -1,3 +1,8 @@
+## 20.0.1.1.1 (2026-12-17)
+
+- Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
+- The Apps Store banner no longer lists the radius: no form or list shows it.
+
 ## 20.0.1.1.0 (2026-12-08)
 
 - New method `fleet.vehicle._gps_positions(date_from, date_to)`: the GPS connectors return the
