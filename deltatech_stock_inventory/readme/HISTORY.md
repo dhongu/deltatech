@@ -1,3 +1,11 @@
+## 20.0.2.10.12 (2026-12-17)
+
+- The daily replenishment grouping (*Grupare*) of *Product Replenish* now includes the company in
+  its name. Warehouse codes are unique only within a company, so two companies with a warehouse
+  coded the same shared one daily reference, and a done replenishment in one company blocked the
+  first replenishment of the same product in the other. The "already replenished today" check now
+  looks only at moves of the wizard's company and warehouse (#4119).
+
 ## 20.0.2.10.10 (2026-12-16)
 
 - *Cancel Inventory* / *Set to Draft* (`action_cancel_draft`) now refuses a validated inventory
