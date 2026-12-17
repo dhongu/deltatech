@@ -16,11 +16,14 @@ Website City
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_city
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_city/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_city
     :alt: 11 automated tests · 91% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 City Extension for Website
 ==========================
@@ -73,6 +76,16 @@ Usage
 
 Changelog
 =========
+
+19.0.1.2.8 (2026-12-17)
+-----------------------
+
+- Fix: changing the country on the address form kept the localities and
+  the selection of the previous country, and hid the free-text city. The
+  localities are now cleared and the selection reset when the country
+  changes; an existing address keeps its locality on the first load.
+- Docs: consultant sheet (``readme/FISA_CONSULTANT.md``, in Romanian)
+  with screenshots of the flow.
 
 19.0.1.2.7 (2026-12-10)
 -----------------------
