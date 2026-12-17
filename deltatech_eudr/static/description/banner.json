@@ -9,5 +9,5 @@
   ],
   "max_features": 4,
   "eu": true,
-  "screenshot": {"file": "static/description/en/12_factura_dds.png", "crop": [0, 0, 1000]}
+  "screenshot": {"file": "static/description/en/11_aviz_dds.png", "crop": [0, 290, 520]}
 }

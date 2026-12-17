@@ -8,5 +8,8 @@
     "No group means no data at all",
     "Applies to dashboards and exports too"
   ],
-  "screenshot": {"file": "static/description/en/01_grupuri_utilizator.png", "crop": [0, 0, 1000]}
+  "screenshot": {
+    "file": "static/description/en/04_analiza_facturi_proprii.png",
+    "crop": [0, 0, 520]
+  }
 }
