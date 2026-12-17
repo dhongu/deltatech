@@ -6,5 +6,5 @@
     "Changes the default purchase unit too",
     "Restricted to authorized users"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/04_comanda_achizitie_dupa.png", "crop": [0, 0, 520]}
 }

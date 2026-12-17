@@ -9,5 +9,5 @@
   ],
   "lang": "en",
   "ai": true,
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/image_optimize_preview_automatic.png", "crop": [0, 0, 760]}
 }

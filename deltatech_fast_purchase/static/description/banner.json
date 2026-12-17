@@ -7,5 +7,5 @@
     "Direct bill entry from reception",
     "Receipt from notice in one step"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/04_comanda_receptionata_facturata.png", "crop": [0, 60, 520]}
 }

@@ -3,5 +3,5 @@
   "icon": "box",
   "summary": "Parallel warehouse location layout",
   "features": ["Locations parallel to standard Odoo", "Custom warehouse arrangement"],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/09_lot_polita_noua.png", "crop": [20, 0, 600]}
 }

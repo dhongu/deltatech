@@ -7,5 +7,5 @@
     "No validated invoice to the generic partner",
     "Restricted journals and edit protection"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/06_partener_protejat.png", "crop": [20, 70, 520]}
 }

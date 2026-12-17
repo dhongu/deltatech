@@ -4,5 +4,5 @@
   "icon": "truck",
   "features": ["Two-step use on operation types", "Second transfer in one click", "Optional automatic second transfer"],
   "lang": "en",
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/09_restanta_mesaj_receptie.png", "crop": [0, 0, 520]}
 }

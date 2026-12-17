@@ -7,5 +7,5 @@
     "Load extra images via URL name field",
     "Auto-saves filename, stores image locally"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/04_produs_magazin_imagine.png", "crop": [250, 0, 640]}
 }
