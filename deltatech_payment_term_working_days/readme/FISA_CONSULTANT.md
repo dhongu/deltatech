@@ -177,11 +177,8 @@ confirmă: apare o eroare de configurare, iar factura rămâne în ciornă.
 
 ![La Confirmare, fereastra de eroare spune că nu s-a găsit nicio zi lucrătoare într-un an pentru companie și cere verificarea programului de lucru și a sărbătorilor legale](../static/description/06_program_fara_zile_lucratoare.png)
 
-Corectați programul de lucru sau sărbătorile (secțiunea 5), apoi confirmați din nou factura.
-
-**Atenție:** Odoo păstrează zilele programului de lucru în memoria cache și nu o golește când
-modificați programul. Dacă scadențele se calculează încă după programul vechi, cereți
-administratorului să repornească serverul.
+Corectați programul de lucru sau sărbătorile (secțiunea 5), apoi confirmați din nou factura. Noul
+program se aplică imediat. Facturile deja confirmate își păstrează scadența.
 
 ### Note de monografie și raportare
 

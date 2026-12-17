@@ -1,3 +1,10 @@
+## 19.0.1.0.4 (2026-12-17)
+
+- Fix: a change of the company working schedule is used at once for the due
+  dates. Before, they could follow the old schedule until the server restart.
+- Fix: on a two-week working schedule, a Monday without working time is no
+  longer counted as a working day.
+
 ## 19.0.1.0.3 (2026-12-17)
 
 - Fix: a company working schedule without any working time (or public holidays

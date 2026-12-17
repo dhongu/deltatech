@@ -225,9 +225,8 @@ the (moved) due date.</p>
 <p>If the working schedule of the company has no working time, or the public
 holidays cover a whole year, the due date cannot be computed. An invoice with
 such a payment term is not confirmed and a configuration error is shown. Correct
-the working schedule or the public holidays, then confirm the invoice again. Odoo keeps the
-days of the working schedule in its cache: if the due dates still follow the old
-schedule, restart the server.</p>
+the working schedule or the public holidays, then confirm the invoice again: the new
+schedule is used at once.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Error shown when the invoice is confirmed: no working day could be found in a year for the company, check its working schedule and its public holidays" src="en/06_program_fara_zile_lucratoare.png"/>
@@ -241,6 +240,13 @@ schedule, restart the server.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>Fix: a change of the company working schedule is used at once for the due
+  dates. Before, they could follow the old schedule until the server restart.</li>
+<li>Fix: on a two-week working schedule, a Monday without working time is no
+  longer counted as a working day.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
 <ul>
 <li>Fix: a company working schedule without any working time (or public holidays

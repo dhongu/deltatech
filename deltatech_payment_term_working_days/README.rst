@@ -185,9 +185,7 @@ If the working schedule of the company has no working time, or the
 public holidays cover a whole year, the due date cannot be computed. An
 invoice with such a payment term is not confirmed and a configuration
 error is shown. Correct the working schedule or the public holidays,
-then confirm the invoice again. Odoo keeps the days of the working
-schedule in its cache: if the due dates still follow the old schedule,
-restart the server.
+then confirm the invoice again: the new schedule is used at once.
 
 |Error shown when the invoice is confirmed: no working day could be
 found in a year for the company, check its working schedule and its
@@ -202,6 +200,15 @@ public holidays|
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-17)
+-----------------------
+
+- Fix: a change of the company working schedule is used at once for the
+  due dates. Before, they could follow the old schedule until the server
+  restart.
+- Fix: on a two-week working schedule, a Monday without working time is
+  no longer counted as a working day.
 
 19.0.1.0.3 (2026-12-17)
 -----------------------

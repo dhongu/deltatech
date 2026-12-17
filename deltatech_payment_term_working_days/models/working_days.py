@@ -23,6 +23,22 @@ class WorkingDays:
         self.calendar = company.resource_calendar_id
         self.tz = pytz.timezone(self.calendar.tz or company.partner_id.tz or env.user.tz or "UTC")
         self._holidays = {}
+        self._schedule_days = None
+
+    def _works_on_date(self, day):
+        """Whether the working schedule has working time on `day`.
+
+        Not `resource.calendar._works_on_date`: it reads an ormcache that Odoo does not clear when
+        the schedule is changed, and it counts the heading lines of a two-week schedule as Mondays.
+        """
+        if self._schedule_days is None:
+            # sudo: the schedule is configured by HR, the due dates are computed by anyone invoicing
+            attendances = self.calendar.sudo().attendance_ids.filtered(lambda att: not att.display_type)
+            self._schedule_days = {(att.week_type, att.dayofweek) for att in attendances}
+        week_type = False
+        if self.calendar.two_weeks_calendar:
+            week_type = str(self.env["resource.calendar.attendance"].get_week_type(day))
+        return (week_type, str(day.weekday())) in self._schedule_days
 
     def _year_holidays(self, year):
         if year not in self._holidays:
@@ -55,7 +71,7 @@ class WorkingDays:
 
     def is_working(self, day):
         if self.calendar:
-            if not self.calendar._works_on_date(day):
+            if not self._works_on_date(day):
                 return False
         elif day.weekday() >= 5:
             return False

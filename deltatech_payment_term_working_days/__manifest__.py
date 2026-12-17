@@ -5,7 +5,7 @@
     "images": ["static/description/main_screenshot.png"],
     "name": "Payment Terms in Working Days",
     "summary": "Due dates counted in working days or moved off weekends and public holidays",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.4",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Accounting",
