@@ -3,5 +3,5 @@
   "summary": "Control who can change payment terms",
   "icon": "user",
   "features": ["Dedicated group can modify payment terms", "Applies to partner, sale order and invoice"],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/03_comanda_cu_drept.png", "crop": [0, 0, 520]}
 }
