@@ -3,6 +3,8 @@
 # See README.rst file on addons root folder for license details
 
 
+from datetime import timedelta
+
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
@@ -123,3 +125,28 @@ class TestInvoiceDelivery(TransactionCase):
         pickings = self._sale_order(invoice).picking_ids
         self.assertTrue(all(state == "done" for state in pickings.mapped("state")))
         self.assertTrue(all(move_type in ("direct", "one") for move_type in pickings.mapped("move_type")))
+
+    def test_native_batch_validation_generates_delivery(self):
+        """Native validation paths call _post directly and must generate the delivery too (#3538)."""
+        invoice = self._create_invoice([(self.product_a, 4, 150, 0)])
+        invoice.action_validate_moves_with_confirmation()
+
+        self.assertEqual(invoice.state, "posted")
+        order = self._sale_order(invoice)
+        self.assertEqual(len(order), 1)
+        self.assertEqual(order.picking_ids.mapped("state"), ["done"])
+
+    def test_direct_post_generates_delivery_once(self):
+        invoice = self._create_invoice([(self.product_a, 2, 150, 0)])
+        invoice._post(soft=False)
+        self.assertEqual(len(self._sale_order(invoice)), 1)
+        self.assertEqual(self.product_a.with_context(location=self.stock_location.id).qty_available, 998)
+
+    def test_scheduled_future_invoice_is_not_delivered(self):
+        """A soft post (scheduled posting) of a future dated invoice leaves it untouched."""
+        invoice = self._create_invoice(
+            [(self.product_a, 2, 150, 0)], invoice_date=fields.Date.today() + timedelta(days=10)
+        )
+        invoice._post(soft=True)
+        self.assertEqual(invoice.state, "draft")
+        self.assertFalse(self._sale_order(invoice))

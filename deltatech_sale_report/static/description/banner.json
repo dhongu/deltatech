@@ -6,5 +6,6 @@
     "Partner email in Sales Analysis",
     "Filter & group by customer email",
     "Works with standard Sales Reports"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/03_agent_fara_email.png", "crop": [0, 0, 704]}
 }

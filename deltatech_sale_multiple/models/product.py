@@ -44,6 +44,17 @@ class ProductTemplate(models.Model):
             template.qty_multiple = -1.0
             template.qty_minim = -1.0
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        templates = super().create(vals_list)
+        # The inverse methods run inside super().create() before the variant
+        # exists, so the values given at creation are written here.
+        for template, vals in zip(templates, vals_list, strict=True):
+            variant_vals = {key: vals[key] for key in ("qty_multiple", "qty_minim") if key in vals}
+            if variant_vals and len(template.product_variant_ids) == 1:
+                template.product_variant_ids.write(variant_vals)
+        return templates
+
     def _inverse_qty_multiple(self) -> None:
         for product in self:
             if len(product.product_variant_ids) == 1:

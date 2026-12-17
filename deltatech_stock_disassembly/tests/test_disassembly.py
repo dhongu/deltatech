@@ -82,6 +82,29 @@ class TestStockDisassembly(TestStockValuationCommon):
         self.assertEqual(disassembly.move_ids.account_move_id, entry)
         self.assertEqual(disassembly.move_ids.mapped("reference"), [disassembly.name] * 3)
 
+    def test_reference_price_follows_line_unit(self):
+        # issue #4132: 12 Units and 1 Dozen at the same cost per Unit get the same share
+        self._make_in_move(self.product_avco_auto, 1, unit_cost=100)
+        self.result_c.standard_price = 10
+        result_d = self.result_c.copy({"name": "Result D", "standard_price": 10})
+        disassembly = self._disassembly(
+            self.product_avco_auto,
+            1,
+            [
+                {"product_id": self.result_c.id, "quantity": 12},
+                {"product_id": result_d.id, "quantity": 12},
+            ],
+        )
+        line_c, line_d = disassembly.line_ids
+        self.assertEqual(disassembly.line_ids.mapped("value"), [50, 50])
+
+        line_d.write({"product_uom_id": self.env.ref("uom.product_uom_dozen").id, "quantity": 1})
+        self.env.flush_all()
+        self.env.invalidate_all()
+        self.assertAlmostEqual(line_c.reference_price, 10)
+        self.assertAlmostEqual(line_d.reference_price, 120)
+        self.assertEqual(disassembly.line_ids.mapped("value"), [50, 50])
+
     def test_fifo_actual_cost_and_percent(self):
         self._make_in_move(self.product_fifo_auto, 5, unit_cost=10)
         self._make_in_move(self.product_fifo_auto, 5, unit_cost=20)

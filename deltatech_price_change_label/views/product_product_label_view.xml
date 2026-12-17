@@ -1,0 +1,18 @@
+<?xml version="1.0" ?>
+<odoo>
+
+    <record id="product_product_label_view_form" model="ir.ui.view">
+        <field name="name">product.product.label.form.price.change</field>
+        <field name="model">product.product.label</field>
+        <field name="inherit_id" ref="deltatech_product_labels.product_product_label_view_form" />
+        <field name="arch" type="xml">
+            <field name="pricelist_id" position="attributes">
+                <attribute name="required">pricelist_required</attribute>
+            </field>
+            <field name="pricelist_id" position="after">
+                <field name="pricelist_required" invisible="1" />
+            </field>
+        </field>
+    </record>
+
+</odoo>

@@ -19,9 +19,9 @@ Product Category Colors
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_category_color/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_product_category_color
-    :alt: 3 automated tests · 100% code coverage
+    :alt: 4 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -56,12 +56,19 @@ accounting.
 Changelog
 =========
 
-20.0.1.0.4 (2026-11-11)
+20.0.1.0.5 (2026-12-17)
 -----------------------
 
 - Apps Store page: a fuller description (what the module does, the
   problem it solves, its main functions, dependencies and limits). No
   change in behavior.
+- Docs: screenshots of the flow in the consultant sheet.
+
+20.0.1.0.4 (2026-12-04)
+-----------------------
+
+- Test: the view arch is read as text even when another installed module
+  (e.g. ``l10n_ro_config``) returns it as bytes.
 
 20.0.1.0.3 (2026-10-22)
 -----------------------

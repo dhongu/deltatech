@@ -1,6 +1,6 @@
-============================
-Sale Order Search by Contact
-============================
+======================================================
+Sale Order Search by Contact (importable, Odoo Online)
+======================================================
 
 ..
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -19,11 +19,8 @@ Sale Order Search by Contact
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_saleorder_search/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_saleorder_search/tests
-    :alt: 2 automated tests
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Finds sales orders when the only thing you know about the customer is an
 e-mail address or a phone number.
@@ -43,13 +40,80 @@ standard search view. Nothing needs to be configured.
 The search looks at the e-mail and phone of the contact set as
 *Customer* on the order, not at the other contacts of the same company.
 
+Odoo Online
+===========
+
+The module contains no Python code, only a search view extension.
+Besides Odoo.sh and on-premise installations, it can be used on Odoo
+Online (Custom plan): download the zip and load it from **Apps > Import
+Module**.
+
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open **Sales > Orders > Orders** (or **Quotations**). Type an e-mail
+   address, or part of it, in the search bar and choose **Search E-mail
+   for: ...**.
+
+   |The search bar of Sales Orders: after the text anna.smith@ the
+   option Search E-mail for is highlighted, followed by Search Phone
+   for|
+
+2. The list keeps the orders whose customer has an e-mail containing the
+   text. A common part, such as the domain ``@example.com``, finds the
+   orders of every customer on that domain.
+
+   |Sales Orders filtered with E-mail @example.com: the orders of TEST
+   John Brown and TEST Anna Smith|
+
+3. To search by phone, type the number or part of it and choose **Search
+   Phone for: ...**. The text is matched as typed, so a short fragment
+   without spaces or prefix finds the most variants.
+
+   |Sales Orders filtered with Phone 900111: the two orders of TEST Anna
+   Smith|
+
+.. |The search bar of Sales Orders: after the text anna.smith@ the option Search E-mail for is highlighted, followed by Search Phone for| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_saleorder_search/static/description/en/01_cautare_email.png
+.. |Sales Orders filtered with E-mail @example.com: the orders of TEST John Brown and TEST Anna Smith| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_saleorder_search/static/description/en/02_comenzi_dupa_email.png
+.. |Sales Orders filtered with Phone 900111: the two orders of TEST Anna Smith| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_saleorder_search/static/description/en/03_comenzi_dupa_telefon.png
+
 Changelog
 =========
+
+20.0.1.1.1 (2026-11-16)
+-----------------------
+
+- Empty ``__init__.py`` restored: the OCA tools (manifestoo,
+  oca-checks-odoo-module) do not recognize a module without it, so the
+  CI of the suites that depend on this module failed. The module still
+  has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: ``"online": true`` in
+  ``static/description/banner.json`` (the banner no longer infers it
+  from the missing ``.py`` files).
+
+20.0.1.1.0 (2026-11-09)
+-----------------------
+
+- Data-only module: the empty ``__init__.py`` was removed, so the module
+  has no Python code. It can be installed on Odoo Online (Custom plan)
+  as a zip from Apps > Import Module, as well as on Odoo.sh and
+  on-premise.
+- Odoo Apps does not mark data-only modules as available on Odoo Online,
+  so the module name, the summary, the banner and the Apps Store page
+  now say it: "Sale Order Search by Contact (importable, Odoo Online)".
+- Fixed: expanding the arrow next to **Search E-mail for** or **Search
+  Phone for** and picking a contact returned an empty list (the filter
+  received the contact id instead of the typed text). Both criteria now
+  search on a text field, so they have no arrow and always use the typed
+  text.
+- Removed the Python test (``tests/``): Odoo Apps treats any ``.py``
+  file as Python code and would not mark the module as available on Odoo
+  Online.
 
 20.0.1.0.6 (2026-11-03)
 -----------------------

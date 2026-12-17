@@ -18,7 +18,7 @@
                             </div>
                             <div style="font-size: 26pt; text-align: right">
                                 <strong t-out="line.price_incl" t-options="{'widget': 'float', 'precision': 2}" />
-                                <span style="font-size: 12pt" t-out="line.product_id.currency_id.symbol" />
+                                <span style="font-size: 12pt" t-out="line.currency_id.symbol" />
                             </div>
                             <div style="font-size: 8pt">
                                 <span t-out="line.product_id.default_code or line.product_id.barcode or ''" />

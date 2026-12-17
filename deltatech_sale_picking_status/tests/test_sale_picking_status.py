@@ -1,5 +1,7 @@
 import importlib.util
 
+from lxml import etree
+
 from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools.misc import file_path
@@ -72,7 +74,14 @@ class TestStockPickingAndSaleOrder(TransactionCase):
         self.sale_order.action_confirm()
         self.sale_order.picking_ids.action_cancel()
         self.assertEqual(self.sale_order.state, "sale")
-        self.assertFalse(self.sale_order.delivery_status)
+        self.assertEqual(self.sale_order.delivery_status, "cancel")
+
+    def test_quotation_list_column(self):
+        arch = self.env["sale.order"].get_view(self.env.ref("sale.view_quotation_tree").id, "list")["arch"]
+        fields = etree.fromstring(arch).xpath("//field[@name='delivery_status']")
+        self.assertEqual(len(fields), 1, "The standard column is used, not a second one")
+        self.assertEqual(fields[0].get("optional"), "show")
+        self.assertEqual(fields[0].get("decoration-danger"), "delivery_status == 'cancel'")
 
     def test_search_filters(self):
         self.sale_order.action_confirm()

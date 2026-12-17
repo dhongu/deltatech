@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_process_form_mining" model="ir.ui.view">
+        <field name="name">Business process: mining</field>
+        <field name="model">business.process</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_mining_view_cases"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="folder_open" icon_class="oi-filled"
+                    invisible="not case_model_id"
+                >
+                    <field name="mining_case_count" widget="statinfo" string="Cases" />
+                </button>
+                <button
+                    name="action_mining_view_variants"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="shuffle"
+                    invisible="not case_model_id"
+                >
+                    <field name="mining_variant_count" widget="statinfo" string="Variants" />
+                </button>
+                <button
+                    name="action_mining_view_events"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="flash_on"
+                    invisible="not case_model_id"
+                >
+                    <field name="mining_event_count" widget="statinfo" string="Events" />
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    string="Process Mining"
+                    name="process_mining"
+                    groups="deltatech_business_process.group_business_process_manager"
+                >
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button
+                            name="action_mining_extract"
+                            type="object"
+                            string="Extract Events"
+                            class="btn-primary"
+                            invisible="not case_model_id"
+                            confirm="All cases and events of this process will be rebuilt. Continue?"
+                        />
+                        <button
+                            name="action_mining_update"
+                            type="object"
+                            string="Update (Incremental)"
+                            class="btn-secondary"
+                            invisible="not case_model_id"
+                        />
+                        <button
+                            name="action_mining_test_rules"
+                            type="object"
+                            string="Test Rules"
+                            class="btn-secondary"
+                            invisible="not case_model_id"
+                        />
+                        <button
+                            name="action_mining_open_explorer"
+                            type="object"
+                            string="Open Explorer"
+                            class="btn-secondary"
+                            invisible="not case_model_id"
+                        />
+                        <button
+                            name="action_mining_reset"
+                            type="object"
+                            string="Reset Data"
+                            class="btn-secondary"
+                            invisible="not case_model_id"
+                            confirm="Delete all cases, events and variants of this process?"
+                        />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="case_model_id" options="{'no_create': True}" />
+                            <field name="case_domain" />
+                            <field
+                                name="end_transaction_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                        <group>
+                            <field name="mining_auto_update" />
+                            <field name="mining_last_extraction" />
+                            <field name="mining_watermark_message_id" />
+                            <field name="mining_watermark_date" />
+                        </group>
+                    </group>
+                    <field name="mining_log" nolabel="1" readonly="1" invisible="not mining_log" />
+                    <separator string="Reference Flow" />
+                    <field name="mining_step_ids">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="sequence" widget="handle" />
+                            <field name="code" readonly="1" />
+                            <field name="name" readonly="1" />
+                            <field name="transaction_id" />
+                            <field name="mining_optional" />
+                            <field name="mining_parallel_group" />
+                        </list>
+                    </field>
+                    <separator string="Attributes" />
+                    <field name="attribute_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="name" />
+                            <field name="field_path" />
+                            <field name="attr_type" />
+                        </list>
+                    </field>
+                    <separator string="SLAs" />
+                    <field name="sla_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="name" />
+                            <field name="from_transaction_id" />
+                            <field name="to_transaction_id" />
+                            <field name="limit_days" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mining_explorer" model="ir.actions.client">
+        <field name="name">Process Explorer</field>
+        <field name="tag">deltatech_business_process_mining.explorer</field>
+    </record>
+
+    <record id="action_business_process_mining_config" model="ir.actions.act_window">
+        <field name="name">Mined Processes</field>
+        <field name="res_model">business.process</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('case_model_id', '!=', False)]</field>
+    </record>
+</odoo>

@@ -21,7 +21,7 @@ class StockPicking(models.Model):
         if self.second_transfer_created:
             raise UserError(self.env._("Second transfer already created."))
         return {
-            "name": "Create Transfer",
+            "name": self.env._("Create Transfer"),
             "type": "ir.actions.act_window",
             "res_model": "stock.picking.transfer.wizard",
             "view_mode": "form",

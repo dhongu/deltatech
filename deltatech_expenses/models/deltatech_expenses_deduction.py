@@ -1,6 +1,8 @@
 # ©  2008-2021 Deltatech
 # See README.rst file on addons root folder for license details
 
+from copy import deepcopy
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
@@ -19,7 +21,9 @@ class DeltatechExpensesDeduction(models.Model):
             return self.env["account.journal"].browse(self.env.context.get("default_journal_id"))
 
         domain = [("type", "=", "cash"), ("company_id", "=", self.env.company.id)]
-        return self.env["account.journal"].search(domain, limit=1)
+        # sudo: angajatul nu are drept de citire pe jurnale, dar decontul trebuie să poată fi creat;
+        # se returnează doar valoarea implicită (jurnalul de casă), fără a-i da acces la contabilitate
+        return self.env["account.journal"].sudo().search(domain, limit=1).sudo(False)
 
     @api.model
     def _default_journal_diem(self):
@@ -27,7 +31,8 @@ class DeltatechExpensesDeduction(models.Model):
             return self.env["account.journal"].browse(self.env.context.get("default_journal_diem_id"))
 
         domain = [("type", "=", "general"), ("company_id", "=", self.env.company.id)]
-        return self.env["account.journal"].search(domain, limit=1)
+        # sudo: vezi `_default_journal`
+        return self.env["account.journal"].sudo().search(domain, limit=1).sudo(False)
 
     @api.model
     def _default_account_diem(self):
@@ -317,15 +322,29 @@ class DeltatechExpensesDeduction(models.Model):
         if not self.date_expense or self.date_advance > self.date_expense:
             self.date_expense = self.date_advance
 
-    @api.depends("expenses_line_ids", "days", "diem", "advance", "settlement_mode")
+    @api.depends(
+        "expenses_line_ids.amount",
+        "expenses_line_ids.type",
+        "expenses_line_ids.tax_amount",
+        "expenses_line_ids.price_subtotal",
+        "days",
+        "diem",
+        "advance",
+        "settlement_mode",
+    )
     def _compute_amount(self):
         for expense in self:
             total = 0.0
+            diem_lines = 0.0
             for line in expense.expenses_line_ids:
-                total += line.tax_amount + line.price_subtotal
+                if line.type == "per_diem":
+                    # linia de diurnă nu e chitanță: se adaugă la diurna din antet
+                    diem_lines += line.amount
+                else:
+                    total += line.tax_amount + line.price_subtotal
 
             expense.amount_vouchers = total
-            expense.total_diem = expense.days * expense.diem
+            expense.total_diem = expense.days * expense.diem + diem_lines
             expense.amount = expense.amount_vouchers + expense.total_diem
 
             # cu cardul firmei chitanțele sunt plătite direct furnizorilor: angajatului i se datorează doar diurna
@@ -335,9 +354,16 @@ class DeltatechExpensesDeduction(models.Model):
     @api.onchange("settlement_mode")
     def _onchange_settlement_mode(self):
         journal_type = "bank" if self.settlement_mode == "transfer" else "cash"
-        if self.journal_id.type != journal_type:
-            self.journal_id = self.env["account.journal"].search(
-                [("type", "=", journal_type), ("company_id", "=", (self.company_id or self.env.company).id)], limit=1
+        # sudo: angajatul completează decontul fără drept de citire pe jurnale (doar valoarea se păstrează)
+        if self.journal_id.sudo().type != journal_type:
+            self.journal_id = (
+                self.env["account.journal"]
+                .sudo()
+                .search(
+                    [("type", "=", journal_type), ("company_id", "=", (self.company_id or self.env.company).id)],
+                    limit=1,
+                )
+                .sudo(False)
             )
         if self.settlement_mode == "company_card":
             self.advance = 0.0
@@ -362,7 +388,8 @@ class DeltatechExpensesDeduction(models.Model):
     def _compute_currency(self):
         for expense in self:
             # cu cardul firmei chitanțele se decontează pe jurnalul cardului: moneda lui e moneda decontului
-            journal = expense._settlement_journal()
+            # sudo: moneda jurnalului se citește și pentru angajatul fără drept de citire pe jurnale
+            journal = expense._settlement_journal().sudo()
             expense.currency_id = journal.currency_id or expense.company_id.currency_id
 
     def _settlement_label(self):
@@ -1095,6 +1122,9 @@ class DeltatechExpensesDeduction(models.Model):
             # reconcile = self.env['account.full.reconcile'].create({'name':name})
 
             for line in expenses.expenses_line_ids:
+                if line.type == "per_diem":
+                    # diurna se contabilizează mai jos, într-o notă comună cu diurna din antet
+                    continue
                 partner_id = line.partner_id or partner_generic
                 if not partner_id:
                     raise UserError(self.env._("You must select a supplier for all lines."))
@@ -1135,7 +1165,9 @@ class DeltatechExpensesDeduction(models.Model):
                             )
                         ],
                     }
-                    vouchers |= self.env["account.move"].create(voucher_value)
+                    voucher = self.env["account.move"].create(voucher_value)
+                    line._sync_receipt_rounding(voucher)
+                    vouchers |= voucher
                 else:
                     # plată directă către furnizor din avans (fără chitanță): Dr 401 = Cr 542,
                     # reconciliată cu facturile alese pe linie sau, fără ele, cu cele mai vechi datorii
@@ -1208,19 +1240,50 @@ class DeltatechExpensesDeduction(models.Model):
                     "partner_id": expenses.partner_id.id,
                     "date_maturity": date_expense,
                 }
-                diem_balance = expenses._to_company_currency(expenses.total_diem, date_expense)
-                line_ids = [
-                    (
-                        0,
-                        0,
-                        expenses._move_line_vals(
-                            expenses.total_diem,
-                            date_expense,
-                            diem_balance,
-                            account_id=expenses.account_diem_id.id,
-                            **common,
-                        ),
-                    ),
+                # Dr 625 = Cr 542: diurna din antet și fiecare linie de tip „Diurnă”, într-o singură notă
+                line_ids = []
+                diem_lines = expenses.expenses_line_ids.filtered(lambda ln: ln.type == "per_diem")
+                # diurna din antet e cea din „Total diurnă” (fără liniile de tip Diurnă), nu `days × diem`:
+                # un modul care scoate o parte din diurnă din decont (ex. partea impozabilă plătită prin
+                # salarii) o scade din `total_diem`, iar nota trebuie să rămână echilibrată cu 542
+                header_diem = expenses.total_diem - sum(diem_lines.mapped("amount"))
+                if header_diem:
+                    line_ids.append(
+                        (
+                            0,
+                            0,
+                            expenses._move_line_vals(
+                                header_diem,
+                                date_expense,
+                                account_id=expenses.account_diem_id.id,
+                                **common,
+                            ),
+                        )
+                    )
+                for diem_line in diem_lines:
+                    if not diem_line.expense_account_id:
+                        raise UserError(
+                            self.env._("Select an expense account for the per diem line %s.") % diem_line.name
+                        )
+                    line_ids.append(
+                        (
+                            0,
+                            0,
+                            expenses._move_line_vals(
+                                diem_line.amount,
+                                date_expense,
+                                **dict(
+                                    common,
+                                    name=diem_line.name,
+                                    account_id=diem_line.expense_account_id.id,
+                                    analytic_distribution=diem_line.analytic_distribution,
+                                ),
+                            ),
+                        )
+                    )
+                # contravaloarea creditului 542 = suma debitelor, ca nota să fie echilibrată la orice curs
+                diem_balance = sum(vals["balance"] for _c, _i, vals in line_ids)
+                line_ids.append(
                     (
                         0,
                         0,
@@ -1231,8 +1294,8 @@ class DeltatechExpensesDeduction(models.Model):
                             account_id=account_542.id,
                             **common,
                         ),
-                    ),
-                ]
+                    )
+                )
                 move = self.env["account.move"].create(
                     {
                         # "name": name or "/",
@@ -1359,7 +1422,12 @@ class DeltatechExpensesDeductionLine(models.Model):
         "account.tax", string="Tax", help="VAT on the receipt; the amount is always entered with VAT included."
     )
 
-    type = fields.Selection([("expenses", "Expenses"), ("supplier_payment", "Supplier Payment")], default="expenses")
+    type = fields.Selection(
+        [("expenses", "Expenses"), ("supplier_payment", "Supplier Payment"), ("per_diem", "Per Diem")],
+        default="expenses",
+        help="Per Diem: no receipt, no VAT; on validation it is booked as Dr per diem account = Cr 542, "
+        "with the employee as partner.",
+    )
 
     # Suma de pe bon/factură, mereu cu TVA inclus, indiferent dacă taxa e configurată „inclusă
     # în preț" sau „pe deasupra" (taxele RO standard de achiziție sunt pe deasupra).
@@ -1407,11 +1475,18 @@ class DeltatechExpensesDeductionLine(models.Model):
         company = self.expenses_deduction_id.company_id or self.env.company
         return self.partner_id.commercial_partner_id.with_company(company).property_account_payable_id
 
-    @api.depends("type", "partner_id")
+    @api.depends("type", "partner_id", "expenses_deduction_id.account_diem_id")
     def _compute_expense_account_id(self):
         for line in self:
             if line.type == "supplier_payment":
                 line.expense_account_id = line._supplier_payable_account()
+            elif line.type == "per_diem":
+                # contul de diurnă al decontului (implicit 625)
+                company = line.expenses_deduction_id.company_id or line.env.company
+                line.expense_account_id = (
+                    line.expenses_deduction_id.account_diem_id
+                    or line.with_company(company).env["deltatech.expenses.deduction"]._default_account_diem()
+                )
             elif not line.expense_account_id or line.expense_account_id.account_type == "liability_payable":
                 # linie nouă sau revenită din „Plată furnizor": contul implicit de cheltuieli, al companiei decontului
                 company = line.expenses_deduction_id.company_id or line.env.company
@@ -1419,8 +1494,8 @@ class DeltatechExpensesDeductionLine(models.Model):
 
     @api.onchange("type")
     def _onchange_type_clear_taxes(self):
-        # o plată de furnizor stinge o factură care are deja TVA-ul înregistrat
-        if self.type == "supplier_payment":
+        # o plată de furnizor stinge o factură care are deja TVA-ul înregistrat; diurna nu are TVA
+        if self.type in ("supplier_payment", "per_diem"):
             self.tax_ids = False
 
     @api.depends("allocation_ids.amount")
@@ -1553,20 +1628,55 @@ class DeltatechExpensesDeductionLine(models.Model):
     def _get_company(self):
         return self.env.context.get("company_id", self.env.user.company_id.id)
 
+    def _uses_receipt_rounding(self):
+        self.ensure_one()
+        tax = self.tax_ids
+        return (
+            self.type == "expenses"
+            and len(tax) == 1
+            and tax.amount_type == "percent"
+            and tax.amount > 0
+            and not tax.price_include
+            and self.amount > 0
+            and tax.invoice_repartition_line_ids.filtered(lambda line: line.repartition_type == "tax").mapped(
+                "factor_percent"
+            )
+            == [100.0]
+        )
+
+    def _sync_receipt_rounding(self, voucher):
+        self.ensure_one()
+        if not self._uses_receipt_rounding():
+            return
+        currency = self.currency_id
+        delta = currency.round(self.amount - voucher.amount_total)
+        if currency.is_zero(delta):
+            return
+        totals = deepcopy(voucher.tax_totals or {})
+        groups = [group for subtotal in totals.get("subtotals", []) for group in subtotal["tax_groups"]]
+        if (
+            abs(delta) > currency.rounding
+            or len(groups) != 1
+            or groups[0]["id"] != self.tax_ids.tax_group_id.id
+            or currency.compare_amounts(voucher.amount_untaxed, self.price_subtotal)
+        ):
+            raise UserError(self.env._("The generated receipt does not match the gross amount of line %s.", self.name))
+        # Use the native tax group inverse, just like a correction on an invoice in draft.
+        groups[0]["tax_amount_currency"] = self.tax_amount
+        voucher.tax_totals = totals
+        if currency.compare_amounts(voucher.amount_total, self.amount):
+            raise UserError(self.env._("The generated receipt does not match the gross amount of line %s.", self.name))
+
     @api.depends("amount", "tax_ids", "type")
     def _compute_subtotal(self):
         for expenses in self:
             tax_amount = 0.0
             price_subtotal = expenses.amount
             # plata furnizorului nu are TVA: factura plătită îl are deja înregistrat
-            taxes = expenses.tax_ids if expenses.type != "supplier_payment" else self.env["account.tax"]
+            taxes = expenses.tax_ids if expenses.type == "expenses" else self.env["account.tax"]
             if taxes:
                 price_unit = expenses.amount
                 if not all(taxes.mapped("price_include")):
-                    # suma e brută: baza se extrage ca pentru o taxă inclusă, apoi TVA-ul se
-                    # recalculează pe baza rotunjită, exact ca pe chitanța generată (care primește
-                    # netul), ca totalul decontului să fie identic cu cel al chitanței — altfel 542
-                    # nu s-ar închide la zero. Față de bon poate rămâne o rotunjire de 1 ban.
                     price_unit = expenses.currency_id.round(
                         taxes.with_context(force_price_include=True).compute_all(
                             expenses.amount, expenses.currency_id, quantity=1, partner=expenses.partner_id
@@ -1575,5 +1685,7 @@ class DeltatechExpensesDeductionLine(models.Model):
                 tax_info = taxes.compute_all(price_unit, expenses.currency_id, quantity=1, partner=expenses.partner_id)
                 tax_amount += sum(t.get("amount", 0.0) for t in tax_info.get("taxes", False))
                 price_subtotal = tax_info["total_excluded"]
+                if expenses._uses_receipt_rounding():
+                    tax_amount = expenses.currency_id.round(expenses.amount - price_subtotal)
             expenses.tax_amount = tax_amount
             expenses.price_subtotal = price_subtotal

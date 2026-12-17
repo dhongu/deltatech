@@ -11,6 +11,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.tools import BinaryBytes
+from odoo.tools.barcode import check_barcode_encoding
 
 _logger = logging.getLogger(__name__)
 
@@ -96,60 +97,47 @@ class ProductProductLabel(models.TransientModel):
                         if picking_type.code not in ["incoming", "dropship"]:
                             label.can_generate_lots = False
 
-    @api.model
-    def get_product_template_lines(self, active_ids, lots_only=False):
+    def _get_lots_in_stock(self, product):
+        """The lots of the product with positive stock, in the internal locations of the wizard warehouse
+
+        The zero quants left by the stock moves until the quant cleanup are not stock, so they are skipped.
+        The quants of the same lot from several locations give a single lot, with their total quantity.
+        """
+        domain = Domain.AND(
+            [
+                [("product_id", "=", product.id)],
+                [("lot_id", "!=", False)],
+                [("location_id.usage", "=", "internal")],
+                [("quantity", ">", 0)],
+            ]
+        )
+        if self.warehouse_id:
+            domain = Domain.AND([domain, [("location_id", "child_of", self.warehouse_id.lot_stock_id.id)]])
+        lots = {}
+        for quant in self.env["stock.quant"].search(domain, order="lot_id, id"):
+            lots[quant.lot_id] = lots.get(quant.lot_id, 0.0) + quant.quantity
+        return lots
+
+    def _get_lot_label_lines(self, products):
         label_list = []
-        products = self.env["product.product"]
-        product_tmpl = self.env["product.template"].browse(active_ids)
-        for tmpl in product_tmpl:
-            products |= tmpl.product_variant_ids
         for product in products:
-            if not lots_only:
-                label_list.append([0, 0, {"product_id": product.id, "quantity": 1}])
-            else:
-                domain = [("product_id", "=", product.id)]
-                if self.warehouse_id:
-                    location_id = self.warehouse_id.lot_stock_id
-                    domain = Domain.AND([[("location_id", "child_of", location_id.id)], domain])
-                quants = self.env["stock.quant"].search(domain)
-                for quant in quants:
-                    if quant.location_id.usage == "internal" and quant.lot_id:
-                        label_list.append(
-                            [
-                                0,
-                                0,
-                                {
-                                    "product_id": product.id,
-                                    "quantity": quant.quantity,
-                                    "lot": quant.lot_id.name,
-                                },
-                            ]
-                        )
+            for lot, quantity in self._get_lots_in_stock(product).items():
+                label_list.append([0, 0, {"product_id": product.id, "quantity": quantity, "lot": lot.name}])
         return label_list
 
     @api.model
+    def get_product_template_lines(self, active_ids, lots_only=False):
+        products = self.env["product.template"].browse(active_ids).product_variant_ids
+        if lots_only:
+            return self._get_lot_label_lines(products)
+        return [[0, 0, {"product_id": product.id, "quantity": 1}] for product in products]
+
+    @api.model
     def get_product_lines(self, active_ids, lots_only=False):
-        label_list = []
         products = self.env["product.product"].browse(active_ids)
-        for product in products:
-            if not lots_only:
-                label_list.append([0, 0, {"product_id": product.id, "quantity": 1}])
-            else:
-                quants = self.env["stock.quant"].search([("product_id", "=", product.id)])
-                for quant in quants:
-                    if quant.location_id.usage == "internal" and quant.lot_id:
-                        label_list.append(
-                            [
-                                0,
-                                0,
-                                {
-                                    "product_id": product.id,
-                                    "quantity": quant.quantity,
-                                    "lot": quant.lot_id.name,
-                                },
-                            ]
-                        )
-        return label_list
+        if lots_only:
+            return self._get_lot_label_lines(products)
+        return [[0, 0, {"product_id": product.id, "quantity": 1}] for product in products]
 
     @api.model
     def get_saleorder_lines(self, active_ids):
@@ -340,9 +328,16 @@ class ProductProductLabelLine(models.TransientModel):
     def _compute_barcode_image(self):
         for line in self:
             product = line.product_id
-            if product.barcode:
+            if product.barcode and check_barcode_encoding(product.barcode, "ean13"):
                 drawing = createBarcodeDrawing(
                     "EAN13", value=product.barcode, width=200, height=100, format="svg", humanReadable=True
+                )
+            elif product.barcode:
+                # EAN-13 keeps only the first 12 digits and recomputes the check digit, so an
+                # internal code with a wrong one (or of another length) would print as a
+                # different code, possibly another product's. Code128 prints it as it is.
+                drawing = createBarcodeDrawing(
+                    "Code128", value=product.barcode, width=600, height=100, format="svg", humanReadable=True
                 )
             elif product.default_code:
                 drawing = createBarcodeDrawing(

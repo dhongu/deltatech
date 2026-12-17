@@ -21,6 +21,7 @@ except ImportError:
 
 # indexuri din paleta de culori Odoo
 COLOR_RED = 1
+COLOR_YELLOW = 3
 COLOR_BLUE = 8
 COLOR_GREEN = 10
 SEARCH_JS = (
@@ -132,4 +133,9 @@ class TestCategoryColorScreenshots(ScreenshotCase or TransactionCase):
         ]
 
     def test_capture_fise(self):
-        self.capture_screenshots(self._shots())
+        shots = self._shots()
+        self.capture_screenshots(shots)
+        # 3. culoarea schimbată pe categorie se vede imediat pe carduri
+        self.cat_frozen.color = COLOR_YELLOW
+        self.env.flush_all()
+        self.capture_screenshots([dict(shots[1], name="03_culoare_schimbata.png")])

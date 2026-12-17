@@ -99,8 +99,10 @@ etichetă pentru fiecare categorie a produselor din transfer, în culoarea categ
 
 Dacă schimbați culoarea unei categorii (pasul 1), toate cardurile transferurilor care conțin
 produse din ea își schimbă imediat culoarea etichetei, inclusiv transferurile deja finalizate. Nu e
-nevoie de nicio actualizare a transferurilor. Pasul nu are o captură proprie: ecranele sunt cele din
-pașii 1 (alegerea culorii) și 2 (efectul pe carduri).
+nevoie de nicio actualizare a transferurilor. În exemplu, „Alimente congelate” a trecut din albastru
+în galben.
+
+![Aceleași transferuri în Kanban după schimbarea culorii: eticheta Alimente congelate este acum galbenă pe toate cardurile](../static/description/03_culoare_schimbata.png)
 
 ### Note de monografie și raportare
 
@@ -147,6 +149,7 @@ Capturile sunt în `static/description/`, în limba română, pe compania de tes
 
 1. `01_categorie_culoare.png` — formularul categoriei „Alimente congelate”, cu paleta câmpului „Index culoare” deschisă.
 2. `02_transferuri_kanban.png` — transferurile în Kanban, cu etichetele colorate ale categoriilor.
+3. `03_culoare_schimbata.png` — aceleași transferuri după schimbarea culorii categoriei „Alimente congelate”.
 
 Se regenerează cu testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
 `deltatech_doc_screenshots`).

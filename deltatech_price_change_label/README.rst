@@ -19,9 +19,9 @@ Price Change Labels
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_price_change_label/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_price_change_label/tests
-    :alt: 1 automated test
+.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_price_change_label
+    :alt: 1 automated test · 90% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -30,9 +30,14 @@ the product labels wizard of ``deltatech_product_labels`` with one line
 for each product of the document, so the shelf labels of all the
 products with a new price can be printed at once.
 
+On a price change of type *In pricelist*, the wizard proposes the
+pricelist of the document, so the labels show the price confirmed in
+that pricelist instead of the general sales price.
+
 The module adds the **Shelf label with price** layout (product name,
-price including taxes, code and unit of measure), proposed by default
-from the document; any other label layout can be chosen.
+price including taxes in the currency of the selected price list, code
+and unit of measure), proposed by default from the document; any other
+label layout can be chosen.
 
 The module installs by itself when both ``deltatech_price_change`` and
 ``deltatech_product_labels`` are installed.
@@ -42,8 +47,78 @@ The module installs by itself when both ``deltatech_price_change`` and
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open the price change document from **Sales → Products → Product
+   Price Change**. When the document has lines, the **Print Labels**
+   button appears in its header.
+
+   |Price change document CLP000001 in the Done state, with the mug
+   changed from 35.00 to 39.00 and the thermos from 79.00 to 89.00; the
+   Print Labels button in the header is highlighted|
+
+2. Click **Print Labels**. The **Product Labels** wizard opens with one
+   line for each product of the document, the warehouse of the document
+   and the **Shelf label with price** layout. Leave **Price List** empty
+   to print the current sales price (on an *In pricelist* document, see
+   step 3); adjust **Label Qty** if needed, then click **Print**.
+
+   |Product Labels wizard: Warehouse Magazin Centru, Layout Shelf label
+   with price, empty Price List, one line for the mug (39.00) and one
+   for the thermos (89.00), each with Label Qty 1|
+
+3. On a document of type **In pricelist**, the wizard proposes the
+   **Price List** targeted by the document lines (or the document
+   default pricelist), so the labels show the price confirmed in that
+   pricelist instead of the general sales price. When the document lines
+   target several pricelists, the **Price List** stays empty and becomes
+   required: choose the pricelist to print, remove the lines of the
+   products that are not in it, print, then open the wizard again for
+   the other pricelist.
+
+   |Product Labels wizard opened from CLP000002, a document of type In
+   pricelist: Price List Promoții magazin proposed and the thermos line
+   at 79.00, the price confirmed in the pricelist|
+
+4. Each shelf label shows the product name, the price including taxes
+   with the currency symbol, the internal reference (or barcode) and the
+   unit of measure. The currency is the one of the selected price list,
+   or the product currency when no price list is selected.
+
+   |Two shelf labels: the mug at 47.19 lei and the thermos at 107.69
+   lei, VAT included, with their internal references|
+
+.. |Price change document CLP000001 in the Done state, with the mug changed from 35.00 to 39.00 and the thermos from 79.00 to 89.00; the Print Labels button in the header is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/01_document_buton_etichete.png
+.. |Product Labels wizard: Warehouse Magazin Centru, Layout Shelf label with price, empty Price List, one line for the mug (39.00) and one for the thermos (89.00), each with Label Qty 1| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/02_asistent_etichete.png
+.. |Product Labels wizard opened from CLP000002, a document of type In pricelist: Price List Promoții magazin proposed and the thermos line at 79.00, the price confirmed in the pricelist| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/03_asistent_lista_preturi.png
+.. |Two shelf labels: the mug at 47.19 lei and the thermos at 107.69 lei, VAT included, with their internal references| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/04_etichete_raft.png
+
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-16)
+-----------------------
+
+- **Print Labels** on an *In pricelist* price change proposes the
+  pricelist of the document, so the labels show the price just confirmed
+  instead of the general sales price. When the documents target several
+  pricelists, the pricelist must be chosen in the wizard before printing
+  (#4112).
+
+20.0.1.0.4 (2026-12-16)
+-----------------------
+
+- The **Shelf label with price** layout prints the currency of the label
+  line (the currency of the selected pricelist) instead of the currency
+  of the product: a price from an EUR pricelist was printed with the
+  company currency symbol (#4111).
+
+20.0.1.0.3 (2026-11-08)
+-----------------------
+
+- New module icon (ported from 19.0); the Apps Store main image shows
+  it.
 
 20.0.1.0.2 (2026-10-22)
 -----------------------

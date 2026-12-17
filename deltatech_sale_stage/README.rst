@@ -19,9 +19,9 @@ Sale Order Phases
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_stage/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2077%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_stage
-    :alt: 10 automated tests · 77% code coverage
+    :alt: 12 automated tests · 79% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -93,6 +93,29 @@ further phase changes:
 
 Changelog
 =========
+
+20.0.1.2.11 (2026-12-03)
+------------------------
+
+- Fix: the *invoiced* phase check on the order form was inverted; it now
+  blocks selecting an *Invoiced* phase on an order that is not fully
+  invoiced, instead of one that is.
+- Fix: the phase server action now runs only on the order being changed
+  (``active_ids`` is set explicitly), instead of inheriting the
+  ``active_ids`` of the caller's context.
+
+20.0.1.2.10 (2026-10-27)
+------------------------
+
+- Posting an invoice no longer fails for users without sales rights
+  (e.g. accountants): the order phases are read with elevated rights,
+  and invoices without sale orders skip the phase update.
+
+20.0.1.2.9 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Sale Order Phases* (was *Sale Order Stage*).
+  The technical name ``deltatech_sale_stage`` does not change.
 
 20.0.1.2.8 (2026-10-09)
 -----------------------

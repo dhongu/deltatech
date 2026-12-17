@@ -56,7 +56,9 @@ de materiale de tip Kit = 1 × A + 2 × B. Costul kitului pe comandă: 1 × 10 +
    **Set** și adăugați componentele cu cantitățile lor.
 4. Pentru kituri cu variante: lista de materiale poate fi definită pe o variantă anume sau pe șablonul
    produsului (valabilă pentru toate variantele). Modulul o caută întâi pe cea a variantei, apoi pe cea a
-   șablonului.
+   șablonului. Pe șablon sunt luate în seamă doar listele de materiale **fără variantă anume**: o
+   listă definită pentru **altă variantă** a aceluiași produs nu este folosită ca rezervă, iar
+   varianta rămâne cu costul de pe produs.
 
 ## 6. Flux de utilizare
 
@@ -106,6 +108,7 @@ unității de măsură; conversia în unitatea și moneda liniei.
 - [ ] Kit cu 1 × A (10 lei) + 2 × B (20 lei): costul liniei este **50 lei**.
 - [ ] Un produs obișnuit (fără listă de materiale) păstrează costul propriu de pe produs.
 - [ ] Lista de materiale definită doar pe șablon este folosită pentru variantă.
+- [ ] Varianta A nu are listă proprie, iar lista de tip **Set** există doar pentru varianta B (nu și pe șablon): linia cu varianta A păstrează costul de pe produs, nu costul componentelor listei variantei B.
 - [ ] Linia vândută la **Duzină** are costul 600 lei.
 - [ ] Comanda în EUR are costul convertit la cursul monedei.
 - [ ] Marja comenzii nu mai este egală cu toată valoarea vânzării.
@@ -117,7 +120,7 @@ unității de măsură; conversia în unitatea și moneda liniei.
 |---|---|---|
 | Costul kitului este 0 | Componentele nu au **Cost** completat | Completați costul componentelor |
 | Costul nu se schimbă după modificarea costului unei componente | Costul liniei se calculează la adăugarea sau modificarea liniei | Reintroduceți cantitatea pe linie sau creați o linie nouă |
-| Costul kitului este cel de pe produs, nu suma componentelor | Lista de materiale nu e de tip **Set** sau este pe altă variantă | Setați **Tip LdM** = **Set** pe variantă sau pe șablon |
+| Costul kitului este cel de pe produs, nu suma componentelor | Lista de materiale nu e de tip **Set**, ori este definită doar pentru **altă variantă** a produsului (nu se folosește ca rezervă pentru varianta din linie) | Setați **Tip LdM** = **Set** pe varianta din linie sau pe șablon, fără variantă anume |
 | Coloana **Unit Cost** nu apare | Coloana este ascunsă implicit | Afișați-o din selectorul de coloane al liniilor |
 
 ## 10. Capturi de ecran

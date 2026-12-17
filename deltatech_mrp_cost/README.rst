@@ -16,15 +16,38 @@ MRP Cost
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_cost
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_mrp_cost
-    :alt: 2 automated tests · 93% code coverage
+    :alt: 4 automated tests · 96% code coverage
 
 |badge1| |badge2| |badge_tests|
 
-- Features:
+Labor, utilities and overhead are costs that components do not show.
+This module records them on the bill of materials and the manufacturing
+order and adds them to the order cost.
 
-  - adaugare de costuri suplimentare in comanda de productie
+- **Costs tab**: A *Costs* tab on the bill of materials and the
+  manufacturing order holds *Overhead*, *Utility consumption*, *Net
+  Salary Rate*, *Salary Contributions* and a duration. On the order, the
+  tab shows the standard ``duration`` field, not the ``duration_cost``
+  field that the cost formulas read.
+- **New orders**: A new order copies the four cost values from its bill
+  of materials and sets ``duration_cost`` to the *Duration* of the bill,
+  scaled to the order quantity.
+- **Order cost**: *Overhead* is a fixed amount; utilities, net salary
+  and contributions are rates multiplied by ``duration_cost``.
+  *Production Amount* and *Calculate Price* show the total and unit
+  cost: storable components at standard price plus these costs, or, once
+  produced, the value of the finished moves.
+- **Finished product cost**: Before Odoo prices the finished product,
+  the module sets ``extra_cost`` to the costs divided by the order
+  quantity, when they are not zero.
+- **Printed order**: The production order report adds the start date,
+  the non-zero cost values, a *Finished Products* table, and cost
+  columns on the components.
+
+It depends on ``mrp_account``. Later bill changes do not reach existing
+orders.
 
 **Table of contents**
 
@@ -33,6 +56,27 @@ MRP Cost
 
 Changelog
 =========
+
+20.0.2.0.9 (2026-12-05)
+-----------------------
+
+- Fixed MRPCOST-002 on 20.0: the *Costs* tab of the manufacturing order
+  still showed the native real duration (computed, in minutes) instead
+  of the duration used by the labour and utilities cost formulas. It now
+  shows the editable cost duration, in hours (#4552).
+- Fixed MRPCOST-003: the costs and the cost duration given when the
+  manufacturing order is created (form, import, another module) were
+  replaced by the values of the bill of materials. The bill of materials
+  now only fills the costs left empty.
+- *Production Amount* and *Calculate Price* are recomputed in the form
+  when the quantity, the cost duration or the costs change (#4551).
+
+20.0.2.0.8 (2026-11-11)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
 
 19.0.2.0.7 (2026-09-29)
 -----------------------

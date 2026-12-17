@@ -93,7 +93,7 @@ msgstr ""
 
 #. module: deltatech_average_payment_period
 #: model:ir.model.fields,field_description:deltatech_average_payment_period.field_account_average_payment_report__payment_date
-#: model:ir.model.fields,field_description:deltatech_average_payment_period.field_account_move_line__payment_date
+#: model:ir.model.fields,field_description:deltatech_average_payment_period.field_account_move_line__full_payment_date
 msgid "Payment Date"
 msgstr ""
 

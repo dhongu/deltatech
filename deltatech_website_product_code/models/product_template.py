@@ -146,21 +146,21 @@ class ProductTemplate(models.Model):
     def _search_fetch_multi_code(self, search_detail, terms, offset, limit, order):
         base_domain = Domain.AND(search_detail["base_domain"])
         model = self.sudo() if search_detail.get("requires_sudo") else self
-        # The /shop page searches without a limit (it paginates the full result), and 19.0 failed
-        # there on `None * 20`: without a limit every branch is fetched whole.
-        branch_limit = max(((offset or 0) + limit) * 20, 500) if limit else None
-
-        all_ids = set()
+        # Each field is searched in its own subquery, so that every branch keeps its own index, and
+        # the branches are combined in the database. No branch is capped: the website order, the
+        # offset, the page limit and the count all apply to the complete set of matching products.
+        branches = []
         for field_name in search_detail["search_fields"]:
             term_domain = Domain.OR([Domain(field_name, "ilike", escape_like_value(term)) for term in terms])
-            all_ids.update(model.search(base_domain & term_domain, limit=branch_limit, order="id").ids)
+            branches.append(Domain("id", "in", model._search(base_domain & term_domain)))
 
-        if not all_ids:
-            return model.browse(), 0
-
-        final_domain = Domain("id", "in", list(all_ids))
+        final_domain = Domain.OR(branches)
         results = model.search(final_domain, offset=offset, limit=limit, order=search_detail.get("order", order))
-        count = model.search_count(final_domain) if limit and limit == len(results) else len(results)
+        if (limit and len(results) == limit) or (offset and not results):
+            count = model.search_count(final_domain)
+        else:
+            # The page is the last one: everything before it plus what it holds
+            count = (offset or 0) + len(results)
         return results, count
 
     def _search_render_results(self, fetch_fields, mapping, icon, limit):

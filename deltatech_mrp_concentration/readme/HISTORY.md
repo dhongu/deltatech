@@ -1,3 +1,10 @@
+## 20.0.1.0.6 (2026-12-03)
+
+- Fix: the quantities computed from the concentrations are now converted from the finished
+  product UoM to the UoM of each component, secondary component and by-product line
+  (e.g. 40 kg of primary ingredient on a line in grams is written as 40000 g). Lines whose
+  UoM is in a different category keep the unconverted quantity (#3584).
+
 ## 20.0.1.0.5 (2026-11-03)
 
 - Description rewritten after the code: the concentrations are on the BoM and the manufacturing
