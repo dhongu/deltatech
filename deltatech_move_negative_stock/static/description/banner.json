@@ -7,5 +7,5 @@
     "Quantities that bring stock to zero",
     "Daily email to the location manager"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/04_linii_adaugate.png", "crop": [0, 0, 560]}
 }

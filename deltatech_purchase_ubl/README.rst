@@ -82,6 +82,16 @@ mappings (C62, KGM, LTR, etc.).
 Changelog
 =========
 
+20.0.1.5.5 (2026-12-16)
+-----------------------
+
+- The vendor bill no longer takes or keeps a reverse charge tax when the
+  document charges the VAT (category S with a positive rate). The tax
+  was searched by rate only, so "21% reverse charge" matched a 21%
+  document and the bill was recorded without the VAT of the supplier.
+  The difference between the order and the document is still reported in
+  the import result.
+
 20.0.1.5.4 (2026-12-11)
 -----------------------
 

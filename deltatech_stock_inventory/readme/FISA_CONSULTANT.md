@@ -473,7 +473,9 @@ referă.
 - [ ] Data notei contabile este data validării. Verificați că inventarul a fost validat în perioada
       corectă.
 - [ ] Un document **În desfășurare** sau **Validat** nu poate fi șters, doar unul în ciornă.
-      **Anulează inventar** readuce documentul în *Ciornă* și îi șterge liniile.
+      **Anulează inventar** (pe un document *În desfășurare*) îl readuce în *Ciornă* și îi șterge
+      liniile. Un document **Validat** nu se anulează și nu se readuce în ciornă: diferențele lui se
+      corectează cu un inventar nou.
 - [ ] După **Anulează inventar** pe un document În desfășurare cu o cantitate numărată (de exemplu
       12 față de stocul de 10), produsul nu mai apare în filtrul **Pentru Aplicare** din **Inventariere
       fizică**, **Cantitate faptică** e goală și stocul rămâne 10. Pe un produs numărat și pe alt
@@ -495,8 +497,9 @@ referă.
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare sau Validat | **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge; un document validat nu se șterge |
-| După anularea unui inventar, produsul încă apare în **Pentru Aplicare** în Inventariere fizică, cu cantitatea numărată pe documentul anulat | Versiune a modulului mai veche de 20.0.2.10.10, la care anularea nu golea numărarea de pe quant-uri; sau produsul e numărat și pe un alt document În desfășurare | Actualizați modulul; pe quant-urile rămase apăsați **Golește** în Inventariere fizică, nu **Aplică**. Dacă există alt document În desfășurare, numărarea îi aparține acestuia |
+| „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare sau Validat | Un document În desfășurare: **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge. Un document Validat nu se șterge |
+| „You cannot cancel or reset to draft the validated inventory adjustment(s)…" | Anulare sau readucere în ciornă pe un inventar Validat (de exemplu, printr-o integrare sau prin API) | Inventarul validat rămâne așa; corectați cantitățile cu un inventar nou |
+| După anularea unui inventar, produsul încă apare în **Pentru Aplicare** în Inventariere fizică, cu cantitatea numărată pe documentul anulat | Versiune a modulului mai veche de 20.0.2.10.11, la care anularea nu golea numărarea de pe quant-uri; sau produsul e numărat și pe un alt document În desfășurare | Actualizați modulul; pe quant-urile rămase apăsați **Golește** în Inventariere fizică, nu **Aplică**. Dacă există alt document În desfășurare, numărarea îi aparține acestuia |
 | „There is already one inventory adjustment line for this product…" | Linie duplicată pentru aceeași combinație produs / locație / lot / pachet / proprietar | Corectați cantitatea pe linia existentă |
 | „You can only adjust storable products." | Produs consumabil sau serviciu adăugat pe inventar | Marcați produsul ca stocabil sau scoateți-l din inventar |
 | „You cannot set a negative product quantity in an inventory line…" | Cantitate numărată negativă pe o linie | Corectați cantitatea la 0 sau la valoarea numărată |

@@ -163,7 +163,7 @@ Usage
 Changelog
 =========
 
-20.0.2.10.10 (2026-12-16)
+20.0.2.10.11 (2026-12-17)
 -------------------------
 
 - *Cancel Inventory* on an in-progress inventory now also discards its
@@ -173,6 +173,16 @@ Changelog
   adjustment screen posted it into a new validated inventory. Quants
   also counted by another inventory in progress are left untouched
   (#4115).
+
+20.0.2.10.10 (2026-12-16)
+-------------------------
+
+- *Cancel Inventory* / *Set to Draft* (``action_cancel_draft``) now
+  refuses a validated inventory adjustment. Called through RPC on a done
+  document, it deleted the count lines and set the document to draft,
+  which then allowed deleting it while its done stock moves stayed in
+  place, without any link to the inventory document. Correct a validated
+  inventory with a new one (#4114).
 
 20.0.2.10.9 (2026-12-11)
 ------------------------

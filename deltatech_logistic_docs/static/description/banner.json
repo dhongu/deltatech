@@ -6,5 +6,5 @@
     "Collects files along the flow",
     "Download button on attachments"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/01_comanda_achizitie_documente.png", "crop": [0, 0, 600]}
 }
