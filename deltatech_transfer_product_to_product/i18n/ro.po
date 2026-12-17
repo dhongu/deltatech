@@ -1,0 +1,151 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_transfer_product_to_product
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__location_id
+msgid "Adjusting Location"
+msgstr "Locație de contrapartidă (inventar)"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__location_adjustment
+msgid "Adjustment Location"
+msgstr "Locația ajustată"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__alert_message
+msgid "Alert Message"
+msgstr "Mesaj de avertizare"
+
+#. module: deltatech_transfer_product_to_product
+#: model_terms:ir.ui.view,arch_db:deltatech_transfer_product_to_product.view_transfer_wizard
+msgid "Cancel"
+msgstr "Anulează"
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid ""
+"Careful! %(from_product)s costs %(from_price)s and %(to_product)s costs "
+"%(to_price)s"
+msgstr "Atenție! %(from_product)s costă %(from_price)s, iar %(to_product)s costă %(to_price)s"
+
+#. module: deltatech_transfer_product_to_product
+#: model_terms:ir.ui.view,arch_db:deltatech_transfer_product_to_product.view_transfer_wizard
+msgid "Confirm"
+msgstr "Confirmă"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__from_product_id
+msgid "From Product"
+msgstr "Din produsul"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_stock_picking__id
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__operation_type
+msgid "Operation Type"
+msgstr "Tip operațiune"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__price_state
+msgid "Price State"
+msgstr "Stare preț"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__quantity
+msgid "Quantity"
+msgstr "Cantitate"
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid "The price of the products is the same"
+msgstr "Costul produselor este același"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__to_product_id
+msgid "To Product"
+msgstr "În produsul"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model,name:deltatech_transfer_product_to_product.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.actions.act_window,name:deltatech_transfer_product_to_product.action_invoice_stock_adjustment_wizard
+#: model:ir.ui.menu,name:deltatech_transfer_product_to_product.menu_transfer_product_to_product
+msgid "Transfer Product to Product"
+msgstr "Transfer produs în produs"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model,name:deltatech_transfer_product_to_product.model_transfer_product_to_product
+#: model_terms:ir.ui.view,arch_db:deltatech_transfer_product_to_product.view_transfer_wizard
+msgid "Transfer Wizard"
+msgstr "Asistent transfer"
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid "You don't have internal picking type defined for this warehouse"
+msgstr "Nu aveți definit un tip de operațiune internă pentru acest depozit"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields.selection,name:deltatech_transfer_product_to_product.selection__transfer_product_to_product__price_state__different
+msgid "different"
+msgstr "diferit"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields.selection,name:deltatech_transfer_product_to_product.selection__transfer_product_to_product__price_state__draft
+msgid "draft"
+msgstr "ciornă"
+
+#. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields.selection,name:deltatech_transfer_product_to_product.selection__transfer_product_to_product__price_state__equal
+msgid "equal"
+msgstr "egal"

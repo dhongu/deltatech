@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_transaction_form_mining" model="ir.ui.view">
+        <field name="name">Business transaction: mining rules</field>
+        <field name="model">business.transaction</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_transaction_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form/group" position="after">
+                <separator string="Event Rules (process mining)" />
+                <field name="event_rule_ids" groups="deltatech_business_process.group_business_process_manager">
+                    <list editable="bottom">
+                        <field name="sequence" widget="handle" />
+                        <field name="model_id" options="{'no_create': True}" />
+                        <field name="rule_type" />
+                        <field
+                            name="field_id"
+                            options="{'no_create': True}"
+                            required="rule_type in ('tracking', 'date')"
+                            invisible="rule_type == 'create'"
+                        />
+                        <field name="new_value" invisible="rule_type != 'tracking'" />
+                        <field name="link_path" />
+                        <field name="case_model_id" optional="show" />
+                        <field name="domain" optional="hide" />
+                        <field name="test_count" optional="show" />
+                        <field name="test_message" optional="hide" />
+                        <field name="active" widget="boolean_toggle" />
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_business_transaction_event_rule_list" model="ir.ui.view">
+        <field name="name">Event rules</field>
+        <field name="model">business.transaction.event.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="transaction_id" />
+                <field name="model_id" options="{'no_create': True}" />
+                <field name="rule_type" />
+                <field name="field_id" options="{'no_create': True}" invisible="rule_type == 'create'" />
+                <field name="new_value" invisible="rule_type != 'tracking'" />
+                <field name="link_path" />
+                <field name="case_model_id" />
+                <field name="domain" optional="hide" />
+                <field name="test_count" optional="show" />
+                <field name="test_message" optional="show" decoration-warning="test_message" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_business_transaction_event_rule" model="ir.actions.act_window">
+        <field name="name">Event Rules</field>
+        <field name="res_model">business.transaction.event.rule</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

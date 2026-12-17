@@ -1,3 +1,4 @@
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -116,6 +117,118 @@ class TestAccountInvoice(TransactionCase):
         purchase_order.button_confirm()
         return purchase_order
 
+    def _partial_bill(self, order, extra_products):
+        return self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "purchase_line_id": order.order_line.id,
+                            "product_id": self.product.id,
+                            "quantity": 5,
+                            "price_unit": 100,
+                        },
+                    ),
+                    *[
+                        (0, 0, {"product_id": product.id, "quantity": 2, "price_unit": 50})
+                        for product in extra_products
+                    ],
+                ],
+            }
+        )
+
+    def test_partial_bill_does_not_duplicate_order_or_receipt(self):
+        order = self._create_confirmed_purchase()
+        original = order.order_line
+        other = self.Product.create({"name": "Already ordered", "is_storable": True})
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self._partial_bill(order, [new, other])
+        existing = original.copy({"order_id": order.id, "product_id": other.id, "product_qty": 2})
+        moves = order.picking_ids.move_ids
+        with self.assertRaisesRegex(UserError, "Already ordered"):
+            invoice.action_post()
+        self.assertEqual(invoice.state, "draft")
+        self.assertEqual(order.order_line, original | existing)
+        self.assertEqual(order.picking_ids.move_ids, moves)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, original)
+        self.assertFalse(any(order.order_line.mapped("qty_received")))
+
+    def test_partial_bill_adds_new_product_once(self):
+        order = self._create_confirmed_purchase()
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self._partial_bill(order, [new])
+        invoice.add_to_purchase()
+        invoice.add_to_purchase()
+        self.assertEqual(len(order.order_line), 2)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, order.order_line)
+
+    def test_partial_bill_adds_extra_line_of_fully_billed_product(self):
+        """The order line is fully billed here: free goods of the same product are an addition."""
+        order = self._create_confirmed_purchase()
+        original = order.order_line
+        invoice = self._partial_bill(order, [self.product])
+        invoice.add_to_purchase()
+        extra = order.order_line - original
+        self.assertEqual(len(extra), 1)
+        self.assertEqual(extra.product_qty, 2)
+        self.assertEqual(original.product_qty, 5)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, original | extra)
+
+    def test_partial_bill_blocks_product_with_quantity_left_to_bill(self):
+        """10 ordered, 5 matched: the other bill line belongs to the quantity already ordered."""
+        order = self._create_confirmed_purchase(qty=10)
+        original = order.order_line
+        invoice = self._partial_bill(order, [self.product])
+        with self.assertRaisesRegex(UserError, "Test Product"):
+            invoice.action_post()
+        self.assertEqual(order.order_line, original)
+        self.assertEqual(original.product_qty, 10)
+
+    def test_partial_bill_converts_price_to_reused_order_currency(self):
+        """A foreign-currency bill adds its lines to the reused order at the converted price (#4130)."""
+        company_currency = self.env.company.currency_id
+        foreign = self.env.ref("base.EUR") if company_currency != self.env.ref("base.EUR") else self.env.ref("base.USD")
+        foreign.active = True
+        # 2 foreign units for 1 company unit: 100 on the bill is 50 on the order
+        self.env["res.currency.rate"].create(
+            {"name": "2024-07-31", "rate": 2.0, "currency_id": foreign.id, "company_id": self.env.company.id}
+        )
+        order = self._create_confirmed_purchase()
+        order.order_line.price_unit = 50
+        self.assertEqual(order.currency_id, company_currency)
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "currency_id": foreign.id,
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "purchase_line_id": order.order_line.id,
+                            "product_id": self.product.id,
+                            "quantity": 5,
+                            "price_unit": 100,
+                            "tax_ids": [(5, 0, 0)],
+                        },
+                    ),
+                    (0, 0, {"product_id": new.id, "quantity": 1, "price_unit": 100, "tax_ids": [(5, 0, 0)]}),
+                ],
+            }
+        )
+        invoice.add_to_purchase()
+        added = order.order_line.filtered(lambda line: line.product_id == new)
+        self.assertEqual(len(added), 1, "The existing order is reused.")
+        self.assertAlmostEqual(added.price_unit, 50.0)
+
     def _assert_received(self, purchase_order, qty, location=None):
         receipts = purchase_order.picking_ids.filtered(lambda p: p.picking_type_id.code == "incoming")
         self.assertEqual(receipts.mapped("state"), ["done"], "The receipt should be validated, without backorder.")
@@ -163,6 +276,44 @@ class TestAccountInvoice(TransactionCase):
         purchase_order.receipt_to_stock()
 
         self._assert_received(purchase_order, 5, location=warehouse.wh_input_stock_loc_id)
+
+    def _tax_included_bill(self, tax, extra_line_vals=None):
+        line_vals = {"product_id": self.product.id, "quantity": 1, "price_unit": 121, "tax_ids": [(6, 0, tax.ids)]}
+        line_vals.update(extra_line_vals or {})
+        return self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "document_tax_mode": "tax_included",
+                "invoice_line_ids": [(0, 0, line_vals)],
+            }
+        )
+
+    def test_generated_order_keeps_bill_tax_mode(self):
+        """A tax-included bill must not become an order that taxes the gross price again (#4129)."""
+        self.env.company.account_price_include = "tax_excluded"
+        tax = self.Tax.create({"name": "VAT 21", "amount": 21, "type_tax_use": "purchase"})
+        invoice = self._tax_included_bill(tax)
+        self.assertEqual((invoice.amount_untaxed, invoice.amount_tax, invoice.amount_total), (100, 21, 121))
+
+        invoice.add_to_purchase()
+
+        order = self.PurchaseOrder.search([("from_invoice_id", "=", invoice.id)])
+        self.assertEqual(order.document_tax_mode, "tax_included")
+        self.assertEqual(order.order_line.price_unit, 121)
+        self.assertEqual((order.amount_untaxed, order.amount_tax, order.amount_total), (100, 21, 121))
+
+    def test_existing_order_with_other_tax_mode_is_blocked(self):
+        """Lines added to a linked order would change meaning if the order uses another tax mode."""
+        self.env.company.account_price_include = "tax_excluded"
+        order = self._create_confirmed_purchase()
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self._partial_bill(order, [new])
+        invoice.document_tax_mode = "tax_included"
+        with self.assertRaisesRegex(UserError, "same tax mode"):
+            invoice.add_to_purchase()
+        self.assertEqual(len(order.order_line), 1)
 
 
 class TestStockPicking(TransactionCase):
@@ -326,3 +477,55 @@ class TestInvoiceDiscount(TransactionCase):
         self.assertEqual(invoice.state, "posted")
         self.assertAlmostEqual(self.product.standard_price, 90.0)
         self.assertAlmostEqual(purchase_order.order_line.price_subtotal, invoice.invoice_line_ids.price_subtotal)
+
+    def test_add_to_purchase_uses_invoice_company(self):
+        """The generated purchase order belongs to the invoice company, not the active one (#3539)."""
+        company_b = self.env["res.company"].create({"name": "Receipt Company B"})
+        journal_b = self.env["account.journal"].create(
+            {"name": "Purchase B", "code": "PURB", "type": "purchase", "company_id": company_b.id}
+        )
+        account_b = self.env["account.account"].create(
+            {"name": "Expense B", "code": "600B", "account_type": "expense", "company_ids": [(6, 0, company_b.ids)]}
+        )
+        payable_b = self.env["account.account"].create(
+            {
+                "name": "Payable B",
+                "code": "401B",
+                "account_type": "liability_payable",
+                "reconcile": True,
+                "company_ids": [(6, 0, company_b.ids)],
+            }
+        )
+        self.partner.with_company(company_b).property_account_payable_id = payable_b
+        env = self.env(context=dict(self.env.context, allowed_company_ids=[self.env.company.id, company_b.id]))
+        invoice = (
+            env["account.move"]
+            .with_company(company_b)
+            .create(
+                {
+                    "partner_id": self.partner.id,
+                    "move_type": "in_invoice",
+                    "journal_id": journal_b.id,
+                    "invoice_date": "2024-07-31",
+                    "invoice_line_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "product_id": self.product.id,
+                                "quantity": 2,
+                                "price_unit": 10,
+                                "name": "P",
+                                "account_id": account_b.id,
+                            },
+                        )
+                    ],
+                }
+            )
+        )
+        self.assertEqual(invoice.company_id, company_b)
+        # the active company stays the first allowed one
+        invoice.with_env(env).add_to_purchase()
+        order = self.env["purchase.order"].with_company(company_b).search([("from_invoice_id", "=", invoice.id)])
+        self.assertEqual(len(order), 1)
+        self.assertEqual(order.company_id, company_b)

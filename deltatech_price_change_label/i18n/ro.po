@@ -51,3 +51,27 @@ msgstr "Eticheta produs"
 #: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.shelf_label
 msgid "· VAT incl."
 msgstr "· TVA inclus"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_product_label__pricelist_required
+msgid "Pricelist Required"
+msgstr "Listă de prețuri obligatorie"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_product_label__pricelist_required
+msgid ""
+"The price change documents target several pricelists: the pricelist of the "
+"labels must be chosen"
+msgstr ""
+"Documentele de modificare preț țintesc mai multe liste de prețuri: lista de "
+"prețuri a etichetelor trebuie aleasă"
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/wizard/product_product_label.py:0
+msgid ""
+"The price change documents target several pricelists. Choose the pricelist "
+"whose prices are printed on the labels."
+msgstr ""
+"Documentele de modificare preț țintesc mai multe liste de prețuri. Alegeți "
+"lista de prețuri ale cărei prețuri se tipăresc pe etichete."

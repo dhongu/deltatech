@@ -12,15 +12,16 @@ _logger = logging.getLogger(__name__)
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
-    payment_date = fields.Date(string="Payment Date", compute="_compute_payment_days", store=True)
+    # not payment_date: since Odoo 19 account.move.line already has payment_date ("Next Payment Date")
+    full_payment_date = fields.Date(string="Payment Date", compute="_compute_payment_days", store=True)
     payment_days = fields.Integer(string="Payment Days", compute="_compute_payment_days", store=True)
     payment_days_simple = fields.Float(string="Plain payment days", compute="_compute_payment_days_simple", store=True)
 
     @api.depends("date", "full_reconcile_id")
     def _compute_payment_days(self):
         for aml in self:
+            payment_date = False
             if aml.full_reconcile_id and aml.journal_id.type in ["sale", "purchase", "sale_refund", "purchase_refund"]:
-                payment_date = False
                 if aml.debit > 0:
                     for line in aml.full_reconcile_id.reconciled_line_ids:
                         if line.credit > 0:
@@ -31,10 +32,9 @@ class AccountMoveLine(models.Model):
                         if line.debit > 0:
                             payment_date = line.date
                             break
-                aml.payment_date = payment_date
-            if aml.payment_date:
-                diff = fields.Date.from_string(aml.payment_date) - fields.Date.from_string(aml.date)
-                aml.payment_days = diff.days
+            # always assign: a line that is no longer fully reconciled loses its payment date and days
+            aml.full_payment_date = payment_date
+            aml.payment_days = (payment_date - aml.date).days if payment_date and aml.date else 0
 
     @api.depends("date", "full_reconcile_id", "move_id.payment_state")
     def _compute_payment_days_simple(self):

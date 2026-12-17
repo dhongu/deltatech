@@ -16,8 +16,14 @@ Auto Reorder Rules
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_auto_reorder_rule
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_auto_reorder_rule/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_auto_reorder_rule
+    :alt: 14 automated tests · 96% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Automatically creates reorder rules (replenishment rules) for products
 in Odoo, reducing the manual overhead of setting up stock replenishment
@@ -60,6 +66,9 @@ this module in the replenishment section). Enable it on every warehouse
 for which rules should be created automatically. It is enabled by
 default on new warehouses.
 
+|Warehouse form, Resupply section: under Buy to Resupply, the Generate
+Reorder Rules checkbox is ticked and highlighted (1)|
+
 Route configuration
 -------------------
 
@@ -67,6 +76,10 @@ Go to **Inventory > Configuration > Routes**, open the route you want to
 use for auto-created rules, and enable the **Use This for Auto Rules**
 flag. Only one route should have this flag active at a time; if none is
 set, rules are created without a route.
+
+|Route Buy: under Applicable On, Warehouses and Use This for Auto Rules
+(highlighted, 1) are ticked; below, the Buy rules to WH/Stock and
+CJ/Stock|
 
 Disabling automatic creation on product save
 --------------------------------------------
@@ -82,6 +95,9 @@ When this parameter is set, rules are no longer created on product
 creation but can still be generated manually via the server actions on
 the Products list or form.
 
+.. |Warehouse form, Resupply section: under Buy to Resupply, the Generate Reorder Rules checkbox is ticked and highlighted (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/01_depozit_generare_reguli.png
+.. |Route Buy: under Applicable On, Warehouses and Use This for Auto Rules (highlighted, 1) are ticked; below, the Buy rules to WH/Stock and CJ/Stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/02_ruta_reguli_automate.png
+
 Usage
 =====
 
@@ -91,7 +107,18 @@ Automatic rule creation
 After the module is installed and configured (see CONFIGURE), every new
 storable product saved in the system will have a reorder rule created
 automatically for each warehouse that has **Generate Reorder Rules**
-enabled. No manual action is required.
+enabled. No manual action is required. In the Inventory app, **Track
+Inventory** is ticked by default on new *Goods* products.
+
+|Saved product Bandă de mascare 48 mm, type Goods, with Track Inventory
+on (1); the Reorder Rules smart button shows 2 (2)|
+
+Click the **Reorder Rules** smart button to see one rule on the stock
+location of each enabled warehouse.
+
+|Reordering Rules of product BM-48: two rows, on CJ/Stock and WH/Stock,
+both with route Buy, trigger Manual, Min 0 and Max 0; the Location,
+Trigger, Min, Max and Route columns are highlighted|
 
 Bulk creation for existing products
 -----------------------------------
@@ -100,8 +127,14 @@ Bulk creation for existing products
    Products**).
 2. Select one or more products in the list view.
 3. Open the **Action** menu and click **Create rule**.
-4. The system creates a reorder rule for each selected product that does
-   not already have one, using the configured warehouse(s) and route.
+4. The system creates a reorder rule for each storable variant of the
+   selected products in every enabled warehouse where it has no rule yet
+   (active or archived), using the configured route. Existing rules are
+   kept, so a warehouse enabled later gets its rules and nothing is
+   duplicated.
+
+|Products list with Trafalet 25 cm and Vopsea lavabilă albă 15 L
+selected; the Actions menu is open and Create rule is highlighted (1)|
 
 Creating rules with custom quantities (wizard)
 ----------------------------------------------
@@ -120,17 +153,72 @@ Creating rules with custom quantities (wizard)
      which to create rules.
 
 4. Click **Create Rules**. A separate ``stock.warehouse.orderpoint``
-   record is created for each product variant and each selected
-   location.
+   record is created for each storable product variant and each selected
+   location; non-stocked variants are skipped. Each rule gets the
+   company of its location and the auto-rule route of that company (or a
+   route without company).
+
+|Order Rules Details dialog over the product form: Minimum Quantity
+20.00 (1), Maximum Quantity 60.00 (2), Trigger Manual, Stock Locations
+WH/Stock/Raft A (3) and the Create Rules button (4)|
 
 Reviewing created rules
 -----------------------
 
 Go to **Inventory > Operations > Replenishment** to view and manage all
 reorder rules, including the ones created automatically by this module.
+The screen opens with the **To Reorder** filter, which hides rules with
+nothing to order, such as the automatic ones (Min/Max 0): remove it from
+the search bar. The **Route** and **Trigger** columns can be shown from
+the ⚙ icon at the right of the list header. Then fill in the real
+minimum and maximum quantities directly in the list.
+
+|Replenishment without filters: seven rules, one on CJ/Stock and one on
+WH/Stock for each product, all with route Buy, Manual, Min 0 and Max 0,
+plus the wizard rule on WH/Stock/Raft A with Min 20.00 and Max 60.00;
+the Location, Min, Max and Route columns are highlighted|
+
+.. |Saved product Bandă de mascare 48 mm, type Goods, with Track Inventory on (1); the Reorder Rules smart button shows 2 (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/03_produs_nou_stocabil.png
+.. |Reordering Rules of product BM-48: two rows, on CJ/Stock and WH/Stock, both with route Buy, trigger Manual, Min 0 and Max 0; the Location, Trigger, Min, Max and Route columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/04_reguli_produs_nou.png
+.. |Products list with Trafalet 25 cm and Vopsea lavabilă albă 15 L selected; the Actions menu is open and Create rule is highlighted (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/05_lista_produse_creeaza_regula.png
+.. |Order Rules Details dialog over the product form: Minimum Quantity 20.00 (1), Maximum Quantity 60.00 (2), Trigger Manual, Stock Locations WH/Stock/Raft A (3) and the Create Rules button (4)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/06_asistent_reguli.png
+.. |Replenishment without filters: seven rules, one on CJ/Stock and one on WH/Stock for each product, all with route Buy, Manual, Min 0 and Max 0, plus the wizard rule on WH/Stock/Raft A with Min 20.00 and Max 60.00; the Location, Min, Max and Route columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/07_reaprovizionare.png
 
 Changelog
 =========
+
+20.0.0.1.12 (2026-12-03)
+------------------------
+
+- **Fix (#3364): a rule in one warehouse no longer blocks the others.**
+  Create rule skipped the product entirely when it already had a rule in
+  any warehouse of the company, so a warehouse enabled later never got
+  its rule. Each warehouse is now checked separately: missing rules are
+  created, the existing ones are kept and no duplicates are added.
+- **Fix (#3366): the Rules Wizard creates the rules in the company of
+  each location.** Selecting a location of another allowed company
+  failed with a company inconsistency error; the rule now gets the
+  company of its location and an auto-rule route of that company (or
+  without company).
+- **Fix (#3830): the Rules Wizard skips non-stocked variants**, like
+  *Create rule* does since 20.0.0.1.11; a kit bill of materials is no
+  longer refused because the wizard added a reordering rule on the
+  product.
+- Consultant sheet and usage guide describe the per-warehouse rules and
+  the wizard (company of the location, non-stocked variants skipped).
+
+20.0.0.1.11 (2026-10-27)
+------------------------
+
+- Reordering rules are created only for storable products. Non-stocked
+  goods no longer get a rule, so a kit bill of materials can be created
+  for them (Odoo forbids kits with reordering rules).
+
+20.0.0.1.10 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Auto Reorder Rules* (was *Auto Reorder Rule*).
+  The technical name ``deltatech_auto_reorder_rule`` does not change.
 
 19.0.0.1.9 (2026-10-16)
 -----------------------

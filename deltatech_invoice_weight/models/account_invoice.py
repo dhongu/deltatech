@@ -7,29 +7,36 @@ from odoo import api, fields, models
 class AccountInvoice(models.Model):
     _inherit = "account.move"
 
-    weight = fields.Float("Gross Weight", digits="Stock Weight", help="The gross weight in Kg.")
-    weight_net = fields.Float("Net Weight", digits="Stock Weight", help="The net weight in Kg.")
+    weight = fields.Float(
+        "Gross Weight",
+        digits="Stock Weight",
+        help="The gross weight in Kg.",
+        compute="_compute_weights",
+        store=True,
+        readonly=False,
+        precompute=True,
+    )
+    weight_net = fields.Float(
+        "Net Weight",
+        digits="Stock Weight",
+        help="The net weight in Kg.",
+        compute="_compute_weights",
+        store=True,
+        readonly=False,
+        precompute=True,
+    )
     weight_package = fields.Float("Package Weight", digits="Stock Weight")
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        # Create the invoices using the default implementation
-        invoices = super().create(vals_list)
-        self._compute_weights(invoices)
-        return invoices
-
-    def _compute_weights(self, invoices):
-        for invoice in invoices:
+    # The product weight is not a dependency on purpose: changing it on the
+    # product must not rewrite the weights of existing invoices.
+    @api.depends("invoice_line_ids.product_id", "invoice_line_ids.quantity", "invoice_line_ids.product_uom_id")
+    def _compute_weights(self):
+        for invoice in self:
             gross_weight = 0.0
             net_weight = 0.0
-            # Extract the products from the order lines
-            for line in invoice.invoice_line_ids:
-                # Calculate the new weight
-                if not line.product_id:
-                    continue
+            for line in invoice.invoice_line_ids.filtered("product_id"):
                 line_gross, line_net = line.product_id._get_line_weights(line.quantity, line.product_uom_id)
                 gross_weight += line_gross
                 net_weight += line_net
-            # Update the weight fields
             invoice.weight = gross_weight
             invoice.weight_net = net_weight

@@ -19,9 +19,9 @@ UoM UNECE Codes
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_uom_unece/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_uom_unece/tests
-    :alt: 22 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_uom_unece
+    :alt: 22 automated tests · 91% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -165,6 +165,13 @@ invoices (CIUS-RO included) all read it through
 
 Changelog
 =========
+
+20.0.1.0.2 (2026-12-14)
+-----------------------
+
+- Fixed the Romanian names of the UNECE "Bag" package codes (X43, X44,
+  XBG, X5L, X5M, XTT, XX\*, ...): they were translated as "Cutie" or
+  "Geanta"; now "Sac, ...", with diacritics.
 
 20.0.1.0.1 (2026-11-04)
 -----------------------

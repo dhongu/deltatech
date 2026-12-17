@@ -31,8 +31,8 @@ where the operator records them with a quantity, a unit price and a
 subtotal.
 
 - **Services tab**: A *Services* tab after the operations tab of every
-  transfer lists the services in an editable list, and *Add a Service*
-  adds a row.
+  transfer lists the services in an editable list, and *Add a line* adds
+  a row.
 - **Service lines**: Each row has a *Service* (only products of type
   service), a *Description* (hidden by default), a *Quantity* (1 by
   default), a *Unit of Measure* (for users in the units of measure
@@ -59,12 +59,13 @@ be edited in every state of the transfer.
 Changelog
 =========
 
-20.0.1.0.4 (2026-11-11)
+20.0.1.0.4 (2026-12-17)
 -----------------------
 
 - Apps Store page: a fuller description (what the module does, the
   problem it solves, its main functions, dependencies and limits). No
   change in behavior.
+- Docs: screenshots of the flow in the consultant sheet.
 
 20.0.1.0.3 (2026-10-22)
 -----------------------

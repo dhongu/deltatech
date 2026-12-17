@@ -58,10 +58,11 @@ class StockInventory(models.Model):
 
     def _get_inventory_lines_values(self):
         lines = super()._get_inventory_lines_values()
+        # costul depinde de companie: se citeste pe compania inventarului, nu pe cea activa
+        company = self.company_id or self.env.company
         for line in lines:
-            product = self.env["product.product"].browse(line["product_id"])
-            price = product.standard_price
-            line["standard_price"] = price
+            product = self.env["product.product"].browse(line["product_id"]).with_company(company)
+            line["standard_price"] = product.standard_price
 
         for line in lines:
             line["is_ok"] = False
@@ -207,16 +208,26 @@ class StockInventoryLine(models.Model):
             line.loc_row = product.loc_row
             line.loc_case = product.loc_case
 
+    @api.model
+    def _get_company_for_values(self, values):
+        """Compania inventarului pentru o linie inca necreata: din inventar, apoi din context."""
+        inventory_id = values.get("inventory_id") or self.env.context.get("default_inventory_id")
+        company = self.env["stock.inventory"].browse(inventory_id).company_id if inventory_id else False
+        if not company and self.env.context.get("default_company_id"):
+            company = self.env["res.company"].browse(self.env.context["default_company_id"])
+        return company or self.env.company
+
     @api.model_create_multi
     def create(self, vals_list):
         for values in vals_list:
-            if "standard_price" not in values:
-                if "product_id" in values:
-                    product = self.env["product.product"].browse(values["product_id"])
-                    values["standard_price"] = product.standard_price
-                elif self.env.context.get("default_product_id", False):
-                    product = self.env["product.product"].browse(self.env.context.get("default_product_id", False))
-                    values["standard_price"] = product.standard_price
+            if "standard_price" in values:
+                continue
+            product_id = values.get("product_id") or self.env.context.get("default_product_id")
+            if not product_id:
+                continue
+            product = self.env["product.product"].browse(product_id)
+            company = self._get_company_for_values(values)
+            values["standard_price"] = product.with_company(company).standard_price
         lines = super().create(vals_list)
         lines.filtered(lambda line: not line.sudo().unit_value)._snapshot_unit_value()
         return lines
@@ -238,7 +249,8 @@ class StockInventoryLine(models.Model):
 
     @api.model
     def get_price(self):
-        price = self.product_id.standard_price
+        company = self.company_id or self.env.company
+        price = self.product_id.with_company(company).standard_price
         # if self.product_id.cost_method == 'fifo':
         #     if self.theoretical_qty:
         #         price = self.product_id.stock_value / self.theoretical_qty

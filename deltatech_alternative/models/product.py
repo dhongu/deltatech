@@ -23,15 +23,26 @@ def _name_search_alternative(model, res, name, domain, operator, limit, code_pat
     The caller's domain (sale_ok, category, company...) and the record rules
     still apply: the alternative code is only one more condition of the search
     on ``model``, not a separate search on ``product.alternative``.
+
+    ``alternative.length_min`` (default 3) is the minimum length of the text
+    searched in the alternative codes: a shorter text cannot use the trigram
+    index and would scan the whole table. ``alternative.limit`` (default 10)
+    caps the number of records added by alternative code; 0 means no cap.
     """
     if not name or operator in Domain.NEGATIVE_OPERATORS:
         return res
     if limit and len(res) >= limit:
         return res
-    if not model.env["ir.config_parameter"].sudo().get_bool("alternative.search_name"):
+    params = model.env["ir.config_parameter"].sudo()
+    if not params.get_bool("alternative.search_name"):
+        return res
+    if len(name.strip()) < params.get_int("alternative.length_min", 3):
         return res
 
     left = limit - len(res) if limit else None
+    alt_limit = params.get_int("alternative.limit", 10)
+    if alt_limit > 0:
+        left = min(left, alt_limit) if left else alt_limit
     alt_domain = Domain(domain or Domain.TRUE) & Domain(code_path, operator, name)
     if res:
         alt_domain &= Domain("id", "not in", [r[0] for r in res])

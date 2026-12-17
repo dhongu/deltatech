@@ -13,7 +13,7 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 
 Pe lângă mărfurile mutate, un transfer de stoc are uneori servicii legate de el: transport, manipulare,
 paletizare, ambalare. În Odoo standard, un transfer conține doar produse care se mișcă în stoc, deci
-serviciile nu au unde fi notate. Modulul adaugă pe transfer pagina **Services**, în care operatorul
+serviciile nu au unde fi notate. Modulul adaugă pe transfer pagina **Servicii**, în care operatorul
 înregistrează serviciile aferente, cu cantitate, preț unitar și subtotal, iar totalul se vede direct pe
 transfer.
 
@@ -40,42 +40,48 @@ Modulul nu folosește conturi contabile.
 
 Date minime pentru demo:
 
-- unul sau două produse de tip **Service** (de exemplu *Transport*, *Manipulare marfă*);
+- unul sau două produse de tip **Serviciu** (de exemplu *Transport*, *Manipulare marfă*);
 - un transfer (recepție sau livrare) în orice stare.
 
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_picking_services` (depinde doar de `stock`).
-2. Creați produsele de tip serviciu: **Inventory → Products → Products → New**, **Product Type** =
-   *Service*. Doar produsele de tip serviciu pot fi alese pe liniile paginii **Services**.
+2. Creați produsele de tip serviciu: **Inventar → Produse → Produse → Nou**, **Tip produs** =
+   *Serviciu*. Doar produsele de tip serviciu pot fi alese pe liniile paginii **Servicii**.
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Adăugarea serviciilor pe transfer
 
-Deschideți un transfer (**Inventory → Operations → Transfers → Receipts** sau **Deliveries**, apoi
-transferul) și mergeți pe pagina **Services**, aflată după pagina operațiilor. Apăsați **Add a Service**
+Deschideți un transfer (**Inventar → Operații → Recepții** sau **Livrări**, apoi
+transferul) și mergeți pe pagina **Servicii**, aflată după pagina operațiilor. Apăsați **Adăugă o linie**
 și completați rândul:
 
-- **Service** — produsul de tip serviciu;
-- **Description** — se completează cu numele serviciului; coloana este ascunsă implicit și se afișează din
+- **Serviciu** — produsul de tip serviciu;
+- **Descriere** — se completează cu numele serviciului; coloana este ascunsă implicit și se afișează din
   selectorul de coloane;
-- **Quantity** — implicit 1;
-- **Unit of Measure** — unitatea serviciului (vizibilă când sunt activate unitățile de măsură);
-- **Unit Price** — prețul unitar.
+- **Cantitate** — implicit 1;
+- **Unitate de măsură** — unitatea serviciului (vizibilă când sunt activate unitățile de măsură);
+- **Preț unitar** — prețul unitar.
 
 **Subtotal** se calculează ca preț unitar × cantitate. Ordinea rândurilor se schimbă prin tragere.
 
+![Recepția DC/IN/00031, pagina Servicii evidențiată, cu rândurile Transport și Manipulare marfă și legătura Adăugă o linie](../static/description/01_servicii_transfer.png)
+
 ### Pasul 2 — Verificarea totalului
 
-Pe pagina **Services**, sub coloana **Subtotal**, se afișează totalul serviciilor transferului. Verificați
+Pe pagina **Servicii**, sub coloana **Subtotal**, se afișează totalul serviciilor transferului. Verificați
 că fiecare rând are cantitatea și prețul corecte și că totalul corespunde valorii convenite cu
 prestatorul sau clientul.
+
+![Subtotalurile 350,00 și 240,00 și totalul 590,00 de sub coloana Subtotal, evidențiate](../static/description/02_total_servicii.png)
 
 ### Pasul 3 — Duplicarea și ștergerea transferului
 
 La duplicarea transferului, liniile de servicii se copiază odată cu el. La ștergerea transferului,
 liniile lui de servicii se șterg și ele.
+
+![Transferul duplicat DC/IN/00032 în ciornă, cu aceleași linii de servicii ca transferul inițial](../static/description/03_transfer_duplicat.png)
 
 ### Note de monografie și raportare
 
@@ -86,7 +92,7 @@ face separat, prin factura de vânzare sau de furnizor.
 
 | Modul | Rol |
 |---|---|
-| `stock` | transferul pe care se adaugă pagina **Services** |
+| `stock` | transferul pe care se adaugă pagina **Servicii** |
 | `product` | produsele de tip serviciu |
 
 **Ce e automat:** descrierea și unitatea de măsură propuse din serviciu, subtotalul și totalul,
@@ -96,10 +102,10 @@ copierea liniilor la duplicarea transferului, ștergerea lor odată cu transferu
 
 ## 8. Verificări pentru consultant
 
-- [ ] Pagina **Services** apare pe formularul transferului, după pagina operațiilor.
-- [ ] În coloana **Service** se pot alege doar produse de tip serviciu.
-- [ ] La alegerea serviciului, **Description** și **Unit of Measure** se completează din produs.
-- [ ] **Subtotal** = **Unit Price** × **Quantity**, iar totalul coloanei este suma subtotalurilor.
+- [ ] Pagina **Servicii** apare pe formularul transferului, după pagina operațiilor.
+- [ ] În coloana **Serviciu** se pot alege doar produse de tip serviciu.
+- [ ] La alegerea serviciului, **Descriere** și **Unitate de măsură** se completează din produs.
+- [ ] **Subtotal** = **Preț unitar** × **Cantitate**, iar totalul coloanei este suma subtotalurilor.
 - [ ] Duplicarea transferului copiază liniile de servicii.
 - [ ] Un utilizator fără acces la compania transferului nu vede liniile lui de servicii.
 - [ ] Validarea transferului nu creează mișcări de stoc pentru servicii.
@@ -108,21 +114,26 @@ copierea liniilor la duplicarea transferului, ștergerea lor odată cu transferu
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Câmp obligatoriu necompletat la salvare | Rând fără **Service** sau fără unitate de măsură | Alegeți serviciul; unitatea se completează din produs |
-| Serviciul dorit nu apare în listă | Produsul nu este de tip *Service* | Schimbați tipul produsului sau folosiți alt serviciu |
+| Câmp obligatoriu necompletat la salvare | Rând fără **Serviciu** sau fără unitate de măsură | Alegeți serviciul; unitatea se completează din produs |
+| Serviciul dorit nu apare în listă | Produsul nu este de tip *Serviciu* | Schimbați tipul produsului sau folosiți alt serviciu |
 
 ## 10. Capturi de ecran
 
-Fișa este doar text: modulul nu are capturi ale fluxului în `static/description/` (acolo sunt doar
-iconița, bannerul, sigla și imaginea principală pentru Odoo Apps) și nici test
-`tests/test_screenshots.py`. Dacă se doresc capturi, ele se generează cu skill-ul `fisa-screenshots`
-(pagina **Services** cu câteva rânduri și totalul) și se leagă apoi în pașii din secțiunea 6.
+Capturile sunt în `static/description/`, în limba română, pe compania de test „Demo Depozit SRL”, în
+ordinea pașilor din secțiunea 6:
+
+1. `01_servicii_transfer.png` — pagina **Servicii** a recepției, cu două servicii.
+2. `02_total_servicii.png` — subtotalurile și totalul serviciilor.
+3. `03_transfer_duplicat.png` — transferul duplicat, cu liniile de servicii copiate.
+
+Se regenerează cu testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`).
 
 ## 11. Observații pentru manual
 
 - Manualul trebuie să precizeze că liniile de servicii sunt doar evidență: nu se facturează și nu intră
   în stoc automat.
-- Coloana **Description** este ascunsă implicit; utilizatorii care vor să o vadă o activează din
+- Coloana **Descriere** este ascunsă implicit; utilizatorii care vor să o vadă o activează din
   selectorul de coloane al listei.
 
 ---

@@ -16,15 +16,34 @@ Purchase Stock
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_purchase_stock
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_purchase_stock
-    :alt: 3 automated tests · 100% code coverage
+    :alt: 5 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_tests|
 
-Features:
+Replenishment can add its lines to an existing draft purchase order of
+the vendor, including one a buyer is preparing by hand. This module
+marks the purchase orders that replenishment creates and stops
+replenishment from using any other order.
 
-- Separate manual purchase orders from replenishment purchase orders
+- **Replenishment flag**: Purchase orders created by a stock rule, for
+  example from a reordering rule, get the ``from_replenishment`` flag
+  set automatically.
+- **Manual orders stay clean**: The search for an existing order to add
+  lines to gets one more condition: the order must carry the flag.
+  Orders without the flag are never used.
+- **Replenishments still merge**: Successive replenishment needs of the
+  same vendor still go into one flagged order, as the module's tests
+  check.
+- **Existing orders**: Orders created before the installation carry no
+  flag, so replenishment does not add lines to them.
+- **No screen**: The module adds no view, menu or setting, and the flag
+  is not shown on the purchase order form.
+
+The module depends on ``purchase_stock`` and has no access rules of its
+own. The flag is never cleared, so a flagged order stays open to
+replenishment even after a buyer adds lines by hand.
 
 **Table of contents**
 
@@ -33,6 +52,23 @@ Features:
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-05)
+-----------------------
+
+- Fixed PURSTOCK-001: a duplicated replenishment order kept the
+  replenishment flag, so the copy (a manual order) received the next
+  replenishment lines. The flag is no longer copied.
+- At installation, the draft orders that already hold replenishment
+  lines are flagged, so the replenishment keeps completing them instead
+  of opening new orders (#4547).
+
+20.0.1.0.3 (2026-11-11)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
 
 19.0.1.0.2 (2026-09-29)
 -----------------------

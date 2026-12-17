@@ -1,5 +1,6 @@
 {
   "title": "Replenish Compatibility",
+  "online": true,
   "summary": "Placeholder module for smooth 18.0 to 19.0 upgrades",
   "icon": "gear",
   "lang": "en",
@@ -7,5 +8,6 @@
     "Safe upgrade path from Odoo 18.0",
     "No duplicate fields, no conflicts",
     "Vendor selection now native in Odoo 19"
-  ]
+  ],
+  "screenshot": "abstract"
 }
