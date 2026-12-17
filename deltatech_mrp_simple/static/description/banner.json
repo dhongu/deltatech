@@ -3,5 +3,5 @@
   "summary": "Production orders without Bill of Materials",
   "icon": "gear",
   "features": ["Ad-hoc production, no BoM needed", "Cost allocated from components", "Optional product and quotation"],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/04_confirmat.png", "crop": [0, 0, 520]}
 }

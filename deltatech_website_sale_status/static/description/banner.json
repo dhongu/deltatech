@@ -7,5 +7,5 @@
     "Stage filters and badges in the portal",
     "Optional detailed stage with AWB status"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/03_filtre_etapa.png", "crop": [720, 20, 520]}
 }

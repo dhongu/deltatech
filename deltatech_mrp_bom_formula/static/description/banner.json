@@ -7,5 +7,5 @@
     "Formulas on attribute codes and values",
     "Validated on save, not in production"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "readme/screenshots/02_ldm_quantity_formula.png", "crop": [0, 0, 640]}
 }

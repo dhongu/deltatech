@@ -8,5 +8,5 @@
     "ID card details on a Personal Data tab"
   ],
   "lang": "en",
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/01_contact_date_personale.png", "crop": [0, 0, 520]}
 }

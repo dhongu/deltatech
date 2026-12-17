@@ -4,5 +4,5 @@
   "icon": "trend",
   "features": ["List view of all pricelist rules", "Advanced search and filtering", "Edit prices without Sales Admin"],
   "lang": "en",
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/01_buton_linii_lista_preturi.png", "crop": [0, 120, 520]}
 }
