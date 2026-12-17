@@ -287,14 +287,14 @@ peste normă, comisia și motivul, tipărirea și semnarea, ajustarea TVA pentru
 - [ ] Nota contabilă are 371 → 371 pentru piese și 607 / 346 / 711 pentru deșeuri, fără rânduri compensate.
 - [ ] O dezmembrare 371 → 301 este refuzată fără setarea de reclasificare și acceptată cu ea.
 - [ ] Un proces-verbal validat nu se poate șterge și nu se poate valida a doua oară.
+- [ ] Cu stoc în consignație mai vechi și stoc propriu suficient în aceeași locație, procesul-verbal se validează, iar stocul în consignație rămâne neatins.
 - [ ] Procesul-verbal tipărit are tabelele, totalurile și semnăturile comisiei.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Stoc insuficient de ... în ... pentru a dezmembra ... | Stocul din locația sursă (sau din lot) este mai mic decât cantitatea | Verificați stocul și locația sursă, sau micșorați cantitatea |
-| Stocul deținut de ... nu poate fi dezmembrat: doar stocul propriu al firmei. | Stocul disponibil aparține unui terț (proprietar pe stoc) | Dezmembrați doar stocul propriu |
+| Stoc insuficient de ... în ... pentru a dezmembra ... | Stocul propriu al firmei din locația sursă (sau din lot) este mai mic decât cantitatea. Stocul în consignație (cu proprietar terț) din aceeași locație nu se ia în calcul | Verificați stocul propriu și locația sursă, sau micșorați cantitatea |
 | Adăugați cel puțin un articol rezultat. | Lipsesc rândurile de tip **Articol** | Adăugați articolele rezultate |
 | Articolele rezultate ... nu sunt evaluate la fel ca articolul dezmembrat (evaluare automată sau manuală): nota contabilă ar fi incompletă. | Categoriile au valori diferite la **Evaluare stocuri** | Aliniați **Evaluare stocuri** pe categorii: toate **Perpetual (at invoicing)** sau toate **Periodic (at closing)** |
 | Articolul rezultat ... trebuie să fie urmărit în stoc, ca să preia valoarea. | Articolul rezultat nu este stocabil | Bifați urmărirea în stoc pe articol, sau folosiți alt articol |
