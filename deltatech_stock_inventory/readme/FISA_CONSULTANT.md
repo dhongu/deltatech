@@ -362,11 +362,19 @@ un singur depozit în companie, defalcarea nu se afișează.
 ### Pasul 14 — Reaprovizionare grupată pe zi
 
 Pe formularul produsului, **⚙ Acțiuni → Reaprovizionare** deschide asistentul standard, completat
-cu câmpul **Grupare**. Câmpul primește automat o referință „Reaprovizionare <cod depozit> <data>", comună
-tuturor reaprovizionărilor din aceeași zi și din același depozit. Astfel, reaprovizionările ajung
-pe un singur transfer, în loc de câte unul pe produs. Câmpul se poate schimba manual.
+cu câmpul **Grupare**. Câmpul primește automat o referință „Reaprovizionare <companie> <cod depozit>
+<data>", comună tuturor reaprovizionărilor din aceeași zi, din același depozit al aceleiași companii.
+Astfel, reaprovizionările ajung pe un singur transfer, în loc de câte unul pe produs. Câmpul se poate
+schimba manual.
 
-O a doua reaprovizionare pentru același produs, pe aceeași referință deja executată, e respinsă.
+Numele companiei face parte din referință pentru că codul depozitului e unic doar în cadrul companiei:
+două companii care au fiecare un depozit cu codul `WH` primesc referințe diferite și nu se blochează
+una pe alta.
+
+O a doua reaprovizionare pentru același produs, în același depozit și aceeași zi, e respinsă dacă
+mutarea primei reaprovizionări e deja executată. Se iau în calcul doar mutările făcute în compania și
+în depozitul din asistent: pe o **Grupare** aleasă manual, o mutare executată în alt depozit sau în
+altă companie nu blochează reaprovizionarea.
 
 ![Asistentul de reaprovizionare cu Grupare](screenshots/15_reaprovizionare_grupare.png)
 
@@ -492,6 +500,11 @@ referă.
 - [ ] Pe un inventar cu mai multe locații, raportul **Diferențe inventar** arată fiecare minus o
       singură dată, sub locația lui.
 - [ ] Kanban-ul de produse arată stocul pe depozite doar cu cel puțin două depozite în companie.
+- [ ] **Reaprovizionare**: **Grupare** conține numele companiei, codul depozitului și data. Două
+      reaprovizionări din aceeași zi și din același depozit ajung pe același transfer. După ce
+      mutarea e executată, o nouă reaprovizionare a aceluiași produs în același depozit e respinsă.
+      Într-o a doua companie cu un depozit cu același cod, prima reaprovizionare a produsului trece
+      și primește altă **Grupare**.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -507,7 +520,7 @@ referă.
 | „Utilizatorul dumneavoastră nu poate actualiza cantitățile produselor" | Utilizatorul nu are grupul „Poate actualiza cantitățile" | Adăugați grupul din **Setări → Utilizatori** |
 | „All inventories must be in done state to be merged" | La unire au fost selectate documente nevalidate | Selectați doar documente validate |
 | „You must select at least two inventory documents" | Unire pe un singur document | Selectați cel puțin două documente |
-| „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | A doua reaprovizionare pe aceeași referință zilnică, deja executată | Schimbați **Grupare** sau așteptați ziua următoare |
+| „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | Pe referința din **Grupare** există deja o mutare executată pentru același produs, în același depozit și aceeași companie. Mutările altor depozite sau companii nu declanșează mesajul | Schimbați **Grupare** sau așteptați ziua următoare |
 | Validarea nu produce notă contabilă | Evaluare manuală pe categorie sau lipsa contului de pierderi pe locația de ajustare | Setați evaluarea automatizată și **Cont pierderi** pe **Inventory adjustment** |
 
 ## 10. Capturi de ecran
