@@ -263,9 +263,9 @@ Changelog
   the removal strategy picks the quants, so older consigned stock is
   left untouched and the own stock is used. If the own stock is not
   enough, the report shows the "Not enough stock" error (#4133).
-- Consultant sheet: the error table describes the consigned stock left
-  out of the reservation and the "Not enough stock" error when the own
-  stock is not enough.
+- Consultant sheet: step 4 and the error table describe the consigned
+  stock left out of the reservation and the "Not enough stock" error
+  when the own stock is not enough.
 
 20.0.1.0.1 (2026-12-17)
 -----------------------

@@ -169,7 +169,7 @@ Apăsați **Validează**. Înainte de orice mișcare de stoc, Odoo verifică:
 Apoi Odoo:
 
 1. dă procesului-verbal numărul **PVD/<an>/<număr>**;
-2. scoate articolul dezmembrat din stoc la costul real; doar stocul propriu al firmei se poate dezmembra;
+2. scoate articolul dezmembrat din stoc la costul real; doar stocul propriu al firmei se poate dezmembra. Stocul în consignație (cu proprietar terț) din aceeași locație rămâne neatins și nu blochează validarea, chiar dacă a intrat în stoc mai devreme;
 3. repartizează costul real pe rânduri și intră în stoc articolele rezultate la valoarea repartizată;
 4. postează nota contabilă la data procesului-verbal și trece documentul în starea **Validat**.
 
