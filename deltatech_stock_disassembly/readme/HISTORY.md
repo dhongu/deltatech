@@ -1,3 +1,10 @@
+## 20.0.1.0.1 (2026-12-17)
+
+- The automatic *Reference price* of a resulting product is now expressed in the unit of the line,
+  like the quantity it is weighted with. Before, it was always the product cost per base unit, so a
+  line entered as 1 Dozen at a cost of 10 per Unit weighed 10 instead of 120 and the allocation by
+  reference price changed when an equivalent quantity was entered in another unit (#4132).
+
 ## 20.0.1.0.0 (2026-10-12)
 
 - Migration to Odoo 20: the value of a stock move is signed (negative for the disassembled
