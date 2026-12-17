@@ -1,3 +1,10 @@
+## 20.0.1.0.7 (2026-12-17)
+
+- The gross and net weights on sale orders, purchase orders and invoices are
+  recalculated when lines are added, removed or their product, quantity or unit
+  change, instead of only when the document is created (#4131). Manual
+  corrections stay editable; existing documents keep their stored weights.
+
 ## 20.0.1.0.6 (2026-11-06)
 
 - Port of 19.0.1.0.5: weights on invoices, sale and purchase orders convert the line

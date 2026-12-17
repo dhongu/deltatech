@@ -55,15 +55,18 @@ customer requests.</p>
 and purchase orders (in a new <strong>Weight</strong> tab) and to invoices and bills (in the
 <em>Other Info</em> tab, after <em>Fiscal Position</em>). Invoices also get a <strong>Package Weight</strong>
 field, filled in by hand.</p>
-<p><strong>Calculated when the document is created.</strong> The totals are the sum over the
-product lines: the line quantity is converted to the product unit of measure and
+<p><strong>Calculated automatically.</strong> The totals are recalculated whenever product
+lines are added, removed or changed (product, quantity or unit of measure), as
+long as the document can be edited. They are the sum over the product lines: the line quantity is converted to the product unit of measure and
 multiplied by the product weight. The gross weight comes from the standard
 <strong>Weight</strong> of the product and is converted to kg when weights are configured in
 pounds. The net weight comes from the product net weight field
 (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">l10n_ro_net_weight</code>); this module does not show that field on the product form,
 modules such as the Romanian stock localization do.</p>
-<p><strong>Editable totals.</strong> The weight fields are ordinary fields: you can correct them
-by hand on the document.</p>
+<p><strong>Editable totals.</strong> You can correct the weights by hand on the document. A
+manual correction is kept until the lines change again; then the weights are
+recalculated. Changing the weight on the product does not update existing
+documents.</p>
 <p><strong>Weight on the printed invoice.</strong> When the invoice has a gross weight, the gross
 and net weights are printed under the payment communication.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
@@ -71,12 +74,21 @@ and net weights are printed under the payment communication.</p>
 weight unit (kilograms or pounds) is chosen in <em>Inventory &gt; Configuration &gt;
 Settings</em>.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>The weights are calculated only once, when the order or invoice is created.
-  Lines added or changed later do not update them.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>The weights are not available in <em>Accounting &gt; Reporting &gt; Invoice Analysis</em>
-  or in the sales and purchase analysis reports.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-print" style="" aria-hidden="true"></span></span><div>On the printed invoice the net weight is labelled "New weight".</div></div></li></ul>
+<ul>
+<li>The weights are not available in <em>Accounting &gt; Reporting &gt; Invoice Analysis</em>
+  or in the sales and purchase analysis reports.</li>
+<li>On the printed invoice the net weight is labelled "New weight".</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>The gross and net weights on sale orders, purchase orders and invoices are
+  recalculated when lines are added, removed or their product, quantity or unit
+  change, instead of only when the document is created (#4131). Manual
+  corrections stay editable; existing documents keep their stored weights.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-06)</span></h2>
 <ul>
 <li>Port of 19.0.1.0.5: weights on invoices, sale and purchase orders convert the line
