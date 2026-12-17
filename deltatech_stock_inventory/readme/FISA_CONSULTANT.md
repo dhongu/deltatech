@@ -311,11 +311,22 @@ Când inventarierea s-a făcut pe mai multe documente parțiale (de exemplu cât
 2. Alegeți **Acțiuni → Unește...** și completați:
    - **Nume** — lăsați „/” ca documentul rezultat să primească numărul din secvența `INV`;
    - **Data** documentului rezultat;
-   - **Locație** — precompletată cu stocul primului depozit al companiei. Când e completată,
+   - **Companie** — precompletată cu compania documentelor selectate. Trebuie să fie aceeași cu
+     compania documentelor;
+   - **Locație** — precompletată cu stocul primului depozit al companiei documentelor selectate.
+     Locația trebuie să fie a aceleiași companii. Când e completată,
      **înlocuiește** locațiile documentelor unite. Goliți câmpul ca să se preia locațiile
      documentelor. Captura arată valoarea **implicită** (WH/Stock), care la rafturile din WH2 trebuie
      ștearsă înainte de **Unește**.
 3. Apăsați **Unește**.
+
+Asistentul unește doar documente ale aceleiași companii. Refuză unirea, înainte să creeze documentul
+nou, dacă:
+- documentele selectate sunt din companii diferite;
+- **Companie** din asistent diferă de compania documentelor;
+- **Locație** aparține altei companii.
+
+În aceste cazuri documentele inițiale rămân neschimbate.
 
 Liniile și mișcările trec pe documentul nou, iar documentele inițiale se șterg. În chatter rămâne
 mesajul cu numele lor. Acțiunea e vizibilă doar grupului „Unire documente inventar".
@@ -497,6 +508,9 @@ referă.
 - [ ] **Notă inventar** apare ca referință pe mișcarea generată și se golește după aplicare.
 - [ ] Unirea refuză documentele nevalidate și cere cel puțin două documente. Cu **Locație** golită,
       documentul rezultat preia locațiile documentelor unite.
+- [ ] Unirea refuză documente din companii diferite, o **Companie** în asistent diferită de compania
+      documentelor și o **Locație** din altă companie. Documentele inițiale rămân. La deschiderea
+      asistentului, **Companie** e compania documentelor selectate.
 - [ ] Pe un produs pe cost mediu, un plus cu **Preț** modificat pe linie intră la acest preț, iar
       costul mediu se recalculează ponderat. Stocul existent nu se reevaluează, iar validarea nu
       creează nicio înregistrare de reevaluare.
@@ -527,6 +541,9 @@ referă.
 | „Utilizatorul dumneavoastră nu poate actualiza cantitățile produselor" | Utilizatorul nu are grupul „Poate actualiza cantitățile" | Adăugați grupul din **Setări → Utilizatori** |
 | „All inventories must be in done state to be merged" | La unire au fost selectate documente nevalidate | Selectați doar documente validate |
 | „You must select at least two inventory documents" | Unire pe un singur document | Selectați cel puțin două documente |
+| „You can only merge inventories that belong to the same company." | La unire au fost selectate documente din companii diferite | Uniți separat documentele fiecărei companii |
+| „The company of the merged inventory must match the company of the selected inventories." | **Companie** din asistentul de unire diferă de compania documentelor | Alegeți în asistent compania documentelor selectate |
+| „The selected location belongs to a different company." | **Locație** din asistentul de unire aparține altei companii | Alegeți o locație a companiei documentelor sau goliți câmpul |
 | „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | Pe referința din **Grupare** există deja o mutare executată pentru același produs, în același depozit și aceeași companie. Mutările altor depozite sau companii nu declanșează mesajul | Schimbați **Grupare** sau așteptați ziua următoare |
 | Validarea nu produce notă contabilă | Evaluare manuală pe categorie sau lipsa contului de pierderi pe locația de ajustare | Setați evaluarea automatizată și **Cont pierderi** pe **Inventory adjustment** |
 
