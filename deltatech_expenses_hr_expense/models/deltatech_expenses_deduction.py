@@ -10,7 +10,10 @@ class DeltatechExpensesDeduction(models.Model):
 
     def _eligible_hr_expenses(self):
         """Cheltuielile hr.expense ale angajatului care pot fi preluate în decont:
-        aprobate/depuse, fără notă contabilă proprie și nelegate de alt decont."""
+        aprobate/depuse, fără notă contabilă proprie, nelegate de alt decont și plătite de angajat.
+
+        Cheltuielile plătite de companie (payment_mode=company_account) nu se decontează din avansul
+        angajatului: rămân pe fluxul standard hr_expense, care înregistrează plata companiei (EXPHR-002)."""
         self.ensure_one()
         if not self.employee_id:
             return self.env["hr.expense"]
@@ -21,6 +24,7 @@ class DeltatechExpensesDeduction(models.Model):
                 ("expenses_deduction_id", "=", False),
                 ("state", "in", ("submitted", "approved")),
                 ("account_move_id", "=", False),
+                ("payment_mode", "=", "own_account"),
             ]
         )
 
@@ -48,12 +52,14 @@ class DeltatechExpensesDeduction(models.Model):
             or e.company_id != self.company_id
             or e.state not in ("submitted", "approved")
             or e.account_move_id
+            # o plată a companiei nu se transformă în consum din avansul angajatului (EXPHR-002)
+            or e.payment_mode != "own_account"
         )
         if invalid:
             raise UserError(
                 self.env._(
                     "The following expenses cannot be added to this expenses deduction (different "
-                    "employee or company, ineligible state or already posted): %s",
+                    "employee or company, ineligible state, already posted or paid by the company): %s",
                     ", ".join(invalid.mapped("name")),
                 )
             )
