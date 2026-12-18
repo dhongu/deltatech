@@ -26,9 +26,9 @@ materiale de tip kit (Odoo o refuză); pentru produsele kit sau nestocate, regul
 
 Modulul nu are implicații contabile sau fiscale. Contextul este operațional: planificarea
 aprovizionării pe baza stocului minim și maxim. Regulile create automat au minimul și maximul **0** și,
-implicit, declanșarea **manuală**, deci nu generează singure cereri de ofertă; ele fac produsul vizibil în
+implicit, declanșarea **Manual**, deci nu generează singure cereri de ofertă; ele fac produsul vizibil în
 ecranul de reaprovizionare, unde responsabilul completează cantitățile. Cu parametrul
-`use_auto_instead_of_manual_rules` (vezi configurarea) regulile se creează cu declanșarea **automată**, iar
+`use_auto_instead_of_manual_rules` (vezi configurarea) regulile se creează cu declanșarea **Automatic**, iar
 planificatorul comandă singur produsele vândute fără stoc.
 
 ## 3. Utilizatori și roluri
@@ -78,7 +78,7 @@ Date minime pentru demo:
 5. Opțional, pentru ca regulile generate să fie comandate singure de planificator:
    **Settings → Technical → System Parameters**, cheia
    `deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules` cu valoarea `True` (sau `1`, `yes`).
-   Regulile noi primesc declanșarea **Automat**; cele existente rămân cum sunt, iar asistentul de reguli
+   Regulile noi primesc declanșarea **Automatic**; cele existente rămân cum sunt, iar asistentul de reguli
    folosește declanșarea aleasă în el.
 
 ## 6. Flux de utilizare
@@ -90,7 +90,8 @@ Date minime pentru demo:
 Ce se întâmplă: pentru fiecare depozit cu **Generate Reorder Rules**, al companiei produsului (sau al
 companiei active, la produsele comune mai multor companii), se creează o regulă pe locația de stoc a
 depozitului, cu **Min** 0, **Max** 0, declanșare **Manual** și ruta marcată **Use This for Auto Rules**.
-Regula se creează indiferent de tipul produsului.
+Cu parametrul `use_auto_instead_of_manual_rules` activ (secțiunea 5, punctul 5), regula se creează cu
+declanșare **Automatic**. Regula se creează indiferent de tipul produsului.
 
 ![Formularul produsului salvat Bandă de mascare 48 mm, tip Bunuri, cu Urmărește stocul bifat, evidențiat (1); în bara de butoane, butonul Reguli reaprovizionare arată 2, evidențiat (2)](../static/description/03_produs_nou_stocabil.png)
 
@@ -138,7 +139,8 @@ reguli duble.
    căutare (×). Coloanele **Route** și **Trigger** sunt opționale: le afișați din pictograma din dreapta
    antetului listei. Fiecare produs apare acum cu câte un rând pe locația de stoc a fiecărui depozit
    activat, plus rândurile create din asistent.
-2. **Verificați** — regulile automate au **Min** și **Max** 0 și **Trigger** *Manual*; cele din asistent
+2. **Verificați** — regulile automate au **Min** și **Max** 0 și **Trigger** *Manual* (sau *Automatic*,
+   cu parametrul `use_auto_instead_of_manual_rules` activ); cele din asistent
    au cantitățile alese (în exemplu, 20 și 60 pe *WH/Stock/Raft A*); ruta este cea marcată la configurare;
    fiecare depozit activat are exact o regulă pe produs. Pe 19.0 apar și produsele nestocate (în exemplu,
    *Folie de protecție*): ștergeți regulile lor dacă nu le folosiți.
@@ -163,9 +165,11 @@ Nu se generează note contabile (Dr/Cr). Regulile influențează doar propuneril
 | `mrp` (dacă e instalat) | interzice o listă de materiale de tip kit pentru un produs cu regulă |
 
 **Ce e automat:** crearea regulii la salvarea unui produs nou, pe compania corectă, în fiecare depozit
-activat, cu ruta marcată; completarea regulilor lipsă pe depozit, fără dubluri.
+activat, cu ruta marcată; completarea regulilor lipsă pe depozit, fără dubluri; cu parametrul
+`use_auto_instead_of_manual_rules` activ, declanșarea *Automatic* a regulilor create.
 
-**Ce rămâne manual:** completarea cantităților minime/maxime reale, trecerea declanșării pe *Automatic*,
+**Ce rămâne manual:** completarea cantităților minime/maxime reale, trecerea declanșării pe *Automatic*
+când parametrul `use_auto_instead_of_manual_rules` nu e activ (și pentru regulile create înainte de activarea lui),
 ștergerea regulilor pentru produsele kit sau nestocate, crearea regulilor pentru locații suplimentare
 (asistentul).
 
@@ -173,8 +177,8 @@ activat, cu ruta marcată; completarea regulilor lipsă pe depozit, fără dublu
 
 - [ ] Un produs nou primește câte o regulă în fiecare depozit cu **Generate Reorder Rules** și niciuna
   în depozitele fără bifă.
-- [ ] Regula automată are **Min** 0, **Max** 0, **Trigger** *Manual* și ruta marcată **Use This for Auto
-  Rules**.
+- [ ] Regula automată are **Min** 0, **Max** 0, **Trigger** *Manual* (*Automatic* cu parametrul
+  `use_auto_instead_of_manual_rules` activ) și ruta marcată **Use This for Auto Rules**.
 - [ ] Într-un mediu cu mai multe companii, un produs creat în compania activă primește regula pe
   depozitul acelei companii.
 - [ ] După activarea **Generate Reorder Rules** pe un depozit nou, **Actions → Create rule** creează
@@ -186,7 +190,7 @@ activat, cu ruta marcată; completarea regulilor lipsă pe depozit, fără dublu
 - [ ] Cu parametrul `deltatech_auto_reorder_rule.dont_auto_create_rule` = `True`, produsul nou nu mai
   primește regulă, dar **Create rule** funcționează; cu `False`, regula se creează.
 - [ ] Cu parametrul `deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules` = `True`, regula
-  produsului nou are declanșarea **Automat**, iar după o vânzare fără stoc planificatorul pune produsul
+  produsului nou are declanșarea **Automatic**, iar după o vânzare fără stoc planificatorul pune produsul
   într-o cerere de ofertă; fără parametru, regula rămâne **Manual**.
 
 ## 9. Mesaje de eroare frecvente
