@@ -25,9 +25,11 @@ materiale de tip kit (Odoo o refuză); pentru produsele kit sau nestocate, regul
 ## 2. Bază legală și context
 
 Modulul nu are implicații contabile sau fiscale. Contextul este operațional: planificarea
-aprovizionării pe baza stocului minim și maxim. Regulile create automat au minimul și maximul **0** și
-declanșarea **manuală**, deci nu generează singure cereri de ofertă; ele fac produsul vizibil în ecranul
-de reaprovizionare, unde responsabilul completează cantitățile.
+aprovizionării pe baza stocului minim și maxim. Regulile create automat au minimul și maximul **0** și,
+implicit, declanșarea **manuală**, deci nu generează singure cereri de ofertă; ele fac produsul vizibil în
+ecranul de reaprovizionare, unde responsabilul completează cantitățile. Cu parametrul
+`use_auto_instead_of_manual_rules` (vezi configurarea) regulile se creează cu declanșarea **automată**, iar
+planificatorul comandă singur produsele vândute fără stoc.
 
 ## 3. Utilizatori și roluri
 
@@ -72,6 +74,12 @@ Date minime pentru demo:
    **Settings → Technical → System Parameters**, cheia `deltatech_auto_reorder_rule.dont_auto_create_rule`
    cu valoarea `True` (sau `1`, `yes`). Orice altă valoare, inclusiv `False`, lasă crearea automată
    pornită. Acțiunile manuale rămân disponibile.
+
+5. Opțional, pentru ca regulile generate să fie comandate singure de planificator:
+   **Settings → Technical → System Parameters**, cheia
+   `deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules` cu valoarea `True` (sau `1`, `yes`).
+   Regulile noi primesc declanșarea **Automat**; cele existente rămân cum sunt, iar asistentul de reguli
+   folosește declanșarea aleasă în el.
 
 ## 6. Flux de utilizare
 
@@ -177,6 +185,9 @@ activat, cu ruta marcată; completarea regulilor lipsă pe depozit, fără dublu
   produs și depozit activat.
 - [ ] Cu parametrul `deltatech_auto_reorder_rule.dont_auto_create_rule` = `True`, produsul nou nu mai
   primește regulă, dar **Create rule** funcționează; cu `False`, regula se creează.
+- [ ] Cu parametrul `deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules` = `True`, regula
+  produsului nou are declanșarea **Automat**, iar după o vânzare fără stoc planificatorul pune produsul
+  într-o cerere de ofertă; fără parametru, regula rămâne **Manual**.
 
 ## 9. Mesaje de eroare frecvente
 

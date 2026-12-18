@@ -1,3 +1,13 @@
+## 19.0.0.1.14 (2026-12-18)
+
+- **Fix: the system parameter `use_auto_instead_of_manual_rules` works again.**
+  The 19.0 port dropped it, so every generated rule was *Manual* even when the
+  parameter was enabled; the scheduler skipped them and the products sold
+  without stock never reached a request for quotation. With the parameter set
+  to `True`, the rules created on product save and by *Create rule* are
+  *Automatic* again. Existing rules are not changed and the Rules Wizard keeps
+  the trigger chosen in it.
+
 ## 19.0.0.1.13 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
