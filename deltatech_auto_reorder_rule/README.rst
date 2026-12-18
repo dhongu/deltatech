@@ -95,6 +95,22 @@ When this parameter is set, rules are no longer created on product
 creation but can still be generated manually via the server actions on
 the Products list or form.
 
+Automatic trigger for the generated rules
+-----------------------------------------
+
+The generated rules have the trigger **Manual**: the products appear in
+**Inventory > Operations > Replenishment**, where they are ordered by
+hand. To let the scheduler order them by itself, go to **Settings >
+Technical > System Parameters** and set:
+
+- **Key**:
+  ``deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules``
+- **Value**: ``True``
+
+From then on the rules created on product save and by the *Create rule*
+action have the trigger **Automatic**. Rules that already exist keep
+their trigger; the Rules Wizard uses the trigger chosen in it.
+
 .. |Warehouse form, Resupply section: under Buy to Resupply, the Generate Reorder Rules checkbox is ticked and highlighted (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/01_depozit_generare_reguli.png
 .. |Route Buy: under Applicable On, Warehouses and Use This for Auto Rules (highlighted, 1) are ticked; below, the Buy rules to WH/Stock and CJ/Stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule/static/description/en/02_ruta_reguli_automate.png
 
@@ -186,6 +202,17 @@ the Location, Min, Max and Route columns are highlighted|
 
 Changelog
 =========
+
+20.0.0.1.13 (2026-12-18)
+------------------------
+
+- **Fix: the system parameter ``use_auto_instead_of_manual_rules`` works
+  again.** The port dropped it, so every generated rule was *Manual*
+  even when the parameter was enabled; the scheduler skipped them and
+  the products sold without stock never reached a request for quotation.
+  With the parameter set to ``True``, the rules created on product save
+  and by *Create rule* are *Automatic* again. Existing rules are not
+  changed and the Rules Wizard keeps the trigger chosen in it.
 
 20.0.0.1.12 (2026-12-03)
 ------------------------
