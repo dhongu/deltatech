@@ -18,3 +18,12 @@ By default, a reorder rule is created every time a new storable product is saved
 - **Value**: `True`
 
 When this parameter is set, rules are no longer created on product creation but can still be generated manually via the server actions on the Products list or form.
+
+## Automatic trigger for the generated rules
+
+The generated rules have the trigger **Manual**: the products appear in **Inventory > Operations > Replenishment**, where they are ordered by hand. To let the scheduler order them by itself, go to **Settings > Technical > System Parameters** and set:
+
+- **Key**: `deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules`
+- **Value**: `True`
+
+From then on the rules created on product save and by the *Create rule* action have the trigger **Automatic**. Rules that already exist keep their trigger; the Rules Wizard uses the trigger chosen in it.
