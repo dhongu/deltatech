@@ -4,13 +4,23 @@
 from odoo import api, models
 from odoo.tools import str2bool
 
+USE_AUTO_TRIGGER_PARAM = "deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules"
+
 
 class ProductProduct(models.Model):
     _inherit = "product.product"
 
+    @api.model
+    def _get_auto_rule_trigger(self):
+        """Trigger of the rules created by this module: manual by default, automatic when the system
+        parameter ``deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules`` is enabled."""
+        value = self.env["ir.config_parameter"].sudo().get_param(USE_AUTO_TRIGGER_PARAM, default="False")
+        return "auto" if str2bool(value or "False", default=False) else "manual"
+
     def create_rule(self):
         # The rules are generated for the company of the product or, for products shared between companies,
         # for the active company (env.company), not for the default company of the user.
+        trigger = self._get_auto_rule_trigger()
         for record in self:
             company = record.company_id or self.env.company
             warehouses = self.env["stock.warehouse"].search(
@@ -39,7 +49,7 @@ class ProductProduct(models.Model):
                             "product_id": record.id,
                             "product_min_qty": 0,
                             "product_max_qty": 0,
-                            "trigger": "manual",
+                            "trigger": trigger,
                             "route_id": route,
                             "location_id": location.id,
                             "company_id": company.id,
