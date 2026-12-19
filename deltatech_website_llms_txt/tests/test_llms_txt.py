@@ -49,6 +49,23 @@ class TestLlmsTxt(HttpCase):
         self.assertIn(f"- [Sitemap]({self.site_url}/sitemap.xml)", lines)
         self.assertTrue(content.endswith("\n"))
 
+    def test_page_name_in_site_language(self):
+        lang = self.env["res.lang"]._activate_lang("ro_RO")
+        self.website.write({"language_ids": [(4, lang.id)]})
+        menu = self.env["website.menu"].create(
+            {
+                "name": "Delivery menu",
+                "url": "/llms-delivery",
+                "website_id": self.website.id,
+                "parent_id": self.website.menu_id.id,
+            }
+        )
+        menu.with_context(lang="ro_RO").name = "Livrare"
+        content = self.website.with_context(lang="ro_RO")._get_llms_txt()
+        self.assertIn(f"- [Livrare]({self.site_url}/llms-delivery)", content)
+        content = self.website.with_context(lang="en_US")._get_llms_txt()
+        self.assertIn(f"- [Delivery menu]({self.site_url}/llms-delivery)", content)
+
     def test_restricted_page_left_out(self):
         for visibility in ("connected", "restricted_group", "password"):
             self.page.visibility = visibility
