@@ -11,5 +11,7 @@ class WebsiteLlmsTxt(http.Controller):
         website = request.website
         if not website.llms_txt_enabled:
             raise request.not_found()
-        content = website.sudo()._get_llms_txt()
+        # the file has no language prefix in its url: it is written in the default language of the site
+        website = website.sudo().with_context(lang=website.default_lang_id.code)
+        content = website._get_llms_txt()
         return request.make_response(content, headers=[("Content-Type", "text/plain; charset=utf-8")])

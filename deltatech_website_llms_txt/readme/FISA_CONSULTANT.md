@@ -108,7 +108,8 @@ Linkul deschide `https://<domeniu>/llms.txt`, un fișier text în Markdown, acel
 6. secțiunea **Optional** cu harta site-ului (`sitemap.xml`).
 
 Fișierul este în limba implicită a website-ului: titlurile **Pagini** și **Magazin**, țara din rândul
-**Contact:**. **Optional** este numele din formatul llms.txt și rămâne la fel în orice limbă.
+**Contact:** și numele paginilor. Numele unei pagini este cel al elementului de meniu care trimite la ea
+(tradus în limba website-ului); o pagină fără element de meniu apare cu numele ei din **Website → Site → Pagini**. **Optional** este numele din formatul llms.txt și rămâne la fel în orice limbă.
 
 **Ce verificați:**
 - rezumatul și contactul sunt corecte și actuale;
@@ -155,6 +156,7 @@ indexate.
 - [ ] **Editează llms.txt** din Setări deschide website-ul curent, în tabul **llms.txt**.
 - [ ] Rezumatul din **Rezumat llms.txt** apare după `>`; fără el, apare descrierea paginii de start.
 - [ ] Rândul **Contact:** are emailul, telefonul, orașul și țara companiei website-ului.
+- [ ] Pe un website în română, numele paginilor sunt cele din meniu, în română (de exemplu „Contact”, nu „Contact Us”); pagina fără element de meniu apare cu numele ei.
 - [ ] Adresele din fișier încep cu domeniul website-ului.
 - [ ] O pagină nepublicată sau neindexată nu apare în lista paginilor.
 - [ ] O pagină cu **Vizibilitate** restricționată (**Logat**, **Grup restricționat** sau **Parolă**) nu apare în lista paginilor, deși este publicată și indexată.
