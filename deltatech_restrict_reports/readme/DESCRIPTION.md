@@ -10,6 +10,7 @@ Two new groups control visibility:
 - **Rapoarte Vânzări/Facturi: toate înregistrările** - sees every
   record.
 
-A user assigned to neither group sees these two reports empty (no
-access error). Nobody is granted either group automatically - assignment
+A user assigned to neither group does not see the menus of these two
+reports. If the user still reaches them (a dashboard, an export, a direct
+link), the reports are empty, with no access error. Nobody is granted either group automatically - assignment
 is manual, from Settings \> Users.
