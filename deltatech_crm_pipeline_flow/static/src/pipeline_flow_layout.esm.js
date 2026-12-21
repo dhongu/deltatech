@@ -135,6 +135,9 @@ function shapeArc(link, scale) {
     const top = Math.max(Math.min(sy, ty) - 22 - 12 * Math.min(distance, 4), 6);
     link.path = `M${sx},${sy} C${sx},${top} ${tx},${top} ${tx},${ty}`;
     link.strokeWidth = Math.min(Math.max(link.v * scale, 1.5), 8);
+    // Dashes and gaps grow with the stroke, so thick arcs still read as dashed
+    const dash = Math.round(Math.max(6, link.strokeWidth * 1.6));
+    link.dashArray = `${dash} ${dash}`;
     link.labelX = (sx + tx) / 2;
     link.labelY = 0.125 * (sy + ty) + 0.75 * top - 6;
     link.share = link.sourceNode.v ? link.v / link.sourceNode.v : 0;

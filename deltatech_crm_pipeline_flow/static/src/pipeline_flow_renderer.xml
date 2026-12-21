@@ -40,6 +40,7 @@
                     <g class="o_pipeline_flow_links">
                         <path t-foreach="layout.forward" t-as="link" t-key="link.key"
                               t-att-d="link.path"
+                              t-att-data-key="link.key"
                               t-att-fill="'url(#' + gradientId(link) + ')'"
                               t-att-class="'o_pipeline_flow_link' + (link.targetNode.kind === 'lost' ? ' o_pipeline_flow_link_lost' : '') + (isDimmed(link) ? ' o_dimmed' : '')"
                               t-attf-style="animation-delay: {{ link.sourceNode.column * 90 }}ms"
@@ -52,8 +53,10 @@
                     <g class="o_pipeline_flow_backlinks">
                         <t t-foreach="layout.backward" t-as="link" t-key="link.key">
                             <path t-att-d="link.path"
+                                  t-att-data-key="link.key"
                                   t-att-stroke="link.sourceNode.color"
                                   t-att-stroke-width="link.strokeWidth"
+                                  t-att-stroke-dasharray="link.dashArray"
                                   t-att-marker-end="'url(#o_pipeline_flow_arrow_' + instanceId + ')'"
                                   t-att-class="'o_pipeline_flow_backlink' + (isDimmed(link) ? ' o_dimmed' : '')"
                                   t-on-mouseenter="(ev) => this.onLinkEnter(link, ev)"
@@ -68,7 +71,7 @@
                     </g>
 
                     <g class="o_pipeline_flow_nodes">
-                        <g t-foreach="layout.nodes" t-as="node" t-key="node.id"
+                        <g t-foreach="layout.nodes" t-as="node" t-key="node.id" t-att-data-node="node.id"
                            t-att-class="'o_pipeline_flow_node o_pipeline_flow_node_' + node.kind + (isNodeDimmed(node) ? ' o_dimmed' : '')"
                            t-on-mouseenter="(ev) => this.onNodeEnter(node, ev)"
                            t-on-mouseleave="onLeave"
