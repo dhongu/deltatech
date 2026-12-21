@@ -120,11 +120,18 @@ class TestInvoicePickingCoverage(TransactionCase):
         self.assertEqual(action["context"]["picking_ids"], picking.ids)
 
     def _return(self, picking, qty):
+        """Return qty of the delivery, as the return wizard does: the demand of the return is qty (#4199).
+
+        _create_return copies the whole delivered demand; validating less than that would ask for a backorder.
+        """
         return_picking = picking._create_return()
+        return_picking.move_ids.product_uom_qty = qty
         return_picking.move_ids.quantity = qty
         return_picking.move_ids.picked = True
-        return_picking.button_validate()
+        action = return_picking.button_validate()
+        self.assertNotIsInstance(action, dict, "A return of its whole demand needs no backorder confirmation")
         self.assertEqual(return_picking.state, "done")
+        self.assertEqual(return_picking.move_ids.quantity, qty)
         return return_picking
 
     def test_return_before_invoice(self):
