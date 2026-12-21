@@ -125,12 +125,20 @@ Limits:
 Changelog
 =========
 
-20.0.1.0.5 (2026-12-21)
+20.0.1.0.6 (2026-12-21)
 -----------------------
 
 - [FIX] The generated sale order lines keep the analytic distribution of
   the invoice lines. With a mandatory analytic plan, the order
   confirmation (and so the invoice posting) no longer fails (#4205).
+
+20.0.1.0.5 (2026-12-21)
+-----------------------
+
+- [FIX] The sale order generated from the invoice keeps the invoice tax
+  mode (``document_tax_mode``). A tax-included invoice (121 = 100 + 21)
+  no longer becomes an order that taxes the gross price again (146.41)
+  (#4203).
 
 20.0.1.0.4 (2026-12-21)
 -----------------------

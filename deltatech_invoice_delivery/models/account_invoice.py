@@ -64,6 +64,8 @@ class AccountInvoice(models.Model):
             "client_order_ref": self.ref,
             "fiscal_position_id": self.fiscal_position_id.id,
             "currency_id": self.currency_id.id,
+            # the copied unit prices keep their meaning only in the invoice tax mode
+            "document_tax_mode": self.document_tax_mode,
             "user_id": self.invoice_user_id.id,
             "team_id": self.team_id.id,
             "company_id": self.company_id.id,

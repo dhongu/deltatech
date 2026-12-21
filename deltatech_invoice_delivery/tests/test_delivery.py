@@ -72,6 +72,26 @@ class TestInvoiceDelivery(TransactionCase):
         self.assertAlmostEqual(order.order_line.price_subtotal, invoice.invoice_line_ids.price_subtotal)
         self.assertEqual(order.order_line.tax_ids, invoice.invoice_line_ids.tax_ids)
 
+    def test_generated_order_keeps_invoice_tax_mode(self):
+        """A tax-included invoice must not become an order that taxes the gross price again (#4203)."""
+        self.env.company.account_price_include = "tax_excluded"
+        tax = self.env["account.tax"].create({"name": "VAT 21 test", "amount": 21, "type_tax_use": "sale"})
+        invoice = self._create_invoice([(self.product_a, 1, 121, 0)])
+        invoice.write(
+            {
+                "document_tax_mode": "tax_included",
+                "invoice_line_ids": [(1, invoice.invoice_line_ids.id, {"tax_ids": [(6, 0, tax.ids)]})],
+            }
+        )
+        self.assertEqual((invoice.amount_untaxed, invoice.amount_tax, invoice.amount_total), (100, 21, 121))
+
+        invoice.add_to_sale()
+
+        order = self._sale_order(invoice)
+        self.assertEqual(order.document_tax_mode, "tax_included")
+        self.assertEqual(order.order_line.price_unit, 121)
+        self.assertEqual((order.amount_untaxed, order.amount_tax, order.amount_total), (100, 21, 121))
+
     def test_journal_without_option_keeps_standard_flow(self):
         journal = self.journal.copy({"name": "Sales without delivery", "code": "SNDL", "invoice_delivery": False})
         invoice = self._create_invoice([(self.product_a, 5, 150, 0)], journal=journal)
