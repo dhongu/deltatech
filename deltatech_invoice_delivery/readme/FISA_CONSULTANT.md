@@ -108,7 +108,9 @@ factură cu data facturii în viitor, doar programată, nu generează livrarea p
 
 Deschideți comanda din butonul **Comenzi de vânzare** de pe factură. Comanda este în starea **Comandă de
 vânzare**, cu aceleași cantități, prețuri, discounturi și taxe ca factura, iar liniile apar ca livrate și
-facturate.
+facturate. Comanda preia și modul de taxare al facturii (prețuri cu taxă inclusă sau fără taxe), deci prețurile
+unitare au aceeași semnificație și totalurile comenzii sunt egale cu cele ale facturii, chiar dacă implicit
+compania lucrează în celălalt mod.
 
 ![Comanda de vânzare pentru Alfa Distribuție SRL în starea Comandă de vânzare, cu cantitățile 5 și 20 livrate și facturate; butonul Livrare este evidențiat cu bulina 1](../static/description/04_comanda_generata.png)
 
@@ -201,6 +203,8 @@ facturii, nota din chatter, verificarea stocului.
 - [ ] Confirmarea unei facturi cu produse stocabile creează o comandă în starea **Comandă de vânzare** și
       un transfer **Efectuat**.
 - [ ] Cantitatea, prețul, discountul și taxele liniilor comenzii coincid cu cele ale facturii.
+- [ ] La o factură cu prețuri cu taxă inclusă (compania fiind implicit pe **Fără taxe**), comanda generată are
+      același mod de taxare și aceleași sume: fără taxă, taxă și total (de ex. 100 + 21 = 121, nu 146,41).
 - [ ] Serviciile și liniile deja legate de o comandă nu generează livrare.
 - [ ] Validarea în lot a mai multor facturi din listă generează câte o livrare, o singură dată pe factură.
 - [ ] O factură cu data în viitor, programată, nu generează livrare până nu este postată.

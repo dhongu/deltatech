@@ -124,6 +124,14 @@ Limits:
 Changelog
 =========
 
+20.0.1.0.3 (2026-12-21)
+-----------------------
+
+- [FIX] The sale order generated from the invoice keeps the invoice tax
+  mode (``document_tax_mode``). A tax-included invoice (121 = 100 + 21)
+  no longer becomes an order that taxes the gross price again (146.41)
+  (#4203).
+
 20.0.1.0.2 (2026-12-03)
 -----------------------
 
