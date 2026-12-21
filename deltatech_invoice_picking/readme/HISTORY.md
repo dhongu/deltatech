@@ -1,3 +1,8 @@
+## 20.0.1.0.21 (2026-12-21)
+
+- Fixed: validating again a done transfer set the To invoice flag back, even when its invoice already
+  covered it; the flag is now set only on the transfers that the validation completes (#4202).
+
 ## 20.0.1.0.20 (2026-12-11)
 
 - Fixed: the Bill Reference of the vendor bill created from a receipt stayed empty; it is now filled
