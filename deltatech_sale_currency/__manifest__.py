@@ -4,7 +4,7 @@
 
 {
     "name": "Sale Invoice Currency",
-    "version": "19.0.0.0.4",
+    "version": "19.0.0.1.0",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "consultant_sheet": "simple",
@@ -15,7 +15,7 @@
         "sale",
         "account",
     ],
-    "data": [],
+    "data": ["views/account_move_views.xml"],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
     "maintainers": ["dhongu"],

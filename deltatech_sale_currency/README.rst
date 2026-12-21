@@ -52,7 +52,17 @@ Key Features
    - Ensures that financial records in the accounting journal reflect
      the correct values in the desired currency.
 
-3. **Cross-Module Integration**:
+3. **Customer Rate on the Invoice**:
+
+   - When the invoice lines come from orders in another currency, the
+     invoice shows a **Customer Rate** row (e.g.
+     ``5.3491 RON per 1 EUR``), filled in with the Odoo rate of the
+     invoice date.
+   - Type another rate (e.g. the one agreed with the customer) and the
+     prices are recomputed at once; changing the invoice date brings
+     back the Odoo rate, with a warning when a typed rate is replaced.
+
+4. **Cross-Module Integration**:
 
    - Seamlessly integrates with both the **Sales** and **Accounting**
      modules to ensure a consistent data flow.
@@ -76,6 +86,20 @@ Usage
 
 Changelog
 =========
+
+19.0.0.1.0 (2026-12-21)
+-----------------------
+
+- New **Customer Rate** on customer invoices created from orders in
+  another currency: shows the rate used for the order prices (invoice
+  currency for 1 unit of the order currency), filled in with the Odoo
+  rate of the invoice date and editable while the invoice is a draft. A
+  typed rate reprices the lines from the order; changing the invoice
+  date brings back the Odoo rate and warns when a typed rate is
+  replaced. Same behaviour as *Vendor Rate* in
+  ``deltatech_purchase_currency``.
+- The invoice prices are set from the order at the invoice date rate
+  also when the invoice is created by code, not only on screen.
 
 19.0.0.0.4 (2026-10-22)
 -----------------------

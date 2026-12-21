@@ -15,8 +15,10 @@ Multe firme negociază și ofertează în valută (EUR, USD), dar facturează î
 factura creată dintr-o comandă preia moneda comenzii, deci o comandă în EUR dă o factură în EUR.
 Modulul schimbă acest comportament: **factura primește moneda jurnalului de vânzări** al comenzii
 (sau, dacă jurnalul nu are monedă, moneda companiei, adică lei), iar **prețurile se convertesc** din
-moneda comenzii în moneda facturii, la cursul zilei. Când se schimbă data facturii, prețurile se
-reconvertesc la cursul noii date.
+moneda comenzii în moneda facturii. Cursul folosit se vede pe factură, în câmpul **Curs client**
+(ex. `5,3491 RON pentru 1 EUR`): se completează cu cursul Odoo al datei facturii și poate fi înlocuit
+cu cursul convenit cu clientul. Când se schimbă data facturii, prețurile se reconvertesc la cursul
+noii date.
 
 ## 2. Bază legală și context
 
@@ -26,7 +28,9 @@ reconvertesc la cursul noii date.
   sumelor exprimate în valută, se folosește cursul de schimb de la data exigibilității taxei.
 
 Modulul folosește cursul înregistrat în Odoo pentru data facturii (în practică cursul BNR, încărcat
-automat); actualizarea cursurilor rămâne în sarcina configurării monedelor.
+automat); actualizarea cursurilor rămâne în sarcina configurării monedelor. Când factura este emisă
+în lei, baza de impozitare este suma în lei de pe factură; **Curs client** stabilește doar conversia
+comercială a prețului din comandă (de exemplu cursul prevăzut în contract).
 
 ## 3. Utilizatori și roluri
 
@@ -72,17 +76,25 @@ secvență. Agentul confirmă comanda cu **Confirmă**.
 Pe comanda confirmată (și livrată, dacă politica de facturare o cere), utilizatorul apasă **Creează
 factura** (*Create Invoice*) și alege **Factură obișnuită**.
 
-1. **Găsește pe ecran** — pe factura nouă: câmpul **Monedă** și coloana **Preț** pe linii.
-2. **Verifică** — moneda este cea a jurnalului (sau lei, dacă jurnalul nu are monedă), nu EUR; prețul
-   fiecărei linii = prețul din comandă × cursul zilei curente (ex. 100 EUR × 4,97 = 497,00 lei);
-   cantitățile și taxele sunt cele din comandă.
-3. **Treci mai departe** — completați data facturii (Pasul 3), apoi validați.
+1. **Găsește pe ecran** — pe factura nouă: câmpul **Monedă**, rândul **Curs client** (sub datele
+   facturii) și coloana **Preț** pe linii.
+2. **Verifică** — moneda este cea a jurnalului (sau lei, dacă jurnalul nu are monedă), nu EUR;
+   **Curs client** arată cursul Odoo al zilei (ex. `4,97 RON pentru 1 EUR`); prețul fiecărei linii =
+   prețul din comandă × Curs client (ex. 100 EUR × 4,97 = 497,00 lei); cantitățile și taxele sunt
+   cele din comandă.
+3. **Treci mai departe** — completați data facturii (Pasul 3), eventual cursul convenit (Pasul 4),
+   apoi validați.
+
+Rândul **Curs client** apare doar când liniile facturii vin din comenzi într-o singură monedă, diferită
+de moneda facturii. La o comandă în lei facturată în lei, rândul nu apare.
 
 ### Pasul 3 — Data facturii și reconversia
 
-Utilizatorul completează **Data facturii** (sau schimbă **Moneda**). La schimbare, prețurile liniilor
-provenite din comandă se recalculează pornind din prețul din comandă, la cursul datei facturii
-(ex. cu data de mâine și cursul 4,98: 100 EUR → 498,00 lei). Dacă unitatea de măsură a liniei de
+Utilizatorul completează **Data facturii** (sau schimbă **Moneda**). La schimbare, **Curs client** ia
+cursul Odoo al datei facturii, iar prețurile liniilor provenite din comandă se recalculează pornind
+din prețul din comandă (ex. cu data de mâine și cursul 4,98: 100 EUR → 498,00 lei). Dacă în
+**Curs client** fusese scris de mână alt curs, Odoo îl înlocuiește și afișează avertismentul
+*Cursul clientului a fost înlocuit*, cu cursul vechi și cel nou: scrieți din nou cursul convenit. Dacă unitatea de măsură a liniei de
 factură diferă de cea din comandă, prețul se convertește întâi în unitatea facturii.
 
 Liniile adăugate manual pe factură (fără legătură cu o comandă) nu sunt reconvertite: prețul lor
@@ -90,7 +102,15 @@ rămâne cel introdus.
 
 Verificați prețurile după fiecare schimbare de dată, apoi apăsați **Confirmă** pentru a posta factura.
 
-### Pasul 4 — Avansuri
+### Pasul 4 — Cursul convenit cu clientul
+
+Dacă prin contract se aplică alt curs decât cel din Odoo (ex. curs BNR + 1%), contabilul scrie cursul
+în **Curs client**, **după** ce a stabilit data facturii. Prețurile liniilor provenite din comandă se
+recalculează imediat: preț comandă × Curs client (ex. 100 EUR × 5,10 = 510,00 lei). Golirea câmpului
+readuce cursul Odoo al datei facturii. Câmpul se poate modifica doar cât timp factura este ciornă și
+nu acceptă valori negative.
+
+### Pasul 5 — Avansuri
 
 La facturarea unei comenzi cu avans (factură de avans emisă în lei pe o comandă în EUR), suma
 avansului deja facturat se reconvertește în moneda comenzii, la cursul de la data facturii de avans,
@@ -116,18 +136,21 @@ Pentru că factura este în lei, creanța nu generează diferențe de curs la î
 | Cursuri BNR (localizarea RO) | sursa cursului folosit la conversie |
 | Jurnalul de vânzări / D300 / D394 / e-Factura | preiau factura în lei, cu valorile convertite |
 
-**Ce e automat:** moneda facturii după jurnal, conversia prețurilor la creare, reconversia la
-schimbarea datei facturii, recalcularea avansului.
+**Ce e automat:** moneda facturii după jurnal, completarea **Curs client** cu cursul Odoo, conversia
+prețurilor la creare, reconversia la schimbarea datei facturii sau a cursului, recalcularea avansului.
 
-**Ce rămâne manual:** alegerea jurnalului și a monedei lui; încărcarea cursurilor; verificarea
-prețurilor înainte de validare.
+**Ce rămâne manual:** alegerea jurnalului și a monedei lui; încărcarea cursurilor; cursul convenit cu
+clientul, dacă este altul decât cel din Odoo; verificarea prețurilor înainte de validare.
 
 ## 8. Verificări pentru consultant
 
 - [ ] O comandă în EUR, facturată pe un jurnal fără monedă, dă o factură în lei.
 - [ ] Pe un jurnal cu monedă proprie (ex. USD), factura este în moneda jurnalului.
-- [ ] Prețul pe factură = preț comandă × cursul zilei la creare.
-- [ ] Schimbarea **Datei facturii** recalculează prețurile la cursul noii date.
+- [ ] Prețul pe factură = preț comandă × cursul zilei la creare; **Curs client** arată acest curs.
+- [ ] Schimbarea **Datei facturii** recalculează **Curs client** și prețurile la cursul noii date.
+- [ ] Un curs scris în **Curs client** recalculează prețurile liniilor din comandă.
+- [ ] Schimbarea datei după un curs scris de mână afișează avertismentul de înlocuire a cursului.
+- [ ] Pe o factură din comandă în aceeași monedă, rândul **Curs client** nu apare.
 - [ ] O linie în altă unitate de măsură decât în comandă primește prețul convertit în unitatea facturii.
 - [ ] O comandă în aceeași monedă cu jurnalul nu are prețuri modificate.
 - [ ] La factura finală, avansul în lei se deduce corect din comanda în EUR.
@@ -139,20 +162,24 @@ prețurilor înainte de validare.
 | `You cannot have multiple currencies in the same invoice line.` | O linie de factură provine din linii de comandă în monede diferite | Facturați separat comenzile în monede diferite |
 | Prețuri neconvertite / curs 1 | Lipsește cursul valutei pentru data facturii | Încărcați cursul pentru data respectivă și schimbați din nou data |
 | Factura e în EUR, nu în lei | Jurnalul comenzii are moneda EUR | Alegeți pe comandă un jurnal fără monedă sau în lei |
+| `The customer rate cannot be negative.` | S-a scris un curs negativ în **Curs client** | Scrieți cursul pozitiv sau goliți câmpul pentru cursul Odoo |
+| *Cursul clientului a fost înlocuit* | S-a schimbat data facturii după ce s-a scris un curs de mână | Scrieți din nou cursul convenit, după ce data facturii e definitivă |
 
 ## 10. Capturi de ecran
 
 Fișa este doar text: modulul nu are capturi ale fluxului și nici test `tests/test_screenshots.py`.
 În `static/description/` sunt doar iconița, bannerul și imaginea principală pentru Odoo Apps. Capturile
-pentru comanda în EUR și factura în lei (pașii 1–3) se pot genera ulterior cu skill-ul
+pentru comanda în EUR și factura în lei (pașii 1–4) se pot genera ulterior cu skill-ul
 `fisa-screenshots`.
 
 ## 11. Observații pentru manual
 
 - De subliniat că modulul se aplică tuturor facturilor create din comenzi: o comandă în EUR va fi
   facturată în lei, dacă jurnalul nu are monedă.
-- Ordinea recomandată: completați **Data facturii** înainte de validare, ca prețurile să fie la cursul
-  zilei facturii.
+- Ordinea recomandată: completați **Data facturii**, apoi, dacă e cazul, **Curs client**; o schimbare
+  ulterioară a datei readuce cursul Odoo.
+- Data facturii completată automat la validare (factură fără dată) nu reconvertește prețurile: acestea
+  rămân la **Curs client** de la crearea facturii.
 - Prețurile modificate manual pe liniile facturii care provin din comandă se pierd la o nouă schimbare a datei facturii
   (reconversia pornește mereu din prețul comenzii).
 
