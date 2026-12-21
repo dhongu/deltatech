@@ -65,8 +65,10 @@ de vânzări nu apar pentru un utilizator cu *doar propriile înregistrări*. La
 
 1. Instalați modulul `deltatech_restrict_reports` (depinde de `sale` și `account`). Pe Odoo Online,
    activați modul dezvoltator și încărcați arhiva zip din **Aplicații → Importați Modulul**.
-2. Imediat după instalare, nimeni nu are încă vreun grup, deci **toți utilizatorii văd rapoartele
-   goale**, inclusiv administratorii. Dați grupurile înainte să anunțați utilizatorii.
+2. Imediat după instalare, nimeni nu are încă vreun grup, deci **niciun utilizator nu mai găsește
+   în meniu rapoartele Analiza vânzărilor și Analiza facturilor**, inclusiv administratorii.
+   Meniul **Vânzări → Raportare** dispare și el. Pe un link direct, rapoartele se deschid goale.
+   Dați grupurile înainte să anunțați utilizatorii.
 
 ## 6. Flux de utilizare
 
@@ -185,21 +187,24 @@ orice punct de intrare: meniu, tablou de bord, export, butoanele **Facturat** (c
   vânzări sau ale altor agenți.
 - [ ] Cu *toate înregistrările*, **Analiza facturilor** are și ceilalți agenți și rândul **Fără**,
   iar rândul utilizatorului are aceeași valoare ca la *doar propriile înregistrări*.
-- [ ] Fără niciun grup, ambele rapoarte se deschid goale, fără eroare de acces.
+- [ ] Fără niciun grup, utilizatorul nu vede **Analize facturi** în **Facturare → Raportare →
+  Management** și nu vede meniul **Vânzări → Raportare**.
+- [ ] Fără niciun grup, deschise printr-un link direct, ambele rapoarte sunt goale, fără eroare de
+  acces.
 - [ ] Butonul **Facturat** de pe un client arată, pentru un utilizator fără grup, 0, iar pentru unul
   cu *toate înregistrările*, totalul facturilor clientului.
 - [ ] Butonul **Vândut** de pe un produs arată, pentru un utilizator fără grup, 0, iar pentru unul
   cu *doar propriile înregistrări*, doar cantitatea din comenzile lui.
 - [ ] Un utilizator cu **Vânzări: Administrator**, dar fără grupul *toate înregistrările*, nu vede
   cifrele colegilor.
-- [ ] După instalare, administratorii au primit grupul *toate înregistrările* (altfel văd și ei
-  rapoartele goale).
+- [ ] După instalare, administratorii au primit grupul *toate înregistrările* (altfel nici ei nu
+  găsesc rapoartele în meniu).
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Raportul se deschide gol pentru toată lumea după instalare | Nimeni nu are încă vreun grup | Dați grupurile din formularul utilizatorului (pasul 1) |
+| După instalare, nimeni nu mai găsește în meniu Analiza vânzărilor și Analiza facturilor | Nimeni nu are încă vreun grup | Dați grupurile din formularul utilizatorului (pasul 1) |
 | Un agent vede totalul companiei | Are grupul *toate înregistrările* | Schimbați valoarea în *doar propriile înregistrări* |
 | Un agent nu își vede o factură în **Analiza facturilor** | Factura nu are agent de vânzări sau are alt agent | Completați **Agent de vânzări** pe factură |
 | Clientul arată **Facturat** 0, deși are facturi | Utilizatorul nu are niciun grup de rapoarte (sau facturile au alt agent de vânzări) | Dați grupul potrivit din formularul utilizatorului |
