@@ -37,9 +37,10 @@ separate quotation.
   keep the standard behaviour.
 - **Only what needs a delivery**: services and lines already linked to a
   sale order are left as they are.
-- **Same values as the invoice**: quantity, unit, price, discount and
-  taxes are copied to the order line, which stays linked to the invoice
-  line, so the order is shown as delivered and invoiced.
+- **Same values as the invoice**: quantity, unit, price, discount, taxes
+  and analytic distribution are copied to the order line, which stays
+  linked to the invoice line, so the order is shown as delivered and
+  invoiced.
 - **Stock check before posting**: when the stock is not enough, the
   invoice is not posted and the message lists each product with the
   available and the requested quantity.
@@ -123,6 +124,13 @@ Limits:
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-21)
+-----------------------
+
+- [FIX] The generated sale order lines keep the analytic distribution of
+  the invoice lines. With a mandatory analytic plan, the order
+  confirmation (and so the invoice posting) no longer fails (#4205).
 
 20.0.1.0.5 (2026-12-21)
 -----------------------
