@@ -4,7 +4,8 @@
   quantity on the original transfer, while the backorder received the rest of
   the demand again, so validating both shipped more than ordered (#4208). The
   wizard now refuses the split when the picked quantity is above the kept
-  quantity; reduce the picked quantity first.
+  quantity; reduce the picked quantity first. The consultant sheet, the usage
+  steps and the Romanian translation describe the new refusal.
 
 ## 20.0.1.0.6 (2026-12-02)
 
