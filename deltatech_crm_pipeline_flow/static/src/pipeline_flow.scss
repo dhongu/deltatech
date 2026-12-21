@@ -124,8 +124,7 @@
 .o_pipeline_flow_backlink {
     fill: none;
     opacity: 0.75;
-    stroke-dasharray: 6 5;
-    stroke-linecap: round;
+    stroke-linecap: butt;
     cursor: pointer;
     animation: o_pipeline_flow_dash 1.2s linear infinite;
 }

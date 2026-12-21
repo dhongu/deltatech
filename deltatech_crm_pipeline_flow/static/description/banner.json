@@ -6,7 +6,7 @@
     "See where deals are won and lost",
     "Click any flow to open its deals"
   ],
-  "screenshot": {"file": "static/description/en/pipeline_flow.png", "crop": [0, 100, 1300]},
-  "toast": "57 won · **41%** of 140 opportunities",
+  "screenshot": {"file": "static/description/en/banner_flow.png"},
+  "toast": "39 won · **43%** of 90 opportunities",
   "theme": "vanzari"
 }

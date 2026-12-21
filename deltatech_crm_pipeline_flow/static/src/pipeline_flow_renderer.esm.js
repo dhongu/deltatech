@@ -127,8 +127,15 @@ export class PipelineFlowRenderer extends Component {
     }
 
     _tooltipPosition(ev) {
-        const rect = this.containerRef.el.getBoundingClientRect();
-        return {x: ev.clientX - rect.left + this.containerRef.el.scrollLeft, y: ev.clientY - rect.top};
+        // Keep the tooltip inside the canvas, which clips its overflow
+        const el = this.containerRef.el;
+        const rect = el.getBoundingClientRect();
+        const x = ev.clientX - rect.left + el.scrollLeft;
+        const y = ev.clientY - rect.top;
+        return {
+            x: Math.min(x, el.scrollLeft + rect.width - 240),
+            y: y + 140 > rect.height ? Math.max(y - 140, 0) : y,
+        };
     }
 
     onLinkEnter(link, ev) {
