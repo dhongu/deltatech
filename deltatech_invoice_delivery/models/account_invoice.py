@@ -37,10 +37,26 @@ class AccountInvoice(models.Model):
             and line.product_id.is_storable
         )
 
+    def _get_sale_pricelist_from_invoice(self):
+        """Pricelist in the invoice currency: the customer's one, else any pricelist of the company.
+
+        The sale order takes its currency from the pricelist, so a pricelist in another currency
+        would turn the invoice prices into amounts of that currency (#4204).
+        """
+        self.ensure_one()
+        pricelist = self.partner_id.with_company(self.company_id).property_product_pricelist
+        if pricelist.currency_id == self.currency_id:
+            return pricelist
+        return self.env["product.pricelist"].search(
+            [("currency_id", "=", self.currency_id.id), ("company_id", "in", [False, self.company_id.id])],
+            limit=1,
+        )
+
     def _prepare_sale_order_from_invoice(self):
         self.ensure_one()
         invoice_date = self.invoice_date or fields.Date.context_today(self)
         return {
+            "pricelist_id": self._get_sale_pricelist_from_invoice().id,
             "partner_id": self.partner_id.id,
             "partner_invoice_id": self.partner_id.id,
             "partner_shipping_id": (self.partner_shipping_id or self.partner_id).id,
@@ -55,6 +71,16 @@ class AccountInvoice(models.Model):
         }
 
     def _prepare_sale_order_line_from_invoice_line(self, line, sale_order):
+        price_unit = line.price_unit
+        if sale_order.currency_id != self.currency_id:
+            # the order did not keep the invoice currency: the price is converted, not copied as a number
+            price_unit = self.currency_id._convert(
+                price_unit,
+                sale_order.currency_id,
+                self.company_id,
+                self.invoice_date or fields.Date.context_today(self),
+                round=False,
+            )
         return {
             "order_id": sale_order.id,
             "sequence": line.sequence,
@@ -62,7 +88,7 @@ class AccountInvoice(models.Model):
             "product_uom_id": line.product_uom_id.id,
             "name": line.name,
             "product_uom_qty": line.quantity,
-            "price_unit": line.price_unit,
+            "price_unit": price_unit,
             "discount": line.discount,
             "tax_ids": [(6, 0, line.tax_ids.ids)],
             # the analytic allocation of the invoice line must also be on the generated order line (#4205)

@@ -125,12 +125,24 @@ Limits:
 Changelog
 =========
 
-20.0.1.0.3 (2026-12-21)
+20.0.1.0.5 (2026-12-21)
 -----------------------
 
 - [FIX] The generated sale order lines keep the analytic distribution of
   the invoice lines. With a mandatory analytic plan, the order
   confirmation (and so the invoice posting) no longer fails (#4205).
+
+20.0.1.0.4 (2026-12-21)
+-----------------------
+
+- [FIX] A foreign currency invoice no longer turns its prices into
+  amounts of another currency. The sale order takes the customer's
+  pricelist when it is in the invoice currency, else another pricelist
+  in that currency, and then it is in the invoice currency. Without such
+  a pricelist, the order is in the company currency and the prices are
+  converted at the invoice date. Before, the order took the currency of
+  the customer's pricelist and kept the invoice prices as numbers, so
+  100 EUR became 100 USD (#4204).
 
 20.0.1.0.2 (2026-12-03)
 -----------------------
