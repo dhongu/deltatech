@@ -33,7 +33,10 @@ class TestInvoicePickingReturnSign(TransactionCase):
         return picking
 
     def _return(self, picking, qty):
-        return self._validate(picking._create_return(), qty)
+        # as the return wizard does: the demand of the return is qty, so no backorder is asked (#4199)
+        return_picking = picking._create_return()
+        return_picking.move_ids.product_uom_qty = qty
+        return self._validate(return_picking, qty)
 
     def _invoice_pickings(self, order, pickings):
         """Invoice from transfers as the wizard does (delivered quantities, refunds allowed)."""
