@@ -73,6 +73,9 @@ A validated return of an invoiced delivery is **To invoice**, with no invoice li
 on the return and **Create Draft**: Odoo creates the customer credit note with the returned quantity
 and links it to the return. A credit note made from the invoice with **Credit Note** does not update the
 return.
+A return already credited is not invoiced again: if the order has a replacement delivery to invoice,
+invoicing the old return is refused with "The selected transfers have nothing left to invoice", and the
+replacement delivery is invoiced normally.
 
 ![Return of delivery DC/OUT/00001, done: no invoice, To invoice set and the Invoice button](static/description/en/11_retur_de_facturat.png)
 

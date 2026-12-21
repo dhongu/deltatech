@@ -4,6 +4,8 @@
   to invoice, prepared a second credit note instead of nothing. A transfer is now never invoiced in the
   opposite direction of the quantity still to invoice; when the selected transfers have nothing left to
   invoice, the invoice is refused with a message (#4200).
+- Consultant sheet and usage page: step 11 describes a return already credited with a replacement
+  delivery to invoice; new check and error message entry.
 
 ## 20.0.1.0.20 (2026-12-11)
 
