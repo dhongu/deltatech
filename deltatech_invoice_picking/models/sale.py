@@ -5,6 +5,7 @@
 
 from odoo import fields, models
 from odoo.exceptions import UserError
+from odoo.tools import float_compare, float_is_zero
 
 
 class SaleOrderLine(models.Model):
@@ -36,7 +37,13 @@ class SaleOrderLine(models.Model):
                         raise UserError(
                             self.env._("You cannot invoice this type of transfer: %s", move.picking_id.name)
                         )
-                if abs(qty) > abs(invoice_original_qty):  # probabil set. De verificat
+                # never invoice more than is still to invoice on the line, and never in the opposite
+                # direction: a return already credited must not refund the outstanding quantity of a
+                # replacement delivery (and vice versa)
+                precision = self.env["decimal.precision"].precision_get("Product Unit")
+                if float_is_zero(invoice_original_qty, precision_digits=precision) or qty * invoice_original_qty < 0:
+                    qty = 0.0
+                elif float_compare(abs(qty), abs(invoice_original_qty), precision_digits=precision) > 0:
                     qty = invoice_original_qty
                 invoice_line.update({"quantity": qty})
                 return invoice_line
@@ -66,5 +73,15 @@ class SaleOrder(models.Model):
             for line in moves.line_ids.filtered(lambda ml: ml.display_type == "product"):
                 if line.quantity == 0.0:
                     line.with_context(check_move_validity=False).unlink()
+            # the selected transfers have nothing left to invoice: refuse instead of leaving empty documents
+            empty_moves = moves.filtered(lambda m: not m.line_ids.filtered(lambda ml: ml.display_type == "product"))
+            if empty_moves:
+                pickings = self.env["stock.picking"].browse(self.env.context["picking_ids"])
+                raise UserError(
+                    self.env._(
+                        "The selected transfers have nothing left to invoice: %s",
+                        ", ".join(pickings.mapped("name")),
+                    )
+                )
         moves.update_pickings()
         return moves
