@@ -105,7 +105,7 @@ produs (de exemplu marfă gratuită) se adaugă pe comandă ca linie nouă.
 La prima apăsare pe **Confirmă**, modulul pune pe o comandă liniile stocabile fără comandă: furnizorul,
 data facturii, **Referința furnizorului** (referința facturii), poziția fiscală, moneda și modul de taxare al
 facturii (prețuri cu TVA inclus sau exclus, badge-ul *Tax Incl.* / *Tax Excl.* de deasupra liniilor), iar liniile
-preiau produsul, unitatea, cantitatea, prețul, discountul și taxele. Factura rămâne **Ciornă** și primește
+preiau produsul, unitatea, cantitatea, prețul, discountul, taxele și distribuția analitică. Factura rămâne **Ciornă** și primește
 butonul inteligent **Achiziții** către comandă, iar pe factură se postează o notă cu legătura către ea.
 
 ![Factura în ciornă după prima confirmare: butonul Achiziții cu numărul comenzii generate este marcat, iar tabelul liniilor arată coloana Disc.% (0 pe hârtie, 10 pe toner)](static/description/02_factura_dupa_confirmare.png)
@@ -128,13 +128,13 @@ nu-și mai poate schimba modul de taxare, deci se aliniază factura.
 linii ale facturii vin dintr-o **singură** comandă cu altă monedă, liniile noi se adaugă pe acea comandă, care
 își păstrează moneda. Prețul unitar se convertește din moneda facturii în moneda comenzii, la cursul din **data
 facturii**. Exemplu: factură în EUR, comandă în USD, curs 2 EUR = 1 USD → linia de 100 EUR intră pe comandă la
-50 USD. Discountul (procent) și taxele se copiază neschimbate.
+50 USD. Discountul (procent), taxele și distribuția analitică se copiază neschimbate.
 
 ### Pasul 3 — Verificați comanda generată
 
 **Achiziții → Comenzi → Cereri de ofertă** (sau butonul **Achiziții** de pe factură). Comanda este o
 **cerere de ofertă**, nu e confirmată automat. Verificați furnizorul, referința furnizorului, modul de taxare
-(același cu al facturii) și liniile (cantitate, preț, discount, taxe), apoi totalurile: fără taxă, taxe și
+(același cu al facturii) și liniile (cantitate, preț, discount, taxe, distribuție analitică), apoi totalurile: fără taxă, taxe și
 total trebuie să fie cele ale facturii. Apoi apăsați **Confirmă comanda**.
 
 Pe o comandă deja legată, în altă monedă decât factura (pasul 2), prețul liniilor adăugate diferă numeric de
@@ -229,7 +229,7 @@ transferului de retur; configurarea categoriilor și a conturilor de stoc; notel
 - [ ] Factura are **Data facturii**; fără ea, **Confirmă** dă eroare.
 - [ ] La prima **Confirmă**, factura rămâne ciornă, apare butonul **Achiziții** și o notă cu legătura către comandă.
 - [ ] Comanda generată e **Cerere de ofertă** și are compania facturii (tab **Alte informații → Companie**).
-- [ ] Liniile comenzii au aceeași cantitate, același preț, același discount și aceleași taxe ca linia facturii
+- [ ] Liniile comenzii au aceeași cantitate, același preț, același discount, aceleași taxe și aceeași distribuție analitică ca linia facturii
   (prețul e același când comanda și factura au aceeași monedă).
 - [ ] Factură în EUR cu o linie potrivită pe o comandă în USD și o linie nouă cu produs stocabil de 100 EUR, curs
   2 EUR = 1 USD la data facturii: după **Confirmă**, linia nouă e pe aceeași comandă, la 50 USD, iar comanda

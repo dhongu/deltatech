@@ -37,11 +37,12 @@ vendor, the bill date, the bill reference, the fiscal position, the
 currency and the tax mode (prices tax included or excluded) of the bill,
 or, when the other lines of the bill already come from a single purchase
 order, that order. The order lines take the product, unit, quantity,
-unit price, discount and taxes of the bill lines, and the bill lines are
-linked to them. On an existing order in another currency, the unit price
-is converted from the bill currency to the order currency at the bill
-date (EUR 100 becomes USD 50 at a 2:1 rate), and the order keeps its
-currency. A note with a link to the new order is posted on the bill.
+unit price, discount, taxes and analytic distribution of the bill lines,
+and the bill lines are linked to them. On an existing order in another
+currency, the unit price is converted from the bill currency to the
+order currency at the bill date (EUR 100 becomes USD 50 at a 2:1 rate),
+and the order keeps its currency. A note with a link to the new order is
+posted on the bill.
 
 **Confirm the order, then post the bill.** A new order is created as a
 request for quotation, so posting stops with the message *Please confirm
@@ -127,9 +128,9 @@ Confirm the Order and Post the Bill
 
 1. Click the **Purchases** smart button. The order is a request for
    quotation with the vendor, the bill reference, the tax mode (*Tax
-   Incl.* / *Tax Excl.*), the products, quantities, prices, discounts
-   and taxes of the bill. Its untaxed amount, taxes and total match the
-   bill.
+   Incl.* / *Tax Excl.*), the products, quantities, prices, discounts,
+   taxes and analytic distribution of the bill. Its untaxed amount,
+   taxes and total match the bill.
 2. Click **Confirm Order**.
 
 |Generated request for quotation: vendor reference, two lines with the
@@ -204,8 +205,17 @@ Validate button|
 Changelog
 =========
 
+20.0.2.0.10 (2026-12-21)
+------------------------
+
+- [FIX] The purchase order lines generated from a vendor bill keep the
+  analytic distribution of the bill lines. With a mandatory analytic
+  plan, the order confirmation (and so the bill posting) no longer fails
+  with *One or more lines require a 100% analytic distribution* (#4206).
+  Consultant sheet, description and usage guide updated.
+
 20.0.2.0.9 (2026-12-17)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - [FIX] When a vendor bill adds its unmatched products to an existing
   purchase order in another currency, the unit price is converted from

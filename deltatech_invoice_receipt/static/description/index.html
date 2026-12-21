@@ -66,8 +66,8 @@ is put on a purchase order: a new order with the vendor, the bill date, the bill
 reference, the fiscal position, the currency and the tax mode (prices tax included or
 excluded) of the bill, or, when the other
 lines of the bill already come from a single purchase order, that order. The
-order lines take the product, unit, quantity, unit price, discount and taxes of
-the bill lines, and the bill lines are linked to them. On an existing order in
+order lines take the product, unit, quantity, unit price, discount, taxes and analytic
+distribution of the bill lines, and the bill lines are linked to them. On an existing order in
 another currency, the unit price is converted from the bill currency to the order
 currency at the bill date (EUR 100 becomes USD 50 at a 2:1 rate), and the order
 keeps its currency. A note with a link to the
@@ -137,8 +137,8 @@ its currency: the unit price is converted from the bill currency at the bill dat
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Confirm the Order and Post the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Bill</span></h2>
 <ol>
 <li>Click the <strong>Purchases</strong> smart button. The order is a request for quotation with the vendor, the bill
-   reference, the tax mode (<em>Tax Incl.</em> / <em>Tax Excl.</em>), the products, quantities, prices, discounts and taxes
-   of the bill. Its untaxed amount, taxes and total match the bill.</li>
+   reference, the tax mode (<em>Tax Incl.</em> / <em>Tax Excl.</em>), the products, quantities, prices, discounts, taxes and
+   analytic distribution of the bill. Its untaxed amount, taxes and total match the bill.</li>
 <li>Click <strong>Confirm Order</strong>.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -249,6 +249,12 @@ The return transfer is validated manually.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>
+<ul>
+<li>[FIX] The purchase order lines generated from a vendor bill keep the analytic distribution of the bill lines. With a
+  mandatory analytic plan, the order confirmation (and so the bill posting) no longer fails with <em>One or more lines
+  require a 100% analytic distribution</em> (#4206). Consultant sheet, description and usage guide updated.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
 <ul>
 <li>[FIX] When a vendor bill adds its unmatched products to an existing purchase order in another currency, the unit
@@ -306,10 +312,7 @@ The return transfer is validated manually.</p>
 <ul>
 <li>Automatic receipt no longer deletes the receipt moves (RECEIPT-001): the ordered quantity is set on each move with a demand and the move is marked as picked, so posting the vendor bill really receives the goods in stock.</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
-<ul>
-<li>Own module icon, instead of the generic gears it had.</li>
-</ul>
+<p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
 </div>
 

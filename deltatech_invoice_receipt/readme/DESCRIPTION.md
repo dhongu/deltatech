@@ -8,8 +8,8 @@ is put on a purchase order: a new order with the vendor, the bill date, the bill
 reference, the fiscal position, the currency and the tax mode (prices tax included or
 excluded) of the bill, or, when the other
 lines of the bill already come from a single purchase order, that order. The
-order lines take the product, unit, quantity, unit price, discount and taxes of
-the bill lines, and the bill lines are linked to them. On an existing order in
+order lines take the product, unit, quantity, unit price, discount, taxes and analytic
+distribution of the bill lines, and the bill lines are linked to them. On an existing order in
 another currency, the unit price is converted from the bill currency to the order
 currency at the bill date (EUR 100 becomes USD 50 at a 2:1 rate), and the order
 keeps its currency. A note with a link to the
