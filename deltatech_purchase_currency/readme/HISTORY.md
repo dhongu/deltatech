@@ -1,3 +1,10 @@
+## 20.0.1.2.1 (2026-12-21)
+
+- The extension point for another rate (for example the BNR rate plus a percentage) is
+  `account.move._get_purchase_odoo_rate()`, the rate filled in *Vendor Rate*. Overriding only
+  `purchase.order.line._get_invoice_price_unit()` was overwritten by the rate filled in since
+  1.2.0; its docstring and the module description now say so. A test covers an extension.
+
 ## 20.0.1.2.0 (2026-11-19)
 
 - *Vendor Rate* is no longer 0 when not typed: it shows the Odoo (BNR) rate of the bill date.
