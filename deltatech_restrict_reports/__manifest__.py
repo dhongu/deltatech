@@ -3,7 +3,7 @@
 {
     "name": "Restrict Reports Access",
     "summary": "Restrict Sales Analysis and Invoice Analysis reports by group: own records, all records, or no access.",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "AGPL-3",

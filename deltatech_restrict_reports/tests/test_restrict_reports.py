@@ -89,3 +89,29 @@ class TestRestrictReports(AccountTestInvoicingCommon):
             "account.action_account_invoice_report_all_supp",
         ):
             self.assertEqual(self.env.ref(xmlid).group_ids, group_own, xmlid)
+
+    def test_report_menus_hidden(self):
+        report_menus = [
+            self.env.ref(xmlid).id
+            for xmlid in (
+                "sale.menu_reporting_sales",
+                "sale.menu_reporting_salespeople",
+                "sale.menu_reporting_product",
+                "sale.menu_reporting_customer",
+                "account.menu_action_account_invoice_report_all",
+            )
+        ]
+        sale_reporting = self.env.ref("sale.menu_sale_report").id
+        # The Sales > Reporting parent also needs Sales: Administrator.
+        group_sale_manager = self.env.ref("sales_team.group_sale_manager")
+        (self.user_none | self.user_own | self.user_all).write({"group_ids": [(4, group_sale_manager.id)]})
+        Menu = self.env["ir.ui.menu"]
+
+        visible = Menu.with_user(self.user_none)._visible_menu_ids()
+        self.assertFalse(visible.intersection(report_menus))
+        self.assertNotIn(sale_reporting, visible)
+
+        for user in (self.user_own, self.user_all):
+            visible = Menu.with_user(user)._visible_menu_ids()
+            self.assertTrue(visible.issuperset(report_menus), user.login)
+            self.assertIn(sale_reporting, visible, user.login)
