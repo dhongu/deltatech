@@ -212,3 +212,30 @@ class TestInvoicePickingCoverage(TransactionCase):
         backorder = order.picking_ids - picking
         self.assertEqual(len(backorder), 1)
         self.assertFalse(backorder.to_invoice)
+
+    def test_return_backorder_wizard_does_not_flag(self):
+        """A partial return left in the backorder wizard is not flagged to invoice (#4202)."""
+        order = self._sale_order(self.product_a)
+        picking = order.picking_ids
+        self._validate(picking)
+        return_picking = picking._create_return()
+        return_picking.move_ids.product_uom_qty = 3.0
+        return_picking.move_ids.quantity = 2.0
+        return_picking.move_ids.picked = True
+        action = return_picking.button_validate()
+        self.assertEqual(action["res_model"], "stock.backorder.confirmation")
+        self.assertNotEqual(return_picking.state, "done")
+        self.assertFalse(return_picking.to_invoice)
+
+    def test_revalidate_done_keeps_invoiced_flag(self):
+        """Validating again an invoiced done transfer does not flag it to invoice again (#4202)."""
+        order = self._sale_order(self.product_a)
+        picking = order.picking_ids
+        self._validate(picking)
+        invoice = self._invoice(order, [(self.product_a, 10.0)])
+        self.assertEqual(picking.account_move_id, invoice)
+        self.assertFalse(picking.to_invoice)
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertFalse(picking.to_invoice)
+        self.assertEqual(picking.account_move_id, invoice)

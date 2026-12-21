@@ -20,10 +20,11 @@ class StockPicking(models.Model):
     supplier_invoice_number = fields.Char("Supplier Invoice No")
 
     def button_validate(self):
+        not_done = self.filtered(lambda p: p.state != "done")
         res = super().button_validate()
-        # button_validate may return the backorder wizard without validating: flag only done transfers
-        for picking in self.filtered(lambda p: p.state == "done" and (p.sale_id or p.purchase_id)):
-            picking.write({"to_invoice": True})
+        # flag only the transfers this call completed: not the ones left open by the backorder wizard,
+        # and not the ones already done, whose flag may have been cleared by their invoice (#4202)
+        not_done.filtered(lambda p: p.state == "done" and (p.sale_id or p.purchase_id)).write({"to_invoice": True})
         return res
 
     def action_create_invoice(self):
