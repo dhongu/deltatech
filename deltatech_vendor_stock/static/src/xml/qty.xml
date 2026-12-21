@@ -31,14 +31,25 @@
 
 
     <t t-name="QtyDetailPopOver" t-inherit="sale_stock.QtyAtDatePopover" t-inherit-mode="extension" owl="1">
-        <!-- many2one values are {id, display_name} objects, not [id, name] pairs -->
-        <xpath expr="//t[@t-out='props.record.data.product_uom_id[1]']" position="attributes">
+        <!-- many2one values are {id, display_name} objects, not [id, name] pairs. Odoo fixed the
+             popover itself on 2026-12-14 (odoo/odoo@1330c20007): match both the old and the new
+             expression, so the inheritance applies on Odoo sources from before and after the fix -->
+        <xpath
+            expr="//t[@t-out='props.record.data.product_uom_id[1]' or @t-out='props.record.data.product_uom_id.display_name']"
+            position="attributes"
+        >
             <attribute name="t-out">props.record.data.product_uom_id?.display_name</attribute>
         </xpath>
-        <xpath expr="//t[@t-out='props.record.data.product_uom_id[1]']" position="attributes">
+        <xpath
+            expr="//t[@t-out='props.record.data.product_uom_id[1]' or @t-out='props.record.data.product_uom_id.display_name']"
+            position="attributes"
+        >
             <attribute name="t-out">props.record.data.product_uom_id?.display_name</attribute>
         </xpath>
-        <xpath expr="//t[@t-out='props.record.data.product_uom_id[1]']" position="attributes">
+        <xpath
+            expr="//t[@t-out='props.record.data.product_uom_id[1]' or @t-out='props.record.data.product_uom_id.display_name']"
+            position="attributes"
+        >
             <attribute name="t-out">props.record.data.product_uom_id?.display_name</attribute>
         </xpath>
         <xpath expr="//tbody" position="inside">
