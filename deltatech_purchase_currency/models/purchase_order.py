@@ -40,10 +40,12 @@ class PurchaseOrderLine(models.Model):
     def _get_invoice_price_unit(self, to_currency, date, uom=None, rate=None):
         """Unit price of this order line expressed in ``to_currency`` and ``uom``.
 
-        Single place where the order price is converted for the vendor bill: override it to
-        apply another rate (e.g. the BNR rate plus a percentage). ``rate`` is the vendor rate
-        typed on the bill (``to_currency`` for 1 unit of the order currency); when given, it
-        must win over any computed rate.
+        Single place where the order price is converted for the vendor bill (unit of measure,
+        then rate). ``rate`` is the *Vendor Rate* of the bill (``to_currency`` for 1 unit of the
+        order currency); when given, it is always applied. On a bill with an order currency,
+        *Vendor Rate* is always filled in, so do not override this method to apply another rate:
+        override ``account.move._get_purchase_odoo_rate()`` instead (e.g. the BNR rate plus a
+        percentage).
         """
         self.ensure_one()
         price_unit = self.price_unit

@@ -39,9 +39,9 @@ accountant creates and checks the vendor bill (group *Invoicing*).
 - New models: none
 - Extended standard models:
   - `purchase.order`: `journal_id` (Invoicing Journal, purchase journals of the company)
-  - `purchase.order.line`: conversion of the unit price to the bill currency, one overridable
-    method
-  - `account.move`: price recomputed on bill date / currency change
+  - `purchase.order.line`: conversion of the unit price to the bill currency, in one method
+  - `account.move`: price recomputed on bill date / currency change; the rate filled in
+    *Vendor Rate* comes from one overridable method
   - `account.move.line`: the price matching flag compares in the bill currency
 
 ## Flow
@@ -94,6 +94,9 @@ accountant creates and checks the vendor bill (group *Invoicing*).
 - **CA14:** *Vendor Rate* typed by hand, then the bill date changed → the rate is replaced by the
   Odoo rate of the new date and a warning names the replaced rate and the new one; when the
   rate was not typed by hand, the date change shows no warning.
+- **CA15:** An extension of `account.move._get_purchase_odoo_rate()` (Odoo rate + 2%) → *Vendor
+  Rate* and the bill prices use the extended rate after the bill is created, after the bill date
+  changes and after *Vendor Rate* is cleared; a rate typed by hand still wins.
 
 ## Edge cases
 
@@ -114,7 +117,7 @@ accountant creates and checks the vendor bill (group *Invoicing*).
 | Which currency the bill gets | `journal_id.currency_id` or the company currency; no journal → order currency | User's choice: journal on the order, as on the sales order; empty journal keeps the standard behaviour for foreign suppliers |
 | Journal field visibility | visible on *Other Info* for all purchase users (not debug-only as on sales) | The buyer has to set it for every RON-invoiced order |
 | Rate used | Odoo currency rate (BNR provider) at the bill date, today when unset | Same as `deltatech_sale_currency` |
-| BNR + percentage (Maxima FR1) | not in this module; one method `purchase.order.line._get_invoice_price_unit()` that `maxima_purchase` extends | User's choice |
+| BNR + percentage (Maxima FR1) | not in this module; `maxima_purchase` extends `account.move._get_purchase_odoo_rate()`, the rate filled in *Vendor Rate* (since v1.2 that rate is always passed to `purchase.order.line._get_invoice_price_unit()`, so overriding the conversion alone is overwritten) | User's choice; extension point fixed in v1.2.1 (#4257) |
 | Price | free (no `price` key), like the pair module | User's choice |
 | Vendor rate direction | bill currency per 1 unit of order currency (RON per EUR) | That is how a Romanian vendor invoice states it; the inverse Odoo rate would confuse the accountant |
 | Vendor rate scope | one field per bill, only when all order lines come from one other currency | A single rate cannot serve two source currencies |
