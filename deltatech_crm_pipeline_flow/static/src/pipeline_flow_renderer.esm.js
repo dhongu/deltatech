@@ -1,4 +1,4 @@
-import {Component, onMounted, onWillUnmount, useRef, useState} from "@odoo/owl";
+import {Component, onMounted, onWillUnmount, proxy, signal, t, useProps} from "@odoo/owl";
 import {formatCurrency} from "@web/core/currency";
 import {_t} from "@web/core/l10n/translation";
 import {useService} from "@web/core/utils/hooks";
@@ -9,19 +9,20 @@ let nextInstanceId = 1;
 
 export class PipelineFlowRenderer extends Component {
     static template = "deltatech_crm_pipeline_flow.PipelineFlowRenderer";
-    static props = {model: Object};
+    props = useProps({model: t.object()});
+
+    containerRef = signal.ref();
 
     setup() {
         this.action = useService("action");
         this.instanceId = nextInstanceId++;
         this.NODE_WIDTH = NODE_WIDTH;
-        this.containerRef = useRef("container");
-        this.state = useState({width: 0, hover: null, tooltip: null});
+        this.state = proxy({width: 0, hover: null, tooltip: null});
         onMounted(() => {
             this.resizeObserver = new ResizeObserver((entries) => {
                 this.state.width = Math.floor(entries[0].contentRect.width);
             });
-            this.resizeObserver.observe(this.containerRef.el);
+            this.resizeObserver.observe(this.containerRef());
         });
         onWillUnmount(() => this.resizeObserver?.disconnect());
     }
@@ -41,37 +42,44 @@ export class PipelineFlowRenderer extends Component {
     }
 
     get kpis() {
-        const t = this.data.totals;
+        const totals = this.data.totals;
         const byValue = this.measure === "value";
         const share = (count, value) => {
-            const [part, whole] = byValue ? [value, t.value] : [count, t.count];
+            const [part, whole] = byValue ? [value, totals.value] : [count, totals.count];
             return formatPercentage(whole ? part / whole : 0, {digits: [16, 0]});
         };
         return [
-            {key: "total", label: _t("Opportunities"), count: t.count, value: t.value, icon: "fa-filter", share: ""},
+            {
+                key: "total",
+                label: _t("Opportunities"),
+                count: totals.count,
+                value: totals.value,
+                icon: "filter_alt",
+                share: "",
+            },
             {
                 key: "won",
                 label: _t("Won"),
-                count: t.won_count,
-                value: t.won_value,
-                icon: "fa-trophy",
-                share: share(t.won_count, t.won_value),
+                count: totals.won_count,
+                value: totals.won_value,
+                icon: "trophy",
+                share: share(totals.won_count, totals.won_value),
             },
             {
                 key: "lost",
                 label: _t("Lost"),
-                count: t.lost_count,
-                value: t.lost_value,
-                icon: "fa-tint",
-                share: share(t.lost_count, t.lost_value),
+                count: totals.lost_count,
+                value: totals.lost_value,
+                icon: "water_drop",
+                share: share(totals.lost_count, totals.lost_value),
             },
             {
                 key: "open",
                 label: _t("Still open"),
-                count: t.open_count,
-                value: t.open_value,
-                icon: "fa-hourglass-half",
-                share: share(t.open_count, t.open_value),
+                count: totals.open_count,
+                value: totals.open_value,
+                icon: "hourglass_bottom",
+                share: share(totals.open_count, totals.open_value),
             },
         ];
     }
@@ -128,7 +136,7 @@ export class PipelineFlowRenderer extends Component {
 
     _tooltipPosition(ev) {
         // Keep the tooltip inside the canvas, which clips its overflow
-        const el = this.containerRef.el;
+        const el = this.containerRef();
         const rect = el.getBoundingClientRect();
         const x = ev.clientX - rect.left + el.scrollLeft;
         const y = ev.clientY - rect.top;

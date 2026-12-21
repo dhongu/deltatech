@@ -38,4 +38,4 @@ class IrUiView(models.Model):
             self._raise_view_error(self.env._("The measure of a pipeline flow view must be 'count' or 'value'."), node)
 
     def _get_view_info(self):
-        return {"pipeline_flow": {"icon": "fa fa-random"}} | super()._get_view_info()
+        return {"pipeline_flow": {"icon": "shuffle"}} | super()._get_view_info()

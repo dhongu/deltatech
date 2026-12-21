@@ -1,5 +1,4 @@
-import {Component, useRef} from "@odoo/owl";
-import {useBus} from "@web/core/utils/hooks";
+import {Component, signal, t, useProps} from "@odoo/owl";
 import {useModel} from "@web/model/model";
 import {useSetupAction} from "@web/search/action_hook";
 import {CogMenu} from "@web/search/cog_menu/cog_menu";
@@ -12,21 +11,23 @@ import {standardViewProps} from "@web/views/standard_view_props";
 export class PipelineFlowController extends Component {
     static template = "deltatech_crm_pipeline_flow.PipelineFlowView";
     static components = {Layout, CogMenu, SearchBar, ActionHelper};
-    static props = {
+
+    props = useProps({
         ...standardViewProps,
-        Model: Function,
-        Renderer: Function,
-        buttonTemplate: String,
-        archInfo: Object,
-    };
+        Model: t.function(),
+        Renderer: t.function(),
+        buttonTemplate: t.string(),
+        archInfo: t.object(),
+    });
+
+    rootRef = signal.ref();
 
     setup() {
-        this.rootRef = useRef("root");
+        // UseModel re-renders the controller whenever the model notifies an update
         this.model = useModel(this.props.Model, {
             resModel: this.props.resModel,
             measure: this.props.state?.measure || this.props.archInfo.measure,
         });
-        useBus(this.model.bus, "update", () => this.render(true));
         useSetupAction({
             rootRef: this.rootRef,
             getLocalState: () => ({measure: this.model.measure}),

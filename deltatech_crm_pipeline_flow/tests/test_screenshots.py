@@ -91,12 +91,8 @@ class TestPipelineFlowScreenshots(ScreenshotCase or object):
         main = env.ref("deltatech_crm_pipeline_flow.crm_pipeline_flow_action")
         cls.menu = env.ref("crm.crm_menu_root").id
         cls.action = main.id
-        cls.action_agent = main.copy(
-            {"context": f"{{'search_default_filter_create_date': 1, 'search_default_user_id': {cls.ana.id}}}"}
-        ).id
-        cls.action_empty = main.copy(
-            {"context": f"{{'search_default_filter_create_date': 1, 'search_default_user_id': {cls.radu.id}}}"}
-        ).id
+        cls.action_agent = cls._copy_action(main, cls.ana)
+        cls.action_empty = cls._copy_action(main, cls.radu)
 
     @classmethod
     def _seed(cls, stages, won, team):
@@ -147,6 +143,19 @@ class TestPipelineFlowScreenshots(ScreenshotCase or object):
 
     def _url(self, action):
         return f"action={action}&menu_id={self.menu}"
+
+    @classmethod
+    def _copy_action(cls, main, user):
+        """Copy of the menu action filtered on ``user``, keeping its title in every language.
+
+        On 20 ``copy()`` adds " (copy)" to the name, which would show in the breadcrumb.
+        """
+        action = main.copy(
+            {"context": f"{{'search_default_filter_create_date': 1, 'search_default_user_id': {user.id}}}"}
+        )
+        translations = main.get_field_translations("name")[0]
+        action.update_field_translations("name", {t["lang"]: t["value"] or main.name for t in translations})
+        return action.id
 
     def _shots(self):
         lost_key = f"stage_{self.stage_first.id}>lost"

@@ -3,14 +3,14 @@
 
 {
     "name": "CRM Pipeline Flow",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Terrabit, Voicu Stefan",
     "license": "OPL-1",
     "consultant_sheet": "full",
     "website": "https://www.terrabit.ro",
     "summary": "Sankey diagram of how opportunities flow between CRM stages, where they are won and where they leak",
     "category": "Sales/CRM",
-    "depends": ["crm"],
+    "depends": ["crm", "mail_tracking"],
     "data": [
         "views/crm_pipeline_flow_views.xml",
     ],
