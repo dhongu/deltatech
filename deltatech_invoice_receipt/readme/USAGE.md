@@ -34,8 +34,8 @@ its currency: the unit price is converted from the bill currency at the bill dat
 ## Confirm the Order and Post the Bill
 
 1. Click the **Purchases** smart button. The order is a request for quotation with the vendor, the bill
-   reference, the tax mode (*Tax Incl.* / *Tax Excl.*), the products, quantities, prices, discounts and taxes
-   of the bill. Its untaxed amount, taxes and total match the bill.
+   reference, the tax mode (*Tax Incl.* / *Tax Excl.*), the products, quantities, prices, discounts, taxes and
+   analytic distribution of the bill. Its untaxed amount, taxes and total match the bill.
 2. Click **Confirm Order**.
 
 ![Generated request for quotation: vendor reference, two lines with the discount column; the Confirm Order button and the vendor reference are highlighted](static/description/en/03_comanda_generata.png)

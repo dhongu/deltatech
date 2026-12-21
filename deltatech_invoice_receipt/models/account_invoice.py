@@ -138,6 +138,8 @@ class AccountInvoice(models.Model):
                                 "product_qty": line.quantity,
                                 "discount": line.discount,
                                 "tax_ids": [(6, 0, line.tax_ids.ids)],
+                                # the analytic allocation of the bill line must also be on the generated order line (#4206)
+                                "analytic_distribution": line.analytic_distribution,
                             }
                         )
                     )

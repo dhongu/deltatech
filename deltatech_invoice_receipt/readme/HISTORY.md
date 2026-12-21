@@ -1,3 +1,9 @@
+## 20.0.2.0.10 (2026-12-21)
+
+- [FIX] The purchase order lines generated from a vendor bill keep the analytic distribution of the bill lines. With a
+  mandatory analytic plan, the order confirmation (and so the bill posting) no longer fails with *One or more lines
+  require a 100% analytic distribution* (#4206). Consultant sheet, description and usage guide updated.
+
 ## 20.0.2.0.9 (2026-12-17)
 
 - [FIX] When a vendor bill adds its unmatched products to an existing purchase order in another currency, the unit

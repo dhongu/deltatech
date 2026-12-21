@@ -315,6 +315,59 @@ class TestAccountInvoice(TransactionCase):
             invoice.add_to_purchase()
         self.assertEqual(len(order.order_line), 1)
 
+    def _analytic_bill(self, applicability):
+        plan = self.env["account.analytic.plan"].create(
+            {"name": "Test Plan 4206", "default_applicability": applicability}
+        )
+        analytic_account = self.env["account.analytic.account"].create(
+            {"name": "Test Analytic 4206", "plan_id": plan.id}
+        )
+        invoice = self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "product_id": self.product.id,
+                            "quantity": 5,
+                            "price_unit": 100,
+                            "tax_ids": [(6, 0, [self.tax.id])],
+                            "analytic_distribution": {str(analytic_account.id): 100.0},
+                        },
+                    )
+                ],
+            }
+        )
+        return invoice, analytic_account
+
+    def test_analytic_distribution_reaches_the_order(self):
+        """The generated order line keeps the analytic distribution of the bill line (#4206)."""
+        invoice, analytic_account = self._analytic_bill("optional")
+
+        invoice.add_to_purchase()
+
+        order_line = invoice.invoice_line_ids.purchase_line_id
+        self.assertTrue(order_line)
+        self.assertEqual(order_line.analytic_distribution, {str(analytic_account.id): 100.0})
+        self.assertEqual(order_line.analytic_distribution, invoice.invoice_line_ids.analytic_distribution)
+
+    def test_mandatory_analytic_plan_does_not_block_confirmation(self):
+        """With a mandatory plan the generated order can be confirmed and the bill posted (#4206)."""
+        invoice, analytic_account = self._analytic_bill("mandatory")
+
+        invoice.action_post()
+        order = self.PurchaseOrder.search([("from_invoice_id", "=", invoice.id)])
+        order.with_context(validate_analytic=True).button_confirm()
+        self.assertEqual(order.state, "purchase")
+        self.assertEqual(order.order_line.analytic_distribution, {str(analytic_account.id): 100.0})
+
+        invoice.with_context(validate_analytic=True).action_post()
+        self.assertEqual(invoice.state, "posted")
+
 
 class TestStockPicking(TransactionCase):
     def setUp(self):
