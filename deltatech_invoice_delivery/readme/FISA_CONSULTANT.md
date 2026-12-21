@@ -113,6 +113,9 @@ facturate.
 Comanda este în moneda facturii. Folosește lista de prețuri a clientului dacă aceasta este în moneda facturii.
 Altfel folosește o altă listă de prețuri în moneda facturii sau rămâne fără listă de prețuri. De exemplu, o
 factură de 100 EUR generează o comandă de 100 EUR, chiar dacă lista clientului este în USD.
+Dacă totuși comanda ajunge într-o altă monedă decât factura, prețurile unitare se convertesc la cursul
+din data facturii. Nu se copiază ca numere. De exemplu, la un curs de 2 EUR pentru 1 USD, prețul de 100 EUR
+devine 50 USD pe comandă.
 
 ![Comanda de vânzare pentru Alfa Distribuție SRL în starea Comandă de vânzare, cu cantitățile 5 și 20 livrate și facturate; butonul Livrare este evidențiat cu bulina 1](../static/description/04_comanda_generata.png)
 
@@ -207,6 +210,8 @@ facturii, nota din chatter, verificarea stocului.
 - [ ] Cantitatea, prețul, discountul și taxele liniilor comenzii coincid cu cele ale facturii.
 - [ ] La o factură în EUR pentru un client cu listă de prețuri în USD, comanda generată este în EUR și are același
       total ca factura (100 EUR, nu 100 USD).
+- [ ] Dacă comanda este într-o altă monedă decât factura, prețul unitar al liniei este prețul facturii convertit la
+      cursul din data facturii (100 EUR la cursul 2 EUR = 1 USD devine 50 USD).
 - [ ] Serviciile și liniile deja legate de o comandă nu generează livrare.
 - [ ] Validarea în lot a mai multor facturi din listă generează câte o livrare, o singură dată pe factură.
 - [ ] O factură cu data în viitor, programată, nu generează livrare până nu este postată.
