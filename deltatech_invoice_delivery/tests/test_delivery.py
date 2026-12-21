@@ -196,8 +196,12 @@ class TestInvoiceDelivery(TransactionCase):
         self.assertEqual(order.currency_id, foreign)
         self.assertAlmostEqual(order.amount_untaxed, 100)
 
-    def test_foreign_invoice_without_pricelist_keeps_its_currency(self):
-        """Without a pricelist in the invoice currency, 100 foreign must not become 100 in the company currency."""
+    def test_foreign_invoice_without_pricelist_converts_prices(self):
+        """Without a pricelist in the invoice currency, 100 foreign must not become 100 in the company currency.
+
+        In 20.0 the order currency comes only from the pricelist, so the order is in the company currency
+        and the prices are converted at the invoice date: 100 foreign = 50.
+        """
         foreign, _company_pricelist = self._foreign_currency_setup()
         self.env["product.pricelist"].search([("currency_id", "=", foreign.id)]).action_archive()
         invoice = self._create_foreign_invoice(foreign)
@@ -206,8 +210,9 @@ class TestInvoiceDelivery(TransactionCase):
 
         order = self._sale_order(invoice)
         self.assertEqual(order.state, "sale")
-        self.assertEqual(order.currency_id, foreign)
-        self.assertAlmostEqual(order.amount_untaxed, 100)
+        self.assertFalse(order.pricelist_id)
+        self.assertEqual(order.currency_id, self.env.company.currency_id)
+        self.assertAlmostEqual(order.amount_untaxed, 50)
 
     def test_order_in_other_currency_gets_converted_price(self):
         """When the order is in another currency than the invoice, the price is converted at the invoice date."""
