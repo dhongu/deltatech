@@ -124,6 +124,17 @@ Limits:
 Changelog
 =========
 
+20.0.1.0.4 (2026-12-21)
+-----------------------
+
+- [FIX] A foreign currency invoice generates a sale order in the same
+  currency. The order takes the customer's pricelist when it is in the
+  invoice currency, else another pricelist in that currency, else no
+  pricelist. Before, the order took the currency of the customer's
+  pricelist and kept the invoice prices as numbers, so 100 EUR became
+  100 USD. If the order is still in another currency, the prices are
+  converted at the invoice date (#4204).
+
 20.0.1.0.2 (2026-12-03)
 -----------------------
 

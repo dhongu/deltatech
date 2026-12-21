@@ -150,3 +150,73 @@ class TestInvoiceDelivery(TransactionCase):
         invoice._post(soft=True)
         self.assertEqual(invoice.state, "draft")
         self.assertFalse(self._sale_order(invoice))
+
+    def _foreign_currency_setup(self):
+        """A foreign currency worth half of the company currency, and a customer pricelist in the company currency"""
+        company_currency = self.env.company.currency_id
+        foreign = self.env.ref("base.EUR") if company_currency != self.env.ref("base.EUR") else self.env.ref("base.USD")
+        foreign.active = True
+        # rate 2: 100 foreign = 50 in the company currency
+        self.env["res.currency.rate"].create(
+            {"currency_id": foreign.id, "name": fields.Date.today(), "rate": 2.0, "company_id": self.env.company.id}
+        )
+        company_pricelist = self.env["product.pricelist"].create(
+            {"name": "Company currency", "currency_id": company_currency.id, "company_id": self.env.company.id}
+        )
+        self.partner.with_company(self.env.company).property_product_pricelist = company_pricelist
+        return foreign, company_pricelist
+
+    def _create_foreign_invoice(self, currency):
+        return self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner.id,
+                "journal_id": self.journal.id,
+                "currency_id": currency.id,
+                "invoice_date": fields.Date.today(),
+                "invoice_line_ids": [
+                    (0, 0, {"product_id": self.product_a.id, "quantity": 1, "price_unit": 100, "tax_ids": [(5, 0, 0)]})
+                ],
+            }
+        )
+
+    def test_foreign_invoice_takes_pricelist_in_its_currency(self):
+        """The order takes a pricelist in the invoice currency, not the customer's one in another currency (#4204)."""
+        foreign, _company_pricelist = self._foreign_currency_setup()
+        foreign_pricelist = self.env["product.pricelist"].create(
+            {"name": "Foreign currency", "currency_id": foreign.id, "company_id": self.env.company.id}
+        )
+        invoice = self._create_foreign_invoice(foreign)
+        invoice.add_to_sale()
+        self.env.invalidate_all()
+
+        order = self._sale_order(invoice)
+        self.assertEqual(order.state, "sale")
+        self.assertEqual(order.pricelist_id, foreign_pricelist)
+        self.assertEqual(order.currency_id, foreign)
+        self.assertAlmostEqual(order.amount_untaxed, 100)
+
+    def test_foreign_invoice_without_pricelist_keeps_its_currency(self):
+        """Without a pricelist in the invoice currency, 100 foreign must not become 100 in the company currency."""
+        foreign, _company_pricelist = self._foreign_currency_setup()
+        self.env["product.pricelist"].search([("currency_id", "=", foreign.id)]).action_archive()
+        invoice = self._create_foreign_invoice(foreign)
+        invoice.add_to_sale()
+        self.env.invalidate_all()
+
+        order = self._sale_order(invoice)
+        self.assertEqual(order.state, "sale")
+        self.assertEqual(order.currency_id, foreign)
+        self.assertAlmostEqual(order.amount_untaxed, 100)
+
+    def test_order_in_other_currency_gets_converted_price(self):
+        """When the order is in another currency than the invoice, the price is converted at the invoice date."""
+        foreign, company_pricelist = self._foreign_currency_setup()
+        invoice = self._create_foreign_invoice(foreign)
+        order = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "pricelist_id": company_pricelist.id, "company_id": self.env.company.id}
+        )
+        self.assertEqual(order.currency_id, self.env.company.currency_id)
+
+        vals = invoice._prepare_sale_order_line_from_invoice_line(invoice.invoice_line_ids, order)
+        self.assertAlmostEqual(vals["price_unit"], 50)

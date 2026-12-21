@@ -110,6 +110,10 @@ Deschideți comanda din butonul **Comenzi de vânzare** de pe factură. Comanda 
 vânzare**, cu aceleași cantități, prețuri, discounturi și taxe ca factura, iar liniile apar ca livrate și
 facturate.
 
+Comanda este în moneda facturii. Folosește lista de prețuri a clientului dacă aceasta este în moneda facturii.
+Altfel folosește o altă listă de prețuri în moneda facturii sau rămâne fără listă de prețuri. De exemplu, o
+factură de 100 EUR generează o comandă de 100 EUR, chiar dacă lista clientului este în USD.
+
 ![Comanda de vânzare pentru Alfa Distribuție SRL în starea Comandă de vânzare, cu cantitățile 5 și 20 livrate și facturate; butonul Livrare este evidențiat cu bulina 1](../static/description/04_comanda_generata.png)
 
 ### Pasul 5 — Livrarea validată
@@ -201,6 +205,8 @@ facturii, nota din chatter, verificarea stocului.
 - [ ] Confirmarea unei facturi cu produse stocabile creează o comandă în starea **Comandă de vânzare** și
       un transfer **Efectuat**.
 - [ ] Cantitatea, prețul, discountul și taxele liniilor comenzii coincid cu cele ale facturii.
+- [ ] La o factură în EUR pentru un client cu listă de prețuri în USD, comanda generată este în EUR și are același
+      total ca factura (100 EUR, nu 100 USD).
 - [ ] Serviciile și liniile deja legate de o comandă nu generează livrare.
 - [ ] Validarea în lot a mai multor facturi din listă generează câte o livrare, o singură dată pe factură.
 - [ ] O factură cu data în viitor, programată, nu generează livrare până nu este postată.
