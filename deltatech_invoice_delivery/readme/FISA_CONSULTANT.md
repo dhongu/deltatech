@@ -112,6 +112,16 @@ facturate. Comanda preia și modul de taxare al facturii (prețuri cu taxă incl
 unitare au aceeași semnificație și totalurile comenzii sunt egale cu cele ale facturii, chiar dacă implicit
 compania lucrează în celălalt mod.
 
+Moneda comenzii vine din lista de prețuri. Comanda folosește lista de prețuri a clientului dacă aceasta este în
+moneda facturii. Altfel folosește o altă listă de prețuri în moneda facturii. În ambele cazuri comanda este în
+moneda facturii, cu aceleași prețuri. De exemplu, o factură de 100 EUR generează o comandă de 100 EUR, chiar
+dacă lista clientului este în USD.
+
+Dacă nu există nicio listă de prețuri în moneda facturii, comanda rămâne fără listă de prețuri și este în moneda
+companiei. Prețurile unitare se convertesc la cursul din data facturii. Nu se copiază ca numere. De exemplu, la
+un curs de 2 EUR pentru 1 USD, prețul de 100 EUR devine 50 USD pe comandă. Pentru o comandă în moneda facturii,
+creați o listă de prețuri în acea monedă.
+
 ![Comanda de vânzare pentru Alfa Distribuție SRL în starea Comandă de vânzare, cu cantitățile 5 și 20 livrate și facturate; butonul Livrare este evidențiat cu bulina 1](../static/description/04_comanda_generata.png)
 
 ### Pasul 5 — Livrarea validată
@@ -205,6 +215,11 @@ facturii, nota din chatter, verificarea stocului.
 - [ ] Cantitatea, prețul, discountul și taxele liniilor comenzii coincid cu cele ale facturii.
 - [ ] La o factură cu prețuri cu taxă inclusă (compania fiind implicit pe **Fără taxe**), comanda generată are
       același mod de taxare și aceleași sume: fără taxă, taxă și total (de ex. 100 + 21 = 121, nu 146,41).
+- [ ] La o factură în EUR pentru un client cu listă de prețuri în USD, dacă există o listă de prețuri în EUR,
+      comanda generată este în EUR și are același total ca factura (100 EUR, nu 100 USD).
+- [ ] Fără o listă de prețuri în EUR, comanda generată este în moneda companiei, fără listă de prețuri, iar prețul
+      unitar este prețul facturii convertit la cursul din data facturii (100 EUR la cursul 2 EUR = 1 USD devine
+      50 USD).
 - [ ] Serviciile și liniile deja legate de o comandă nu generează livrare.
 - [ ] Validarea în lot a mai multor facturi din listă generează câte o livrare, o singură dată pe factură.
 - [ ] O factură cu data în viitor, programată, nu generează livrare până nu este postată.
