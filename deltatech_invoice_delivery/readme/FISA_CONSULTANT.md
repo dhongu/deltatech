@@ -108,7 +108,9 @@ factură cu data facturii în viitor, doar programată, nu generează livrarea p
 
 Deschideți comanda din butonul **Comenzi de vânzare** de pe factură. Comanda este în starea **Comandă de
 vânzare**, cu aceleași cantități, prețuri, discounturi și taxe ca factura, iar liniile apar ca livrate și
-facturate.
+facturate. Comanda preia și modul de taxare al facturii (prețuri cu taxă inclusă sau fără taxe), deci prețurile
+unitare au aceeași semnificație și totalurile comenzii sunt egale cu cele ale facturii, chiar dacă implicit
+compania lucrează în celălalt mod.
 
 Moneda comenzii vine din lista de prețuri. Comanda folosește lista de prețuri a clientului dacă aceasta este în
 moneda facturii. Altfel folosește o altă listă de prețuri în moneda facturii. În ambele cazuri comanda este în
@@ -211,6 +213,8 @@ facturii, nota din chatter, verificarea stocului.
 - [ ] Confirmarea unei facturi cu produse stocabile creează o comandă în starea **Comandă de vânzare** și
       un transfer **Efectuat**.
 - [ ] Cantitatea, prețul, discountul și taxele liniilor comenzii coincid cu cele ale facturii.
+- [ ] La o factură cu prețuri cu taxă inclusă (compania fiind implicit pe **Fără taxe**), comanda generată are
+      același mod de taxare și aceleași sume: fără taxă, taxă și total (de ex. 100 + 21 = 121, nu 146,41).
 - [ ] La o factură în EUR pentru un client cu listă de prețuri în USD, dacă există o listă de prețuri în EUR,
       comanda generată este în EUR și are același total ca factura (100 EUR, nu 100 USD).
 - [ ] Fără o listă de prețuri în EUR, comanda generată este în moneda companiei, fără listă de prețuri, iar prețul

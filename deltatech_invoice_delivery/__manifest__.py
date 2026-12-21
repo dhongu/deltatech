@@ -6,7 +6,7 @@
 {
     "name": "Invoice Delivery",
     "summary": "Create delivery from invoice",
-    "version": "20.0.1.0.4",
+    "version": "20.0.1.0.5",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
