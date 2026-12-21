@@ -34,6 +34,8 @@ state and reservation, so a backorder holding only such lines is **Ready** or **
 
 The window changes nothing and shows a message when every line keeps its whole demand, when every
 line keeps nothing, when a kept quantity is below 0 or above the current demand of the line, when a
-line no longer belongs to the transfer, or when the transfer is already done or cancelled.
+line no longer belongs to the transfer, or when the transfer is already done or cancelled. It
+also refuses to split a line whose picked quantity is above the kept quantity: reduce the picked
+quantity to at most the kept quantity first, then split.
 
 ![Invalid Operation dialog over the Manual Backorder window: Nothing to move: every line keeps its whole demand](static/description/en/05_impartire_refuzata.png)
