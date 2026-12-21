@@ -1,2 +1,3 @@
 from . import test_sale_currency
 from . import test_invoice_date_uom
+from . import test_customer_rate

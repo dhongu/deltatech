@@ -15,7 +15,11 @@ Key Features
     *   Uses the exchange rate valid on the date of the conversion.
     *   Ensures that financial records in the accounting journal reflect the correct values in the desired currency.
 
-3.  **Cross-Module Integration**:
+3.  **Customer Rate on the Invoice**:
+    *   When the invoice lines come from orders in another currency, the invoice shows a **Customer Rate** row (e.g. `5.3491 RON per 1 EUR`), filled in with the Odoo rate of the invoice date.
+    *   Type another rate (e.g. the one agreed with the customer) and the prices are recomputed at once; changing the invoice date brings back the Odoo rate, with a warning when a typed rate is replaced.
+
+4.  **Cross-Module Integration**:
     *   Seamlessly integrates with both the **Sales** and **Accounting** modules to ensure a consistent data flow.
 
 Usage
