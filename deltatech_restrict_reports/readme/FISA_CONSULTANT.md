@@ -39,11 +39,12 @@ fără să fie restrânse drepturile de lucru pe comenzi și facturi.
 | Administrator | Dă fiecărui utilizator unul dintre cele două grupuri din secțiunea **Restricționare rapoarte** a formularului de utilizator |
 | Utilizator cu **Rapoarte Vânzări/Facturi: doar propriile înregistrări** | Vede în cele două rapoarte doar rândurile în care el este agentul de vânzări |
 | Utilizator cu **Rapoarte Vânzări/Facturi: toate înregistrările** | Vede toate rândurile (al doilea grup îl include pe primul) |
-| Utilizator fără niciunul dintre grupuri | Vede rapoartele goale |
+| Utilizator fără niciunul dintre grupuri | Nu vede meniurile celor două rapoarte; dacă ajunge la ele pe altă cale, le vede goale |
 
-Grupurile nu dau acces la meniuri: meniul **Vânzări → Raportare** cere în Odoo dreptul
+Grupurile nu dau singure acces la meniuri: meniul **Vânzări → Raportare** cere în Odoo dreptul
 **Vânzări: Administrator**, iar **Facturare → Raportare** cere **Contabilitate: Facturare** sau
-un alt drept de contabilitate, inclusiv cel doar de citire. Pentru testare sunt utile trei utilizatori, toți cu
+un alt drept de contabilitate, inclusiv cel doar de citire. Modulul adaugă o condiție în plus:
+meniurile celor două rapoarte se văd doar cu unul dintre cele două grupuri. Pentru testare sunt utile trei utilizatori, toți cu
 **Vânzări: Administrator** și **Contabilitate: Facturare**: unul cu grupul *doar propriile
 înregistrări*, unul cu grupul *toate înregistrările* și unul fără niciun grup.
 
@@ -140,10 +141,12 @@ Ca utilizatorul cu *toate înregistrările*, deschideți același raport, cu ace
 
 ### Pasul 6 — Utilizator fără niciun grup
 
-Conectați-vă ca utilizatorul fără niciunul dintre grupuri și deschideți
-**Facturare → Raportare → Management → Analize facturi** (sau **Vânzări → Raportare → Vânzări**).
-Meniul rămâne vizibil, dar raportul se deschide **gol**, cu mesajul de ajutor Odoo pentru lipsa
-datelor. Nu apare nicio eroare de acces.
+Conectați-vă ca utilizatorul fără niciunul dintre grupuri. În **Facturare → Raportare → Management**
+nu apare **Analize facturi**. În **Vânzări** nu apare meniul **Raportare**, pentru că toate cele
+patru rapoarte de sub el sunt ascunse.
+
+Dacă utilizatorul ajunge totuși la raport pe altă cale (de exemplu, un link direct), raportul se
+deschide **gol**, cu mesajul de ajutor Odoo pentru lipsa datelor. Nu apare nicio eroare de acces.
 
 ![Analiza facturilor pentru utilizatorul Ion Vânzător, fără niciun grup de restricționare: nu există date, în fundal apare graficul de exemplu estompat al Odoo, iar peste el textul de ajutor Din acest raport puteți avea o imagine de ansamblu asupra sumei facturate clienților dvs.](../static/description/06_analiza_facturi_fara_grup.png)
 
@@ -196,7 +199,8 @@ orice punct de intrare: meniu, tablou de bord, export, butonul **Vândut** (prod
 | Raportul se deschide gol pentru toată lumea după instalare | Nimeni nu are încă vreun grup | Dați grupurile din formularul utilizatorului (pasul 1) |
 | Un agent vede totalul companiei | Are grupul *toate înregistrările* | Schimbați valoarea în *doar propriile înregistrări* |
 | Un agent nu își vede o factură în **Analiza facturilor** | Factura nu are agent de vânzări sau are alt agent | Completați **Agent de vânzări** pe factură |
-| Un utilizator nu găsește meniul **Vânzări → Raportare** | Meniul cere dreptul **Vânzări: Administrator**, independent de modul | Dați dreptul de vânzări potrivit sau folosiți **Analiza facturilor** |
+| Un utilizator nu găsește meniul **Vânzări → Raportare** | Meniul cere dreptul **Vânzări: Administrator**, iar rapoartele de sub el cer unul dintre cele două grupuri ale modulului | Dați dreptul de vânzări potrivit și grupul de rapoarte potrivit |
+| Un utilizator nu găsește **Analize facturi** în **Facturare → Raportare → Management** | Nu are niciunul dintre cele două grupuri ale modulului | Dați grupul potrivit din formularul utilizatorului |
 
 ## 10. Capturi de ecran
 
@@ -212,7 +216,7 @@ aplicațiile **Vânzări** și **Facturare** și trei utilizatori: *Marc Demo* (
 | `03_analiza_vanzari_toate.png` | Analiza vânzărilor pe agent, toți agenții |
 | `04_analiza_facturi_proprii.png` | Analiza facturilor pe agent, doar rândul utilizatorului |
 | `05_analiza_facturi_toate.png` | Analiza facturilor pe agent, toți agenții și facturile fără agent |
-| `06_analiza_facturi_fara_grup.png` | Analiza facturilor goală pentru un utilizator fără grup |
+| `06_analiza_facturi_fara_grup.png` | Analiza facturilor goală pentru un utilizator fără grup, deschisă printr-un link direct |
 
 Modulul nu are `tests/test_screenshots.py`: un test Python ar contrazice varianta fără cod Python
 pentru Odoo Online. Capturile s-au făcut cu Playwright, pe rapoartele din aplicațiile **Vânzări** și
@@ -222,10 +226,9 @@ pentru Odoo Online. Capturile s-au făcut cu Playwright, pe rapoartele din aplic
 
 - Grupurile se văd în formularul utilizatorului doar în tabul **Drepturi de acces**, secțiunea
   **Restricționare rapoarte**.
-- Restricția nu ascunde meniurile: utilizatorul fără grup vede meniul, dar raportul gol. Modulul
-  pune grupul și pe acțiunile rapoartelor, dar Odoo decide vizibilitatea unui meniu doar după
-  grupurile meniului și dreptul de citire pe model, nu după grupurile acțiunii (verificat pe
-  Odoo 20, captura 06; dhongu/deltatech#4220).
+- Utilizatorul fără grup nu vede meniurile celor două rapoarte; pe un link direct vede raportul
+  gol. Grupul se pune pe meniuri, nu doar pe acțiuni, pentru că Odoo decide vizibilitatea unui
+  meniu doar după grupurile meniului și dreptul de citire pe model (dhongu/deltatech#4220).
 - Restricția se aplică celor două rapoarte de analiză și butonului **Vândut** (produs), nu
   comenzilor și facturilor; butonul **Facturat** de pe client nu este afectat.
 - La instalare, nu uitați grupul *toate înregistrările* pentru administratori și conducere.

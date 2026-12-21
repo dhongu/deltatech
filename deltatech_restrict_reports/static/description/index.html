@@ -61,8 +61,9 @@ Invoicing, Accounting...).</p>
 <li><strong>Rapoarte V&#226;nz&#259;ri/Facturi: toate &#238;nregistr&#259;rile</strong> - sees every
   record.</li>
 </ul>
-<p>A user assigned to neither group sees these two reports empty (no
-access error). Nobody is granted either group automatically - assignment
+<p>A user assigned to neither group does not see the menus of these two
+reports. If the user still reaches them (a dashboard, an export, a direct
+link), the reports are empty, with no access error. Nobody is granted either group automatically - assignment
 is manual, from Settings &gt; Users.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -142,7 +143,9 @@ too; the user's own row keeps the same amount.</p>
   </div>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">User without a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">group</span></h2>
-<p>A user in neither group still sees the menus, but both reports open empty, without an access error.</p>
+<p>A user in neither group does not see the Sales Analysis and Invoice Analysis menus. When all four
+entries under Sales &#8594; Reporting are hidden, the Reporting menu disappears too. If the user reaches a
+report another way (for example, a direct link), it opens empty, without an access error.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoices Analysis for a user without any report group: no data, Odoo's faded sample chart in the background and its help text for an empty report" src="en/06_analiza_facturi_fara_grup.png"/>
@@ -155,8 +158,8 @@ too; the user's own row keeps the same amount.</p>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Notes</span></h2>
 <ul>
-<li>The Sales &#8594; Reporting menu requires the <strong>Sales: Administrator</strong> right in standard Odoo; the
-  module does not change menu access.</li>
+<li>The Sales &#8594; Reporting menu requires the <strong>Sales: Administrator</strong> right in standard Odoo. The
+  module adds one more condition to the report menus: one of the two report groups.</li>
 <li>These two analysis reports, and the <strong>Sold</strong> button on products (computed from Sales Analysis),
   are filtered; orders, invoices, the <strong>Invoiced</strong> button on customers and accounting reports are
   not.</li>
@@ -164,6 +167,14 @@ too; the user's own row keeps the same amount.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>
+<ul>
+<li>The Sales Analysis menus (Sales &gt; Reporting &gt; Sales / Salespersons / Products / Customers) and
+  Invoicing &gt; Reporting &gt; Invoice Analysis are now hidden for a user in neither report group. The
+  groups were set only on the report actions, which Odoo does not use to hide menus
+  (dhongu/deltatech#4220).</li>
+<li>Test for the menu visibility of the three tiers.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-17)</span></h2>
 <ul>
 <li>Migrated to 20.0, still data-only (empty <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__init__.py</code>, installs on Odoo Online through Apps &gt; Import

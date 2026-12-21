@@ -1,3 +1,11 @@
+## 20.0.1.0.1 (2026-12-21)
+
+- The Sales Analysis menus (Sales > Reporting > Sales / Salespersons / Products / Customers) and
+  Invoicing > Reporting > Invoice Analysis are now hidden for a user in neither report group. The
+  groups were set only on the report actions, which Odoo does not use to hide menus
+  (dhongu/deltatech#4220).
+- Test for the menu visibility of the three tiers.
+
 ## 20.0.1.0.0 (2026-11-17)
 
 - Migrated to 20.0, still data-only (empty `__init__.py`, installs on Odoo Online through Apps > Import
