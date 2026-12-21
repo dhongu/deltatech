@@ -5,8 +5,9 @@ reported by the vendor and shows it, together with the free stock per warehouse,
 **Vendor stock on the vendor pricelist**: adds **Quantity Available** on the vendor pricelist line
 (`product.supplierinfo`), on the form and as an optional column of the list, for example in the
 **Vendors** list of the product. The vendor stock of a product is the sum of these quantities over
-its vendor lines of the current company, of its parent companies and the lines without a company;
-a line set on a specific variant counts only for that variant.
+its vendor lines of the company of the order (outside an order, the current company), of its parent
+companies and the lines without a company; a line set on a specific variant counts only for that
+variant.
 
 **Vendor stock on the sales order line**: the availability popover of the order line (the chart icon
 next to the quantity) shows a **Vendor Stock** row when the vendor has stock, converted to the unit of measure of the line.
@@ -18,9 +19,9 @@ quantity today, red when it will not be fulfilled, yellow when it will not be fu
 vendor has stock.
 
 **Free stock per warehouse**: when the company has more than one warehouse, the popover lists the
-free stock in each warehouse with stock, the warehouse of the order first, and opens the forecast
-report of that warehouse on click. The same information is available in the optional
-**Stock/WH** column of the order lines.
+free stock in each warehouse with stock, the warehouse of the order first (even without stock), and
+opens the forecast report of that warehouse on click. The optional **Stock/WH** column of the order
+lines lists the warehouses with free stock.
 
 ## Configuration
 

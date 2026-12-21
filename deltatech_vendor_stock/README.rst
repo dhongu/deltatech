@@ -16,11 +16,14 @@ Vendor Stock
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_vendor_stock
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_vendor_stock/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_vendor_stock
     :alt: 17 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 When the own stock is not enough, the salesperson wants to know whether
 the vendor can still supply the product, and whether another warehouse
@@ -32,9 +35,10 @@ sales order.
 the vendor pricelist line (``product.supplierinfo``), on the form and as
 an optional column of the list, for example in the **Vendors** list of
 the product. The vendor stock of a product is the sum of these
-quantities over its vendor lines of the current company, of its parent
-companies and the lines without a company; a line set on a specific
-variant counts only for that variant.
+quantities over its vendor lines of the company of the order (outside an
+order, the current company), of its parent companies and the lines
+without a company; a line set on a specific variant counts only for that
+variant.
 
 **Vendor stock on the sales order line**: the availability popover of
 the order line (the chart icon next to the quantity) shows a **Vendor
@@ -50,9 +54,10 @@ vendor has stock.
 
 **Free stock per warehouse**: when the company has more than one
 warehouse, the popover lists the free stock in each warehouse with
-stock, the warehouse of the order first, and opens the forecast report
-of that warehouse on click. The same information is available in the
-optional **Stock/WH** column of the order lines.
+stock, the warehouse of the order first (even without stock), and opens
+the forecast report of that warehouse on click. The optional
+**Stock/WH** column of the order lines lists the warehouses with free
+stock.
 
 Configuration
 -------------
@@ -77,6 +82,89 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+Record the vendor stock
+-----------------------
+
+1. Open the product, go to the **Purchase** tab and open the vendor line
+   in the **Vendors** list (the list is shown when the Purchase app is
+   installed).
+2. Fill in **Quantity Available** with the stock reported by the vendor,
+   in the unit of measure of the product. The field is also an optional
+   column of the **Vendors** list.
+
+The vendor stock of a product is the sum of these quantities over its
+vendor lines without a company, of the company of the order and of its
+parent companies; a line set on a variant counts only for that variant.
+Enter the quantity in the unit of measure of the product, even when the
+vendor line has another unit.
+
+|Vendor line form of Electro Distribuție SRL: Vendor Product Code
+C16-1P, Quantity 10.00, Unit Price 14.50 RON and the Quantity Available
+field, 200.00, highlighted|
+
+Choose the colours of the availability icon
+-------------------------------------------
+
+Open **Sales → Configuration → Settings**, section **Quotations &
+Orders**, and pick a colour for each case: stock will be fulfilled
+(green), fulfilled but no free quantity today (cyan), not fulfilled
+(red), vendor quantity available (yellow).
+
+|Sales settings, Quotations & Orders section: the four colours of the
+icon, highlighted and numbered, each with its label|
+
+Read the availability on the sales order
+----------------------------------------
+
+On a quotation, the chart icon next to the quantity of each line is
+coloured:
+
+- **green**: the demand will be fulfilled and there is free stock today;
+- **cyan**: the demand will be fulfilled by planned receipts, but there
+  is no free stock today;
+- **red**: the demand will not be fulfilled and the vendor has no stock;
+- **yellow**: the demand will not be fulfilled from the warehouse of the
+  order, but the vendor has stock.
+
+The optional columns **Vendor Quantity Available** (vendor stock in the
+unit of measure of the line) and **Stock/WH** (free stock per warehouse,
+when the company has more than one warehouse) can be shown from the
+optional columns menu of the order lines.
+
+|Quotation for Instal Construct SRL in RON with four lines: green
+availability icon on Cablu, cyan on Priză, red on Tablou and yellow on
+Disjunctor; the highlighted Vendor Quantity Available column, header
+shortened, shows 200.00 on Disjunctor and Stock/WH shows BUC 120 and CLJ
+40 on Cablu, CLJ 30 on Disjunctor|
+
+Click the icon to open the availability popover. Besides the standard
+forecast it shows:
+
+- **Free Stock per Warehouse**: the free stock in each warehouse, the
+  warehouse of the order first (badge **Order**, listed even without
+  stock), the other warehouses only when they have stock;
+- **Vendor Stock**: the stock reported by the vendor, when there is any.
+
+|Availability popover of the Disjunctor C16 1P line: BUC with the Order
+badge and 0 in red, CLJ with 30 in green, and the Vendor Stock row with
+200|
+
+Click a warehouse code to open the forecast report of the product in
+that warehouse.
+
+|Forecasted report of Disjunctor C16 1P filtered on Warehouse: Depozit
+Cluj: 30.00 on hand, no incoming or outgoing, 30.00 Units forecasted;
+below, Free Stock 30.00 Units|
+
+.. |Vendor line form of Electro Distribuție SRL: Vendor Product Code C16-1P, Quantity 10.00, Unit Price 14.50 RON and the Quantity Available field, 200.00, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vendor_stock/static/description/en/01_furnizor_cantitate_disponibila.png
+.. |Sales settings, Quotations & Orders section: the four colours of the icon, highlighted and numbered, each with its label| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vendor_stock/static/description/en/02_setari_culori.png
+.. |Quotation for Instal Construct SRL in RON with four lines: green availability icon on Cablu, cyan on Priză, red on Tablou and yellow on Disjunctor; the highlighted Vendor Quantity Available column, header shortened, shows 200.00 on Disjunctor and Stock/WH shows BUC 120 and CLJ 40 on Cablu, CLJ 30 on Disjunctor| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vendor_stock/static/description/en/03_comanda_iconite_colorate.png
+.. |Availability popover of the Disjunctor C16 1P line: BUC with the Order badge and 0 in red, CLJ with 30 in green, and the Vendor Stock row with 200| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vendor_stock/static/description/en/04_popover_stoc_furnizor_depozite.png
+.. |Forecasted report of Disjunctor C16 1P filtered on Warehouse: Depozit Cluj: 30.00 on hand, no incoming or outgoing, 30.00 Units forecasted; below, Free Stock 30.00 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_vendor_stock/static/description/en/05_prognoza_depozit.png
+
 Changelog
 =========
 
@@ -89,6 +177,12 @@ Changelog
   of the line itself: the inheritance now finds the quantities on both
   the old and the new Odoo popover, instead of failing with "cannot be
   located in element tree".
+- Consultant sheet (``readme/FISA_CONSULTANT.md``) and usage
+  (``readme/USAGE.md``) added, with screenshots generated by
+  ``tests/test_screenshots.py`` in Romanian and English; the description
+  now says that the vendor stock is counted for the company of the order
+  and that the warehouse of the order is listed in the popover even
+  without stock.
 
 20.0.1.2.2 (2026-11-06)
 -----------------------
