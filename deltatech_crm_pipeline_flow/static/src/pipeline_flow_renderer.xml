@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_crm_pipeline_flow.PipelineFlowRenderer">
+        <div class="o_pipeline_flow_renderer">
+            <t t-set="layout" t-value="getLayout()"/>
+            <div class="o_pipeline_flow_kpis">
+                <div t-foreach="kpis" t-as="kpi" t-key="kpi.key"
+                     t-attf-class="o_pipeline_flow_kpi o_pipeline_flow_kpi_{{ kpi.key }}">
+                    <div class="o_pipeline_flow_kpi_icon"><i t-attf-class="fa {{ kpi.icon }}"/></div>
+                    <div class="o_pipeline_flow_kpi_body">
+                        <div class="o_pipeline_flow_kpi_label" t-esc="kpi.label"/>
+                        <div class="o_pipeline_flow_kpi_main">
+                            <span class="o_pipeline_flow_kpi_number"
+                                  t-esc="measure === 'value' ? formatValue(kpi.value) : formatCount(kpi.count)"/>
+                            <span t-if="kpi.share" class="o_pipeline_flow_kpi_share" t-esc="kpi.share"/>
+                        </div>
+                        <div class="o_pipeline_flow_kpi_sub"
+                             t-esc="measure === 'value' ? formatCount(kpi.count) + ' ' + kpi.label.toLowerCase() : formatValue(kpi.value)"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_pipeline_flow_canvas" t-ref="container" t-on-mouseleave="onLeave">
+                <svg t-att-width="layout.width" t-att-height="layout.height"
+                     t-att-class="'o_pipeline_flow_svg' + (state.hover ? ' o_pipeline_flow_hovering' : '')"
+                     role="img" aria-label="Pipeline flow">
+                    <defs>
+                        <linearGradient t-foreach="layout.forward" t-as="link" t-key="link.key"
+                                        t-att-id="gradientId(link)" gradientUnits="userSpaceOnUse"
+                                        t-att-x1="link.x0" t-att-x2="link.x1" y1="0" y2="0">
+                            <stop offset="0%" t-att-stop-color="link.sourceNode.color"/>
+                            <stop offset="100%" t-att-stop-color="link.targetNode.color"/>
+                        </linearGradient>
+                        <marker t-attf-id="o_pipeline_flow_arrow_{{ instanceId }}" viewBox="0 0 10 10"
+                                refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+                            <path d="M0,0 L10,5 L0,10 z" class="o_pipeline_flow_arrow"/>
+                        </marker>
+                    </defs>
+
+                    <g class="o_pipeline_flow_links">
+                        <path t-foreach="layout.forward" t-as="link" t-key="link.key"
+                              t-att-d="link.path"
+                              t-att-fill="'url(#' + gradientId(link) + ')'"
+                              t-att-class="'o_pipeline_flow_link' + (link.targetNode.kind === 'lost' ? ' o_pipeline_flow_link_lost' : '') + (isDimmed(link) ? ' o_dimmed' : '')"
+                              t-attf-style="animation-delay: {{ link.sourceNode.column * 90 }}ms"
+                              t-on-mouseenter="(ev) => this.onLinkEnter(link, ev)"
+                              t-on-mousemove="(ev) => this.onLinkMove(link, ev)"
+                              t-on-mouseleave="onLeave"
+                              t-on-click="() => this.onLinkClick(link)"/>
+                    </g>
+
+                    <g class="o_pipeline_flow_backlinks">
+                        <t t-foreach="layout.backward" t-as="link" t-key="link.key">
+                            <path t-att-d="link.path"
+                                  t-att-stroke="link.sourceNode.color"
+                                  t-att-stroke-width="link.strokeWidth"
+                                  t-att-marker-end="'url(#o_pipeline_flow_arrow_' + instanceId + ')'"
+                                  t-att-class="'o_pipeline_flow_backlink' + (isDimmed(link) ? ' o_dimmed' : '')"
+                                  t-on-mouseenter="(ev) => this.onLinkEnter(link, ev)"
+                                  t-on-mousemove="(ev) => this.onLinkMove(link, ev)"
+                                  t-on-mouseleave="onLeave"
+                                  t-on-click="() => this.onLinkClick(link)"/>
+                            <text t-att-x="link.labelX" t-att-y="link.labelY" text-anchor="middle"
+                                  t-att-class="'o_pipeline_flow_backlabel' + (isDimmed(link) ? ' o_dimmed' : '')">
+                                ↺ <t t-esc="formatMeasure(link.v)"/>
+                            </text>
+                        </t>
+                    </g>
+
+                    <g class="o_pipeline_flow_nodes">
+                        <g t-foreach="layout.nodes" t-as="node" t-key="node.id"
+                           t-att-class="'o_pipeline_flow_node o_pipeline_flow_node_' + node.kind + (isNodeDimmed(node) ? ' o_dimmed' : '')"
+                           t-on-mouseenter="(ev) => this.onNodeEnter(node, ev)"
+                           t-on-mouseleave="onLeave"
+                           t-on-click="() => this.onNodeClick(node)">
+                            <rect t-att-x="node.x" t-att-y="node.y" t-att-width="NODE_WIDTH" t-att-height="node.h"
+                                  rx="4" t-att-fill="node.color"/>
+                            <text t-att-x="node.x + NODE_WIDTH + 8" t-att-y="node.y + node.h / 2"
+                                  class="o_pipeline_flow_label">
+                                <tspan class="o_pipeline_flow_label_name" t-att-x="node.x + NODE_WIDTH + 8"
+                                       dy="-0.35em" t-esc="node.name"/>
+                                <t t-foreach="nodeLabelLines(node)" t-as="line" t-key="line_index">
+                                    <tspan class="o_pipeline_flow_label_value" t-att-x="node.x + NODE_WIDTH + 8"
+                                           dy="1.25em" t-esc="line"/>
+                                </t>
+                            </text>
+                        </g>
+                    </g>
+                </svg>
+
+                <div t-if="state.tooltip" class="o_pipeline_flow_tooltip"
+                     t-attf-style="left: {{ state.tooltip.x + 14 }}px; top: {{ state.tooltip.y + 14 }}px; --pf-accent: {{ state.tooltip.color }}">
+                    <div class="o_pipeline_flow_tooltip_title" t-esc="state.tooltip.title"/>
+                    <div t-foreach="state.tooltip.lines" t-as="line" t-key="line_index" t-esc="line"/>
+                </div>
+            </div>
+            <div class="o_pipeline_flow_hint text-muted">
+                <i class="fa fa-hand-pointer-o me-1"/>Click a flow or a stage to open its opportunities.
+                <span t-if="layout.backward.length" class="ms-3"><i class="fa fa-undo me-1"/>Dashed arcs: opportunities moved back to an earlier stage.</span>
+            </div>
+        </div>
+    </t>
+</templates>

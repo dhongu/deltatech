@@ -1,0 +1,12 @@
+{
+  "title": "CRM Pipeline Flow",
+  "summary": "See how opportunities move between stages",
+  "features": [
+    "Sankey diagram of every stage path",
+    "See where deals are won and lost",
+    "Click any flow to open its deals"
+  ],
+  "screenshot": {"file": "static/description/en/pipeline_flow.png", "crop": [0, 100, 1300]},
+  "toast": "57 won · **41%** of 140 opportunities",
+  "theme": "vanzari"
+}
