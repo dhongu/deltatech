@@ -67,6 +67,15 @@ Limitations
 Changelog
 =========
 
+20.0.1.0.8 (2026-12-21)
+-----------------------
+
+- ``responsible_determination``: the user group recorded on the transfer
+  is now the group of the chosen responsible. Before, with products from
+  categories of different groups, the first group was recorded even when
+  the balancing chose a user from another group.
+- Test added for a transfer with products from two category groups.
+
 20.0.1.0.7 (2026-11-03)
 -----------------------
 
