@@ -243,3 +243,72 @@ class TestStockPicking(TransactionCase):
         picking.responsible_determination()
         self.assertEqual(picking.user_id, user_b)
         self.assertEqual(picking.user_group_id, group_b)
+
+    def test_group_matches_responsible_with_several_groups(self):
+        """With products from categories of different groups the recorded group contains the responsible"""
+        group_stock_user = self.env.ref("stock.group_stock_user")
+        groups = self.env["res.groups"].create([{"name": f"Test Pick Group {code}"} for code in ("A", "B")])
+        users = self.env["res.users"].create(
+            [
+                {
+                    "name": f"Test Group Picker {group.name}",
+                    "login": f"test_group_picker_{group.id}",
+                    "group_ids": [(6, 0, [group.id, group_stock_user.id])],
+                }
+                for group in groups
+            ]
+        )
+        products = self.env["product.product"]
+        for group in groups:
+            category = self.env["product.category"].create({"name": group.name, "user_group_id": group.id})
+            product = self.env["product.product"].create(
+                {"name": group.name, "is_storable": True, "categ_id": category.id}
+            )
+            self.env["stock.quant"]._update_available_quantity(product, self.location_source, 100.0)
+            products |= product
+
+        def create_mixed_picking():
+            picking = self.env["stock.picking"].create(
+                {
+                    "location_id": self.location_source.id,
+                    "location_dest_id": self.location_dest.id,
+                    "picking_type_id": self.env.ref("stock.picking_type_internal").id,
+                    "user_id": False,
+                    "move_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "product_id": product.id,
+                                "product_uom_qty": 1,
+                                "uom_id": product.uom_id.id,
+                                "location_id": self.location_source.id,
+                                "location_dest_id": self.location_dest.id,
+                            },
+                        )
+                        for product in products
+                    ],
+                }
+            )
+            picking.action_confirm()
+            picking.action_assign()
+            picking.user_id = False
+            self.assertEqual(picking.state, "assigned")
+            return picking
+
+        def make_busy(user, count):
+            for _i in range(count):
+                self._create_picking().user_id = user
+
+        # each user in turn is the less loaded one, so the order of the groups does not matter
+        make_busy(users[0], 1)
+        picking = create_mixed_picking()
+        picking.responsible_determination()
+        self.assertEqual(picking.user_id, users[1])
+        self.assertEqual(picking.user_group_id, groups[1])
+
+        make_busy(users[1], 2)
+        picking = create_mixed_picking()
+        picking.responsible_determination()
+        self.assertEqual(picking.user_id, users[0])
+        self.assertEqual(picking.user_group_id, groups[0])
