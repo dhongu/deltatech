@@ -65,6 +65,8 @@ class AccountInvoice(models.Model):
             "price_unit": line.price_unit,
             "discount": line.discount,
             "tax_ids": [(6, 0, line.tax_ids.ids)],
+            # the analytic allocation of the invoice line must also be on the generated order line (#4205)
+            "analytic_distribution": line.analytic_distribution,
         }
 
     def _get_invoice_delivery_env(self):

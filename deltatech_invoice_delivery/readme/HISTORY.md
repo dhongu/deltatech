@@ -1,3 +1,8 @@
+## 20.0.1.0.3 (2026-12-21)
+
+- [FIX] The generated sale order lines keep the analytic distribution of the invoice lines. With a mandatory
+  analytic plan, the order confirmation (and so the invoice posting) no longer fails (#4205).
+
 ## 20.0.1.0.2 (2026-12-03)
 
 - [DOC] Consultant sheet (`FISA_CONSULTANT.md`) with screenshots and the demo animation; usage guide with images;

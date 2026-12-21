@@ -107,7 +107,7 @@ factură cu data facturii în viitor, doar programată, nu generează livrarea p
 ### Pasul 4 — Comanda de vânzare generată
 
 Deschideți comanda din butonul **Comenzi de vânzare** de pe factură. Comanda este în starea **Comandă de
-vânzare**, cu aceleași cantități, prețuri, discounturi și taxe ca factura, iar liniile apar ca livrate și
+vânzare**, cu aceleași cantități, prețuri, discounturi, taxe și distribuție analitică ca factura, iar liniile apar ca livrate și
 facturate.
 
 ![Comanda de vânzare pentru Alfa Distribuție SRL în starea Comandă de vânzare, cu cantitățile 5 și 20 livrate și facturate; butonul Livrare este evidențiat cu bulina 1](../static/description/04_comanda_generata.png)
@@ -200,7 +200,7 @@ facturii, nota din chatter, verificarea stocului.
 - [ ] Depozitul livrează într-un pas (**Livrare (1 pas)**).
 - [ ] Confirmarea unei facturi cu produse stocabile creează o comandă în starea **Comandă de vânzare** și
       un transfer **Efectuat**.
-- [ ] Cantitatea, prețul, discountul și taxele liniilor comenzii coincid cu cele ale facturii.
+- [ ] Cantitatea, prețul, discountul, taxele și distribuția analitică ale liniilor comenzii coincid cu cele ale facturii.
 - [ ] Serviciile și liniile deja legate de o comandă nu generează livrare.
 - [ ] Validarea în lot a mai multor facturi din listă generează câte o livrare, o singură dată pe factură.
 - [ ] O factură cu data în viitor, programată, nu generează livrare până nu este postată.

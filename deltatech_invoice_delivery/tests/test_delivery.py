@@ -150,3 +150,36 @@ class TestInvoiceDelivery(TransactionCase):
         invoice._post(soft=True)
         self.assertEqual(invoice.state, "draft")
         self.assertFalse(self._sale_order(invoice))
+
+    def _analytic_account(self, applicability):
+        plan = self.env["account.analytic.plan"].create(
+            {"name": "Test Plan 4205", "default_applicability": applicability}
+        )
+        return self.env["account.analytic.account"].create({"name": "Test Analytic 4205", "plan_id": plan.id})
+
+    def _create_invoice_with_analytic(self, analytic_account):
+        invoice = self._create_invoice([(self.product_a, 3, 150, 0)])
+        invoice.invoice_line_ids.analytic_distribution = {str(analytic_account.id): 100.0}
+        return invoice
+
+    def test_analytic_distribution_reaches_the_order(self):
+        """The generated order line keeps the analytic distribution of the invoice line (#4205)."""
+        analytic_account = self._analytic_account("optional")
+        invoice = self._create_invoice_with_analytic(analytic_account)
+        invoice.action_post()
+
+        self.assertEqual(invoice.state, "posted")
+        order_line = self._sale_order(invoice).order_line
+        self.assertEqual(order_line.analytic_distribution, {str(analytic_account.id): 100.0})
+        self.assertEqual(order_line.analytic_distribution, invoice.invoice_line_ids.analytic_distribution)
+
+    def test_mandatory_analytic_plan_does_not_block_posting(self):
+        """With a mandatory plan the order confirmation accepts the distribution copied from the invoice (#4205)."""
+        analytic_account = self._analytic_account("mandatory")
+        invoice = self._create_invoice_with_analytic(analytic_account)
+        invoice.with_context(validate_analytic=True).action_post()
+
+        self.assertEqual(invoice.state, "posted")
+        order = self._sale_order(invoice)
+        self.assertEqual(order.state, "sale")
+        self.assertEqual(order.order_line.analytic_distribution, {str(analytic_account.id): 100.0})
