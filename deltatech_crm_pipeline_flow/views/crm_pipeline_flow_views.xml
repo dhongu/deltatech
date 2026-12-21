@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="crm_lead_view_pipeline_flow" model="ir.ui.view">
+        <field name="name">crm.lead.view.pipeline.flow</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <pipeline_flow string="Pipeline Flow" measure="count" />
+        </field>
+    </record>
+
+    <record id="crm_pipeline_flow_action" model="ir.actions.act_window">
+        <field name="name">Pipeline Flow</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pipeline_flow</field>
+        <field name="view_id" ref="crm_lead_view_pipeline_flow" />
+        <field name="search_view_id" ref="crm.crm_opportunity_report_view_search" />
+        <field name="context">{'search_default_filter_opportunity': True, 'search_default_filter_create_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No opportunities match these filters</p>
+            <p>See how your opportunities move between stages, where they are won and where they are lost.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="crm_pipeline_flow_menu"
+        name="Pipeline Flow"
+        parent="crm.crm_menu_report"
+        action="crm_pipeline_flow_action"
+        sequence="3"
+    />
+</odoo>
