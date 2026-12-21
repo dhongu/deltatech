@@ -1,3 +1,11 @@
+## 20.0.1.0.7 (2026-12-21)
+
+- Fixed: splitting a line that was already picked kept the whole picked
+  quantity on the original transfer, while the backorder received the rest of
+  the demand again, so validating both shipped more than ordered (#4208). The
+  wizard now refuses the split when the picked quantity is above the kept
+  quantity; reduce the picked quantity first.
+
 ## 20.0.1.0.6 (2026-12-02)
 
 - Fixed: when every line kept its whole demand, the wizard still created an
