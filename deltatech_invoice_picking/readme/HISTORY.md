@@ -1,3 +1,10 @@
+## 20.0.1.0.21 (2026-12-21)
+
+- Fixed: invoicing a sale order from a return already credited, while a replacement delivery was still
+  to invoice, prepared a second credit note instead of nothing. A transfer is now never invoiced in the
+  opposite direction of the quantity still to invoice; when the selected transfers have nothing left to
+  invoice, the invoice is refused with a message (#4200).
+
 ## 20.0.1.0.20 (2026-12-11)
 
 - Fixed: the Bill Reference of the vendor bill created from a receipt stayed empty; it is now filled
