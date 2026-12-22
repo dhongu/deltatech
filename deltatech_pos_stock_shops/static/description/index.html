@@ -182,6 +182,18 @@ the card and in a filter, limits it to the shops, and keeps it available offline
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Security: the stock of the other shops is filled only in the data sent to the POS, from the
+  shops of the register. It is no longer computed from warehouse ids in the context, which let
+  any internal user read the stock of any warehouse over RPC (#4566).</li>
+<li>The shop of the register is its warehouse (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">warehouse_id</code>), as on the badge of
+  deltatech_pos_stock: with "Ship later" and another warehouse it is no longer counted twice.</li>
+<li>Product info popup: the shop of the register is found by id and shown first, also when the
+  operation type has no warehouse.</li>
+<li>The current shop is bold in the offline popup; the <em>Shops</em> field of the settings takes the
+  full width.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
 <ul>
 <li>Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.</li>

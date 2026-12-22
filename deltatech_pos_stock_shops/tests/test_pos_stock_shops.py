@@ -14,7 +14,7 @@ class TestPosStockShops(TestPoSCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.config = cls.basic_config
-        cls.own_warehouse = cls.config.picking_type_id.warehouse_id
+        cls.own_warehouse = cls.config.warehouse_id
         Warehouse = cls.env["stock.warehouse"]
         cls.shop_b = Warehouse.create({"name": "Shop B", "code": "SHB", "company_id": cls.company.id})
         cls.shop_c = Warehouse.create({"name": "Shop C", "code": "SHC", "company_id": cls.company.id})
@@ -94,11 +94,40 @@ class TestPosStockShops(TestPoSCommon):
         )
         self.env.invalidate_all()
         # The core read of the POS session is not ours; what is ours is reading the other
-        # shops (picking types, warehouses, quants) on behalf of a cashier.
+        # shops (warehouses, quants) on behalf of a cashier.
         warehouses = self.config.with_user(cashier)._get_stock_shop_warehouses()
         self.assertEqual(warehouses, self.shop_b | self.shop_c)
-        template = self.template.with_user(cashier).with_context(pos_shop_warehouse_ids=warehouses.ids)
-        self.assertEqual(template.pos_shop_stock, {str(self.shop_b.id): 6.0})
+        stock = self.template.with_user(cashier)._get_pos_shop_stock(warehouses)
+        self.assertEqual(stock, {self.template.id: {str(self.shop_b.id): 6.0}})
+
+    def test_a_read_over_rpc_cannot_ask_for_the_stock_of_any_warehouse(self):
+        # The figures are only filled in the data sent to the POS. Whatever the context says,
+        # a plain read never reaches the quants of another warehouse, let alone another company.
+        other_company = self.env["res.company"].create({"name": "Other Company"})
+        other_warehouse = self.env["stock.warehouse"].search([("company_id", "=", other_company.id)], limit=1)
+        self.env["stock.quant"].sudo()._update_available_quantity(self.product, other_warehouse.lot_stock_id, 50)
+        user = new_test_user(
+            self.env,
+            login="shop_stock_intruder",
+            groups="base.group_user",
+            company_id=self.company.id,
+            company_ids=self.company.ids,
+        )
+        self.env.invalidate_all()
+        template = self.template.with_user(user).with_context(
+            pos_shop_warehouse_ids=[other_warehouse.id, self.shop_b.id],
+            pos_shop_config_id=self.config.id,
+        )
+        self.assertFalse(template.read(["pos_shop_stock"])[0]["pos_shop_stock"])
+
+    def test_the_ship_later_warehouse_is_this_shop(self):
+        # With "Ship later", the warehouse of the register may differ from the one of its
+        # operation type. The badge shows `warehouse_id`, so that one is never another shop.
+        self.config.warehouse_id = self.shop_b
+        warehouses = self.config._get_stock_shop_warehouses()
+        self.assertNotIn(self.shop_b, warehouses)
+        self.assertIn(self.shop_c, warehouses)
+        self.assertEqual(self.config.stock_shop_own_warehouse_id, self.shop_b.id)
 
     def test_outside_the_pos_the_field_stays_empty(self):
         self.assertFalse(self.template.pos_shop_stock)

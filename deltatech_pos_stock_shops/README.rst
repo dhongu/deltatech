@@ -57,6 +57,12 @@ This module extends ``deltatech_pos_stock`` with the stock of the
   reservations), following the *Quantity shown* setting of
   ``deltatech_pos_stock``.
 
+**About the "In-App Purchases" label on the Odoo Apps Store.** This
+module does not use any IAP service and does not consume credits. On
+Odoo 19 the label comes from the standard Point of Sale module, which
+depends on ``partner_autocomplete`` (Odoo's partner autocomplete
+service).
+
 **Table of contents**
 
 .. contents::
@@ -90,7 +96,9 @@ Configuration
    of the other shops*.
 3. Optionally choose the *Shops*. Left empty, the warehouses of the
    other points of sale of the company are used. The warehouse of the
-   register itself is never listed as another shop.
+   register itself is never listed as another shop. That is the
+   warehouse whose stock the badge shows: the one of the *Operation
+   Type* or, with *Allow Ship Later*, the *Warehouse* chosen under it.
 4. Reload the POS page if a session is already open: the stock of the
    other shops is loaded when the register opens.
 
@@ -143,20 +151,43 @@ Usage
    forecasted, without the central warehouse|
 
 5. Without network, the same action opens a smaller popup with the
-   quantity per shop, built from the figures loaded with the session.
+   quantity per shop, built from the figures loaded with the session;
+   this shop comes first, in bold.
 
    |Offline popup for the honey: Offline, the figures are the ones
-   loaded with the session; Magazin Centru 3 Units, Magazin Nord 0
-   Units, Magazin Sud 5 Units|
+   loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord
+   0 Units, Magazin Sud 5 Units|
 
 .. |Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/01_setari_alte_magazine.png
 .. |Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/02_pos_badge_alte_magazine.png
 .. |The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/03_pos_filtru_alte_magazine.png
 .. |Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/04_pos_info_stoc_magazine.png
-.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
+.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
 
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-22)
+-----------------------
+
+- Security: the stock of the other shops is filled only in the data sent
+  to the POS, from the shops of the register. It is no longer computed
+  from warehouse ids in the context, which let any internal user read
+  the stock of any warehouse over RPC (#4566).
+- The shop of the register is its warehouse (``warehouse_id``), as on
+  the badge of deltatech_pos_stock: with "Ship later" and another
+  warehouse it is no longer counted twice.
+- Product info popup: the shop of the register is found by id and shown
+  first, also when the operation type has no warehouse.
+- The current shop is bold in the offline popup; the *Shops* field of
+  the settings takes the full width.
+
+19.0.1.0.2 (2026-12-10)
+-----------------------
+
+- Description: a note explains that the "In-App Purchases" label on the
+  Apps Store comes from the standard Point of Sale module, not from this
+  module.
 
 19.0.1.0.1 (2026-12-06)
 -----------------------
