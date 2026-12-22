@@ -267,6 +267,23 @@ din **Etichete produs** (primul rând al meniului ⚙). Ștergeți parametrul sa
 
 ![Parametrul de sistem „terrabit_labels.override_print_button” cu valoarea False](screenshots/14_parametru_buton_etichete.png)
 
+### Pasul 11 — Prețul pe unitatea de măsură pe eticheta de raft
+
+1. Deschideți produsul din **Inventar → Produse → Produse**. În grupul **Eticheta de raft**, sub
+   prețurile produsului, completați **Conținut net** (ex. 500), unitatea lui (ex. g) și **Unitate de
+   referință preț unitar** (ex. kg). Salvați.
+2. Unitățile trebuie să fie de același fel (greutate cu greutate, volum cu volum), iar conținutul
+   pozitiv; altfel Odoo refuză salvarea (secțiunea 9).
+3. Deschideți asistentul **Etichete produs** (pasul 1) și tipăriți pe oricare dintre machetele A4 3x8,
+   100x50 și 40x25. Un produs de 10,00 lei fără TVA, cu 500 g, iese cu prețul de vânzare și, sub el,
+   „20,00 lei / kg”. La 40x25, prețul unitar este în corp mic sub preț.
+4. Prețul unitar **nu se tipărește** când produsul nu are conținut net sau când conținutul net este
+   egal cu unitatea de referință (de exemplu 1 kg cu referință kg): atunci coincide cu prețul de
+   vânzare (Directiva 98/6/CE, art. 3).
+5. **Garanția** (de exemplu SGR) apare pe etichetă pe o linie separată, „Garanție (neinclusă):”, la 40x25
+   ca „+ valoare”, și **nu** intră în prețul cu TVA. Modulul de bază nu are garanție: linia apare doar
+   când un modul punte (cu `l10n_ro_sgr`) completează cârligul `_get_label_deposit()`.
+
 ### Note de monografie și raportare
 
 Modulul **nu înregistrează nicio notă contabilă** și nu modifică stocul. Generarea loturilor de la
@@ -316,6 +333,9 @@ hârtie al machetei, crearea machetelor ZPL de client și validarea recepției.
 - [ ] Un produs de 10,00 lei fără TVA, cu conținut net 500 g și referință kg, iese cu „20,00 / kg” sub
       preț pe A4 3x8, 100x50 și 40x25; un produs cu conținut net 1 kg și referință kg iese fără
       preț unitar.
+- [ ] Cu un modul punte care completează `_get_label_deposit()`, eticheta arată „Garanție (neinclusă):”
+      (la 40x25, „+ valoare”) separat, iar prețul cu TVA rămâne neschimbat; fără modul punte, linia
+      lipsește.
 - [ ] Cu parametrul `terrabit_labels.override_print_button` = `False`, **Tipărire Etichete** deschide
       asistentul standard Odoo.
 
