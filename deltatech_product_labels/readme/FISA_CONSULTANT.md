@@ -168,7 +168,7 @@ tot lotul.
 
 Pe toate cele trei machete eticheta mai poate avea, sub prețul cu TVA, **prețul pe unitatea de măsură**
 (când produsul are conținut net, pasul 11) și, separat, **garanția** (când un modul punte o completează).
-Fără aceste date, eticheta arată ca până acum.
+Fără aceste date, eticheta arată ca până acum. Garanția se tipărește independent de blocul de preț.
 
 ### Pasul 4 — Etichete pentru o comandă de vânzare
 
@@ -273,9 +273,9 @@ din **Etichete produs** (primul rând al meniului ⚙). Ștergeți parametrul sa
 
 ### Pasul 11 — Prețul pe unitatea de măsură pe eticheta de raft
 
-1. Deschideți produsul din **Inventar → Produse → Produse**. În grupul **Eticheta de raft**, sub
-   prețurile produsului, completați **Conținut net** (ex. 500), unitatea lui (ex. g) și **Unitate de
-   referință preț unitar** (ex. kg). Salvați.
+1. Deschideți produsul din **Inventar → Produse → Produse**. În fila **Informații generale**, în josul
+   paginii, pe stânga, găsiți grupul **Eticheta de raft**. Completați **Conținut net** ① (ex. 500),
+   unitatea lui ② (ex. g) și **Unitate de referință preț unitar** ③ (ex. kg). Salvați.
 2. Unitățile trebuie să fie de același fel (greutate cu greutate, volum cu volum), iar conținutul
    pozitiv; altfel Odoo refuză salvarea (secțiunea 9).
 
@@ -291,7 +291,7 @@ din **Etichete produs** (primul rând al meniului ⚙). Ștergeți parametrul sa
 ![Coala A4 3x8 cu eticheta cafelei: 12,10 cu TVA și 24,20 / kg dedesubt](screenshots/16_eticheta_pret_unitar.png)
 
 5. **Garanția** (de exemplu SGR) apare pe etichetă pe o linie separată, „Garanție (neinclusă):”, la 40x25
-   ca „+ valoare”, și **nu** intră în prețul cu TVA. Modulul de bază nu are garanție: linia apare doar
+   ca „+ valoare”, și **nu** intră în prețul cu TVA. Linia de garanție nu are captură, pentru că depinde de modulul punte. Modulul de bază nu are garanție: linia apare doar
    când un modul punte (cu `l10n_ro_sgr`) completează cârligul `_get_label_deposit()`.
 
 ### Note de monografie și raportare
