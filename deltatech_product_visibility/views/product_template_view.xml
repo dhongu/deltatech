@@ -20,7 +20,7 @@
         <field name="inherit_id" ref="product.product_template_form_view" />
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
-                <page string="Vizibilitate website" name="website_visibility">
+                <page string="Website Visibility" name="website_visibility">
                     <group>
                         <field name="website_visibility_score" widget="progressbar" readonly="1" />
                         <field name="website_visibility_level" readonly="1" />
@@ -62,19 +62,19 @@
                 <separator />
                 <filter
                     name="visibility_attention"
-                    string="Vizibilitate: necesită atenție"
+                    string="Visibility: needs attention"
                     domain="[('website_visibility_level', 'in', ['hidden', 'weak'])]"
                 />
                 <filter
                     name="visibility_hidden"
-                    string="Vizibilitate: invizibil"
+                    string="Visibility: invisible"
                     domain="[('website_visibility_level', '=', 'hidden')]"
                 />
             </filter>
             <group position="inside">
                 <filter
                     name="group_visibility_level"
-                    string="Nivel vizibilitate"
+                    string="Visibility Level"
                     context="{'group_by': 'website_visibility_level'}"
                 />
             </group>

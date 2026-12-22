@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:24+0000\n"
-"PO-Revision-Date: 2026-07-31 10:24+0000\n"
+"POT-Creation-Date: 2026-12-22 09:55+0000\n"
+"PO-Revision-Date: 2026-12-22 09:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,25 +21,14 @@ msgid "Active"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__product_template__website_visibility_level__good
-msgid "Bun"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_public_category
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__public_category
-msgid "Categorie publică"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_default_code
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__default_code
-msgid "Cod produs (SKU)"
-msgstr ""
-
-#. module: deltatech_product_visibility
 #: model:ir.model.fields,field_description:deltatech_product_visibility.field_deltatech_product_visibility_criterion__code
 msgid "Code"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_seo
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__seo
+msgid "Complete SEO (title + description + keywords)"
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -53,36 +42,8 @@ msgid "Created on"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.actions.act_window,name:deltatech_product_visibility.visibility_criterion_action
-msgid "Criterii vizibilitate produs"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:ir.model,name:deltatech_product_visibility.model_deltatech_product_visibility_criterion
-msgid "Criteriu de vizibilitate a produsului"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_detail
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_detail
-msgid "Defalcare vizibilitate"
-msgstr ""
-
-#. module: deltatech_product_visibility
 #: model_terms:ir.actions.act_window,help:deltatech_product_visibility.visibility_criterion_action
-msgid "Definește criteriile și ponderile scorului de vizibilitate"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_ecommerce_description
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__ecommerce_description
-msgid "Descriere eCommerce (scurtă)"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_website_description
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__website_description
-msgid "Descriere website (amplă)"
+msgid "Define the criteria and weights of the visibility score"
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -92,9 +53,8 @@ msgid "Display Name"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_gallery
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__gallery
-msgid "Galerie de imagini (≥ 2)"
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__product_template__website_visibility_level__good
+msgid "Good"
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -104,14 +64,20 @@ msgid "ID"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_main_image
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__main_image
-msgid "Imagine principală"
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_gallery
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__gallery
+msgid "Image gallery (≥ 2)"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_default_code
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__default_code
+msgid "Internal reference (SKU)"
 msgstr ""
 
 #. module: deltatech_product_visibility
 #: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__product_template__website_visibility_level__hidden
-msgid "Invizibil"
+msgid "Invisible"
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -125,33 +91,36 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: deltatech_product_visibility
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_main_image
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__main_image
+msgid "Main image"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/product_template.py:0
+msgid "Met"
+msgstr ""
+
+#. module: deltatech_product_visibility
 #: model:ir.model.fields,field_description:deltatech_product_visibility.field_deltatech_product_visibility_criterion__name
 msgid "Name"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_level
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_level
-#: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility
-msgid "Nivel vizibilitate"
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/visibility_criterion.py:0
+msgid "Only administrators can recompute the visibility scores."
 msgstr ""
 
 #. module: deltatech_product_visibility
 #: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__product_template__website_visibility_level__optimal
-msgid "Optim"
+msgid "Optimal"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model_terms:ir.actions.act_window,help:deltatech_product_visibility.visibility_criterion_action
-msgid ""
-"Ponderile pot fi ajustate fără cod. După modificare, folosește butonul "
-"„Recalculează scorurile\"."
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_sale_price
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__sale_price
-msgid "Preț de vânzare setat"
+#: model:ir.model.fields,help:deltatech_product_visibility.field_deltatech_product_visibility_criterion__weight
+msgid "Points granted when the criterion is met."
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -160,33 +129,49 @@ msgid "Product"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.model.fields,help:deltatech_product_visibility.field_deltatech_product_visibility_criterion__weight
-msgid "Punctele acordate când criteriul este îndeplinit."
+#: model:ir.ui.menu,name:deltatech_product_visibility.menu_visibility_criterion
+msgid "Product Visibility"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.actions.act_window,name:deltatech_product_visibility.visibility_criterion_action
+msgid "Product Visibility Criteria"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model,name:deltatech_product_visibility.model_deltatech_product_visibility_criterion
+msgid "Product Visibility Criterion"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_public_category
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__public_category
+msgid "Public category"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/product_template.py:0
+msgid "Published"
 msgstr ""
 
 #. module: deltatech_product_visibility
 #: model:ir.actions.server,name:deltatech_product_visibility.visibility_recompute_action
-msgid "Recalculează scorurile de vizibilitate"
+msgid "Recompute Visibility Scores"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_seo
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__seo
-msgid "SEO complet (titlu + descriere + cuvinte cheie)"
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_sale_price
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__sale_price
+msgid "Sales price set"
 msgstr ""
 
 #. module: deltatech_product_visibility
 #: model:ir.model.fields,help:deltatech_product_visibility.field_product_product__website_visibility_score
 #: model:ir.model.fields,help:deltatech_product_visibility.field_product_template__website_visibility_score
 msgid ""
-"Scor 0-100: cât de complet/optimizat este produsul pentru catalogul de pe "
-"website."
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_score
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_score
-msgid "Scor vizibilitate"
+"Score 0-100: how complete and optimized the product is for the website "
+"catalog."
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -195,8 +180,32 @@ msgid "Sequence"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__product_template__website_visibility_level__weak
-msgid "Slab"
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/visibility_criterion.py:0
+msgid "The visibility scores have been recomputed."
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model.constraint,message:deltatech_product_visibility.constraint_deltatech_product_visibility_criterion_weight_positive
+msgid "The weight of a criterion cannot be negative."
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model_terms:ir.actions.act_window,help:deltatech_product_visibility.visibility_criterion_action
+msgid ""
+"The weights can be changed without code. After a change, select the criteria and use\n"
+"                <b>Actions &gt; Recompute Visibility Scores</b>."
+msgstr ""
+
+#. module: deltatech_product_visibility
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/product_template.py:0
+msgid "There are no active visibility criteria."
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model.constraint,message:deltatech_product_visibility.constraint_deltatech_product_visibility_criterion_code_uniq
+msgid "There is already a criterion for this type of check."
 msgstr ""
 
 #. module: deltatech_product_visibility
@@ -205,32 +214,75 @@ msgid "Total"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_badge
-#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_badge
-msgid "Vizibilitate"
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/product_template.py:0
+msgid "Unpublished"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model:ir.ui.menu,name:deltatech_product_visibility.menu_visibility_criterion
-msgid "Vizibilitate produs"
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_badge
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_badge
+msgid "Visibility"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_detail
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_detail
+msgid "Visibility Breakdown"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_level
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_level
+#: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility
+msgid "Visibility Level"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_product__website_visibility_score
+#: model:ir.model.fields,field_description:deltatech_product_visibility.field_product_template__website_visibility_score
+msgid "Visibility Score"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility
+msgid "Visibility: invisible"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility
+msgid "Visibility: needs attention"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__product_template__website_visibility_level__weak
+msgid "Weak"
 msgstr ""
 
 #. module: deltatech_product_visibility
 #: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_form_visibility_detail
-msgid "Vizibilitate website"
+msgid "Website Visibility"
 msgstr ""
 
 #. module: deltatech_product_visibility
-#: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility
-msgid "Vizibilitate: invizibil"
-msgstr ""
-
-#. module: deltatech_product_visibility
-#: model_terms:ir.ui.view,arch_db:deltatech_product_visibility.product_template_search_visibility
-msgid "Vizibilitate: necesită atenție"
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_website_description
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__website_description
+msgid "Website description (long)"
 msgstr ""
 
 #. module: deltatech_product_visibility
 #: model:ir.model.fields,field_description:deltatech_product_visibility.field_deltatech_product_visibility_criterion__weight
 msgid "Weight"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#. odoo-python
+#: code:addons/deltatech_product_visibility/models/product_template.py:0
+msgid "What lowers the visibility"
+msgstr ""
+
+#. module: deltatech_product_visibility
+#: model:deltatech.product.visibility.criterion,name:deltatech_product_visibility.criterion_ecommerce_description
+#: model:ir.model.fields.selection,name:deltatech_product_visibility.selection__deltatech_product_visibility_criterion__code__ecommerce_description
+msgid "eCommerce description (short)"
 msgstr ""
