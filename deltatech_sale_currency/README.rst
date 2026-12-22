@@ -48,7 +48,11 @@ Key Features
 
    - Converts unit prices from the sales order's currency to the
      invoice's currency during the invoicing process.
-   - Uses the exchange rate valid on the date of the conversion.
+   - Uses the rate of the date the VAT becomes due: the invoice date, or
+     the delivery date when all the goods were delivered on one earlier
+     day (with ``sale_stock``). The prices are converted again when the
+     invoice is posted if that date changed, and posting is refused when
+     the rate is missing or too old.
    - Ensures that financial records in the accounting journal reflect
      the correct values in the desired currency.
 
@@ -73,7 +77,9 @@ Usage
 1. Create a **Sales Order** using a pricelist in a specific currency
    (e.g., USD).
 2. Ensure a **Sales Journal** with a different currency (e.g., EUR) is
-   associated with the sales order or configured as the default.
+   selected in the **Invoicing Journal** field of the sales order
+   (developer mode). When the field is empty, the invoice is in the
+   company currency.
 3. Confirm the sales order and click **Create Invoice**.
 4. The system will automatically convert the product prices from USD to
    EUR based on the current exchange rate and set the invoice's currency
@@ -112,6 +118,10 @@ Changelog
   35 para. (2)). Down payments in another currency than the final
   invoice are refused. The down payment amount in the order currency
   uses the rate of the down payment invoice, also when typed by hand.
+- A draft without invoice date, posted on another day, is dated today
+  and converted at that day's rate.
+- Credit notes keep the prices of the invoice they reverse (no
+  conversion at the credit note date).
 - Tests for posting on another day, delivery date, missing rate, down
   payments.
 

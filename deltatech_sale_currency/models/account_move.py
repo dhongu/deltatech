@@ -48,11 +48,16 @@ class AccountMove(models.Model):
                 and move.sale_currency_date != move._get_sale_currency_date()
             )
 
-    @api.depends("currency_id", "invoice_line_ids.sale_line_ids.currency_id")
+    @api.depends("currency_id", "reversed_entry_id", "invoice_line_ids.sale_line_ids.currency_id")
     def _compute_sale_source_currency_id(self):
         for move in self:
             currencies = move.invoice_line_ids.sale_line_ids.currency_id
-            if move.is_sale_document() and len(currencies) == 1 and currencies != move.currency_id:
+            if (
+                move.is_sale_document()
+                and not move.reversed_entry_id
+                and len(currencies) == 1
+                and currencies != move.currency_id
+            ):
                 move.sale_source_currency_id = currencies
             else:
                 move.sale_source_currency_id = False
@@ -66,7 +71,10 @@ class AccountMove(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         moves = super().create(vals_list)
-        for move in moves.filtered(lambda m: m.state == "draft" and not m.sale_customer_rate):
+        # credit notes keep the prices of the invoice they reverse
+        for move in moves.filtered(
+            lambda m: m.state == "draft" and not m.sale_customer_rate and not m.reversed_entry_id
+        ):
             if move.sale_source_currency_id:
                 move._sale_customer_rate_refresh()
                 move._sale_currency_reset_prices(only_other_currency=True)
@@ -311,6 +319,9 @@ class AccountMove(models.Model):
     def _sale_currency_before_post(self):
         """Bring the prices to the rate of the date the tax becomes due, as of the posting date."""
         self.ensure_one()
+        if not self.invoice_date:
+            # like Odoo does at posting: a draft created earlier is dated today, and the rate follows
+            self.invoice_date = fields.Date.context_today(self)
         date = self._get_sale_currency_date()
         typed = bool(
             self.sale_customer_rate
@@ -347,7 +358,12 @@ class AccountMove(models.Model):
         self._sale_currency_update_adjustments()
 
     def _post(self, soft=True):
-        for move in self.filtered(lambda m: m.state == "draft" and m.is_sale_document() and m.sale_source_currency_id):
+        for move in self.filtered(
+            lambda m: m.state == "draft"
+            and m.is_sale_document()
+            and m.sale_source_currency_id
+            and not m.reversed_entry_id
+        ):
             move._sale_currency_before_post()
         return super()._post(soft)
 
@@ -362,7 +378,7 @@ class AccountMove(models.Model):
 
     @api.onchange("invoice_date", "currency_id")
     def _onchange_invoice_date(self):
-        if not self.is_sale_document():
+        if not self.is_sale_document() or self.reversed_entry_id:
             return None
         typed = None
         if self.sale_source_currency_id:
@@ -387,7 +403,7 @@ class AccountMove(models.Model):
 
     @api.onchange("sale_customer_rate")
     def _onchange_sale_customer_rate(self):
-        if not self.is_sale_document():
+        if not self.is_sale_document() or self.reversed_entry_id:
             return
         if not self.sale_customer_rate and self.sale_source_currency_id:
             self._sale_customer_rate_refresh()

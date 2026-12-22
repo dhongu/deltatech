@@ -15,6 +15,8 @@
   down payment to the down payment rate (HG 1/2016, Title VII, point 35 para. (2)). Down payments in another
   currency than the final invoice are refused. The down payment amount in the order currency uses the
   rate of the down payment invoice, also when typed by hand.
+- A draft without invoice date, posted on another day, is dated today and converted at that day's rate.
+- Credit notes keep the prices of the invoice they reverse (no conversion at the credit note date).
 - Tests for posting on another day, delivery date, missing rate, down payments.
 
 ## 19.0.0.1.0 (2026-12-21)

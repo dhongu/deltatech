@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 23 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:76%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:75%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">76% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">75% code coverage</div>
     </div>
   </div>
 </div>
@@ -61,7 +61,7 @@
 </li>
 <li>
 <p><strong>Automatic Price Conversion</strong>:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Uses the exchange rate valid on the date of the conversion.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Ensures that financial records in the accounting journal reflect the correct values in the desired currency.</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Uses the rate of the date the VAT becomes due: the invoice date, or the delivery date when all the goods were delivered on one earlier day (with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>). The prices are converted again when the invoice is posted if that date changed, and posting is refused when the rate is missing or too old.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Ensures that financial records in the accounting journal reflect the correct values in the desired currency.</div></div></li></ul>
 </li>
 <li>
 <p><strong>Customer Rate on the Invoice</strong>:</p>
@@ -80,7 +80,7 @@
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
 <li>Create a <strong>Sales Order</strong> using a pricelist in a specific currency (e.g., USD).</li>
-<li>Ensure a <strong>Sales Journal</strong> with a different currency (e.g., EUR) is associated with the sales order or configured as the default.</li>
+<li>Ensure a <strong>Sales Journal</strong> with a different currency (e.g., EUR) is selected in the <strong>Invoicing Journal</strong> field of the sales order (developer mode). When the field is empty, the invoice is in the company currency.</li>
 <li>Confirm the sales order and click <strong>Create Invoice</strong>.</li>
 <li>The system will automatically convert the product prices from USD to EUR based on the current exchange rate and set the invoice's currency to EUR.</li>
 </ol>
@@ -104,6 +104,8 @@
   down payment to the down payment rate (HG 1/2016, Title VII, point 35 para. (2)). Down payments in another
   currency than the final invoice are refused. The down payment amount in the order currency uses the
   rate of the down payment invoice, also when typed by hand.</li>
+<li>A draft without invoice date, posted on another day, is dated today and converted at that day's rate.</li>
+<li>Credit notes keep the prices of the invoice they reverse (no conversion at the credit note date).</li>
 <li>Tests for posting on another day, delivery date, missing rate, down payments.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>

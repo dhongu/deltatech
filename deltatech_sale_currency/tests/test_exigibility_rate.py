@@ -221,3 +221,32 @@ class TestExigibilityRate(TransactionCase):
         final.action_post()
         self.assertFalse(final.invoice_line_ids.filtered("sale_currency_adjustment"))
         self.assertAlmostEqual(final.amount_untaxed, 500.0)
+
+    def test_draft_without_date_is_converted_at_posting_day(self):
+        """A draft created on an earlier day, with no invoice date, is dated today at posting."""
+        invoice, line = self._invoice()
+        # as if the draft had been converted yesterday, at the rate of yesterday
+        invoice.write({"invoice_date": False, "date": self.yesterday, "sale_currency_date": self.yesterday})
+        invoice.sale_customer_rate = invoice.sale_odoo_rate = 4.0
+        line.price_unit = 400.0
+        invoice.action_post()
+        self.assertEqual(invoice.invoice_date, self.today)
+        self.assertAlmostEqual(invoice.sale_customer_rate, 5.0)
+        self.assertAlmostEqual(line.price_unit, 500.0)
+
+    def test_credit_note_keeps_the_invoice_prices(self):
+        invoice, line = self._invoice()
+        invoice.action_post()
+        credit = invoice._reverse_moves([{"invoice_date": self.yesterday, "date": self.yesterday}])
+        self.assertAlmostEqual(credit.invoice_line_ids.filtered("price_unit").price_unit, line.price_unit)
+        credit.action_post()
+        self.assertAlmostEqual(credit.amount_untaxed, invoice.amount_untaxed)
+
+    def test_credit_note_date_change_keeps_the_prices(self):
+        invoice, line = self._invoice()
+        invoice.action_post()
+        credit = invoice._reverse_moves([{"invoice_date": self.today, "date": self.today}])
+        self.assertFalse(credit.sale_source_currency_id)
+        credit.invoice_date = self.yesterday
+        self.assertIsNone(credit._onchange_invoice_date())
+        self.assertAlmostEqual(credit.invoice_line_ids.filtered("price_unit").price_unit, line.price_unit)
