@@ -90,7 +90,11 @@ quantity actually taken out.
 |Transfers list with the two done internal transfers, in opposite
 directions|
 
-|Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00|
+The outgoing transfer shows the incoming one in **Replacement
+Transfer**, under **Source Document**.
+
+|Outgoing transfer: WH/Stock to Inventory adjustment, Replacement
+Transfer set to the incoming transfer, GV-OLD 4.00|
 
 |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00|
 
@@ -135,7 +139,7 @@ buttons highlighted|
 .. |Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/01_meniu_transfer.png
 .. |Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/02_asistent_completat.png
 .. |Transfers list with the two done internal transfers, in opposite directions| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/03_transferuri_efectuate.png
-.. |Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
+.. |Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
 .. |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/05_transfer_intrare.png
 .. |Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/06_nota_iesire.png
 .. |Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/07_nota_intrare.png

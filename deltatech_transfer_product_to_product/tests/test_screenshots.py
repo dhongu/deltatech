@@ -82,7 +82,7 @@ class TestTransferProductScreenshots(ScreenshotCase or object):
         cls.warehouse = aenv["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
         cls.warehouse.name = "Depozit central"
         cls.stock = cls.warehouse.lot_stock_id
-        # tipul „Transferuri interne" e arhivat fără locații multiple; asistentul îl caută activ
+        # tipul „Transferuri interne" e arhivat fără locații multiple; activ, ca să apară în meniul Transferuri
         cls.int_type = cls.warehouse.int_type_id
         cls.int_type.active = True
 
