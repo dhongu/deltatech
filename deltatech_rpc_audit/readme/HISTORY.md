@@ -1,3 +1,13 @@
+# 20.0.1.2.7 (2026-12-22)
+
+- Fix: the System Parameters `rpc_audit.enabled` and `rpc_audit.ignore_ips` now apply
+  to the `common` and `db` service calls too (authenticate, version, database
+  operations). They are read from the database the request is bound to; before, only
+  the config-file keys applied, so the audit could not be fully turned off on Odoo.sh.
+- Fix: the legacy endpoints log all the arguments of the ORM call: the keyword
+  arguments of `execute_kw` as `kwargs=...`, and every positional argument of the old
+  `execute` method (before, only the first one). The line gets a new `kwargs=` field.
+
 # 20.0.1.2.6 (2026-12-06)
 
 - Migrated to Odoo 20.0 (`dispatch_rpc` imported from `odoo.http.router`).

@@ -8,16 +8,15 @@ Open the server log (on Odoo.sh: **Logs > odoo.log**; on a self-hosted server: t
 log file) and filter on `odoo.rpc.audit`. Each external call gives one line:
 
 ```text
-INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=search_count args=[[['is_company', '=', True]]]
-INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=read args=[[1], ['name']] xff='203.0.113.7'
+INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=search_count args=[[['is_company', '=', True]]] kwargs={}
+INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=read args=[[1]] kwargs={'fields': ['name']} xff='203.0.113.7'
 INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 service=common method=authenticate
 ```
 
 - `ip`: the client address resolved by the server; `db`, `uid`: database and user id;
-  `model`, `method`: what was called; `args`: the arguments, cut at 500 characters.
-- On `/xmlrpc` and `/jsonrpc` only the positional arguments are logged: the keyword
-  arguments of `execute_kw` (such as `fields` or `limit`) are not, and the old `execute`
-  method shows only its first argument.
+  `model`, `method`: what was called; `args`: the positional arguments, `kwargs`: the
+  keyword arguments of `execute_kw` (such as `fields` or `limit`), each cut at 500
+  characters. The old `execute` method has all its arguments under `args`.
 - Calls on `/json/2/<model>/<method>` carry an extra `via=json2`. Lines without it come
   from the deprecated `/xmlrpc`, `/xmlrpc/2` or `/jsonrpc` endpoints: those are the
   integrations still to be moved to `/json/2`.
@@ -37,9 +36,8 @@ and create the key `rpc_audit.ignore_ips` with a comma-separated list of address
 Set the System Parameter `rpc_audit.enabled` to `False` (works on Odoo.sh, no rebuild),
 or the config-file key `rpc_audit_enabled = False`. Either one turns it off.
 
-System Parameters are re-read at most once a minute, and they apply to calls that
-carry a database (ORM calls and `/json/2`); the `common` and `db` service calls follow
-only the config-file keys.
+System Parameters are re-read at most once a minute. They apply to every call,
+including the `common` and `db` service calls (authenticate, version).
 
 Behind a reverse proxy, run the server with `proxy_mode` (always on for Odoo.sh), or
 every call is logged with the proxy address.
