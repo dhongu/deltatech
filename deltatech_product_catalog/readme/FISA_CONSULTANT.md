@@ -159,9 +159,11 @@ datele companiei.
 - [ ] Acțiunea **Tipăriți → Catalog produse** apare în lista de produse și în lista de categorii ale magazinului online.
 - [ ] Catalogul din produse are câte un card pentru fiecare produs bifat.
 - [ ] Un cod alternativ cu bifa **Ascuns** nu apare pe card; celelalte apar.
+- [ ] Codurile alternative vizibile sunt despărțite prin virgulă, iar o denumire sau o listă de coduri mai lungă decât cardul se termină cu `…`.
 - [ ] Produsul fără referință internă sau fără coduri vizibile are `_` pe rândul respectiv.
 - [ ] Catalogul pe o categorie cuprinde și produsele din subcategorii, inclusiv cele nepublicate, dar nu și pe cele arhivate.
 - [ ] Antetul și subsolul arată sigla, adresa, telefonul, e-mailul și codul fiscal ale companiei curente.
+- [ ] Cu utilizatorul în română, subsolul arată etichetele traduse: *Telefon:*, *E-mail:*, *Site:*, *Pagina:* și eticheta codului fiscal (*TVA:* pentru România, *CIF:* dacă țara n-are etichetă).
 - [ ] În catalog nu apar prețuri sau stocuri (dacă clientul le cere, trebuie un alt raport).
 
 ## 9. Mesaje de eroare frecvente
