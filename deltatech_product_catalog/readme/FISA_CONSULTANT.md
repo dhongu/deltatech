@@ -95,7 +95,7 @@ Bifați produsele dorite (sau bifa din antet, pentru toate), apoi apăsați
 **Găsiți pe ecran:** antetul are sigla și adresa companiei; sub el, blocul **Companie** cu
 denumirea, adresa și telefonul. Urmează cardurile, în ordinea în care erau produsele în listă.
 Pe fiecare card: imaginea, **Referința internă**, **denumirea** și **codurile alternative**
-nemarcate ca ascunse, despărțite prin spațiu. Unde lipsește referința sau nu există niciun cod
+nemarcate ca ascunse, despărțite prin virgulă. Unde lipsește referința sau nu există niciun cod
 vizibil apare o liniuță jos (`_`). În subsol: telefonul, e-mailul, site-ul, codul fiscal,
 textul de subsol al companiei și numărul paginii.
 
@@ -207,8 +207,8 @@ Regenerare:
   alternative se taie și se termină cu `…`. Codurile interne care nu trebuie văzute de client se marchează **Ascuns**.
 - Antetul și subsolul vin din datele companiei curente, nu dintr-un șablon de document; nu
   depind de **Aspectul documentelor** ales în setări.
-- Textele fixe din subsol *Email:*, *Web:* și *Page:* nu sunt traduse în română, iar eticheta
-  codului fiscal apare ca *VAT* (denumirea din țara companiei); vezi capturile 03 și 05.
+- În română, subsolul arată *Telefon:*, *E-mail:*, *Site:* și *Pagina:*. Eticheta codului fiscal
+  vine din țara companiei (*TVA:* pentru România); dacă țara nu are etichetă, apare *CIF:*.
 
 ---
 
