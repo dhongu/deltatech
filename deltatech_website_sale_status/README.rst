@@ -10,17 +10,20 @@ eCommerce Sale Order status
    !! source digest: sha256:22776ebd1a698a0d3d162dd5ddf56d33f153a8f8eb3462daf7cfc807ed422189
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Mature
+    :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_status
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-39%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_status/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-43%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_status
-    :alt: 39 automated tests · 95% code coverage
+    :alt: 43 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 The standard order status (Quotation, Sales Order, Cancelled) does not
 tell a shop customer, or the sales team, where the order is: waiting for
@@ -69,29 +72,117 @@ available in the sales analysis report.
 
 **Customer portal**: in *My Account > Sales Orders*, the order list
 shows the stage as a badge and can be filtered by **Open Orders**,
-**Closed Orders** or by each stage, and sorted by **Order Stage**. The
-**Canceled** and **Closed Orders** filters also list the cancelled
-orders. The pager keeps the selected filter.
+**Closed Orders** or by stage (Placed, In Process, Waiting availability,
+Postponed, To Be Delivery, In Delivery, Delivered, Canceled), and sorted
+by **Order Stage**. The **Canceled** and **Closed Orders** filters also
+list the cancelled orders. The pager keeps the selected filter.
 
-**Unpaid Orders**: the menu **Website > eCommerce > Unpaid Orders** also
-lists the confirmed website orders that are not fully paid.
+**Unpaid Orders**: the menu **Website > eCommerce > Orders > Unpaid
+Orders** also lists the confirmed website orders that are not fully
+paid, by the payment status added by the module
+*deltatech_sale_payment*, a dependency of this module.
 
 Limitations
 -----------
 
 - The **Returned** value exists in the stage list but no rule sets it: a
   returned order is not shown as such.
-- The *Unpaid Orders* domain uses the payment status field added by the
-  module *deltatech_sale_payment*, which is not a dependency. Without
-  that module the menu raises an error.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Choosing the Level of Detail
+----------------------------
+
+1. Go to **Sales > Configuration > Settings** and scroll to the
+   **Invoicing** section.
+2. Tick **Detailed order stage** (off by default) and click **Save**.
+
+Off, an order is **Delivered** when its transfers are validated. On, a
+website quotation sent to the customer is **Placed** and, after
+validation, the stage follows the courier status of the parcel (**Pre
+advice**, **In Delivery**) until the courier delivers it.
+
+|Sales settings, Invoicing section: the Detailed order stage option
+ticked and highlighted next to Invoicing Policy, described as Placed
+website quotations and a stage that follows the courier status|
+
+Following Orders by Stage
+-------------------------
+
+1. Open **Sales > Orders > Orders**. The **Stage** column shows a
+   coloured badge for each order, after **Invoice Status**.
+2. Open the filter menu of the search bar and use **Placed**, **In
+   process** or **To Be Delivery** to list the orders in that stage.
+
+|Sales Orders list with the Stage column: orders shown as To Be
+Delivery, Delivered, In Delivery and Waiting availability|
+
+|Filter menu of the Sales Orders list with the Placed, In process and To
+Be Delivery filters highlighted|
+
+3. Open an order. The **Stage** shows on the form under **Payment
+   Terms**. It is recomputed by itself when the order is confirmed, when
+   a transfer is validated and when the parcel status changes.
+
+|Sales order form: the Stage field highlighted under Payment Terms,
+showing To Be Delivery for a confirmed order with goods in stock|
+
+Unpaid Orders
+-------------
+
+Open **Website > eCommerce > Orders > Unpaid Orders** to see the website
+quotations sent and the confirmed website orders that are not fully
+paid, with their stage.
+
+|Unpaid Orders list: a sent quotation with the Placed stage and a sales
+order with the To Be Delivery stage, both from the website|
+
+Customer Portal
+---------------
+
+The customer opens **My Account > Sales Orders** on the website. The
+list shows the stage as a badge in the **Status** column and can be
+filtered by **Open Orders**, **Closed Orders** or by stage (Placed, In
+Process, Waiting availability, Postponed, To Be Delivery, In Delivery,
+Delivered, Canceled), and sorted by **Order Stage**.
+
+|Customer portal Sales Orders list: three orders with the To Be
+Delivery, Waiting availability and Delivered badges in the Status
+column|
+
+.. |Sales settings, Invoicing section: the Detailed order stage option ticked and highlighted next to Invoicing Policy, described as Placed website quotations and a stage that follows the courier status| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_status/static/description/en/01_setari_etapa_detaliata.png
+.. |Sales Orders list with the Stage column: orders shown as To Be Delivery, Delivered, In Delivery and Waiting availability| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_status/static/description/en/02_lista_comenzi.png
+.. |Filter menu of the Sales Orders list with the Placed, In process and To Be Delivery filters highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_status/static/description/en/03_filtre_etapa.png
+.. |Sales order form: the Stage field highlighted under Payment Terms, showing To Be Delivery for a confirmed order with goods in stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_status/static/description/en/04_comanda_etapa.png
+.. |Unpaid Orders list: a sent quotation with the Placed stage and a sales order with the To Be Delivery stage, both from the website| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_status/static/description/en/05_comenzi_neplatite.png
+.. |Customer portal Sales Orders list: three orders with the To Be Delivery, Waiting availability and Delivered badges in the Status column| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_status/static/description/en/06_portal_comenzi.png
+
 Changelog
 =========
+
+19.0.2.0.16 (2026-12-03)
+------------------------
+
+- Added the consultant sheet (``readme/FISA_CONSULTANT.md``) with
+  screenshots, the usage guide (``readme/USAGE.md``) and the demo GIF;
+  screenshot test ``tests/test_screenshots.py``.
+- Description: the Unpaid Orders limitation is removed,
+  *deltatech_sale_payment* being a dependency since 19.0.2.0.15.
+
+19.0.2.0.15 (2026-12-03)
+------------------------
+
+- Fix: *deltatech_sale_payment* is now a dependency. The Unpaid Orders
+  action filters on ``payment_status``, defined there, and failed with
+  an unknown field error when the module was installed alone.
+- Development status lowered to *Production/Stable*, that of its new
+  dependency.
 
 19.0.2.0.14 (2026-11-03)
 ------------------------

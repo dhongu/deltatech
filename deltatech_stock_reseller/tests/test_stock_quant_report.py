@@ -199,3 +199,100 @@ class TestStockQuantReport(TransactionCase):
         line = report.lines_ids.filtered(lambda l: l.product_id == self.product)
         self.assertEqual(line.price_reseller, 100.0)
         self.assertEqual(line.reseller_currency_id, self.env.company.currency_id)
+
+    def _create_product_with_stock(self, qty, **vals):
+        values = {"name": "Test Product Stock", "is_storable": True, "list_price": 100.0}
+        values.update(vals)
+        product = self.env["product.product"].create(values)
+        self.env["stock.quant"].with_context(inventory_mode=True).create(
+            {"product_id": product.id, "location_id": self.stock_location.id, "inventory_quantity": qty}
+        ).action_apply_inventory()
+        return product
+
+    def test_06_description_plain_text(self):
+        """RESELLER-003: the internal description (Html) is shown as plain text"""
+        product = self._create_product_with_stock(5.0, description="<p>Garanție <b>24 luni</b></p>")
+        report = self._create_report()
+        report.compute_data_for_report()
+        line = report.lines_ids.filtered(lambda l: l.product_id == product)
+        self.assertEqual(line.description, "Garanție 24 luni")
+        self.assertNotIn("<", line.description)
+
+        # a product without description keeps the column empty
+        line = report.lines_ids.filtered(lambda l: l.product_id == self.product)
+        self.assertFalse(line.description)
+
+    def test_07_reseller_price_for_one_unit(self):
+        """RESELLER-004: the reseller price is the unit price, not the volume price of the free stock"""
+        product = self._create_product_with_stock(120.0)
+        pricelist = self.env["product.pricelist"].create(
+            {
+                "name": "Volume Pricelist",
+                "item_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "compute_price": "formula",
+                            "base": "list_price",
+                            "min_quantity": 100.0,
+                            "price_discount": 20.0,
+                        },
+                    )
+                ],
+            }
+        )
+        report = self._create_report(pricelist_id=pricelist.id)
+        report.compute_data_for_report()
+        line = report.lines_ids.filtered(lambda l: l.product_id == product)
+        self.assertEqual(line.qty, 120.0)
+        self.assertEqual(line.price_reseller, 100.0)
+
+    def test_08_prices_not_summed_on_groups(self):
+        """RESELLER-005: unit prices are not summed on the group rows"""
+        report = self._create_report()
+        report.compute_data_for_report()
+        groups = self.env["stock.quant.report.value"].formatted_read_group(
+            [("report_id", "=", report.id)], ["categ_id"], ["qty:sum"]
+        )
+        self.assertTrue(groups)
+        fields_info = self.env["stock.quant.report.value"].fields_get(["list_price", "price_reseller", "qty"])
+        self.assertFalse(fields_info["list_price"].get("aggregator"))
+        self.assertFalse(fields_info["price_reseller"].get("aggregator"))
+        self.assertEqual(fields_info["qty"].get("aggregator"), "sum")
+
+    def test_09_list_price_includes_variant_extra(self):
+        """RESELLER-006: the list price is the variant price, including the attribute extra price"""
+        attribute = self.env["product.attribute"].create({"name": "Test Size", "create_variant": "always"})
+        value_s, value_l = self.env["product.attribute.value"].create(
+            [
+                {"name": "S", "attribute_id": attribute.id},
+                {"name": "L", "attribute_id": attribute.id},
+            ]
+        )
+        template = self.env["product.template"].create(
+            {
+                "name": "Test Variant Product",
+                "is_storable": True,
+                "list_price": 100.0,
+                "attribute_line_ids": [
+                    (0, 0, {"attribute_id": attribute.id, "value_ids": [(6, 0, [value_s.id, value_l.id])]}),
+                ],
+            }
+        )
+        template.attribute_line_ids.product_template_value_ids.filtered(
+            lambda v: v.product_attribute_value_id == value_l
+        ).price_extra = 50.0
+        variant_l = template.product_variant_ids.filtered(
+            lambda p: p.product_template_attribute_value_ids.product_attribute_value_id == value_l
+        )
+        self.env["stock.quant"].with_context(inventory_mode=True).create(
+            {"product_id": variant_l.id, "location_id": self.stock_location.id, "inventory_quantity": 3.0}
+        ).action_apply_inventory()
+
+        report = self._create_report()
+        report.compute_data_for_report()
+        line = report.lines_ids.filtered(lambda l: l.product_id == variant_l)
+        self.assertEqual(line.list_price, 150.0)
+        self.assertEqual(line.price_reseller, 135.0)
+        self.assertLessEqual(line.price_reseller, line.list_price)

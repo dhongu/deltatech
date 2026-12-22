@@ -73,3 +73,5 @@ This module depends on:
 ## Integration
 
 The module works seamlessly with Odoo's standard POS features and can be combined with other POS extensions for enhanced functionality.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

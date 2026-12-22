@@ -12,16 +12,20 @@ Key Features
 
 2.  **Automatic Price Conversion**:
     *   Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.
-    *   Uses the exchange rate valid on the date of the conversion.
+    *   Uses the rate of the date the VAT becomes due: the invoice date, or the delivery date when all the goods were delivered on one earlier day (with `sale_stock`). The prices are converted again when the invoice is posted if that date changed, and posting is refused when the rate is missing or too old.
     *   Ensures that financial records in the accounting journal reflect the correct values in the desired currency.
 
-3.  **Cross-Module Integration**:
+3.  **Customer Rate on the Invoice**:
+    *   When the invoice lines come from orders in another currency, the invoice shows a **Customer Rate** row (e.g. `5.3491 RON per 1 EUR`), filled in with the Odoo rate of the invoice date.
+    *   Type another rate (e.g. the one agreed with the customer) and the prices are recomputed at once; changing the invoice date brings back the Odoo rate, with a warning when a typed rate is replaced.
+
+4.  **Cross-Module Integration**:
     *   Seamlessly integrates with both the **Sales** and **Accounting** modules to ensure a consistent data flow.
 
 Usage
 =====
 
 1.  Create a **Sales Order** using a pricelist in a specific currency (e.g., USD).
-2.  Ensure a **Sales Journal** with a different currency (e.g., EUR) is associated with the sales order or configured as the default.
+2.  Ensure a **Sales Journal** with a different currency (e.g., EUR) is selected in the **Invoicing Journal** field of the sales order (developer mode). When the field is empty, the invoice is in the company currency.
 3.  Confirm the sales order and click **Create Invoice**.
 4.  The system will automatically convert the product prices from USD to EUR based on the current exchange rate and set the invoice's currency to EUR.

@@ -99,6 +99,20 @@ class Website(models.Model):
             parts.append(address)
         return f"Contact: {' · '.join(parts)}" if parts else ""
 
+    def _get_llms_txt_menu_names(self, pages):
+        """Names of the pages in the current language, by url.
+
+        The name of a page is the name of its view, which is not translated; the menu item that
+        points to the page is, so it gives the name the visitors of the site see.
+        """
+        menus = (
+            self.env["website.menu"]
+            .sudo()
+            .search([("website_id", "=", self.id), ("url", "in", pages.mapped("url"))], order="sequence desc, id desc")
+        )
+        # the first menu by sequence wins: iterate in reverse so that it overwrites the others
+        return {menu.url: menu.name for menu in menus if menu.name}
+
     def _get_llms_txt_sections(self):
         """List of (title, [(name, absolute url, note)]): other modules add their sections."""
         base_url = self.get_base_url()
@@ -112,7 +126,11 @@ class Website(models.Model):
             order="url",
             limit=LLMS_TXT_LINK_LIMIT,
         )
-        page_links = [(page.name, base_url + page.url, self._get_llms_txt_page_description(page)) for page in pages]
+        menu_names = self._get_llms_txt_menu_names(pages)
+        page_links = [
+            (menu_names.get(page.url) or page.name, base_url + page.url, self._get_llms_txt_page_description(page))
+            for page in pages
+        ]
         sections = [(self.env._("Pages"), page_links)]
         # the shop is optional: the module only needs `website`
         if "product.public.category" in self.env:

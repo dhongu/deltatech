@@ -24,13 +24,13 @@
 </div>
 
 
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Happy with this module?</span> A rating on this page helps other Odoo users find it and tells our developers what works. Thank you!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -64,7 +64,17 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">19.0.1.0.15</span></h2>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.17 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
+<ul>
+<li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.16 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
+<ul>
+<li>The product page no longer shows "Delivery in NaN weeks" for a product in
+  stock with a Delivery Time over 7 days: it shows the delivery time in weeks
+  ("Delivery in 2 weeks" for 14 days).</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-23)</span></h2>
 <ul>
 <li>The upgrade to 19.0.1.0.12 no longer fails with "violates foreign key
   constraint ir_ui_view_inherit_id_fkey" on databases where views were added
@@ -75,7 +85,11 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
   the shop card: the new stock status is not enabled there. The other copies
   are removed as before.</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">19.0.1.0.13</span></h2>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
+<ul>
+<li>Listed on Odoo Apps as <em>Website Stock Availability</em> (was <em>eCommerce Stock Availability</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_website_stock_availability</code> does not change.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.13 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>The stock badge on the product page ("4 Units in stock", shown under the
   availability threshold) gets a style picked from the website builder, in the
@@ -84,7 +98,7 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
   only ("Limited stock", without the quantity). The new styles take their
   colors from the website theme, so they stay readable on dark themes.</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">19.0.1.0.12</span></h2>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-21)</span></h2>
 <ul>
 <li>The stock status on the shop product card is configured from the website
   builder, in the "Products Design" panel: shown as text, LED or LED with text,
@@ -92,7 +106,7 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
   or red for products not in stock. Websites that had the "Product Available"
   card badge active keep it, as text above the price.</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">19.0.1.0.11</span></h2>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
 <ul>
 <li>The vendor stock and lead time on the product page now come from the supplier
   that really applies to the selected variant: suppliers of another variant, of
@@ -102,14 +116,9 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
   in the unit of the cart line (a line of one dozen with six units in stock is no
   longer shown as "Immediate delivery").</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">19.0.1.0.10</span></h2>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
 <ul>
 <li>Own module icon, instead of the generic gears it had.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">History</span></h2>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
-<ul>
-<li>Listed on Odoo Apps as <em>Website Stock Availability</em> (was <em>eCommerce Stock Availability</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_website_stock_availability</code> does not change.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-07-30)</span></h2>
 <ul>
@@ -142,16 +151,16 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
 
 
 <div class="rounded-4 px-4 py-3 mt-4 mb-3" style="background-color:#ffffff;color:#212529;border:2px solid #006F42;border-left-width:10px;">
-  <h2 class="fw-bold mb-2" style="color:#006F42;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; Terrabit support customers don't pay for the modules</h2>
-  <p class="mb-0" style="font-size:16px;line-height:1.55;">The Terrabit support subscription includes access to our whole module portfolio, with no separate purchase, together with upgrades to every new Odoo version and support from the developers who build them.</p>
+  <h2 class="fw-bold mb-2" style="color:#006F42;font-size:22px;letter-spacing:-0.2px;border:none;">&#10003; Included in the Terrabit support subscription</h2>
+  <p class="mb-0" style="font-size:16px;line-height:1.55;">If Terrabit is your Odoo implementation partner, your support subscription includes the right to use this module and every other Terrabit module, with no separate purchase. The modules are kept up to date with each new Odoo version and supported by the developers who build them.</p>
 </div>
 
 
@@ -167,7 +176,7 @@ pe imagine sau l&#226;ng&#259; pre&#539;, cu portocaliu, gri sau ro&#537;u pentr
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

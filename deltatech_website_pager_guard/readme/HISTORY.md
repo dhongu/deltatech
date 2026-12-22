@@ -1,8 +1,6 @@
-# 19.0.1.1.1
+## 19.0.1.1.1 (2026-09-29)
 
 - Own module icon, instead of the generic gears it had.
-
-# History
 
 ## 19.0.1.1.0 (2026-09-26)
 

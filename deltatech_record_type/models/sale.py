@@ -28,10 +28,30 @@ class SaleOrder(models.Model):
                     )
         return super().action_confirm()
 
+    def _get_so_type_values(self):
+        self.ensure_one()
+        return {
+            default_value.field_name: safe_eval(default_value.field_value)
+            for default_value in self.so_type.default_values_ids
+        }
+
     @api.onchange("so_type")
     def _onchange_so_type(self):
-        for default_value in self.so_type.default_values_ids:
-            self[default_value.field_name] = safe_eval(default_value.field_value)
+        for field_name, value in self._get_so_type_values().items():
+            self[field_name] = value
+
+    def _compute_field_value(self, field):
+        # the values of the order type are kept on quotations when the standard recomputes them,
+        # e.g. choosing the customer changes the salesperson, the sales team and the warehouse
+        res = super()._compute_field_value(field)
+        field_names = {f.name for f in self.pool.field_computed.get(field, [field])}
+        for order in self:
+            if not order.so_type or order.state not in ("draft", "sent"):
+                continue
+            for field_name, value in order._get_so_type_values().items():
+                if field_name in field_names:
+                    order[field_name] = value
+        return res
 
     @api.depends("so_type")  # need a depends or it won't trigger the compute on new
     def _compute_show_so_type(self):

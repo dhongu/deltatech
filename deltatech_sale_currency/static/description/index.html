@@ -24,13 +24,13 @@
 </div>
 
 
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -61,7 +61,14 @@
 </li>
 <li>
 <p><strong>Automatic Price Conversion</strong>:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Uses the exchange rate valid on the date of the conversion.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Ensures that financial records in the accounting journal reflect the correct values in the desired currency.</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Uses the rate of the date the VAT becomes due: the invoice date, or the delivery date when all the goods were delivered on one earlier day (with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>). The prices are converted again when the invoice is posted if that date changed, and posting is refused when the rate is missing or too old.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Ensures that financial records in the accounting journal reflect the correct values in the desired currency.</div></div></li></ul>
+</li>
+<li>
+<p><strong>Customer Rate on the Invoice</strong>:</p>
+<ul>
+<li>When the invoice lines come from orders in another currency, the invoice shows a <strong>Customer Rate</strong> row (e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">5.3491 RON per 1 EUR</code>), filled in with the Odoo rate of the invoice date.</li>
+<li>Type another rate (e.g. the one agreed with the customer) and the prices are recomputed at once; changing the invoice date brings back the Odoo rate, with a warning when a typed rate is replaced.</li>
+</ul>
 </li>
 <li>
 <p><strong>Cross-Module Integration</strong>:</p>
@@ -73,13 +80,44 @@
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
 <li>Create a <strong>Sales Order</strong> using a pricelist in a specific currency (e.g., USD).</li>
-<li>Ensure a <strong>Sales Journal</strong> with a different currency (e.g., EUR) is associated with the sales order or configured as the default.</li>
+<li>Ensure a <strong>Sales Journal</strong> with a different currency (e.g., EUR) is selected in the <strong>Invoicing Journal</strong> field of the sales order (developer mode). When the field is empty, the invoice is in the company currency.</li>
 <li>Confirm the sales order and click <strong>Create Invoice</strong>.</li>
 <li>The system will automatically convert the product prices from USD to EUR based on the current exchange rate and set the invoice's currency to EUR.</li>
 </ol>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.2.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Posting a customer invoice converts the order prices again when the date of the rate changed since the
+  draft (draft created on another day, batch or RPC posting); the old and new rate are written in the
+  chatter. A draft shows a warning and a button <em>Convert again at the current rate</em>.</li>
+<li>The rate date is the date the tax becomes due: the invoice date, or the delivery date when all the goods
+  were delivered on one day before the invoice date (needs <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>). Goods delivered on different days
+  keep the invoice date, with a chatter note.</li>
+<li>Posting is refused when there is no rate for the date or before it, or when the latest rate is older
+  than 4 days (system parameter <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_currency.max_rate_age_days</code>), instead of converting at
+  another rate.</li>
+<li>Prices typed by hand on the invoice lines are kept at posting, with a chatter note.</li>
+<li>Final invoice with down payments: the down payment line is reversed with the amount of the down payment
+  invoices, not converted again, and a <em>Base adjustment</em> line brings the part of the delivery covered by the
+  down payment to the down payment rate (HG 1/2016, Title VII, point 35 para. (2)). Down payments in another
+  currency than the final invoice are refused. The down payment amount in the order currency uses the
+  rate of the down payment invoice, also when typed by hand.</li>
+<li>A draft without invoice date, posted on another day, is dated today and converted at that day's rate.</li>
+<li>Credit notes keep the prices of the invoice they reverse (no conversion at the credit note date).</li>
+<li>Tests for posting on another day, delivery date, missing rate, down payments.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>
+<ul>
+<li>New <strong>Customer Rate</strong> on customer invoices created from orders in another currency: shows the rate
+  used for the order prices (invoice currency for 1 unit of the order currency), filled in with the
+  Odoo rate of the invoice date and editable while the invoice is a draft. A typed rate reprices the
+  lines from the order; changing the invoice date brings back the Odoo rate and warns when a typed
+  rate is replaced. Same behaviour as <em>Vendor Rate</em> in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_purchase_currency</code>.</li>
+<li>The invoice prices are set from the order at the invoice date rate also when the invoice is created
+  by code, not only on screen.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>Sale Invoice Currency</em> (was <em>Sale Currency</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_currency</code> does not change.</li>
@@ -110,8 +148,8 @@
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
@@ -129,7 +167,7 @@
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

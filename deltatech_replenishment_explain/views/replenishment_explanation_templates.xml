@@ -8,7 +8,8 @@
             <p class="text-muted mb-3">
                 <t t-out="location_name" /> · <t t-out="warehouse_name" />
                 · <span t-attf-class="badge text-bg-#{'info' if trigger == 'auto' else 'secondary'}">
-                    <t t-out="'Auto' if trigger == 'auto' else 'Manual'" />
+                    <t t-if="trigger == 'auto'">Auto</t>
+                    <t t-else="">Manual</t>
                 </span>
             </p>
 
@@ -47,11 +48,9 @@
                       stroke="#198754" stroke-width="1.5" stroke-dasharray="3,2" />
                 <text t-att-x="diagram['max_x']" t-attf-y="#{diagram['bar_y']-6}"
                       font-size="10" fill="#198754" text-anchor="middle">Max <t t-out="max_qty" /></text>
-                <!-- forecast / to-order legend -->
-                <text x="12" t-attf-y="#{diagram['bar_y']+diagram['bar_h']+30}" font-size="10" fill="#0d6efd">
-                    ▆ Forecast <t t-out="forecast" /></text>
-                <text t-if="below_min" x="150" t-attf-y="#{diagram['bar_y']+diagram['bar_h']+30}"
-                      font-size="10" fill="#fd7e14">▆ To order <t t-out="qty_to_order" /></text>
+                <!-- forecast / to-order legend: on the title row, clear of the timeline labels -->
+                <text x="130" y="20" font-size="10" fill="#0d6efd">▆ Forecast <t t-out="forecast" /></text>
+                <text t-if="below_min" x="270" y="20" font-size="10" fill="#fd7e14">▆ To order <t t-out="qty_to_order" /></text>
 
                 <!-- horizon timeline: today -> lead-time boundary -> lead horizon -->
                 <line t-att-x1="diagram['today_x']" t-att-x2="diagram['horizon_x']"

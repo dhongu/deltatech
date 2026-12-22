@@ -1,3 +1,16 @@
+## 19.0.2.10.15 (2026-12-22)
+
+- Tests: aligned with the standard move reference, which names the user assigned to the count.
+
+## 19.0.2.10.14 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.2.10.13 (2026-12-11)
+
+- The *Production Lot* and *Package* columns of the inventory reports (*Inventory Diff* and
+  *Inventory Position*) are hidden, per location table, when none of its lines has a value.
+
 ## 19.0.2.10.12 (2026-12-02)
 
 - *Confirm Inventory* keeps the lot, owner and package of each quant on the generated inventory

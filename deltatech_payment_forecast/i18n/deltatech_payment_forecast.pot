@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:23+0000\n"
-"PO-Revision-Date: 2026-07-31 10:23+0000\n"
+"POT-Creation-Date: 2026-12-16 09:42+0000\n"
+"PO-Revision-Date: 2026-12-16 09:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -49,6 +49,12 @@ msgid "Currency"
 msgstr ""
 
 #. module: deltatech_payment_forecast
+#: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__outgoing
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
+msgid "Customer receipts"
+msgstr ""
+
+#. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__days
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
 msgid "Days"
@@ -79,12 +85,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__id
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast_wizard__id
 msgid "ID"
-msgstr ""
-
-#. module: deltatech_payment_forecast
-#: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__incoming
-#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Vendor payments"
 msgstr ""
 
 #. module: deltatech_payment_forecast
@@ -130,6 +130,11 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: deltatech_payment_forecast
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
+msgid "Manual run"
+msgstr ""
+
+#. module: deltatech_payment_forecast
 #: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__move_type
 msgid "Move Type"
 msgstr ""
@@ -140,14 +145,14 @@ msgid "Move type"
 msgstr ""
 
 #. module: deltatech_payment_forecast
-#: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__outgoing
-#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
-msgid "Customer receipts"
+#: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__partner_id
+msgid "Partner"
 msgstr ""
 
 #. module: deltatech_payment_forecast
-#: model:ir.model.fields,field_description:deltatech_payment_forecast.field_payment_forecast__partner_id
-msgid "Partner"
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_graph
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_pivot
+msgid "Payment Forecast"
 msgstr ""
 
 #. module: deltatech_payment_forecast
@@ -183,8 +188,19 @@ msgid "Payment forecast wizard"
 msgstr ""
 
 #. module: deltatech_payment_forecast
+#: model:ir.actions.server,name:deltatech_payment_forecast.ir_cron_payment_forecast_60_ir_actions_server
+msgid "Payment forecast: 60 days"
+msgstr ""
+
+#. module: deltatech_payment_forecast
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_wizard_form
 msgid "Report Options"
+msgstr ""
+
+#. module: deltatech_payment_forecast
+#: model:ir.model.fields.selection,name:deltatech_payment_forecast.selection__payment_forecast__move_type__incoming
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
+msgid "Vendor payments"
 msgstr ""
 
 #. module: deltatech_payment_forecast

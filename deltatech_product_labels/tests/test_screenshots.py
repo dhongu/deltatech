@@ -101,6 +101,15 @@ class TestProductLabelsScreenshots(ScreenshotCase or object):
         cls.cana = product("Cană ceramică 350 ml", "CAN-350", "5940000001018", 39.0)
         cls.termos = product("Termos inox 0,5 l", "TRM-050", "5940000001025", 89.0)
         cls.ulei = product("Ulei de măsline extravirgin 1 l", "ULM-001", "5940000001032", 64.0, "lot")
+        # produs cu preț pe unitatea de măsură: 500 g la 10,00 lei fără TVA -> 24,20 lei / kg cu TVA
+        cls.cafea = product("Cafea măcinată 500 g", "CAF-500", "5940000001049", 10.0)
+        cls.cafea.write(
+            {
+                "label_net_content": 500.0,
+                "label_net_content_uom_id": env.ref("uom.product_uom_gram").id,
+                "label_unit_price_uom_id": env.ref("uom.product_uom_kgm").id,
+            }
+        )
         for template, qty in ((cls.cana, 40), (cls.termos, 15)):
             env["stock.quant"]._update_available_quantity(template.product_variant_id, cls.location, qty)
         cls.lots = env["stock.lot"]
@@ -278,6 +287,7 @@ class TestProductLabelsScreenshots(ScreenshotCase or object):
         report_a4 = "deltatech_product_labels.product_product_label_a4_3x8"
         report_40 = "deltatech_product_labels.product_product_label_40x25"
         report_100 = "deltatech_product_labels.product_product_label_100x50"
+        unit_wizard = self._wizard("product.template", self.cafea | self.cana)
         shots = [
             self._form(
                 self.act_product,
@@ -301,6 +311,17 @@ class TestProductLabelsScreenshots(ScreenshotCase or object):
                 "07_asistent_din_receptie.png",
                 highlight=[".modal div[name='auto_generate_lots']", ".modal button[name='print_labels']"],
             ),
+            self._form(
+                self.act_product,
+                self.cafea,
+                "15_produs_eticheta_de_raft.png",
+                highlight=[
+                    "div[name='label_net_content']",
+                    "div[name='label_net_content_uom_id']",
+                    "div[name='label_unit_price_uom_id']",
+                ],
+            ),
+            self.report_shot(report_a4, unit_wizard, "16_eticheta_pret_unitar.png", eval=outline),
         ]
         self.capture_screenshots(shots, hide_systray=True)
 

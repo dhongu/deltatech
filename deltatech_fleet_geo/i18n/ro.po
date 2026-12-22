@@ -76,3 +76,20 @@ msgstr "Vehicul"
 #: model:ir.model,name:deltatech_fleet_geo.model_fleet_vehicle_location
 msgid "vehicle Location"
 msgstr "Locația vehiculului"
+
+#. module: deltatech_fleet_geo
+#. odoo-python
+#: code:addons/deltatech_fleet_geo/models/fleet.py:0
+msgid "No GPS connector gave a position for %(vehicles)s."
+msgstr "Niciun conector GPS nu a dat o poziție pentru %(vehicles)s."
+
+#. module: deltatech_fleet_geo
+#. odoo-python
+#: code:addons/deltatech_fleet_geo/models/fleet.py:0
+msgid "Position updated for %(count)s vehicle(s)."
+msgstr "Poziția a fost actualizată pentru %(count)s vehicul(e)."
+
+#. module: deltatech_fleet_geo
+#: model:ir.model.fields,field_description:deltatech_fleet_geo.field_fleet_vehicle_location__speed
+msgid "Speed (km/h)"
+msgstr "Viteză (km/h)"

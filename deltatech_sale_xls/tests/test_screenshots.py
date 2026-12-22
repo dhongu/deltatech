@@ -5,7 +5,7 @@
 # pentru readme/USAGE.md (EN), plus GIF-ul demo al paginii Apps (EN).
 #
 # Seedează două comenzi: una cu produse comandate (înainte de import) și una în care un fișier
-# Excel a actualizat cantitățile și prețurile, cu produs dublat și rânduri sărite.
+# Excel a actualizat cantitățile și prețurile, cu rânduri sărite.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_sale_xls,l10n_ro_doc_screenshots \
@@ -96,17 +96,17 @@ class TestSaleXlsScreenshots(AccountTestInvoicingCommon, ScreenshotCase or objec
 
         # Comanda înainte de import
         cls.order_before = make_order([(cls.hartie, 10, 25.0), (cls.dosar, 50, 3.5), (cls.pix, 100, 1.2)])
-        # Comanda după import: cantitățile din fișier, produs dublat în fișier și rânduri sărite
+        # Comanda după import: cantitățile din fișier și rânduri sărite
         cls.order_after = make_order([(cls.hartie, 10, 25.0), (cls.dosar, 50, 3.5), (cls.pix, 100, 1.2)])
         fields = ["product_id", "product_uom_qty", "price_unit"]
         data = [
             ["[HAR-A4] Hârtie copiator A4", "20", "24.0"],
             ["[DOS-PL] Dosar plastic", "80", "3.2"],
-            ["[DOS-PL] Dosar plastic", "90", "3.0"],
             ["[CAP-01] Capsator", "5", "18.0"],
             ["[XXX] Produs inexistent", "1", "1.0"],
         ]
-        env["sale.order.line"].with_context(default_order_id=cls.order_after.id).load(fields, data)
+        result = env["sale.order.line"].with_context(default_order_id=cls.order_after.id).load(fields, data)
+        assert result["ids"], result["messages"]
         env.cr.flush()
 
     def _shots(self):

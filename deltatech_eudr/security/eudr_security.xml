@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_eudr_manager" model="res.groups">
+        <field name="name">EUDR Manager</field>
+        <field name="comment">Maintains EUDR statements, production places, Annex I headings and the register.</field>
+    </record>
+    <record id="stock.group_stock_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_eudr_manager'))]" />
+    </record>
+</odoo>

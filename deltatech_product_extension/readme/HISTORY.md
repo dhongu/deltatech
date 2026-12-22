@@ -1,3 +1,7 @@
+## 19.0.1.1.3 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.2 (2026-11-02)
 
 - Apps Store description: Dimensions is a free-text field and does not calculate the volume; for numeric dimensions with volume, see Product Dimensions. The fields' location on the product form is described exactly.

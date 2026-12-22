@@ -1,3 +1,7 @@
+## 19.0.1.3.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.5 (2026-10-17)
 
 - PACKMAT-001: the packaging quantities of an invoice line are now computed in the unit of measure of the product. A line invoiced in another unit (for example one dozen of a product configured per unit) reported the material of a single unit instead of twelve.

@@ -37,8 +37,16 @@ numele loturilor înainte de tipărire, iar machetele ZPL pentru imprimante Zebr
   doar tipărește lotul; evidența loturilor rămâne în modulul **Inventar**.
 - Machetele A4 3x8, 40x25 și 100x50 tipăresc **prețul cu TVA**, cu moneda și, pe A4 și 100x50, mențiunea
   „TVA inclus / unitatea de măsură”. Prețul cu toate taxele incluse este cel cerut la vânzarea către
-  consumatori (OG nr. 99/2000, Legea nr. 296/2004 privind Codul consumului). Prețul unitar pe kg/l, unde
-  este cerut, nu se calculează de modul. Un produs fără preț iese fără bloc de preț.
+  consumatori (OG nr. 99/2000, Legea nr. 296/2004 privind Codul consumului). Un produs fără preț iese fără bloc de preț.
+- **Prețul pe unitatea de măsură** (kg, l, m...) se tipărește lângă prețul de vânzare, când produsul
+  are conținut net și unitate de referință completate. Directiva 98/6/CE, art. 3, cere acest preț lângă
+  prețul de vânzare și nu-l cere când e identic cu el; de aceea modulul nu-l tipărește când conținutul
+  net este egal cu unitatea de referință. Actul național (HG nr. 947/2000 și modificările) **nu a fost
+  confirmat pe text consolidat**; verificați-l înainte de a-l invoca față de client.
+- **Garanția SGR** nu face parte din prețul cu TVA (Codul fiscal, art. 315^5 alin. (2); confirmat de
+  Pacioli) și se tipărește separat. Modulul de bază nu are garanție: oferă doar cârligul
+  `_get_label_deposit()`, pe care îl completează un modul punte cu `l10n_ro_sgr`. Cerințele HG nr.
+  1074/2021 privind afișarea garanției **nu au fost confirmate**.
 
 ## 3. Utilizatori și roluri
 
@@ -87,7 +95,11 @@ Modulul **nu generează note contabile** și nu atinge conturi. Date minime pent
 4. Opțional: dacă vreți ca butonul standard **Tipărire Etichete** al produsului să deschidă asistentul
    Odoo în locul celui din modul, setați parametrul de sistem `terrabit_labels.override_print_button`
    (secțiunea 6, pasul 10).
-5. Opțional, pentru imprimantele Zebra: machetele ZPL se definesc la implementare, ca rapoarte de tip
+5. Opțional, pentru prețul pe unitatea de măsură: pe formularul produsului, în grupul **Eticheta de
+   raft**, completați **Conținut net** (ex. 500), unitatea lui (ex. g) și **Unitate de referință
+   preț unitar** (ex. kg). Prețul unitar se calculează din prețul cu TVA: produsul de 10,00 lei + TVA 21% (12,10 lei) cu 500 g iese cu „24,20 lei / kg”. Unitățile trebuie să
+   fie de același fel (greutate cu greutate, volum cu volum), iar conținutul pozitiv.
+6. Opțional, pentru imprimantele Zebra: machetele ZPL se definesc la implementare, ca rapoarte de tip
    **Text** pe modelul asistentului (`product.product.label`); dimensiunea etichetei se trece pe raport
    (secțiunea 6, pasul 8).
 
@@ -153,6 +165,10 @@ pe pagina ei, la dimensiunea rolei (chenarul punctat din capturi marchează marg
 Verificați pe primele etichete că imprimanta are formatul de hârtie corect (A4 la coli, rola de
 40×25 sau 100×50 la imprimanta termică) și că scanerul citește codul de bare, înainte de a tipări
 tot lotul.
+
+Pe toate cele trei machete eticheta mai poate avea, sub prețul cu TVA, **prețul pe unitatea de măsură**
+(când produsul are conținut net, pasul 11) și, separat, **garanția** (când un modul punte o completează).
+Fără aceste date, eticheta arată ca până acum. Garanția se tipărește independent de blocul de preț.
 
 ### Pasul 4 — Etichete pentru o comandă de vânzare
 
@@ -255,6 +271,29 @@ din **Etichete produs** (primul rând al meniului ⚙). Ștergeți parametrul sa
 
 ![Parametrul de sistem „terrabit_labels.override_print_button” cu valoarea False](screenshots/14_parametru_buton_etichete.png)
 
+### Pasul 11 — Prețul pe unitatea de măsură pe eticheta de raft
+
+1. Deschideți produsul din **Inventar → Produse → Produse**. În fila **Informații generale**, în josul
+   paginii, pe stânga, găsiți grupul **Eticheta de raft**. Completați **Conținut net** ① (ex. 500),
+   unitatea lui ② (ex. g) și **Unitate de referință preț unitar** ③ (ex. kg). Salvați.
+2. Unitățile trebuie să fie de același fel (greutate cu greutate, volum cu volum), iar conținutul
+   pozitiv; altfel Odoo refuză salvarea (secțiunea 9).
+
+![Formularul produsului „Cafea măcinată 500 g”, grupul „Eticheta de raft”, cu conținutul net 500 g și referința kg](screenshots/15_produs_eticheta_de_raft.png)
+
+3. Deschideți asistentul **Etichete produs** (pasul 1) și tipăriți pe oricare dintre machetele A4 3x8,
+   100x50 și 40x25. Un produs de 10,00 lei fără TVA (12,10 lei cu TVA 21%), cu 500 g, iese cu prețul cu TVA și, sub el,
+   „24,20 lei / kg”. La 40x25, prețul unitar este în corp mic sub preț.
+4. Prețul unitar **nu se tipărește** când produsul nu are conținut net sau când conținutul net este
+   egal cu unitatea de referință (de exemplu 1 kg cu referință kg): atunci coincide cu prețul de
+   vânzare (Directiva 98/6/CE, art. 3).
+
+![Coala A4 3x8 cu eticheta cafelei: 12,10 cu TVA și 24,20 / kg dedesubt](screenshots/16_eticheta_pret_unitar.png)
+
+5. **Garanția** (de exemplu SGR) apare pe etichetă pe o linie separată, „Garanție (neinclusă):”, la 40x25
+   ca „+ valoare”, și **nu** intră în prețul cu TVA. Linia de garanție nu are captură, pentru că depinde de modulul punte. Modulul de bază nu are garanție: linia apare doar
+   când un modul punte (cu `l10n_ro_sgr`) completează cârligul `_get_label_deposit()`.
+
 ### Note de monografie și raportare
 
 Modulul **nu înregistrează nicio notă contabilă** și nu modifică stocul. Generarea loturilor de la
@@ -301,6 +340,12 @@ hârtie al machetei, crearea machetelor ZPL de client și validarea recepției.
 - [ ] Din lot, **Nr. etich.** = stocul lotului.
 - [ ] **Previzualizare** apare doar la machetele ZPL (Text) și deschide un PDF cu eticheta la
       dimensiunea de pe raport.
+- [ ] Un produs de 10,00 lei fără TVA, cu conținut net 500 g și referință kg, iese cu prețul cu TVA împărțit la 0,5 kg (ex. 12,10 lei → „24,20 / kg”) sub
+      preț pe A4 3x8, 100x50 și 40x25; un produs cu conținut net 1 kg și referință kg iese fără
+      preț unitar.
+- [ ] Cu un modul punte care completează `_get_label_deposit()`, eticheta arată „Garanție (neinclusă):”
+      (la 40x25, „+ valoare”) separat, iar prețul cu TVA rămâne neschimbat; fără modul punte, linia
+      lipsește.
 - [ ] Cu parametrul `terrabit_labels.override_print_button` = `False`, **Tipărire Etichete** deschide
       asistentul standard Odoo.
 
@@ -312,6 +357,8 @@ hârtie al machetei, crearea machetelor ZPL de client și validarea recepției.
 | „Serviciul de previzualizare a etichetelor nu este disponibil: …” | Serverul Odoo nu ajunge la `api.labelary.com` (fără internet, firewall) | Verificați accesul la internet al serverului sau tipăriți o etichetă de probă |
 | „Previzualizarea etichetelor a eșuat: …” | Labelary a refuzat textul ZPL (machetă greșită) sau dimensiunea | Corectați macheta ZPL; verificați lățimea, înălțimea și rezoluția din pasul 8 |
 | Scanerul citește alt cod decât cel din produs (uneori al altui produs), pe o etichetă tipărită cu o versiune a modulului anterioară 19.0.1.3.5 | Codul intern avea cifra de control greșită și era tipărit ca EAN-13, care recalculează ultima cifră | Retipăriți eticheta: codul se tipărește acum exact cum e în Odoo, ca Code 128 |
+| La salvarea produsului: „…completați un conținut net pozitiv și unitatea lui…” sau „…trebuie să fie de același fel” | Unitate de referință fără conținut net, conținut zero/negativ ori unități de felul diferit (g cu l) | Completați conținutul net și alegeți unități din aceeași familie |
+| Eticheta iese fără preț unitar | Produsul nu are conținut net/unitate de referință sau conținutul net este egal cu referința | Completați grupul **Eticheta de raft** de pe produs |
 | Eticheta iese fără cod de bare | Produsul nu are nici **Cod de bare**, nici **Referință internă** | Completați unul dintre ele |
 | Etichetele se decalează de la o pagină la alta | Imprimanta are alt format de hârtie decât macheta (ex. A4 în loc de rola de 40×25) | Setați în driverul imprimantei formatul machetei; la coli, dezactivați scalarea „potrivire în pagină” |
 | Eroare la deschiderea asistentului din produs după setarea parametrului | Valoarea parametrului `terrabit_labels.override_print_button` este scrisă cu literă mică (`false`, `true`): se citește ca expresie Python | Scrieți exact `False` sau `True` |
@@ -340,6 +387,8 @@ internet.
 12. `12_asistent_zpl_previzualizare.png` — asistentul cu macheta ZPL propusă și butonul „Previzualizare”.
 13. `13_previzualizare_zpl.png` — PDF-ul de previzualizare primit de la Labelary.
 14. `14_parametru_buton_etichete.png` — parametrul de sistem `terrabit_labels.override_print_button`.
+15. `15_produs_eticheta_de_raft.png` — grupul „Eticheta de raft” de pe produs, cu conținutul net și referința prețului unitar.
+16. `16_eticheta_pret_unitar.png` — eticheta cu prețul pe unitatea de măsură (A4 3x8).
 
 Regenerare:
 

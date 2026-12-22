@@ -100,6 +100,9 @@ stânga sus al fiecărui card apare eticheta:
 - jos, **cantitatea** în stoc a produsului, doar la produsele cu **Urmărește stocul** bifat;
 - la produsele fără stoc (0 sau negativ), cantitatea apare cu **roșu**.
 
+Eticheta apare doar dacă are ceva de arătat: cu **Afișează prețul** debifat, produsele fără
+**Urmărește stocul** (de exemplu o pungă sau un serviciu) nu au etichetă deloc.
+
 Cantitatea se actualizează singură, fără reîncărcarea paginii, când stocul se schimbă: recepții,
 transferuri, ajustări de inventar și vânzările din orice casă. Vânzările scad stocul imediat doar cu
 setarea standard **Gestionare stoc** („Actualizați cantitățile în stoc”; Setări, secțiunea **Inventar**,
@@ -171,6 +174,9 @@ tipului de operație (deci a depozitului) casei, decizia casierului de a vinde s
   fără reîncărcarea paginii.
 - [ ] Pe o casă cu **Disponibil**, o livrare rezervată scade cantitatea de pe etichetă; pe o casă cu
   **În stoc**, cantitatea rămâne stocul fizic.
+- [ ] Cu **Afișează stocul** bifat și **Afișează prețul** debifat, un produs cu **Urmărește stocul**
+  are pe etichetă doar cantitatea, iar un produs fără **Urmărește stocul** nu are etichetă deloc
+  (nici un dreptunghi gol).
 - [ ] Cu **Afișează stocul** și **Afișează prețul** debifate, eticheta dispare.
 
 ## 9. Mesaje de eroare frecvente
@@ -179,7 +185,7 @@ tipului de operație (deci a depozitului) casei, decizia casierului de a vinde s
 |---|---|---|
 | „<produs> nu mai are stoc.” | Cantitatea afișată pe etichetă e 0 sau negativă | Mesaj informativ: vânzarea continuă; verificați stocul în backend dacă marfa e pe raft |
 | Eticheta nu are cantitate, doar preț | Produsul nu are **Urmărește stocul** bifat | Bifați **Urmărește stocul** pe produs, dacă trebuie urmărit |
-| Eticheta lipsește complet | **Afișează stocul** și **Afișează prețul** sunt debifate pe casă | Bifați cel puțin una și reîncărcați POS-ul |
+| Eticheta lipsește complet | **Afișează stocul** și **Afișează prețul** sunt debifate pe casă; sau **Afișează prețul** e debifat și produsul nu are **Urmărește stocul** bifat (nu are nimic de arătat) | Bifați opțiunea lipsă și reîncărcați POS-ul; pentru produsele fără urmărirea stocului, eticheta apare doar cu **Afișează prețul** bifat |
 | Cantitatea diferă de raportul de stoc | Raportul arată toate depozitele; eticheta, doar depozitul casei; sau casa e pe **Disponibil** | Verificați depozitul casei (al **Tipului de operație** sau, cu livrarea mai târziu, câmpul **Depozit**) și **Cantitate afișată** |
 | Cantitatea nu scade după vânzări | **Gestionare stoc** („Actualizați cantitățile în stoc”) e pe „La închiderea sesiunii” | Comportament standard: eticheta scade la închiderea sesiunii; setați „În timp real” dacă trebuie să scadă imediat |
 | Setarea nouă nu se vede pe casă | Sesiunea POS era deschisă înainte de modificare | Reîncărcați pagina POS |

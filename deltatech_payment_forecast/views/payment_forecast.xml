@@ -8,6 +8,7 @@
                 <field name="partner_id" width="180px" />
                 <field name="move_id" width="150px" />
                 <field name="move_type" width="140px" />
+                <field name="days" width="80px" optional="show" />
                 <field name="move_date" width="110px" />
                 <field name="move_due_date" width="130px" />
                 <field name="move_amount" width="130px" />
@@ -16,12 +17,66 @@
             </list>
         </field>
     </record>
+    <record id="view_payment_forecast_report_form" model="ir.ui.view">
+        <field name="name">payment.forecast.form</field>
+        <field name="model">payment.forecast</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" />
+                            <field name="move_id" />
+                            <field name="journal_id" />
+                            <field name="move_type" />
+                            <field name="days" />
+                        </group>
+                        <group>
+                            <field name="move_date" />
+                            <field name="move_due_date" />
+                            <field name="move_amount" />
+                            <field name="move_amount_residual" />
+                            <field name="payment_amount_forecasted" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_payment_forecast_report_pivot" model="ir.ui.view">
+        <field name="name">payment.forecast.pivot</field>
+        <field name="model">payment.forecast</field>
+        <field name="arch" type="xml">
+            <pivot string="Payment Forecast" sample="1">
+                <field name="move_type" type="row" />
+                <field name="days" type="col" />
+                <field name="move_amount_residual" type="measure" />
+                <field name="payment_amount_forecasted" type="measure" />
+            </pivot>
+        </field>
+    </record>
+    <record id="view_payment_forecast_report_graph" model="ir.ui.view">
+        <field name="name">payment.forecast.graph</field>
+        <field name="model">payment.forecast</field>
+        <field name="arch" type="xml">
+            <graph string="Payment Forecast" type="bar" stacked="0" sample="1">
+                <field name="partner_id" />
+                <field name="days" />
+                <field name="payment_amount_forecasted" type="measure" />
+            </graph>
+        </field>
+    </record>
     <record id="view_payment_forecast_report_search" model="ir.ui.view">
         <field name="name">payment.forecast.search</field>
         <field name="model">payment.forecast</field>
         <field name="arch" type="xml">
             <search string="Forecast">
                 <field name="days" string="Days" />
+                <field name="partner_id" />
+                <filter name="days_custom" string="Manual run" domain="[('days', '=', 'Custom')]" />
+                <separator />
                 <filter name="move_type_out" string="Customer receipts" domain="[('move_type', '=', 'outgoing')]" />
                 <filter name="move_type_in" string="Vendor payments" domain="[('move_type', '=', 'incoming')]" />
                 <group>
@@ -35,7 +90,6 @@
         <field name="name">Payment Forecast Report</field>
         <field name="res_model">payment.forecast</field>
         <field name="view_mode">list,form,pivot,graph</field>
-<!--        <field name="view_id" ref="deltatech_payment_forecast.view_payment_forecast_report_pivot" />-->
         <field name="target">current</field>
     </record>
 

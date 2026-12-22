@@ -166,6 +166,8 @@ class BusinessProcessExport(models.TransientModel):
                             "name": test_step.name,
                             "transaction": test_step.transaction_id.name,
                             "step": test_step.step_id.name,
+                            # stable step identity: names are not unique within a process
+                            "step_code": test_step.step_id.code,
                             "test": test_step.process_test_id.name,
                             "result": test_step.result,
                             "test_started": test_step.test_started,

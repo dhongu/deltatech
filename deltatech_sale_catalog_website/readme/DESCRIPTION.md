@@ -1,5 +1,5 @@
-Sale Catalog Website Categories & Image Zoom
-============================================
+Sales Catalog by Website Category
+=================================
 
 This module improves the **product catalog opened from a Sales Order** (the
 "Catalog" button on a quotation / sales order). The changes apply **only to the
@@ -11,10 +11,12 @@ Key Features:
 - **Website categories in the left panel**: the search panel shows the *website*
   categories (`public_categ_ids`) as a hierarchical tree instead of the internal
   product categories. Selecting a parent category also lists the products of its
-  sub-categories (cascading filter).
+  sub-categories (cascading filter). Only the categories that hold saleable
+  products (and their parents) are listed; the order sections panel of the
+  standard catalog is kept.
 - **Full-size product image on click**: clicking a product image in the catalog
-  opens it at full resolution in a dialog, so you can inspect the product while
-  adding it to the order.
+  opens it at full size in a dialog, so you can inspect the product while
+  adding it to the order; the click does not add the product.
 
 Technical notes:
 ----------------

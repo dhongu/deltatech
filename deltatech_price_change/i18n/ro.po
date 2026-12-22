@@ -530,12 +530,12 @@ msgstr "Depozite"
 #. module: deltatech_price_change
 #: model:ir.model.fields,field_description:deltatech_price_change.field_product_price_change__website_message_ids
 msgid "Website Messages"
-msgstr "Mesaje Website"
+msgstr "Mesaje de pe site-ul web"
 
 #. module: deltatech_price_change
 #: model:ir.model.fields,help:deltatech_price_change.field_product_price_change__website_message_ids
 msgid "Website communication history"
-msgstr "Istoric comunicare website"
+msgstr "Istoricul comunicărilor de pe site-ul web"
 
 #. module: deltatech_price_change
 #: model_terms:ir.ui.view,arch_db:deltatech_price_change.report_pricechange

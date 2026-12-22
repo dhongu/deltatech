@@ -3,6 +3,7 @@ import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
 import {Dialog} from "@web/core/dialog/dialog";
 import {ImageField, imageField} from "@web/views/fields/image/image_field";
+import {imageUrl} from "@web/core/utils/urls";
 
 // Simple dialog showing the product image at full resolution.
 export class ImageZoomDialog extends Component {
@@ -25,15 +26,29 @@ export class ImageCatalogZoomField extends ImageField {
         this.dialogService = useService("dialog");
     }
 
+    get zoomTitle() {
+        const {data} = this.props.record;
+        return data.display_name || data.name || this.imgAlt || "";
+    }
+
     onImageClick() {
         const {resModel, resId} = this.props.record;
         if (!resId) {
             return;
         }
         this.dialogService.add(ImageZoomDialog, {
-            src: `/web/image/${resModel}/${resId}/image_1920`,
-            title: this.imgAlt || "",
+            // `unique` (the record write_date, like the standard ImageField) busts
+            // the browser cache after the product image is changed.
+            src: imageUrl(resModel, resId, "image_1920", {unique: this.rawCacheKey}),
+            title: this.zoomTitle,
         });
+    }
+
+    onImageKeydown(ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            this.onImageClick();
+        }
     }
 }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="eudr_production_place_company" model="ir.rule">
+        <field name="name">EUDR production place multi-company</field>
+        <field name="model_id" ref="model_eudr_production_place" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="eudr_statement_company" model="ir.rule">
+        <field name="name">EUDR statement multi-company</field>
+        <field name="model_id" ref="model_eudr_statement" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

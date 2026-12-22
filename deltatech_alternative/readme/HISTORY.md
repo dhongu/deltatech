@@ -1,3 +1,14 @@
+## 19.0.2.3.2 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.2.3.1 (2026-12-03)
+
+**Fixed**
+
+- The *Alternative Code* shown on products, order lines and transfers now refreshes
+  when an existing code is renamed, hidden or shown again.
+
 ## 19.0.2.3.0 (2026-12-01)
 
 **Added**

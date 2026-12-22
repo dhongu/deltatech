@@ -22,5 +22,9 @@ msgstr "La achiziția de"
 
 #. module: deltatech_sale_pallet_website
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_pallet_website.show_pallet_price
-msgid "price is"
-msgstr "prețul este de"
+msgid ""
+"units,\n"
+"                    the price is"
+msgstr ""
+"unități,\n"
+"                    prețul este"

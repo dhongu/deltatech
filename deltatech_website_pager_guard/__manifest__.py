@@ -11,6 +11,7 @@
     "website": "https://www.terrabit.ro",
     "depends": ["website_sale"],
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "full",
     "development_status": "Alpha",
     "maintainers": ["dhongu"],
 }

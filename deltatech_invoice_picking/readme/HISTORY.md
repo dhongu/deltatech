@@ -1,3 +1,13 @@
+## 19.0.1.0.24 (2026-12-22)
+
+- A down payment invoice created from a delivery no longer closes it: the transfer stays *To invoice*.
+  The invoice created with the transfer context links the transfer and derives the *To invoice* flag
+  from the cumulative invoiced quantities, so a partial invoice does not close the delivery (#3390).
+
+## 19.0.1.0.23 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.22 (2026-12-03)
 
 - Consultant sheet: step 12 (partial delivery with a backorder, 6 of 10 chairs), a check and a manual note

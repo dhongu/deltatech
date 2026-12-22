@@ -1,3 +1,30 @@
+## 19.0.1.0.11 (2026-12-08)
+
+- Redrawn module icon: a van instead of the old car, for map sheets and routes; colour unchanged.
+
+## 19.0.1.0.10 (2026-12-08)
+
+- The fuel log menu is named "Fuel Logs" ("Alimentări combustibil"), without "Vehicles":
+  the menu is already in the Fleet app.
+
+## 19.0.1.0.9 (2026-12-08)
+
+- Map sheet form: the number is shown as the title, like on the sale and purchase orders, without
+  the "Map Sheet" label in front of it.
+
+## 19.0.1.0.8 (2026-12-08)
+
+- Map sheet printout: the end column shows "End date", "Odometer end" and
+  "Reservoir level end" (it repeated the start labels next to the end
+  values), "Date" instead of "Data", and the two header columns sit side by
+  side again (Bootstrap 5 classes instead of the Bootstrap 3 ones).
+- The tests of #3680-#3682 are now run.
+
+## 19.0.1.0.7 (2026-12-08)
+
+- Complete Romanian translation: map sheets, fuel logs, fuel cards,
+  routes, locations, vehicle fields and the map sheet report.
+
 ## 19.0.1.0.6 (2026-12-02)
 
 - The totals of a map sheet (distance, norm consumption, liters, amount) are recomputed when an existing route or fuel log is edited, not only when lines are added or removed (#3680).

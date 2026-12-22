@@ -1,3 +1,7 @@
+## 19.0.2.0.7 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.2.0.6 (2026-12-02)
 
 - A payment, and the **Register Payment** wizard, for a contact (child) of the generic

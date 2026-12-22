@@ -8,11 +8,14 @@
 
    Quantities are converted to the unit of measure of the product and include all
    its variants. The rows are read-only.
-3. Click **Refresh** under the table to rebuild the history of this product
+3. Next to **Refresh**, **Last computed:** shows when the history of the product
+   was last rebuilt, by **Refresh** or by the scheduled action; invoices posted
+   after that moment are not in the table yet. It is hidden until the first run.
+4. Click **Refresh** under the table to rebuild the history of this product
    immediately from all posted invoices; otherwise the daily scheduled action
    refreshes it.
 
-![Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button and the Refresh button under the table are highlighted](static/description/en/01_produs_istoric.png)
+![Product form on the History tab: years 2026, 2025 and 2024 with Qty In 580, 500, 400 and Qty Out 590, 480, 350; the Invoiced smart button, the Refresh button under the table and the Last computed date next to it are highlighted](static/description/en/01_produs_istoric.png)
 
 These are invoiced quantities, not stock quantities: they can differ from
 receipts and deliveries (uninvoiced receipts, invoices issued before delivery).
@@ -56,6 +59,7 @@ receipts and deliveries (uninvoiced receipts, invoices issued before delivery).
 The scheduled action **Update Product Invoice History by Year** (**Settings >
 Technical > Automation > Scheduled Actions**, in developer mode) runs once per
 day and rebuilds the history of all products. Use **Run Manually** to build it
-right after installation or after an invoice import.
+right after installation or after an invoice import. Each run also updates the
+**Last computed** date on the History tab of every product.
 
 ![Scheduled action Update Product Invoice History by Year: model Product, executed every 1 day, active, with the Run Manually button highlighted](static/description/en/05_actiune_programata.png)

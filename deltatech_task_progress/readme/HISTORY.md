@@ -1,3 +1,7 @@
+## 19.0.1.1.3 (2026-12-10)
+
+- Polish translation (i18n/pl.po). No functional change.
+
 ## 19.0.1.1.2 (2026-10-28)
 
 - Consultant sheet (readme/FISA_CONSULTANT.md) with screenshots of the dialog in the modules that

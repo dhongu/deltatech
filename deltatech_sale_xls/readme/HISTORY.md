@@ -1,3 +1,9 @@
+## 19.0.1.0.7 (2026-12-03)
+
+- [FIX] Import on an order with the same product on several lines: each row gets its own line, matched by External ID, `.id` or Description, instead of all rows updating the first line (#3510).
+- [FIX] A row that cannot be matched to a single line, the same line on two rows, or an ID that is not a line of the order stops the import with an error on the Product column instead of changing an arbitrary line, creating a new one or changing another order (#3510).
+- [FIX] An `order_id` column in a file imported into an empty order is overwritten with the current order instead of being added twice; a database id that no longer exists does not select an order.
+
 ## 19.0.1.0.6 (2026-12-03)
 
 - [DOC] Consultant sheet (`FISA_CONSULTANT.md`), usage guide with screenshots, demo GIF and screenshot test; description limitations updated after the import fixes.

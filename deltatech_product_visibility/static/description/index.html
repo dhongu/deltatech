@@ -14,20 +14,20 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 5 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 8 automated tests</div>
       
     </div>
   </div>
 </div>
 
 
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -35,6 +35,11 @@
     <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
        data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
   <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
@@ -45,6 +50,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Give every product a <strong>0&#8211;100 website visibility score</strong> shown as a colored
 traffic-light indicator, so you can tell at a glance how findable and complete a
 product is in the online catalog &#8212; and exactly what to fix to improve it.</p>
@@ -54,14 +63,15 @@ content that actually drives visibility and conversion on the website: SEO
 metadata, images, descriptions, category, price and internal reference. The score
 maps to a color level and comes with a per-criterion breakdown of what is missing.</p>
 <p>Publishing status is intentionally <strong>not</strong> part of the score &#8212; a product can be
-fully optimized yet unpublished, or published but poor. The Publicat/Nepublicat
+fully optimized yet unpublished, or published but poor. The Published/Unpublished
 state is shown next to the indicator as separate information.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Key <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Features</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>Computed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_visibility_score</code> (0&#8211;100) and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_visibility_level</code> on
-  product template, stored for filtering and grouping.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Colored traffic-light indicator on the product form, plus a breakdown page
-  listing every criterion, the points it is worth, and whether it is met.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Product list columns (score bar + level badge, hidden by default, enable from
-  the optional-columns menu).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Search filters "Vizibilitate: necesit&#259; aten&#539;ie" and "Vizibilitate: invizibil",
-  and group-by visibility level to triage the whole catalog.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Fully configurable criteria and weights &#8212; no code required.</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>Computed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_visibility_score</code> (0&#8211;100) and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">website_visibility_level</code> on
+  product template, stored for filtering and grouping.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Colored traffic-light indicator on the product form, plus a breakdown page
+  listing every criterion, the points it is worth, and whether it is met.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Product list columns (score bar + level badge, hidden by default, enable from
+  the optional-columns menu).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-search" style="" aria-hidden="true"></span></span><div>Search filters "Visibility: needs attention" and "Visibility: invisible",
+  and group-by visibility level to triage the whole catalog.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Configurable weights, names, order and active state for the eight built-in
+  criteria &#8212; no code required (new criteria need code).</div></div></li></ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">How the score <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">works</span></h2>
 <p>The score is the weighted sum of the met criteria, normalized to 0&#8211;100. Default
 criteria and weights (total 100):</p>
@@ -95,7 +105,7 @@ criteria and weights (total 100):</p>
 <td>12</td>
 </tr>
 <tr>
-<td>Image gallery (&#8805; 2 images)</td>
+<td>Image gallery (&#8805; 2 extra images besides the main one)</td>
 <td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_template_image_ids</code></td>
 <td>10</td>
 </tr>
@@ -110,40 +120,226 @@ criteria and weights (total 100):</p>
 <td>5</td>
 </tr>
 <tr>
-<td>Internal reference (SKU)</td>
+<td>Internal reference (SKU), on the product or on at least one active variant</td>
 <td><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">default_code</code></td>
 <td>5</td>
 </tr>
 </tbody>
 </table>
-<p>Levels: <strong>Invisible</strong> 0&#8211;39 (red), <strong>Weak</strong> 40&#8211;69 (orange), <strong>Good</strong> 70&#8211;89
-(green), <strong>Optimal</strong> 90&#8211;100 (dark green).</p>
+<p>Levels: <em>Invisible</em> 0&#8211;39 (red), <em>Weak</em> 40&#8211;69 (orange), <em>Good</em> 70&#8211;89 (teal),
+<em>Optimal</em> 90&#8211;100 (green), with the same colors on the form and in the list. The
+interface is in English, with a Romanian translation.</p>
 <p>The score recomputes automatically whenever a source field changes (stored
 compute with dependencies &#8212; no scheduled job needed).</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
-<p>Criteria live under <em>Sales &#8594; Configuration &#8594; Vizibilitate produs</em>. Each criterion
-has a fixed code (mapped to the check in code), an editable weight, a sequence and
-an active flag &#8212; deactivate a criterion or change its weight to fit your catalog.</p>
-<p>After changing weights, run <strong>Recalculeaz&#259; scorurile de vizibilitate</strong> (available
-as a server action on the criteria model) to re-evaluate all existing products;
-new edits recompute on the fly.</p>
+<p>Criteria live under <em>Website &#8594; eCommerce &#8594; Products &#8594; Product
+Visibility</em>, shown to Sales Administrators and Settings administrators; the Sales
+app is not needed. Each criterion
+has a fixed code (mapped to the check in code), a weight, a sequence and an active
+flag. Only Settings administrators can change them: deactivate a criterion or
+change its weight to fit your catalog.</p>
+<p>After changing weights, select at least one criterion in the list and run
+<strong>Actions &#8594; Recompute Visibility Scores</strong> (Settings administrators only). It re-evaluates all existing
+products, archived ones included, whatever rows are selected; new edits recompute
+on the fly.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
 <li>Open a Product. The colored indicator shows the score, level and publish state.</li>
-<li>Open the <strong>Vizibilitate website</strong> tab to see the breakdown &#8212; red rows are what
+<li>Open the <strong>Website Visibility</strong> tab to see the breakdown &#8212; red rows are what
    is dragging the score down, green chips are what is already in place.</li>
 <li>In the product list, enable the visibility columns and/or apply the
-   "necesit&#259; aten&#539;ie" filter to find products that need work, or group by level.</li>
+   "needs attention" filter to find products that need work, or group by level.</li>
 </ol>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Scope &amp; <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>Score measures on-page content completeness for visibility; it does <strong>not</strong>
-  measure actual traffic, ranking or sales.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>Availability/stock and product variants are deliberately excluded &#8212; they are not
-  visibility factors and vary legitimately per product.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Criterion codes are fixed in code; weights and active state are configurable.</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>Score measures on-page content completeness for visibility; it does <strong>not</strong>
+  measure actual traffic, ranking or sales.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>Availability/stock is deliberately excluded &#8212; it is not a visibility factor and
+  varies legitimately per product.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>Criterion codes are fixed in code; weights and active state are configurable.</div></div></li></ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">License</span></h2>
 <p>OPL-1</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Criteria and <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">weights</span></h2>
+<p>Go to <strong>Website &gt; eCommerce &gt; Products &gt; Product Visibility</strong>. The menu is shown
+to Sales Administrators and Settings administrators; the Sales app is not needed. The list shows each criterion with its <strong>Name</strong>, <strong>Code</strong>,
+<strong>Weight</strong> (the points it is worth) and <strong>Active</strong> switch, with the total under <strong>Weight</strong>.
+A Settings administrator can change the weights in the list, reorder the criteria and switch
+them off. Weights cannot be negative. The score is computed against the total of the active
+criteria, so it stays between 0 and 100.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Visibility Criteria list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted" src="en/01_criterii_vizibilitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Visibility Criteria list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted</span>
+  </div>
+</div>
+<p>Changing a weight does not recompute the existing products. Select at least one criterion and
+click <strong>Actions &gt; Recompute Visibility Scores</strong>: all products are recomputed, archived ones
+included. Only Settings administrators see and run this action.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Criteria list with all rows selected and the Actions menu open on Recompute Visibility Scores" src="en/02_recalculare_scoruri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Criteria list with all rows selected and the Actions menu open on Recompute Visibility Scores</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">The score on the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">product</span></h2>
+<p>Open a product (<strong>Sales &gt; Products &gt; Products</strong>). On the <strong>General Information</strong> tab, the
+<strong>Visibility</strong> field shows the score, the level in its color and, next to it, <em>Published</em> or
+<em>Unpublished</em>. Publishing is not part of the score.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form of Raft metalic 5 poli&#539;e: the Visibility field shows 58% &#183; Weak in orange and the Unpublished tag" src="en/03_produs_indicator.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form of Raft metalic 5 poli&#539;e: the Visibility field shows 58% &#183; Weak in orange and the Unpublished tag</span>
+  </div>
+</div>
+<p>The <strong>Website Visibility</strong> tab shows the <strong>Visibility Score</strong> bar and the <strong>Visibility
+Level</strong>, then:</p>
+<ul>
+<li><strong>What lowers the visibility</strong> - one red row per missing criterion, with the points lost
+  (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">0 / 25</code>);</li>
+<li><strong>Met</strong> - one green tag per criterion met, with the points earned (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">+18</code>).</li>
+</ul>
+<p>Fill in what is missing on the product, starting with the criteria worth the most points.
+The score changes as soon as a checked field changes, already in the form. For example, adding
+the <em>Mobilier birou</em> category on the <strong>Sales</strong> tab (<strong>Categories</strong>) takes the shelf from 58%
+(Weak) to 70% (Good).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Website Visibility tab of the shelf: score 58 %, level Weak, red rows for SEO 0/25, Public category 0/12 and Internal reference 0/5, five green tags under Met" src="en/04_produs_defalcare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Website Visibility tab of the shelf: score 58 %, level Weak, red rows for SEO 0/25, Public category 0/12 and Internal reference 0/5, five green tags under Met</span>
+  </div>
+</div>
+<p>A product that meets every criterion has 100 % and the level <em>Optimal</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Website Visibility tab of Lamp&#259; de birou LED: score 100 %, level Optimal, all eight criteria met" src="en/05_produs_optim.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Website Visibility tab of Lamp&#259; de birou LED: score 100 %, level Optimal, all eight criteria met</span>
+  </div>
+</div>
+<p>What each default criterion checks:</p>
+<table class="table table-bordered" style="font-size:14px;">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Met when</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete SEO</td>
+<td>the SEO title, description and keywords are all set (website editor, <strong>Optimize SEO</strong>)</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Main image</td>
+<td>the product has an image</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Website description</td>
+<td>the description of the product page on the website is not empty</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Public category</td>
+<td>the product has at least one eCommerce category</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Image gallery</td>
+<td>the product has at least two extra images (<strong>eCommerce Media</strong>)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>eCommerce description</td>
+<td>the eCommerce description is not empty</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Sales price set</td>
+<td>the sales price is above zero</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Internal reference (SKU)</td>
+<td>the <strong>Internal Reference</strong> is set on the product or, for a product with variants, on at least one active variant</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>Levels: <em>Invisible</em> 0-39 (red), <em>Weak</em> 40-69 (orange), <em>Good</em> 70-89 (teal), <em>Optimal</em> 90-100
+(green), with the same colors on the form and in the list.</p>
+<p>The <em>Website Visibility</em> tab also shows on the variant form, with the score of the product.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Finding the products to <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">improve</span></h2>
+<p>In the product list, open the optional columns selector at the end of the header and tick
+<strong>Visibility Score</strong> and <strong>Visibility Level</strong> (hidden by default).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product list with the Visibility Score and Visibility Level columns: Cablu prelungitor 10 % Invisible, Lamp&#259; de birou LED 100 % Optimal, Raft metalic 58 % Weak, Scaun ergonomic 75 % Good" src="en/06_lista_coloane_vizibilitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product list with the Visibility Score and Visibility Level columns: Cablu prelungitor 10 % Invisible, Lamp&#259; de birou LED 100 % Optimal, Raft metalic 58 % Weak, Scaun ergonomic 75 % Good</span>
+  </div>
+</div>
+<p>In the search, use the filter <strong>Visibility: needs attention</strong> (levels Invisible and Weak)
+or <strong>Visibility: invisible</strong>, and group by <strong>Visibility Level</strong>. Start with the
+<em>Invisible</em> group. The figure on the group row under <em>Visibility Score</em> is the sum of the
+scores, not an average.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product list filtered on Visibility: needs attention and grouped by Visibility Level: the Invisible group with the extension cable and the Weak group with the shelf" src="en/07_filtru_necesita_atentie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product list filtered on Visibility: needs attention and grouped by Visibility Level: the Invisible group with the extension cable and the Weak group with the shelf</span>
+  </div>
+</div>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>The criteria menu moved to <strong>Website &gt; eCommerce &gt; Products &gt; Product Visibility</strong>, so it shows without the Sales app.</li>
+<li>The interface is in English, with the Romanian translation in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ro.po</code>; the default criteria
+  get an English name on upgrade, unless they were renamed. <em>Weight</em> is translated as <em>Pondere</em>.</li>
+<li><strong>Recompute Visibility Scores</strong> is shown only to Settings administrators and no longer fails
+  with an access error.</li>
+<li>The <em>Internal reference (SKU)</em> criterion is met on a product with variants when at least one
+  active variant has an internal reference; the score of these products is recomputed on upgrade.</li>
+<li>The <em>Good</em> level has the same color on the form and in the product list.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
+<ul>
+<li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
+<ul>
+<li>Description corrected after the code where it differed.</li>
+<li>Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>Visibility criteria no longer accept negative weights, so the product score stays between 0 and 100.</li>
@@ -168,8 +364,8 @@ new edits recompute on the fly.</p>
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
@@ -187,7 +383,7 @@ new edits recompute on the fly.</p>
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

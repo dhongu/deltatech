@@ -115,11 +115,15 @@ Ce găsiți pe ecran și ce verificați:
 2. **Verificați** că notele de credit sunt scăzute: în exemplu, pentru 2026, **Cantitate intrare** =
    580 (600 de saci facturați, minus 20 returnați furnizorului), iar **Cantitate ieșire** = 590 (600
    facturați, minus 10 returnați de client).
-3. **Reîmprospătați** dacă tocmai ați validat facturi: butonul **Reîmprospătare** de sub tabel reface
-   istoricul produsului din toate facturile validate; altfel, istoricul se actualizează la rularea
-   zilnică a acțiunii programate.
+3. **Verificați data** de lângă butonul **Reîmprospătare**, eticheta **Ultimul calcul:**: arată
+   când a fost refăcut ultima dată istoricul produsului, fie cu **Reîmprospătare**, fie la rularea
+   acțiunii programate. Facturile validate după această dată nu sunt încă în tabel. Până la primul
+   calcul, data nu se afișează.
+4. **Reîmprospătați** dacă tocmai ați validat facturi: butonul **Reîmprospătare** de sub tabel reface
+   istoricul produsului din toate facturile validate și actualizează data **Ultimul calcul**; altfel,
+   istoricul se actualizează la rularea zilnică a acțiunii programate.
 
-![Fișa produsului Îngrășământ NPK 15-15-15, sac 50 kg, pe tab-ul Istoric: anii 2026, 2025 și 2024 cu Cantitate intrare 580, 500, 400 și Cantitate ieșire 590, 480, 350; sunt evidențiate butonul Facturat din antet și butonul Reîmprospătare de sub tabel](../static/description/01_produs_istoric.png)
+![Fișa produsului Îngrășământ NPK 15-15-15, sac 50 kg, pe tab-ul Istoric: anii 2026, 2025 și 2024 cu Cantitate intrare 580, 500, 400 și Cantitate ieșire 590, 480, 350; sunt evidențiate butonul Facturat din antet, butonul Reîmprospătare de sub tabel și data Ultimul calcul de lângă el](../static/description/01_produs_istoric.png)
 
 > Anul din **Istoric** este anul **datei contabile**, iar analiza din pasul 2 grupează pe **data
 > facturii**: la o factură cu data facturii în decembrie și data contabilă în ianuarie, cifrele pe
@@ -210,6 +214,10 @@ Invoice History by Year”):
 - **Rulează manual** reface imediat istoricul pentru toate produsele (de exemplu după instalare sau
   după un import de facturi).
 
+Fiecare rulare, zilnică sau manuală, actualizează și data **Ultimul calcul** de pe tab-ul **Istoric**
+al tuturor produselor: după **Rulează manual**, deschideți un produs și verificați că data e cea de
+acum.
+
 ![Acțiunea planificată Actualizare istoric facturat pe produs, pe ani: Model Produs, Executați fiecare 1 Zile, Activ pornit, codul model._cron_invoice_history(); butonul Rulează manual este evidențiat](../static/description/05_actiune_programata.png)
 
 ### Note de monografie și raportare
@@ -235,7 +243,8 @@ validate:
 | **Produse** (`product`) | Fișa produsului (tab-ul **Istoric**, butonul **Facturat**) și lista de furnizori pe produs |
 | **Achiziții** / **Vânzări** / **Inventar**, opționale | Alte meniuri din care se deschide aceeași fișă de produs |
 
-**Ce e automat:** refacerea zilnică a istoricului pentru toate produsele, scăderea notelor de credit,
+**Ce e automat:** refacerea zilnică a istoricului pentru toate produsele, împreună cu data **Ultimul
+calcul** de pe tab-ul **Istoric**, scăderea notelor de credit,
 conversia în unitatea de măsură a produsului, județul și furnizorul implicit în analiză.
 
 **Ce rămâne manual:** **Reîmprospătare** pe un produs imediat după facturare, completarea județului pe
@@ -253,6 +262,9 @@ parteneri și a furnizorilor pe produse, gruparea și exportul analizei.
 - [ ] O factură în ciornă sau anulată nu apare în istoric; după validarea ei și **Reîmprospătare**,
       apare.
 - [ ] Rândurile din **Istoric** nu se pot adăuga, modifica sau șterge manual.
+- [ ] După **Reîmprospătare** pe un produs, data **Ultimul calcul** de lângă buton devine data și ora
+      de acum; după **Rulează manual** pe acțiunea programată, data se actualizează pe toate
+      produsele. Pe un produs al cărui istoric nu a fost calculat încă, data nu apare.
 - [ ] Butonul **Facturat** deschide **Analiza Facturilor** cu filtrul **Facturat**, pe vânzările produsului,
       grupate pe ani; o factură în ciornă a produsului nu apare;
       totalul pe cantitate al unui an coincide cu **Cantitate ieșire** din **Istoric**.
@@ -266,8 +278,8 @@ parteneri și a furnizorilor pe produse, gruparea și exportul analizei.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Tab-ul **Istoric** e gol | Acțiunea programată nu a rulat încă după instalare, sau produsul nu are facturi validate | **Rulează manual** acțiunea sau apăsați **Reîmprospătare** pe produs |
-| O factură validată azi nu apare în **Istoric** | Istoricul se reface o dată pe zi | Apăsați **Reîmprospătare** pe produs |
+| Tab-ul **Istoric** e gol | Fără dată **Ultimul calcul** lângă buton: acțiunea programată nu a rulat încă după instalare. Cu dată: produsul nu are facturi validate | **Rulează manual** acțiunea sau apăsați **Reîmprospătare** pe produs |
+| O factură validată azi nu apare în **Istoric** | Istoricul se reface o dată pe zi; data **Ultimul calcul** e anterioară validării facturii | Apăsați **Reîmprospătare** pe produs |
 | Toate vânzările apar pe județul **Fără** | Clienții nu au județul completat pe adresă | Completați județul pe fișa firmei client (nu doar pe adresele ei de facturare sau livrare) |
 | **Furnizor implicit** nu e cel de la care s-a cumpărat marfa | Produsul are mai mulți furnizori; modulul îl ia pe partenerul creat primul în Odoo, nu pe primul din listă | Țineți pe produs doar furnizorul principal sau analizați achizițiile cu filtrul **Furnizori** și gruparea pe partener |
 | Cantitățile din **Istoric** diferă de stoc | Istoricul arată cantități facturate, nu recepții sau livrări | Comportament corect; pentru stoc folosiți rapoartele de inventar |
@@ -283,7 +295,7 @@ al paginii de Apps.
 
 | # | Fișier | Conținut |
 |---|---|---|
-| 1 | `01_produs_istoric.png` | Fișa produsului, tab-ul **Istoric**, cu butoanele **Facturat** și **Reîmprospătare** |
+| 1 | `01_produs_istoric.png` | Fișa produsului, tab-ul **Istoric**, cu butoanele **Facturat** și **Reîmprospătare** și data **Ultimul calcul** |
 | 2 | `02_analiza_produs.png` | **Analiza Facturilor** deschisă din produs: ani × tip document |
 | 3 | `03_analiza_judet.png` | **Analiza Facturilor** grupată după **Județ** |
 | 4 | `04_analiza_furnizor.png` | **Analiza Facturilor** grupată după **Furnizor implicit** |
@@ -303,6 +315,7 @@ Regenerare (pe o bază fără date demo, ca analiza să conțină doar facturile
 - Prezentați tab-ul **Istoric** ca pe un răspuns rapid la „cât am cumpărat / vândut pe an", în
   **cantități facturate nete**, nu ca pe un raport de stoc.
 - Spuneți clar că istoricul se reface **o dată pe zi**; după o facturare importantă, **Reîmprospătare**.
+  Data **Ultimul calcul** de lângă buton arată cât de proaspete sunt cifrele.
 - Butonul **Facturat** arată doar vânzările; pentru achiziții, tab-ul **Istoric** sau analiza cu
   filtrul **Furnizori**.
 - Gruparea pe **Județ** depinde de calitatea datelor partenerilor: fără județ pe adresă, vânzările

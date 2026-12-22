@@ -33,7 +33,7 @@ msgstr "<strong>Cotă salariu net:</strong><br/>"
 #. module: deltatech_mrp_cost
 #: model_terms:ir.ui.view,arch_db:deltatech_mrp_cost.report_mrporder
 msgid "<strong>Overhead Amount:</strong><br/>"
-msgstr "<strong>Valoare indirecte:</strong><br/"
+msgstr "<strong>Valoarea cheltuielilor indirecte:</strong><br/>"
 
 #. module: deltatech_mrp_cost
 #: model_terms:ir.ui.view,arch_db:deltatech_mrp_cost.report_mrporder
@@ -73,7 +73,7 @@ msgstr "Costuri"
 #. module: deltatech_mrp_cost
 #: model:ir.model.fields,field_description:deltatech_mrp_cost.field_mrp_production__duration
 msgid "Duration"
-msgstr ""
+msgstr "Durată"
 
 #. module: deltatech_mrp_cost
 #: model_terms:ir.ui.view,arch_db:deltatech_mrp_cost.report_mrporder

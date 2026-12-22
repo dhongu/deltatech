@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.5 (2026-10-22)
 
 - Listed on Odoo Apps as *Credentials Store* (was *Credentials*). The technical name `deltatech_credentials` does not change.

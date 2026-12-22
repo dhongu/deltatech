@@ -4,7 +4,7 @@
 
 import base64
 
-from odoo.tests import tagged
+from odoo.tests import new_test_user, tagged
 
 from ..wizard.import_lines_wizard import AmbiguousNumberError, parse_number
 from .common import ImportLinesCommon
@@ -37,6 +37,14 @@ class TestImportLines(ImportLinesCommon):
         rows = [["Code", "Qty"], ["A1", "2,5"], ["", ""], ["B2", "3"]]
         self.assertEqual(self._read(rows, "csv"), [["Code", "Qty"], ["A1", "2,5"], ["B2", "3"]])
         self.assertEqual(self._read(rows, "txt", separator="\t"), [["Code", "Qty"], ["A1", "2,5"], ["B2", "3"]])
+
+    def test_read_as_internal_user(self):
+        # base_import.import gives no unlink right to any group: the reader must still work for a plain user
+        user = new_test_user(self.env, login="import_lines_reader", groups="base.group_user")
+        data = base64.b64decode(self._file([["Code", "Qty"], ["A1", "2"]], "csv"))
+        rows = self.env["import.lines.wizard"].with_user(user)._read_rows(data, "lines.csv")
+        self.assertEqual(rows, [["Code", "Qty"], ["A1", "2"]])
+        self.assertFalse(self.env["base_import.import"].search([("create_uid", "=", user.id)]))
 
     def test_read_xlsx(self):
         rows = [["Code", "Qty", "Price"], ["A1", 2, 10.5]]
