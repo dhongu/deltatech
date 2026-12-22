@@ -3,7 +3,7 @@
 {
     "name": "Drop Shipping Enhanced",
     "summary": "Delivery address in picking",
-    "version": "20.0.1.1.4",
+    "version": "20.0.1.1.5",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",
