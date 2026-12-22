@@ -82,6 +82,14 @@ mappings (C62, KGM, LTR, etc.).
 Changelog
 =========
 
+20.0.1.5.6 (2026-12-22)
+-----------------------
+
+- The import wizard created with the file as base64 bytes (the 19.0
+  contract, e.g. ``base64.b64encode(xml)``) now keeps the file after a
+  reload. The attachment stored the base64 text, so a later step or
+  request failed with "Invalid XML: syntax error: line 1, column 0".
+
 20.0.1.5.5 (2026-12-16)
 -----------------------
 
