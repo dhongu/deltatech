@@ -1,3 +1,8 @@
+## 20.0.2.10.15 (2026-12-22)
+
+- Tests: aligned with the standard move reference, which names the user assigned to the count; the
+  multi-company tests use products shared by all companies.
+
 ## 20.0.2.10.14 (2026-12-17)
 
 - The *Merge inventories* wizard now refuses inventories from different companies, a merge company

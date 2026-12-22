@@ -20,7 +20,10 @@ class TestInventoryCompanyPrice(TransactionCase):
         )
         # compania A activa, B permisa: scenariul din issue
         cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=[cls.company_a.id, cls.company_b.id]))
-        cls.product = cls.env["product.product"].create({"name": "4117 shared product", "is_storable": True})
+        # shared products: deltatech_product_category defaults company_id to the current company
+        cls.product = cls.env["product.product"].create(
+            {"name": "4117 shared product", "is_storable": True, "company_id": False}
+        )
         cls.product.with_company(cls.company_a).standard_price = 10.0
         cls.product.with_company(cls.company_b).standard_price = 20.0
         cls.location_b = (
@@ -57,7 +60,9 @@ class TestInventoryCompanyPrice(TransactionCase):
 
     def test_manual_line_uses_inventory_company_cost(self):
         self.inventory.action_start()
-        product = self.env["product.product"].create({"name": "4117 manual product", "is_storable": True})
+        product = self.env["product.product"].create(
+            {"name": "4117 manual product", "is_storable": True, "company_id": False}
+        )
         product.with_company(self.company_a).standard_price = 10.0
         product.with_company(self.company_b).standard_price = 20.0
         line = self.env["stock.inventory.line"].create(

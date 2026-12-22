@@ -52,6 +52,12 @@ On uninstall, PRN reports return to the default type.
 Changelog
 =========
 
+20.0.1.1.4 (2026-12-22)
+-----------------------
+
+- Tests: the HTTP test also passes when a password policy is installed
+  in the same database.
+
 20.0.1.1.3 (2026-12-17)
 -----------------------
 
