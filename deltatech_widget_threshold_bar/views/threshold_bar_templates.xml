@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+  <!--
+    Bara cu praguri pentru paginile QWeb (portal, website, rapoarte HTML), aceeași
+    cu widget-ul threshold_bar din backend.
+
+    Primește `bar_data`, același dicționar ca widget-ul: value, thresholds (în ordine
+    crescătoare), max, colors, tooltip. Opțional `show_labels` (implicit True).
+    Calculul urmează computeThresholdBar() din static/src/js/threshold_bar_field.esm.js:
+    păstrați-le la fel.
+  -->
+  <template id="threshold_bar" name="Threshold Bar">
+    <t t-if="bar_data">
+      <t t-set="tb_labels" t-value="show_labels is not False" />
+      <t t-set="tb_value" t-value="max(float(bar_data.get('value') or 0), 0.0)" />
+      <t
+        t-set="tb_thresholds"
+        t-value="[t for t in (bar_data.get('thresholds') or []) if float(t.get('value') or 0) &gt; 0]"
+      />
+      <t
+        t-set="tb_last"
+        t-value="float(tb_thresholds[-1]['value']) if tb_thresholds else 0.0"
+      />
+      <t
+        t-set="tb_max"
+        t-value="float(bar_data.get('max') or 0) or max(tb_last * 1.2, tb_value * 1.05, 1.0)"
+      />
+      <t
+        t-set="tb_colors"
+        t-value="bar_data.get('colors') or ['#0e7a5f', '#f0b72f', '#e8661a', '#c0392b']"
+      />
+      <t
+        t-set="tb_bounds"
+        t-value="[0.0] + [float(t['value']) for t in tb_thresholds] + [tb_max]"
+      />
+      <!-- pozițiile, în procente din scară: limitele zonelor și capătul barei pline -->
+      <t
+        t-set="tb_pos"
+        t-value="[min(max(b * 100.0 / tb_max, 0.0), 100.0) for b in tb_bounds]"
+      />
+      <t t-set="tb_now" t-value="min(tb_value * 100.0 / tb_max, 100.0)" />
+      <t t-set="tb_zones" t-value="len(tb_bounds) - 1" />
+      <t t-set="tb_tooltip" t-value="bar_data.get('tooltip') or None" />
+      <div class="o_threshold_bar" t-att-title="tb_tooltip">
+        <div t-if="tb_labels and tb_thresholds" class="o_threshold_bar_ticks">
+          <t t-foreach="tb_thresholds" t-as="tick">
+            <t t-set="tick_left" t-value="tb_pos[tick_index + 1]" />
+            <span
+              t-attf-class="o_threshold_bar_tick {{ 'o_threshold_bar_tick_end' if (not tick_last or tick_left &gt; 88) else '' }}"
+              t-attf-style="left: {{ '%.2f' % tick_left }}%"
+              t-out="tick.get('label') or ''"
+            />
+          </t>
+        </div>
+        <div
+          class="o_threshold_bar_track"
+          role="progressbar"
+          aria-valuemin="0"
+          t-att-aria-valuemax="tb_max"
+          t-att-aria-valuenow="tb_value"
+          t-att-aria-valuetext="tb_tooltip"
+        >
+          <t t-foreach="range(tb_zones)" t-as="i">
+            <span
+              class="o_threshold_bar_zone"
+              t-attf-style="left: {{ '%.2f' % tb_pos[i] }}%; width: {{ '%.2f' % max(tb_pos[i + 1] - tb_pos[i], 0.0) }}%; background-color: {{ tb_colors[min(i, len(tb_colors) - 1)] }};"
+            />
+          </t>
+          <t t-foreach="range(tb_zones)" t-as="i">
+            <t t-set="z_last" t-value="i == tb_zones - 1" />
+            <t t-set="z_stop" t-value="tb_now if z_last else min(tb_now, tb_pos[i + 1])" />
+            <span
+              t-if="tb_value &gt; tb_bounds[i]"
+              t-attf-class="o_threshold_bar_fill {{ 'o_threshold_bar_fill_over' if (z_last and tb_thresholds) else '' }}"
+              t-attf-style="left: {{ '%.2f' % tb_pos[i] }}%; width: {{ '%.2f' % max(z_stop - tb_pos[i], 0.0) }}%; background-color: {{ tb_colors[min(i, len(tb_colors) - 1)] }};"
+            />
+          </t>
+          <t t-if="not tb_labels">
+            <span
+              t-foreach="tb_thresholds"
+              t-as="tick"
+              class="o_threshold_bar_mark"
+              t-attf-style="left: {{ '%.2f' % tb_pos[tick_index + 1] }}%"
+            />
+          </t>
+        </div>
+      </div>
+    </t>
+  </template>
+</odoo>
