@@ -7,6 +7,7 @@
     "category": "Accounting",
     "summary": "Block posting vendor bills until every line is 100% analytically distributed",
     "version": "19.0.0.0.8",
+    "consultant_sheet": "simple",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",

@@ -4,6 +4,8 @@
   bill that had a section, subsection or note was refused with *Analytic distribution is required for all invoice
   lines*, because these descriptive rows have no distribution. Only the product lines are checked now; a product line
   without distribution is still refused.
+- Docs: consultant sheet added (`consultant_sheet: simple`); the description now says that only product lines are
+  checked. No other code change.
 
 ## 19.0.0.0.7 (2026-10-11)
 

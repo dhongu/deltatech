@@ -56,8 +56,8 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module enforces strict analytic distribution rules on vendor bills, ensuring every
 invoice line is fully allocated across the company's analytic dimensions before posting.</p>
 <p><strong>&#10024; Key features:</strong></p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-cart" style="" aria-hidden="true"></span></span><div>Blocks posting of vendor bills (invoices, refunds, receipts) when any line is missing
-  an analytic distribution.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Validates that the total analytic distribution percentage on each line sums to exactly
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-cart" style="" aria-hidden="true"></span></span><div>Blocks posting of vendor bills (invoices, refunds, receipts) when any product line is missing
+  an analytic distribution. Sections, subsections and notes are ignored.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Validates that the total analytic distribution percentage on each line sums to exactly
   100%.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Enforces that each distribution entry covers exactly three analytic dimensions:
   Location, Department, and Line of Business.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-building-o" style="" aria-hidden="true"></span></span><div>Company-specific setting &#8212; can be enabled per company via Accounting configuration.</div></div></li></ul>
 </div>
@@ -70,7 +70,7 @@ invoice line is fully allocated across the company's analytic dimensions before 
 <li>Enable the checkbox <strong>Enable Analytic Distribution Validation</strong>.</li>
 <li>Click <strong>Save</strong>.</li>
 </ol>
-<p>Once enabled, every vendor bill line must have an analytic distribution that:</p>
+<p>Once enabled, every product line of a vendor bill must have an analytic distribution that:</p>
 <ul>
 <li>is present (cannot be empty),</li>
 <li>sums to exactly 100%,</li>
@@ -87,6 +87,8 @@ enabled or disabled independently.</p>
   bill that had a section, subsection or note was refused with <em>Analytic distribution is required for all invoice
   lines</em>, because these descriptive rows have no distribution. Only the product lines are checked now; a product line
   without distribution is still refused.</li>
+<li>Docs: consultant sheet added (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">consultant_sheet: simple</code>); the description now says that only product lines are
+  checked. No other code change.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-11)</span></h2>
 <ul>
