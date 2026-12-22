@@ -37,6 +37,11 @@
        style="padding:10px 22px;"><span class="fa fa-cogs" style="margin-right:6px;" aria-hidden="true"></span>Configuration</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -45,6 +50,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Share an implementation project between Terrabit and the customer through a private GitHub
 repository. Each Odoo database keeps a normal, synchronized copy of the data, so lists,
 filters, pivots and reports work as usual. The module runs on Odoo.sh.</p>
@@ -70,7 +79,7 @@ filters, pivots and reports work as usual. The module runs on Odoo.sh.</p>
 <li>In GitHub, create a private repository for the implementation project.</li>
 <li>Create a fine-grained personal access token. Limit it to this repository and give it
    read and write access to <strong>Contents</strong> and <strong>Issues</strong>.</li>
-<li>In Odoo, open <strong>Business process &gt; Projects</strong> and open the project.</li>
+<li>In Odoo, open <strong>Business process &gt; Business process &gt; Projects</strong> and open the project.</li>
 <li>On the <strong>GitHub</strong> tab, fill in the repository as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">owner/name</code>, select the role and paste
    the token. Use <em>Publisher</em> in the Terrabit database and <em>Subscriber</em> in the customer
    database.</li>
@@ -79,6 +88,259 @@ filters, pivots and reports work as usual. The module runs on Odoo.sh.</p>
    <strong>Sync now</strong>. After that, the cron synchronizes the project every 15 minutes.</li>
 </ol>
 <p>Only a user in the <strong>Business Admin</strong> group can see the token and change the connection.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>Terrabit and the customer share one implementation project through a private GitHub repository.
+Terrabit publishes the processes. The customer runs the user acceptance tests and reports issues.
+Each database keeps its own copy, so both sides work in Odoo.</p>
+<p>Set up the connection first, as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">CONFIGURE.md</code> shows.</p>
+<p><strong>Step 1 &#8212; Connect the project</strong></p>
+<ol>
+<li>Open <strong>Business process &gt; Business process &gt; Projects</strong> and open the project.</li>
+<li>On the <strong>GitHub</strong> tab, fill in <strong>GitHub Repository</strong>, <strong>GitHub Role</strong> and <strong>GitHub Token</strong>.</li>
+<li>Click <strong>Connect</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Project not connected: GitHub Repository, GitHub Role and the Connect button" src="en/01_proiect_neconectat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Project not connected: GitHub Repository, GitHub Role and the Connect button</span>
+  </div>
+</div>
+<p>Odoo checks the access to the repository. <strong>GitHub Status</strong> changes to <strong>Synchronized</strong> and
+<strong>GitHub Branch</strong> shows the default branch. The <strong>Sync now</strong> button appears in the header.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Connected project: GitHub Status Synchronized and the Sync now button" src="en/02_proiect_conectat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Connected project: GitHub Status Synchronized and the Sync now button</span>
+  </div>
+</div>
+<p>If the repository does not exist or the token has no access, a red message shows the error.
+<strong>GitHub Status</strong> stays <strong>Not connected</strong>, so nothing is synchronized. Correct the repository or the
+token, then click <strong>Connect</strong> again.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Connection failed: the red message No access to the repository, GitHub 404: Not Found" src="en/03_eroare_conectare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Connection failed: the red message No access to the repository, GitHub 404: Not Found</span>
+  </div>
+</div>
+<p><strong>Step 2 &#8212; Publish the processes (Terrabit database)</strong></p>
+<ol>
+<li>Open the project with the role <strong>Publisher (Terrabit)</strong>.</li>
+<li>Click <strong>Publish processes</strong>.</li>
+</ol>
+<p>Odoo writes one file <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">processes/&lt;code&gt;/process.json</code> for each process of the project. A process
+that did not change since the last publication is not written again.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Publisher project: the Publish processes button in the header" src="en/04_proiect_publisher.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Publisher project: the Publish processes button in the header</span>
+  </div>
+</div>
+<p><strong>Step 3 &#8212; Synchronize the processes (customer database)</strong></p>
+<ol>
+<li>Open the project and click <strong>Sync now</strong>.</li>
+<li>Open <strong>Business process &gt; Business process &gt; Business Process</strong>.</li>
+</ol>
+<p>The processes from the repository appear with the same codes and names. A process with the same
+code that came earlier from the process library is not duplicated. A cron job synchronizes all
+connected projects every 15 minutes.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The processes in the customer database after the synchronization" src="en/05_procese_sincronizate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The processes in the customer database after the synchronization</span>
+  </div>
+</div>
+<p><strong>Step 4 &#8212; Read a synchronized process</strong></p>
+<p>Open a synchronized process. A blue message tells you that the description and the steps are
+read-only. <strong>GitHub Path</strong> shows the file in the repository. The other fields, for example the
+responsible persons and the dates, stay editable.</p>
+<p>If Terrabit adds a step, the step appears at the next synchronization. If Terrabit removes a step,
+Odoo archives it. Old tests on that step stay.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A synchronized process: the blue read-only message and the GitHub Path field" src="en/06_proces_doar_citire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">A synchronized process: the blue read-only message and the GitHub Path field</span>
+  </div>
+</div>
+<p><strong>Step 5 &#8212; Run a user acceptance test</strong></p>
+<ol>
+<li>Open <strong>Business process &gt; Business process &gt; Process Tests</strong> and create a test for the process.</li>
+<li>Set <strong>Scope</strong> to <strong>User Acceptance</strong>.</li>
+<li>Click <strong>Run</strong>.</li>
+<li>In <strong>Process steps</strong>, set the <strong>Result</strong> of each step.</li>
+<li>Click <strong>Done</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A user acceptance test in progress: the results of the steps and the Done button" src="en/07_test_uat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">A user acceptance test in progress: the results of the steps and the Done button</span>
+  </div>
+</div>
+<p>Odoo writes the test to the repository as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/&lt;project code&gt;-&lt;key&gt;.json</code>. The file contains
+the result, the observations and the tester of each step. <strong>GitHub Path</strong> shows the file. If you
+set the test back to draft and close it again, Odoo updates the same file.</p>
+<p>Only tests with the scope <strong>User Acceptance</strong> go to GitHub. Other tests stay in their database.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A closed test with the GitHub Path filled in" src="en/08_test_inchis.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">A closed test with the GitHub Path filled in</span>
+  </div>
+</div>
+<p><strong>Step 6 &#8212; Report an issue</strong></p>
+<ol>
+<li>Open <strong>Business process &gt; Business process &gt; Issues</strong> and click <strong>New</strong>.</li>
+<li>Fill in the name, the process, the step test, <strong>Severity</strong>, <strong>Category</strong> and the description.</li>
+<li>Click <strong>Send</strong>.</li>
+</ol>
+<p>A draft issue stays in your database. When you click <strong>Send</strong>, Odoo creates the GitHub issue with
+the labels of the issue. <strong>GitHub issue #N</strong> appears under the title. <strong>Open in GitHub</strong> opens the
+issue in GitHub.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A sent issue: GitHub issue #1 and the Open in GitHub link" src="en/09_problema_trimisa.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">A sent issue: GitHub issue #1 and the Open in GitHub link</span>
+  </div>
+</div>
+<p><strong>Caution:</strong> if GitHub does not answer, Odoo still saves the issue and shows the <strong>Pending sync</strong>
+ribbon. The cron job sends the issue later, one time only.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="An issue sent while GitHub was unavailable: the Pending sync ribbon" src="en/10_problema_de_sincronizat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">An issue sent while GitHub was unavailable: the Pending sync ribbon</span>
+  </div>
+</div>
+<p><strong>Step 7 &#8212; Discuss the issue</strong></p>
+<ol>
+<li>In the chatter, click <strong>Send message</strong>.</li>
+<li>Write the message and attach files if necessary.</li>
+</ol>
+<p>The message becomes a comment on the GitHub issue, with your name in the text. Odoo saves the
+attachments in the repository and adds a link to each file. Notes written with <strong>Log note</strong> stay
+in your database.</p>
+<p>The answers from Terrabit appear in the chatter at the next synchronization, with the name of the
+consultant. When Terrabit sets the issue to <strong>Solved</strong>, the state changes in your database too.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The chatter of the issue: the message of the customer and the answer from Terrabit" src="en/11_discutie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The chatter of the issue: the message of the customer and the answer from Terrabit</span>
+  </div>
+</div>
+<p><strong>Step 8 &#8212; Close the issue</strong></p>
+<ol>
+<li>Test the correction again. The issue is in the state <strong>In Test Business</strong>.</li>
+<li>Fill in <strong>Closed Date</strong> and click <strong>Done</strong>.</li>
+</ol>
+<p>Odoo closes the GitHub issue and sets the label <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:state:closed</code>. Labels that Terrabit added in
+GitHub, without the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:</code> prefix, stay on the issue.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A closed issue with the Closed Date filled in" src="en/12_problema_inchisa.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">A closed issue with the Closed Date filled in</span>
+  </div>
+</div>
+<p><strong>Step 9 &#8212; Read the customer's test (Terrabit database)</strong></p>
+<p>Open the project and click <strong>Sync now</strong>. The customer's user acceptance test appears in
+<strong>Process Tests</strong>, with the results of the steps. The test is read-only and has no buttons in the
+header.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The customer's test in the Terrabit database: the blue read-only message" src="en/13_test_de_la_client.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">13</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The customer's test in the Terrabit database: the blue read-only message</span>
+  </div>
+</div>
+<p><strong>Step 10 &#8212; Work on the customer's issue (Terrabit database)</strong></p>
+<p>The issues sent by the customer appear in <strong>Issues</strong> at the synchronization. Odoo links each issue
+to its process with the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:process:</code> label.</p>
+<p>Work on the issue as usual: <strong>In progress</strong>, <strong>Solved</strong>, <strong>In test</strong>. Each change of state updates
+the labels of the GitHub issue. The customer sees the new state at the next synchronization.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The customer's issue in the Terrabit database: the In progress button" src="en/14_problema_de_la_client.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">14</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The customer's issue in the Terrabit database: the In progress button</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pending GitHub <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">writes</span></h2>
+<p>If a write to GitHub fails, the project shows the <strong>Pending sync</strong> smart button with the number of
+pending writes. The list shows the operation, the attempts and the last error.</p>
+<ol>
+<li>Click <strong>Retry</strong> to send the write again.</li>
+</ol>
+<p>After 10 failed attempts, the write changes to <strong>Failed</strong>. Odoo does not try it again
+automatically.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The pending GitHub writes: the operation, the last error and the Retry button" src="en/15_coada_trimitere.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">15</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The pending GitHub writes: the operation, the last error and the Retry button</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Access <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">rights</span></h2>
+<ul>
+<li>The customer cannot change the processes and the steps that come from GitHub.</li>
+<li>In the customer database, the customer can create, comment on, close and reopen issues. Only
+  Terrabit changes the other states.</li>
+<li>Only a user in the <strong>Business Admin</strong> group can see the token and change the connection.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>

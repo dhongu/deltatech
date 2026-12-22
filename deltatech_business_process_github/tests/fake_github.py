@@ -27,6 +27,7 @@ class FakeGithub:
         self.labels = set()
         self.calls = []  # (method, path, conditional, answered 304)
         self.down = False
+        self.not_found = False  # repository missing or not visible to the token
         self.clock = 0
 
     # ------------------------------------------------------------------ helpers for tests
@@ -84,6 +85,8 @@ class FakeGithub:
     def request(self, client, method, path, params=None, payload=None, conditional=False):
         if self.down:
             raise GithubError("GitHub is unreachable: connection refused")
+        if self.not_found:
+            raise GithubError("GitHub 404: Not Found", status=404)
         params = dict(params or {})
         params.pop("per_page", None)
         params.pop("page", None)
