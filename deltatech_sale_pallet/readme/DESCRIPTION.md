@@ -7,7 +7,7 @@ Features:
   **Pallet Price** shows the price of a full pallet: the pallet quantity at the product sales price
   plus the pallet sales price
 - when the order lines change, the pallet line is added or updated with the number of **full
-  pallets** (rounded down, counted on each line and summed for the lines that share the same
+  pallets** (rounded down, computed on the summed quantity of the lines that share the same
   pallet); below one full pallet no pallet is added
 - removing the last product that needs a pallet also removes the pallet line added automatically
   for it (on a confirmed order its quantity is set to 0); pallet lines added by hand are kept

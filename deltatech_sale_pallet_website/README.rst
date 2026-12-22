@@ -38,11 +38,11 @@ sales price plus the price of the pallet product.
 
 **Pallet lines in the cart.** Each time a product is added to the cart
 or its quantity is changed, the pallet lines are recalculated: one line
-per pallet product, with the full pallets of each cart line that uses
-that pallet, added up. Each line counts only its full pallets, so a
-quantity below one full pallet adds no pallet. When the last product
-that needs a pallet is removed from the cart, its pallet line is removed
-too.
+per pallet product, with the full pallets filled by the summed quantity
+of the cart lines that use that pallet (60 + 60 units at 100 per pallet
+give one pallet). A total below one full pallet adds no pallet. When the
+last product that needs a pallet is removed from the cart, its pallet
+line is removed too.
 
 **Delivery price includes the pallets.** The pallet lines are updated
 before the delivery price and the cart quantity are recalculated, so
@@ -100,8 +100,9 @@ Usage
    90.00 lei, total 715.00 lei|
 
 Products without a **Pallet Product** or a **Pallet Qty Min** are sold
-in the shop as usual. Each cart line counts its own full pallets: two
-lines of 60 units at 100 per pallet add no pallet.
+in the shop as usual. Pallets are counted on the summed quantity of the
+cart lines that share a pallet: two lines of 60 units at 100 per pallet
+add one pallet.
 
 .. |Product form, tab Inventory, section Palletizing: Pallet Product (1) EURO pallet, Pallet Qty Min (2) 100.00 and the computed Pallet Price (3) 295.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet_website/static/description/en/01_produs_paletizare.png
 .. |Shop product page of the solid brick: unit price 2.50 lei and, at the bottom of the product details, the line When buying 100 units, the price is 295.00 lei (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_pallet_website/static/description/en/02_magazin_pret_palet.png
@@ -109,6 +110,14 @@ lines of 60 units at 100 per pallet add no pallet.
 
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-22)
+-----------------------
+
+- The cart gets the pallets filled by the summed quantity of the lines
+  that share a pallet (60 + 60 units at 100 per pallet give one pallet),
+  through the fix in ``deltatech_sale_pallet`` (#4523). Description,
+  usage and consultant sheet updated.
 
 20.0.1.0.4 (2026-12-04)
 -----------------------

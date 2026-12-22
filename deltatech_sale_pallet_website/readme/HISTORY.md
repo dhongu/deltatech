@@ -1,3 +1,10 @@
+## 20.0.1.0.5 (2026-12-22)
+
+- The cart gets the pallets filled by the summed quantity of the lines that
+  share a pallet (60 + 60 units at 100 per pallet give one pallet), through
+  the fix in `deltatech_sale_pallet` (#4523). Description, usage and
+  consultant sheet updated.
+
 ## 20.0.1.0.4 (2026-12-04)
 
 - Migration to 20.0.

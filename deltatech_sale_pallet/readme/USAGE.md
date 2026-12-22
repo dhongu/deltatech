@@ -27,6 +27,7 @@
 
    ![Sales Analysis pivot: EURO pallet at 45, Qty Delivered 3.00, Qty Invoiced 1.00, Unit Price 45.00 lei](static/description/en/05_situatie_paleti.png)
 
-Pallets are counted on each order line: two lines of 60 units at 100 per pallet add no pallet. The
+Pallets are counted on the summed quantity of the lines that share a pallet: two lines of 60 units
+at 100 per pallet add one pallet. The
 line quantity is not converted to the product unit of measure. Products without a **Pallet
 Product** or a **Pallet Qty Min** are sold as usual.

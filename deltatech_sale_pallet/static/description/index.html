@@ -63,7 +63,7 @@
   own price) and the <strong>Pallet Qty Min</strong> (the quantity that fills one pallet); the computed
   <strong>Pallet Price</strong> shows the price of a full pallet: the pallet quantity at the product sales price
   plus the pallet sales price</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>when the order lines change, the pallet line is added or updated with the number of <strong>full
-  pallets</strong> (rounded down, counted on each line and summed for the lines that share the same
+  pallets</strong> (rounded down, computed on the summed quantity of the lines that share the same
   pallet); below one full pallet no pallet is added</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>removing the last product that needs a pallet also removes the pallet line added automatically
   for it (on a confirmed order its quantity is set to 0); pallet lines added by hand are kept</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-users" style="" aria-hidden="true"></span></span><div>on customer invoices, the <strong>Show pallets status</strong> button opens the sales analysis of the
   customer's pallets (products of the categories marked <strong>Pallet</strong>): quantities delivered and
@@ -148,12 +148,22 @@ conversion. Pallets are computed in the order form; for the eCommerce cart, inst
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales Analysis pivot: EURO pallet at 45, Qty Delivered 3.00, Qty Invoiced 1.00, Unit Price 45.00 lei</span>
   </div>
 </div>
-<p>Pallets are counted on each order line: two lines of 60 units at 100 per pallet add no pallet. The
+<p>Pallets are counted on the summed quantity of the lines that share a pallet: two lines of 60 units
+at 100 per pallet add one pallet. The
 line quantity is not converted to the product unit of measure. Products without a <strong>Pallet
 Product</strong> or a <strong>Pallet Qty Min</strong> are sold as usual.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Pallets are computed on the summed quantity of all order lines that share
+  the same pallet product, not per line (#4523): 60 + 60 units at 100 per
+  pallet now give one pallet. Each line adds its fraction of a pallet
+  (quantity / pallet minimum quantity), so products with different minimum
+  quantities can share a pallet. When rounding up, several lines below one
+  pallet now give one pallet in total instead of one pallet each.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
 <ul>
 <li>Forward-port from 19.0 (#3556): pallets are now added to the quotation also
