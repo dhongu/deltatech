@@ -80,9 +80,13 @@ Kanbanul se împarte în câte o bandă pentru fiecare agent de vânzări, iar �
 coloanele etapelor. Citiți ecranul astfel:
 
 - antetul benzii arată avatarul și numele agentului, numărul de oportunități (bulina) și, cu
-  iconița de bani, totalul **Venitului estimat** al benzii;
+  iconița de bani, totalul **Venitului estimat** al benzii. Totalul apare doar pe kanbanurile care
+  au o bară de progres cu sumă (pe CRM, venitul estimat); altfel antetul arată doar numărul;
 - coloanele din bandă au numărul de carduri în paranteză; o etapă fără carduri apare totuși, ca
   toate benzile să aibă aceleași coloane;
+- în coloanele din benzi nu se mai desenează bara de progres colorată de sub titlul coloanei, iar
+  butonul de adăugare a unei coloane noi (de exemplu o etapă nouă) lipsește: o coloană nouă ar apărea
+  într-o singură bandă. Pentru ele reveniți la kanbanul obișnuit cu **Fără benzi**;
 - în bara de căutare apare gruparea **Agent de vânzări > Etapă**, iar butonul își schimbă numele
   în **Agent de vânzări**.
 
@@ -105,6 +109,10 @@ Plierea ajută la compararea celorlalte benzi sau la ascunderea unui om care nu 
 Apăsați **+** din antetul unei coloane dintr-o bandă. Se deschide formularul de creare rapidă al
 aplicației; oportunitatea creată primește atât etapa coloanei, cât și agentul benzii. Butonul
 **Nou(ă)** din stânga sus deschide, în modul pe benzi, formularul complet.
+
+Butonul **+** apare doar dacă ecranul permite crearea rapidă și dacă coloanele sunt grupate după un
+câmp de tip listă de valori, legătură, text scurt sau bifă (etapa, de exemplu). Pe coloane grupate
+după o dată nu apare, ca în kanbanul obișnuit.
 
 ![Formularul de creare rapidă deschis în coloana Nou(ă) a benzii Ana Popescu, marcat: câmpurile Companie, Contact, Numele oportunității, Email Contact, Telefon Contact, venitul 0,00 lei și butoanele Adaugă și Editare](../static/description/05_creare_rapida.png)
 
@@ -165,6 +173,9 @@ este folosită des.
 | Butonul **Benzi** lipsește | Kanbanul nu este grupat, ecranul este de telefon sau căutarea ecranului nu are meniul Grupează după | Grupați kanbanul (de exemplu după etapă) sau folosiți un ecran de calculator |
 | Lista afișează „Niciun câmp de grupare” | Ecranul nu oferă în **Grupează după** câmpuri de tip listă sau legătură, în afară de cel al coloanelor | Folosiți **Grupează după → Grup personalizat** pentru alt câmp, apoi bifați câmpul coloanelor |
 | Apare o bandă **Niciunul** | Unele carduri nu au completat câmpul benzilor (de exemplu oportunități fără agent) | Completați câmpul pe carduri sau lăsați banda: arată exact ce nu e alocat. Banda **Niciunul** apare inițial pliată, ca orice grup fără valoare în Odoo; desfășurați-o cu clic pe antet |
+| Lipsește butonul de adăugare a unei coloane (etapă nouă) | În modul pe benzi o coloană nouă ar apărea într-o singură bandă, deci butonul este ascuns | Alegeți **Fără benzi**, adăugați etapa, apoi reveniți la benzi |
+| Lipsește bara de progres colorată din coloane | În benzi bara de progres nu se desenează; totalul apare în antetul benzii, dacă kanbanul are o sumă configurată | Citiți totalul din antet sau reveniți la kanbanul obișnuit pentru bara de progres |
+| Lipsește **+** din coloanele benzilor | Ecranul nu permite crearea rapidă sau coloanele sunt grupate după o dată ori alt tip de câmp fără creare rapidă | Folosiți butonul **Nou(ă)**, care deschide formularul complet |
 | Un card nu poate fi tras într-o altă bandă | Mutarea între benzi nu este suportată: ar schimba și câmpul benzii | Schimbați câmpul (de exemplu agentul) din formularul cardului |
 | Benzile de după a zecea apar pliate | Odoo deschide automat cel mult zece grupuri | Desfășurați-le cu clic pe antet sau restrângeți căutarea |
 
