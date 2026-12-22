@@ -3,7 +3,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo.tests import Form
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -156,3 +156,63 @@ class TestPriceCategTaxes(TransactionCase):
         )
         product = self._create_product("standard_price", group)
         self.assertAlmostEqual(product.list_price_gold, 252.0)
+
+
+@tagged("post_install", "-at_install")
+class TestPriceCategCompanyCost(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company_a = cls.env.company
+        cls.company_b = cls.env["res.company"].create({"name": "Test price categ company B"})
+        cls.env.user.company_ids |= cls.company_b
+        cls.product = (
+            cls.env["product.template"]
+            .with_company(cls.company_a)
+            .create(
+                {
+                    "name": "test shared product",
+                    "list_price": 500,
+                    "list_price_base": "standard_price",
+                    "percent_bronze": 0.1,
+                    "percent_copper": 0.2,
+                    "percent_silver": -0.1,
+                    "percent_gold": -0.2,
+                    "company_id": False,
+                }
+            )
+        )
+        cls.product.with_company(cls.company_a).standard_price = 100
+        cls.product.with_company(cls.company_b).standard_price = 200
+
+    def test_prices_follow_company_cost(self):
+        prod_a = self.product.with_company(self.company_a)
+        prod_b = self.product.with_company(self.company_b)
+        self.assertAlmostEqual(prod_a.list_price_bronze, 110.0)
+        self.assertAlmostEqual(prod_b.list_price_bronze, 220.0)
+        self.assertAlmostEqual(prod_a.list_price_gold, 80.0)
+        self.assertAlmostEqual(prod_b.list_price_gold, 160.0)
+
+    def test_cost_change_in_one_company_keeps_the_other(self):
+        self.product.with_company(self.company_b).standard_price = 300
+        self.assertAlmostEqual(self.product.with_company(self.company_a).list_price_bronze, 110.0)
+        self.assertAlmostEqual(self.product.with_company(self.company_b).list_price_bronze, 330.0)
+
+    def test_price_issue_per_company(self):
+        # in A list price 500 >= tiers; in B raise the cost above the list price
+        self.assertFalse(self.product.with_company(self.company_a).price_issue)
+        self.product.with_company(self.company_b).standard_price = 1000
+        self.assertTrue(self.product.with_company(self.company_b).price_issue)
+        self.assertFalse(self.product.with_company(self.company_a).price_issue)
+        found = (
+            self.env["product.template"]
+            .with_company(self.company_b)
+            .search([("id", "=", self.product.id), ("price_issue", "=", True)])
+        )
+        self.assertEqual(found, self.product)
+        found = (
+            self.env["product.template"]
+            .with_company(self.company_a)
+            .search([("id", "=", self.product.id), ("price_issue", "=", True)])
+        )
+        self.assertFalse(found)

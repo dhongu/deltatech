@@ -4,6 +4,7 @@
 
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class PricelistItem(models.Model):
@@ -52,42 +53,39 @@ class ProductTemplate(models.Model):
     list_price_bronze = fields.Float(
         string="Bronze Price",
         compute="_compute_price_list",
-        tracking=True,
-        store=True,
         readonly=True,
-        compute_sudo=True,
     )
 
     list_price_copper = fields.Float(
         string="Copper Price",
         compute="_compute_price_list",
-        tracking=True,
-        store=True,
         readonly=True,
-        compute_sudo=True,
     )
 
     list_price_silver = fields.Float(
         string="Silver Price",
         compute="_compute_price_list",
-        tracking=True,
-        store=True,
         readonly=True,
-        compute_sudo=True,
     )
     list_price_gold = fields.Float(
         string="Gold Price",
         compute="_compute_price_list",
-        tracking=True,
-        store=True,
         readonly=True,
-        compute_sudo=True,
     )
     # list_price_platinum = fields.Float(string="Platinum Price", compute="_compute_price_list",
     #                                    tracking=True, store=True, readonly=True, compute_sudo=True)
 
-    price_issue = fields.Boolean(compute="_compute_price_issue", store=True)
+    price_issue = fields.Boolean(compute="_compute_price_issue", search="_search_price_issue")
 
+    def _search_price_issue(self, operator, value):
+        if operator not in ("=", "!="):
+            raise UserError(self.env._("Operation not supported"))
+        # the price issue depends on the cost of the current company, so it is evaluated here
+        products = self.sudo().with_context(active_test=False).search([])  # pylint: disable=no-search-all
+        wanted = bool(value) == (operator == "=")
+        return [("id", "in", products.filtered(lambda p: p.price_issue == wanted).ids)]
+
+    @api.depends_context("company")
     @api.depends(
         "list_price",
         "list_price_copper",
@@ -105,6 +103,7 @@ class ProductTemplate(models.Model):
                 >= product.list_price_gold
             )
 
+    @api.depends_context("company")
     @api.depends(
         "list_price_base",
         "standard_price",
