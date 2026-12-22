@@ -95,7 +95,7 @@ Bifați produsele dorite (sau bifa din antet, pentru toate), apoi apăsați
 **Găsiți pe ecran:** antetul are sigla și adresa companiei; sub el, blocul **Companie** cu
 denumirea, adresa și telefonul. Urmează cardurile, în ordinea în care erau produsele în listă.
 Pe fiecare card: imaginea, **Referința internă**, **denumirea** și **codurile alternative**
-nemarcate ca ascunse, despărțite prin spațiu. Unde lipsește referința sau nu există niciun cod
+nemarcate ca ascunse, despărțite prin virgulă. Unde lipsește referința sau nu există niciun cod
 vizibil apare o liniuță jos (`_`). În subsol: telefonul, e-mailul, site-ul, codul fiscal,
 textul de subsol al companiei și numărul paginii.
 
@@ -103,9 +103,8 @@ textul de subsol al companiei și numărul paginii.
 - numărul de carduri este egal cu numărul de produse bifate (aici 5);
 - codul ascuns `ZX-0001` **nu** apare pe cardul cănii, iar `MUG-350` apare;
 - produsul fără referință (*Set 6 pahare apă*) are `_` în locul codului;
-- denumirile lungi se taie la lățimea cardului (*Cană ceramică 350 ml* apare ca *Cană ceramică 350*,
-  *Furtun grădină 20 m* ca *Furtun grădină 20*),
-  iar codurile alternative se taie după 20 de caractere; dacă textul contează, scurtați
+- denumirile lungi și listele lungi de coduri alternative se taie la lățimea cardului și se
+  termină cu `…`; codurile sunt separate prin virgulă; dacă textul contează, scurtați
   denumirea sau codurile;
 - nu apar prețuri și nici stocuri.
 
@@ -160,9 +159,11 @@ datele companiei.
 - [ ] Acțiunea **Tipăriți → Catalog produse** apare în lista de produse și în lista de categorii ale magazinului online.
 - [ ] Catalogul din produse are câte un card pentru fiecare produs bifat.
 - [ ] Un cod alternativ cu bifa **Ascuns** nu apare pe card; celelalte apar.
+- [ ] Codurile alternative vizibile sunt despărțite prin virgulă, iar o denumire sau o listă de coduri mai lungă decât cardul se termină cu `…`.
 - [ ] Produsul fără referință internă sau fără coduri vizibile are `_` pe rândul respectiv.
 - [ ] Catalogul pe o categorie cuprinde și produsele din subcategorii, inclusiv cele nepublicate, dar nu și pe cele arhivate.
 - [ ] Antetul și subsolul arată sigla, adresa, telefonul, e-mailul și codul fiscal ale companiei curente.
+- [ ] Cu utilizatorul în română, subsolul arată etichetele traduse: *Telefon:*, *E-mail:*, *Site:*, *Pagina:* și eticheta codului fiscal (*TVA:* pentru România, *CIF:* dacă țara n-are etichetă).
 - [ ] În catalog nu apar prețuri sau stocuri (dacă clientul le cere, trebuie un alt raport).
 
 ## 9. Mesaje de eroare frecvente
@@ -205,11 +206,11 @@ Regenerare:
 - Catalogul pe categorie include și produsele **nepublicate** pe site; pentru un catalog doar cu
   ce se vede pe site, tipăriți din lista de produse cu filtrul **Publicat**.
 - Pe card încap circa 18–20 de caractere pe rând: denumirile lungi și listele lungi de coduri
-  alternative se taie. Codurile interne care nu trebuie văzute de client se marchează **Ascuns**.
+  alternative se taie și se termină cu `…`. Codurile interne care nu trebuie văzute de client se marchează **Ascuns**.
 - Antetul și subsolul vin din datele companiei curente, nu dintr-un șablon de document; nu
   depind de **Aspectul documentelor** ales în setări.
-- Textele fixe din subsol *Email:*, *Web:* și *Page:* nu sunt traduse în română, iar eticheta
-  codului fiscal apare ca *VAT* (denumirea din țara companiei); vezi capturile 03 și 05.
+- În română, subsolul arată *Telefon:*, *E-mail:*, *Site:* și *Pagina:*. Eticheta codului fiscal
+  vine din țara companiei (*TVA:* pentru România); dacă țara nu are etichetă, apare *CIF:*.
 
 ---
 

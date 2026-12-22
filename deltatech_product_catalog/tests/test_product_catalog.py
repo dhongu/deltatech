@@ -35,6 +35,7 @@ class TestProductCatalogReport(TransactionCase):
         category_catalog_report = self.env["report.deltatech_product_catalog.report_category_catalog"]
 
         # Call the _get_report_values method
-        category_catalog_report._get_report_values([self.public_category.id])
+        values = category_catalog_report._get_report_values([self.public_category.id])
 
         # Check the docs field
+        self.assertIn(self.product, values["docs"], "The docs field should contain the category's product")
