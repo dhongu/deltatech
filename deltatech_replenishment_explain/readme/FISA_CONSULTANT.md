@@ -80,8 +80,8 @@ meniul **Acțiuni** și alegeți **De ce această reaprovizionare?**.
 
 Aceeași acțiune există în orice listă de reguli de reaprovizionare (de exemplu cea deschisă din
 butonul **Reguli reaprovizionare** al produsului; la un produs cu o singură regulă, butonul afișează
-Min / Max). Dacă bifați mai multe rânduri, se explică doar
-primul rând selectat.
+Min / Max). Bifați un singur rând: dacă bifați mai multe, Odoo afișează un mesaj și vă cere să
+selectați o singură regulă.
 
 ![Ecranul Reaprovizionare cu rândul VL-15 Vopsea lavabilă albă 15 L bifat (În stoc 8,00, Estimare 4,00, Min 20,00); meniul Acțiuni este deschis, iar ultima intrare, De ce această reaprovizionare?, este evidențiată](../static/description/01_reaprovizionare_actiune.png)
 
@@ -231,7 +231,7 @@ introdusă manual, amânare) și lansarea comenzilor din ecranul **Reaproviziona
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Acțiunea **De ce această reaprovizionare?** nu apare | Niciun rând nu este bifat | Bifați rândul regulii înainte de a deschide **Acțiuni** |
-| Se explică alt produs decât cel așteptat | Au fost bifate mai multe rânduri; se explică doar primul | Bifați un singur rând |
+| **Selectați o singură regulă de reaprovizionare ca să vedeți de ce este reaprovizionată.** | Au fost bifate mai multe rânduri | Bifați un singur rând |
 | Meniul **Reaprovizionare** lipsește | Utilizatorul nu este administrator de stoc | Dați dreptul **Inventar / Administrator** sau deschideți explicația dintr-o altă listă de reguli |
 | **Nicio rută / regulă de aprovizionare** | Produsul nu are rută (Cumpără, Producție etc.) aplicabilă locației | Setați ruta pe produs sau pe regulă |
 | Data orizontului este cu un an în viitor | Produsul nu are furnizor (Odoo adaugă 365 de zile) | Completați furnizorul produsului |
@@ -266,8 +266,8 @@ Regenerare (în monorepo-ul 19):
 
 - Dialogul este un instrument de înțelegere, nu de acțiune: manualul trebuie să spună clar că nu
   modifică nimic și că decizia de comandă rămâne în ecranul **Reaprovizionare**.
-- Acțiunea apare în meniul **Acțiuni** doar după bifarea unui rând; cu mai multe rânduri bifate se
-  explică doar primul.
+- Acțiunea apare în meniul **Acțiuni** doar după bifarea unui rând; cu mai multe rânduri bifate Odoo
+  cere selectarea unei singure reguli.
 - Prognoza din explicație (până la orizont) diferă de **Prognozat** din raportul de prognoză (pe tot
   intervalul); merită explicat cu un exemplu, altfel utilizatorul crede că cifrele se contrazic.
 - Cele 365 de zile adăugate de Odoo pentru produsele fără furnizor sunt cauza cea mai frecventă a
