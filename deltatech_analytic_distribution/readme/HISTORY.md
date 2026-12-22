@@ -1,4 +1,4 @@
-## 19.0.0.0.8 (2026-12-03)
+## 19.0.0.0.8 (2026-12-22)
 
 - **Fix (ANALYTICENFORCE-003): sections and notes no longer block posting.** With the validation enabled, a vendor
   bill that had a section, subsection or note was refused with *Analytic distribution is required for all invoice
