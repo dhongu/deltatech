@@ -95,10 +95,9 @@ and decides who sees the field.</p>
 <p>Add <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">options="{'show_labels': false}"</code> to draw the thresholds as lines on the bar, without
    labels.</p>
 <p><strong>On a portal or website page</strong></p>
-<p>Call the QWeb template with the same dictionary in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bar_data</code>:</p>
-<pre class="border rounded-3 p-3 my-3" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-x:auto;"><code class="language-xml">&lt;t t-call=&quot;deltatech_widget_threshold_bar.threshold_bar&quot;&gt;
-    &lt;t t-set=&quot;bar_data&quot; t-value=&quot;record.usage&quot;/&gt;
-&lt;/t&gt;
+<p>Call the QWeb template with the same dictionary in the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bar_data</code> attribute (add
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">show_labels="False"</code> for the plain lines):</p>
+<pre class="border rounded-3 p-3 my-3" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-x:auto;"><code class="language-xml">&lt;t t-call=&quot;deltatech_widget_threshold_bar.threshold_bar&quot; bar_data=&quot;record.usage&quot;/&gt;
 </code></pre>
 <p>The stylesheet is loaded on the website as well, so the bar looks the same in both places.</p>
 </div>

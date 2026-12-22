@@ -35,12 +35,11 @@ The module has no screens of its own: the bar appears on the fields of the modul
 
 **On a portal or website page**
 
-Call the QWeb template with the same dictionary in `bar_data`:
+Call the QWeb template with the same dictionary in the `bar_data` attribute (add
+`show_labels="False"` for the plain lines):
 
 ```xml
-<t t-call="deltatech_widget_threshold_bar.threshold_bar">
-    <t t-set="bar_data" t-value="record.usage"/>
-</t>
+<t t-call="deltatech_widget_threshold_bar.threshold_bar" bar_data="record.usage"/>
 ```
 
 The stylesheet is loaded on the website as well, so the bar looks the same in both places.
