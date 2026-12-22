@@ -6,7 +6,7 @@ import time
 import xmlrpc.client
 from collections.abc import Mapping, Sequence
 
-from odoo.http import db_filter, dispatch_rpc, request, route
+from odoo.http import db_list, dispatch_rpc, request, route
 from odoo.modules.registry import Registry
 from odoo.tools import SQL, config, frozendict
 
@@ -140,15 +140,25 @@ def _rpc_db(service, rpc_method, params):
     single database on Odoo.sh, or the one ``dbfilter`` resolves. Without this the
     System Parameters were never read for them and could not stop their logging.
 
-    The name sent by the client is used only when it passes ``dbfilter``: an
-    arbitrary name must not make the audit open a registry the server would not
-    serve.
+    The name sent by the client is used only for a database the server serves:
+    one whose registry is already loaded, or one in the ``dbfilter``-ed list of
+    existing databases. ``db_filter`` alone is not enough -- with no ``dbfilter``
+    configured it lets any name through -- and an unauthenticated
+    ``common.authenticate`` with random names would then make the audit try to
+    open a registry per name and keep a settings cache entry for each, forever.
     """
     if params and (service == "object" or (service == "common" and rpc_method in ("login", "authenticate"))):
         name = params[0]
-        if isinstance(name, str) and name and db_filter([name]):
+        if isinstance(name, str) and name and _is_served_db(name):
             return name
     return request.db
+
+
+def _is_served_db(name):
+    """True if ``name`` is a database this server serves (loaded, or listed and filtered)."""
+    if name in Registry.registries:
+        return True
+    return name in db_list(force=True)
 
 
 def _orm_call_args(rpc_method, params):

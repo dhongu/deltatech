@@ -116,7 +116,8 @@ jurnal) și filtrați după `odoo.rpc.audit`.
 ### Pasul 3 — Oprirea temporară a auditului
 
 **Setări → Tehnic → Parametri → Parametri sistem** → parametrul `rpc_audit.enabled` = `False`. După cel
-mult un minut, apelurile pe `/xmlrpc/2/object`, `/jsonrpc` și `/json/2` nu mai sunt scrise în jurnal.
+mult un minut, niciun apel nu mai este scris în jurnal: nici cele pe `/xmlrpc/2/object`, `/jsonrpc` și
+`/json/2`, nici apelurile de serviciu (autentificare, versiune).
 Repornirea: valoarea `True` (sau ștergerea parametrului).
 
 ### Note de monografie și raportare
@@ -141,14 +142,17 @@ auditului, `proxy_mode` pe serverele proprii din spatele unui proxy.
 ## 8. Verificări pentru consultant
 
 - [ ] Un apel `search_count` pe `/xmlrpc/2/object` produce o linie `odoo.rpc.audit` cu `model`, `method`,
-      `uid` și `args`.
+      `uid`, `args` și `kwargs`.
+- [ ] Un apel `execute_kw` cu argumente cu nume (de exemplu `search_read` cu `fields` și `limit`) le
+      arată în `kwargs=...`; un apel `execute` arată toate argumentele în `args=...`.
 - [ ] Un apel pe `/jsonrpc` produce aceeași linie; un apel pe `/json/2` produce linia cu `via=json2`.
 - [ ] Parola sau cheia API a apelantului nu apare în linie.
 - [ ] `ip` este adresa clientului, nu a proxy-ului (pe un server cu proxy, `proxy_mode` activ).
 - [ ] Un antet `X-Forwarded-For` trimis de client apare doar ca `xff=...` și nu schimbă `ip`.
-- [ ] O adresă din `rpc_audit.ignore_ips` nu mai apare în jurnal (după cel mult un minut).
-- [ ] Cu `rpc_audit.enabled` = `False`, apelurile pe obiecte și pe `/json/2` nu mai apar (după cel mult un
-      minut).
+- [ ] O adresă din `rpc_audit.ignore_ips` nu mai apare în jurnal, inclusiv la apelurile de serviciu
+      (după cel mult un minut).
+- [ ] Cu `rpc_audit.enabled` = `False`, nu mai apar nici apelurile pe obiecte și pe `/json/2`, nici
+      apelurile de serviciu (autentificare, versiune) (după cel mult un minut).
 - [ ] Apelurile `/json/2/ir.cron/acquire_job` nu apar în jurnal.
 - [ ] Interfața web funcționează normal și nu produce linii `odoo.rpc.audit`.
 
@@ -162,7 +166,7 @@ Modulul nu afișează mesaje proprii. Situații frecvente:
 | Toate apelurile au aceeași adresă (de ex. `10.0.0.2`) | Serverul din spatele proxy-ului nu rulează cu `proxy_mode` | Porniți serverul cu `proxy_mode = True` |
 | Lângă linia de audit apare avertismentul `The /xmlrpc, /xmlrpc/2 and /jsonrpc endpoints are deprecated in Odoo 19 ...` | Avertismentul este al Odoo, nu al modulului: integrarea folosește un punct de acces vechi | Planificați migrarea integrării pe `/json/2` |
 | La pornirea serverului: `unknown option 'rpc_audit_enabled' in the config file ..., option stored as-is` | Cheile `rpc_audit_*` din fișierul de configurare nu sunt opțiuni Odoo standard | Avertisment normal; cheia este citită de modul |
-| `args=...(truncated)` | Argumentele depășesc 500 de caractere | Comportament intenționat; detaliile complete se văd în aplicația apelantă |
+| `args=...(truncated)` sau `kwargs=...(truncated)` | Argumentele poziționale, respectiv cele cu nume, depășesc 500 de caractere (fiecare câmp se scurtează separat) | Comportament intenționat; detaliile complete se văd în aplicația apelantă |
 | Schimbarea unui parametru de sistem nu are efect imediat | Parametrii sunt citiți cel mult o dată pe minut | Așteptați un minut |
 
 ## 10. Capturi de ecran
