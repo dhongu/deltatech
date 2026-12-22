@@ -472,9 +472,21 @@ msgid "Status"
 msgstr "Stare"
 
 #. module: deltatech_business_process_github
+#. odoo-python
+#: code:addons/deltatech_business_process_github/models/business_project.py:0
+msgid "step %(index)s is not a JSON object"
+msgstr "pasul %(index)s nu este un obiect JSON"
+
+#. module: deltatech_business_process_github
 #: model:ir.model.fields.selection,name:deltatech_business_process_github.selection__business_project__github_role__subscriber
 msgid "Subscriber (customer)"
 msgstr "Subscriber (client)"
+
+#. module: deltatech_business_process_github
+#. odoo-python
+#: code:addons/deltatech_business_process_github/models/business_project.py:0
+msgid "Sync failed: %(error)s"
+msgstr "Sincronizarea a eșuat: %(error)s"
 
 #. module: deltatech_business_process_github
 #: model:ir.model.fields,field_description:deltatech_business_process_github.field_business_project__github_resume_at

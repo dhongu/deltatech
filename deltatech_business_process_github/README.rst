@@ -178,8 +178,9 @@ observations and the tester of each step. **GitHub Path** shows the
 file. If you set the test back to draft and close it again, Odoo updates
 the same file.
 
-Only tests with the scope **User Acceptance** go to GitHub. Other tests
-stay in their database.
+Odoo writes the test only on a **Subscriber (customer)** project, and
+only for the scope **User Acceptance**. Other tests stay in their
+database.
 
 |A closed test with the GitHub Path filled in|
 
@@ -194,7 +195,12 @@ stay in their database.
 A draft issue stays in your database. When you click **Send**, Odoo
 creates the GitHub issue with the labels of the issue. **GitHub issue
 #N** appears under the title. **Open in GitHub** opens the issue in
-GitHub.
+GitHub. In the **Issues** list, the optional **GitHub #** column shows
+the number.
+
+After **Send**, a change of the name, **Severity**, **Category**,
+process or step test updates the GitHub issue: its title and its ``bp:``
+labels. The description is not sent again.
 
 |A sent issue: GitHub issue #1 and the Open in GitHub link|
 
@@ -252,6 +258,17 @@ Each change of state updates the labels of the GitHub issue. The
 customer sees the new state at the next synchronization.
 
 |The customer's issue in the Terrabit database: the In progress button|
+
+Synchronization errors
+----------------------
+
+If a synchronization fails, **GitHub Status** changes to **Error** and a
+red message shows the cause. **Last Sync** keeps the time of the last
+successful synchronization. The cron job tries again every 15 minutes.
+An error in one project does not stop the other projects.
+
+If the token expired or was revoked (**GitHub 401: Bad credentials**),
+create a new token, paste it in **GitHub Token** and click **Connect**.
 
 Pending GitHub writes
 ---------------------

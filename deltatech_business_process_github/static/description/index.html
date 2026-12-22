@@ -210,7 +210,8 @@ Odoo archives it. Old tests on that step stay.</p>
 <p>Odoo writes the test to the repository as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/&lt;project code&gt;-&lt;key&gt;.json</code>. The file contains
 the result, the observations and the tester of each step. <strong>GitHub Path</strong> shows the file. If you
 set the test back to draft and close it again, Odoo updates the same file.</p>
-<p>Only tests with the scope <strong>User Acceptance</strong> go to GitHub. Other tests stay in their database.</p>
+<p>Odoo writes the test only on a <strong>Subscriber (customer)</strong> project, and only for the scope
+<strong>User Acceptance</strong>. Other tests stay in their database.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A closed test with the GitHub Path filled in" src="en/08_test_inchis.png"/>
@@ -229,7 +230,9 @@ set the test back to draft and close it again, Odoo updates the same file.</p>
 </ol>
 <p>A draft issue stays in your database. When you click <strong>Send</strong>, Odoo creates the GitHub issue with
 the labels of the issue. <strong>GitHub issue #N</strong> appears under the title. <strong>Open in GitHub</strong> opens the
-issue in GitHub.</p>
+issue in GitHub. In the <strong>Issues</strong> list, the optional <strong>GitHub #</strong> column shows the number.</p>
+<p>After <strong>Send</strong>, a change of the name, <strong>Severity</strong>, <strong>Category</strong>, process or step test updates
+the GitHub issue: its title and its <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:</code> labels. The description is not sent again.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A sent issue: GitHub issue #1 and the Open in GitHub link" src="en/09_problema_trimisa.png"/>
@@ -318,6 +321,12 @@ the labels of the GitHub issue. The customer sees the new state at the next sync
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">The customer's issue in the Terrabit database: the In progress button</span>
   </div>
 </div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Synchronization <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">errors</span></h2>
+<p>If a synchronization fails, <strong>GitHub Status</strong> changes to <strong>Error</strong> and a red message shows the
+cause. <strong>Last Sync</strong> keeps the time of the last successful synchronization. The cron job tries
+again every 15 minutes. An error in one project does not stop the other projects.</p>
+<p>If the token expired or was revoked (<strong>GitHub 401: Bad credentials</strong>), create a new token, paste
+it in <strong>GitHub Token</strong> and click <strong>Connect</strong>.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pending GitHub <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">writes</span></h2>
 <p>If a write to GitHub fails, the project shows the <strong>Pending sync</strong> smart button with the number of
 pending writes. The list shows the operation, the attempts and the last error.</p>
