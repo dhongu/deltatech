@@ -89,6 +89,15 @@ Limitations
 Changelog
 =========
 
+20.0.1.4.15 (2026-12-22)
+------------------------
+
+- The Personal Data tab is shown again for an individual created from
+  Contacts without an employer (#4314): Contacts opens new partners as
+  companies and the person/company toggle is gone in 20.0, so the tab is
+  now hidden only for a company without parent and with a VAT number.
+  Same rule on the quick-create form.
+
 20.0.1.4.14 (2026-11-24)
 ------------------------
 
