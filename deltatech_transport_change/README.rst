@@ -148,12 +148,15 @@ succeed.
 ~~~~~~~~~~~~~~~~~~~
 
 The form is reloaded after the export. **Last Export** shows when the
-push reached the repository, and the chatter holds the generated CSV and
-the result of the push (**[Git] Commit & push succeeded on ...** or
-**[Git] Push failed on ...** / **[Git] Repository clone failed: ...**).
+push reached the repository, **Export File** shows the name of the file
+written in the repository (it appears after the first successful export
+and is reused by the next exports), and the chatter holds the generated
+CSV and the result of the push (**[Git] Commit & push succeeded on ...**
+or **[Git] Push failed on ...** / **[Git] Repository clone failed:
+...**).
 
-|Configuration reopened: Last Export filled in, and in the chatter the
-attached CSV and the commit and push message|
+|Configuration after the export: Last Export filled in, and in the
+chatter the attached CSV and the commit and push message|
 
 The CSV starts with the External ID column; relational fields are
 written as ``field/id`` columns with the external IDs of the related
@@ -188,7 +191,7 @@ Export CSV|
 .. |Repository form: Module Code, Git URL, Branch, Credential Type HTTPS and the masked token highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/01_depozit_git.png
 .. |Configuration form: Model Partner Tags, the Color, Name and Category fields, the domain Name contains Distribuitori with 3 records, the Git repository and the Generate File button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/02_configurare_export.png
 .. |The Exports completed notification after Generate File| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/03_rezultat_export.png
-.. |Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
+.. |Configuration after the export: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
 .. |Configurations list with two rows selected and the Actions menu open on Export CSV| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/05_export_din_lista.png
 
 Changelog

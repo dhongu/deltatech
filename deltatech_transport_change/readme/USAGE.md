@@ -38,11 +38,13 @@ pushed to the branch. A notification confirms the result: **Exports completed**,
 ### 4. Check the result
 
 The form is reloaded after the export. **Last Export**
-shows when the push reached the repository, and the chatter holds the generated CSV and
+shows when the push reached the repository, **Export File** shows the name of the file
+written in the repository (it appears after the first successful export and is reused by
+the next exports), and the chatter holds the generated CSV and
 the result of the push (**[Git] Commit & push succeeded on ...** or **[Git] Push failed
 on ...** / **[Git] Repository clone failed: ...**).
 
-![Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message](static/description/en/04_jurnal_export.png)
+![Configuration after the export: Last Export filled in, and in the chatter the attached CSV and the commit and push message](static/description/en/04_jurnal_export.png)
 
 The CSV starts with the External ID column; relational fields are written as `field/id`
 columns with the external IDs of the related records:

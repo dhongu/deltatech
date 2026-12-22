@@ -101,16 +101,18 @@ aceluiași model pe același depozit) în modulul de configurări, îl adaugă �
 clona. În colțul ecranului apare notificarea **Exports completed. Exported 1 dataset(s).** (la eșec:
 **Exports failed**, notificare galbenă care rămâne pe ecran).
 
-![Formularul configurării după apăsarea butonului Generează fișierul: notificarea Exports completed. Exported 1 dataset(s). în colțul din dreapta sus este evidențiată; câmpul Ultimul export este încă gol](../static/description/03_rezultat_export.png)
+![Formularul configurării după apăsarea butonului Generează fișierul: notificarea Exports completed. Exported 1 dataset(s). în colțul din dreapta sus este evidențiată](../static/description/03_rezultat_export.png)
 
 După notificare formularul se reîncarcă: **Ultimul export** și mesajele din chatter apar imediat
 (pasul 4).
 
 ### Pasul 4 — Verificarea rezultatului
 
-Redeschideți configurarea (din listă sau cu reîncărcarea paginii).
+Formularul se reîncarcă singur după export; nu este nevoie să redeschideți configurarea.
 
-1. **Găsiți pe ecran:** **Ultimul export** cu data și ora exportului; în chatter, mesajul **CSV export
+1. **Găsiți pe ecran:** **Ultimul export** cu data și ora exportului; **Fișier export** cu numele
+   fișierului scris în depozit (de exemplu `res.partner.category.csv`), câmp care apare doar după primul
+   export reușit și pe care configurarea îl folosește la toate exporturile următoare; în chatter, mesajul **CSV export
    generated for model ...** cu fișierul CSV atașat și, deasupra lui, mesajul **[Git] Commit & push
    succeeded on <ramură>: data/<model>.csv**.
 2. **Verificați:** deschideți atașamentul CSV: prima coloană este `id` (identificatorul extern), câmpurile
@@ -120,7 +122,7 @@ Redeschideți configurarea (din listă sau cu reîncărcarea paginii).
 3. **Treceți mai departe:** în baza țintă actualizați modulul de configurări (pe Odoo.sh: push pe
    ramura bazei sau actualizarea modulului din **Aplicații**).
 
-![Configurarea redeschisă: Ultimul export completat cu data și ora; în chatter, mesajul cu fișierul res.partner.category.csv atașat și mesajul [Git] Commit & push succeeded on main: data/res.partner.category.csv, evidențiate](../static/description/04_jurnal_export.png)
+![Configurarea după export: Ultimul export completat cu data și ora; în chatter, mesajul cu fișierul res.partner.category.csv atașat și mesajul [Git] Commit & push succeeded on main: data/res.partner.category.csv, evidențiate](../static/description/04_jurnal_export.png)
 
 Fișierul scris în depozit (extras din exportul de mai sus):
 
@@ -238,7 +240,7 @@ depozit Git local creat de test (pe ecran apare o adresă HTTPS fictivă):
 1. `01_depozit_git.png` — formularul depozitului Git (pasul 1);
 2. `02_configurare_export.png` — formularul configurării de export (pasul 2);
 3. `03_rezultat_export.png` — notificarea după **Generează fișierul** (pasul 3);
-4. `04_jurnal_export.png` — configurarea redeschisă: **Ultimul export** și chatter-ul cu CSV-ul și
+4. `04_jurnal_export.png` — configurarea după export: **Ultimul export** și chatter-ul cu CSV-ul și
    rezultatul push-ului (pasul 4);
 5. `05_export_din_lista.png` — exportul mai multor configurări din meniul **Acțiuni** (pasul 5).
 
