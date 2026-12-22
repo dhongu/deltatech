@@ -1,3 +1,20 @@
+## 20.0.0.1.11 (2026-12-22)
+
+- Two configurations of the same model on the same repository wrote the same CSV file, so
+  the second one overwrote the first. The first configuration keeps `data/<model>.csv`; the
+  others write `data/<model>-<id>.csv`. The name is stored in the new **Export File** field at
+  the first successful export, so deleting another configuration does not change it.
+- **Actions > Export CSV** in the list showed no notification. It now shows the same
+  notification as the form, and both the form and the list are reloaded after the export.
+- An error on one repository (missing `__manifest__.py`) rolled back the chatter and
+  **Last Export** of the repositories already pushed. The CSV files are now generated before
+  the first push (a configuration without records or fields stops the export, nothing is
+  pushed), and a write error on one repository is written in the chatter of its
+  configurations while the other repositories are still exported.
+- Choosing a model no longer replaces a name typed by the user.
+- A new repository defaults to the **HTTPS** credential type, the only one that works.
+- Removed the unused **Export CSV** button inside the form sheet.
+
 ## 19.0.0.1.10 (2026-12-06)
 
 - Description corrected after the code where it differed.

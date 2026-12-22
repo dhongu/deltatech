@@ -224,6 +224,18 @@ msgid "Model"
 msgstr ""
 
 #. module: deltatech_transport_change
+#: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__export_filename
+msgid "Export File"
+msgstr ""
+
+#. module: deltatech_transport_change
+#: model:ir.model.fields,help:deltatech_transport_change.field_transport_config__export_filename
+msgid ""
+"CSV file written in the data folder of the module. It is kept after the first "
+"export, so the configuration always updates the same file."
+msgstr ""
+
+#. module: deltatech_transport_change
 #: model:ir.model.fields,field_description:deltatech_transport_change.field_transport_config__model_name
 msgid "Model Technical Name"
 msgstr ""
