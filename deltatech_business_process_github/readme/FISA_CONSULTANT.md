@@ -133,6 +133,16 @@ Accesați **Proces afaceri → Proces afaceri → Procese**.
 
 ![Lista proceselor din baza clientului după sincronizare: procesele BP-SAL-01 Order to cash și BP-PUR-01 Procure to pay, aria Sales](../static/description/05_procese_sincronizate.png)
 
+Dacă sincronizarea nu reușește, **Stare GitHub** devine **Eroare**, iar mesajul roșu de pe tabul
+**GitHub** arată cauza. **Ultima sincronizare** rămâne la ultima sincronizare reușită. Cronul încearcă
+din nou la 15 minute. Cauzele frecvente sunt:
+- GitHub indisponibil: nu e nevoie de nicio acțiune, sincronizarea următoare reușește singură;
+- token expirat sau revocat (**GitHub 401: Bad credentials**): creați un token nou, completați-l în
+  **Token GitHub** și apăsați **Conectează**;
+- limita de cereri GitHub: sincronizarea se reia după ora din **Sincronizarea se reia la**.
+
+Un proiect în **Eroare** nu oprește sincronizarea celorlalte proiecte.
+
 ### Pasul 4 — Procesul, doar pentru citire
 
 Deschideți un proces sincronizat. Sus apare mesajul **Acest proces este sincronizat din GitHub:
@@ -158,9 +168,13 @@ La final apăsați **Efectuat**. Odoo scrie testul în repository, în fișierul
 `tests/<cod proiect>-<cheie>.json`, cu rezultatul, observațiile și testerul fiecărui pas. Câmpul
 **Cale GitHub** arată fișierul.
 
-Dacă testul este readus în **Ciornă** și închis din nou, Odoo actualizează **același** fișier. Doar
-testele cu domeniul **Acceptanță utilizator** ajung în GitHub. Testele interne și de integrare rămân
-în baza în care au fost făcute.
+Dacă testul este readus în **Ciornă** și închis din nou, Odoo actualizează **același** fișier.
+
+Odoo scrie testul în GitHub doar dacă sunt adevărate ambele condiții:
+- proiectul are rolul **Subscriber (client)**; pe un proiect **Publisher (Terrabit)**, **Efectuat**
+  nu scrie niciun fișier;
+- testul are domeniul **Acceptanță utilizator**; testele interne și de integrare rămân în baza în
+  care au fost făcute.
 
 ![Testul UAT runda 1 în starea Efectuat, cu Cale GitHub tests/IMPL-...json completată și rezultatele pe cei trei pași](../static/description/08_test_inchis.png)
 
@@ -171,7 +185,12 @@ procesul, pasul de test, **Severitate**, **Categorie** și descrierea. Problema 
 rămâne doar în baza clientului.
 
 Apăsați **Trimite**. Odoo creează issue-ul în GitHub, cu etichetele problemei. Sub titlu apare
-**Issue GitHub #N**, iar butonul **Deschide în GitHub** duce la issue.
+**Issue GitHub #N**, iar butonul **Deschide în GitHub** duce la issue. În lista **Probleme**,
+coloana opțională **GitHub #** arată numărul issue-ului.
+
+După trimitere, Odoo actualizează issue-ul din GitHub când schimbați numele, **Severitate**,
+**Categorie**, procesul sau pasul de test: numele devine titlul issue-ului, iar celelalte devin
+etichete `bp:`. Descrierea nu se retrimite.
 
 ![Problema trimisă: starea Deschis, Issue GitHub #1 sub titlu și butonul Deschide în GitHub; butoanele În desfășurare, Rezolvat și În testare lipsesc din antet](../static/description/09_problema_trimisa.png)
 
@@ -214,7 +233,8 @@ de client și primit prin GitHub: este doar pentru citire.**, iar butoanele din 
 ### Pasul 10 — Problema clientului în baza Terrabit
 
 Problemele trimise de client apar la sincronizare în **Probleme**, legate de proces după eticheta
-`bp:process:`. Autorul este utilizatorul clientului, din textul issue-ului.
+`bp:process:`. Autorul este utilizatorul clientului, din textul issue-ului. Coloana opțională
+**GitHub #** din listă arată numărul issue-ului.
 
 Consultantul lucrează pe problemă ca de obicei: **În desfășurare**, **Rezolvat**, **În testare**.
 **În desfășurare** trece problema în starea **Alocat**.
@@ -277,7 +297,11 @@ Modulul nu generează note contabile.
 - [ ] O problemă închisă la client este închisă și în GitHub, iar etichetele fără `bp:` rămân.
 - [ ] Testul clientului apare la Terrabit doar pentru citire, cu rezultatele pe pași.
 - [ ] Pe un proiect fără modificări în GitHub, o sincronizare nu schimbă nicio înregistrare.
-- [ ] Un utilizator fără **Admin procese** nu vede **Token GitHub**.
+- [ ] Un utilizator fără **Admin procese** nu vede **Token GitHub** și nu poate schimba **Repository GitHub** sau **Rol GitHub**.
+- [ ] După trimitere, schimbarea numelui sau a severității unei probleme actualizează titlul și etichetele issue-ului.
+- [ ] Pe un proiect Publisher, un test UAT închis nu scrie niciun fișier în `tests/`.
+- [ ] Cu un token revocat, **Sincronizează acum** trece proiectul în **Eroare**, iar **Ultima sincronizare** nu se schimbă.
+- [ ] Un fișier greșit în repository este omis, iar celelalte procese sau teste se importă.
 - [ ] Pe o copie neutralizată a bazei (staging), tokenul este gol și **Stare GitHub** este **Neconectat**.
 
 ## 9. Mesaje de eroare frecvente
@@ -285,14 +309,20 @@ Modulul nu generează note contabile.
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Nu există acces la owner/nume: GitHub 404: Not Found | repository-ul nu există sau tokenul nu are acces la el | verificați numele `owner/nume` și repository-ul ales la crearea tokenului |
-| Nu există acces la owner/nume: GitHub 401: Bad credentials | tokenul a expirat sau a fost revocat | creați un token nou și apăsați **Conectează** |
+| Nu există acces la owner/nume: GitHub 401: Bad credentials | la **Conectează**: tokenul a expirat sau a fost revocat | creați un token nou și apăsați **Conectează** |
+| GitHub 401: Bad credentials | la sincronizare: tokenul a expirat sau a fost revocat; **Stare GitHub** devine **Eroare** | creați un token nou, completați-l în **Token GitHub** și apăsați **Conectează** |
+| Sincronizarea a eșuat: ... | o eroare neprevăzută la sincronizarea proiectului; celelalte proiecte se sincronizează | trimiteți mesajul la Terrabit |
 | Completați întâi repository-ul și tokenul. | **Conectează** fără repository sau fără token | completați ambele câmpuri |
-| Doar un Admin procese poate modifica conexiunea GitHub. | utilizatorul nu are grupul **Admin procese** | cereți conectarea administratorului |
+| Doar un Admin procese poate modifica conexiunea GitHub. | utilizatorul fără grupul **Admin procese** apasă **Conectează** sau schimbă repository-ul ori rolul | cereți conectarea administratorului |
 | Procesul ... este sincronizat din GitHub și nu poate fi modificat aici. | modificare la client pe un proces primit din GitHub | cereți modificarea la Terrabit, care o publică din nou |
 | Pe un proiect partajat prin GitHub, această stare o setează Terrabit. | clientul încearcă **În desfășurare**, **Rezolvat** sau **În testare** | așteptați schimbarea stării de către Terrabit |
+| Pasul ... este sincronizat din GitHub și nu poate fi modificat aici. | modificare la client pe un pas primit din GitHub | cereți modificarea la Terrabit, care o publică din nou |
 | Testul ... vine de la client prin GitHub și nu poate fi modificat aici. | modificare la Terrabit pe un test primit de la client | cereți clientului să redeschidă și să reînchidă testul |
 | Omis processes/.../process.json: ... | fișierul din repository nu este un JSON valid | corectați fișierul în repository; celelalte procese se importă normal |
 | Omis tests/...: procesul ... nu a fost găsit | testul clientului e pe un proces care nu există în proiectul Terrabit | verificați codul procesului în proiectul Terrabit |
+| Omis processes/...: pasul N nu este un obiect JSON | fișierul din repository are un pas gol sau greșit | corectați fișierul în repository; celelalte procese se importă normal |
+| Omis tests/...: ... | testul clientului are o stare, un domeniu sau o dată greșită | corectați fișierul în repository; celelalte teste se importă normal |
+| GitHub a refuzat publicarea: ... | tokenul nu are drept de scriere pe **Contents** sau ramura este protejată | dați tokenului acces de scriere la **Contents** ori scoateți protecția ramurii |
 | Doar un proiect Publisher conectat poate publica procesele. | **Publică procesele** pe un proiect Subscriber sau neconectat | verificați **Rol GitHub** și apăsați **Conectează** |
 | Proiectul nu are procese de publicat. | **Publică procesele** pe un proiect fără procese | adăugați procesele în proiect, apoi publicați |
 | S-a atins limita de cereri GitHub; sincronizarea se reia mai târziu. | prea multe cereri la GitHub într-o oră | nu este nevoie de nicio acțiune; cronul reia după ora din **Sincronizarea se reia la** |
