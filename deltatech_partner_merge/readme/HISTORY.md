@@ -1,3 +1,9 @@
+## 19.0.1.2.3 (2026-12-22)
+
+- The *Partner Merge* menu is now a main menu of its own instead of a submenu of *Settings*: the
+  users with only *Partner Merge / Prepare and simulate* or *Apply*, without administration
+  rights, did not see *Find Duplicates*, *Duplicate Groups* and *Merge Batches* (#4353).
+
 ## 19.0.1.2.2 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
