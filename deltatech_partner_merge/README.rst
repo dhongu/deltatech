@@ -39,16 +39,15 @@ guaranteed by PostgreSQL rather than by the procedure being right. On a
 production database of 538.000 partners, merging 5.350 records took
 about four and a half minutes.
 
-**Merge batches.** *Settings > Partner Merge > Merge Batches*. A batch
-goes through *Analyze*, *Simulate*, *Apply* and, once applied, *Verify*.
-You choose the categories of groups that enter the batch, how many
-groups (*Group Limit*, 0 for all) and whether the absorbed records are
-deleted or archived (*Archive instead of delete*). The *Groups* tab
-lists each group with the kept record, the absorbed ones and their
-names; *Report* holds the simulation or merge report, and *All groups by
-category* the full classification. Partners are grouped by VAT number
-and company, so partners of different companies are never merged
-together.
+**Merge batches.** *Partner Merge > Merge Batches*. A batch goes through
+*Analyze*, *Simulate*, *Apply* and, once applied, *Verify*. You choose
+the categories of groups that enter the batch, how many groups (*Group
+Limit*, 0 for all) and whether the absorbed records are deleted or
+archived (*Archive instead of delete*). The *Groups* tab lists each
+group with the kept record, the absorbed ones and their names; *Report*
+holds the simulation or merge report, and *All groups by category* the
+full classification. Partners are grouped by VAT number and company, so
+partners of different companies are never merged together.
 
 **Safety.** The simulation is not a flag you can forget: it runs the
 whole merge inside a savepoint and rolls it back, so it cannot write
@@ -84,8 +83,8 @@ has to be run outside Odoo by the database administrator. They are kept
 in the source repository of the suite (``scripts/partner_merge/``) and
 are not part of the module package downloaded from Odoo Apps.
 
-**Finding duplicates beyond the VAT number.** *Settings > Partner Merge
-> Find Duplicates* looks for partners that are probably the same record,
+**Finding duplicates beyond the VAT number.** *Partner Merge > Find
+Duplicates* looks for partners that are probably the same record,
 typically individuals created twice by an import or an online order, and
 leaves the decision to you, group by group. It does not change any
 partner.
@@ -120,6 +119,14 @@ used the same way, if present. None of them is required.
 
 Changelog
 =========
+
+20.0.1.2.2 (2026-12-22)
+-----------------------
+
+- The *Partner Merge* menu is now a main menu of its own instead of a
+  submenu of *Settings*: the users with only *Partner Merge / Prepare
+  and simulate* or *Apply*, without administration rights, did not see
+  *Find Duplicates*, *Duplicate Groups* and *Merge Batches* (#4353).
 
 20.0.1.2.1 (2026-11-27)
 -----------------------
