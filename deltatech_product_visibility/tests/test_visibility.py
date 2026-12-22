@@ -127,3 +127,21 @@ class TestProductVisibility(TransactionCase):
         badge = str(product.website_visibility_badge)
         self.assertIn("Invisible", badge)
         self.assertIn("Unpublished", badge)
+
+    def test_sku_ignores_archived_variants(self):
+        # o variantă arhivată cu cod nu contează, indiferent de contextul active_test
+        attribute = self.env["product.attribute"].create(
+            {"name": "Mărime", "value_ids": [(0, 0, {"name": "S"}), (0, 0, {"name": "M"})]}
+        )
+        product = self.Product.create(
+            {
+                "name": "Produs cu variantă arhivată",
+                "attribute_line_ids": [
+                    (0, 0, {"attribute_id": attribute.id, "value_ids": [(6, 0, attribute.value_ids.ids)]})
+                ],
+            }
+        )
+        archived = product.product_variant_ids[0]
+        archived.write({"default_code": "ARH-S", "active": False})
+        self.assertFalse(product._get_visibility_checks()["default_code"])
+        self.assertFalse(product.with_context(active_test=False)._get_visibility_checks()["default_code"])

@@ -61,8 +61,10 @@ class ProductTemplate(models.Model):
             "gallery": len(self.product_template_image_ids) >= 2,
             "ecommerce_description": not is_html_empty(self.description_ecommerce),
             "sale_price": self.list_price > 0,
-            # la produsele cu variante, referința internă stă pe variante (pe șablon e goală)
-            "default_code": bool(self.default_code) or any(self.product_variant_ids.mapped("default_code")),
+            # la produsele cu variante, referința internă stă pe variante (pe șablon e goală);
+            # doar variantele active, ca scorul să nu depindă de contextul active_test
+            "default_code": bool(self.default_code)
+            or any(self.product_variant_ids.filtered("active").mapped("default_code")),
         }
 
     @staticmethod
@@ -87,6 +89,7 @@ class ProductTemplate(models.Model):
         "list_price",
         "default_code",
         "product_variant_ids.default_code",
+        "product_variant_ids.active",
     )
     def _compute_website_visibility(self):
         criteria = self.env["deltatech.product.visibility.criterion"].search([])
@@ -115,6 +118,7 @@ class ProductTemplate(models.Model):
         "list_price",
         "default_code",
         "product_variant_ids.default_code",
+        "product_variant_ids.active",
     )
     def _compute_website_visibility_html(self):
         criteria = self.env["deltatech.product.visibility.criterion"].search([])
