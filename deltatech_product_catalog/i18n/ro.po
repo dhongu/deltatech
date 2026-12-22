@@ -39,20 +39,12 @@ msgstr "Raport catalog de categorii"
 #. module: deltatech_product_catalog
 #: model_terms:ir.ui.view,arch_db:deltatech_product_catalog.catalog_layout
 msgid "Email:"
-msgstr "Email:"
+msgstr "E-mail:"
 
 #. module: deltatech_product_catalog
 #: model_terms:ir.ui.view,arch_db:deltatech_product_catalog.catalog_layout
-msgid ""
-"Page:\n"
-"                    <span class=\"page\"/>\n"
-"                    /\n"
-"                    <span class=\"topage\"/>"
-msgstr ""
-"Pagină:\n"
-"                    <span class=\"page\"/>\n"
-"                    /\n"
-"                    <span class=\"topage\"/>"
+msgid "Page:"
+msgstr "Pagina:"
 
 #. module: deltatech_product_catalog
 #: model_terms:ir.ui.view,arch_db:deltatech_product_catalog.catalog_layout
@@ -72,5 +64,10 @@ msgstr "Raport catalog de produse"
 
 #. module: deltatech_product_catalog
 #: model_terms:ir.ui.view,arch_db:deltatech_product_catalog.catalog_layout
+msgid "TIN:"
+msgstr "CIF:"
+
+#. module: deltatech_product_catalog
+#: model_terms:ir.ui.view,arch_db:deltatech_product_catalog.catalog_layout
 msgid "Web:"
-msgstr "Web:"
+msgstr "Site:"
