@@ -1,45 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
-    <!-- In the search bar, which every view shares (the apps copy the control panel, not it).
-         Before the menu toggler: in 20 it has no caret on desktop and shows only as the end of the pill -->
-    <t t-name="deltatech_kanban_swimlanes.SearchBar" t-inherit="web.SearchBar" t-inherit-mode="extension">
-        <xpath expr="//SearchBarMenu" position="before">
-            <t t-if="this.swimlanePicker" t-component="this.swimlanePicker"/>
-        </xpath>
-    </t>
-
     <t t-name="deltatech_kanban_swimlanes.Renderer">
         <t t-if="this.isSwimlaneMode">
             <KanbanSwimlanes list="this.props.list" Renderer="this.Renderer" rendererProps="this.laneProps" sumField="this.sumField"/>
         </t>
         <t t-else="" t-component="this.Renderer" t-props="this.props"/>
-    </t>
-
-    <t t-name="deltatech_kanban_swimlanes.Picker">
-        <Dropdown position="'bottom-end'">
-            <button class="btn btn-secondary o_swimlane_picker d-flex align-items-center gap-1"
-                    t-att-class="{ 'o_swimlane_picker_active': this.laneFieldName }"
-                    data-tooltip="Swimlanes">
-                <i class="oi" data-icon="format_align_justify" role="img" aria-label="Swimlanes"/>
-                <span class="d-none d-xl-inline" t-out="this.buttonLabel"/>
-            </button>
-            <t t-set-slot="content">
-                <div class="dropdown-header">Swimlanes by</div>
-                <DropdownItem t-foreach="this.options" t-as="option" t-key="option.name"
-                              class="{ 'selected': option.name === this.laneFieldName, 'o_swimlane_option': true }"
-                              attrs="{ 'data-field': option.name }"
-                              onSelected="() => this.select(option.name)">
-                    <t t-out="option.label"/>
-                </DropdownItem>
-                <div t-if="!this.options.length" class="dropdown-item-text text-muted">No field to group by</div>
-                <div class="dropdown-divider"/>
-                <DropdownItem class="{ 'o_swimlane_none': true, 'selected': !this.laneFieldName }"
-                              onSelected="() => this.select(false)">
-                    No swimlanes
-                </DropdownItem>
-            </t>
-        </Dropdown>
     </t>
 
     <t t-name="deltatech_kanban_swimlanes.Board">

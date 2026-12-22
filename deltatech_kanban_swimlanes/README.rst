@@ -14,10 +14,10 @@ Kanban Swimlanes
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_kanban_swimlanes
+    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_kanban_swimlanes
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_kanban_swimlanes/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_kanban_swimlanes/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 
 |badge1| |badge2| |badge_fisa|
@@ -29,12 +29,13 @@ the usual kanban columns inside.
 Team leads see at a glance who is overloaded and where each person's
 work is stuck, without switching filters.
 
-- Works on every grouped kanban: CRM pipeline, project tasks, helpdesk
-  tickets, recruitment, maintenance requests, fleet and your own models.
-  No view to configure.
-- A **Swimlanes** button in the search bar lists the fields the view
-  already offers in "Group By" (many2one and selection); one click draws
-  the lanes.
+- Works on every kanban: CRM pipeline, project tasks, helpdesk tickets,
+  recruitment, maintenance requests, fleet and your own models. No view
+  to configure, no new button.
+- Group by two fields from the standard **Group By** menu (for example
+  *Salesperson*, then *Stage*): the first field gives the lanes, the
+  second the columns. Save it as a favourite to find the board again in
+  one click.
 - Each lane header shows the value with its avatar (users, partners,
   employees), the number of records and, when the kanban has a progress
   bar sum, the total (for example the expected revenue per salesperson).
@@ -42,11 +43,7 @@ work is stuck, without switching filters.
 - Cards keep everything they do in Odoo: drag and drop between the
   columns of a lane, quick create with both the lane and the column
   value preset, record menus.
-- The fields offered depend on what each view proposes in "Group By".
-  The button is shown on desktop screens, not on phones.
-- Grouping by two fields from the standard "Group By" menu gives the
-  same board, and it can be saved as a favourite. "No swimlanes" brings
-  back the standard kanban.
+- Removing the grouping brings back the standard kanban.
 
 **Table of contents**
 
@@ -58,24 +55,23 @@ Usage
 
 1. Open any grouped kanban, for example **CRM > Sales > My Pipeline**
    (remove the **My Pipeline** filter to see the whole team). The usual
-   board shows one column per stage, and a **Swimlanes** button appears
-   at the right of the search bar.
+   board shows one column per stage.
 
-   |The standard CRM pipeline with the Swimlanes button highlighted at
-   the right of the search bar|
+   |The standard CRM pipeline, one column per stage, with the arrow that
+   opens the search panel highlighted|
 
-2. Click **Swimlanes**. The **Swimlanes by** list shows the fields the
-   view offers in "Group By" (many2one and selection), except the column
-   field. Pick **Salesperson**.
+2. Open the search panel and, under **Group By**, check first the lane
+   field (**Salesperson**), then the column field (**Stage**). The order
+   matters: the first field gives the lanes, the second the columns. The
+   search bar shows **Salesperson > Stage**.
 
-   |The Swimlanes by list: Salesperson highlighted, Sales Team, Country,
-   Lost Reason, Campaign, Medium, Source and No swimlanes|
+   |The search panel open: Salesperson and Stage checked under Group By,
+   in this order, and the facet Salesperson > Stage|
 
 3. The board now has one lane per salesperson, with the stage columns
    inside each lane. The lane header shows the avatar, the number of
-   opportunities and the total expected revenue; the search bar shows
-   **Salesperson > Stage**. Drag cards between the columns of a lane as
-   usual: only the stage changes.
+   opportunities and the total expected revenue. Drag cards between the
+   columns of a lane as usual: only the stage changes.
 
    |The swimlane board: the Ana Popescu lane with 10 opportunities and
    153.0k, its New, Qualified, Proposition and Won columns, and the
@@ -88,44 +84,28 @@ Usage
 
 5. Click **+** on a column of a lane to quick-create a card: it gets
    both the stage of the column and the salesperson of the lane. In
-   swimlane mode the **New** button opens the full form.
+   swimlane mode the **New** button opens the full form. Remove the
+   **Salesperson > Stage** facet to get the standard kanban back, or
+   save the grouping as a favourite to find the board again in one
+   click.
 
    |The quick create form open in the New column of the Ana Popescu
    lane|
 
-6. Grouping by two fields from the standard **Group By** menu (first the
-   lane field, then the column field) gives the same board, and it can
-   be saved as a favourite. **No swimlanes**, or removing the grouping
-   facet, brings back the standard kanban.
-
-   |The search panel open over the swimlane board, with Salesperson and
-   Stage checked under Group By|
-
-.. |The standard CRM pipeline with the Swimlanes button highlighted at the right of the search bar| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/01_kanban_standard.png
-.. |The Swimlanes by list: Salesperson highlighted, Sales Team, Country, Lost Reason, Campaign, Medium, Source and No swimlanes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/02_alegere_camp.png
-.. |The swimlane board: the Ana Popescu lane with 10 opportunities and 153.0k, its New, Qualified, Proposition and Won columns, and the Ioana Marin lane below| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/03_benzi_agent.png
-.. |The Ioana Marin lane folded, with its count, total and the Click to unfold hint| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/04_banda_pliata.png
-.. |The quick create form open in the New column of the Ana Popescu lane| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/05_creare_rapida.png
-.. |The search panel open over the swimlane board, with Salesperson and Stage checked under Group By| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/06_group_by_standard.png
+.. |The standard CRM pipeline, one column per stage, with the arrow that opens the search panel highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/01_kanban_standard.png
+.. |The search panel open: Salesperson and Stage checked under Group By, in this order, and the facet Salesperson > Stage| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/02_grupare_doua_campuri.png
+.. |The swimlane board: the Ana Popescu lane with 10 opportunities and 153.0k, its New, Qualified, Proposition and Won columns, and the Ioana Marin lane below| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/03_benzi_agent.png
+.. |The Ioana Marin lane folded, with its count, total and the Click to unfold hint| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/04_banda_pliata.png
+.. |The quick create form open in the New column of the Ana Popescu lane| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/05_creare_rapida.png
 
 Changelog
 =========
 
-20.0.1.0.0 (2026-12-22)
------------------------
-
-- Migration to Odoo 20: the components on Owl 3 (``useProps``, ``this.``
-  in the templates, ``t-out``), Material Symbols icons instead of Font
-  Awesome, the search model patch adapted to the 20 signals (the query
-  proxy is filtered in place, the default group-by is reset through its
-  setter), ``model.isReady()`` and ``env.services.ui.isSmall``
-  (``env.isSmall`` was removed).
-
 19.0.1.0.0
 ----------
 
-- First version: swimlanes on every grouped kanban view, with the
-  Swimlanes picker in the search bar, lane headers with avatar, count
+- First version: a kanban grouped by two fields from the standard Group
+  By menu is drawn as swimlanes, with lane headers showing avatar, count
   and total, folding, drag and drop and quick create inside the lanes.
 
 Bug Tracker
@@ -156,6 +136,6 @@ Current maintainer:
 
 |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_kanban_swimlanes>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_kanban_swimlanes>`_ project on GitHub.
 
 You are welcome to contribute.
