@@ -9,6 +9,7 @@
     "author": "Terrabit, Dorin Hongu",
     "support": "support@terrabit.ro",
     "license": "OPL-1",
+    "consultant_sheet": "full",
     "website": "https://www.terrabit.ro",
     "depends": ["portal", "website_sale", "base_address_extended"],
     "data": [
