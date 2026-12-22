@@ -132,8 +132,9 @@ class TestTransportChangeScreenshots(ScreenshotCase or object):
         cls.addClassCleanup(shutil.rmtree, root, ignore_errors=True)
         bare = os.path.join(root, "configurari-odoo.git")
         work = os.path.join(root, "work")
-        git.Repo.init(bare, bare=True, initial_branch=BRANCH)
+        cls.addClassCleanup(git.Repo.init(bare, bare=True, initial_branch=BRANCH).close)
         repo = git.Repo.init(work, initial_branch=BRANCH)
+        cls.addClassCleanup(repo.close)
         with repo.config_writer() as cw:
             cw.set_value("user", "name", "Demo Distributie")
             cw.set_value("user", "email", "it@demo-distributie.example")

@@ -2,6 +2,7 @@ import contextlib
 import csv
 import io
 import logging
+import shutil
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -19,7 +20,7 @@ class TransportConfig(models.Model):
 
     name = fields.Char(required=True)
     model_id = fields.Many2one("ir.model", string="Model")
-    model_name = fields.Char(related="model_id.model", readonly=True)
+    model_name = fields.Char(related="model_id.model", string="Model Name", readonly=True)
     field_ids = fields.Many2many(
         "ir.model.fields",
         string="Fields",
@@ -35,7 +36,9 @@ class TransportConfig(models.Model):
     def _onchange_model_id(self):
         # Clear selected fields when model changes
         self.field_ids = [(5, 0, 0)]
-        self.name = self.model_id.name if self.model_id else ""
+        # propose the model name only when the user has not typed a name of their own
+        if not self.name or self.env["ir.model"].search_count([("name", "=", self.name)], limit=1):
+            self.name = self.model_id.name if self.model_id else ""
 
     @api.constrains("field_ids", "model_id")
     def _check_fields_match_model(self):
@@ -54,6 +57,15 @@ class TransportConfig(models.Model):
             if not cfg.repo_id or not cfg.repo_id.module_name:
                 raise UserError("All selected configurations must have a Repository set with a module_name.")
 
+        # Generate every CSV before the first push: an error on one configuration (empty
+        # domain, no fields) must stop the export before any repository is changed
+        exports = {}
+        for cfg in self:
+            try:
+                exports[cfg] = cfg._generate_csv_data()
+            except UserError as e:
+                raise UserError(f"{cfg.display_name}: {e}") from e
+
         repos = self.mapped("repo_id")
 
         total_exports = 0
@@ -61,7 +73,7 @@ class TransportConfig(models.Model):
         failed_groups = 0
         for repo in repos:
             # Enforce HTTPS + token
-            cfgs = self.filtered(lambda c: c.repo_id == repo)
+            cfgs = self.filtered(lambda c, repo=repo: c.repo_id == repo)
             branch = repo.repo_branch
 
             # Clone once
@@ -80,7 +92,7 @@ class TransportConfig(models.Model):
 
             try:
                 for cfg in cfgs:
-                    csv_data, filename = cfg._generate_csv_data()
+                    csv_data, filename = exports[cfg]
                     # Attach per-config CSV
                     cfg._attach_csv_in_chatter(filename, csv_data)
                     # Write into clone under module_name/data via repo method
@@ -93,7 +105,16 @@ class TransportConfig(models.Model):
                 # Bump manifest version once
                 if manifest_path:
                     _bump_manifest_version_inplace(manifest_path)
+            except Exception as e:
+                # nothing was pushed for this repository; keep the error on the configurations
+                # instead of rolling back the trace of the repositories already pushed
+                for cfg in cfgs:
+                    cfg.message_post(body=f"[Git] Export failed on {branch}: {e}")
+                failed_groups += 1
+                self._cleanup_clone(tmp_root, repo_obj)
+                continue
 
+            try:
                 # Commit and push once
                 commit_msg = f"Transport export: {', '.join(written_files)}"
                 try:
@@ -108,11 +129,7 @@ class TransportConfig(models.Model):
                         cfg.message_post(body=f"[Git] Push failed on {branch}: {e}")
                     failed_groups += 1
             finally:
-                # Cleanup temp clone
-                with contextlib.suppress(Exception):
-                    import shutil
-
-                    shutil.rmtree(tmp_root, ignore_errors=True)
+                self._cleanup_clone(tmp_root, repo_obj)
 
         # only the configurations whose push was confirmed are marked as exported
         exported.write({"last_export": fields.Datetime.now()})
@@ -128,8 +145,34 @@ class TransportConfig(models.Model):
                 "message": message,
                 "type": "success" if not failed_groups else "warning",
                 "sticky": bool(failed_groups),
+                # reload the form or the list so Last Export and the chatter are up to date
+                "next": {"type": "ir.actions.client", "tag": "soft_reload"},
             },
         }
+
+    @api.model
+    def _cleanup_clone(self, tmp_root, repo_obj):
+        # GitPython keeps `git cat-file` child processes alive until the repository is closed
+        with contextlib.suppress(Exception):
+            repo_obj.close()
+        shutil.rmtree(tmp_root, ignore_errors=True)
+
+    def _export_filename(self):
+        """File name of the CSV in the target module.
+
+        The first configuration of a model on a repository keeps ``<model>.csv``; the
+        others get ``<model>-<id>.csv`` so they do not overwrite it. Odoo reads the
+        model from the part of the name before the first ``-``.
+        """
+        self.ensure_one()
+        model = self.model_id.model
+        if self.repo_id and self.id:
+            first = self.search(
+                [("repo_id", "=", self.repo_id.id), ("model_id", "=", self.model_id.id)], order="id", limit=1
+            )
+            if first and first != self:
+                return f"{model}-{self.id}.csv"
+        return f"{model}.csv"
 
     def _generate_csv_data(self):
         self.ensure_one()
@@ -150,7 +193,7 @@ class TransportConfig(models.Model):
         writer.writerow(header)
         writer.writerows(rows)
         csv_data = buf.getvalue()
-        filename = f"{self.model_id.model}.csv"
+        filename = self._export_filename()
         return csv_data, filename
 
     def _attach_csv_in_chatter(self, filename, csv_data):

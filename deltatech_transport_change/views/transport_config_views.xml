@@ -32,10 +32,6 @@
                     <group>
                         <field name="repo_id"/>
                     </group>
-
-                    <footer>
-                        <button string="Export CSV" type="object" name="action_export_csv" class="btn-primary"/>
-                    </footer>
                 </sheet>
                  <chatter/>
             </form>
@@ -59,6 +55,6 @@
         <field name="binding_model_id" ref="model_transport_config"/>
         <field name="binding_type">action</field>
         <field name="state">code</field>
-        <field name="code">records.action_export_csv()</field>
+        <field name="code">action = records.action_export_csv()</field>
     </record>
 </odoo>
