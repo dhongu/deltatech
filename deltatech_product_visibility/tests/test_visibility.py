@@ -4,7 +4,8 @@
 
 from psycopg2 import IntegrityError
 
-from odoo.tests import tagged
+from odoo.exceptions import AccessError
+from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger
 
@@ -85,3 +86,44 @@ class TestProductVisibility(TransactionCase):
             self.env["deltatech.product.visibility.criterion"].create(
                 {"name": "Negativ", "code": "default_code", "weight": -5}
             ).flush_recordset()
+
+    def test_sku_on_variants(self):
+        # pe un produs cu mai multe variante, referința internă e pe variante, nu pe șablon
+        attribute = self.env["product.attribute"].create(
+            {"name": "Culoare", "value_ids": [(0, 0, {"name": "Roșu"}), (0, 0, {"name": "Albastru"})]}
+        )
+        product = self.Product.create(
+            {
+                "name": "Produs cu variante",
+                "attribute_line_ids": [
+                    (0, 0, {"attribute_id": attribute.id, "value_ids": [(6, 0, attribute.value_ids.ids)]})
+                ],
+            }
+        )
+        self.assertEqual(len(product.product_variant_ids), 2)
+        self.assertFalse(product._get_visibility_checks()["default_code"])
+        score_without_sku = product.website_visibility_score
+
+        product.product_variant_ids[0].default_code = "VAR-RED"
+        self.assertTrue(product._get_visibility_checks()["default_code"])
+        self.assertEqual(product.website_visibility_score, score_without_sku + 5)
+
+    def test_recompute_requires_admin(self):
+        action = self.env.ref("deltatech_product_visibility.visibility_recompute_action")
+        self.assertIn(self.env.ref("base.group_system"), action.group_ids)
+
+        sale_manager = new_test_user(self.env, login="vis_sale_manager", groups="sales_team.group_sale_manager")
+        criterion = self.env.ref("deltatech_product_visibility.criterion_seo").with_user(sale_manager)
+        with self.assertRaises(AccessError):
+            criterion.action_recompute_scores()
+
+    def test_menu_without_sales_app(self):
+        # meniul criteriilor stă în Website (dependența modulului), nu în aplicația Vânzări
+        menu = self.env.ref("deltatech_product_visibility.menu_visibility_criterion")
+        self.assertEqual(menu.parent_id, self.env.ref("website_sale.menu_catalog"))
+
+    def test_badge_labels_in_english(self):
+        product = self.Product.with_context(lang="en_US").create({"name": "Produs EN", "is_published": False})
+        badge = str(product.website_visibility_badge)
+        self.assertIn("Invisible", badge)
+        self.assertIn("Unpublished", badge)

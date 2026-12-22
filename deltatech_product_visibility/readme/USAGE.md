@@ -1,79 +1,74 @@
-The labels of this module (criteria, levels, filters, the *Vizibilitate website* tab) are in
-Romanian, also when the user interface is in English. They are quoted below as they appear.
-
 ## Criteria and weights
 
-Go to **Sales > Configuration > Vizibilitate produs** (the Sales app must be installed; the menu
-is shown to Sales Administrators). The list shows each criterion with its **Name**, **Code**,
+Go to **Website > eCommerce > Products > Product Visibility**. The menu is shown
+to Sales Administrators and Settings administrators; the Sales app is not needed. The list shows each criterion with its **Name**, **Code**,
 **Weight** (the points it is worth) and **Active** switch, with the total under **Weight**.
 A Settings administrator can change the weights in the list, reorder the criteria and switch
 them off. Weights cannot be negative. The score is computed against the total of the active
 criteria, so it stays between 0 and 100.
 
-![Criterii vizibilitate produs list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted](static/description/en/01_criterii_vizibilitate.png)
+![Product Visibility Criteria list: eight active criteria worth 25, 18, 15, 12, 10, 10, 5 and 5 points, total 100; the Weight and Active columns are highlighted](static/description/en/01_criterii_vizibilitate.png)
 
 Changing a weight does not recompute the existing products. Select at least one criterion and
-click **Actions > Recalculează scorurile de vizibilitate**: all products are recomputed,
-archived ones included.
+click **Actions > Recompute Visibility Scores**: all products are recomputed, archived ones
+included. Only Settings administrators see and run this action.
 
-![Criteria list with all rows selected and the Actions menu open on Recalculează scorurile de vizibilitate](static/description/en/02_recalculare_scoruri.png)
+![Criteria list with all rows selected and the Actions menu open on Recompute Visibility Scores](static/description/en/02_recalculare_scoruri.png)
 
 ## The score on the product
 
 Open a product (**Sales > Products > Products**). On the **General Information** tab, the
-**Vizibilitate** field shows the score, the level in its color and, next to it, *Publicat* or
-*Nepublicat* (published or not). Publishing is not part of the score.
+**Visibility** field shows the score, the level in its color and, next to it, *Published* or
+*Unpublished*. Publishing is not part of the score.
 
-![Product form of Raft metalic 5 polițe: the Vizibilitate field shows 58% · Slab in orange and the Nepublicat tag](static/description/en/03_produs_indicator.png)
+![Product form of Raft metalic 5 polițe: the Visibility field shows 58% · Weak in orange and the Unpublished tag](static/description/en/03_produs_indicator.png)
 
-The **Vizibilitate website** tab shows the **Scor vizibilitate** bar and the **Nivel
-vizibilitate**, then:
+The **Website Visibility** tab shows the **Visibility Score** bar and the **Visibility
+Level**, then:
 
-- **Ce reduce vizibilitatea** - one red row per missing criterion, with the points lost
+- **What lowers the visibility** - one red row per missing criterion, with the points lost
   (`0 / 25`);
-- **Îndeplinit** - one green tag per criterion met, with the points earned (`+18`).
+- **Met** - one green tag per criterion met, with the points earned (`+18`).
 
 Fill in what is missing on the product, starting with the criteria worth the most points.
 The score changes as soon as a checked field changes, already in the form. For example, adding
 the *Mobilier birou* category on the **Sales** tab (**Categories**) takes the shelf from 58%
-(Slab) to 70% (Bun).
+(Weak) to 70% (Good).
 
-![Vizibilitate website tab of the shelf: score 58 %, level Slab, red rows for SEO 0/25, Categorie publică 0/12 and Cod produs 0/5, five green tags under Îndeplinit](static/description/en/04_produs_defalcare.png)
+![Website Visibility tab of the shelf: score 58 %, level Weak, red rows for SEO 0/25, Public category 0/12 and Internal reference 0/5, five green tags under Met](static/description/en/04_produs_defalcare.png)
 
-A product that meets every criterion has 100 % and the level *Optim*.
+A product that meets every criterion has 100 % and the level *Optimal*.
 
-![Vizibilitate website tab of Lampă de birou LED: score 100 %, level Optim, all eight criteria met](static/description/en/05_produs_optim.png)
+![Website Visibility tab of Lampă de birou LED: score 100 %, level Optimal, all eight criteria met](static/description/en/05_produs_optim.png)
 
 What each default criterion checks:
 
 | Criterion | Met when | Points |
 |---|---|---|
-| SEO complet | the SEO title, description and keywords are all set (website editor, **Optimize SEO**) | 25 |
-| Imagine principală | the product has an image | 18 |
-| Descriere website | the description of the product page on the website is not empty | 15 |
-| Categorie publică | the product has at least one eCommerce category | 12 |
-| Galerie de imagini | the product has at least two extra images (**eCommerce Media**) | 10 |
-| Descriere eCommerce | the eCommerce description is not empty | 10 |
-| Preț de vânzare setat | the sales price is above zero | 5 |
-| Cod produs (SKU) | the **Internal Reference** is set | 5 |
+| Complete SEO | the SEO title, description and keywords are all set (website editor, **Optimize SEO**) | 25 |
+| Main image | the product has an image | 18 |
+| Website description | the description of the product page on the website is not empty | 15 |
+| Public category | the product has at least one eCommerce category | 12 |
+| Image gallery | the product has at least two extra images (**eCommerce Media**) | 10 |
+| eCommerce description | the eCommerce description is not empty | 10 |
+| Sales price set | the sales price is above zero | 5 |
+| Internal reference (SKU) | the **Internal Reference** is set on the product or, for a product with variants, on at least one variant | 5 |
 
-Levels: *Invizibil* 0-39 (red), *Slab* 40-69 (orange), *Bun* 70-89 (green on the form, teal in the list), *Optim* 90-100
-(dark green).
+Levels: *Invisible* 0-39 (red), *Weak* 40-69 (orange), *Good* 70-89 (teal), *Optimal* 90-100
+(green), with the same colors on the form and in the list.
 
-On a product with several variants the *Cod produs (SKU)* criterion is never met, as the
-Internal Reference is set on the variants; the *Vizibilitate website* tab also shows on the
-variant form, with the score of the product.
+The *Website Visibility* tab also shows on the variant form, with the score of the product.
 
 ## Finding the products to improve
 
 In the product list, open the optional columns selector at the end of the header and tick
-**Scor vizibilitate** and **Nivel vizibilitate** (hidden by default).
+**Visibility Score** and **Visibility Level** (hidden by default).
 
-![Product list with the Scor vizibilitate and Nivel vizibilitate columns: Cablu prelungitor 10 % Invizibil, Lampă de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun](static/description/en/06_lista_coloane_vizibilitate.png)
+![Product list with the Visibility Score and Visibility Level columns: Cablu prelungitor 10 % Invisible, Lampă de birou LED 100 % Optimal, Raft metalic 58 % Weak, Scaun ergonomic 75 % Good](static/description/en/06_lista_coloane_vizibilitate.png)
 
-In the search, use the filter **Vizibilitate: necesită atenție** (levels Invizibil and Slab)
-or **Vizibilitate: invizibil**, and group by **Nivel vizibilitate**. Start with the
-*Invizibil* group. The figure on the group row under *Scor vizibilitate* is the sum of the
+In the search, use the filter **Visibility: needs attention** (levels Invisible and Weak)
+or **Visibility: invisible**, and group by **Visibility Level**. Start with the
+*Invisible* group. The figure on the group row under *Visibility Score* is the sum of the
 scores, not an average.
 
-![Product list filtered on Vizibilitate: necesită atenție and grouped by Nivel vizibilitate: the Invizibil group with the extension cable and the Slab group with the shelf](static/description/en/07_filtru_necesita_atentie.png)
+![Product list filtered on Visibility: needs attention and grouped by Visibility Level: the Invisible group with the extension cable and the Weak group with the shelf](static/description/en/07_filtru_necesita_atentie.png)

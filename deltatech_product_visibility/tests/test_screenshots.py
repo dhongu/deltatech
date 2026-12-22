@@ -28,7 +28,7 @@ JS_SHOW_COLUMNS = """(async () => {
     await sleep(1000);
     document.querySelector('.o_optional_columns_dropdown_toggle').click();
     await sleep(600);
-    for (const label of ['Scor vizibilitate', 'Nivel vizibilitate']) {
+    for (const label of ['Visibility Score', 'Visibility Level', 'Scor vizibilitate', 'Nivel vizibilitate']) {
         const item = [...document.querySelectorAll('.o-dropdown--menu .o-dropdown-item, .o-dropdown--menu label')]
             .find((e) => e.textContent.trim() === label);
         const input = item && (item.querySelector('input') || item);
@@ -37,6 +37,9 @@ JS_SHOW_COLUMNS = """(async () => {
     document.querySelector('.o_optional_columns_dropdown_toggle').click();
     await sleep(800);
 })()"""
+
+# fila „Vizibilitate website", după numele paginii (eticheta diferă între RO și EN)
+TAB_VISIBILITY = "a.nav-link[name='website_visibility']"
 
 # bifează toate criteriile și deschide meniul ⚙ Acțiuni
 JS_OPEN_ACTIONS = """(async () => {
@@ -197,16 +200,19 @@ class TestProductVisibilityScreenshots(ScreenshotCase or object):
                 "wait": ".o_list_view",
                 "eval": JS_OPEN_ACTIONS,
                 "eval_wait": 1500,
-                "highlight": ".o-dropdown--menu .o-dropdown-item:has-text('Recalculează scorurile de vizibilitate')",
+                "highlight": {
+                    "ro_RO": ".o-dropdown--menu .o-dropdown-item:has-text('Recalculează scorurile de vizibilitate')",
+                    "en_US": ".o-dropdown--menu .o-dropdown-item:has-text('Recompute Visibility Scores')",
+                },
             },
             self._form(self.shelf, name="03_produs_indicator.png", highlight="div[name='website_visibility_badge']"),
             self._form(
                 self.shelf,
                 name="04_produs_defalcare.png",
-                click_tab="Vizibilitate website",
+                click_btn=TAB_VISIBILITY,
                 highlight=["div[name='website_visibility_score']", "div[name='website_visibility_detail']"],
             ),
-            self._form(self.lamp, name="05_produs_optim.png", click_tab="Vizibilitate website"),
+            self._form(self.lamp, name="05_produs_optim.png", click_btn=TAB_VISIBILITY),
             {
                 "url": f"action={self.prod_action.id}&menu_id={self.menu_products.id}&view_type=list",
                 "name": "06_lista_coloane_vizibilitate.png",
@@ -244,7 +250,7 @@ class TestProductVisibilityScreenshots(ScreenshotCase or object):
             {"goto": url, "wait": "div[name='website_visibility_badge']"},
             {"caption": "Each product gets a website visibility score", "move": "div[name='website_visibility_badge']"},
             {"hold": 1500},
-            {"caption": "The breakdown shows what is missing", "click": "a.nav-link:has-text('Vizibilitate website')"},
+            {"caption": "The breakdown shows what is missing", "click": TAB_VISIBILITY},
             {"hold": 2500},
             {"caption": "The shelf has no website category yet", "click": "a.nav-link[name='sales']"},
             {"type": "Mobilier", "into": "div[name='public_categ_ids'] input"},
@@ -252,7 +258,7 @@ class TestProductVisibilityScreenshots(ScreenshotCase or object):
             {"hold": 800},
             {
                 "caption": "Once added, the score moves up to Good",
-                "click": "a.nav-link:has-text('Vizibilitate website')",
+                "click": TAB_VISIBILITY,
             },
             {"hold": 2500},
             {"caption": "", "hide_cursor": True, "hold": 600},

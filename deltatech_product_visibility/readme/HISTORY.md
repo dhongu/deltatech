@@ -1,3 +1,14 @@
+## 19.0.1.0.7 (2026-12-22)
+
+- The criteria menu moved to **Website > eCommerce > Products > Product Visibility**, so it shows without the Sales app.
+- The interface is in English, with the Romanian translation in `ro.po`; the default criteria
+  get an English name on upgrade, unless they were renamed. *Weight* is translated as *Pondere*.
+- **Recompute Visibility Scores** is shown only to Settings administrators and no longer fails
+  with an access error.
+- The *Internal reference (SKU)* criterion is met on a product with variants when at least one
+  variant has an internal reference.
+- The *Good* level has the same color on the form and in the product list.
+
 ## 19.0.1.0.6 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

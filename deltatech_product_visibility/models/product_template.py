@@ -7,12 +7,13 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models
 from odoo.tools.mail import is_html_empty
 
-# nivel -> (label, culoare semafor)
-LEVEL_INFO = {
-    "hidden": ("Invizibil", "#E24B4A"),
-    "weak": ("Slab", "#EF9F27"),
-    "good": ("Bun", "#639922"),
-    "optimal": ("Optim", "#0F6E56"),
+# nivel -> culoarea semaforului; aceleași nuanțe ca decorațiile din lista de produse
+# (danger, warning, info, success), ca nivelul să aibă aceeași culoare peste tot
+LEVEL_COLORS = {
+    "hidden": "#E24B4A",
+    "weak": "#EF9F27",
+    "good": "#1A8A9C",
+    "optimal": "#3B8526",
 }
 
 
@@ -20,29 +21,29 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     website_visibility_score = fields.Integer(
-        string="Scor vizibilitate",
+        string="Visibility Score",
         compute="_compute_website_visibility",
         store=True,
-        help="Scor 0-100: cât de complet/optimizat este produsul pentru catalogul de pe website.",
+        help="Score 0-100: how complete and optimized the product is for the website catalog.",
     )
     website_visibility_level = fields.Selection(
         selection=[
-            ("hidden", "Invizibil"),
-            ("weak", "Slab"),
-            ("good", "Bun"),
-            ("optimal", "Optim"),
+            ("hidden", "Invisible"),
+            ("weak", "Weak"),
+            ("good", "Good"),
+            ("optimal", "Optimal"),
         ],
-        string="Nivel vizibilitate",
+        string="Visibility Level",
         compute="_compute_website_visibility",
         store=True,
     )
     website_visibility_badge = fields.Html(
-        string="Vizibilitate",
+        string="Visibility",
         compute="_compute_website_visibility_html",
         sanitize=False,
     )
     website_visibility_detail = fields.Html(
-        string="Defalcare vizibilitate",
+        string="Visibility Breakdown",
         compute="_compute_website_visibility_html",
         sanitize=False,
     )
@@ -60,7 +61,8 @@ class ProductTemplate(models.Model):
             "gallery": len(self.product_template_image_ids) >= 2,
             "ecommerce_description": not is_html_empty(self.description_ecommerce),
             "sale_price": self.list_price > 0,
-            "default_code": bool(self.default_code),
+            # la produsele cu variante, referința internă stă pe variante (pe șablon e goală)
+            "default_code": bool(self.default_code) or any(self.product_variant_ids.mapped("default_code")),
         }
 
     @staticmethod
@@ -84,6 +86,7 @@ class ProductTemplate(models.Model):
         "description_ecommerce",
         "list_price",
         "default_code",
+        "product_variant_ids.default_code",
     )
     def _compute_website_visibility(self):
         criteria = self.env["deltatech.product.visibility.criterion"].search([])
@@ -111,6 +114,7 @@ class ProductTemplate(models.Model):
         "description_ecommerce",
         "list_price",
         "default_code",
+        "product_variant_ids.default_code",
     )
     def _compute_website_visibility_html(self):
         criteria = self.env["deltatech.product.visibility.criterion"].search([])
@@ -121,9 +125,13 @@ class ProductTemplate(models.Model):
     def _render_visibility_badge(self):
         self.ensure_one()
         level = self.website_visibility_level or "hidden"
-        label, color = LEVEL_INFO[level]
+        color = LEVEL_COLORS[level]
+        label = dict(self._fields["website_visibility_level"]._description_selection(self.env))[level]
         score = self.website_visibility_score
-        pub_color, pub_text = ("#0F6E56", "Publicat") if self.is_published else ("#888780", "Nepublicat")
+        if self.is_published:
+            pub_color, pub_text = "#0F6E56", self.env._("Published")
+        else:
+            pub_color, pub_text = "#888780", self.env._("Unpublished")
         return Markup(
             '<div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">'
             '<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;'
@@ -163,9 +171,20 @@ class ProductTemplate(models.Model):
 
         html = Markup("")
         if missing:
-            html += Markup('<p style="font-weight:500;margin:0 0 8px;">Ce reduce vizibilitatea</p>') + missing
+            html += (
+                Markup('<p style="font-weight:500;margin:0 0 8px;">{}</p>').format(
+                    self.env._("What lowers the visibility")
+                )
+                + missing
+            )
         if met:
-            html += Markup('<p style="font-weight:500;margin:16px 0 8px;">Îndeplinit</p><div>') + met + Markup("</div>")
+            html += (
+                Markup('<p style="font-weight:500;margin:16px 0 8px;">{}</p><div>').format(self.env._("Met"))
+                + met
+                + Markup("</div>")
+            )
         if not html:
-            html = Markup('<p style="color:#888780;">Nu există criterii active de vizibilitate.</p>')
+            html = Markup('<p style="color:#888780;">{}</p>').format(
+                self.env._("There are no active visibility criteria.")
+            )
         return html
