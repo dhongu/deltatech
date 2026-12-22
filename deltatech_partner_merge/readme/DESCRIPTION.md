@@ -9,7 +9,7 @@ keys enabled throughout, so integrity is guaranteed by PostgreSQL rather than by
 right. On a production database of 538.000 partners, merging 5.350 records took about four and a half
 minutes.
 
-**Merge batches.** *Settings > Partner Merge > Merge Batches*. A batch goes through *Analyze*,
+**Merge batches.** *Partner Merge > Merge Batches*. A batch goes through *Analyze*,
 *Simulate*, *Apply* and, once applied, *Verify*. You choose the categories of groups that enter the
 batch, how many groups (*Group Limit*, 0 for all) and whether the absorbed records are deleted or
 archived (*Archive instead of delete*). The *Groups* tab lists each group with the kept record, the
@@ -44,7 +44,7 @@ The same procedure also exists as stand-alone SQL scripts, for when it has to be
 the database administrator. They are kept in the source repository of the suite
 (`scripts/partner_merge/`) and are not part of the module package downloaded from Odoo Apps.
 
-**Finding duplicates beyond the VAT number.** *Settings > Partner Merge > Find Duplicates* looks for partners
+**Finding duplicates beyond the VAT number.** *Partner Merge > Find Duplicates* looks for partners
 that are probably the same record, typically individuals created twice by an import or an online
 order, and leaves the decision to you, group by group. It does not change any partner.
 

@@ -113,8 +113,10 @@
         </field>
     </record>
 
+    <!-- Own root menu: under Settings it was hidden from the users who have only the module's
+         groups, because a submenu is shown only when its parents are visible too (#4353). -->
     <menuitem id="menu_partner_merge_root" name="Partner Merge"
-              parent="base.menu_administration" sequence="80"
+              web_icon="deltatech_partner_merge,static/description/icon.png" sequence="80"
               groups="deltatech_partner_merge.group_partner_merge_prepare" />
     <menuitem id="menu_partner_merge_batch" name="Merge Batches"
               parent="menu_partner_merge_root" action="action_partner_merge_batch" sequence="10" />

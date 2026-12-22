@@ -56,7 +56,7 @@ it means hundreds of thousands of statements and does not finish in any reasonab
 keys enabled throughout, so integrity is guaranteed by PostgreSQL rather than by the procedure being
 right. On a production database of 538.000 partners, merging 5.350 records took about four and a half
 minutes.</p>
-<p><strong>Merge batches.</strong> <em>Settings &gt; Partner Merge &gt; Merge Batches</em>. A batch goes through <em>Analyze</em>,
+<p><strong>Merge batches.</strong> <em>Partner Merge &gt; Merge Batches</em>. A batch goes through <em>Analyze</em>,
 <em>Simulate</em>, <em>Apply</em> and, once applied, <em>Verify</em>. You choose the categories of groups that enter the
 batch, how many groups (<em>Group Limit</em>, 0 for all) and whether the absorbed records are deleted or
 archived (<em>Archive instead of delete</em>). The <em>Groups</em> tab lists each group with the kept record, the
@@ -85,7 +85,7 @@ record.</p>
 <p>The same procedure also exists as stand-alone SQL scripts, for when it has to be run outside Odoo by
 the database administrator. They are kept in the source repository of the suite
 (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">scripts/partner_merge/</code>) and are not part of the module package downloaded from Odoo Apps.</p>
-<p><strong>Finding duplicates beyond the VAT number.</strong> <em>Settings &gt; Partner Merge &gt; Find Duplicates</em> looks for partners
+<p><strong>Finding duplicates beyond the VAT number.</strong> <em>Partner Merge &gt; Find Duplicates</em> looks for partners
 that are probably the same record, typically individuals created twice by an import or an online
 order, and leaves the decision to you, group by group. It does not change any partner.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-percent" style="" aria-hidden="true"></span></span><div>Exact matches on the VAT number (without the country prefix), the phone (E.164, so <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">0722 &#8230;</code> and
@@ -103,6 +103,12 @@ present. None of them is required.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.2.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>The <em>Partner Merge</em> menu is now a main menu of its own instead of a submenu of <em>Settings</em>: the
+  users with only <em>Partner Merge / Prepare and simulate</em> or <em>Apply</em>, without administration
+  rights, did not see <em>Find Duplicates</em>, <em>Duplicate Groups</em> and <em>Merge Batches</em> (#4353).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.2.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-27)</span></h2>
 <ul>
 <li>Migration to Odoo 20.</li>
@@ -171,14 +177,7 @@ present. None of them is required.</p>
 <li>The merge simulation rolls back its savepoint through <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">contextlib.suppress(_Rollback)</code>
   instead of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">except _Rollback: pass</code>; behavior is unchanged.</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-08-18)</span></h2>
-<ul>
-<li>Add: bulk merge of partners duplicated on the same VAT number, with classification, guards,
-  simulation on a rolled-back transaction, and verification against a snapshot taken before the
-  merge. Wraps the SQL procedure from <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech/scripts/partner_merge/</code>, validated on a client's
-  staging database (575 records merged in three batches, zero discrepancies on invoices, orders,
-  deliveries and unreconciled balance).</li>
-</ul>
+<p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
 </div>
 
