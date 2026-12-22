@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_project_form_github" model="ir.ui.view">
+        <field name="name">Business project: GitHub</field>
+        <field name="model">business.project</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_project_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_github_sync"
+                    string="Sync now"
+                    type="object"
+                    invisible="github_sync_state == 'not_connected'"
+                />
+                <button
+                    name="action_github_publish"
+                    string="Publish processes"
+                    type="object"
+                    invisible="github_sync_state == 'not_connected' or github_role != 'publisher'"
+                    groups="deltatech_business_process.group_business_process_manager"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button"
+                    type="object"
+                    name="action_github_view_outbox"
+                    icon="fa-github"
+                    invisible="github_outbox_count == 0"
+                    groups="deltatech_business_process.group_business_process_manager"
+                >
+                    <field name="github_outbox_count" widget="statinfo" string="Pending sync" />
+                </button>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <notebook>
+                    <page string="GitHub" name="github">
+                        <div
+                            class="alert alert-danger"
+                            role="alert"
+                            invisible="not github_sync_error"
+                        >
+                            <field name="github_sync_error" />
+                        </div>
+                        <group>
+                            <group string="Connection">
+                                <field name="github_repo" placeholder="owner/name" />
+                                <field name="github_role" widget="radio" />
+                                <field
+                                    name="github_token"
+                                    password="True"
+                                    groups="deltatech_business_process.group_business_process_manager"
+                                />
+                                <button
+                                    name="action_github_connect"
+                                    string="Connect"
+                                    type="object"
+                                    class="btn-primary"
+                                    colspan="2"
+                                    groups="deltatech_business_process.group_business_process_manager"
+                                />
+                            </group>
+                            <group string="Status">
+                                <field name="github_sync_state" />
+                                <field name="github_branch" readonly="1" invisible="github_sync_state == 'not_connected'" />
+                                <field name="github_last_sync" invisible="github_sync_state == 'not_connected'" />
+                                <field name="github_resume_at" invisible="not github_resume_at" />
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>
