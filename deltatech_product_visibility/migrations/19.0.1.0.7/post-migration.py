@@ -67,7 +67,7 @@ def _recompute_multi_variant_scores(cr):
     tmpl_ids = [row[0] for row in cr.fetchall()]
     if not tmpl_ids:
         return
-    env = api.Environment(cr, SUPERUSER_ID, {"active_test": False})
+    env = api.Environment(cr, SUPERUSER_ID, {})
     products = env["product.template"].browse(tmpl_ids)
     model_fields = products._fields
     env.add_to_compute(model_fields["website_visibility_score"], products)

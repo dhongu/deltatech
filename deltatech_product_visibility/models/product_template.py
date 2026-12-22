@@ -67,6 +67,10 @@ class ProductTemplate(models.Model):
             or any(self.product_variant_ids.filtered("active").mapped("default_code")),
         }
 
+    def _get_active_visibility_criteria(self):
+        """Doar criteriile active, oricare ar fi contextul (recalcularea rulează cu active_test=False)."""
+        return self.env["deltatech.product.visibility.criterion"].with_context(active_test=True).search([])
+
     @staticmethod
     def _visibility_level_for_score(score):
         if score >= 90:
@@ -92,7 +96,7 @@ class ProductTemplate(models.Model):
         "product_variant_ids.active",
     )
     def _compute_website_visibility(self):
-        criteria = self.env["deltatech.product.visibility.criterion"].search([])
+        criteria = self._get_active_visibility_criteria()
         weights = {c.code: max(c.weight, 0) for c in criteria}
         total_weight = sum(weights.values())
         for product in self:
@@ -121,7 +125,7 @@ class ProductTemplate(models.Model):
         "product_variant_ids.active",
     )
     def _compute_website_visibility_html(self):
-        criteria = self.env["deltatech.product.visibility.criterion"].search([])
+        criteria = self._get_active_visibility_criteria()
         for product in self:
             product.website_visibility_badge = product._render_visibility_badge()
             product.website_visibility_detail = product._render_visibility_detail(criteria)

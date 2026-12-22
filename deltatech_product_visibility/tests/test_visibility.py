@@ -145,3 +145,16 @@ class TestProductVisibility(TransactionCase):
         archived.write({"default_code": "ARH-S", "active": False})
         self.assertFalse(product._get_visibility_checks()["default_code"])
         self.assertFalse(product.with_context(active_test=False)._get_visibility_checks()["default_code"])
+
+    def test_recompute_ignores_archived_criteria(self):
+        # un criteriu dezactivat nu intră în scor nici la recalculare (context active_test=False)
+        product = self.Product.create({"name": "Produs SKU", "default_code": "SKU-X"})
+        self.env.ref("deltatech_product_visibility.criterion_seo").active = False
+        product.invalidate_recordset()
+        product._compute_website_visibility()
+        normal_score = product.website_visibility_score
+
+        self.env.ref("deltatech_product_visibility.criterion_seo").action_recompute_scores()
+        self.assertEqual(product.website_visibility_score, normal_score)
+        product.with_context(active_test=False)._compute_website_visibility()
+        self.assertEqual(product.website_visibility_score, normal_score)

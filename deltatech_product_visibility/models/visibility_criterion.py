@@ -47,8 +47,9 @@ class ProductVisibilityCriterion(models.Model):
         """
         if not self.env.user.has_group("base.group_system"):
             raise AccessError(self.env._("Only administrators can recompute the visibility scores."))
+        # și produsele arhivate, dar calculul se face în contextul obișnuit
         products = self.env["product.template"].sudo().with_context(active_test=False).search([])
-        products._compute_website_visibility()
+        products.with_context(active_test=True)._compute_website_visibility()
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
