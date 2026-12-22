@@ -14,9 +14,8 @@ patch(SearchModel.prototype, {
         if (!("swimlaneDefaultGroupBy" in this)) {
             this.swimlaneDefaultGroupBy = this.defaultGroupBy ? [...this.defaultGroupBy] : null;
         }
-        this.query = this.query.filter(
-            (queryElem) => !GROUP_BY_TYPES.includes(this.searchItems[queryElem.searchItemId]?.type)
-        );
+        // The query is a proxy in 20: filter it in place, never replace it
+        this._filterQuery((queryElem) => !GROUP_BY_TYPES.includes(this.searchItems[queryElem.searchItemId]?.type));
         const original = this.swimlaneDefaultGroupBy;
         if (original && JSON.stringify(original) === JSON.stringify(groupBys)) {
             this.defaultGroupBy = [...original];
@@ -24,7 +23,8 @@ patch(SearchModel.prototype, {
             this._notify();
             return;
         }
-        delete this.defaultGroupBy;
+        // The default group-by is a signal in 20, behind a getter/setter
+        this.defaultGroupBy = undefined;
         for (const groupBy of groupBys) {
             this.query.push(this._swimlaneQueryElem(groupBy));
         }

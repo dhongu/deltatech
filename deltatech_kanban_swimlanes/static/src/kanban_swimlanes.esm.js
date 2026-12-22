@@ -1,10 +1,11 @@
-import {Component, useState} from "@odoo/owl";
+import {Component, t, useProps} from "@odoo/owl";
 import {registry} from "@web/core/registry";
 import {useBus} from "@web/core/utils/hooks";
 import {_t} from "@web/core/l10n/translation";
 import {Dropdown} from "@web/core/dropdown/dropdown";
 import {DropdownItem} from "@web/core/dropdown/dropdown_item";
 import {formatFloat} from "@web/core/utils/numbers";
+import {render} from "@web/owl2/utils";
 
 const LANE_FIELD_TYPES = ["many2one", "selection"];
 const AVATAR_MODELS = ["res.users", "res.partner", "hr.employee"];
@@ -16,12 +17,12 @@ const LANE_COLORS = ["#5b6cff", "#2ec4b6", "#f4a259", "#8b5cf6", "#e5534b", "#3f
  */
 export class KanbanSwimlanes extends Component {
     static template = "deltatech_kanban_swimlanes.Board";
-    static props = {
-        list: Object,
-        Renderer: Function,
-        rendererProps: Object,
-        sumField: {type: [Object, Boolean], optional: true},
-    };
+    props = useProps({
+        list: t.object(),
+        Renderer: t.function(),
+        rendererProps: t.object(),
+        sumField: t.or([t.object(), t.boolean()]).optional(),
+    });
 
     get laneField() {
         return this.props.list.groupByField;
@@ -72,10 +73,9 @@ export class KanbanSwimlanes extends Component {
 export class SwimlanePicker extends Component {
     static template = "deltatech_kanban_swimlanes.Picker";
     static components = {Dropdown, DropdownItem};
-    static props = {};
 
     setup() {
-        useBus(this.env.searchModel, "update", () => this.render());
+        useBus(this.env.searchModel, "update", () => render(this));
     }
 
     get groupBy() {
@@ -130,7 +130,7 @@ export function showSwimlanePicker(env) {
     const searchModel = env.searchModel;
     return Boolean(
         env.config?.viewType === "kanban" &&
-            !env.isSmall &&
+            !env.services.ui.isSmall &&
             searchModel &&
             searchModel.searchMenuTypes?.has("groupBy") &&
             searchModel.setSwimlaneGroupBys &&
@@ -153,12 +153,12 @@ export function swimlaneRenderer(Renderer) {
         class SwimlaneRenderer extends Component {
             static template = "deltatech_kanban_swimlanes.Renderer";
             static components = {KanbanSwimlanes};
-            static props = ["*"];
             static isSwimlaneRenderer = true;
+
+            props = useProps();
 
             setup() {
                 this.Renderer = Renderer;
-                this.state = useState({});
             }
 
             get isSwimlaneMode() {

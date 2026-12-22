@@ -1,39 +1,40 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
-    <!-- In the search bar, which every view shares (the apps copy the control panel, not it) -->
+    <!-- In the search bar, which every view shares (the apps copy the control panel, not it).
+         Before the menu toggler: in 20 it has no caret on desktop and shows only as the end of the pill -->
     <t t-name="deltatech_kanban_swimlanes.SearchBar" t-inherit="web.SearchBar" t-inherit-mode="extension">
-        <xpath expr="//SearchBarMenu" position="after">
-            <t t-if="swimlanePicker" t-component="swimlanePicker"/>
+        <xpath expr="//SearchBarMenu" position="before">
+            <t t-if="this.swimlanePicker" t-component="this.swimlanePicker"/>
         </xpath>
     </t>
 
     <t t-name="deltatech_kanban_swimlanes.Renderer">
-        <t t-if="isSwimlaneMode">
-            <KanbanSwimlanes list="props.list" Renderer="Renderer" rendererProps="laneProps" sumField="sumField"/>
+        <t t-if="this.isSwimlaneMode">
+            <KanbanSwimlanes list="this.props.list" Renderer="this.Renderer" rendererProps="this.laneProps" sumField="this.sumField"/>
         </t>
-        <t t-else="" t-component="Renderer" t-props="props"/>
+        <t t-else="" t-component="this.Renderer" t-props="this.props"/>
     </t>
 
     <t t-name="deltatech_kanban_swimlanes.Picker">
         <Dropdown position="'bottom-end'">
-            <button class="btn btn-secondary o_swimlane_picker d-flex align-items-center gap-1 border-start-0"
-                    t-att-class="{ 'o_swimlane_picker_active': laneFieldName }"
+            <button class="btn btn-secondary o_swimlane_picker d-flex align-items-center gap-1"
+                    t-att-class="{ 'o_swimlane_picker_active': this.laneFieldName }"
                     data-tooltip="Swimlanes">
-                <i class="fa fa-align-justify" role="img" aria-label="Swimlanes"/>
-                <span class="d-none d-xl-inline" t-esc="buttonLabel"/>
+                <i class="oi" data-icon="format_align_justify" role="img" aria-label="Swimlanes"/>
+                <span class="d-none d-xl-inline" t-out="this.buttonLabel"/>
             </button>
             <t t-set-slot="content">
                 <div class="dropdown-header">Swimlanes by</div>
-                <DropdownItem t-foreach="options" t-as="option" t-key="option.name"
-                              class="{ 'selected': option.name === laneFieldName, 'o_swimlane_option': true }"
+                <DropdownItem t-foreach="this.options" t-as="option" t-key="option.name"
+                              class="{ 'selected': option.name === this.laneFieldName, 'o_swimlane_option': true }"
                               attrs="{ 'data-field': option.name }"
                               onSelected="() => this.select(option.name)">
-                    <t t-esc="option.label"/>
+                    <t t-out="option.label"/>
                 </DropdownItem>
-                <div t-if="!options.length" class="dropdown-item-text text-muted">No field to group by</div>
+                <div t-if="!this.options.length" class="dropdown-item-text text-muted">No field to group by</div>
                 <div class="dropdown-divider"/>
-                <DropdownItem class="{ 'o_swimlane_none': true, 'selected': !laneFieldName }"
+                <DropdownItem class="{ 'o_swimlane_none': true, 'selected': !this.laneFieldName }"
                               onSelected="() => this.select(false)">
                     No swimlanes
                 </DropdownItem>
@@ -43,27 +44,27 @@
 
     <t t-name="deltatech_kanban_swimlanes.Board">
         <div class="o_kanban_swimlanes o_renderer">
-            <section t-foreach="props.list.groups" t-as="lane" t-key="lane.id"
+            <section t-foreach="this.props.list.groups" t-as="lane" t-key="lane.id"
                      class="o_swimlane"
                      t-att-class="{ 'o_swimlane_folded': lane.isFolded }"
                      t-att-data-id="lane.id"
-                     t-attf-style="--Swimlane-color: {{ laneColor(lane_index) }};">
+                     t-attf-style="--Swimlane-color: {{ this.laneColor(lane_index) }};">
                 <header class="o_swimlane_header" t-on-click="() => this.toggleLane(lane)">
-                    <i t-attf-class="fa fa-fw {{ lane.isFolded ? 'fa-caret-right' : 'fa-caret-down' }} o_swimlane_caret"/>
-                    <t t-set="avatar" t-value="laneAvatar(lane)"/>
+                    <i class="oi oi-fw o_swimlane_caret" t-attf-data-icon="{{ lane.isFolded ? 'arrow_right' : 'arrow_drop_down' }}"/>
+                    <t t-set="avatar" t-value="this.laneAvatar(lane)"/>
                     <img t-if="avatar" class="o_swimlane_avatar" t-att-src="avatar" alt=""/>
-                    <span t-else="" class="o_swimlane_initial" t-esc="laneInitial(lane)"/>
-                    <span class="o_swimlane_title" t-esc="laneName(lane)"/>
-                    <span class="o_swimlane_count badge rounded-pill" t-esc="lane.count"/>
-                    <t t-set="total" t-value="laneTotal(lane)"/>
+                    <span t-else="" class="o_swimlane_initial" t-out="this.laneInitial(lane)"/>
+                    <span class="o_swimlane_title" t-out="this.laneName(lane)"/>
+                    <span class="o_swimlane_count badge rounded-pill" t-out="lane.count"/>
+                    <t t-set="total" t-value="this.laneTotal(lane)"/>
                     <span t-if="total" class="o_swimlane_total">
-                        <i class="fa fa-money me-1" role="img" aria-label="Total"/>
-                        <t t-esc="total"/>
+                        <i class="oi me-1" data-icon="payments" role="img" aria-label="Total"/>
+                        <t t-out="total"/>
                     </span>
                     <span t-if="lane.isFolded" class="o_swimlane_hint text-muted">Click to unfold</span>
                 </header>
                 <div t-if="!lane.isFolded" class="o_swimlane_body">
-                    <t t-component="props.Renderer" t-props="rendererPropsFor(lane)"/>
+                    <t t-component="this.props.Renderer" t-props="this.rendererPropsFor(lane)"/>
                 </div>
             </section>
         </div>

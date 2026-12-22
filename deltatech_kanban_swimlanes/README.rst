@@ -14,10 +14,10 @@ Kanban Swimlanes
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_kanban_swimlanes
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_kanban_swimlanes
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_kanban_swimlanes/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_kanban_swimlanes/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 
 |badge1| |badge2| |badge_fisa|
@@ -101,15 +101,25 @@ Usage
    |The search panel open over the swimlane board, with Salesperson and
    Stage checked under Group By|
 
-.. |The standard CRM pipeline with the Swimlanes button highlighted at the right of the search bar| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/01_kanban_standard.png
-.. |The Swimlanes by list: Salesperson highlighted, Sales Team, Country, Lost Reason, Campaign, Medium, Source and No swimlanes| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/02_alegere_camp.png
-.. |The swimlane board: the Ana Popescu lane with 10 opportunities and 153.0k, its New, Qualified, Proposition and Won columns, and the Ioana Marin lane below| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/03_benzi_agent.png
-.. |The Ioana Marin lane folded, with its count, total and the Click to unfold hint| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/04_banda_pliata.png
-.. |The quick create form open in the New column of the Ana Popescu lane| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/05_creare_rapida.png
-.. |The search panel open over the swimlane board, with Salesperson and Stage checked under Group By| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_kanban_swimlanes/static/description/en/06_group_by_standard.png
+.. |The standard CRM pipeline with the Swimlanes button highlighted at the right of the search bar| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/01_kanban_standard.png
+.. |The Swimlanes by list: Salesperson highlighted, Sales Team, Country, Lost Reason, Campaign, Medium, Source and No swimlanes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/02_alegere_camp.png
+.. |The swimlane board: the Ana Popescu lane with 10 opportunities and 153.0k, its New, Qualified, Proposition and Won columns, and the Ioana Marin lane below| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/03_benzi_agent.png
+.. |The Ioana Marin lane folded, with its count, total and the Click to unfold hint| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/04_banda_pliata.png
+.. |The quick create form open in the New column of the Ana Popescu lane| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/05_creare_rapida.png
+.. |The search panel open over the swimlane board, with Salesperson and Stage checked under Group By| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_kanban_swimlanes/static/description/en/06_group_by_standard.png
 
 Changelog
 =========
+
+20.0.1.0.0 (2026-12-22)
+-----------------------
+
+- Migration to Odoo 20: the components on Owl 3 (``useProps``, ``this.``
+  in the templates, ``t-out``), Material Symbols icons instead of Font
+  Awesome, the search model patch adapted to the 20 signals (the query
+  proxy is filtered in place, the default group-by is reset through its
+  setter), ``model.isReady()`` and ``env.services.ui.isSmall``
+  (``env.isSmall`` was removed).
 
 19.0.1.0.0
 ----------
@@ -146,6 +156,6 @@ Current maintainer:
 
 |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_kanban_swimlanes>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_kanban_swimlanes>`_ project on GitHub.
 
 You are welcome to contribute.

@@ -106,10 +106,12 @@ class TestKanbanSwimlanesScreenshots(ScreenshotCase or object):
         pipeline = env.ref("crm.crm_lead_action_pipeline")
         context = "{'default_type': 'opportunity', 'show_user_team_stages': 1"
         cls.menu = env.ref("crm.crm_menu_root").id
-        cls.action = pipeline.copy({"name": pipeline.name, "context": context + "}"}).id
+        # in 20 copy() keeps the unique path of the action: the copies get none
+        cls.action = pipeline.copy({"name": pipeline.name, "path": False, "context": context + "}"}).id
         cls.action_group_by = pipeline.copy(
             {
                 "name": pipeline.name,
+                "path": False,
                 "context": context + ", 'search_default_salesperson': 1, 'search_default_stage': 2}",
             }
         ).id

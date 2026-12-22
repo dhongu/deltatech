@@ -88,6 +88,11 @@
     }
 }
 
+// Between the input and the menu toggler, where the search bar strips the inner paddings
+.o_cp_searchview.input-group.rounded-pill > .o_swimlane_picker {
+    padding-inline: map-get($spacers, 3);
+}
+
 .o_swimlane_picker_active {
     color: $o-action;
     border-color: $o-action;
