@@ -208,7 +208,8 @@ are un link spre fiecare fișier.
 Răspunsurile Terrabit apar în chatter la sincronizare, cu numele consultantului ca autor. Când
 Terrabit trece problema în **Rezolvat**, starea se schimbă și la client.
 
-O notă scrisă cu **Scrie notă** rămâne doar în baza clientului.
+O notă scrisă cu **Scrie notă** rămâne doar în baza clientului. La fel, mesajele scrise cât problema
+este în **Ciornă** rămân în Odoo: ajung în GitHub doar mesajele scrise după **Trimite**.
 
 ![Chatter-ul problemei: mesajul testerului Still wrong after the update și răspunsul consultantului Ion Consultant Fixed in the quotation report. Please retest., primit din GitHub; starea Rezolvat](../static/description/11_discutie.png)
 

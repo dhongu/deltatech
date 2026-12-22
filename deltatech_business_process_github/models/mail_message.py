@@ -8,7 +8,7 @@ from odoo import fields, models
 from odoo.tools import html2plaintext
 
 from .business_project import build_body
-from .github_client import GithubError
+from .github_client import GithubError, GithubPending
 
 
 class MailMessage(models.Model):
@@ -24,7 +24,7 @@ class MailMessage(models.Model):
         issue = self.env[self.model].browse(self.res_id)
         if not issue.github_number:
             # the issue itself is still in the outbox: retried by the next sync
-            raise GithubError("The issue is not in GitHub yet")
+            raise GithubPending("The issue is not in GitHub yet")
         marker = f"<!-- bp-key: {outbox.request_key} -->"
         existing = client.find_comment_by_marker(issue.github_number, marker) if outbox.attempts else None
         if not existing:

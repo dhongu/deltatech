@@ -4,6 +4,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from .github_client import github_internal
+
 STEP_SYNCED_FIELDS = {"name", "code", "description", "details", "sequence", "process_id"}
 
 
@@ -25,7 +27,7 @@ class BusinessProcessStep(models.Model):
             step.github_readonly = bool(step.github_key and step.process_id.github_readonly)
 
     def write(self, vals):
-        if not self.env.context.get("github_sync") and STEP_SYNCED_FIELDS & set(vals):
+        if not github_internal(self.env) and STEP_SYNCED_FIELDS & set(vals):
             locked = self.filtered("github_readonly")
             if locked:
                 raise UserError(

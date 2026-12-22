@@ -5,6 +5,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from .business_project import build_body
+from .github_client import github_internal
 
 LABEL_PREFIX = "bp:"
 # fields whose change is sent to GitHub as title, labels or open/closed
@@ -76,7 +77,7 @@ class BusinessIssue(models.Model):
 
     # ------------------------------------------------------------------ hooks
     def _github_check_terrabit_state(self):
-        if self.env.context.get("github_sync"):
+        if github_internal(self.env):
             return
         if any(issue.project_id._github_is_subscriber() for issue in self):
             raise UserError(self.env._("On a project shared through GitHub, Terrabit sets this state."))
@@ -100,7 +101,7 @@ class BusinessIssue(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if not self.env.context.get("github_sync") and ISSUE_PUSHED_FIELDS & set(vals):
+        if not github_internal(self.env) and ISSUE_PUSHED_FIELDS & set(vals):
             self.filtered("github_number")._github_enqueue("issue_update")
         return res
 
@@ -117,7 +118,8 @@ class BusinessIssue(models.Model):
     def _message_post_after_hook(self, message):
         res = super()._message_post_after_hook(message)
         if (
-            not self.env.context.get("github_sync")
+            not github_internal(self.env)
+            and self.state != "draft"
             and self.project_id
             and self.project_id._github_is_configured()
             and message.message_type == "comment"

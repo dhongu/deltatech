@@ -146,6 +146,18 @@ class TestGithubSync(TransactionCase):
         local.with_user(self.admin).name = "Local process renamed"
         self.assertEqual(local.name, "Local process renamed")
 
+    def test_client_context_does_not_bypass_guards(self):
+        """The github_sync context key sent by a client does not lift the read-only or the role checks."""
+        self._connect()
+        self._sync()
+        process = self._process().with_user(self.admin).with_context(github_sync=True)
+        with self.assertRaises(UserError):
+            process.name = "Changed"
+        with self.assertRaises(UserError):
+            process.step_ids[0].name = "Changed"
+        with self.assertRaises(UserError):
+            self.project.with_user(self.tester).with_context(github_sync=True).github_role = "publisher"
+
     def test_ca05_step_added_and_removed(self):
         """CA5: a new step appears after the next sync; a removed step is archived."""
         self._connect()
@@ -297,6 +309,36 @@ class TestGithubSync(TransactionCase):
         self.env["business.project"]._cron_github_sync()
         self.assertEqual(len(self.github.issues), 1)
 
+    def test_comment_waits_for_its_issue(self):
+        """A comment on an issue not yet in GitHub waits without using attempts, then goes out."""
+        self._connect()
+        self._sync()
+        self.github.down = True
+        issue = self._sent_issue()
+        issue.with_user(self.tester).message_post(
+            body="More details", message_type="comment", subtype_xmlid="mail.mt_comment"
+        )
+        comment = self.env["business.github.outbox"].search([("operation", "=", "comment_create")])
+        self.github.down = False
+        comment._send()  # the issue is still only in the outbox
+        self.assertEqual(comment.state, "pending")
+        self.assertEqual(comment.attempts, 0)
+        self.env["business.project"]._cron_github_sync()
+        self.assertEqual(issue.github_number, 1)
+        self.assertEqual(comment.state, "done", comment.last_error)
+
+    def test_draft_issue_comment_stays_local(self):
+        """A message on a draft issue is not queued for GitHub."""
+        self._connect()
+        self._sync()
+        issue = (
+            self.env["business.issue"]
+            .with_user(self.tester)
+            .create({"name": "Draft issue", "project_id": self.project.id, "process_id": self._process().id})
+        )
+        issue.message_post(body="Draft note", message_type="comment", subtype_xmlid="mail.mt_comment")
+        self.assertFalse(self.env["business.github.outbox"].search([("project_id", "=", self.project.id)]))
+
     def test_ca09_lost_confirmation(self):
         """CA9: the issue was created but the answer was lost → the retry links it, no duplicate."""
         self._connect()
@@ -317,6 +359,7 @@ class TestGithubSync(TransactionCase):
 
     def test_ca10_state_and_comment_from_github(self):
         """CA10: label bp:state:solved and a comment in GitHub → issue Solved, comment in chatter."""
+        self.consultant = self.env["res.partner"].create({"name": "Ion Consultant"})
         self._connect()
         self._sync()
         issue = self._sent_issue()
@@ -330,6 +373,8 @@ class TestGithubSync(TransactionCase):
         self.assertEqual(len(message), 1)
         self.assertIn("Fixed in the price list rule.", message.body)
         self.assertEqual(message.author_id.name, "Ion Consultant")
+        # the name comes from free text: an existing partner with that name is never reused
+        self.assertNotEqual(message.author_id, self.consultant)
         # the state set by the sync is not sent back
         self.assertFalse(
             self.env["business.github.outbox"].search(
@@ -538,6 +583,26 @@ class TestGithubSync(TransactionCase):
         self.github.calls.clear()
         self.env["business.project"]._cron_github_sync()
         self.assertFalse(self.github.calls)
+
+    def test_rate_limit_keeps_etags(self):
+        """A rate limit in the middle of an import keeps the old ETags, so the next sync imports everything."""
+        self.github.down = False
+        project = self.project.with_user(self.admin)
+        project.write({"github_repo": self.github.repo, "github_token": "github_pat_test"})
+        project.action_github_connect()
+        original = self.github.request
+
+        def limited(client, method, path, *args, **kwargs):
+            if path.startswith("/git/blobs/"):
+                raise GithubRateLimit("GitHub rate limit reached", reset=0)
+            return original(client, method, path, *args, **kwargs)
+
+        self.github.request = limited
+        self._sync()
+        self.github.request = original
+        self.assertFalse(self._process())
+        self._sync()
+        self.assertTrue(self._process())
 
     def test_token_hidden_from_users(self):
         """Only a Business Admin can read the token."""

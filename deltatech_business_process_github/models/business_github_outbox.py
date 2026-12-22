@@ -5,7 +5,7 @@ import logging
 
 from odoo import api, fields, models
 
-from .github_client import GithubError, GithubRateLimit
+from .github_client import GithubError, GithubPending, GithubRateLimit
 
 _logger = logging.getLogger(__name__)
 
@@ -92,6 +92,10 @@ class BusinessGithubOutbox(models.Model):
             except GithubRateLimit as exc:
                 outbox.last_error = str(exc)
                 break
+            except GithubPending as exc:
+                # waits for another write; not a failed attempt
+                outbox.last_error = str(exc)[:500]
+                continue
             except GithubError as exc:
                 attempts = outbox.attempts + 1
                 outbox.write(

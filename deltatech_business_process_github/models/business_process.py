@@ -4,6 +4,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from .github_client import github_internal
+
 # fields that come from process.json: read-only on a Subscriber project (CA4)
 PROCESS_SYNCED_FIELDS = {"name", "code", "description", "area_id", "process_group_id", "project_id"}
 
@@ -23,7 +25,7 @@ class BusinessProcess(models.Model):
             )
 
     def write(self, vals):
-        if not self.env.context.get("github_sync") and PROCESS_SYNCED_FIELDS & set(vals):
+        if not github_internal(self.env) and PROCESS_SYNCED_FIELDS & set(vals):
             locked = self.filtered("github_readonly")
             if locked:
                 raise UserError(

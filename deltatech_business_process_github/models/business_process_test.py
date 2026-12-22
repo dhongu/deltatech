@@ -7,7 +7,7 @@ import re
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from .github_client import GithubError
+from .github_client import GithubError, github_internal
 
 TEST_SYNCED_FIELDS = {"name", "process_id", "scope", "state", "tester_id", "date_start", "date_end", "test_step_ids"}
 
@@ -25,7 +25,7 @@ class BusinessProcessTest(models.Model):
             test.github_readonly = bool(test.github_path and test.process_id.project_id.github_role == "publisher")
 
     def write(self, vals):
-        if not self.env.context.get("github_sync") and TEST_SYNCED_FIELDS & set(vals):
+        if not github_internal(self.env) and TEST_SYNCED_FIELDS & set(vals):
             locked = self.filtered("github_readonly")
             if locked:
                 raise UserError(
