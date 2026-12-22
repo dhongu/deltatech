@@ -28,7 +28,7 @@ class TransportRepo(models.Model):
     module_name = fields.Char(required=True, string="Module Code", help="Folded module name from repository")
     repo_url = fields.Char(required=True, string="Git URL")
     repo_branch = fields.Char(required=True, string="Branch")
-    credential_type = fields.Selection([("ssh", "SSH Key"), ("https", "HTTPS")], default="ssh")
+    credential_type = fields.Selection([("ssh", "SSH Key"), ("https", "HTTPS")], default="https")
     ssh_key = fields.Binary(string="SSH Private Key", groups="base.group_system")
     username = fields.Char(string="Git Username", groups="base.group_system")
     password = fields.Char(string="Git Token / Password", groups="base.group_system")

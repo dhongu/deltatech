@@ -84,6 +84,7 @@ class TestTransportExport(TransactionCase):
         """)
         # Init a git repo at temp root (as clone root), commit initial state, and create/checkout target branch
         self.repo = git.Repo.init(self.temp_dir)
+        self.addCleanup(self.repo.close)
         self.repo.git.add(A=True)
         self.repo.index.commit("init test repo")
         # create branch if not exists
@@ -163,6 +164,7 @@ class TestTransportExport(TransactionCase):
 
         # Git repo should now be on the target branch (repo is initialized at temp root)
         repo = git.Repo(self.temp_dir)
+        self.addCleanup(repo.close)
         self.assertEqual(repo.active_branch.name, self.target_branch)
 
         # And last commit should include our CSV (at least the working tree is clean and file tracked)
