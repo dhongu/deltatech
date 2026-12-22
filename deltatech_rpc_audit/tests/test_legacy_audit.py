@@ -10,11 +10,12 @@ dropped from the line.
 """
 
 import xmlrpc.client
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase
-from odoo.tools import mute_logger
+from odoo.tools import config, mute_logger
 
 from odoo.addons.deltatech_rpc_audit.controllers import rpc
 
@@ -110,10 +111,28 @@ class TestLegacyAudit(HttpCase):
             self._xmlrpc("common", "version", ())
             self._object("execute_kw", "search_count", [[]])
 
-    def test_database_name_rejected_by_dbfilter_is_not_read(self):
-        """A name the server would not serve falls back to the request's database."""
+    def test_unknown_database_name_is_not_read(self):
+        """A name the server does not serve falls back to the request's database.
+
+        With no ``dbfilter`` configured any name used to pass, so random names sent
+        to an unauthenticated ``common.authenticate`` each opened a registry and left
+        a settings cache entry behind.
+        """
         self._set_param(rpc._ENABLED_PARAM, "False")
-        with patch.object(rpc, "db_filter", return_value=[]), mute_logger("odoo.http"):
+        with mute_logger("odoo.http"):
             with self.assertNoLogs(AUDIT_LOGGER, level="INFO"):
-                self._xmlrpc("common", "authenticate", ("no-such-db", "x", "x", {}))
-        self.assertNotIn("no-such-db", rpc._settings_cache)
+                for name in ("no-such-db-1", "no-such-db-2"):
+                    self._xmlrpc("common", "authenticate", (name, "x", "x", {}))
+        self.assertFalse({"no-such-db-1", "no-such-db-2"} & set(rpc._settings_cache))
+
+    def test_without_dbfilter_only_existing_databases_are_read(self):
+        """With no ``dbfilter`` and no ``db_name``, ``db_filter`` lets any name through;
+        the audit must still read only a database the server actually has."""
+        dbname = self.env.cr.dbname
+        no_filter = {"dbfilter": "", "db_name": []}
+        with patch.dict(config._runtime_options, no_filter), patch.object(rpc, "request", SimpleNamespace(db=dbname)):
+            self.assertEqual(rpc._rpc_db("common", "authenticate", ("no-such-db", "x", "x", {})), dbname)
+            self.assertEqual(rpc._rpc_db("common", "authenticate", (dbname, "x", "x", {})), dbname)
+            self.assertEqual(rpc._rpc_db("object", "execute_kw", ("no-such-db", 2, "x", "res.partner", "read")), dbname)
+            self.assertTrue(rpc._is_served_db(dbname))
+            self.assertFalse(rpc._is_served_db("no-such-db"))
