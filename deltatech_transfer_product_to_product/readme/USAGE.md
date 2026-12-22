@@ -27,7 +27,9 @@ location, for the quantity actually taken out.
 
 ![Transfers list with the two done internal transfers, in opposite directions](static/description/en/03_transferuri_efectuate.png)
 
-![Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00](static/description/en/04_transfer_iesire.png)
+The outgoing transfer shows the incoming one in **Replacement Transfer**, under **Source Document**.
+
+![Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00](static/description/en/04_transfer_iesire.png)
 
 ![Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00](static/description/en/05_transfer_intrare.png)
 

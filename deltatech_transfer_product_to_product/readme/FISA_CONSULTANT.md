@@ -41,12 +41,12 @@ pentru mișcările spre și dinspre locația de ajustare a inventarului.
 |---|---|
 | Gestionar / responsabil stocuri | Deschide asistentul, alege produsele, locația și cantitatea și confirmă |
 | Contabil | Verifică notele de evaluare a stocului generate și diferența de valoare dintre cele două produse |
-| Consultant | Activează tipul de operațiune **Transferuri interne** și explică efectul contabil |
+| Consultant | Verifică tipul de operațiune propus de asistent și explică efectul contabil |
 
 Roluri recomandate pentru testare: **Inventar / Administrator** (pentru configurare) și un utilizator
 **Inventar / Utilizator** pentru operare. Asistentul este disponibil utilizatorilor cu drept
-**Inventar / Utilizator** (meniul stă în aplicația Inventar); activarea **Locațiilor de stocare** cere
-**Administrare / Setări**, iar notele contabile cer un drept de vizualizare în **Contabilitate**.
+**Inventar / Utilizator** (meniul stă în aplicația Inventar); setarea **Locații de stocare** nu este
+necesară. Notele contabile cer un drept de vizualizare în **Contabilitate**.
 
 ## 4. Conturi și date implicate
 
@@ -103,11 +103,15 @@ Date minime pentru demo (cele din capturi):
 a primului produs (*Inventory adjustment*); nu o schimbați.
 
 Imediat ce ambele produse sunt alese, sus apare un mesaj: **verde** dacă au același cost, **roșu**
-dacă diferă („Atenție! ... costă 50.0, iar ... costă 55.0"). Mesajul doar avertizează, nu blochează.
+dacă diferă („Atenție! [GV-OLD] ... costă 50,00 lei, iar [GV-NEW] ... costă 55,00 lei”), cu sumele în
+moneda companiei. Mesajul doar avertizează, nu blochează.
+
+Asistentul refuză confirmarea când **Din produsul** și **În produsul** sunt același produs sau când
+**Cantitate** este zero (secțiunea 9).
 
 Apăsați **Confirmă**.
 
-![Fereastra Transfer produs în produs completată: avertismentul roșu Atenție! Gresie 60x60 gri - cod vechi costă 50.0, iar Gresie 60x60 gri costă 55.0 (5); Din produsul GV-OLD (1), Locația ajustată WH/Stock (2), În produsul GV-NEW (3), Cantitate 4,00 (4), Locație de contrapartidă Inventory adjustment, Tip operațiune Depozit central: Transferuri interne și butonul Confirmă (6)](../static/description/02_asistent_completat.png)
+![Fereastra Transfer produs în produs completată: avertismentul roșu Atenție! [GV-OLD] Gresie 60x60 gri - cod vechi costă 50,00 lei, iar [GV-NEW] Gresie 60x60 gri costă 55,00 lei (5); Din produsul GV-OLD (1), Locația ajustată WH/Stock (2), În produsul GV-NEW (3), Cantitate 4,00 (4), Locație de contrapartidă Inventory adjustment, Tip operațiune Depozit central: Transferuri interne și butonul Confirmă (6)](../static/description/02_asistent_completat.png)
 
 Ce se întâmplă la confirmare:
 
@@ -131,9 +135,9 @@ Dacă totul este disponibil, fereastra se închide fără alt mesaj.
 
 ![Lista Transferuri interne, fără filtrele implicite: două transferuri efectuate, unul din Inventory adjustment către WH/Stock și unul din WH/Stock către Inventory adjustment; sunt evidențiate coloanele De la, Către și Stare](../static/description/03_transferuri_efectuate.png)
 
-![Transferul de ieșire efectuat, tip operație Depozit central: Transferuri interne: Locația sursă WH/Stock (1), Locația destinație Inventory adjustment (2) și, în tabul Operații, GV-OLD Gresie 60x60 gri - cod vechi cu Necesar 4,00 (încadrat) și Cantitate 4,00](../static/description/04_transfer_iesire.png)
+![Transferul de ieșire efectuat, tip operație Depozit central: Transferuri interne: Locația sursă WH/Stock (1), Locația destinație Inventory adjustment (2), Transfer de înlocuire cu transferul de intrare și, în tabul Operații, GV-OLD Gresie 60x60 gri - cod vechi cu Necesar 4,00 (3) și Cantitate 4,00](../static/description/04_transfer_iesire.png)
 
-![Transferul de intrare efectuat: Locația sursă Inventory adjustment (1), Locația destinație WH/Stock (2) și, în tabul Operații, GV-NEW Gresie 60x60 gri cu Necesar 4,00 (încadrat) și Cantitate 4,00](../static/description/05_transfer_intrare.png)
+![Transferul de intrare efectuat: Locația sursă Inventory adjustment (1), Locația destinație WH/Stock (2) și, în tabul Operații, GV-NEW Gresie 60x60 gri cu Necesar 4,00 (3) și Cantitate 4,00](../static/description/05_transfer_intrare.png)
 
 ### Pasul 4 — Notele contabile (contabilitate de stoc RO)
 
@@ -168,7 +172,8 @@ Dacă produsul vechi are mai puțin decât **Cantitate** (în exemplu, 8 m² cer
 **Confirmă** apare dialogul standard **Creați restanță?** al tipului de operațiune:
 
 - **Creați restanță** — ambele transferuri se validează pentru cantitatea disponibilă (6), iar restul
-  (2) rămâne în câte o restanță pe fiecare parte, nevalidată;
+  (2) rămâne în câte o restanță pe fiecare parte, nevalidată. Cele două restanțe rămân legate: când se
+  validează restanța ieșirii, se validează automat și restanța intrării;
 - **Fără restanță** — ambele transferuri se validează pentru cantitatea disponibilă, restul se anulează;
 - **Abandonează** — nu se validează nimic; cele două transferuri rămân deschise și legate. Când
   transferul de ieșire se validează ulterior din formularul lui, intrarea se validează automat pentru
@@ -177,7 +182,11 @@ Dacă produsul vechi are mai puțin decât **Cantitate** (în exemplu, 8 m² cer
 Dacă tipul de operațiune are politica de restanță **Niciodată**, dialogul nu apare și se transferă
 direct cantitatea disponibilă, fără restanță.
 
-![Dialogul Creați restanță? deschis peste prezentarea generală a inventarului: textul Ați procesat mai puține produse decât cantitatea solicitată inițial și butoanele Creați restanță (1), Fără restanță (2) și Abandonează](../static/description/08_confirmare_backorder.png)
+Legătura se vede în formularul transferului de ieșire: câmpul **Transfer de înlocuire**, sub
+**Document sursă**, arată transferul de intrare. Câmpul apare doar la transferurile create din
+asistent. Pe transferul de intrare nu se lucrează direct: el urmează validarea sau anularea ieșirii.
+
+![Dialogul Creați restanță? deschis peste prezentarea generală a inventarului: textul Procesați o cantitate mai mică decât cerința inițială și butoanele Creați restanță (1), Fără restanță (2) și Abandonează](../static/description/08_confirmare_backorder.png)
 
 ### Note de monografie și raportare
 
@@ -237,6 +246,9 @@ insuficient, tratarea restanțelor rămase și documentul intern de aprobare.
   restanță** validează ambele transferuri doar pentru cantitatea disponibilă.
 - [ ] După **Abandonează**, validarea ulterioară a transferului de ieșire validează și intrarea; în
   formularul ieșirii, câmpul **Transfer de înlocuire** arată transferul de intrare.
+- [ ] Cu **Creați restanță**, validarea restanței ieșirii validează și restanța intrării, pentru
+  aceeași cantitate; anularea ieșirii anulează și intrarea.
+- [ ] Asistentul refuză același produs în **Din produsul** și **În produsul** și o **Cantitate** zero.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -244,6 +256,7 @@ insuficient, tratarea restanțelor rămase și documentul intern de aprobare.
 |---|---|---|
 | `Depozitul ... nu are un tip de operațiune internă. ...` | Locația aleasă nu aparține unui depozit cu tip de operațiune internă | Alegeți o locație dintr-un depozit sau completați manual **Tip operațiune** |
 | `Produsul de transferat și produsul de înlocuire trebuie să fie diferite.` | Același produs a fost ales în ambele câmpuri | Alegeți produsul nou în **În produsul** |
+| `Cantitatea trebuie să fie mai mare decât zero.` | **Cantitate** este 0 | Introduceți cantitatea de transferat |
 | `Alertă de probleme de transfer! Validarea unui transfer de cantitate zero? ...` | Produsul vechi nu are stoc în locația aleasă | Verificați stocul produsului vechi în locația aleasă |
 | `Este necesar să specificați un nr de Lot/Număr serial pentru produse ...` | Produsul nou este urmărit pe loturi sau numere de serie; asistentul nu permite alegerea lotului | Asistentul nu se folosește pentru produse noi cu loturi; nu se modifică nimic |
 | Cele două transferuri au rămas deschise | Dialogul de restanță a fost închis cu **Abandonează** | Validați transferul de ieșire (intrarea se validează automat) sau anulați-l (intrarea se anulează automat) |
