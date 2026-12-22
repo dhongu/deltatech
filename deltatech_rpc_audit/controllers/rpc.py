@@ -7,7 +7,7 @@ import xmlrpc.client
 from collections.abc import Mapping, Sequence
 
 from odoo.http import request, route
-from odoo.http.router import dispatch_rpc
+from odoo.http.router import db_list, dispatch_rpc
 from odoo.modules.registry import Registry
 from odoo.tools import SQL, config, frozendict
 
@@ -131,13 +131,57 @@ def _trim(value):
     return text
 
 
+def _rpc_db(service, rpc_method, params):
+    """Database whose System Parameters govern a legacy RPC call.
+
+    Only the ``object`` service and ``common.login`` / ``common.authenticate``
+    carry a database name, as their first parameter. ``version``, ``about`` and
+    the ``db`` service carry none (or name a database being created, dropped or
+    restored), so they fall back to the database the request is bound to -- the
+    single database on Odoo.sh, or the one ``dbfilter`` resolves. Without this the
+    System Parameters were never read for them and could not stop their logging.
+
+    The name sent by the client is used only for a database the server serves:
+    one whose registry is already loaded, or one in the ``dbfilter``-ed list of
+    existing databases. ``db_filter`` alone is not enough -- with no ``dbfilter``
+    configured it lets any name through -- and an unauthenticated
+    ``common.authenticate`` with random names would then make the audit try to
+    open a registry per name and keep a settings cache entry for each, forever.
+    """
+    if params and (service == "object" or (service == "common" and rpc_method in ("login", "authenticate"))):
+        name = params[0]
+        if isinstance(name, str) and name and _is_served_db(name):
+            return name
+    return request.db
+
+
+def _is_served_db(name):
+    """True if ``name`` is a database this server serves (loaded, or listed and filtered)."""
+    if name in Registry.registries:
+        return True
+    return name in db_list(force=True)
+
+
+def _orm_call_args(rpc_method, params):
+    """Positional and keyword arguments of an ``object`` service call.
+
+    ``execute_kw``: ``[db, uid, password, model, method, args, kwargs]``.
+    ``execute``: ``[db, uid, password, model, method, *args]`` -- variadic.
+    """
+    if rpc_method == "execute_kw":
+        args = params[5] if len(params) > 5 else []
+        kwargs = params[6] if len(params) > 6 else {}
+        return args, kwargs
+    return list(params[5:]), {}
+
+
 def _log_rpc_call(service, rpc_method, params):
     # Cheapest guard first: if the logger is muted (e.g. raised above INFO via
     # log_handler), do no work at all -- not even repr() of the arguments.
     if not _logger.isEnabledFor(logging.INFO):
         return
 
-    db = params[0] if service == "object" and params else None
+    db = _rpc_db(service, rpc_method, params)
     enabled, ignore_ips = _settings(db)
     if not enabled:
         return
@@ -146,20 +190,20 @@ def _log_rpc_call(service, rpc_method, params):
     if ip in ignore_ips:
         return
 
-    # The "object" service carries the ORM call we usually care about:
-    # params = [db, uid, password, model, method, args, kwargs]
+    # The "object" service carries the ORM call we usually care about.
     if service == "object" and len(params) >= 5:
         uid = params[1]
         model, orm_method = params[3], params[4]
-        orm_args = params[5] if len(params) > 5 else []
+        orm_args, orm_kwargs = _orm_call_args(rpc_method, params)
         _logger.info(
-            "RPC ip=%s db=%s uid=%s model=%s method=%s args=%s%s",
+            "RPC ip=%s db=%s uid=%s model=%s method=%s args=%s kwargs=%s%s",
             ip,
-            db,
+            params[0],
             uid,
             model,
             orm_method,
             _trim(orm_args),
+            _trim(orm_kwargs),
             _forwarded_for(),
         )
     else:
