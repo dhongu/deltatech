@@ -1,6 +1,3 @@
-**Prerequisite:** enable **Storage Locations** in **Inventory → Configuration → Settings**, so the
-warehouse's **Internal Transfers** operation type is active.
-
 **Open the wizard**
 
 Go to **Inventory → Operations → Adjustments → Transfer Product to Product**.
@@ -11,7 +8,7 @@ Go to **Inventory → Operations → Adjustments → Transfer Product to Product
 
 - **From Product**: the product whose quantity leaves the stock;
 - **Adjustment Location**: the stock location where the swap happens; it fills in **Operation Type**
-  with the warehouse's first active internal operation type;
+  with the warehouse's **Internal Transfers** type (also when **Storage Locations** is off);
 - **To Product**: the product that receives the quantity;
 - **Quantity**: the same figure is removed from the first product and added to the second, each in
   its own unit of measure.
@@ -30,7 +27,9 @@ location, for the quantity actually taken out.
 
 ![Transfers list with the two done internal transfers, in opposite directions](static/description/en/03_transferuri_efectuate.png)
 
-![Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00](static/description/en/04_transfer_iesire.png)
+The outgoing transfer shows the incoming one in **Replacement Transfer**, under **Source Document**.
+
+![Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00](static/description/en/04_transfer_iesire.png)
 
 ![Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00](static/description/en/05_transfer_intrare.png)
 
@@ -53,8 +52,9 @@ so agree the treatment with your accountant. A real impairment is booked separat
 
 The standard **Create Backorder?** dialog opens. **Create Backorder** validates both transfers for
 the available quantity and keeps the rest in a backorder on each side; **No Backorder** validates
-both for the available quantity only; **Discard** leaves both transfers open, to be cancelled
-manually.
+both for the available quantity only; **Discard** leaves both transfers open and linked:
+validating the outgoing transfer later, from its form, also validates the incoming one for the same
+quantity, and cancelling it also cancels the incoming one.
 
 ![Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted](static/description/en/08_confirmare_backorder.png)
 

@@ -1,3 +1,14 @@
+## 19.0.0.0.7 (2026-12-22)
+
+- Fix #4572: the outgoing transfer keeps a stored link to the incoming one (**Replacement Transfer**),
+  instead of a context key. After **Discard** in the backorder dialog, validating the outgoing transfer
+  later from its form also validates the incoming one; the link moves to the backorders, and cancelling
+  the outgoing transfer cancels the incoming one.
+- The wizard refuses the same product on both sides and a quantity of zero.
+- The cost warning shows the amounts formatted in the company currency.
+- The operation type is the warehouse's **Internal Transfers** type (also when archived, without
+  Storage Locations), not the first internal type by sequence.
+
 ## 19.0.0.0.6 (2026-12-06)
 
 - Romanian translation of the wizard (the module had none).
