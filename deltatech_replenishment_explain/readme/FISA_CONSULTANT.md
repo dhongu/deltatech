@@ -88,7 +88,7 @@ selectați o singură regulă.
 ### Pasul 2 — Rezumatul: cât se comandă și unde se află prognoza
 
 Se deschide dialogul **De ce această reaprovizionare?**. Sus apar produsul, locația, depozitul și
-declanșarea regulii (*Auto* sau *Manual*), apoi banda **De comandat acum** cu cantitatea propusă de
+declanșarea regulii (*Automat* sau *Manual*), apoi banda **De comandat acum** cu cantitatea propusă de
 Odoo pe regulă.
 
 Sub ea, un grafic rezumă situația:
