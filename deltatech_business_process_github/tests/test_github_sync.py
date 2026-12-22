@@ -455,6 +455,18 @@ class TestGithubSync(TransactionCase):
         self.assertIn("keep-me", labels)
         self.assertNotIn("bp:state:in_test", labels)
 
+    def test_reopen_issue(self):
+        """The customer reopens an issue in test: the GitHub issue opens again with bp:state:reopened."""
+        self._connect()
+        self._sync()
+        issue = self._sent_issue()
+        issue.sudo().with_context(github_sync=True).state = "in_test"
+        issue.with_user(self.tester).button_reopened()
+        self.assertEqual(issue.state, "reopened")
+        github_issue = self.github.issues[1]
+        self.assertEqual(github_issue["state"], "open")
+        self.assertIn("bp:state:reopened", {label["name"] for label in github_issue["labels"]})
+
     def test_ca14_nothing_changed(self):
         """CA14: nothing changed → only conditional requests, answered 304, no record updated."""
         self._connect()
