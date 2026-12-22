@@ -73,8 +73,6 @@ product is only partly available, the standard backorder confirmation applies to
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
-<p><strong>Prerequisite:</strong> enable <strong>Storage Locations</strong> in <strong>Inventory &#8594; Configuration &#8594; Settings</strong>, so the
-warehouse's <strong>Internal Transfers</strong> operation type is active.</p>
 <p><strong>Open the wizard</strong></p>
 <p>Go to <strong>Inventory &#8594; Operations &#8594; Adjustments &#8594; Transfer Product to Product</strong>.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -91,7 +89,7 @@ warehouse's <strong>Internal Transfers</strong> operation type is active.</p>
 <ul>
 <li><strong>From Product</strong>: the product whose quantity leaves the stock;</li>
 <li><strong>Adjustment Location</strong>: the stock location where the swap happens; it fills in <strong>Operation Type</strong>
-  with the warehouse's first active internal operation type;</li>
+  with the warehouse's <strong>Internal Transfers</strong> type (also when <strong>Storage Locations</strong> is off);</li>
 <li><strong>To Product</strong>: the product that receives the quantity;</li>
 <li><strong>Quantity</strong>: the same figure is removed from the first product and added to the second, each in
   its own unit of measure.</li>
@@ -123,14 +121,15 @@ location, for the quantity actually taken out.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Transfers list with the two done internal transfers, in opposite directions</span>
   </div>
 </div>
+<p>The outgoing transfer shows the incoming one in <strong>Replacement Transfer</strong>, under <strong>Source Document</strong>.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00" src="en/04_transfer_iesire.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00" src="en/04_transfer_iesire.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00</span>
   </div>
 </div>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -175,8 +174,9 @@ so agree the treatment with your accountant. A real impairment is booked separat
 <p><strong>Source product only partly available</strong></p>
 <p>The standard <strong>Create Backorder?</strong> dialog opens. <strong>Create Backorder</strong> validates both transfers for
 the available quantity and keeps the rest in a backorder on each side; <strong>No Backorder</strong> validates
-both for the available quantity only; <strong>Discard</strong> leaves both transfers open, to be cancelled
-manually.</p>
+both for the available quantity only; <strong>Discard</strong> leaves both transfers open and linked:
+validating the outgoing transfer later, from its form, also validates the incoming one for the same
+quantity, and cancelling it also cancels the incoming one.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted" src="en/08_confirmare_backorder.png"/>
@@ -195,6 +195,17 @@ manually.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Fix #4572: the outgoing transfer keeps a stored link to the incoming one (<strong>Replacement Transfer</strong>),
+  instead of a context key. After <strong>Discard</strong> in the backorder dialog, validating the outgoing transfer
+  later from its form also validates the incoming one; the link moves to the backorders, and cancelling
+  the outgoing transfer cancels the incoming one.</li>
+<li>The wizard refuses the same product on both sides and a quantity of zero.</li>
+<li>The cost warning shows the amounts formatted in the company currency.</li>
+<li>The operation type is the warehouse's <strong>Internal Transfers</strong> type (also when archived, without
+  Storage Locations), not the first internal type by sequence.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
 <ul>
 <li>Romanian translation of the wizard (the module had none).</li>

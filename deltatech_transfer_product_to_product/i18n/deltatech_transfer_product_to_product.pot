@@ -101,9 +101,26 @@ msgid "Quantity"
 msgstr ""
 
 #. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_stock_picking__transfer_target_picking_id
+msgid "Replacement Transfer"
+msgstr ""
+
+#. module: deltatech_transfer_product_to_product
 #. odoo-python
 #: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
 msgid "The price of the products is the same"
+msgstr ""
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid "The product to transfer and the replacement product must be different."
+msgstr ""
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid "The quantity must be greater than zero."
 msgstr ""
 
 #. module: deltatech_transfer_product_to_product
@@ -129,9 +146,18 @@ msgid "Transfer Wizard"
 msgstr ""
 
 #. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,help:deltatech_transfer_product_to_product.field_stock_picking__transfer_target_picking_id
+msgid ""
+"Transfer that brings in the replacement product. It is validated "
+"automatically, for the same quantity, when this transfer is validated."
+msgstr ""
+
+#. module: deltatech_transfer_product_to_product
 #. odoo-python
 #: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
-msgid "You don't have internal picking type defined for this warehouse"
+msgid ""
+"Warehouse %(warehouse)s has no internal operation type. Select an operation "
+"type of type Internal Transfer."
 msgstr ""
 
 #. module: deltatech_transfer_product_to_product
