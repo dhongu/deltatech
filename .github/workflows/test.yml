@@ -102,6 +102,10 @@ jobs:
         ports:
           - 5432:5432
 
+    env:
+      # Fallback when the OCA wheelhouse (the index of the image) is unreachable: pip skips
+      # an index that does not answer and takes the PyPI packages from here.
+      PIP_EXTRA_INDEX_URL: https://pypi.org/simple
     steps:
       - uses: actions/checkout@v4
         with:
