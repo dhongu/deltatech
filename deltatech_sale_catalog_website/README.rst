@@ -111,14 +111,22 @@ see every product again. The filter works together with the search bar.
 and unfolded with its sub-categories Birouri and Scaune; 5 products
 shown, 1-5 / 5|
 
+If there are more website categories to show than the panel limit (200),
+the panel shows the standard Odoo message **Too many items to display.**
+instead of an incomplete tree. Use the search bar to find the products.
+
 Full-Size Product Image
 -----------------------
 
 Click the product image on a card to open it full size in a dialog. The
-click does not add the product to the order.
+dialog title is the product name. The click does not add the product to
+the order.
 
-|Product dialog over the catalog, showing the enlarged image of a corner
-desk|
+Without a mouse: press Tab until the product image is selected, then
+press Enter or Space.
+
+|Birou de colț dialog over the catalog, with the product name as title
+and the enlarged image of a corner desk|
 
 Adding Products
 ---------------
@@ -144,12 +152,26 @@ categories.
 .. |Quotation for Birou Plus SRL with no lines yet: the Catalog button under the order lines, next to Add a product, Add a section and Add a note, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/01_comanda_buton_catalog.png
 .. |Sales catalog: in the left panel, Sections with No Section 0 and, highlighted, Website Category with All, Mobilier de birou, Iluminat and Depozitare; on the right, 8 products with their price in lei and an Add button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/02_catalog_categorii_site.png
 .. |Catalog filtered on the parent category Mobilier de birou, highlighted and unfolded with its sub-categories Birouri and Scaune; 5 products shown, 1-5 / 5| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/03_catalog_categorie_parinte.png
-.. |Product dialog over the catalog, showing the enlarged image of a corner desk| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/04_catalog_imagine_marita.png
+.. |Birou de colț dialog over the catalog, with the product name as title and the enlarged image of a corner desk| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/04_catalog_imagine_marita.png
 .. |Catalog of a quotation with two products: the cards Birou reglabil with quantity 2 and Scaun ergonomic with quantity 4 highlighted, and the Back to Quotation button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/05_catalog_cantitati.png
 .. |Quotation with the lines Birou reglabil, quantity 2, and Scaun ergonomic, quantity 4: the quantities and the line amounts highlighted, for a total of 7,260.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_catalog_website/static/description/en/06_comanda_linii.png
 
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-22)
+-----------------------
+
+- Fix: with more website categories than the panel limit (200) the
+  category tree was cut without any message and sub-categories whose
+  parent fell out disappeared; the panel now shows the standard "Too
+  many items to display." message, like the other search panels.
+- Fix: the full-size image could show the old picture from the browser
+  cache after the product image was changed.
+- The product image can be opened from the keyboard (Tab, then Enter or
+  Space).
+- The zoom dialog title is the product name instead of the generic
+  "Product".
 
 19.0.1.0.5 (2026-12-06)
 -----------------------

@@ -11,6 +11,10 @@
             <xpath expr="//kanban" position="attributes">
                 <attribute name="js_class">product_kanban_catalog_website</attribute>
             </xpath>
+            <!-- write_date: cache key of the zoomed image (see image_zoom_field.esm.js) -->
+            <xpath expr="//kanban/field[@name='id']" position="after">
+                <field name="write_date" />
+            </xpath>
             <xpath expr="//field[@name='image_128']" position="attributes">
                 <attribute name="widget">image_catalog_zoom</attribute>
             </xpath>
