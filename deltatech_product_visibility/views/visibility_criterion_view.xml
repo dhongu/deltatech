@@ -34,18 +34,22 @@
     </record>
 
     <record id="visibility_criterion_action" model="ir.actions.act_window">
-        <field name="name">Criterii vizibilitate produs</field>
+        <field name="name">Product Visibility Criteria</field>
         <field name="res_model">deltatech.product.visibility.criterion</field>
         <field name="view_mode">list,form</field>
         <field name="help" type="html">
-            <p class="o_view_nocontent_smiling_face">Definește criteriile și ponderile scorului de vizibilitate</p>
-            <p>Ponderile pot fi ajustate fără cod. După modificare, folosește butonul „Recalculează scorurile".</p>
+            <p class="o_view_nocontent_smiling_face">Define the criteria and weights of the visibility score</p>
+            <p>
+                The weights can be changed without code. After a change, select the criteria and use
+                <b>Actions &gt; Recompute Visibility Scores</b>.
+            </p>
         </field>
     </record>
 
     <record id="visibility_recompute_action" model="ir.actions.server">
-        <field name="name">Recalculează scorurile de vizibilitate</field>
+        <field name="name">Recompute Visibility Scores</field>
         <field name="model_id" ref="model_deltatech_product_visibility_criterion" />
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]" />
         <field name="binding_model_id" ref="model_deltatech_product_visibility_criterion" />
         <field name="state">code</field>
         <field name="code">action = model.action_recompute_scores()</field>
@@ -53,8 +57,9 @@
 
     <menuitem
         id="menu_visibility_criterion"
-        name="Vizibilitate produs"
-        parent="sale.menu_sale_config"
+        name="Product Visibility"
+        parent="website_sale.menu_catalog"
+        groups="sales_team.group_sale_manager,base.group_system"
         action="visibility_criterion_action"
         sequence="90"
     />

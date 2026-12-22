@@ -30,9 +30,9 @@ separat, lângă semafor.
 | Rol | Ce poate face |
 |---|---|
 | Orice utilizator intern care vede produsele | vede semaforul, defalcarea, coloanele, filtrele și gruparea |
-| **Vânzări: Administrator** | vede meniul **Vânzări → Configurare → Vizibilitate produs** (lista criteriilor, doar citire) |
+| **Vânzări: Administrator** | vede meniul **Pagină web → eCommerce → Produse → Vizibilitate produs** (lista criteriilor, doar citire) |
 | **Administrare: Setări** | modifică ponderile, numele, ordinea, activează / dezactivează criterii |
-| Vânzări: Administrator cu drept de modificare a produselor (**Produse: Creare**, inclus în Setări) | rulează **Recalculează scorurile de vizibilitate**; acțiunea apare oricui deschide lista, dar fără dreptul pe produse dă eroare de acces |
+| **Administrare: Setări** | rulează **Recalculează scorurile de vizibilitate**; ceilalți utilizatori nu văd acțiunea în meniul *Acțiuni* |
 
 Rol recomandat la testare: un responsabil de catalog (utilizator intern cu acces la produse) și
 un administrator (Setări) pentru partea de criterii.
@@ -60,18 +60,17 @@ Criteriile implicite și ponderile lor (total 100):
 | Galerie de imagini (≥ 2) | produsul are cel puțin două imagini suplimentare (*Media eCommerce*), pe lângă cea principală | 10 |
 | Descriere eCommerce (scurtă) | descrierea eCommerce a produsului nu e goală | 10 |
 | Preț de vânzare setat | prețul de vânzare este mai mare decât zero | 5 |
-| Cod produs (SKU) | **Referința internă** este completată | 5 |
+| Cod produs (SKU) | **Referința internă** este completată pe produs sau, la un produs cu variante, pe cel puțin o variantă activă (variantele arhivate nu contează) | 5 |
 
-Nivelurile: **Invizibil** 0–39 (roșu), **Slab** 40–69 (portocaliu), **Bun** 70–89 (verde),
-**Optim** 90–100 (verde închis).
+Nivelurile: **Invizibil** 0–39 (roșu), **Slab** 40–69 (portocaliu), **Bun** 70–89 (turcoaz),
+**Optim** 90–100 (verde), cu aceleași culori pe fișă și în listă.
 
 ## 5. Configurare inițială
 
 1. Instalați `deltatech_product_visibility` (depinde de **Comerț electronic**, `website_sale`).
    La instalare se creează cele opt criterii de mai sus și se calculează scorul tuturor produselor.
-2. Meniul criteriilor stă în aplicația **Vânzări** (**Vânzări → Configurare → Vizibilitate
-   produs**). Aplicația **Vânzări** (`sale_management`) trebuie să fie instalată: fără ea meniul
-   *Vânzări* nu apare, iar criteriile nu se pot deschide din meniu, deși scorul funcționează.
+2. Meniul criteriilor stă în aplicația **Pagină web** (**Pagină web → eCommerce → Produse → Vizibilitate produs**). Aplicația **Vânzări**
+   (`sale_management`) nu e necesară.
 3. Opțional, ajustați ponderile sau dezactivați criteriile care nu contează pentru catalogul
    clientului (pasul 1), apoi recalculați scorurile (pasul 2).
 
@@ -79,18 +78,18 @@ Nivelurile: **Invizibil** 0–39 (roșu), **Slab** 40–69 (portocaliu), **Bun**
 
 ### Pasul 1 — Criteriile și ponderile
 
-Deschideți **Vânzări → Configurare → Vizibilitate produs**. Lista *Criterii vizibilitate produs*
+Deschideți **Pagină web → eCommerce → Produse → Vizibilitate produs**. Lista *Criterii vizibilitate produs*
 arată fiecare criteriu cu **Nume**, **Cod** (verificarea făcută, fixă), punctele lui (coloana
-afișată ca **Masă**) și comutatorul **Activ**; sub coloana punctelor apare totalul. Un
+**Pondere**) și comutatorul **Activ**; sub coloana punctelor apare totalul. Un
 administrator (Setări) poate schimba punctele direct în listă, poate reordona criteriile prin
 tragere și poate dezactiva un criteriu. Punctele nu pot fi negative. Scorul se raportează la
 totalul criteriilor active, deci rămâne între 0 și 100 chiar dacă totalul nu e 100.
 
-![Lista Criterii vizibilitate produs: opt criterii active cu punctele 25, 18, 15, 12, 10, 10, 5, 5 și totalul 100 sub coloana Masă; evidențiate coloanele Masă și Activ](../static/description/01_criterii_vizibilitate.png)
+![Lista Criterii vizibilitate produs: opt criterii active cu punctele 25, 18, 15, 12, 10, 10, 5, 5 și totalul 100 sub coloana Pondere; evidențiate coloanele Pondere și Activ](../static/description/01_criterii_vizibilitate.png)
 
 ### Pasul 2 — Recalcularea scorurilor după o schimbare de ponderi
 
-O schimbare de puncte sau dezactivarea unui criteriu **nu** recalculează singură scorurile
+Recalcularea o rulează un administrator (Setări). O schimbare de puncte sau dezactivarea unui criteriu **nu** recalculează singură scorurile
 produselor existente. În lista criteriilor bifați cel puțin un rând (de exemplu bifa din antet),
 apoi **Acțiuni → Recalculează scorurile de vizibilitate**. Se recalculează **toate** produsele,
 inclusiv cele arhivate, indiferent de rândurile bifate, și apare mesajul *Scorurile de
@@ -139,7 +138,7 @@ Un produs cu toate criteriile îndeplinite are **100 %**, nivelul **Optim**, iar
 În lista de produse (**Vânzări → Produse → Produse**, vizualizarea listă), deschideți selectorul
 de coloane opționale de la capătul antetului și bifați **Scor vizibilitate** și **Nivel
 vizibilitate**: coloanele sunt ascunse implicit. Scorul apare ca bară de progres, nivelul ca
-etichetă colorată (în listă *Bun* apare în turcoaz, nu în verde ca pe fișă). Coloanele se pot
+etichetă colorată, în aceleași culori ca pe fișă. Coloanele se pot
 sorta ca orice coloană.
 
 ![Lista de produse cu coloanele Scor vizibilitate și Nivel vizibilitate afișate: Cablu prelungitor 10 % Invizibil, Lampă de birou LED 100 % Optim, Raft metalic 58 % Slab, Scaun ergonomic 75 % Bun](../static/description/06_lista_coloane_vizibilitate.png)
@@ -167,7 +166,6 @@ Modulul nu generează note contabile.
 | Modul | Rol |
 |---|---|
 | `website_sale` (Comerț electronic) | Câmpurile verificate: SEO, descrierea website, descrierea eCommerce, galeria, categoriile publice, publicarea |
-| `sale_management` (aplicația Vânzări) | Doar meniul **Vânzări → Configurare → Vizibilitate produs**; nu e dependență a modulului |
 
 **Automat:** calculul scorului și al nivelului la orice modificare a unui câmp verificat,
 semaforul, defalcarea. **Manual:** completarea produselor, ajustarea ponderilor și recalcularea
@@ -190,9 +188,10 @@ după o schimbare de ponderi.
 |---|---|---|
 | Ponderea criteriului nu poate fi negativă. | S-a introdus un număr negativ de puncte | Introduceți 0 sau un număr pozitiv; pentru a scoate criteriul din scor, dezactivați-l |
 | Există deja un criteriu pentru acest tip de verificare. | S-a creat un al doilea criteriu cu același **Cod** | Modificați criteriul existent în loc să creați altul |
-| Meniul *Vizibilitate produs* nu apare | Aplicația **Vânzări** nu e instalată sau utilizatorul nu e Vânzări: Administrator | Instalați aplicația Vânzări sau dați rolul |
+| Meniul *Vizibilitate produs* nu apare | Utilizatorul nu e Vânzări: Administrator sau Administrare: Setări | Dați rolul |
 | Ponderile nu se pot modifica în listă | Utilizatorul nu are rolul Administrare: Setări | Ponderile le modifică un administrator |
-| Eroare de acces la **Recalculează scorurile de vizibilitate** | Utilizatorul nu poate modifica produse | Recalcularea o rulează un administrator |
+| *Recalculează scorurile de vizibilitate* lipsește din meniul Acțiuni | Utilizatorul nu e Administrare: Setări | Recalcularea o rulează un administrator |
+| Doar administratorii pot recalcula scorurile de vizibilitate. | Recalcularea a fost pornită de un utilizator fără rolul Administrare: Setări (de exemplu dintr-o integrare sau un script) | Recalcularea o rulează un administrator |
 | Scorurile nu s-au schimbat după modificarea ponderilor | Recalcularea nu e automată la schimbarea criteriilor | **Acțiuni → Recalculează scorurile de vizibilitate** |
 
 ## 10. Capturi de ecran
@@ -200,8 +199,7 @@ după o schimbare de ponderi.
 Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
 `deltatech_doc_screenshots`, import defensiv), în română, pe compania **Birotica Nord SRL** cu
 datele din secțiunea 4. Aceleași ecrane, cu interfața în engleză, sunt în
-`static/description/en/` pentru `readme/USAGE.md`; textele proprii ale modulului (criterii,
-niveluri, etichete) rămân în română și acolo, pentru că modulul nu are traducere în engleză.
+`static/description/en/` pentru `readme/USAGE.md`, cu textele modulului în engleză.
 
 | Fișier | Ce arată |
 |---|---|
@@ -228,16 +226,14 @@ Regenerare:
   starea activ; verificarea (**Cod**) e fixă.
 - După orice schimbare de ponderi rulați recalcularea; altfel produsele vechi păstrează scorul
   vechi, iar cele la care se modifică ulterior un câmp verificat primesc scorul nou.
-- La produsele cu mai multe variante, criteriul **Cod produs (SKU)** nu se îndeplinește:
-  referința internă stă pe variante, nu pe produs. Fila **Vizibilitate website** apare și pe
+- La produsele cu mai multe variante, criteriul **Cod produs (SKU)** se îndeplinește când cel
+  puțin o variantă activă are referința internă completată; variantele arhivate nu contează. Fila **Vizibilitate website** apare și pe
   fișa variantei, cu scorul produsului.
 - Galeria cere **cel puțin două imagini suplimentare**, pe lângă imaginea principală.
 - Criteriul SEO se îndeplinește doar cu toate trei câmpurile SEO completate (titlu, descriere,
   cuvinte cheie), din editorul site-ului.
-- Coloana punctelor din lista criteriilor apare în română ca **Masă** (traducerea termenului
-  englez *Weight*); înseamnă *pondere*, adică punctele criteriului.
-- Textele modulului (criterii, niveluri, *Publicat* / *Nepublicat*) sunt doar în română, inclusiv
-  pentru utilizatorii cu interfața în engleză.
+- Textele modulului sunt în engleză, cu traducere în română; utilizatorii cu interfața în engleză
+  văd criteriile, nivelurile și etichetele în engleză.
 
 ---
 
