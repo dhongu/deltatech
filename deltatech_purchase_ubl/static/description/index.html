@@ -59,6 +59,12 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>The import wizard created with the file as base64 bytes (the 19.0 contract, e.g.
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">base64.b64encode(xml)</code>) now keeps the file after a reload. The attachment stored the base64
+  text, so a later step or request failed with "Invalid XML: syntax error: line 1, column 0".</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.5.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
 <ul>
 <li>The vendor bill no longer takes or keeps a reverse charge tax when the document charges the VAT
@@ -147,19 +153,6 @@
   import.</li>
 <li>Port of 19.0.1.4.14 (dhongu/deltatech#3700). Adapted to 20.0: the XML is read
   from <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data_file.content</code> (raw bytes) instead of being base64-decoded.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.4.13 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-19)</span></h2>
-<ul>
-<li>Changed: the automatic import of an XML attached to a purchase order no longer
-  creates the vendor bill when a line of the invoice could not be matched to a
-  product. That bill missed the unmatched lines, and resolving them later on the
-  order did not update it. The import log says why the bill was skipped; create
-  it once every line is resolved.</li>
-<li>Fixed: an invoice line without a vendor code erased the code already saved on
-  the vendor price row of the product.</li>
-<li>New extension point for the lines the automatic import could not match, used by
-  <em>Purchase UBL AI Product Matching</em>.</li>
-<li>Port of 19.0.1.4.13 (dhongu/deltatech#3688).</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
