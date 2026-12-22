@@ -10,7 +10,7 @@
     "website": "https://www.terrabit.ro",
     "summary": "Kanban grouped on two axes: horizontal swimlanes (salesperson, team, priority) over the usual columns",
     "category": "Productivity",
-    "depends": ["web"],
+    "depends": ["web", "web_tour", "bus"],
     "assets": {
         "web.assets_backend": [
             "deltatech_kanban_swimlanes/static/src/**/*",

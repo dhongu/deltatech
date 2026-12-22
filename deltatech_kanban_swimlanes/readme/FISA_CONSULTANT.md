@@ -49,7 +49,8 @@ Date minime pentru demo (exemplul din fișă este pipeline-ul CRM):
 
 ## 5. Configurare inițială
 
-1. Instalați modulul `deltatech_kanban_swimlanes` (dependență: doar `web`).
+1. Instalați modulul `deltatech_kanban_swimlanes` (dependențe: `web`, `web_tour` și `bus`,
+   toate instalate implicit în orice bază Odoo).
 2. Nu este nevoie de configurare. Butonul **Benzi** apare imediat în bara de căutare a oricărui
    kanban grupat, pe ecranele de calculator (nu și pe telefon).
 3. Câmpurile oferite pentru benzi sunt cele din meniul **Grupează după** al ecranului, de tip listă
@@ -138,6 +139,7 @@ kanbanul.
 | Modul | Rol |
 |---|---|
 | `web` | vederea kanban, bara de căutare și gruparea pe care se sprijină benzile |
+| `web_tour`, `bus` | testul automat al benzilor (tour) și pachetul de teste al interfeței; se instalează oricum împreună cu `web` |
 | `crm`, `project`, `helpdesk`, `hr_recruitment`, `maintenance`, `fleet` | exemple de kanbanuri pe care funcționează benzile; modulul nu depinde de ele |
 
 **Ce e automat:** butonul **Benzi** pe orice kanban grupat, lista câmpurilor oferite, antetele cu
