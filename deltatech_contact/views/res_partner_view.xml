@@ -41,6 +41,7 @@
 
             </xpath>
             <xpath expr="//field[@name='ref']" position="after">
+                <field name="has_vat" invisible="1" />
                 <field name="mean_transp" invisible="is_company and has_vat and not parent_id" />
             </xpath>
 
@@ -90,15 +91,18 @@
         <field name="inherit_id" ref="base.view_partner_simple_form" />
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <group name="person_id" invisible="is_company and has_vat and not parent_id">
-                    <label for="id_nr" string="Card ID Number" invisible="(is_company and not parent_id) or type!='contact'" />
-                    <div class="o_row" invisible="(is_company and not parent_id) or type!='contact'">
+                <group name="person_id" invisible="type != 'contact' or (is_company and has_vat and not parent_id)">
+                    <field name="is_company" invisible="1" />
+                    <field name="has_vat" invisible="1" />
+                    <field name="type" invisible="1" />
+                    <label for="id_nr" string="Card ID Number" />
+                    <div class="o_row">
                         <field name="id_series" />
                         <field name="id_nr" />
 
                     </div>
-                    <label for="id_issued_by" string="Card ID Issued" invisible="(is_company and not parent_id) or type!='contact'" />
-                    <div class="o_row" invisible="(is_company and not parent_id) or type!='contact'">
+                    <label for="id_issued_by" string="Card ID Issued" />
+                    <div class="o_row">
                         <field name="id_issued_by" placeholder="SPCLEP .." />
                         <field name="id_issued_at" placeholder="Ex: 01.01.2000" />
                     </div>

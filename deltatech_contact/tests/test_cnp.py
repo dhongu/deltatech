@@ -49,3 +49,12 @@ class TestCNP(TransactionCase):
         self.assertTrue(form_partner.is_company)
         with self.assertRaises(AssertionError):
             form_partner.cnp = "5000101015977"
+
+    def test_personal_data_individual_simple_form(self):
+        partner_model = self.env["res.partner"].with_context(default_is_company=True)
+        form_partner = Form(partner_model, view="base.view_partner_simple_form")
+        form_partner.name = "Maria Ionescu"
+        form_partner.email = "maria.ionescu@example.com"
+        form_partner.cnp = "2000101015971"
+        partner = form_partner.save()
+        self.assertEqual(partner.cnp, "2000101015971")
