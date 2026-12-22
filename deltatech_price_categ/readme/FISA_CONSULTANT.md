@@ -57,9 +57,13 @@ Deschideți **Vânzări → Produse → Produse** și un produs. În tabul **Inf
 
 Valoarea implicită este **Ultimul preț de achiziție**.
 
+![Formularul produsului Vopsea lavabilă 15 L, tabul Informații generale: câmpul Baza de preț are valoarea Preț de cost și este marcat cu portocaliu, sub prețul de vânzare și cost](../static/description/01_baza_de_pret.png)
+
 ### Pasul 2 — Completați procentele
 
 Completați **Procent cupru**, **Procent bronz**, **Procent silver** și **Procent Gold**. Procentul este o fracție: 0,10 înseamnă adaos de 10%, iar −0,10 înseamnă reducere de 10%.
+
+![Aceeași fișă de produs: câmpurile Procent cupru 0,30, Procent bronz 0,20, Procent silver 0,10 și Procent Gold 0,05, marcate cu portocaliu](../static/description/02_procente.png)
 
 ### Pasul 3 — Citiți prețurile calculate
 
@@ -71,19 +75,27 @@ Dacă produsul are taxe incluse în preț, Odoo le adaugă la prețul de bază �
 
 Câmpurile sunt doar pentru citire. Odoo le recalculează când schimbați baza, procentele, prețul de listă, costul, ultimul preț de achiziție sau taxele.
 
+![Produsul cu cost 100: Preț cupru 130,00, Preț bronz 120,00, Preț silver 110,00 și Preț Gold 105,00, câmpuri doar pentru citire, marcate cu portocaliu](../static/description/03_preturi_calculate.png)
+
 ### Pasul 4 — Verificați avertismentul de preț
 
 Ordinea așteptată este: preț de listă ≥ Cupru ≥ Bronz ≥ Silver ≥ Gold. Dacă ordinea nu se respectă, formularul afișează mesajul **Vă rugăm să verificați prețurile de vânzare**.
 
 Pentru a găsi produsele cu această problemă, deschideți lista de produse și activați filtrul **Problema prețului**. Filtrul evaluează produsele pentru compania curentă și poate dura pe cataloage mari.
 
+![Formularul produsului Rolă pentru vopsit, cu banda de avertisment Vă rugăm să verificați prețurile de vânzare deasupra titlului; Preț cupru 117,00 depășește prețul de vânzare 100,00](../static/description/04_avertisment_pret.png)
+
 ### Pasul 5 — Folosiți prețurile în listele de prețuri
 
 Activați întâi opțiunea **Liste de prețuri** din setările aplicației Vânzări. Apoi deschideți **Vânzări → Produse → Liste de prețuri** și lista dorită. Adăugați o regulă, alegeți **Tip preț**: **Formulă**, iar la **Preț de bază** alegeți **Preț bronz**, **Preț cupru**, **Preț silver** sau **Preț Gold**. Regula pornește de la prețul de treaptă al produsului, în compania curentă.
 
+![Fereastra regulii din Lista de prețuri bronz: Tip preț Formulă și Preț de bază Preț bronz, cu reducere 0 și taxă suplimentară 0](../static/description/05_regula_lista_de_preturi.png)
+
 ### Pasul 6 — Lucrul cu mai multe companii
 
 Procentele și baza de preț sunt comune tuturor companiilor. Costul și ultimul preț de achiziție sunt ale fiecărei companii. Din taxele produsului, Odoo ia în calcul doar pe cele ale companiei curente. Deci același produs poate avea prețuri de treaptă diferite în fiecare companie. Pentru a vedea prețurile altei companii, schimbați compania activă în Odoo.
+
+![Același produs văzut din altă companie, cu cost 200,00: Preț cupru 260,00, Preț bronz 240,00, Preț silver 220,00 și Preț Gold 210,00, față de 130, 120, 110 și 105 în prima companie](../static/description/06_alta_companie.png)
 
 ### Note de monografie și raportare
 
@@ -121,7 +133,20 @@ Modulul nu generează note contabile și nu apare în declarații.
 
 ## 10. Capturi de ecran
 
-Fișa nu are capturi: modulul are un singur formular, descris în pașii de mai sus. Capturile se pot adăuga ulterior.
+Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din `deltatech_doc_screenshots`), în română, pe date de test. Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <baza> -i deltatech_price_categ,deltatech_doc_screenshots --test-tags=fise_screenshots --stop-after-init
+```
+
+| Fișier | Ce arată |
+|---|---|
+| `01_baza_de_pret.png` | Câmpul **Baza de preț** pe produs |
+| `02_procente.png` | Cele patru procente |
+| `03_preturi_calculate.png` | Prețurile de treaptă calculate |
+| `04_avertisment_pret.png` | Avertismentul de ordine a prețurilor |
+| `05_regula_lista_de_preturi.png` | Regula de listă de prețuri bazată pe **Preț bronz** |
+| `06_alta_companie.png` | Același produs, cu alt cost, în altă companie |
 
 ## 11. Observații pentru manual
 
