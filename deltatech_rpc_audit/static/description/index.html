@@ -80,9 +80,12 @@ Odoo.sh -- so calls are not all attributed to the proxy IP (e.g. <code class="bo
 appended to the line as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">xff=...</code>, never used to decide whether a call is skipped.</p>
 <p>The module can be turned on/off without uninstalling it, via the config-file
 key <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">rpc_audit_enabled</code> (self-hosted) or the System Parameter
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">rpc_audit.enabled</code> (works on Odoo.sh, no rebuild). The System Parameters apply
-to every call: the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">common</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db</code> service calls (authenticate, version,
-database operations) read them from the database the request is bound to. System
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">rpc_audit.enabled</code> (works on Odoo.sh, no rebuild). The System Parameters are
+read from the database of the call: ORM calls and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">common.login</code> /
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">common.authenticate</code> use the database they name (if the server serves it);
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">version</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">about</code> and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db</code> service use the database the request is bound to.
+On a multi-database server without <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">dbfilter</code> those requests are bound to no
+database, so only the config-file keys apply to them. System
 Parameters are re-read at most once a minute. When the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">odoo.rpc.audit</code> logger is
 muted above INFO, the module does no work at all.</p>
 <p>Noisy IPs (health checks, monitoring) can be skipped via:</p>
@@ -126,8 +129,10 @@ and create the key <code class="border rounded px-2" style="font-family:ui-monos
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">3. Turn the audit off without uninstalling</h3>
 <p>Set the System Parameter <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">rpc_audit.enabled</code> to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">False</code> (works on Odoo.sh, no rebuild),
 or the config-file key <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">rpc_audit_enabled = False</code>. Either one turns it off.</p>
-<p>System Parameters are re-read at most once a minute. They apply to every call,
-including the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">common</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db</code> service calls (authenticate, version).</p>
+<p>System Parameters are re-read at most once a minute. They apply to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">common</code> and
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">db</code> service calls too (authenticate, version). Exception: on a multi-database server
+without <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">dbfilter</code>, calls that name no database (such as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">version</code>) follow only the
+config-file keys.</p>
 <p>Behind a reverse proxy, run the server with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">proxy_mode</code> (always on for Odoo.sh), or
 every call is logged with the proxy address.</p>
 </div>

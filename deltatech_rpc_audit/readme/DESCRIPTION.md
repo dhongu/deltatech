@@ -30,9 +30,12 @@ appended to the line as `xff=...`, never used to decide whether a call is skippe
 
 The module can be turned on/off without uninstalling it, via the config-file
 key `rpc_audit_enabled` (self-hosted) or the System Parameter
-`rpc_audit.enabled` (works on Odoo.sh, no rebuild). The System Parameters apply
-to every call: the `common` and `db` service calls (authenticate, version,
-database operations) read them from the database the request is bound to. System
+`rpc_audit.enabled` (works on Odoo.sh, no rebuild). The System Parameters are
+read from the database of the call: ORM calls and `common.login` /
+`common.authenticate` use the database they name (if the server serves it);
+`version`, `about` and the `db` service use the database the request is bound to.
+On a multi-database server without `dbfilter` those requests are bound to no
+database, so only the config-file keys apply to them. System
 Parameters are re-read at most once a minute. When the `odoo.rpc.audit` logger is
 muted above INFO, the module does no work at all.
 

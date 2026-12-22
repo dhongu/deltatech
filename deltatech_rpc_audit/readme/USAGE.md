@@ -36,8 +36,10 @@ and create the key `rpc_audit.ignore_ips` with a comma-separated list of address
 Set the System Parameter `rpc_audit.enabled` to `False` (works on Odoo.sh, no rebuild),
 or the config-file key `rpc_audit_enabled = False`. Either one turns it off.
 
-System Parameters are re-read at most once a minute. They apply to every call,
-including the `common` and `db` service calls (authenticate, version).
+System Parameters are re-read at most once a minute. They apply to the `common` and
+`db` service calls too (authenticate, version). Exception: on a multi-database server
+without `dbfilter`, calls that name no database (such as `version`) follow only the
+config-file keys.
 
 Behind a reverse proxy, run the server with `proxy_mode` (always on for Odoo.sh), or
 every call is logged with the proxy address.
