@@ -317,3 +317,66 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_product_labels.product_product_label_a4_3x8
 msgid "· Lot:"
 msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product__label_net_content
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_template__label_net_content
+msgid "Net Content"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product__label_net_content_uom_id
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_template__label_net_content_uom_id
+msgid "Net Content Unit"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product__label_unit_price_uom_id
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_template__label_unit_price_uom_id
+msgid "Unit Price Reference"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__unit_price_incl
+msgid "Unit Price incl. Taxes"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,field_description:deltatech_product_labels.field_product_product_label_line__deposit
+msgid "Deposit"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model_terms:ir.ui.view,arch_db:deltatech_product_labels.product_template_form_view_label_unit_price
+msgid "Shelf label"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model_terms:ir.ui.view,arch_db:deltatech_product_labels.label_price
+msgid "Deposit (not incl.):"
+msgstr ""
+
+#. module: deltatech_product_labels
+#: code:addons/deltatech_product_labels/models/product.py
+msgid "%(name)s: the net content unit and the unit price reference must be of the same kind."
+msgstr ""
+
+#. module: deltatech_product_labels
+#: code:addons/deltatech_product_labels/models/product.py
+msgid "%s: set a positive net content and its unit for the price per unit."
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,help:deltatech_product_labels.field_product_template__label_net_content
+msgid "Net quantity of the sales unit (for example 500 for a 500 g pack). Used to print the price per unit of measure on the shelf label."
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,help:deltatech_product_labels.field_product_template__label_net_content_uom_id
+msgid "Unit in which the net content is expressed (g, ml, cl...)."
+msgstr ""
+
+#. module: deltatech_product_labels
+#: model:ir.model.fields,help:deltatech_product_labels.field_product_template__label_unit_price_uom_id
+msgid "Unit of measure of the price printed per unit (kg, l, m...). Leave empty to not print it."
+msgstr ""
