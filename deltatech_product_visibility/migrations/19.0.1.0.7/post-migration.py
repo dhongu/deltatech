@@ -9,7 +9,13 @@ The data file is ``noupdate="1"``, so an upgrade does not rewrite them.
 For each default criterion whose source name is still the old Romanian text, this
 script sets the English name as source and keeps the Romanian text as ``ro_RO``.
 A criterion renamed by the customer is left as it is.
+
+The *Internal reference (SKU)* criterion now also counts the internal reference of the
+variants. The stored score of the products with several variants is recomputed here, so
+it does not wait for **Recompute Visibility Scores**.
 """
+
+from odoo import SUPERUSER_ID, api
 
 NAMES = {
     "criterion_seo": (
@@ -43,3 +49,27 @@ def migrate(cr, version):
             """,
             {"en": name_en, "ro": name_ro, "xmlid": xmlid},
         )
+
+    _recompute_multi_variant_scores(cr)
+
+
+def _recompute_multi_variant_scores(cr):
+    # doar produsele cu mai multe variante active își pot schimba scorul
+    cr.execute(
+        """
+        SELECT product_tmpl_id
+          FROM product_product
+         WHERE active
+         GROUP BY product_tmpl_id
+        HAVING count(*) > 1
+        """
+    )
+    tmpl_ids = [row[0] for row in cr.fetchall()]
+    if not tmpl_ids:
+        return
+    env = api.Environment(cr, SUPERUSER_ID, {"active_test": False})
+    products = env["product.template"].browse(tmpl_ids)
+    model_fields = products._fields
+    env.add_to_compute(model_fields["website_visibility_score"], products)
+    env.add_to_compute(model_fields["website_visibility_level"], products)
+    products.flush_recordset(["website_visibility_score", "website_visibility_level"])

@@ -291,7 +291,8 @@ Changelog
 - **Recompute Visibility Scores** is shown only to Settings
   administrators and no longer fails with an access error.
 - The *Internal reference (SKU)* criterion is met on a product with
-  variants when at least one variant has an internal reference.
+  variants when at least one variant has an internal reference; the
+  score of these products is recomputed on upgrade.
 - The *Good* level has the same color on the form and in the product
   list.
 

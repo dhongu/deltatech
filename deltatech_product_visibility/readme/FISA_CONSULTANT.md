@@ -191,6 +191,7 @@ după o schimbare de ponderi.
 | Meniul *Vizibilitate produs* nu apare | Utilizatorul nu e Vânzări: Administrator sau Administrare: Setări | Dați rolul |
 | Ponderile nu se pot modifica în listă | Utilizatorul nu are rolul Administrare: Setări | Ponderile le modifică un administrator |
 | *Recalculează scorurile de vizibilitate* lipsește din meniul Acțiuni | Utilizatorul nu e Administrare: Setări | Recalcularea o rulează un administrator |
+| Doar administratorii pot recalcula scorurile de vizibilitate. | Recalcularea a fost pornită de un utilizator fără rolul Administrare: Setări (de exemplu dintr-o integrare sau un script) | Recalcularea o rulează un administrator |
 | Scorurile nu s-au schimbat după modificarea ponderilor | Recalcularea nu e automată la schimbarea criteriilor | **Acțiuni → Recalculează scorurile de vizibilitate** |
 
 ## 10. Capturi de ecran
