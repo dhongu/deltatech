@@ -102,8 +102,12 @@ class TestGithubSync(TransactionCase):
         """CA2: no access to the repository → readable error, nothing synchronized."""
         self.github.down = True
         self._connect()
-        self.assertEqual(self.project.github_sync_state, "error")
+        self.assertEqual(self.project.github_sync_state, "not_connected")
         self.assertIn(f"No access to {self.github.repo}", self.project.github_sync_error)
+        # even with GitHub back, a project that is not connected is never synchronized
+        self.github.down = False
+        self._sync()
+        self.env["business.project"]._cron_github_sync()
         self.assertFalse(self._process())
 
     def test_connect_only_admin(self):

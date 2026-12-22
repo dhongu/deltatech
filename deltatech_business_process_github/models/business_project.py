@@ -128,9 +128,10 @@ class BusinessProject(models.Model):
             try:
                 repo = client.get_repo()
             except GithubError as exc:
+                # the connection failed: the project stays not connected, so nothing syncs (CA2)
                 project.write(
                     {
-                        "github_sync_state": "error",
+                        "github_sync_state": "not_connected",
                         "github_sync_error": self.env._(
                             "No access to %(repo)s: %(error)s", repo=project.github_repo, error=exc
                         ),
@@ -152,7 +153,7 @@ class BusinessProject(models.Model):
     def action_github_sync(self):
         self.check_access("read")
         for project in self.sudo():
-            if project._github_is_configured():
+            if project._github_is_configured() and project.github_sync_state != "not_connected":
                 project._github_sync()
         return True
 
@@ -313,7 +314,7 @@ class BusinessProject(models.Model):
         for path, sha in sorted(blobs.items()):
             if not TEST_PATH.match(path):
                 continue
-            test = Test.search([("github_path", "=", path)], limit=1)
+            test = Test.search([("github_path", "=", path), ("process_id.project_id", "=", self.id)], limit=1)
             if test and test.github_sha == sha:
                 continue
             data = self._github_read_json(client, path, sha, errors)

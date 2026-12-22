@@ -44,7 +44,7 @@ issues.
     stable `request_key`, attempts, last error), retried by cron.
 - Standard models extended (fields added):
   - `business.project`: `github_repo` (owner/name), `github_role` (*Publisher* / *Subscriber*), `github_token`
-    (`groups="base.group_system"`), `github_last_sync`, `github_sync_state`,
+    (`groups="deltatech_business_process.group_business_process_manager"`), `github_last_sync`, `github_sync_state`,
     `github_sync_error`, `github_etags` (JSON, for conditional requests).
   - `business.process`: `github_path` (path of `process.json` in the repository),
     `github_sha` (blob sha of the last import or publish).
@@ -145,12 +145,12 @@ Terrabit side (project role *Publisher*):
   shown back in the form and never written in logs.
 - **Missing data:** a `process.json` that does not parse is skipped, with its path in
   `github_sync_error`; the other processes are still imported.
-- **Issue deleted or transferred in GitHub:** the Odoo issue keeps its data and shows
-  "Not found in GitHub"; it is not deleted.
+- **Issue deleted or transferred in GitHub:** the Odoo issue keeps its data and is
+  not deleted; the sync no longer updates it.
 - **Rate limit:** on HTTP 403/429 with `X-RateLimit-Remaining: 0`, the sync stops and resumes
   after `X-RateLimit-Reset`.
-- **Database copy (Odoo.sh staging):** neutralization clears the token and stops the cron, so a
-  staging copy never writes in the customer repository.
+- **Database copy (Odoo.sh staging):** neutralization clears the token, sets the project to not connected and empties the outbox.
+  The cron skips unconnected projects, so a staging copy never writes in the customer repository.
 
 ## Decisions taken
 
@@ -171,7 +171,7 @@ Terrabit side (project role *Publisher*):
 | Authentication | Fine-grained personal access token, limited to the repository | Decided by the user (D2); GitHub App later. |
 | Customer rights on issues | Create, comment, close, reopen; other states set by Terrabit | Decided by the user (D3): the state in GitHub shows who did what. |
 | Tests written to the repository | Only *User Acceptance* | Decided by the user (D4): internal tests stay in the Terrabit database. |
-| Neutralization | `data/neutralize.sql` clears the token and deactivates the cron | Same as `terrabit_helpdesk_connector`. |
+| Neutralization | `data/neutralize.sql` clears the token, sets *Not connected* and empties the outbox; the cron skips unconnected projects | Same as `terrabit_helpdesk_connector`. |
 
 ## Open decisions
 

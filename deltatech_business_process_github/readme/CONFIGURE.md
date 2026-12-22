@@ -1,7 +1,7 @@
 1. In GitHub, create a private repository for the implementation project.
 2. Create a fine-grained personal access token. Limit it to this repository and give it
    read and write access to **Contents** and **Issues**.
-3. In Odoo, open **Business process > Projects** and open the project.
+3. In Odoo, open **Business process > Business process > Projects** and open the project.
 4. On the **GitHub** tab, fill in the repository as `owner/name`, select the role and paste
    the token. Use *Publisher* in the Terrabit database and *Subscriber* in the customer
    database.
