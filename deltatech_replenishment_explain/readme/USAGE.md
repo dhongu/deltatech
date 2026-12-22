@@ -2,8 +2,8 @@
 
 Go to **Inventory → Operations → Replenishment**, tick the row of a reordering rule, open the
 **Actions** menu and choose **Why this replenishment?**. The same action is available in any list
-of reordering rules and as a button in the header of the reordering rule form. With several rows
-ticked, only the first one is explained.
+of reordering rules and as a button in the header of the reordering rule form. Tick only one row:
+with several rows ticked, Odoo shows a message and asks you to select a single rule.
 
 ![Replenishment list with the VL-15 rule ticked and the Actions menu open on Why this replenishment?](static/description/en/01_reaprovizionare_actiune.png)
 

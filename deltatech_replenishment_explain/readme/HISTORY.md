@@ -1,3 +1,11 @@
+## 19.0.1.1.9 (2026-12-22)
+
+- The diagram legend (Forecast / To order) no longer overlaps the "lead time" label.
+- The "Demand beyond the horizon" finding shows the horizon in whole days (14, not 14.0).
+- The Auto / Manual trigger badge can be translated.
+- With several rules selected, the action asks for a single rule instead of silently
+  explaining only the first one.
+
 ## 19.0.1.1.8 (2026-12-06)
 
 - Description corrected after the code where it differed.
