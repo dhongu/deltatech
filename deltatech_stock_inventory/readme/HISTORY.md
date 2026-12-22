@@ -1,3 +1,7 @@
+## 19.0.2.10.15 (2026-12-22)
+
+- Tests: aligned with the standard move reference, which names the user assigned to the count.
+
 ## 19.0.2.10.14 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
