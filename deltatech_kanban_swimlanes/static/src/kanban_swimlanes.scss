@@ -88,11 +88,6 @@
     }
 }
 
-.o_swimlane_picker_active {
-    color: $o-action;
-    border-color: $o-action;
-}
-
 @keyframes o_swimlane_open {
     from {
         opacity: 0;

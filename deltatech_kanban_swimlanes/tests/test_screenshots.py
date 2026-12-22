@@ -23,40 +23,51 @@ try:
 except ImportError:
     ScreenshotCase = None
 
-# Alege câmpul benzilor din butonul Swimlanes, ca un utilizator; %s = cod rulat după aceea.
-PICK = """async () => {
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+WAIT = """const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const until = async (sel) => {
         for (let i = 0; i < 60 && !document.querySelector(sel); i++) {
             await sleep(100);
         }
     };
-    await until(".o_swimlane_picker");
-    await sleep(600);
-    document.querySelector(".o_swimlane_picker").click();
-    await until(".o_swimlane_option[data-field='%(field)s']");
-    %(then)s
-}"""
-
-PICK_LANE = """document.querySelector(".o_swimlane_option[data-field='%(field)s']").click();
     await until(".o_swimlane .o_kanban_record");
-    await sleep(900);"""
+    await sleep(600);"""
 
-FOLD_SECOND = """document.querySelectorAll(".o_swimlane_header")[1].click();
-    await sleep(900);"""
+FOLD_SECOND = (
+    "async () => {\n    "
+    + WAIT
+    + """
+    document.querySelectorAll(".o_swimlane_header")[1].click();
+    await sleep(900);
+}"""
+)
 
-QUICK_CREATE = """document.querySelector(".o_swimlane .o_kanban_group .o_kanban_quick_add").click();
+QUICK_CREATE = (
+    "async () => {\n    "
+    + WAIT
+    + """
+    document.querySelector(".o_swimlane .o_kanban_group .o_kanban_quick_add").click();
     await until(".o_swimlane .o_kanban_quick_create");
-    await sleep(900);"""
+    await sleep(900);
+}"""
+)
 
-OPEN_GROUP_BY = """async () => {
-    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-    for (let i = 0; i < 60 && !document.querySelector(".o_swimlane .o_kanban_record"); i++) {
-        await sleep(100);
-    }
+OPEN_GROUP_BY = (
+    "async () => {\n    "
+    + WAIT
+    + """
     document.querySelector(".o_searchview_dropdown_toggler").click();
     await sleep(900);
 }"""
+)
+
+# eticheta grupărilor din meniul Grupează după, în limba capturii
+SALESPERSON = {"ro_RO": "Agent de vânzări", "en_US": "Salesperson"}
+STAGE = {"ro_RO": "Etapă", "en_US": "Stage"}
+
+
+def group_by_item(labels):
+    return {lang: f".o_group_by_menu .o-dropdown-item:text-is('{label}')" for lang, label in labels.items()}
+
 
 NAMES = [
     "Implementare ERP",
@@ -140,47 +151,39 @@ class TestKanbanSwimlanesScreenshots(ScreenshotCase or object):
         return f"action={action}&menu_id={self.menu}"
 
     def _shots(self):
-        pick = PICK_LANE % {"field": "user_id"}
         return [
             {
                 "url": self._url(self.action),
                 "name": "01_kanban_standard.png",
                 "wait": ".o_kanban_record",
-                "highlight": ".o_swimlane_picker",
-            },
-            {
-                "url": self._url(self.action),
-                "name": "02_alegere_camp.png",
-                "wait": ".o_kanban_record",
-                "eval": PICK % {"field": "user_id", "then": "await sleep(500);"},
-                "highlight": ".o_swimlane_option[data-field='user_id']",
-            },
-            {
-                "url": self._url(self.action),
-                "name": "03_benzi_agent.png",
-                "wait": ".o_kanban_record",
-                "eval": PICK % {"field": "user_id", "then": pick},
-            },
-            {
-                "url": self._url(self.action),
-                "name": "04_banda_pliata.png",
-                "wait": ".o_kanban_record",
-                "eval": PICK % {"field": "user_id", "then": pick + FOLD_SECOND},
-                "highlight": ".o_swimlane_folded .o_swimlane_header",
-            },
-            {
-                "url": self._url(self.action),
-                "name": "05_creare_rapida.png",
-                "wait": ".o_kanban_record",
-                "eval": PICK % {"field": "user_id", "then": pick + QUICK_CREATE},
-                "highlight": ".o_swimlane .o_kanban_quick_create",
+                "highlight": ".o_searchview_dropdown_toggler",
             },
             {
                 "url": self._url(self.action_group_by),
-                "name": "06_group_by_standard.png",
+                "name": "02_grupare_doua_campuri.png",
                 "wait": ".o_swimlane .o_kanban_record",
                 "eval": OPEN_GROUP_BY,
-                "highlight": ".o_searchview_facet",
+                "highlight": [group_by_item(SALESPERSON), group_by_item(STAGE)],
+            },
+            {
+                "url": self._url(self.action_group_by),
+                "name": "03_benzi_agent.png",
+                "wait": ".o_swimlane .o_kanban_record",
+                "settle": 2000,
+            },
+            {
+                "url": self._url(self.action_group_by),
+                "name": "04_banda_pliata.png",
+                "wait": ".o_swimlane .o_kanban_record",
+                "eval": FOLD_SECOND,
+                "highlight": ".o_swimlane_folded .o_swimlane_header",
+            },
+            {
+                "url": self._url(self.action_group_by),
+                "name": "05_creare_rapida.png",
+                "wait": ".o_swimlane .o_kanban_record",
+                "eval": QUICK_CREATE,
+                "highlight": ".o_swimlane .o_kanban_quick_create",
             },
         ]
 
@@ -193,10 +196,10 @@ class TestKanbanSwimlanesScreenshots(ScreenshotCase or object):
         self.capture_screenshots(
             [
                 {
-                    "url": self._url(self.action),
+                    "url": self._url(self.action_group_by),
                     "name": "banner_lanes.png",
-                    "wait": ".o_kanban_record",
-                    "eval": PICK % {"field": "user_id", "then": PICK_LANE % {"field": "user_id"}},
+                    "wait": ".o_swimlane .o_kanban_record",
+                    "settle": 2000,
                 }
             ],
             lang="en_US",
@@ -209,15 +212,20 @@ class TestKanbanSwimlanesScreenshots(ScreenshotCase or object):
             {"goto": self._url(self.action), "wait": ".o_kanban_record", "hold": 1500},
             {"caption": "The usual pipeline: one column per stage", "hold": 2200},
             {
-                "caption": "Add a second axis from the Swimlanes button",
-                "click": ".o_swimlane_picker",
-                "wait_after": ".o_swimlane_option[data-field='user_id']",
-                "hold": 1500,
+                "caption": "Group by Salesperson, then by Stage",
+                "click": ".o_searchview_dropdown_toggler",
+                "wait_after": ".o_group_by_menu",
+                "hold": 1200,
+            },
+            {"click": group_by_item(SALESPERSON)["en_US"], "hold": 1200},
+            {
+                "click": group_by_item(STAGE)["en_US"],
+                "wait_after": ".o_swimlane .o_kanban_record",
+                "hold": 1200,
             },
             {
                 "caption": "One lane per salesperson, the stages inside each lane",
-                "click": ".o_swimlane_option[data-field='user_id']",
-                "wait_after": ".o_swimlane .o_kanban_record",
+                "click": ".o_searchview_dropdown_toggler",
                 "hold": 3000,
             },
             {"caption": "Fold a lane to focus on the others", "click": lane_header, "hold": 2200},

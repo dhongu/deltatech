@@ -1,12 +1,8 @@
 import {Component, useState} from "@odoo/owl";
 import {registry} from "@web/core/registry";
-import {useBus} from "@web/core/utils/hooks";
 import {_t} from "@web/core/l10n/translation";
-import {Dropdown} from "@web/core/dropdown/dropdown";
-import {DropdownItem} from "@web/core/dropdown/dropdown_item";
 import {formatFloat} from "@web/core/utils/numbers";
 
-const LANE_FIELD_TYPES = ["many2one", "selection"];
 const AVATAR_MODELS = ["res.users", "res.partner", "hr.employee"];
 const LANE_COLORS = ["#5b6cff", "#2ec4b6", "#f4a259", "#8b5cf6", "#e5534b", "#3fb6e8", "#22b07d", "#d65db1"];
 
@@ -63,79 +59,6 @@ export class KanbanSwimlanes extends Component {
     async toggleLane(lane) {
         await lane.toggle();
     }
-}
-
-/**
- * Control panel button that picks the swimlane field of a grouped kanban. It reads and writes
- * the group-by of the search model only, so it works in every kanban of every app.
- */
-export class SwimlanePicker extends Component {
-    static template = "deltatech_kanban_swimlanes.Picker";
-    static components = {Dropdown, DropdownItem};
-    static props = {};
-
-    setup() {
-        useBus(this.env.searchModel, "update", () => this.render());
-    }
-
-    get groupBy() {
-        return this.env.searchModel.groupBy;
-    }
-
-    get columnGroupBy() {
-        return this.groupBy.length > 1 ? this.groupBy[1] : this.groupBy[0];
-    }
-
-    get laneFieldName() {
-        return this.groupBy.length > 1 ? this.groupBy[0].split(":")[0] : false;
-    }
-
-    get options() {
-        const searchModel = this.env.searchModel;
-        const fields = searchModel.searchViewFields || {};
-        const column = this.columnGroupBy && this.columnGroupBy.split(":")[0];
-        const options = [];
-        const seen = new Set();
-        for (const item of searchModel.getSearchItems((searchItem) => searchItem.type === "groupBy")) {
-            const field = fields[item.fieldName];
-            if (
-                !field ||
-                !LANE_FIELD_TYPES.includes(field.type) ||
-                item.fieldName === column ||
-                seen.has(item.fieldName)
-            ) {
-                continue;
-            }
-            seen.add(item.fieldName);
-            options.push({name: item.fieldName, label: item.description || field.string});
-        }
-        return options;
-    }
-
-    get buttonLabel() {
-        const option = this.options.find((opt) => opt.name === this.laneFieldName);
-        return option ? option.label : _t("Swimlanes");
-    }
-
-    select(fieldName) {
-        const column = this.columnGroupBy;
-        this.env.searchModel.setSwimlaneGroupBys(fieldName ? [fieldName, column] : [column]);
-    }
-}
-
-/**
- * Shown in the control panel of grouped kanban views (desktop only).
- */
-export function showSwimlanePicker(env) {
-    const searchModel = env.searchModel;
-    return Boolean(
-        env.config?.viewType === "kanban" &&
-            !env.isSmall &&
-            searchModel &&
-            searchModel.searchMenuTypes?.has("groupBy") &&
-            searchModel.setSwimlaneGroupBys &&
-            searchModel.groupBy.length
-    );
 }
 
 const QUICK_CREATE_FIELD_TYPES = ["char", "boolean", "many2one", "selection", "many2many"];

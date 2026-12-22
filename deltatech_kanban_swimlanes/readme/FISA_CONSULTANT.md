@@ -14,12 +14,11 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 Kanbanul standard Odoo are o singură axă: coloanele, de obicei etapele. Un șef de echipă care vrea
 să vadă „ce are fiecare om și unde s-a blocat” trebuie să schimbe filtrele pe rând, pentru fiecare
 persoană. Modulul adaugă a doua axă: benzi orizontale (swimlanes), câte una pentru fiecare valoare a
-unui câmp ales dintre cele oferite de ecran la **Grupează după** (pe CRM: agent de vânzări, echipă,
-țară, sursă; pe alte ecrane: client, prioritate), iar în fiecare bandă rămân coloanele obișnuite ale
-kanbanului. Încărcarea fiecărui om și blocajele se văd pe un singur ecran.
+câmp ales din meniul standard **Grupează după** (pe CRM: agent de vânzări, echipă, țară, sursă; pe
+alte ecrane: client, prioritate), iar în fiecare bandă rămân coloanele obișnuite ale kanbanului. Încărcarea fiecărui om și blocajele se văd pe un singur ecran.
 
-Modulul este generic: funcționează pe orice kanban grupat din Odoo (pipeline-ul CRM, sarcinile de
-proiect, tichetele helpdesk, recrutarea, mentenanța, flota și modelele proprii), fără configurare.
+Modulul este generic: funcționează pe orice kanban din Odoo (pipeline-ul CRM, sarcinile de
+proiect, tichetele helpdesk, recrutarea, mentenanța, flota și modelele proprii), fără configurare și fără buton nou: benzile apar când kanbanul este grupat după două câmpuri.
 
 ## 2. Bază legală și context
 
@@ -51,29 +50,33 @@ Date minime pentru demo (exemplul din fișă este pipeline-ul CRM):
 
 1. Instalați modulul `deltatech_kanban_swimlanes` (dependențe: `web`, `web_tour` și `bus`,
    toate instalate implicit în orice bază Odoo).
-2. Nu este nevoie de configurare. Butonul **Benzi** apare imediat în bara de căutare a oricărui
-   kanban grupat, pe ecranele de calculator (nu și pe telefon).
-3. Câmpurile oferite pentru benzi sunt cele din meniul **Grupează după** al ecranului, de tip listă
-   de valori sau legătură către alt document (de exemplu agent, echipă, țară, prioritate). Câmpurile
-   text și datele calendaristice nu apar în listă.
+2. Nu este nevoie de configurare și nu apare niciun buton nou. Orice kanban grupat după două
+   câmpuri din meniul **Grupează după** se desenează pe benzi: primul câmp dă benzile, al doilea
+   coloanele.
+3. Benzile se pot face după orice câmp oferit de ecran în **Grupează după** sau adăugat cu
+   **Grup personalizat**. Avatarul din antet apare doar pentru utilizatori, parteneri și angajați.
 
 ## 6. Flux de utilizare
 
-### Pasul 1 — Kanbanul obișnuit și butonul Benzi
+### Pasul 1 — Kanbanul obișnuit
 
 Deschideți un kanban grupat, de exemplu **CRM → Vânzări → Oportunitățile mele** (pipeline-ul), și
-scoateți filtrul **Oportunitățile mele** din bara de căutare dacă vreți să vedeți toată echipa. Kanbanul arată, ca de obicei, câte o
-coloană pentru fiecare etapă. În dreapta barei de căutare apare butonul **Benzi**.
+scoateți filtrul **Oportunitățile mele** din bara de căutare dacă vreți să vedeți toată echipa.
+Kanbanul arată, ca de obicei, câte o coloană pentru fiecare etapă. Gruparea se schimbă din săgeata
+din dreapta barei de căutare, marcată pe captură.
 
-![Pipeline-ul CRM în forma standard: coloanele Nou(ă), Calificat, Propunere și Câștigat(ă) cu oportunitățile agenților amestecate, iar în dreapta barei de căutare butonul Benzi, marcat](../static/description/01_kanban_standard.png)
+![Pipeline-ul CRM în forma standard: coloanele Nou(ă), Calificat, Propunere și Câștigat(ă) cu oportunitățile agenților amestecate, iar în dreapta barei de căutare săgeata care deschide meniul căutării, marcată](../static/description/01_kanban_standard.png)
 
-### Pasul 2 — Alegerea câmpului pentru benzi
+### Pasul 2 — Gruparea după două câmpuri
 
-Apăsați **Benzi**. Lista **Benzi după** arată câmpurile după care se pot împărți cardurile; câmpul
-coloanelor (aici **Etapă**) nu apare, pentru că este deja folosit. La final, **Fără benzi** este
-bifat cât timp kanbanul are forma obișnuită. Alegeți **Agent de vânzări**.
+Deschideți meniul căutării cu săgeata din dreapta barei de căutare. În coloana **Grupează după**
+bifați **întâi** câmpul benzilor, **Agent de vânzări**, și **apoi** câmpul coloanelor, **Etapă**.
+Ordinea contează: primul câmp bifat dă benzile, al doilea coloanele. În bara de căutare apare
+gruparea **Agent de vânzări > Etapă**.
 
-![Lista deschisă a butonului Benzi: titlul Benzi după, opțiunile Agent de vânzări (marcată), Echipa de vânzări, Țară, Motivul pierderii, Campanie, Mediu, Sursa și, sub linie, Fără benzi bifat](../static/description/02_alegere_camp.png)
+Cât timp este bifat un singur câmp, kanbanul rămâne cel obișnuit, cu coloanele după acel câmp.
+
+![Meniul căutării deschis peste kanban: în coloana Grupează după sunt bifate și marcate, în ordine, Agent de vânzări (1) și Etapă (2); în bara de căutare gruparea Agent de vânzări > Etapă, iar dedesubt banda Ana Popescu](../static/description/02_grupare_doua_campuri.png)
 
 ### Pasul 3 — Kanbanul pe benzi
 
@@ -87,9 +90,7 @@ coloanele etapelor. Citiți ecranul astfel:
   toate benzile să aibă aceleași coloane;
 - în coloanele din benzi nu se mai desenează bara de progres colorată de sub titlul coloanei, iar
   butonul de adăugare a unei coloane noi (de exemplu o etapă nouă) lipsește: o coloană nouă ar apărea
-  într-o singură bandă. Pentru ele reveniți la kanbanul obișnuit cu **Fără benzi**;
-- în bara de căutare apare gruparea **Agent de vânzări > Etapă**, iar butonul își schimbă numele
-  în **Agent de vânzări**.
+  într-o singură bandă. Pentru ele reveniți la kanbanul obișnuit (pasul 5).
 
 Verificați: suma numerelor din antetele benzilor este numărul total de oportunități din kanbanul de
 la pasul 1. În bandă, cardurile se mută între etape prin tragere (drag and drop), ca în kanbanul
@@ -115,19 +116,12 @@ Butonul **+** apare doar dacă ecranul permite crearea rapidă și dacă coloane
 câmp de tip listă de valori, legătură, text scurt sau bifă (etapa, de exemplu). Pe coloane grupate
 după o dată nu apare, ca în kanbanul obișnuit.
 
+Pentru a reveni la kanbanul obișnuit, ștergeți gruparea **Agent de vânzări > Etapă** din bara de
+căutare (cu **x**) sau debifați **Agent de vânzări** în **Grupează după**: ecranul revine la cel de
+la pasul 1. Gruparea pe benzi se poate salva la **Favorite → Salvează filtrul actual**, ca să fie
+găsită dintr-un clic.
+
 ![Formularul de creare rapidă deschis în coloana Nou(ă) a benzii Ana Popescu, marcat: câmpurile Companie, Contact, Numele oportunității, Email Contact, Telefon Contact, venitul 0,00 lei și butoanele Adaugă și Editare](../static/description/05_creare_rapida.png)
-
-### Pasul 6 — Benzi din meniul Grupează după și revenirea la kanbanul obișnuit
-
-Aceleași benzi se obțin din meniul standard al căutării: în **Grupează după** bifați întâi câmpul
-benzilor (**Agent de vânzări**), apoi pe cel al coloanelor (**Etapă**). Orice kanban grupat pe două
-câmpuri se desenează pe benzi, iar căutarea se poate salva la **Favorite** cu **Salvează filtrul
-actual**.
-
-Pentru a reveni la kanbanul obișnuit, alegeți **Fără benzi** din butonul **Benzi** (pasul 2) sau
-ștergeți gruparea din bara de căutare: ecranul revine la cel de la pasul 1.
-
-![Meniul căutării deschis peste kanbanul pe benzi: în coloana Grupează după sunt bifate Agent de vânzări și Etapă, iar în bara de căutare gruparea Agent de vânzări > Etapă este marcată](../static/description/06_group_by_standard.png)
 
 ### Note de monografie și raportare
 
@@ -142,19 +136,19 @@ kanbanul.
 | `web_tour`, `bus` | testul automat al benzilor (tour) și pachetul de teste al interfeței; se instalează oricum împreună cu `web` |
 | `crm`, `project`, `helpdesk`, `hr_recruitment`, `maintenance`, `fleet` | exemple de kanbanuri pe care funcționează benzile; modulul nu depinde de ele |
 
-**Ce e automat:** butonul **Benzi** pe orice kanban grupat, lista câmpurilor oferite, antetele cu
-avatar, număr și total, coloanele deschise în fiecare bandă.
+**Ce e automat:** desenarea pe benzi a oricărui kanban grupat după două câmpuri, antetele cu avatar,
+număr și total, coloanele deschise în fiecare bandă.
 
-**Ce rămâne manual:** alegerea câmpului benzilor; salvarea configurației la **Favorite**, dacă
-este folosită des.
+**Ce rămâne manual:** gruparea după cele două câmpuri, în ordinea bandă, apoi coloană; salvarea ei
+la **Favorite**, dacă este folosită des.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Pe pipeline-ul CRM, butonul **Benzi** apare în dreapta barei de căutare; pe un kanban
-      negrupat sau pe telefon nu apare.
-- [ ] Lista **Benzi după** nu conține câmpul coloanelor (**Etapă**) și nici câmpuri text sau date.
-- [ ] După alegerea **Agent de vânzări**, în bara de căutare apare **Agent de vânzări > Etapă** și
-      kanbanul are câte o bandă pe agent.
+- [ ] Pe pipeline-ul CRM grupat doar după etapă, kanbanul este cel obișnuit și nu are niciun
+      buton nou.
+- [ ] După bifarea în **Grupează după** a **Agent de vânzări**, apoi **Etapă**, în bara de căutare
+      apare **Agent de vânzări > Etapă** și kanbanul are câte o bandă pe agent.
+- [ ] Cu ordinea inversă (etapă, apoi agent) benzile sunt etapele, iar coloanele agenții.
 - [ ] Suma numerelor din antetele benzilor este egală cu numărul de oportunități din kanbanul
       obișnuit, cu aceleași filtre.
 - [ ] Totalul din antetul unei benzi este egal, în limita rotunjirii la 0,1k, cu suma **Venitului
@@ -163,19 +157,19 @@ este folosită des.
 - [ ] Un card tras în altă coloană a aceleiași benzi își schimbă etapa, dar nu și agentul.
 - [ ] O oportunitate creată cu **+** într-o coloană a benzii Ana Popescu are agentul Ana Popescu și
       etapa coloanei.
-- [ ] **Fără benzi** readuce kanbanul obișnuit și scoate gruparea din bara de căutare.
-- [ ] Bifarea în **Grupează după** a două câmpuri (agent, apoi etapă) dă aceleași benzi.
-- [ ] Butonul funcționează la fel pe **Proiect → Sarcini**, pe **Helpdesk → Tichete** și pe alte
-      kanbanuri grupate.
+- [ ] Ștergerea grupării din bara de căutare readuce kanbanul obișnuit.
+- [ ] Benzile apar la fel pe **Proiect → Sarcini**, pe **Helpdesk → Tichete** și pe alte
+      kanbanuri grupate după două câmpuri.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Butonul **Benzi** lipsește | Kanbanul nu este grupat, ecranul este de telefon sau căutarea ecranului nu are meniul Grupează după | Grupați kanbanul (de exemplu după etapă) sau folosiți un ecran de calculator |
-| Lista afișează „Niciun câmp de grupare” | Ecranul nu oferă în **Grupează după** câmpuri de tip listă sau legătură, în afară de cel al coloanelor | Folosiți **Grupează după → Grup personalizat** pentru alt câmp, apoi bifați câmpul coloanelor |
+| Kanbanul nu se împarte pe benzi | Este bifat un singur câmp în **Grupează după**, sau ecranul nu este kanban | Bifați două câmpuri: întâi cel al benzilor, apoi cel al coloanelor |
+| Benzile și coloanele sunt inversate | Câmpurile au fost bifate în ordinea coloană, apoi bandă | Ștergeți gruparea și bifați întâi câmpul benzilor |
+| Câmpul dorit nu apare în **Grupează după** | Ecranul nu îl oferă în meniul standard | Folosiți **Grupează după → Grup personalizat**, alegeți câmpul, apoi bifați câmpul coloanelor |
 | Apare o bandă **Niciunul** | Unele carduri nu au completat câmpul benzilor (de exemplu oportunități fără agent) | Completați câmpul pe carduri sau lăsați banda: arată exact ce nu e alocat. Banda **Niciunul** apare inițial pliată, ca orice grup fără valoare în Odoo; desfășurați-o cu clic pe antet |
-| Lipsește butonul de adăugare a unei coloane (etapă nouă) | În modul pe benzi o coloană nouă ar apărea într-o singură bandă, deci butonul este ascuns | Alegeți **Fără benzi**, adăugați etapa, apoi reveniți la benzi |
+| Lipsește butonul de adăugare a unei coloane (etapă nouă) | În modul pe benzi o coloană nouă ar apărea într-o singură bandă, deci butonul este ascuns | Ștergeți gruparea pe benzi, adăugați etapa, apoi grupați din nou |
 | Lipsește bara de progres colorată din coloane | În benzi bara de progres nu se desenează; totalul apare în antetul benzii, dacă kanbanul are o sumă configurată | Citiți totalul din antet sau reveniți la kanbanul obișnuit pentru bara de progres |
 | Lipsește **+** din coloanele benzilor | Ecranul nu permite crearea rapidă sau coloanele sunt grupate după o dată ori alt tip de câmp fără creare rapidă | Folosiți butonul **Nou(ă)**, care deschide formularul complet |
 | Un card nu poate fi tras într-o altă bandă | Mutarea între benzi nu este suportată: ar schimba și câmpul benzii | Schimbați câmpul (de exemplu agentul) din formularul cardului |
@@ -190,12 +184,11 @@ SRL, lei). Testul rulează doar dacă CRM este instalat:
 
 | Fișier | Ce arată |
 |---|---|
-| `01_kanban_standard.png` | Pipeline-ul CRM obișnuit, cu butonul Benzi |
-| `02_alegere_camp.png` | Lista Benzi după, cu Agent de vânzări marcat |
+| `01_kanban_standard.png` | Pipeline-ul CRM obișnuit, cu săgeata meniului căutării marcată |
+| `02_grupare_doua_campuri.png` | Meniul Grupează după cu Agent de vânzări și Etapă bifate |
 | `03_benzi_agent.png` | Kanbanul pe benzi, câte una pe agent |
 | `04_banda_pliata.png` | O bandă pliată |
 | `05_creare_rapida.png` | Crearea rapidă într-o coloană a unei benzi |
-| `06_group_by_standard.png` | Benzile obținute din Grupează după, cu meniul deschis |
 
 Regenerare:
 
@@ -210,7 +203,8 @@ python3 odoo/odoo-bin -c odoo.conf -d <bază> -i crm,deltatech_kanban_swimlanes,
   la „al cui e?” sau „pentru cine?”.
 - Arătați exemplul pe aplicația clientului (pipeline-ul CRM, sarcinile de proiect sau tichetele):
   utilizatorii recunosc mai repede ecranul pe care îl folosesc zilnic.
-- Recomandați salvarea unei căutări cu benzi la **Favorite** pentru ședința săptămânală a echipei.
+- Arătați ordinea bifării în **Grupează după** (întâi banda, apoi coloana): este singurul pas de
+  învățat. Recomandați salvarea unei căutări cu benzi la **Favorite** pentru ședința săptămânală a echipei.
 
 ---
 

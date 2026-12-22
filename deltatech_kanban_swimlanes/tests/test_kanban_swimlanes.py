@@ -68,7 +68,7 @@ class TestKanbanSwimlanes(HttpCase):
         )
 
     def test_swimlanes_tour(self):
-        """CA1–CA7: picker, lanes, folding, drag and drop, quick create, reset, Group By menu."""
+        """CA1–CA6: lanes from Group By, one level unchanged, folding, drag and drop, quick create, reset."""
         self.start_tour("/odoo/deltatech-swimlanes-tour", "deltatech_kanban_swimlanes_tour", login="admin")
         moved = self.partners.filtered(lambda p: p.name == "Swim C1")
         # CA4: the column field changed, the lane field did not

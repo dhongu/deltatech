@@ -1,44 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
 
-    <!-- In the search bar, which every view shares (the apps copy the control panel, not it) -->
-    <t t-name="deltatech_kanban_swimlanes.SearchBar" t-inherit="web.SearchBar" t-inherit-mode="extension">
-        <xpath expr="//SearchBarMenu" position="after">
-            <t t-if="swimlanePicker" t-component="swimlanePicker"/>
-        </xpath>
-    </t>
-
     <t t-name="deltatech_kanban_swimlanes.Renderer">
         <t t-if="isSwimlaneMode">
             <KanbanSwimlanes list="props.list" Renderer="Renderer" rendererProps="laneProps" sumField="sumField"/>
         </t>
         <t t-else="" t-component="Renderer" t-props="props"/>
-    </t>
-
-    <t t-name="deltatech_kanban_swimlanes.Picker">
-        <Dropdown position="'bottom-end'">
-            <button class="btn btn-secondary o_swimlane_picker d-flex align-items-center gap-1 border-start-0"
-                    t-att-class="{ 'o_swimlane_picker_active': laneFieldName }"
-                    data-tooltip="Swimlanes">
-                <i class="fa fa-align-justify" role="img" aria-label="Swimlanes"/>
-                <span class="d-none d-xl-inline" t-esc="buttonLabel"/>
-            </button>
-            <t t-set-slot="content">
-                <div class="dropdown-header">Swimlanes by</div>
-                <DropdownItem t-foreach="options" t-as="option" t-key="option.name"
-                              class="{ 'selected': option.name === laneFieldName, 'o_swimlane_option': true }"
-                              attrs="{ 'data-field': option.name }"
-                              onSelected="() => this.select(option.name)">
-                    <t t-esc="option.label"/>
-                </DropdownItem>
-                <div t-if="!options.length" class="dropdown-item-text text-muted">No field to group by</div>
-                <div class="dropdown-divider"/>
-                <DropdownItem class="{ 'o_swimlane_none': true, 'selected': !laneFieldName }"
-                              onSelected="() => this.select(false)">
-                    No swimlanes
-                </DropdownItem>
-            </t>
-        </Dropdown>
     </t>
 
     <t t-name="deltatech_kanban_swimlanes.Board">

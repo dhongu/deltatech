@@ -1,8 +1,6 @@
 import {patch} from "@web/core/utils/patch";
 import {KanbanController} from "@web/views/kanban/kanban_controller";
-import {SearchBar} from "@web/search/search_bar/search_bar";
 import {RelationalModel} from "@web/model/relational_model/relational_model";
-import {SwimlanePicker, showSwimlanePicker} from "./kanban_swimlanes.esm";
 
 patch(KanbanController.prototype, {
     get modelParams() {
@@ -21,12 +19,6 @@ patch(KanbanController.prototype, {
             return false;
         }
         return super.canQuickCreate;
-    },
-});
-
-patch(SearchBar.prototype, {
-    get swimlanePicker() {
-        return showSwimlanePicker(this.env) ? SwimlanePicker : null;
     },
 });
 

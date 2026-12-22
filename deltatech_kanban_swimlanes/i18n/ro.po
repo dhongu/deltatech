@@ -24,34 +24,9 @@ msgstr "Clic pentru a desfășura"
 
 #. module: deltatech_kanban_swimlanes
 #. odoo-javascript
-#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.xml:0
-msgid "No field to group by"
-msgstr "Niciun câmp de grupare"
-
-#. module: deltatech_kanban_swimlanes
-#. odoo-javascript
-#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.xml:0
-msgid "No swimlanes"
-msgstr "Fără benzi"
-
-#. module: deltatech_kanban_swimlanes
-#. odoo-javascript
 #: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.js:0
 msgid "None"
 msgstr "Niciunul"
-
-#. module: deltatech_kanban_swimlanes
-#. odoo-javascript
-#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.xml:0
-#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.js:0
-msgid "Swimlanes"
-msgstr "Benzi"
-
-#. module: deltatech_kanban_swimlanes
-#. odoo-javascript
-#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.xml:0
-msgid "Swimlanes by"
-msgstr "Benzi după"
 
 #. module: deltatech_kanban_swimlanes
 #. odoo-javascript
