@@ -24,8 +24,9 @@ class BusinessGithubOutbox(models.Model):
     _name = "business.github.outbox"
     _description = "GitHub Outbox"
     _order = "id"
+    _check_company_auto = True
 
-    project_id = fields.Many2one("business.project", required=True, ondelete="cascade", index=True)
+    project_id = fields.Many2one("business.project", required=True, ondelete="cascade", index=True, check_company=True)
     company_id = fields.Many2one(related="project_id.company_id", store=True)
     res_model = fields.Char(required=True)
     res_id = fields.Integer(required=True)

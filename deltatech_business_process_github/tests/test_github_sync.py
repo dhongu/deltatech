@@ -2,6 +2,8 @@
 # See README.rst file on addons root folder for license details
 
 import json
+from datetime import datetime
+from unittest.mock import patch
 
 from odoo.exceptions import UserError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
@@ -169,6 +171,49 @@ class TestGithubSync(TransactionCase):
         self.assertTrue(self._process())
         self.assertIn("processes/BROKEN/process.json", self.project.github_sync_error)
 
+    def test_wrong_values_in_process_file(self):
+        """A process file with a step that is not an object is skipped; the others are imported."""
+        self.github.put_json("processes/BAD/process.json", {"code": "BAD", "name": "Bad", "steps": [None]})
+        self._connect()
+        self._sync()
+        self.assertTrue(self._process())
+        self.assertFalse(
+            self.env["business.process"].search([("project_id", "=", self.project.id), ("code", "=", "BAD")])
+        )
+        self.assertEqual(self.project.github_sync_state, "ok")
+        self.assertIn("processes/BAD/process.json", self.project.github_sync_error)
+
+    def test_cron_isolates_projects(self):
+        """An unexpected error in one project does not stop the sync of the other projects."""
+        self._connect()
+        other = self.env["business.project"].create({"name": "Other implementation", "code": "OTH"})
+        self._connect(other)
+        Project = type(self.env["business.project"])
+        original = Project._github_import_issues
+        broken = self.project
+
+        def import_issues(project, client):
+            if project == broken:
+                raise RuntimeError("unexpected data")
+            return original(project, client)
+
+        logger = "odoo.addons.deltatech_business_process_github.models.business_project"
+        with patch.object(Project, "_github_import_issues", import_issues), self.assertLogs(logger, "ERROR"):
+            self.env["business.project"]._cron_github_sync()
+        self.assertEqual(self.project.github_sync_state, "error")
+        self.assertIn("unexpected data", self.project.github_sync_error)
+        self.assertEqual(other.github_sync_state, "ok")
+        self.assertTrue(other.github_last_sync)
+
+    def test_connection_fields_admin_only(self):
+        """Only a Business Admin changes the repository or the role of a project."""
+        self._connect()
+        project = self.project.with_user(self.tester)
+        with self.assertRaises(UserError):
+            project.github_role = "publisher"
+        with self.assertRaises(UserError):
+            project.github_repo = "someone/else"
+
     # ------------------------------------------------------------------ tests (UAT)
     def test_ca06_ca07_uat_test_file(self):
         """CA6, CA7: closing a UAT test writes one file; closing it again updates the same file."""
@@ -261,7 +306,11 @@ class TestGithubSync(TransactionCase):
         outbox = self.env["business.github.outbox"].search([("project_id", "=", self.project.id)])
         # GitHub created it, but Odoo never got the answer
         self.github.down = False
-        self.github.add_issue("Wrong price on order", f"text\n<!-- bp-key: {outbox.request_key} -->", ["bp:state:open"])
+        # same body as the module writes: text, meta separator, footer and key
+        body = (
+            f"text\n\n<!-- bp-meta -->\n---\n_Reported by Ana Tester in Odoo._\n<!-- bp-key: {outbox.request_key} -->"
+        )
+        self.github.add_issue("Wrong price on order", body, ["bp:state:open"])
         self.env["business.project"]._cron_github_sync()
         self.assertEqual(len(self.github.issues), 1)
         self.assertEqual(issue.github_number, 1)
@@ -306,6 +355,22 @@ class TestGithubSync(TransactionCase):
         # our own comment is not imported back on the next sync
         self._sync()
         self.assertEqual(len(issue.message_ids.filtered("github_comment_id")), 1)
+
+    def test_attachment_name_sanitized(self):
+        """A file name with "#", "?" or spaces is stored under a safe path."""
+        self._connect()
+        self._sync()
+        issue = self._sent_issue()
+        attachment = self.env["ir.attachment"].create(
+            {"name": "raport #1 a?b.pdf", "raw": b"PDF", "res_model": issue._name, "res_id": issue.id}
+        )
+        issue.with_user(self.tester).message_post(
+            body="Report", message_type="comment", subtype_xmlid="mail.mt_comment", attachment_ids=[attachment.id]
+        )
+        path = f"attachments/1/{attachment.id}-raport_1_a_b.pdf"
+        self.assertEqual(self.github.files[path], b"PDF")
+        body = next(iter(self.github.comments.values()))["body"]
+        self.assertIn(f"[raport #1 a?b.pdf](https://github.com/{self.github.repo}/blob/main/{path})", body)
 
     def test_ca12_attachment(self):
         """CA12: a file attached to a message is stored under attachments/ and linked."""
@@ -420,6 +485,22 @@ class TestGithubSync(TransactionCase):
         with self.assertRaises(UserError):
             test.with_user(self.admin).name = "Changed"
 
+    def test_wrong_values_in_test_file(self):
+        """A customer test file with a wrong state or date is skipped; the other files are imported."""
+        project = self._connect(role="publisher")
+        self.env["business.process"].create(
+            {"name": "Order to cash", "code": "BP-SAL-01", "project_id": project.id, "area_id": self.area.id}
+        )
+        self.github.put_json("tests/IMPL-abc-1.json", {"process_code": "BP-SAL-01", "name": "Good"})
+        self.github.put_json("tests/IMPL-abc-2.json", {"process_code": "BP-SAL-01", "state": "foo"})
+        self.github.put_json("tests/IMPL-abc-3.json", {"process_code": "BP-SAL-01", "date_start": "azi"})
+        self._sync(project)
+        tests = self.env["business.process.test"].search([("github_path", "like", "tests/IMPL-abc-")])
+        self.assertEqual(tests.mapped("github_path"), ["tests/IMPL-abc-1.json"])
+        self.assertEqual(project.github_sync_state, "ok")
+        self.assertIn("tests/IMPL-abc-2.json", project.github_sync_error)
+        self.assertIn("tests/IMPL-abc-3.json", project.github_sync_error)
+
     def test_issue_from_customer_on_publisher(self):
         """An issue opened by the customer appears in the Terrabit project with its process."""
         project = self._connect(role="publisher")
@@ -452,7 +533,8 @@ class TestGithubSync(TransactionCase):
         self._sync()
         self.github.request = original
         self.assertEqual(self.project.github_sync_state, "error")
-        self.assertTrue(self.project.github_resume_at)
+        # the reset time from GitHub is UTC, like the Odoo datetime fields
+        self.assertEqual(self.project.github_resume_at, datetime(2100, 1, 1))
         self.github.calls.clear()
         self.env["business.project"]._cron_github_sync()
         self.assertFalse(self.github.calls)
