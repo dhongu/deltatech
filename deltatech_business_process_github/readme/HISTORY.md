@@ -1,4 +1,4 @@
-## 19.0.1.0.0 (2026-12-22)
+## 20.0.1.0.0 (2026-12-22)
 
 - Initial version: a private GitHub repository shared by the Terrabit (Publisher) and
   customer (Subscriber) databases. Processes and steps are published as `process.json` and

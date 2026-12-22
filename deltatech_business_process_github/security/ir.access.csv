@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_business_github_outbox_manager,business.github.outbox manager,business.github.outbox,deltatech_business_process.group_business_process_manager,rud,

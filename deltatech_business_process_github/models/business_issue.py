@@ -114,8 +114,8 @@ class BusinessIssue(models.Model):
                 continue
             Outbox._enqueue(project, issue, operation)
 
-    def _message_post_after_hook(self, message, msg_values):
-        res = super()._message_post_after_hook(message, msg_values)
+    def _message_post_after_hook(self, message):
+        res = super()._message_post_after_hook(message)
         if (
             not self.env.context.get("github_sync")
             and self.project_id

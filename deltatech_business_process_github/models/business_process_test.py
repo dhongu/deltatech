@@ -74,7 +74,7 @@ class BusinessProcessTest(models.Model):
         return (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False, default=str) + "\n").encode()
 
     def _github_default_path(self):
-        uuid8 = (self.env["ir.config_parameter"].sudo().get_param("database.uuid") or "")[:8]
+        uuid8 = (self.env["ir.config_parameter"].sudo().get_str("database.uuid") or "")[:8]
         project = self.process_id.project_id
         prefix = re.sub(r"[^\w.-]+", "_", project.code or str(project.id))
         return f"tests/{prefix}-{uuid8}-{self.id}.json"

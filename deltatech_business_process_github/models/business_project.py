@@ -1,7 +1,6 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 
-import base64
 import json
 import logging
 import re
@@ -378,7 +377,7 @@ class BusinessProject(models.Model):
         issues = client.get_all("/issues", params=params, conditional=True)
         if issues is NOT_MODIFIED:
             return
-        uuid8 = (self.env["ir.config_parameter"].sudo().get_param("database.uuid") or "")[:8]
+        uuid8 = (self.env["ir.config_parameter"].sudo().get_str("database.uuid") or "")[:8]
         Issue = self.env["business.issue"]
         for data in issues:
             if data.get("pull_request"):
@@ -424,7 +423,7 @@ class BusinessProject(models.Model):
         comments = client.get_all("/issues/comments", params=params, conditional=True)
         if comments is NOT_MODIFIED:
             return
-        uuid8 = (self.env["ir.config_parameter"].sudo().get_param("database.uuid") or "")[:8]
+        uuid8 = (self.env["ir.config_parameter"].sudo().get_str("database.uuid") or "")[:8]
         Message = self.env["mail.message"].sudo()
         Issue = self.env["business.issue"]
         subtype = self.env.ref("mail.mt_comment")
@@ -470,7 +469,7 @@ class BusinessProject(models.Model):
             .create({"include_modules": True})
         )
         wizard.do_export()
-        items = json.loads(base64.b64decode(wizard.data_file))["processes"]
+        items = json.loads(wizard.data_file.content)["processes"]
         client = project._github_client()
         branch = project.github_branch or "main"
         try:

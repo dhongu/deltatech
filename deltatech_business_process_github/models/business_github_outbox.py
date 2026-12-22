@@ -50,7 +50,7 @@ class BusinessGithubOutbox(models.Model):
 
     @api.model
     def _request_key(self, record, operation):
-        uuid = self.env["ir.config_parameter"].sudo().get_param("database.uuid") or ""
+        uuid = self.env["ir.config_parameter"].sudo().get_str("database.uuid") or ""
         return f"{uuid[:8]}:{record._name}:{record.id}:{operation}"
 
     @api.model

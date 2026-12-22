@@ -1,2 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_business_github_outbox_manager,business.github.outbox manager,model_business_github_outbox,deltatech_business_process.group_business_process_manager,1,1,0,1
