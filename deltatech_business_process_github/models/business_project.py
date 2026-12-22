@@ -20,6 +20,8 @@ TEST_PATH = re.compile(r"^tests/[^/]+\.json$")
 # wrong data in a repository file: the file is skipped, the other files are imported
 FILE_DATA_ERRORS = (ValueError, TypeError, AttributeError, KeyError)
 CONNECTION_FIELDS = ("github_repo", "github_role")
+# reference of the partners created as authors of GitHub messages
+GITHUB_AUTHOR_REF = "github-author"
 META_SEPARATOR = "<!-- bp-meta -->"
 KEY_MARKER = re.compile(r"<!-- bp-key: ([^ ]+) -->")
 AUTHOR_LINE = re.compile(r"^_(?:Reported by|Written by) (.+?) in Odoo", re.MULTILINE)
@@ -108,7 +110,7 @@ class BusinessProject(models.Model):
         return f"https://github.com/{self.sudo().github_repo}/blob/{self.github_branch or 'main'}/{path}"
 
     def _github_check_manager(self):
-        if self.env.su or self.env.context.get("github_sync"):
+        if self.env.su:
             return
         if not self.env.user.has_group("deltatech_business_process.group_business_process_manager"):
             raise UserError(self.env._("Only a Business Admin can change the GitHub connection."))
@@ -131,9 +133,10 @@ class BusinessProject(models.Model):
         name = (name or "").strip()
         if not name:
             return self.env["res.partner"]
+        # the name comes from free text in GitHub: never reuse a real partner with the same name
         Partner = self.env["res.partner"].sudo()
-        partner = Partner.search([("name", "=", name), ("email", "=", False)], limit=1)
-        return partner or Partner.create({"name": name})
+        partner = Partner.search([("name", "=", name), ("ref", "=", GITHUB_AUTHOR_REF)], limit=1)
+        return partner or Partner.create({"name": name, "ref": GITHUB_AUTHOR_REF})
 
     # ------------------------------------------------------------------ actions
     def action_github_connect(self):
@@ -231,7 +234,7 @@ class BusinessProject(models.Model):
             )
             outbox.with_context(github_sync=False)._send()
         except GithubRateLimit as exc:
-            project._github_save_etags(client)
+            # the import stopped halfway: keep the old ETags, so the next sync reads everything again
             project.write(
                 {
                     "github_sync_state": "error",
@@ -529,7 +532,7 @@ class BusinessProject(models.Model):
                     sha = client.put_file(
                         path, content, f"Publish process {process.code}", branch, sha=current.get(path)
                     )
-                process.with_context(github_sync=True).write({"github_path": path, "github_sha": sha})
+                process.sudo().with_context(github_sync=True).write({"github_path": path, "github_sha": sha})
         except GithubError as exc:
             raise UserError(self.env._("GitHub refused the publication: %s", exc)) from exc
         return {

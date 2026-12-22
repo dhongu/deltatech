@@ -21,12 +21,25 @@ TIMEOUT = 30
 NOT_MODIFIED = object()
 
 
+def github_internal(env):
+    """True only for the module's own writes during a sync.
+
+    The ``github_sync`` context key alone is not enough: an RPC client can send any context.
+    The sync always runs as superuser (``sudo()``), which a client cannot get.
+    """
+    return env.su and bool(env.context.get("github_sync"))
+
+
 class GithubError(Exception):
     """Readable error raised by the client; ``status`` is the HTTP status (0 = network)."""
 
     def __init__(self, message, status=0):
         super().__init__(message)
         self.status = status
+
+
+class GithubPending(GithubError):
+    """The write waits for another write (an issue not yet created): retried, not counted."""
 
 
 class GithubRateLimit(GithubError):

@@ -101,7 +101,8 @@ ribbon. The cron job sends the issue later, one time only.
 
 The message becomes a comment on the GitHub issue, with your name in the text. Odoo saves the
 attachments in the repository and adds a link to each file. Notes written with **Log note** stay
-in your database.
+in your database. Messages written while the issue is a draft also stay in Odoo: only messages
+written after **Send** go to GitHub.
 
 The answers from Terrabit appear in the chatter at the next synchronization, with the name of the
 consultant. When Terrabit sets the issue to **Solved**, the state changes in your database too.
