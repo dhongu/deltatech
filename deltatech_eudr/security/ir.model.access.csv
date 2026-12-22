@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_eudr_hs_code_user,eudr.hs.code user,model_eudr_hs_code,base.group_user,1,0,0,0
+access_eudr_hs_code_manager,eudr.hs.code manager,model_eudr_hs_code,deltatech_eudr.group_eudr_manager,1,1,1,1
+access_eudr_production_place_stock,eudr.production.place stock user,model_eudr_production_place,stock.group_stock_user,1,0,1,0
+access_eudr_production_place_manager,eudr.production.place manager,model_eudr_production_place,deltatech_eudr.group_eudr_manager,1,1,1,1
+access_eudr_statement_user,eudr.statement user,model_eudr_statement,base.group_user,1,0,0,0
+access_eudr_statement_stock,eudr.statement stock user,model_eudr_statement,stock.group_stock_user,1,0,1,0
+access_eudr_statement_manager,eudr.statement manager,model_eudr_statement,deltatech_eudr.group_eudr_manager,1,1,1,1

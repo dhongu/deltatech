@@ -681,6 +681,77 @@ class TestExpenses(TransactionCase):
         self.assertAlmostEqual(voucher.amount_tax, 21.0, places=2)
         self.assertAlmostEqual(voucher.amount_total, 121.0, places=2)
 
+    def test_totals_follow_line_amount_edit_in_same_env(self):
+        """Totalurile citite înainte de editarea unei linii se recalculează fără invalidare manuală."""
+        deduction = self._new_deduction(100.0)
+        line = self._new_line(deduction, 100.0)
+        self.assertAlmostEqual(deduction.difference, 0.0, places=2)
+        line.amount = 200.0
+        self.assertAlmostEqual(deduction.amount_vouchers, 200.0, places=2)
+        self.assertAlmostEqual(deduction.difference, 100.0, places=2)
+
+    def test_receipt_rounding_preserves_gross_and_does_not_pay_a_difference(self):
+        deduction = self._new_deduction(199.85)
+        line = self._new_line(deduction, 199.85, self.tax_21)
+        self.assertAlmostEqual(line.price_subtotal, 165.17, places=2)
+        self.assertAlmostEqual(line.tax_amount, 34.68, places=2)
+        self.assertAlmostEqual(deduction.difference, 0.0, places=2)
+
+        deduction.validate_expenses()
+
+        voucher = deduction.voucher_ids
+        voucher.ensure_one()
+        self.assertEqual(deduction.state, "done")
+        self.assertEqual(voucher.state, "posted")
+        self.assertAlmostEqual(voucher.amount_untaxed, 165.17, places=2)
+        self.assertAlmostEqual(voucher.amount_tax, 34.68, places=2)
+        self.assertAlmostEqual(voucher.amount_total, 199.85, places=2)
+        lines = self._lines_for_expenses(deduction)
+        cash = lines.filtered(lambda line: line.account_id == self.acc_cash)
+        self.assertEqual(len(cash), 1)
+        self.assertAlmostEqual(cash.credit, 199.85, places=2)
+        advance = lines.filtered(lambda line: line.account_id == self.acc_542)
+        self.assertAlmostEqual(sum(advance.mapped("balance")), 0.0, places=2)
+
+    def test_receipt_rounding_refuses_a_receipt_that_does_not_match_the_line(self):
+        """The one-cent correction applies only to a receipt that matches the line: same base, same
+        tax group and at most one cent of difference; otherwise the validation stops."""
+        deduction = self._new_deduction(199.85)
+        line = self._new_line(deduction, 199.85, self.tax_21)
+        other_group = self.env["account.tax.group"].create(
+            {"name": "TVA Test 2", "company_id": self.company.id, "country_id": self.ro_country.id}
+        )
+        other_tax = self.tax_21.copy({"name": "TVA 21 alt grup", "tax_group_id": other_group.id})
+        cases = {
+            "other base": (165.16, self.tax_21),
+            "other tax group": (165.17, other_tax),
+            "more than one cent": (160.0, self.tax_21),
+        }
+        for label, (price_unit, tax) in cases.items():
+            with self.subTest(label):
+                voucher = self.env["account.move"].create(
+                    {
+                        "partner_id": self.supplier.id,
+                        "move_type": "in_receipt",
+                        "invoice_date": line.date,
+                        "journal_id": self.purchase_journal.id,
+                        "invoice_line_ids": [
+                            (
+                                0,
+                                0,
+                                {
+                                    "name": line.name,
+                                    "price_unit": price_unit,
+                                    "tax_ids": [(6, 0, tax.ids)],
+                                    "account_id": line.expense_account_id.id,
+                                },
+                            )
+                        ],
+                    }
+                )
+                with self.assertRaisesRegex(UserError, "does not match the gross amount"):
+                    line._sync_receipt_rounding(voucher)
+
     def test_gross_amount_rounding_still_closes_542(self):
         """Un brut care nu se împarte exact (100 lei cu TVA 21% pe deasupra) dă un total al
         decontului identic cu al chitanței, deci 542 se închide la zero."""
@@ -902,6 +973,26 @@ class TestExpenses(TransactionCase):
         expense_line = self._new_line(deduction, 10.0)
         with self.assertRaises(ValidationError):
             self._allocate(expense_line, bill, 10.0)
+
+    def test_allocation_move_to_locked_deduction_is_refused(self):
+        """EXPENSES-001: o alocare nu poate fi mutată pe o linie dintr-un decont finalizat/anulat."""
+        accountant = self._expenses_user(
+            "expenses_3975_accountant",
+            ["deltatech_expenses.group_expenses_accounting", "account.group_account_invoice"],
+        )
+        bill = self._bill(100.0)
+        open_line = self._new_line(self._new_deduction(100.0), 100.0, type="supplier_payment")
+        allocation = self._allocate(open_line, bill, 50.0)
+        for state in ("done", "cancel"):
+            locked = self._new_deduction(100.0)
+            locked_line = self._new_line(locked, 100.0, type="supplier_payment")
+            locked.sudo().write({"state": state})
+            with self.assertRaises(UserError):
+                allocation.with_user(accountant).write({"line_id": locked_line.id})
+            self.assertEqual(allocation.line_id, open_line)
+        free_line = self._new_line(self._new_deduction(100.0), 100.0, type="supplier_payment")
+        allocation.with_user(accountant).write({"line_id": free_line.id})
+        self.assertEqual(allocation.line_id, free_line)
 
     def test_supplier_payment_allocation_rejects_refund(self):
         """O rambursare de la furnizor (in_refund) nu poate fi stinsă de o plată din avans."""
@@ -1571,6 +1662,47 @@ class TestExpenses(TransactionCase):
         deduction._onchange_employee_card()
         self.assertFalse(deduction.card_journal_id)
 
+    def test_employee_without_accounting_group_can_create_and_open_deduction(self):
+        """#3811: rolul Angajat, fără niciun grup contabil, creează și deschide un decont: jurnalul de
+        casă implicit și onchange-ul modului de decontare nu cer drept de citire pe account.journal,
+        iar formularul nu îi expune jurnalele."""
+        user = self._expenses_user("expenses_3811_employee", ["deltatech_expenses.group_expenses_user"])
+        self.employee.user_id = user
+        self.assertFalse(user.has_group("account.group_account_readonly"))
+        self.assertFalse(user.has_group("account.group_account_invoice"))
+        self.env["account.journal"].invalidate_model()
+        with self.assertRaises(AccessError):
+            self.env["account.journal"].with_user(user).search([])
+        deduction_model = self.env["deltatech.expenses.deduction"].with_user(user).with_company(self.company)
+        # valorile implicite (jurnal de casă, jurnal de diurnă) se completează fără AccessError
+        deduction = deduction_model.new({"employee_id": self.employee.id})
+        self.assertEqual(deduction.journal_id.sudo().type, "cash")
+        self.assertTrue(deduction.currency_id)
+        # onchange-ul modului de decontare
+        deduction.settlement_mode = "transfer"
+        deduction._onchange_settlement_mode()
+        self.assertEqual(deduction.journal_id.sudo().type, "bank")
+        deduction.settlement_mode = "cash"
+        deduction._onchange_settlement_mode()
+        self.assertEqual(deduction.journal_id.sudo().type, "cash")
+        # crearea și citirea decontului
+        record = deduction_model.create({"employee_id": self.employee.id})
+        record.invalidate_recordset()
+        self.assertEqual(record.employee_id, self.employee)
+        self.assertEqual(record.currency_id, self.company.currency_id)
+        self.assertTrue(record.read(["journal_id", "currency_id"]))
+        # formularul nu expune jurnalele celui fără drepturi contabile
+        arch = deduction_model.get_view(view_type="form")["arch"]
+        for name in ("journal_id", "card_journal_id", "expense_journal_id", "journal_diem_id"):
+            self.assertNotIn(f'name="{name}"', arch)
+        # contabilul le vede
+        arch_acc = (
+            self.env["deltatech.expenses.deduction"]
+            .with_user(self.env.ref("base.user_admin"))
+            .get_view(view_type="form")["arch"]
+        )
+        self.assertIn('name="journal_id"', arch_acc)
+
     def test_company_card_journal_of_another_company_rejected(self):
         """Jurnalul cardului trebuie să fie al companiei decontului (check_company), și prin RPC."""
         company_b = self.env["res.company"].create({"name": "Expenses card company B"})
@@ -2003,3 +2135,43 @@ class TestExpenses(TransactionCase):
         self.assertFalse(approver.has_group("account.group_account_readonly"))
         deduction.invalidate_recordset(["employee_balance"])
         self.assertAlmostEqual(deduction.with_user(approver).employee_balance, -60.0)
+
+    def test_migration_employee_per_deduction_company(self):
+        """EXPENSES-003: migrarea mapează angajatul pe compania decontului."""
+        import importlib.util
+        from pathlib import Path
+
+        company2 = self.env["res.company"].create({"name": "Second company"})
+        partner = self.env["res.partner"].create({"name": "Shared Contact"})
+        emp1 = self.env["hr.employee"].create(
+            {"name": "Emp Co1", "work_contact_id": partner.id, "company_id": self.company.id}
+        )
+        vals = {
+            "date_advance": fields.Date.today(),
+            "employee_id": emp1.id,
+            "journal_id": self.cash_journal.id,
+            "expense_journal_id": self.adv_journal.id,
+            "journal_diem_id": self.diary_journal.id,
+            "account_diem_id": self.acc_exp.id,
+        }
+        ded1 = self.env["deltatech.expenses.deduction"].create(vals)
+        ded2 = self.env["deltatech.expenses.deduction"].create(vals)
+        self.env.cr.execute("ALTER TABLE deltatech_expenses_deduction ADD COLUMN x_old_partner_id integer")
+        self.env.cr.execute(
+            "UPDATE deltatech_expenses_deduction SET company_id = %s WHERE id = %s", (company2.id, ded2.id)
+        )
+        self.env.cr.execute(
+            "UPDATE deltatech_expenses_deduction SET x_old_partner_id = %s WHERE id IN %s",
+            (partner.id, tuple((ded1 | ded2).ids)),
+        )
+        path = Path(__file__).parent.parent / "migrations" / "19.0.3.0.0" / "post-migration.py"
+        spec = importlib.util.spec_from_file_location("expenses_post_migration", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.migrate(self.env.cr, "19.0.2.0.0")
+
+        (ded1 | ded2).invalidate_recordset()
+        self.assertEqual(ded1.employee_id, emp1)
+        self.assertNotEqual(ded2.employee_id, emp1)
+        self.assertEqual(ded2.employee_id.company_id, company2)
+        self.assertEqual(ded2.employee_id.work_contact_id, partner)

@@ -2,11 +2,12 @@
 # See README.rst file on addons root folder for license details
 
 import base64
+import re
 from unittest.mock import patch
 
 import requests
 
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -292,6 +293,21 @@ class TestProductLabels(TransactionCase):
         self.assertFalse(wiz.label_lines[0].barcode_image)
         self.assertIn("No Code Product", html)
 
+    def test_barcode_image_keeps_non_ean13_code(self):
+        # LABEL-003: EAN-13 recomputes the check digit, so only a valid EAN-13 is drawn as EAN-13;
+        # any other barcode must come out unchanged, in Code128, without an error
+        def printed_text(barcode):
+            product = self.env["product.product"].create({"name": f"Product {barcode}", "barcode": barcode})
+            wiz, _html = self._render_labels(product, "deltatech_product_labels.report_product_product_label")
+            svg = base64.b64decode(wiz.label_lines[0].barcode_image).decode()
+            return re.findall(r">([^<>]+)</text>", svg)
+
+        # wrong check digit (the valid EAN-13 is 5555500000371), another length, letters
+        for barcode in ("5555500000372", "1234567", "ABC-123/X"):
+            self.assertEqual(printed_text(barcode), [barcode])
+        # a valid EAN-13 keeps the EAN-13 symbology, which prints the digits in groups
+        self.assertEqual(printed_text("5901234123457"), ["5", "901234", "123457"])
+
     def test_generate_lots_label_lines_use_lot_name(self):
         # LABEL-002: generated lot names (no lot_id yet) must reach the label lines
         picking = self.env["stock.picking"].create(
@@ -457,3 +473,81 @@ class TestProductLabels(TransactionCase):
         free = self.env["product.product"].create({"name": "Free Product", "list_price": 0.0, "taxes_id": False})
         _wiz, html = self._render_labels(free, "deltatech_product_labels.report_product_product_label_a4_3x8")
         self.assertNotIn('class="dt_label_price"', html)
+
+    def _unit_price_product(self, content=500.0, content_uom="uom.product_uom_gram", ref_uom="uom.product_uom_kgm"):
+        return self.env["product.product"].create(
+            {
+                "name": "Unit Price Product",
+                "default_code": "UP-1",
+                "list_price": 10.0,
+                "taxes_id": False,
+                "label_net_content": content,
+                "label_net_content_uom_id": self.env.ref(content_uom).id,
+                "label_unit_price_uom_id": self.env.ref(ref_uom).id,
+            }
+        )
+
+    def test_unit_price_printed_on_all_layouts(self):
+        # 10.00 for 500 g -> 20.00 / kg, printed next to the selling price
+        product = self._unit_price_product()
+        for xmlid in ("a4_3x8", "100x50", "40x25"):
+            wiz, html = self._render_labels(product, f"deltatech_product_labels.report_product_product_label_{xmlid}")
+            line = wiz.label_lines[0]
+            self.assertAlmostEqual(line.unit_price_incl, 20.0)
+            self.assertEqual(line.unit_price_uom_id, self.env.ref("uom.product_uom_kgm"))
+            self.assertIn('class="dt_label_unit_price"', html)
+            self.assertIn("20.00", html)
+
+    def test_unit_price_not_printed_when_equal_or_unset(self):
+        # content equal to the reference unit: the unit price is the selling price, not printed
+        same = self._unit_price_product(content=1.0, content_uom="uom.product_uom_kgm")
+        wiz, html = self._render_labels(same, "deltatech_product_labels.report_product_product_label_a4_3x8")
+        self.assertFalse(wiz.label_lines[0].unit_price_incl)
+        self.assertNotIn("dt_label_unit_price", html.replace(".dt_label_unit_price", ""))
+        # no net content configured
+        plain = self.env["product.product"].create({"name": "Plain", "list_price": 10.0, "taxes_id": False})
+        wiz, html = self._render_labels(plain, "deltatech_product_labels.report_product_product_label_100x50")
+        self.assertFalse(wiz.label_lines[0].unit_price_incl)
+        self.assertNotIn('class="dt_label_unit_price"', html)
+
+    def test_unit_price_includes_taxes(self):
+        tax = self.env["account.tax"].create(
+            {"name": "VAT 21% unit", "amount": 21, "amount_type": "percent", "type_tax_use": "sale"}
+        )
+        product = self._unit_price_product()
+        product.product_tmpl_id.taxes_id = tax
+        line = self.env["product.product.label.line"].new({"product_id": product.id})
+        self.assertAlmostEqual(line.price_incl, 12.1)
+        self.assertAlmostEqual(line.unit_price_incl, 24.2)
+
+    def test_unit_price_constraints(self):
+        gram, litre = self.env.ref("uom.product_uom_gram"), self.env.ref("uom.product_uom_litre")
+        tmpl = self.env["product.template"].create({"name": "Constraint Product"})
+        with self.assertRaises(ValidationError):  # reference unit without net content
+            tmpl.label_unit_price_uom_id = self.env.ref("uom.product_uom_kgm")
+        with self.assertRaises(ValidationError):  # weight content, volume reference
+            tmpl.write(
+                {"label_net_content": 5.0, "label_net_content_uom_id": gram.id, "label_unit_price_uom_id": litre.id}
+            )
+        with self.assertRaises(ValidationError):  # non positive content
+            tmpl.write(
+                {
+                    "label_net_content": -1.0,
+                    "label_net_content_uom_id": gram.id,
+                    "label_unit_price_uom_id": self.env.ref("uom.product_uom_kgm").id,
+                }
+            )
+
+    def test_deposit_hook_printed_apart(self):
+        product = self.env["product.product"].create({"name": "Deposit Product", "list_price": 3.0, "taxes_id": False})
+        Line = type(self.env["product.product.label.line"])
+        for xmlid in ("a4_3x8", "100x50", "40x25"):
+            report = f"deltatech_product_labels.report_product_product_label_{xmlid}"
+            wiz, html = self._render_labels(product, report)
+            self.assertEqual(wiz.label_lines[0].deposit, 0.0)
+            self.assertNotIn('class="dt_label_deposit"', html)
+            with patch.object(Line, "_get_label_deposit", return_value=0.5):
+                wiz, html = self._render_labels(product, report)
+            self.assertAlmostEqual(wiz.label_lines[0].deposit, 0.5)
+            self.assertAlmostEqual(wiz.label_lines[0].price_incl, 3.0)  # the deposit is not in the price
+            self.assertIn('class="dt_label_deposit"', html)

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_process_test_form_github" model="ir.ui.view">
+        <field name="name">Process test: GitHub</field>
+        <field name="model">business.process.test</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_test_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="edit">not github_readonly</attribute>
+            </xpath>
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="alert" invisible="not github_readonly">
+                    This test was run by the customer and received through GitHub: it is read-only.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='scope']" position="after">
+                <field name="github_readonly" invisible="1" />
+                <field name="github_path" invisible="not github_path" />
+            </xpath>
+            <xpath expr="//field[@name='test_step_ids']" position="attributes">
+                <attribute name="readonly">github_readonly</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

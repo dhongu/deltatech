@@ -101,13 +101,34 @@ class TestSaleCatalogWebsite(TransactionCase):
         self.assertEqual(values[self.categ_child.id]["__count"], 2)
 
     def test_public_categ_expand_without_counters_and_limit(self):
+        # limit reached: the standard error message instead of a truncated tree
         result = self.env["product.product"].search_panel_select_range(
             "public_categ_ids",
             expand=True,
             comodel_domain=[("id", "in", (self.categ_unused | self.categ_other).ids)],
-            limit=1,
+            limit=2,
             category_domain=[],
             filter_domain=[],
         )
-        self.assertEqual(len(result["values"]), 1)
+        self.assertIn("error_msg", result)
+        self.assertNotIn("values", result)
+
+    def test_public_categ_under_limit(self):
+        result = self.env["product.product"].search_panel_select_range(
+            "public_categ_ids",
+            expand=True,
+            comodel_domain=[("id", "in", (self.categ_unused | self.categ_other).ids)],
+            limit=3,
+        )
+        self.assertNotIn("error_msg", result)
+        self.assertEqual(len(result["values"]), 2)
         self.assertNotIn("__count", result["values"][0])
+
+    def test_public_categ_not_expand_limit_counts_parents(self):
+        # used categories (child, other) plus the parent of child = 3 records
+        result = self.env["product.product"].search_panel_select_range(
+            "public_categ_ids",
+            search_domain=self.test_domain,
+            limit=3,
+        )
+        self.assertIn("error_msg", result)

@@ -11,7 +11,8 @@ class AccountPaymentRegister(models.TransientModel):
     def _get_batch_available_journals(self, batch_result):
         journals = super()._get_batch_available_journals(batch_result)
         generic_partner = batch_result["lines"].company_id.generic_partner_id
-        if generic_partner and batch_result["payment_values"]["partner_id"] in generic_partner.ids:
+        partner = self.env["res.partner"].browse(batch_result["payment_values"]["partner_id"])
+        if generic_partner and partner.commercial_partner_id == generic_partner:
             journals = journals.filtered(lambda journal: not journal.restriction and journal.type in ("bank", "cash"))
         return journals
 

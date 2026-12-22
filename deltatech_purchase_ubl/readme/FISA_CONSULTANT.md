@@ -134,8 +134,12 @@ Fereastra afișează un tabel cu câte un rând pentru fiecare linie a facturii:
 
 ### Pasul 4 — Citirea rezultatului importului
 
-Fereastra trece în secțiunea **Rezultat**, cu un jurnal colorat (verde = operații reușite,
-portocaliu/roșu = avertismente):
+Fereastra trece în secțiunea **Rezultat**, cu un jurnal colorat pe niveluri: albastru = informare, verde = operații
+reușite, portocaliu = avertisment, roșu = eroare. Deasupra mesajelor apar **contoare pe nivel** (de exemplu 1 roșu,
+1 portocaliu, 3 verzi, 2 albastre); un clic pe un contor ascunde sau reafișează mesajele acelui nivel. Butonul
+**Copiază** pune tot jurnalul în clipboard (util într-un tichet), iar un jurnal mai înalt de aproximativ 400 px
+derulează în câmp. Un mesaj cu mai multe linii are prima linie ca titlu, iar restul liniilor sunt detalii pliate, care
+se deschid cu clic pe săgeata din dreptul mesajului; **Copiază** le include și pe ele. Mesajele sunt:
 - „Furnizor: …” și „Comandă: … | Referință XML: …”;
 - câte linii de comandă au fost actualizate și câte au fost adăugate;
 - produsele create și prețurile actualizate;
@@ -146,10 +150,18 @@ portocaliu/roșu = avertismente):
 - un avertisment „Cota TVA diferă pe … linie(i) …” când cota de TVA a liniilor de comandă diferă de
   cea din factură — de obicei lipsește poziția fiscală a furnizorului (achiziție intracomunitară cu
   taxare inversă sau import);
+- un avertisment „BaseQuantity … nu corespunde totalului liniei; prețul a fost luat ca preț unitar”
+  când programul furnizorului a completat greșit cantitatea de bază a prețului (vezi pasul 5);
+- un avertisment „linia … se facturează pe cantități primite: factura are …, documentul sursă …”
+  când un produs facturat pe cantitatea primită are altă cantitate pe factura creată decât în XML
+  (de obicei recepția nu e încă făcută sau e parțială);
 - dacă comanda fusese creată goală din butonul de încărcare al listei de achiziții, cu compania sau
   utilizatorul ca furnizor: „Furnizorul comenzii a fost luat din document: …”.
 
-Citiți jurnalul înainte de a închide: orice rând roșu cere o verificare manuală pe comandă.
+Citiți jurnalul înainte de a închide: orice rând roșu cere o verificare manuală pe comandă, iar contorul roșu și cel
+portocaliu arată dintr-o privire dacă mai e ceva de verificat. După importul din previzualizare jurnalul rămâne doar în
+fereastră: folosiți **Copiază** dacă trebuie păstrat. Ca notă pe comandă se postează doar la importul fără
+previzualizare (toate liniile asociate, total egal) și la importul automat din SPV.
 
 ![Rezultatul importului, cu butonul de deschidere a comenzii](screenshots/04_rezultat_deschide_comanda.png)
 
@@ -162,15 +174,37 @@ recepția este validată.
 
 ![Comanda după import, cu liniile din factură](screenshots/05_comanda_dupa_import.png)
 
+**Prețul pe linie și `BaseQuantity`.** Prețul unitar de pe linia comenzii și din prețurile
+furnizorului este `PriceAmount` împărțit la `BaseQuantity` (cantitatea de bază a prețului): 50 RON
+declarat pentru 100 de bucăți devine 0,50 RON pe bucată. Normalizarea se face în modulul de bază
+`deltatech_account_ubl_import` (detaliile în fișa lui). Dacă programul furnizorului a completat
+greșit baza (de exemplu cu cantitatea liniei, deși prețul e deja unitar), totalul liniei din XML o
+trădează: baza se ignoră, prețul rămâne cel din XML și jurnalul avertizează. Comparați totalul
+liniei de pe comandă cu cel din factură.
+
+### Facturi parțiale pe aceeași comandă
+
+Factura din XML conține cantitatea unei singure facturi, nu totalul comenzii. Pe o linie deja
+facturată în parte, importul nu scade cantitatea comandată: aceasta rămâne cel puțin egală cu
+cantitatea deja facturată plus cea din XML (exemplu: comandă de 10, facturate 4, XML de 6 → comanda
+rămâne 10, factura nouă are 6). Dacă XML-ul depășește restul de pe comandă, cantitatea comenzii
+crește; o linie deja facturată integral rămâne neschimbată. Reimportul aceleiași facturi (același număr) nu modifică comanda. Factura de furnizor preia
+cantitatea din XML pentru produsele facturate pe cantitatea comandată; la cele facturate pe cantitatea
+primită, diferența față de XML apare ca avertisment în jurnal.
+
 ### Pasul 6 — Verificarea facturii furnizorului
 
 Din fereastra de rezultat apăsați **Vezi factura furnizor** (sau deschideți-o din butonul
 **Facturi furnizor** de pe comandă). Factura este în ciornă și are completate din XML: **Referință** (numărul
 facturii furnizorului), **Data facturii**, **Data scadenței** și **Document sursă** (referința
 comenzii din XML). Cotele de TVA ale liniilor sunt aliniate cu procentele din XML.
+Dacă XML-ul are categoria S cu cotă pozitivă, linia primește taxa standard, nu una cu taxare inversă
+de aceeași cotă; diferența față de comandă rămâne semnalată în rezultatul importului.
 1. **Găsiți** totalul facturii și comparați-l cu totalul din XML-ul furnizorului.
 2. **Verificați** că furnizorul, numărul și data sunt corecte și că fiecare linie are cota de TVA din
-   factura primită (atenție la liniile cu 0% — vezi secțiunea 9).
+   factura primită (atenție la liniile cu 0% — vezi secțiunea 9). **Referință** este numărul facturii
+   furnizorului și atunci când factura a preluat liniile comenzii (vezi pasul 8), nu referința
+   furnizorului de pe comandă.
 3. **Treceți mai departe** — confirmați factura cu butonul standard **Confirmă**.
 
 ![Factura furnizorului în ciornă, completată din XML](screenshots/06_factura_furnizor.png)
@@ -188,11 +222,36 @@ postează în istoricul comenzii, iar responsabilul comenzii primește activitat
 **„Import SPV necesită verificare”**. Rezolvați liniile pe comandă, apoi relansați importul manual
 (pașii 1–6).
 
+Dacă importul automat **eșuează** (de exemplu recepția este refuzată de Valuation Guard), importul
+este anulat integral: liniile comenzii și prețurile furnizorului rămân **neschimbate**. Atașarea
+XML-ului nu este blocată. În istoricul comenzii apare nota „Automatic UBL import of … failed and was
+rolled back: …” cu cauza erorii, iar responsabilul primește aceeași activitate
+**„Import SPV necesită verificare”**. Corectați cauza, apoi relansați importul manual (pașii 1–6).
+
 ![Nota colorată și activitatea de verificare pe comandă](screenshots/07_activitate_verificare.png)
 
 Dacă documentul XML este o **notă de credit**, nu se aplică pe comandă: jurnalul afișează
 „Atenție: documentul … este o notă de credit; notele de credit nu se importă. Înregistrați manual
 rambursarea de la furnizor.”
+
+### Pasul 8 — Factura electronică primită direct în contabilitate (SPV / EDI)
+
+Facturile primite prin sincronizarea SPV (sau alt canal EDI) apar în **Contabilitate → Furnizori →
+Facturi**, în ciornă. Dacă XML-ul conține numărul comenzii, Odoo leagă factura de comandă și îi
+înlocuiește liniile cu liniile comenzii, la cantitatea rămasă de facturat.
+1. **Deschideți** factura din **Contabilitate → Furnizori → Facturi**; numărul comenzii din XML
+   este în **Document sursă** (tabul **Alte informații**).
+2. **Verificați** liniile:
+   - dacă recepția (sau transferul dropship) comenzii **nu este încă validată** și comanda se
+     facturează pe cantitățile primite, factura **nu** se leagă de comandă: păstrează liniile din XML,
+     cu cantitățile și prețurile facturate, iar comanda rămâne „de facturat”;
+   - la fel, factura nu se leagă de o comandă deja facturată integral: regula se aplică oricând
+     comanda nu mai are nicio cantitate de facturat;
+   - după validarea recepției, factura se leagă de comandă (manual, cu câmpul **Completare automată** de
+     pe factură, sau prin importul de pe comandă, pașii 1–6), cu liniile comenzii.
+3. **Verificați** că **Referință** a rămas numărul facturii furnizorului și după legarea de comandă.
+
+![Factura SPV primită înainte de recepție: ① Completare automată goală (nelegată de comandă), ② liniile din XML](screenshots/10_factura_spv_inainte_de_receptie.png)
 
 ### Note de monografie și raportare
 
@@ -231,6 +290,8 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 - [ ] Schimbarea produsului pe un rând îl marchează „Ales manual”; „Ignoră” lasă linia neimportată.
 - [ ] După **Importă**, liniile existente au cantitatea și prețul din XML, iar produsele care nu erau
       pe comandă apar ca linii noi.
+- [ ] Pe o comandă de 10 bucăți, importați o factură de 4, apoi una de 6: comanda rămâne la 10, iar
+      facturile au 4 și 6 bucăți.
 - [ ] Prețul de furnizor (cu **Cod produs furnizor**) este actualizat pentru produsele importate, iar
       **Termenul de livrare** al liniilor de furnizor existente a rămas neschimbat (verificați cu un
       termen diferit de 1 zi pe linie înainte de import, de exemplu 9 zile; după import trebuie să fie tot 9 zile).
@@ -239,9 +300,24 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
       facturi nu creează o factură dublă.
 - [ ] Pe o comandă neconfirmată, factura nu se creează și jurnalul explică motivul.
 - [ ] Verificarea totalului apare în jurnal, pe valoarea fără TVA și pe totalul cu TVA.
+- [ ] Jurnalul **Rezultat** are contoare pe niveluri care corespund mesajelor, iar **Copiază** pune textul în clipboard.
 - [ ] O linie cu altă cotă de TVA decât în factură produce avertismentul de cotă TVA.
 - [ ] O notă de credit XML nu modifică comanda și este semnalată în jurnal.
 - [ ] La importul automat cu linii neasociate apare activitatea „Import SPV necesită verificare”.
+- [ ] La un import automat eșuat (de ex. recepție refuzată), liniile și prețurile furnizorului ale
+      comenzii rămân neschimbate, în istoric apare nota „Automatic UBL import of … failed and was
+      rolled back: …” și se creează activitatea „Import SPV necesită verificare”.
+- [ ] O linie cu preț 50 pentru `BaseQuantity` 100 (200 de bucăți, total 100) dă 0,50 pe linia
+      comenzii și în prețul de furnizor; cu `BaseQuantity` egală cu cantitatea și total 2000 pentru
+      preț 10 rămâne 10, iar jurnalul avertizează.
+- [ ] Pentru un produs facturat pe cantitatea primită, fără recepție sau cu recepție parțială,
+      factura creată are cantitatea primită, iar jurnalul arată avertismentul „se facturează pe
+      cantități primite”.
+- [ ] O factură electronică (SPV) primită înainte de validarea recepției unei comenzi facturate pe
+      cantități primite păstrează liniile din XML (cantitate și total nenule), nu e legată de comandă,
+      iar comanda rămâne „de facturat”.
+- [ ] Aceeași factură, primită după validarea recepției, se leagă de comandă cu liniile comenzii și
+      își păstrează în **Referință** numărul facturii furnizorului.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -254,10 +330,15 @@ Ce rămâne manual: verificarea rândurilor galbene/roșii în previzualizare, c
 | „Crearea facturii de furnizor a fost sărită: comanda … nu este încă confirmată…” | Comanda este în stadiul de cerere de ofertă | Confirmați comanda și relansați importul |
 | „Factura de furnizor nu a fost creată: pe comanda … nu a mai rămas nimic de facturat.” | Comanda e deja facturată sau se facturează pe cantități recepționate și nimic nu e recepționat | Verificați facturile existente; validați recepția (bifați **Validează recepția din XML**) |
 | „Factura furnizor există deja pentru această referință de factură (…)” | Factura a fost deja importată | Nu e nevoie de acțiune; folosiți **Vezi factura furnizor** |
+| Nota „Automatic UBL import of … failed and was rolled back: …” în istoricul comenzii | Importul automat a eșuat (de ex. recepție refuzată de Valuation Guard) și a fost anulat; comanda nu s-a modificat | Corectați cauza indicată în notă, apoi relansați importul manual (pașii 1–6) |
 | „Atenție: recepția … nu a putut fi validată; verificați-o manual.” | Cantitățile nu pot fi setate (de ex. produs cu lot/serie) | Completați și validați recepția manual |
 | „Cota TVA diferă pe … linie(i) …” | Furnizorul nu are poziția fiscală potrivită (intracomunitar / import), deci comanda a luat TVA-ul intern | Setați poziția fiscală pe furnizor și pe comandă, apoi creați factura |
 | Total fără TVA corect, total cu TVA diferit | Cotele de TVA ale comenzii diferă de cele din factură | Verificați poziția fiscală și taxele liniilor |
 | Factură XML în altă monedă decât comanda | Prețurile din XML se scriu în moneda comenzii, fără conversie | Importați doar pe o comandă în aceeași monedă ca factura |
+| „BaseQuantity … nu corespunde totalului liniei; prețul a fost luat ca preț unitar” | Programul furnizorului a completat greșit cantitatea de bază a prețului | Verificați totalul liniei de pe comandă față de factură; dacă prețul unitar e greșit, corectați-l pe comandă |
+| Factură din SPV în ciornă, nelegată de comandă, deși XML-ul conține numărul comenzii | Comanda nu are nimic de facturat: recepția nu e validată (facturare pe cantități primite) sau comanda e deja facturată integral | Validați recepția, apoi legați factura de comandă (**Completare automată**) sau importați-o de pe comandă; dacă comanda e deja facturată, verificați să nu fie o factură dublă |
+| Factură din SPV în ciornă, cu total 0 și fără Referință; comanda apare „Facturat” | Factura a fost legată de comandă înainte de validarea recepției (versiuni anterioare 19.0.1.5.4) | Ștergeți ciorna goală (după ce păstrați documentul SPV pe factura corectă), validați recepția și creați factura de pe comandă; de la 19.0.1.5.4 factura păstrează liniile din XML și se leagă ulterior de comandă |
+| „Linia … se facturează pe cantități primite: factura are …, documentul sursă …” | Produs cu politica de facturare pe cantitatea primită; recepția lipsește sau e parțială | Validați recepția (bifați **Validează recepția din XML**) sau corectați cantitatea facturii înainte de confirmare |
 
 ## 10. Capturi de ecran
 
@@ -274,6 +355,7 @@ Capturile sunt în `readme/screenshots/`, generate automat din `tests/test_scree
 7. `06_factura_furnizor.png` — factura furnizorului în ciornă, completată din XML (pasul 6).
 8. `07_activitate_verificare.png` — activitatea „Import SPV necesită verificare” și nota din istoric (pasul 7).
 9. `09_factura_nota_contabila.png` — nota contabilă a facturii confirmate, tab „Elemente jurnal” (pasul 6).
+10. `10_factura_spv_inainte_de_receptie.png` — factura SPV primită înainte de recepție, cu liniile din XML (pasul 8).
 
 Regenerarea capturilor:
 

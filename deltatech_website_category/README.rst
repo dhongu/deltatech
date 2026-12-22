@@ -16,11 +16,14 @@ eCommerce Product Category
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_category
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_category/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_category
-    :alt: 8 automated tests · 83% code coverage
+    :alt: 11 automated tests · 83% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Key Features
 ============
@@ -31,22 +34,18 @@ the Odoo website.
 Features:
 ---------
 
-- Provides the ability to archive public product categories.
+- Provides the ability to archive public product categories, from the
+  *Actions* menu of the eCommerce categories list.
 - Helps maintain a cleaner website navigation by removing obsolete or
-  temporary categories without deleting them.
-- Allows for easy restoration of archived categories if they are needed
-  again in the future.
-- Improves overall website category organization and user experience.
-
-Usage:
-------
-
-1. Navigate to Website > Configuration > eCommerce Categories.
-2. Select one or more categories that you want to archive.
-3. Use the archive/unarchive action on the category form to hide or show
-   it on the website.
-4. Archived categories will not appear in the shop menu or as filter
-   options on the product list page.
+  temporary categories without deleting them: archived categories no
+  longer appear in the shop category menu.
+- Archived categories can be restored at any time: show them with a
+  custom filter on *Active* in the categories list, then use
+  *Unarchive*.
+- Speeds up the shop pages of large catalogs: with the collapsible
+  category list, only the open branch of the category tree is sent with
+  the page, and the subcategories of a collapsed branch are loaded when
+  the visitor expands it. Nothing changes visually.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -58,8 +57,66 @@ Usage:
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Go to *Website > eCommerce > Products > eCommerce Categories*, check
+   the category you no longer need, open the **Actions** menu and choose
+   **Archive**. The category leaves the shop menu; its products stay in
+   their other categories.
+
+   |eCommerce Categories list: the Black Friday deals row is checked (1)
+   and the Actions menu shows Archive (2)|
+
+2. To find archived categories, open the search options (arrow at the
+   right of the search box), choose **Custom Filter...**, set the rule
+   **Active** **is not set** and click **Search**. (The *Include
+   archived* switch of the same dialog lists active and archived
+   categories together.)
+
+   |Custom Filter dialog over the categories list: the rule Active is
+   not set (1) and the Search button (2)|
+
+3. Check the archived category, open **Actions** and choose
+   **Unarchive**: it is back in the list and in the shop.
+
+   |Filtered list with one archived category checked (1), its name
+   Summer 2025 collection shown in the Display Name column, and the
+   Actions menu showing Unarchive (2)|
+
+4. In the shop, the category list shows only active categories: *Black
+   Friday deals* is gone, *Summer 2025 collection* is back. With the
+   collapsible category list (website editor, *Shop* page, *Categories*
+   > *Collapse Category Recursive*), the collapsed branches are not sent
+   with the page.
+
+   |Shop page: the Categories list (1) with All Products, Clothing,
+   Footwear and Summer 2025 collection, without Black Friday deals;
+   branches collapsed|
+
+5. Click to the right of a category name to expand its branch: the
+   subcategories are loaded from the server at that moment, with links
+   that keep the current sort order and filters.
+
+   |Categories list with the Footwear branch expanded: the expand area
+   (1) and the subcategories loaded on demand (2), Sneakers and Sandals|
+
+.. |eCommerce Categories list: the Black Friday deals row is checked (1) and the Actions menu shows Archive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/01_categorii_arhivare.png
+.. |Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/02_filtru_categorii_arhivate.png
+.. |Filtered list with one archived category checked (1), its name Summer 2025 collection shown in the Display Name column, and the Actions menu showing Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
+.. |Shop page: the Categories list (1) with All Products, Clothing, Footwear and Summer 2025 collection, without Black Friday deals; branches collapsed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/04_magazin_arbore_categorii.png
+.. |Categories list with the Footwear branch expanded: the expand area (1) and the subcategories loaded on demand (2), Sneakers and Sandals| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/05_magazin_ramura_deschisa.png
+
 Changelog
 =========
+
+19.0.1.1.3 (2026-12-09)
+-----------------------
+
+- An archived category keeps its display name in the backend list, and a
+  sub-category of an archived category keeps its full path.
+  ``parents_and_self`` dropped the inactive records, so the name came
+  out empty (#4535).
 
 19.0.1.1.2 (2026-09-29)
 -----------------------
@@ -127,10 +184,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_category>`_ project on GitHub.
 

@@ -92,6 +92,20 @@ class ProductImage(models.Model):
         )
         return {att["res_id"]: att["checksum"] for att in attachments if att["checksum"]}
 
+    def _dedup_sync_checksum(self):
+        """Aduce ``image_checksum`` la checksum-ul atașamentului, după o recodare pe loc."""
+        self.env.flush_all()
+        checksums = self._dedup_attachment_checksums()
+        for image in self:
+            self.env.cr.execute(
+                SQL(
+                    "UPDATE product_image SET image_checksum = %s WHERE id = %s",
+                    checksums.get(image.id),
+                    image.id,
+                )
+            )
+        self.invalidate_recordset(["image_checksum"])
+
     @api.model
     def _dedup_backfill_checksums(self):
         """Populează ``image_checksum`` pentru tot catalogul, dintr-un singur UPDATE.

@@ -68,12 +68,13 @@ class IapAccount(models.Model):
         # Make the POST request
         response = requests.post(url, data=data, timeout=60)
 
-        res = response.json()
-        _logger.info(f"SMS: {res}")
-
         if response.status_code == 200:
-            res = response.json()
+            try:
+                res = response.json()
+            except ValueError:
+                res = {"status": 500, "message": response.content, "data": False}
         else:
             res = {"status": 500, "message": response.content, "data": False}
+        _logger.info(f"SMS: {res}")
 
         return res

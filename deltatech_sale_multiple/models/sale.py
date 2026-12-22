@@ -55,13 +55,10 @@ class SaleOrderLine(models.Model):
         )
         if "product_uom_qty" in values:
             quantity = values["product_uom_qty"]
-        elif line and "product_uom_id" in values:
-            quantity = line.product_uom_id._compute_quantity(
-                line.product_uom_qty,
-                product_uom,
-                round=False,
-            )
         else:
+            # A change of UoM alone keeps the quantity, as standard Odoo does: the
+            # web client sends only the changed fields, so converting it here would
+            # save another quantity than the one shown on the form.
             quantity = line.product_uom_qty if line else 1.0
         values["product_uom_qty"] = self.fix_qty_multiple(
             product,

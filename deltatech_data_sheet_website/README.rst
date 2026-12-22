@@ -16,23 +16,32 @@ Product Data Sheet Website
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_data_sheet_website
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_data_sheet_website/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_data_sheet_website
+    :alt: 8 automated tests · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module extends the Odoo eCommerce product page to surface product
 documentation directly to website visitors. When a product has an
 associated data sheet or safety data sheet (managed via the **Deltatech
-Product Data Sheet** module), download buttons are automatically
-displayed on the public product page — no extra configuration required.
+Product Data Sheet** module), download links are automatically displayed
+in the **Documents** section of the public product page — no extra
+configuration required.
 
 **✨ Key features:**
 
-- Adds a **Show Data Sheet** button on the website product page when a
+- Adds a **Show Data Sheet** link on the website product page when a
   data sheet is attached to the product template.
-- Adds a **Show Safety Data Sheet** button on the website product page
+- Adds a **Show Safety Data Sheet** link on the website product page
   when a safety data sheet is attached to the product template.
-- Buttons link directly to the document, allowing visitors to open or
-  download the file in their browser.
+- The links are listed in the native **Documents** section, next to the
+  product's own documents; the section is shown even when the product
+  has no other document.
+- A click downloads the PDF, also for visitors who are not signed in.
 - Requires the ``deltatech_data_sheet`` module to manage and attach data
   sheets to products.
 
@@ -47,32 +56,67 @@ Usage
 Prerequisites
 -------------
 
-Before using this module, attach a data sheet or safety data sheet to a
-product template via **Inventory > Products > Products** (or **Sales >
-Products**), using the fields provided by the ``deltatech_data_sheet``
-module.
+The module needs no setting. Install it; it also installs
+``website_sale`` and ``deltatech_data_sheet``.
 
-Viewing data sheets on the website
-----------------------------------
+Attaching the data sheets to a product
+--------------------------------------
 
-1. Navigate to your Odoo website shop (e.g.
-   ``https://<your-domain>/shop``).
-2. Click on any product that has a data sheet or safety data sheet
-   attached.
-3. On the product detail page, locate the document section below the
-   product description.
-4. If a **Data Sheet** is attached, a **Show Data Sheet** button is
-   displayed. Click it to open or download the file.
-5. If a **Safety Data Sheet** is attached, a **Show Safety Data Sheet**
-   button is displayed alongside. Click it to open or download the
-   safety file.
+Open the product from **Sales > Products > Products** and go to the
+**Sales** tab. In the **Data Sheet** group, at the bottom of the tab,
+fill in **Data Sheet** and **Safety Data Sheet** with the PDF of each
+sheet, then save. The fields accept only public PDF attachments, so a
+file uploaded from the field can be downloaded by website visitors.
 
-The buttons are only visible when the corresponding document is set on
-the product template. Products without attached documents show no
-buttons.
+Publish the product with the **Is Published** toggle of the **eCommerce
+Shop** group.
+
+|Product form, Sales tab: the Data Sheet group with the highlighted Data
+Sheet and Safety Data Sheet fields, each filled with a PDF|
+
+Viewing the data sheets on the website
+--------------------------------------
+
+Open the product page in the shop. The **Documents** section, below
+**Add to cart**, lists a **Show Data Sheet** and a **Show Safety Data
+Sheet** link, one for each sheet set on the product. A click downloads
+the PDF, also for visitors who are not signed in.
+
+The section shows even when the product has no other product document.
+
+|Product page in the shop: the highlighted Documents section with the
+Show Data Sheet and Show Safety Data Sheet links, each with a download
+icon|
+
+When the product also has standard product documents published on the
+website (from the **Documents** smart button of the product form), the
+sheets are listed after them, in the same **Documents** list.
+
+|Product page in the shop: the Documents section lists the product's own
+document, followed by the Show Data Sheet link|
+
+Products without a data sheet show no link; without any document, the
+**Documents** section is not shown.
+
+.. |Product form, Sales tab: the Data Sheet group with the highlighted Data Sheet and Safety Data Sheet fields, each filled with a PDF| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_data_sheet_website/static/description/en/01_formular_produs_fise.png
+.. |Product page in the shop: the highlighted Documents section with the Show Data Sheet and Show Safety Data Sheet links, each with a download icon| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_data_sheet_website/static/description/en/02_pagina_produs_fise.png
+.. |Product page in the shop: the Documents section lists the product's own document, followed by the Show Data Sheet link| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_data_sheet_website/static/description/en/03_pagina_produs_documente.png
 
 Changelog
 =========
+
+19.0.1.0.3 (2026-11-23)
+-----------------------
+
+- Fix: the data sheet and safety data sheet links now show on the
+  product page even when the product has no standard document shown on
+  the product page (DATASHEETWEB-001, #3381). The links are listed with
+  the native product documents instead of inside invalid ``<hr>`` tags.
+- Docs: consultant sheet (readme/FISA_CONSULTANT.md) with RO and EN
+  screenshots; USAGE.md and DESCRIPTION.md describe the links in the
+  Documents section.
+- Tests: product page as an anonymous visitor, with one sheet, both
+  sheets, no sheet and a standard document.
 
 19.0.1.0.2 (2026-10-11)
 -----------------------

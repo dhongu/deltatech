@@ -4,6 +4,8 @@
 from odoo import api, models
 from odoo.fields import Domain
 
+from odoo.addons.web.models.models import SEARCH_PANEL_ERROR_MESSAGE
+
 
 class ProductProduct(models.Model):
     _inherit = "product.product"
@@ -54,6 +56,12 @@ class ProductProduct(models.Model):
 
         ids = [rec["id"] for rec in comodel_records] if expand else image_element_ids
         comodel_records = self._search_panel_sanitized_parent_hierarchy(comodel_records, parent_name, ids)
+
+        # Same guard as the standard range: when the panel limit is reached the
+        # tree would be cut silently (children whose parent fell out disappear),
+        # so show the standard "Too many items to display." message instead.
+        if limit and len(comodel_records) == limit:
+            return {"error_msg": str(SEARCH_PANEL_ERROR_MESSAGE)}
 
         field_range = {}
         for record in comodel_records:

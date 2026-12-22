@@ -27,7 +27,7 @@ msgstr "<span>Cod</span>"
 
 #. module: deltatech_alternative_website
 #: model_terms:ir.ui.view,arch_db:deltatech_alternative_website.product_used_for
-msgid "<span>User for:</span>"
+msgid "<span>Used for:</span>"
 msgstr "<span>Utilizat la:</span>"
 
 #. module: deltatech_alternative_website
@@ -45,9 +45,9 @@ msgstr "Categorie publică"
 msgid "Those categories are used to group similar products for e-commerce."
 msgstr ""
 "Aceste categorii sunt folosite pentru a grupa produse similare pentru "
-"e-commerce."
+"comerțul electronic."
 
 #. module: deltatech_alternative_website
 #: model:ir.model,name:deltatech_alternative_website.model_website
 msgid "Website"
-msgstr "Pagină web"
+msgstr "Site web"

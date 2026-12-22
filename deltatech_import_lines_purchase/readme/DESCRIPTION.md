@@ -8,8 +8,9 @@ wizard of `deltatech_import_lines`.
   company.
 - Only products that can be purchased are matched.
 - The unit price comes from the vendor pricelist, as for a line added by
-  hand, unless the file has a **Unit Price** or **Discount** column
-  mapped.
+  hand, unless the row has a price in a column mapped on **Unit Price**.
+  The discount of the vendor pricelist line applies too, unless the row
+  has a discount in a column mapped on **Discount (%)**.
 
 Installed automatically when both Purchase and `deltatech_import_lines`
 are installed.

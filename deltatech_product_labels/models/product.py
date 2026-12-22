@@ -3,12 +3,47 @@
 
 import textwrap
 
-from odoo import models
+from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 from odoo.tools.safe_eval import safe_eval
 
 
 class ProductTemplate(models.Model):
     _inherit = "product.template"
+
+    label_net_content = fields.Float(
+        string="Net Content",
+        digits="Product Unit",
+        help="Net quantity of the sales unit (for example 500 for a 500 g pack). Used to print the price per "
+        "unit of measure on the shelf label.",
+    )
+    label_net_content_uom_id = fields.Many2one(
+        "uom.uom",
+        string="Net Content Unit",
+        help="Unit in which the net content is expressed (g, ml, cl...).",
+    )
+    label_unit_price_uom_id = fields.Many2one(
+        "uom.uom",
+        string="Unit Price Reference",
+        help="Unit of measure of the price printed per unit (kg, l, m...). Leave empty to not print it.",
+    )
+
+    @api.constrains("label_net_content", "label_net_content_uom_id", "label_unit_price_uom_id")
+    def _check_label_unit_price(self):
+        for tmpl in self:
+            if not tmpl.label_unit_price_uom_id:
+                continue
+            if tmpl.label_net_content <= 0 or not tmpl.label_net_content_uom_id:
+                raise ValidationError(
+                    self.env._("%s: set a positive net content and its unit for the price per unit.", tmpl.name)
+                )
+            if not tmpl.label_net_content_uom_id._has_common_reference(tmpl.label_unit_price_uom_id):
+                raise ValidationError(
+                    self.env._(
+                        "%(name)s: the net content unit and the unit price reference must be of the same kind.",
+                        name=tmpl.name,
+                    )
+                )
 
     def action_open_label_layout(self):
         get_param = self.env["ir.config_parameter"].sudo().get_param

@@ -12,7 +12,7 @@ class StockPicking(models.Model):
     currency_id = fields.Many2one(
         "res.currency",
         string="Currency",
-        default=lambda self: self.env.company.currency_id,
+        related="company_id.currency_id",
     )
 
     def _compute_amount(self):

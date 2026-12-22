@@ -119,3 +119,74 @@ class TestWebsiteSaleCostPrice(WebsiteSaleCommon):
         with MockRequest(self.env, website=self.website):
             info = self.test_product.product_tmpl_id._get_combination_info(product_id=self.test_product.id)
             self.assertFalse(info["prevent_zero_price_sale"], "Should NOT be prevented because main toggle is OFF")
+
+    def _make_tax(self, price_include=False):
+        return self.env["account.tax"].create(
+            {
+                "name": f"Test Tax 20 {price_include}",
+                "amount": 20.0,
+                "amount_type": "percent",
+                "type_tax_use": "sale",
+                "price_include_override": "tax_included" if price_include else "tax_excluded",
+            }
+        )
+
+    def test_06_cost_gross_website_net(self):
+        """Gross cost (not price included tax) on a tax excluded website: the tax must be removed."""
+        self.test_product.taxes_id = [(6, 0, [self._make_tax(False).id])]
+        self.website.show_line_subtotals_tax_selection = "tax_excluded"
+        self.website.cost_price_include_tax = True
+        self.test_product.standard_price = 120.0
+        with MockRequest(self.env, website=self.website):
+            cost = self.test_product.product_tmpl_id._get_cost_price_for_comparison(self.test_product, self.website)
+        self.assertAlmostEqual(cost, 100.0)
+
+    def test_07_cost_net_website_gross_price_included_tax(self):
+        """Net cost on a tax included website, with a price included tax: the tax must be added."""
+        self.test_product.taxes_id = [(6, 0, [self._make_tax(True).id])]
+        self.website.show_line_subtotals_tax_selection = "tax_included"
+        self.website.cost_price_include_tax = False
+        self.test_product.standard_price = 100.0
+        with MockRequest(self.env, website=self.website):
+            cost = self.test_product.product_tmpl_id._get_cost_price_for_comparison(self.test_product, self.website)
+        self.assertAlmostEqual(cost, 120.0)
+
+    def test_08_list_and_cart_use_same_basis_as_page(self):
+        """Price 79, cost 60, tax 20%, margin 10%: page, list and cart must agree (allowed)."""
+        self.test_product.taxes_id = [(6, 0, [self._make_tax(False).id])]
+        self.website.show_line_subtotals_tax_selection = "tax_included"
+        self.website.cost_price_include_tax = False
+        self.website.cost_price_margin_percentage = 10.0
+        self.test_product.list_price = 79.0
+        self.test_product.standard_price = 60.0  # threshold 60 * 1.2 * 1.1 = 79.2 gross; price 94.8 gross
+        with MockRequest(self.env, website=self.website):
+            info = self.test_product.product_tmpl_id._get_combination_info(product_id=self.test_product.id)
+            self.assertFalse(info["prevent_zero_price_sale"])
+            self.assertTrue(self.test_product._is_add_to_cart_allowed())
+            self.assertTrue(self.test_product._website_show_quick_add())
+
+    def test_09_template_with_variants_quick_add(self):
+        """Template cost is 0 with several variants: the list check uses the variants costs."""
+        attribute = self.env["product.attribute"].create(
+            {
+                "name": "Size",
+                "value_ids": [(0, 0, {"name": "S"}), (0, 0, {"name": "L"})],
+            }
+        )
+        template = self.env["product.template"].create(
+            {
+                "name": "Variant product",
+                "list_price": 10.0,
+                "website_published": True,
+                "attribute_line_ids": [
+                    (0, 0, {"attribute_id": attribute.id, "value_ids": [(6, 0, attribute.value_ids.ids)]})
+                ],
+            }
+        )
+        template.product_variant_ids.write({"standard_price": 50.0})
+        self.assertEqual(len(template.product_variant_ids), 2)
+        with MockRequest(self.env, website=self.website):
+            self.assertFalse(template._website_show_quick_add())
+            # One variant below the price, one above the cost: the button stays visible.
+            template.product_variant_ids[0].standard_price = 5.0
+            self.assertTrue(template._website_show_quick_add())

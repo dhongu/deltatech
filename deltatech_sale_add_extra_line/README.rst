@@ -22,9 +22,9 @@ Sale Add Extra Line
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_add_extra_line/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-26%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-31%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_add_extra_line
-    :alt: 26 automated tests · 100% code coverage
+    :alt: 31 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -52,14 +52,21 @@ Features
   following the main line. To go back to the computed price, delete the
   extra line — it is regenerated automatically
 - **Quantity-based Calculation**: The quantity of the extra product is
-  calculated based on the quantity of the main product and a
-  configurable multiplier
+  calculated based on the quantity of the main product, converted into
+  the unit of measure of the product (20 boxes of 12 give 240 extra
+  units), and a configurable multiplier
+- **Delivered and Invoiced with the Main Line**: A service extra line (a
+  deposit, a fee, a stamp) has no delivery of its own: it is delivered
+  and invoiced together with its main line, whatever its own invoicing
+  policy. A partial delivery invoices only the extra quantity of the
+  delivered products, and a return takes it back on the credit note
 - **eCommerce Cart Support**: Orders placed from the online shop get the
   extra line as well — it is created when the main product is added to
   the cart, follows every quantity change and is removed together with
   the main line
-- **Point of Sale Integration**: Works seamlessly with both regular sale
-  orders and Point of Sale transactions
+- **Point of Sale**: The separate module
+  ``deltatech_sale_add_extra_line_pos`` adds the extra line in the Point
+  of Sale too (quantity only, the percent is not applied)
 
 How It Works
 ------------
@@ -104,10 +111,11 @@ Technical Implementation
 The module extends the standard Odoo sale order functionality by:
 
 - Adding fields to product templates for extra product configuration
-- Overriding sale order line creation methods to trigger extra line
-  addition
+- Synchronizing the extra line from the order form (onchange on the
+  order lines) and from the eCommerce cart
 - Implementing quantity and price calculation logic
-- Providing Point of Sale integration through JavaScript patches
+- Following the delivered and invoiced quantities of the main line on a
+  service extra line
 
 This automation helps businesses ensure consistency in their sales
 processes and reduces manual errors when adding related products or
@@ -252,6 +260,26 @@ Good to know
 
 Changelog
 =========
+
+19.0.1.7.0 (2026-11-28)
+-----------------------
+
+- [IMP] a service extra line (deposit, fee, stamp) is delivered and
+  invoiced together with its main line: its delivered quantity follows
+  the delivered quantity of the main line (new method *Main Line*), and
+  its quantity to invoice follows what the main line has invoiced and
+  has still to invoice, whatever the invoicing policy of the extra
+  product. Before, an extra service invoiced on ordered quantities went
+  entirely on the first invoice of a partially delivered order, and a
+  return did not take it back. An extra line with goods keeps its own
+  deliveries. The lines created before the update keep their previous
+  behavior.
+- [IMP] the quantity of the extra line is computed in the unit of
+  measure of the main product: 20 boxes of 12 give 240 extra units. A
+  price in percent of the main line is computed per unit of the product
+  as well, so its total does not change.
+- New technical field ``extra_main_line_id``: the main line of an extra
+  line.
 
 19.0.1.6.0 (2026-11-01)
 -----------------------

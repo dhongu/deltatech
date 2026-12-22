@@ -120,13 +120,13 @@ jurnalele de bancă și de numerar nebifate cu **Restricție generică**.
 
 Găsiți pe ecran: deschideți lista câmpului **Jurnal**. Verificați că jurnalul de bancă bifat la Pasul 2
 lipsește din listă. Jurnalul propus la crearea plății este și el unul permis (aici **Numerar**), chiar dacă
-jurnalul restricționat e primul jurnal de bancă al companiei. La plăți, restricția se aplică doar pe
-partenerul generic însuși, nu și pe contactele lui.
+jurnalul restricționat e primul jurnal de bancă al companiei. Restricția se aplică și plăților pe contactele (persoanele de
+contact) partenerului generic, ca la bloc la facturare.
 
 ![Plata de client în ciornă pentru Generic ①, 108,90 lei: câmpul Jurnal ② are lista deschisă, care propune doar jurnalul Numerar, fără jurnalul Bancă restricționat](../static/description/05_plata_jurnale_permise.png)
 
 Restricția se aplică și în asistentul **Înregistrare plată** deschis dintr-o factură de furnizor pe
-partenerul generic: jurnalele restricționate nu apar, iar dacă metoda de plată preferată a facturii e pe un
+partenerul generic sau pe un contact al lui: jurnalele restricționate nu apar, iar dacă metoda de plată preferată a facturii e pe un
 jurnal restricționat, asistentul propune în locul lui un jurnal permis. Facturile de client nu ajung aici,
 pentru că nu se pot valida pe partenerul generic.
 
@@ -195,6 +195,8 @@ blocarea modificărilor când protecția e activă.
 - [ ] O notă de credit de client pe **Generic** e refuzată la fel; o factură de furnizor pe **Generic** se
   validează.
 - [ ] După înlocuirea clientului cu cel real, factura se validează și nota contabilă e pe clientul real.
+- [ ] O plată nouă (sau asistentul **Înregistrare plată** dintr-o factură de furnizor) pe un contact al
+  partenerului generic, de exemplu **Generic, Magazin 1**, nu are în lista **Jurnal** jurnalele cu **Restricție generică**.
 - [ ] O plată nouă pe **Generic** din **Facturare → Clienți → Plăți** nu are în lista **Jurnal** jurnalele
   bifate cu **Restricție generică**, iar jurnalul propus implicit e unul permis.
 - [ ] **Înregistrare plată** dintr-o factură de furnizor pe **Generic** nu propune și nu listează jurnalele
@@ -211,7 +213,7 @@ blocarea modificărilor când protecția e activă.
 |---|---|---|
 | `... nu poate fi validată: „Generic" este partenerul generic, folosit pentru clienții anonimi, și este setat ca Partener ...` | Factura sau nota de credit de client are partenerul generic pe **Client** (Partener) sau pe **Adresă livrare** | Setați clientul real pe câmpul indicat și confirmați din nou |
 | `Partenerul generic „Generic" este protejat și nu poate fi modificat ...` | Utilizatorul fără **Partener generic: Editor** a modificat, arhivat sau șters partenerul generic | Închideți dialogul și renunțați la modificări; dacă modificarea e necesară, o face un administrator |
-| Jurnalul de bancă lipsește din lista **Jurnal** la plată | Partenerul plății e cel generic, iar jurnalul e bifat cu **Restricție generică** | Încasați prin jurnalul permis sau pe clientul real |
+| Jurnalul de bancă lipsește din lista **Jurnal** la plată | Partenerul plății e cel generic sau un contact al lui, iar jurnalul e bifat cu **Restricție generică** | Încasați prin jurnalul permis sau pe clientul real |
 
 ## 10. Capturi de ecran
 

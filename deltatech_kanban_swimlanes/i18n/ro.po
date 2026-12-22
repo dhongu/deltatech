@@ -1,0 +1,35 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_kanban_swimlanes
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 09:00+0000\n"
+"PO-Revision-Date: 2026-12-22 09:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_kanban_swimlanes
+#. odoo-javascript
+#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.xml:0
+msgid "Click to unfold"
+msgstr "Clic pentru a desfășura"
+
+#. module: deltatech_kanban_swimlanes
+#. odoo-javascript
+#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.js:0
+msgid "None"
+msgstr "Niciunul"
+
+#. module: deltatech_kanban_swimlanes
+#. odoo-javascript
+#: code:addons/deltatech_kanban_swimlanes/static/src/kanban_swimlanes.xml:0
+msgid "Total"
+msgstr "Total"

@@ -71,3 +71,87 @@ class TestPalletIssues(TransactionCase):
         self.assertEqual(template.pallet_price, 30 + 10 * 6)
         template.pallet_qty_min = 5
         self.assertEqual(template.pallet_price, 30 + 5 * 6)
+
+    def test_pallet_status_uses_commercial_partner(self):
+        # #4544: invoice issued to a child invoice address must still show the customer's pallets
+        self.pallet.categ_id = self.env["product.category"].create({"name": "Pallets", "pallet": True})
+        invoice_address = self.env["res.partner"].create(
+            {"name": "Test Pallet Invoice", "type": "invoice", "parent_id": self.partner.id}
+        )
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "partner_invoice_id": invoice_address.id,
+                "order_line": [(0, 0, {"product_id": self.pallet.id, "product_uom_qty": 2})],
+            }
+        )
+        order.action_confirm()
+        self.env.flush_all()  # sale.report is a SQL view
+        invoice = self.env["account.move"].create({"move_type": "out_invoice", "partner_id": invoice_address.id})
+
+        action = invoice.show_pallets_status()
+        lines = self.env["sale.report"].search(action["domain"])
+        self.assertTrue(lines)
+        self.assertEqual(lines.order_reference, order)
+
+    def _pallet_qty(self, order_form):
+        return sum(
+            order_form.order_line.edit(i).product_uom_qty
+            for i in range(len(order_form.order_line))
+            if order_form.order_line.edit(i).product_id == self.pallet
+        )
+
+    def test_pallets_on_summed_quantity_of_lines(self):
+        # #4523: two products sharing a pallet, 6 + 6 units at 10 per pallet -> 1 pallet
+        other = self.env["product.product"].create(
+            {
+                "name": "Bricks B",
+                "type": "consu",
+                "list_price": 5,
+                "pallet_product_id": self.pallet.id,
+                "pallet_qty_min": 10,
+            }
+        )
+        order_form = Form(self.env["sale.order"])
+        order_form.partner_id = self.partner
+        with order_form.order_line.new() as line:
+            line.product_id = self.product
+            line.product_uom_qty = 6
+        self.assertEqual(self._pallet_qty(order_form), 0)
+        with order_form.order_line.new() as line:
+            line.product_id = other
+            line.product_uom_qty = 6
+        self.assertEqual(self._pallet_qty(order_form), 1)
+
+        order = order_form.save()
+        pallet_line = order.order_line.filtered(lambda sol: sol.product_id == self.pallet)
+        self.assertEqual(pallet_line.product_uom_qty, 1)
+        self.assertTrue(pallet_line.is_pallet_line)
+
+    def test_pallets_summed_with_different_minimum_quantities(self):
+        # #4523: 5 units at 10 per pallet + 10 units at 20 per pallet = 1 full pallet
+        other = self.env["product.product"].create(
+            {
+                "name": "Blocks",
+                "type": "consu",
+                "list_price": 5,
+                "pallet_product_id": self.pallet.id,
+                "pallet_qty_min": 20,
+            }
+        )
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [
+                    (0, 0, {"product_id": self.product.id, "product_uom_qty": 5}),
+                    (0, 0, {"product_id": other.id, "product_uom_qty": 10}),
+                ],
+            }
+        )
+        pallets = order.recompute_pallet_lines(delete_if_under=True)
+        self.assertEqual(pallets[self.pallet.id]["product_uom_qty"], 1)
+        pallets = order.recompute_pallet_lines(delete_if_under=False)
+        self.assertEqual(pallets[self.pallet.id]["product_uom_qty"], 1)
+        order.order_line.filtered(lambda sol: sol.product_id == other).product_uom_qty = 11
+        self.assertEqual(order.recompute_pallet_lines(delete_if_under=True)[self.pallet.id]["product_uom_qty"], 1)
+        self.assertEqual(order.recompute_pallet_lines(delete_if_under=False)[self.pallet.id]["product_uom_qty"], 2)

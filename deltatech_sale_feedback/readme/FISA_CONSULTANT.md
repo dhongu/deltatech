@@ -5,7 +5,7 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 
 **Modul:** `deltatech_sale_feedback`
 **Utilizator principal:** Responsabil vânzări / marketing, administrator Odoo
-**Prioritate:** 🟢 Scăzută (pe 19.0 trimiterea nu funcționează încă; modulul nu atinge documentele contabile)
+**Prioritate:** 🟢 Scăzută (modulul nu atinge documentele contabile)
 
 ---
 
@@ -17,10 +17,7 @@ cantitatea și trei linkuri de evaluare (*Satisfied*, *Not satisfied*, *Highly D
 Un clic pe un link înregistrează evaluarea clientului pe produsul respectiv, prin pagina standard de
 evaluare a Odoo. Evaluările adunate arată ce produse mulțumesc clienții și care generează reclamații.
 
-**Pe 19.0 trimiterea nu funcționează.** Codul folosește încă două funcții Odoo care nu mai există în
-versiunea 19, așa că atât acțiunea programată, cât și trimiterea manuală se opresc cu eroare
-(vezi pasul 5 și secțiunea 9). Fișa descrie configurarea și comportamentul actual, ca reper pentru
-consultant până la portarea completă.
+Trimiterea respectă opțiunea de pe companie și șablonul ales pentru ea (vezi pasul 1).
 
 ## 2. Bază legală și context
 
@@ -46,7 +43,7 @@ Modulul nu folosește conturi contabile și nu generează note contabile. Pentru
 - o factură client postată, cu cel puțin două linii de produs (în capturi: *Magazin Exemplu SRL*,
   *Cafea boabe 1 kg* și *Filtre hârtie (100 buc.)*);
 - un client cu adresă de e-mail;
-- opțional, adresa site-ului completată pe companie (câmpul **Website**): după portare, linkurile
+- opțional, adresa site-ului completată pe companie (câmpul **Website**): linkurile
   din e-mailul de feedback o folosesc doar dacă nici factura, nici compania nu au un site cu domeniu
   setat.
 
@@ -66,8 +63,10 @@ Deschideți **Vânzări → Configurare → Setări**, secțiunea **Facturare**.
 **E-mail feedback după vânzare**; sub bifă apare câmpul **Șablon e-mail solicitare feedback**, cu
 șablonul modulului, *Factură: solicitare feedback*. Apăsați **Salvează**.
 
-Bifa și șablonul ales se salvează pe companie, dar trimiterea nu le citește: e-mailul folosește
-întotdeauna șablonul modulului, oricare ar fi setarea.
+Bifa și șablonul ales se salvează pe companie și sunt citite de trimitere: acțiunea programată ia
+doar facturile companiilor cu bifa activă, iar fiecare factură folosește șablonul companiei ei
+(dacă șablonul lipsește, se folosește cel al modulului). Trimiterea manuală de pe factură folosește
+aceleași șabloane, indiferent de bifă.
 
 ![Setările aplicației Vânzări, secțiunea Facturare: blocul marcat are bifa E-mail feedback după vânzare activă și câmpul Șablon e-mail solicitare feedback cu valoarea Factură: solicitare feedback](../static/description/01_setari_feedback.png)
 
@@ -85,11 +84,8 @@ deci se schimbă doar de aici.
 Deschideți **Setări → Tehnic → Automatizare → Acțiuni planificate** și căutați
 **Solicitare feedback**. Acțiunea rulează o dată pe zi, ca OdooBot, și vine **inactivă** la
 instalare: comutatorul **Activ** trebuie pornit ca trimiterea automată să înceapă. La fiecare
-rulare, acțiunea ia toate facturile client cu data facturii egală cu „azi minus numărul de zile"
+rulare, acțiunea ia facturile client ale companiilor cu bifa activă, cu data facturii egală cu „azi minus numărul de zile"
 din pasul 2, indiferent de stare (inclusiv ciornele), și trimite câte un e-mail pentru fiecare.
-
-Pe 19.0, nu activați acțiunea: fiecare rulare se oprește cu eroarea din pasul 5. Nici
-**Rulează manual** nu merge, chiar dacă nu există facturi la data respectivă.
 
 ![Acțiunea planificată Solicitare feedback, pe modelul Înregistrare jurnal, rulată zilnic de OdooBot: comutatorul Activ este oprit (marcat cu 1), iar în tab-ul Cod apare apelul model.cron_request_feedback() (marcat cu 2)](../static/description/03_actiune_programata.png)
 
@@ -102,28 +98,17 @@ exemplu notele de credit) sunt sărite.
 
 ![Factura client INV/2026/00001 pentru Magazin Exemplu SRL, postată, cu două linii (Cafea boabe 1 kg și Filtre hârtie), cu meniul Acțiuni deschis și intrarea Solicitare feedback marcată](../static/description/04_meniu_actiuni_factura.png)
 
-### Pasul 5 — Rezultatul pe 19.0: eroare la trimitere
-
-Pe 19.0, după **Solicitare feedback** apare dialogul de eroare **Ups!** și nu pleacă niciun e-mail.
-În **Vezi detalii tehnice**, cauza este `'ir.model.data' object has no attribute 'xmlid_to_res_id'`:
-codul modulului caută șablonul printr-o funcție Odoo care nu mai există în versiunea 19. Apăsați
-**Închide**; factura rămâne neschimbată.
-
-![Factura INV/2026/00001 cu dialogul de eroare Ups! deschis: mesajul Ceva nu a mers bine, linkul Vezi detalii tehnice și butonul Închide](../static/description/05_eroare_trimitere.png)
-
-### Pasul 6 — Șablonul e-mailului
+### Pasul 5 — Șablonul e-mailului
 
 Șablonul se vede în **Setări → Tehnic → Email → Șabloane**, *Factură: solicitare feedback*. Corpul
 e-mailului parcurge liniile facturii: liniile de secțiune și notele apar ca titluri, iar fiecare
 linie de produs are imaginea, linkul către produs, cantitatea și cele trei linkuri de evaluare.
-Subiectul, expeditorul, destinatarul și limba folosesc încă sintaxa veche `${...}`, pe care Odoo 19
-nu o mai interpretează. Corpul e-mailului este doar în engleză: traducerea română din modul e făcută
+Subiectul, expeditorul, destinatarul (clientul facturii) și limba clientului folosesc sintaxa
+`{{ ... }}` din Odoo 19 și sunt randate la trimitere. Corpul e-mailului este doar în engleză: traducerea română din modul e făcută
 pe versiunea veche a șablonului și nu se aplică.
 
 Atenție la **Previzualizare**: pentru fiecare linie de produs afișată, șablonul creează o evaluare
 nouă pe produs, ca să genereze linkul. O previzualizare lasă deci evaluări goale pe produse.
-
-![Șablonul Factură: solicitare feedback pe modelul Înregistrare jurnal: subiectul în sintaxa veche ${object.company_id.name} (Ref ${object.name or 'n/a' }), iar în tab-ul Conținut textul în engleză Dear, Please take a moment to rate our products și blocul repetat pe liniile facturii](../static/description/06_sablon_email.png)
 
 ### Note de monografie și raportare
 
@@ -140,24 +125,24 @@ Modulul nu generează note contabile (Dr/Cr). Evaluările se salvează ca înreg
 | `website_sale` | Pagina produsului din magazin, spre care duce linkul din e-mail |
 | `mail` | Șablonul de e-mail și trimiterea |
 
-**Ce e automat:** alegerea facturilor după data facturii (acțiunea programată, după activare).
+**Ce e automat:** alegerea facturilor după data facturii și după bifa companiei (acțiunea programată, după activare).
 
-**Ce va face după portarea pe 19.0:** linkurile din e-mailul de feedback folosesc domeniul site-ului
+**Linkurile:** linkurile din e-mailul de feedback folosesc domeniul site-ului
 facturii sau al companiei, dacă e setat; câmpul **Website** de pe companie se folosește doar în lipsa
 lui. Celelalte e-mailuri nu sunt modificate de modul și au linkurile din Odoo standard.
 
 **Ce rămâne manual:** activarea acțiunii programate, numărul de zile și trimiterea pe facturi
-anume. Bifa din setări nu pornește și nu oprește nimic.
+anume. Bifa din setări nu activează acțiunea programată, doar o limitează la companiile bifate.
 
 ## 8. Verificări pentru consultant
 
 - [ ] În **Vânzări → Configurare → Setări → Facturare**, bifa **E-mail feedback după vânzare** se
   salvează, iar șablonul afișat este *Factură: solicitare feedback*.
 - [ ] Parametrul `sale.days_request_feedback` există și are numărul de zile convenit cu clientul.
-- [ ] Acțiunea planificată **Solicitare feedback** e inactivă pe 19.0 (de pornit doar după portarea
-  completă).
-- [ ] Pe o factură client, **Acțiuni → Solicitare feedback** este disponibilă; pe 19.0, apăsarea ei
-  dă eroarea din pasul 5, fără să modifice factura.
+- [ ] Acțiunea planificată **Solicitare feedback** e activată doar după ce clientul a stabilit zilele și
+  companiile cu bifa activă.
+- [ ] Pe o factură client, **Acțiuni → Solicitare feedback** este disponibilă și trimite e-mailul cu șablonul
+  companiei, cu subiectul și destinatarul randate.
 - [ ] După instalare, e-mailurile trimise din alte șabloane (factură, livrare, AWB) au aceleași linkuri
   ca în Odoo standard (domeniul site-ului, dacă e setat, altfel `web.base.url`); modulul nu le mai
   modifică.
@@ -168,8 +153,6 @@ anume. Bifa din setări nu pornește și nu oprește nimic.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| **Ups!** / `'ir.model.data' object has no attribute 'xmlid_to_res_id'` la **Solicitare feedback** | Pe 19.0, codul folosește o funcție Odoo eliminată | Nu folosiți trimiterea până la portarea completă a modulului; acțiunea programată rămâne inactivă |
-| Aceeași eroare în jurnalul acțiunii programate | Acțiunea **Solicitare feedback** a fost activată pe 19.0 | Opriți comutatorul **Activ** |
 | *Base URL must be a string* la e-mailul AWB sau la alt e-mail, *Cannot mix str and bytes* la SMS | Versiunile până la 19.0.1.0.8 goleau adresa bazei pentru utilizatorul care trimitea un e-mail dintr-un șablon, pe o companie cu site completat | Actualizați modulul la 19.0.1.0.9 sau mai nou |
 
 ## 10. Capturi de ecran
@@ -185,8 +168,6 @@ planul de conturi RO și moneda RON:
 | `02_parametru_zile.png` | Parametrul de sistem `sale.days_request_feedback` = 3 |
 | `03_actiune_programata.png` | Acțiunea planificată Solicitare feedback, inactivă |
 | `04_meniu_actiuni_factura.png` | Factura client cu meniul Acțiuni deschis pe Solicitare feedback |
-| `05_eroare_trimitere.png` | Dialogul de eroare Ups! după Solicitare feedback, pe 19.0 |
-| `06_sablon_email.png` | Șablonul Factură: solicitare feedback |
 
 Regenerare:
 
@@ -198,12 +179,10 @@ python3 odoo/odoo-bin -c odoo.conf -d <db> \
 
 ## 11. Observații pentru manual
 
-- Pe 19.0, modulul se prezintă clientului ca nefuncțional la trimitere; nu se promite feedback automat
-  până la portare.
-- Bifa **E-mail feedback după vânzare** și șablonul ales în setări nu au efect; manualul nu trebuie
-  să le prezinte ca mod de pornire a trimiterii.
+- Bifa **E-mail feedback după vânzare** limitează acțiunea programată la compania respectivă, iar
+  șablonul ales pe companie se folosește la trimitere; manualul le prezintă împreună.
 - Numărul de zile se schimbă doar din parametrii de sistem, în modul dezvoltator.
-- Acțiunea programată ia și facturile în ciornă sau anulate din ziua respectivă.
+- Acțiunea programată ia și facturile în ciornă sau anulate din ziua respectivă (neschimbat).
 - Corpul e-mailului este doar în engleză, și pentru clienții români.
 - Previzualizarea șablonului creează evaluări goale pe produse.
 

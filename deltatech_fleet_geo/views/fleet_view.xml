@@ -14,6 +14,43 @@
         </field>
     </record>
 
+    <record id="fleet_location_tree" model="ir.ui.view">
+        <field name="name">fleet.location.list.geo</field>
+        <field name="model">fleet.location</field>
+        <field name="inherit_id" ref="deltatech_fleet.fleet_location_tree" />
+        <field name="arch" type="xml">
+            <field name="type" position="after">
+                <field name="lat" optional="show" />
+                <field name="lng" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_location_tree" model="ir.ui.view">
+        <field name="name">fleet.vehicle.location.list.geo</field>
+        <field name="model">fleet.vehicle.location</field>
+        <field name="inherit_id" ref="deltatech_fleet.fleet_vehicle_location_tree" />
+        <field name="arch" type="xml">
+            <field name="date" position="after">
+                <field name="lat" optional="show" />
+                <field name="lng" optional="show" />
+                <field name="speed" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_location_form" model="ir.ui.view">
+        <field name="name">fleet.vehicle.location.form.geo</field>
+        <field name="model">fleet.vehicle.location</field>
+        <field name="inherit_id" ref="deltatech_fleet.fleet_vehicle_location_form" />
+        <field name="arch" type="xml">
+            <field name="date" position="after">
+                <field name="lat" />
+                <field name="lng" />
+                <field name="speed" />
+            </field>
+        </field>
+    </record>
 
     <record id='fleet_route_form' model='ir.ui.view'>
         <field name="name">fleet.route.form</field>

@@ -51,7 +51,9 @@ class SmsSms(models.AbstractModel):
             .with_context(sms_skip_msg_notification=True)
         )
 
-        for iap_state, results_group in tools.groupby(results, key=lambda result: result["state"]):
+        for (iap_state, failure_reason), results_group in tools.groupby(
+            results, key=lambda result: (result["state"], result.get("failure_reason"))
+        ):
             uuids = list(result["uuid"] for result in results_group)
             sms_sudo = all_sms_sudo.filtered(lambda s, list_uuids=list(uuids): s.uuid in list_uuids)
             if success_state := self.IAP_TO_SMS_STATE_SUCCESS.get(iap_state):
@@ -59,11 +61,15 @@ class SmsSms(models.AbstractModel):
                 to_delete = {"to_delete": True} if unlink_sent else {}
                 sms_sudo.write({"state": success_state, "failure_type": False, **to_delete})
             else:
-                failure_type = self.IAP_TO_SMS_FAILURE_TYPE.get(iap_state, "unknown")
+                failure_type = SmsApi.PROVIDER_TO_SMS_FAILURE_TYPE.get(iap_state, "unknown")
                 if failure_type != "unknown":
-                    sms_sudo.sms_tracker_id._action_update_from_sms_state("error", failure_type=failure_type)
+                    sms_sudo.sms_tracker_id._action_update_from_sms_state(
+                        "error", failure_type=failure_type, failure_reason=failure_reason
+                    )
                 else:
-                    sms_sudo.sms_tracker_id._action_update_from_provider_error(iap_state)
+                    sms_sudo.sms_tracker_id.with_context(
+                        sms_known_failure_reason=failure_reason
+                    )._action_update_from_provider_error(iap_state)
                 to_delete = {"to_delete": True} if unlink_failed else {}
                 sms_sudo.write({"state": "error", "failure_type": failure_type, **to_delete})
 

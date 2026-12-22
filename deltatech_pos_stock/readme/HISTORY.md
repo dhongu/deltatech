@@ -1,3 +1,20 @@
+## 19.0.1.2.7 (2026-12-10)
+
+- Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.
+
+## 19.0.1.2.6 (2026-12-07)
+
+- **Fix: no empty badge on non-storable products.** With *Show stock* ticked and *Show price*
+  unticked, products that do not track inventory showed an empty dark badge on their card;
+  the badge is now rendered only when it has a price or a quantity to show
+  ([#4364](https://github.com/dhongu/deltatech/issues/4364)).
+
+## 19.0.1.2.5 (2026-11-28)
+
+- Romanian translation completed (the Quantity shown setting and the out-of-stock warning).
+- Description: the on hand / available choice and the out-of-stock warning are listed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 ## 19.0.1.2.4 (2026-10-25)
 
 - Tests: the POS badge tests open the register by the button's class, so they also pass

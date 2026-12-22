@@ -1,3 +1,26 @@
+## 19.0.1.2.18 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.1.2.17 (2026-12-03)
+
+- **Fix: the receipt no longer overwrites the vendor price with a price in the wrong unit.**
+  When "Update product price" is on, the price of the receipt (expressed in the product unit)
+  is converted to the unit of the vendor price before it is written, as already done on order
+  confirmation and bill posting. A vendor price of 120 per dozen is no longer replaced by 10.
+  Refs #3588.
+
+## 19.0.1.2.16 (2026-11-20)
+
+- **Fix: the upgrade no longer fails when the template still has a numeric
+  `last_purchase_price`** (#3587). The migration to 19.0.1.2.6 assigned the
+  numeric template price to the company-dependent (`jsonb`) column of the
+  variants, which raised a type error, or a missing-column error when the
+  column did not exist yet. The column is now created if missing, the value is
+  written under the company key (every company for a shared template), a value
+  already migrated is kept, and all active variants of a multi-variant template
+  receive the price instead of losing it.
+
 ## 19.0.1.2.15 (2026-11-12)
 
 - **Change: editing the price on a vendor line (`product.supplierinfo`) no

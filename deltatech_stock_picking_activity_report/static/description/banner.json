@@ -6,5 +6,6 @@
     "Full audit log of field & line changes",
     "Activity report in Inventory Reporting",
     "Auto-cleanup of records older than 2 months"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/05_grafic_stari.png", "crop": [0, 0, 844]}
 }

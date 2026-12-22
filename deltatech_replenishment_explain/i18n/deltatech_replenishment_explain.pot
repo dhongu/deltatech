@@ -409,3 +409,19 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_replenishment_explain.replenishment_explanation
 msgid "▆ To order"
 msgstr ""
+
+#. module: deltatech_replenishment_explain
+#: model_terms:ir.ui.view,arch_db:deltatech_replenishment_explain.replenishment_explanation
+msgid "Auto"
+msgstr ""
+
+#. module: deltatech_replenishment_explain
+#: model_terms:ir.ui.view,arch_db:deltatech_replenishment_explain.replenishment_explanation
+msgid "Manual"
+msgstr ""
+
+#. module: deltatech_replenishment_explain
+#. odoo-python
+#: code:addons/deltatech_replenishment_explain/models/stock_orderpoint.py:0
+msgid "Select a single reordering rule to see why it is replenished."
+msgstr ""

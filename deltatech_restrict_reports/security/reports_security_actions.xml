@@ -2,17 +2,45 @@
 <odoo>
 
     <!--
-        Restrict the reporting menus themselves to users with at least one of
-        the two access groups: hides an otherwise permanently-empty screen
-        from everyone else. Actual data visibility is enforced by the ir.rule
-        in reports_security_rules.xml regardless of entry point - this is UX
-        only. group_restrict_reports_all implies group_restrict_reports_own,
-        so both tiers see the menu.
+        Hide the Sales Analysis / Invoice Analysis menus from users in neither
+        access group: they would only open a permanently-empty report. The
+        groups go on the menus because ir.ui.menu._visible_menu_ids() filters
+        only on the menu's own group_ids (and read access to the action's
+        model); an action's group_ids do not hide the menus that point to it
+        (dhongu/deltatech#4220). The groups also stay on the actions, which
+        filters their contextual bindings. Actual data visibility is enforced
+        by the ir.rule in reports_security_rules.xml regardless of entry
+        point - this is UX only. group_restrict_reports_all implies
+        group_restrict_reports_own, so both tiers see the menus.
 
-        These actions are declared by sale/account in files without
-        noupdate="1", so this override re-applies on every module update
-        (-u), not only on install.
+        When all four Sales > Reporting entries are hidden, Odoo also hides
+        their now-empty parent menu (sale.menu_sale_report).
+
+        These menus and actions are declared by sale/account in files without
+        noupdate="1" and without a groups attribute on the menus, so this
+        override re-applies on every module update (-u), not only on install,
+        and is not reset by an update of sale/account.
     -->
+
+    <record id="sale.menu_reporting_sales" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('deltatech_restrict_reports.group_restrict_reports_own')])]" />
+    </record>
+
+    <record id="sale.menu_reporting_salespeople" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('deltatech_restrict_reports.group_restrict_reports_own')])]" />
+    </record>
+
+    <record id="sale.menu_reporting_product" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('deltatech_restrict_reports.group_restrict_reports_own')])]" />
+    </record>
+
+    <record id="sale.menu_reporting_customer" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('deltatech_restrict_reports.group_restrict_reports_own')])]" />
+    </record>
+
+    <record id="account.menu_action_account_invoice_report_all" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('deltatech_restrict_reports.group_restrict_reports_own')])]" />
+    </record>
 
     <record id="sale.action_order_report_all" model="ir.actions.act_window">
         <field name="group_ids" eval="[(6, 0, [ref('deltatech_restrict_reports.group_restrict_reports_own')])]" />

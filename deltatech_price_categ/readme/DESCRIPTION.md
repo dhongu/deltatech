@@ -21,10 +21,13 @@ Key Features
 4.  **Price Issue Monitoring**:
     *   Includes a calculated field to detect inconsistencies in the price hierarchy (e.g., if a Gold price is higher than a Silver price).
 
+5.  **Multi-company**:
+    *   The tier prices and the price issue flag are computed for the current company, using the cost, last purchase price and taxes of that company; the percentages and the base price method are shared by all companies.
+
 Usage
 =====
 
-1.  Open a **Product Template** and navigate to the **Sales** or **Inventory** tab where the new price fields are located.
+1.  Open a **Product Template** and the new price fields are in the **General Information** tab.
 2.  Select the **Base Price** method (List Price, Cost, or Last Purchase).
 3.  Enter the percentage markups for each tier (Bronze Percent, Silver Percent, etc.).
 4.  The system will automatically compute and display the resulting tier prices.

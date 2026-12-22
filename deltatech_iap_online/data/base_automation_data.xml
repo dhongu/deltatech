@@ -23,6 +23,13 @@ result = answer.get('result') or {}
 service = record.x_service_id
 if 'balance' in answer:
     service.write({'x_balance': answer.get('balance') or 0})
+    # The services of a shared wallet have one balance: written on all of them, from the same server
+    codes = answer.get('wallet_services') or []
+    if codes and service.x_server:
+        server = service.x_server.rstrip('/')
+        for sibling in env['x_iap_online_service'].search([('x_code', 'in', codes), ('id', '!=', service.id)]):
+            if sibling.x_token and (sibling.x_server or '').rstrip('/') == server:
+                sibling.write({'x_balance': answer.get('balance') or 0})
 # Credit usage: an older server sends no cost; the history then starts with its update
 usage = {}
 if 'cost' in answer:

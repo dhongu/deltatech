@@ -1,4 +1,25 @@
+## 19.0.1.1.4 (2026-12-19)
+
+- Fix: the names of the pages in `/llms.txt` are now written in the language of the site. The name of a page is
+  the name of its view, which is not translated, so a Romanian site listed "Contact Us"; the name of the menu
+  item that points to the page (translated) is used now, and the file is generated in the default language
+  of the website.
+
+## 19.0.1.1.3 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # History
+
+## 19.0.1.1.2 (2026-12-03)
+
+- Documentation: the consultant sheet and the usage steps now say that pages with restricted visibility are left
+  out of `/llms.txt` (new check, troubleshooting row and screenshot); screenshots regenerated.
+
+## 19.0.1.1.1 (2026-12-03)
+
+- Fix: pages whose visibility is restricted (logged-in users, a group or a password) are no longer listed
+  in the public `/llms.txt`, nor used for its default summary.
 
 ## 19.0.1.1.0 (2026-11-02)
 

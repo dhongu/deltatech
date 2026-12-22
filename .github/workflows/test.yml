@@ -12,6 +12,9 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - "19.0*"
+    # No `paths-ignore` here: "tests passed" is a required check on 19.0, and a workflow
+    # skipped by a path filter never reports it, so a PR with only banners or documentation
+    # stayed blocked (#4756). plan_tests.py drops those files: no shard runs, the check passes.
   # No run on push to 19.0: the PR already ran these tests. The nightly run tests the
   # whole repo (plan_tests.py: any event other than push/PR is a full run) and
   # uploads a complete report. Schedules only fire on the default branch (19.0).
@@ -99,6 +102,10 @@ jobs:
         ports:
           - 5432:5432
 
+    env:
+      # Fallback when the OCA wheelhouse (the index of the image) is unreachable: pip skips
+      # an index that does not answer and takes the PyPI packages from here.
+      PIP_EXTRA_INDEX_URL: https://pypi.org/simple
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,4 +1,40 @@
+## 19.0.3.12.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # Changelog
+
+## 19.0.3.12.7 (2026-12-03)
+
+- Fix: the 19.0.3.0.0 migration from partners to employees now works per deduction company: the
+  employee is searched and created in the company of the deduction and the update only touches the
+  deductions of that company, instead of giving one employee to the deductions of all companies
+  that share a work contact (#3385).
+
+## 19.0.3.12.6 (2026-11-28)
+
+- The totals of an expenses deduction (**Total Amount**, **Vouchers Amount**, **Total Diem** and
+  **Difference**) now depend on the tax and subtotal amounts of the lines, so editing the amount of an
+  existing line no longer leaves stale totals in the cache of the same transaction.
+
+## 19.0.3.12.5 (2026-11-26)
+
+- Moving a **supplier payment allocation** to a line of a done or cancelled deduction is refused, as
+  on create: the destination deduction is now checked as well as the source one (#3975).
+
+## 19.0.3.12.4 (2026-11-20)
+
+- An expense entered with the **gross receipt amount** and a single percentage tax excluded from price
+  keeps the receipt total: the one-cent rounding difference between the rounded base and the recomputed
+  VAT is absorbed in the VAT of the draft receipt, so a settlement with an advance equal to the receipt
+  no longer generates a cash move for a non-existent difference. Open settlements are recomputed on update.
+
+## 19.0.3.12.3 (2026-11-20)
+
+- An **Employee** without any accounting group can create and open an expenses deduction again: the
+  default cash/diem journal, the settlement mode change and the currency of the journal no longer need
+  read access to journals (no more "You are not allowed to access 'Journal'"), and the form hides the
+  journal fields from those without accounting rights. The employee gets no extra rights.
 
 ## 19.0.3.12.2 (2026-11-18)
 

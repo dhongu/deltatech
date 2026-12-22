@@ -115,13 +115,14 @@ salvarea și trimiterea mesajului. Mesajele deja postate nu se modifică.
 
 ### Pasul 5 — Adresa companiei ca expeditor
 
-Opțiunea nu are un câmp în ecranul **Setări**: se activează din parametrul de sistem
-**Setări → Tehnic → Parametri → Parametri sistem**, cu cheia `mail.use_company_email` și valoarea
-`True`.
+Opțiunea se activează bifând **Use Company Email** în **Setări → Discuss**, secțiunea *Emails*;
+bifa setează parametrul de sistem `mail.use_company_email` (vizibil și în
+**Setări → Tehnic → Parametri → Parametri sistem**).
 
-Cu parametrul activ, mesajele postate și e-mailurile din coadă pleacă de la adresa companiei
-autorului, cu numele companiei. Expeditorul ales explicit (un e-mail primit, un șablon cu expeditor
-propriu) nu se schimbă. Dacă firma nu are adresă de e-mail, postarea unui mesaj se oprește cu un
+Cu opțiunea activă, mesajele postate sunt create cu adresa companiei autorului (numele companiei și
+adresa ei) ca expeditor; expeditorul ales explicit (un e-mail primit, un șablon cu expeditor propriu)
+rămâne pe mesaj. E-mailurile din coadă pleacă mereu de la adresa companiei autorului, indiferent de
+expeditorul avut. Dacă firma nu are adresă de e-mail, postarea unui mesaj se oprește cu un
 mesaj de eroare.
 
 ![Parametrul de sistem mail.use_company_email cu valoarea True, cu câmpurile Cheie și Valoare evidențiate 1 și 2](../static/description/05_parametru_email_companie.png)
@@ -140,7 +141,7 @@ Modulul nu generează note contabile (Dr/Cr) și nu are rapoarte tipăribile.
 **Ce e automat:** alegerea regulilor potrivite la fiecare e-mail, înlocuirea destinatarilor și a
 expeditorului, înlocuirea textului la postare.
 
-**Ce rămâne manual:** crearea regulilor, activarea parametrului de sistem, ștergerea regulilor de
+**Ce rămâne manual:** crearea regulilor, bifarea opțiunii **Use Company Email** în **Setări → Discuss**, ștergerea regulilor de
 redirecționare când baza de test devine bază de producție.
 
 ## 8. Verificări pentru consultant
@@ -152,6 +153,8 @@ redirecționare când baza de test devine bază de producție.
 - [ ] O regulă `Sender` schimbă expeditorul e-mailurilor trimise.
 - [ ] Un mesaj postat care conține textul din **Corpul mesajului** apare în chatter cu textul din
   **Substituire**.
+- [ ] Bifa **Use Company Email** din **Setări → Discuss**, salvată, setează parametrul `mail.use_company_email` pe `True` (verificați în **Parametri sistem**).
+- [ ] Un mesaj postat cu textul `<b>literal</b>`, care nu se potrivește nicio regulă din **Substituire corp**, afișează etichetele ca text, nu ca formatare.
 - [ ] Cu `mail.use_company_email` = `True`, mesajul postat are ca expeditor adresa companiei.
 - [ ] Un utilizator cu *Administrare: Drepturi de acces*, dar fără *Setări*, în modul dezvoltator,
   vede lista regulilor, dar la salvarea unei reguli primește o eroare de acces.
@@ -194,7 +197,7 @@ Regenerare:
   bazele de test, dar trebuie ștearsă înainte de folosirea în producție.
 - Regulile sunt comune tuturor companiilor din baza de date.
 - Coloana și câmpul **Type**, cu valorile `Receiver` și `Sender`, nu sunt traduse în română.
-- Opțiunea de adresă a companiei se activează doar din parametrii de sistem.
+- Opțiunea de adresă a companiei se activează din bifa **Use Company Email** (**Setări → Discuss**), care setează parametrul de sistem `mail.use_company_email`.
 
 ---
 

@@ -18,7 +18,7 @@ msgstr ""
 #. module: deltatech_invoice_to_draft
 #: model:res.groups,name:deltatech_invoice_to_draft.group_reset_to_draft_account_move
 msgid "Can reset account move to draft"
-msgstr "Poate reseta înregistrarea contabilă la schiță"
+msgstr "Poate readuce înregistrările contabile în ciornă"
 
 #. module: deltatech_invoice_to_draft
 #: model_terms:ir.ui.view,arch_db:deltatech_invoice_to_draft.invoice_form
@@ -28,10 +28,10 @@ msgstr "Anulează înregistrarea"
 #. module: deltatech_invoice_to_draft
 #: model:ir.model,name:deltatech_invoice_to_draft.model_account_move
 msgid "Journal Entry"
-msgstr "Înregistrare de jurnal "
+msgstr "Notă contabilă"
 
 #. module: deltatech_invoice_to_draft
 #. odoo-python
 #: code:addons/deltatech_invoice_to_draft/models/account_move.py:0
 msgid "Your user is not allowed to reset journal entries to draft."
-msgstr "Utilizatorul dumneavoastră nu are dreptul să reseteze înregistrările contabile la ciornă."
+msgstr "Utilizatorul dumneavoastră nu are dreptul să readucă înregistrările contabile în ciornă."

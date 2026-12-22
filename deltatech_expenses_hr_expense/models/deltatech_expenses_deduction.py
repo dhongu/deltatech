@@ -10,7 +10,10 @@ class DeltatechExpensesDeduction(models.Model):
 
     def _eligible_hr_expenses(self):
         """Cheltuielile hr.expense ale angajatului care pot fi preluate în decont:
-        aprobate/depuse, fără notă contabilă proprie și nelegate de alt decont."""
+        aprobate/depuse, fără notă contabilă proprie, nelegate de alt decont și plătite de angajat.
+
+        Cheltuielile plătite de companie (payment_mode=company_account) nu se decontează din avansul
+        angajatului: rămân pe fluxul standard hr_expense, care înregistrează plata companiei (EXPHR-002)."""
         self.ensure_one()
         if not self.employee_id:
             return self.env["hr.expense"]
@@ -21,6 +24,7 @@ class DeltatechExpensesDeduction(models.Model):
                 ("expenses_deduction_id", "=", False),
                 ("state", "in", ("submitted", "approved")),
                 ("account_move_id", "=", False),
+                ("payment_mode", "=", "own_account"),
             ]
         )
 
@@ -56,7 +60,9 @@ class DeltatechExpensesDeduction(models.Model):
             # `action_import`-ul wizard-ului apelează direct această metodă — fără acest guard,
             # un decont deja Finalizat/Anulat ar putea primi în continuare linii noi (runda 2,
             # tichet POPVAL-COS).
-            raise UserError(self.env._("Cheltuielile pot fi preluate doar într-un decont în starea Draft sau Advance."))
+            raise UserError(
+                self.env._("Expenses can only be added to an expenses deduction in Draft or Advance state.")
+            )
         line_model = self.env["deltatech.expenses.deduction.line"]
         expenses = expenses.filtered(lambda e: not e.expenses_deduction_id)
         invalid = expenses.filtered(
@@ -64,14 +70,16 @@ class DeltatechExpensesDeduction(models.Model):
             or e.company_id != self.company_id
             or e.state not in ("submitted", "approved")
             or e.account_move_id
+            # o plată a companiei nu se transformă în consum din avansul angajatului (EXPHR-002)
+            or e.payment_mode != "own_account"
         )
         if invalid:
             raise UserError(
                 self.env._(
-                    "Următoarele cheltuieli nu pot fi preluate în acest decont (angajat/companie diferite, "
-                    "stare neeligibilă sau deja contabilizate): %s"
+                    "The following expenses cannot be added to this expenses deduction (different "
+                    "employee or company, ineligible state, already posted or paid by the company): %s",
+                    ", ".join(invalid.mapped("name")),
                 )
-                % ", ".join(invalid.mapped("name"))
             )
         for expense in expenses:
             # Suma liniei de decont e mereu brută (TVA inclus), indiferent de flag-ul price_include
@@ -97,10 +105,12 @@ class DeltatechExpensesDeduction(models.Model):
     def action_open_import_hr_expenses(self):
         self.ensure_one()
         if self.state not in ("draft", "advance"):
-            raise UserError(self.env._("Cheltuielile pot fi preluate doar într-un decont în starea Draft sau Advance."))
+            raise UserError(
+                self.env._("Expenses can only be added to an expenses deduction in Draft or Advance state.")
+            )
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Preia cheltuieli HR"),
+            "name": self.env._("Get HR Expenses"),
             "res_model": "deltatech.expenses.import.hr",
             "view_mode": "form",
             "target": "new",
@@ -124,7 +134,7 @@ class DeltatechExpensesDeductionLine(models.Model):
         string="HR Expense",
         copy=False,
         readonly=True,
-        help="Cheltuiala hr.expense din care a fost preluată această linie.",
+        help="The HR expense this line was taken from.",
     )
 
     def unlink(self):

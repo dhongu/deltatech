@@ -71,7 +71,23 @@ class SaleOrder(models.Model):
             if (order.return_cause or order.return_cause_id) and order.invoice_count >= 2:
                 # Get all credit notes related to these invoices
                 credit_notes = order.invoice_ids.filtered(lambda x: x.move_type == "out_refund" and x.state == "posted")
-                total_credit_amount = sum(credit_notes.mapped(lambda x: x.amount_total_signed))
+                total_credit_amount = sum(order._get_return_amount_share(credit_note) for credit_note in credit_notes)
 
                 # Update the return_amount field
                 order.return_amount = total_credit_amount
+
+    def _get_return_amount_share(self, credit_note):
+        """Part of the credit note that belongs to this order, taxes included, in company currency.
+
+        A credit note of this order only counts whole. One that holds lines of several orders
+        (grouped invoice) counts only for the lines linked to this order, prorated from its total
+        in company currency. Shown positive (amount_total_signed
+        is negative on a credit note)."""
+        self.ensure_one()
+        if not credit_note.amount_total:
+            return 0.0
+        if credit_note.invoice_line_ids.sale_line_ids.order_id == self:
+            return -credit_note.amount_total_signed
+        lines = credit_note.invoice_line_ids.filtered(lambda line: line.sale_line_ids.order_id == self)
+        share = sum(lines.mapped("price_total")) / credit_note.amount_total
+        return credit_note.company_currency_id.round(-credit_note.amount_total_signed * share)

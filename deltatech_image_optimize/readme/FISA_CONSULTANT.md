@@ -142,6 +142,12 @@ arată **înainte** și **după**. În captură, două produse cu câte o imagin
    Coloana *Warning* e goală pe rândurile bifate.
 3. **Treceți mai departe** — debifați rândurile la care rezultatul nu e bun și apăsați **Apply**.
    Doar rândurile bifate se scriu.
+4. **Imagine schimbată după previzualizare** — dacă între previzualizare și **Apply** poza unui produs
+   a fost înlocuită (de exemplu de altcineva, din formularul produsului), asistentul nu o suprascrie cu
+   rezultatul calculat pe poza veche: omite rândul, poza nouă rămâne, starea *Background Removal* nu
+   devine *Removed*, iar notificarea listează produsele omise („N images were changed after the preview
+   and were skipped: …"). Rulați din nou acțiunea sau apăsați **Refresh Preview** pentru a vedea
+   rezultatul pe poza curentă, apoi **Apply**.
 
 *Method* este metoda aleasă. Cu *Automatic*, asistentul alege pe fiecare imagine: după culoare când
 marginea imaginii are o singură culoare, cu modelul AI altfel. Fotografia cu pâlnie (fundal alb) se
@@ -250,7 +256,10 @@ poza comună mai multor produse.
 2. **Verificați** — *Removable* este mai mic decât *Copies*: pe fiecare produs rămâne o imagine.
    Filtrul *Shared Across Products* arată poza folosită pe mai multe produse — de regulă o problemă de
    feed, care **nu** se șterge.
-3. **Treceți mai departe** — butonul *Images* deschide imaginile grupului. Ștergerea se face din
+3. **Căutați după produs** — în bara de căutare, opțiunea *Product* filtrează grupurile care conțin
+   imagini ale produsului (sau variantei) căutat, pe toate imaginile grupului, nu doar pe cele
+   câteva afișate în coloana *Used On*.
+4. **Treceți mai departe** — butonul *Images* deschide imaginile grupului. Ștergerea se face din
    *Pagină web → eCommerce → Produse → Remove Duplicated Images* (Pasul 9).
 
 ![Lista imaginilor duplicate](screenshots/07_imagini_duplicate.png)
@@ -270,7 +279,10 @@ rămân mereu. **Remove Duplicates** ① cere confirmare și șterge definitiv.
 images*. Acțiunea e **inactivă** la instalare ②. Rulați-o întâi pe staging cu **Rulează manual** ①:
 o rulare ia cele mai mari `batch` originale (implicit 50) peste `min_size`, le micșorează la
 `max_dim` pixeli și le recodează, apoi recomprimă tot atâtea variante și curăță filestore-ul.
-Rezultatul se păstrează doar dacă e mai mic. Verificați produsele cu cele mai mari imagini, apoi
+Rezultatul se păstrează doar dacă e mai mic. O imagine înlocuită ulterior cu alta nouă (marcajul
+*Image Optimized On* se golește la schimbarea conținutului) este recomprimată la lotul următor. La
+originalele transparente recodate în WebP, checksum-ul imaginii din galerie se aliniază cu cel al
+atașamentului, ca raportul de duplicate să recunoască în continuare conținutul identic. Verificați produsele cu cele mai mari imagini, apoi
 activați acțiunea pe producție.
 
 ![Acțiunea planificată de recomprimare](screenshots/09_recomprimare_cron.png)
@@ -306,6 +318,9 @@ greșite, decizia de a șterge duplicatele, activarea recomprimării pe producț
 - [ ] Pe o fotografie pe fundal alb cu un accesoriu alături, rezultatul păstrează accesoriul întreg.
 - [ ] Zonele albe din interiorul produsului (eticheta) rămân opace în coloana *After*.
 - [ ] Rândul debifat nu se scrie: imaginea produsului rămâne cea veche după **Apply**.
+- [ ] Dacă poza produsului e înlocuită după deschiderea previzualizării, **Apply** o lasă neschimbată,
+      starea *Background Removal* nu devine *Removed* și notificarea numește produsul omis; după
+      **Refresh Preview** + **Apply**, decuparea se aplică pe poza nouă.
 - [ ] După **Apply**, imaginea e transparentă, iar filtrul personalizat *Background Removal* =
       *Removed* găsește produsul.
 - [ ] Cu metoda *AI model*, un produs la care modelul a pierdut accesoriul apare cu avertisment și
@@ -325,9 +340,15 @@ greșite, decizia de a șterge duplicatele, activarea recomprimării pe producț
 - [ ] Pe o variantă cu poză proprie, **Remove Background** schimbă poza variantei, nu pe a produsului.
 - [ ] În *Duplicated Images*, o poză pusă de două ori pe același produs are *Removable* = 1; o poză
       folosită pe două produse are *Removable* = 0.
+- [ ] În *Duplicated Images*, căutarea *Product* după numele unui produs din grup returnează grupul,
+      chiar dacă produsul nu apare în primele imagini din *Used On*.
 - [ ] După **Remove Duplicates**, fiecare produs are o singură copie a pozei.
 - [ ] Recomprimarea rulată manual pe staging micșorează imaginile mari fără a schimba aspectul lor;
       `force_jpeg` a rămas 0.
+- [ ] O imagine deja recomprimată, înlocuită cu alta mare, este recomprimată din nou la următoarea
+      rulare.
+- [ ] După recodarea în WebP a unei imagini transparente din galerie, o copie identică (WebP) încărcată
+      ulterior apare în același grup în *Duplicated Images*.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -343,6 +364,7 @@ e marcată *Failed* și mesajul ajunge doar în jurnalul serverului.
 | *The AI model left out about N% of the product …* | rândul din asistent (debifat) | modelul AI a pierdut accesorii sau părți subțiri | verificați imaginea; de regulă *Automatic* o decupează corect |
 | *No product was found in the image.* | rândul din asistent | imaginea nu are un obiect distinct de fundal | imaginea rămâne neschimbată; verificați fotografia |
 | *The background is not a single color; framing needs a plain background.* | rândul din asistent | *Frame only* pe o fotografie cu fundal real | folosiți *Automatic* sau *AI model*; încadrarea cere fundal de o singură culoare |
+| *N images were changed after the preview and were skipped: … Run the action again to preview the current image.* | notificare, după **Apply** | poza produsului a fost înlocuită între previzualizare și **Apply**, iar rezultatul calculat nu mai corespunde | rulați din nou acțiunea sau apăsați **Refresh Preview**, apoi **Apply** |
 | *This product has no picture.* | fereastră, în editorul de website | produsul (sau varianta) nu are poză | adăugați poza pe produs |
 | *The product of this picture no longer exists.* | fereastră, în editorul de website | produsul a fost șters între timp | reîncărcați pagina |
 | *Background removal with the AI model needs the Python library rembg.* | fereastră, la pornirea acțiunii | `bg_method` = `rembg` în parametri, fără bibliotecă | instalați `rembg[cpu]` sau puneți `bg_method` = `auto` |

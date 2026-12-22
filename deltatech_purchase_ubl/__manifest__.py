@@ -4,13 +4,13 @@
 {
     "name": "Purchase UBL Import",
     "summary": "Import UBL XML vendor invoices to update prices, validate receipts, and create vendor bills",
-    "version": "19.0.1.5.0",
+    "version": "19.0.1.5.8",
     "category": "Purchases",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "consultant_sheet": "full",
     "website": "https://www.terrabit.ro",
-    "depends": ["purchase_stock", "deltatech_account_ubl_import"],
+    "depends": ["purchase_stock", "deltatech_account_ubl_import", "deltatech_widget_log"],
     "data": [
         "views/ubl_import_wizard_views.xml",
         "security/ir.model.access.csv",

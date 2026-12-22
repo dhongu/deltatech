@@ -3,7 +3,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Product Labels",
-    "version": "19.0.1.3.4",
+    "version": "19.0.1.4.0",
     "category": "Stock",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
@@ -15,8 +15,8 @@
     "data": [
         "views/report_product_labels.xml",
         "views/terrabit_product_label_print_view.xml",
+        "views/product_view.xml",
         "security/ir.model.access.csv",
-        # "views/product_view.xml",
     ],
     "development_status": "Mature",
 }

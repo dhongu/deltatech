@@ -9,36 +9,21 @@ Key Features
 ============
 
 1. **Priority-Based Picking Strategy**:
-   - Adds a dedicated removal strategy called **Priority** to the stock location configuration.
-   - Ensures that Odoo automatically selects stock from the highest priority locations first during the picking process.
+   - Adds a dedicated removal strategy called **Priority**, available on product categories and stock locations.
+   - When stock is reserved, Odoo takes it from the highest priority locations first and moves to the next ones only if the quantity is not covered.
 
 2. **Automatic Priority from Putaway Rules**:
-   - The removal priority for each stock quant is automatically derived from existing **putaway rules**.
-   - Rules are matched first by product, then by product category.
-   - A configurable default priority can be set via system parameters (default: 999).
+   - The removal priority of each stock quant is derived from the putaway rules whose **Store to** location is the quant's location: the rule's sequence is the priority (the order of the rules in the list; first = picked first).
+   - Rules are matched first by product, then by the product's own category (not its parent categories).
+   - Locations without a matching rule get a configurable default priority (system parameter, default: 999), so they are emptied last.
 
 3. **Always Up-to-Date Priorities**:
-   - When a putaway rule is created, modified, or deleted, the removal priority of all affected quants is automatically recalculated.
-   - No manual intervention required.
+   - When a putaway rule is created, modified, archived, restored or deleted, the removal priority of all affected quants is automatically recalculated.
+   - Changing the product category, the location type or the default priority parameter recalculates the affected quants as well.
 
-4. **Exclude Locations Support**:
-   - Specific locations can be excluded from stock gathering during picking operations.
+4. **Excluded Locations Support**:
+   - Locations passed by other modules in the reservation context are left out of stock gathering; **deltatech_putaway_strategy** uses this to avoid reserving from the root stock location.
 
 5. **Optimized for Large Warehouses**:
    - Ideal for warehouses with preferred picking zones or multiple storage tiers.
    - Reduces picker travel time by ensuring stock is pulled from the most accessible locations first.
-
-Usage
-=====
-
-1. Navigate to **Inventory > Configuration > Locations**.
-2. Configure **Putaway Rules** with appropriate sequence values — lower sequence = higher priority.
-3. Go to **Inventory > Configuration > Product Categories**.
-4. Set the **Removal Strategy** for the desired product categories to **Priority**.
-5. Create a stock movement (picking) for a product in that category.
-6. The system will automatically suggest picking items from the highest priority locations first.
-
-Configuration
-=============
-
-- To set a custom default priority, go to **Settings > Technical > System Parameters** and set the key ``stock.removal_priority.default`` to the desired integer value (default: 999).

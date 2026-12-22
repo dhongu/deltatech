@@ -18,18 +18,25 @@ class AccountInvoice(models.Model):
         get_param = self.env["ir.config_parameter"].sudo().get_param
         days_request_feedback = safe_eval(get_param("sale.days_request_feedback", "3"))
         invoice_date = date.today() + relativedelta(days=-days_request_feedback)
-        domain = [("move_type", "=", "out_invoice"), ("invoice_date", "=", invoice_date)]
+        companies = self.env["res.company"].sudo().search([("sale_feedback", "=", True)])
+        domain = [
+            ("move_type", "=", "out_invoice"),
+            ("invoice_date", "=", invoice_date),
+            ("company_id", "in", companies.ids),
+        ]
         invoices = self.env["account.move"].search(domain)
         invoices.request_feedback()
 
     def request_feedback(self):
-        res_id = "deltatech_sale_feedback.mail_template_sale_feedback"
-        template_id = self.env["ir.model.data"].xmlid_to_res_id(res_id, raise_if_not_found=True)
+        default_template = self.env.ref("deltatech_sale_feedback.mail_template_sale_feedback")
         for invoice in self.filtered(lambda i: i.move_type == "out_invoice"):
+            template = invoice.company_id.sale_feedback_template_id or default_template
             web_base_url = invoice.company_id.website
-            message_post = invoice.with_context(force_send=True, web_base_url=web_base_url).message_post_with_template
-
-            message_post(template_id, composition_mode="comment", email_layout_xmlid="mail.mail_notification_light")
+            invoice.with_context(web_base_url=web_base_url).message_post_with_source(
+                template,
+                email_layout_xmlid="mail.mail_notification_light",
+                subtype_xmlid="mail.mt_comment",
+            )
 
 
 class AccountInvoiceLine(models.Model):

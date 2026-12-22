@@ -1,3 +1,28 @@
+## 19.0.1.0.24 (2026-12-22)
+
+- A down payment invoice created from a delivery no longer closes it: the transfer stays *To invoice*.
+  The invoice created with the transfer context links the transfer and derives the *To invoice* flag
+  from the cumulative invoiced quantities, so a partial invoice does not close the delivery (#3390).
+
+## 19.0.1.0.23 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.1.0.22 (2026-12-03)
+
+- Consultant sheet: step 12 (partial delivery with a backorder, 6 of 10 chairs), a check and a manual note
+  that To invoice is set only after the actual validation, not when the backorder wizard opens; RO and
+  EN screenshots.
+
+## 19.0.1.0.21 (2026-12-03)
+
+- Fixed: the To invoice flag was set before a partial delivery was validated (backorder wizard) and copied onto the backorder; it is now set only on done transfers and is not copied (#3915).
+
+## 19.0.1.0.20 (2026-11-28)
+
+- Fixed: the Bill Reference of the vendor bill created from a receipt stayed empty; it is now filled
+  with the Supplier Invoice No of the billed receipts.
+
 ## 19.0.1.0.19 (2026-11-03)
 
 - Fixed: the transfer list showed two empty columns on deliveries (the hidden operation type and

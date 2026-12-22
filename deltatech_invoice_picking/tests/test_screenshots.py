@@ -7,7 +7,8 @@
 # Seed: comanda S00101 (10 scaune + 2 birouri) livrată parțial (6 scaune + 2 birouri, restul în
 # livrare ulterioară), comanda S00102 (10 scaune) livrată integral și facturată doar 5, recepția
 # comenzii P00101 (5 birouri) cu numărul facturii furnizorului și lotul BATCH/00101 cu livrarea
-# comenzii S00103. Facturile se emit între fazele de capturi; la final, un retur de 2 scaune din
+# comenzii S00103. Livrarea parțială a comenzii S00101 lasă o comandă restantă (backorder) de 4 scaune,
+# fără De facturat. Facturile se emit între fazele de capturi; la final, un retur de 2 scaune din
 # livrarea facturată a comenzii S00101 și nota de credit emisă din retur.
 #
 # Rulare:
@@ -121,6 +122,8 @@ class TestInvoicePickingScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
         cls.picking = cls.order.picking_ids
         # livrare parțială: 6 scaune din 10 și ambele birouri; restul rămâne în livrarea ulterioară
         cls._validate(cls.picking, {cls.chair: 6.0, cls.desk: 2.0})
+        # comanda restantă (backorder) cu cele 4 scaune rămase: nu moștenește bifa De facturat
+        cls.backorder = cls.order.picking_ids - cls.picking
 
         cls.order_partial = cls._sale_order("S00102", cls.gamma, [(cls.chair, 10.0)])
         cls.picking_partial = cls.order_partial.picking_ids
@@ -257,6 +260,16 @@ class TestInvoicePickingScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
                 "name": "07_receptie_numar_factura.png",
                 "wait": ".o_form_view button[name='action_create_supplier_invoice']",
                 "highlight": ["div[name='supplier_invoice_number']", "button[name='action_create_supplier_invoice']"],
+            },
+            {
+                "url": self._picking_url(self.backorder),
+                "name": "13_comanda_restanta.png",
+                "wait": ".o_form_view div[name='move_ids'] .o_data_row",
+                "click_tab": ADDITIONAL_INFO,
+                "wait_after": "div[name='to_invoice']",
+                "eval": "true",
+                "eval_wait": 1500,
+                "highlight": ["div[name='to_invoice']"],
             },
             {
                 "url": f"id={self.batch.id}&model=stock.picking.batch&view_type=form",

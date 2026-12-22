@@ -89,8 +89,8 @@ msgstr "Închide"
 msgid ""
 "Common matching/bill-creation logic for purchase invoice import wizards"
 msgstr ""
-"Logică comună de potrivire și creare factură pentru wizard-urile de import "
-"factură furnizor"
+"Logică comună de potrivire și creare a facturilor pentru asistenții de "
+"import al facturilor de furnizor"
 
 #. module: deltatech_purchase_ubl
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_ubl.view_purchase_ubl_import_wizard
@@ -112,7 +112,7 @@ msgstr "Creează produs nou"
 #: model:ir.model.fields,field_description:deltatech_purchase_ubl.field_purchase_invoice_import_mixin__create_bill
 #: model:ir.model.fields,field_description:deltatech_purchase_ubl.field_purchase_ubl_import_wizard__create_bill
 msgid "Create vendor bill"
-msgstr "Creează factură furnizor"
+msgstr "Creează o factură de furnizor"
 
 #. module: deltatech_purchase_ubl
 #: model:ir.model.fields,field_description:deltatech_purchase_ubl.field_purchase_ubl_import_wizard__create_uid
@@ -466,11 +466,11 @@ msgid ""
 "customs)."
 msgstr ""
 "Cota TVA diferă pe %(count)s linie(i) (%(lines)s): documentul are %(doc)s, "
-"comanda %(order)s. TVA-ul comenzii vine din produse și din poziția fiscală a"
-" furnizorului. Verificați poziția fiscală înainte de a crea factura "
-"furnizorului: pentru o achiziție intracomunitară se aplică poziția "
-"intracomunitară (taxare inversă), pentru import poziția extracomunitară (TVA"
-" plătit în vamă)."
+"iar comanda %(order)s. Cota TVA a comenzii este determinată de produse și de"
+" poziția fiscală a furnizorului. Verificați poziția fiscală înainte de a "
+"crea factura furnizorului: la achizițiile intracomunitare se aplică poziția "
+"intracomunitară (taxare inversă), iar la import poziția extracomunitară (TVA"
+" plătită în vamă)."
 
 #. module: deltatech_purchase_ubl
 #: model:ir.model.fields,field_description:deltatech_purchase_ubl.field_purchase_invoice_import_mixin__validate_receipt
@@ -496,7 +496,7 @@ msgid ""
 "Vendor bill already exists for this invoice reference (%s). No new bill was "
 "created."
 msgstr ""
-"Factura furnizor există deja pentru această referință de factură (%s). Nu a "
+"Factură furnizor există deja pentru această referință de factură (%s). Nu a "
 "fost creată nicio factură nouă."
 
 #. module: deltatech_purchase_ubl
@@ -514,7 +514,7 @@ msgid ""
 msgstr ""
 "Crearea facturii de furnizor a fost sărită: %(count)s linie(i) din "
 "documentul sursă nu sunt asociate. Rezolvați-le pe comanda de achiziție "
-"%(order)s, apoi creați factura."
+"%(order)s, apoi creați factură."
 
 #. module: deltatech_purchase_ubl
 #. odoo-python
@@ -533,7 +533,7 @@ msgid ""
 "Vendor bill creation skipped: nothing left to invoice on purchase order "
 "%(order)s."
 msgstr ""
-"Factura de furnizor nu a fost creată: pe comanda de achiziție %(order)s nu a"
+"Factură de furnizor nu a fost creată: pe comanda de achiziție %(order)s nu a"
 " mai rămas nimic de facturat."
 
 #. module: deltatech_purchase_ubl
@@ -550,7 +550,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_purchase_ubl/models/purchase_invoice_import_mixin.py:0
 msgid "Vendor bill not created: %s"
-msgstr "Factura furnizor nu a fost creată: %s"
+msgstr "Factură furnizor nu a fost creată: %s"
 
 #. module: deltatech_purchase_ubl
 #. odoo-python
@@ -567,7 +567,7 @@ msgstr "Furnizor: %(name)s (%(vat)s)"
 #. module: deltatech_purchase_ubl
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_ubl.view_purchase_ubl_import_wizard
 msgid "View Vendor Bill"
-msgstr "Vezi factura furnizor"
+msgstr "Vezi factură furnizor"
 
 #. module: deltatech_purchase_ubl
 #. odoo-python

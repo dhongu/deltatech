@@ -5,5 +5,6 @@
     "Name, VAT, phone and email normalized",
     "CUI / CNP / EU VAT check digit",
     "Candidates scored, never auto-merged"
-  ]
+  ],
+  "screenshot": "abstract"
 }

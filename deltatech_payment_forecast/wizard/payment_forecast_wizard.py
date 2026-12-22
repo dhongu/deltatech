@@ -28,24 +28,18 @@ class PaymentForecastWizard(models.TransientModel):
             ("date", ">=", date_from),
             ("move_id.company_id", "=", invoice.company_id.id),
         ]
+        # receivable / payable by account type, so any chart of accounts has a payment history
         if invoice.move_type in ["out_invoice", "out_refund"]:
-            domain.append(("account_code", "ilike", "4111"))
+            domain.append(("account_id.account_type", "=", "asset_receivable"))
         else:
-            domain.append(("account_code", "ilike", "401"))
-        # account codes are company dependent: resolve them in the invoice company
+            domain.append(("account_id.account_type", "=", "liability_payable"))
         report = self.env["account.average.payment.report"].with_company(invoice.company_id).sudo()
-        payment_times = report.search(domain)
-        no_payment_times = len(payment_times)
-        partner_payment_days = 0
-        if no_payment_times:
-            all_payment_days = 0
-            for payment_time in payment_times:
-                all_payment_days += payment_time.payment_days
-            partner_payment_days = round(all_payment_days / no_payment_times)
+        # the report aggregates payment_days weighted by amount: sum(amount x days) / sum(amount)
+        [(average_days,)] = report._read_group(domain, aggregates=["payment_days:avg"])
+        partner_payment_days = round(average_days or 0)
         if not partner_payment_days:
             return False
-        else:
-            return invoice.date + relativedelta(days=partner_payment_days)
+        return invoice.date + relativedelta(days=partner_payment_days)
 
     def get_forecast_lines(self):
         if self.date_to:
@@ -97,6 +91,13 @@ class PaymentForecastWizard(models.TransientModel):
             }
             lines.append(vals)
         self.env["payment.forecast"].sudo().create(lines)
+        if is_cron:
+            return True
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "deltatech_payment_forecast.action_payment_forecats_report"
+        )
+        action["context"] = {"search_default_days_custom": 1}
+        return action
 
     def _delete_forecast(self, days):
         """Replace only the snapshot of the wizard company for the given day bucket"""
@@ -109,7 +110,11 @@ class PaymentForecastWizard(models.TransientModel):
         if days:
             date_to = fields.Date.today() + relativedelta(days=days)
             days_string = str(days)
-            for company in self.env.user.company_ids:
+            # the scheduled action runs as OdooBot, who is not a member of every company
+            companies = self.env.user.company_ids
+            if self.env.su:
+                companies = self.env["res.company"].search([])  # pylint: disable=no-search-all
+            for company in companies:
                 wizard = self.with_company(company).create({"date_to": date_to, "company_id": company.id})
                 wizard._delete_forecast(days_string)
                 wizard.with_context(days_string=days_string).get_forecast_lines()
