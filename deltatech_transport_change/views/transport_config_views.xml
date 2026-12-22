@@ -28,6 +28,7 @@
                         <field name="field_ids" widget="many2many_tags" options="{'no_quick_create': True}"/>
                         <field name="domain" widget="domain" options="{'model': 'model_name', 'in_dialog': true}"/>
                         <field name="last_export"/>
+                        <field name="export_filename" invisible="not export_filename"/>
                     </group>
                     <group>
                         <field name="repo_id"/>

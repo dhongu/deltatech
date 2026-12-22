@@ -31,6 +31,13 @@ class TransportConfig(models.Model):
     domain = fields.Char(string="Domain", help="Expression list, e.g. [('company_id','=',1)]")
     last_export = fields.Datetime(string="Last Export")
     repo_id = fields.Many2one("transport.repo", string="Git Repository")
+    export_filename = fields.Char(
+        string="Export File",
+        readonly=True,
+        copy=False,
+        help="CSV file written in the data folder of the module. It is kept after the first export, "
+        "so the configuration always updates the same file.",
+    )
 
     @api.onchange("model_id")
     def _onchange_model_id(self):
@@ -39,6 +46,12 @@ class TransportConfig(models.Model):
         # propose the model name only when the user has not typed a name of their own
         if not self.name or self.env["ir.model"].search_count([("name", "=", self.name)], limit=1):
             self.name = self.model_id.name if self.model_id else ""
+
+    def write(self, vals):
+        if ("repo_id" in vals or "model_id" in vals) and "export_filename" not in vals:
+            # another repository or model: the file name is chosen again at the next export
+            vals = dict(vals, export_filename=False)
+        return super().write(vals)
 
     @api.constrains("field_ids", "model_id")
     def _check_fields_match_model(self):
@@ -123,6 +136,9 @@ class TransportConfig(models.Model):
                     for cfg in cfgs:
                         cfg.message_post(body=f"[Git] Commit & push succeeded on {branch}: {', '.join(written_files)}")
                     exported |= cfgs
+                    # keep the file name, so this configuration updates the same file next time
+                    for cfg in cfgs.filtered(lambda c: not c.export_filename):
+                        cfg.export_filename = exports[cfg][1]
                     total_exports += len(cfgs)
                 except Exception as e:
                     for cfg in cfgs:
@@ -160,19 +176,23 @@ class TransportConfig(models.Model):
     def _export_filename(self):
         """File name of the CSV in the target module.
 
-        The first configuration of a model on a repository keeps ``<model>.csv``; the
-        others get ``<model>-<id>.csv`` so they do not overwrite it. Odoo reads the
-        model from the part of the name before the first ``-``.
+        The name used at the first export is stored and reused. Before that, the first
+        configuration of a model on a repository gets ``<model>.csv`` and the others get
+        ``<model>-<id>.csv``, so they do not overwrite each other. Odoo reads the model
+        from the part of the name before the first ``-``.
         """
         self.ensure_one()
+        if self.export_filename:
+            return self.export_filename
         model = self.model_id.model
+        base = f"{model}.csv"
         if self.repo_id and self.id:
-            first = self.search(
-                [("repo_id", "=", self.repo_id.id), ("model_id", "=", self.model_id.id)], order="id", limit=1
+            others = self.search(
+                [("repo_id", "=", self.repo_id.id), ("model_id", "=", self.model_id.id), ("id", "!=", self.id)]
             )
-            if first and first != self:
+            if others.filtered(lambda c: c.export_filename == base or (not c.export_filename and c.id < self.id)):
                 return f"{model}-{self.id}.csv"
-        return f"{model}.csv"
+        return base
 
     def _generate_csv_data(self):
         self.ensure_one()

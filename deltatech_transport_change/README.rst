@@ -61,7 +61,8 @@ into a single commit, pushed to the branch.
 **One file per configuration**: the first configuration of a model on a
 repository writes ``data/<model>.csv``; the next ones write
 ``data/<model>-<id>.csv``, so two configurations of the same model do
-not overwrite each other.
+not overwrite each other. The name is stored in **Export File** at the
+first successful export and reused afterwards.
 
 **Trace in the chatter**: each configuration keeps the generated CSV as
 an attachment in its chatter, with the result of the push. A rejected
@@ -134,11 +135,12 @@ repository and the Generate File button highlighted|
 Click **Generate File**. The repository is cloned in a temporary folder,
 the CSV is written to ``<module>/data/<model>.csv``
 (``<model>-<id>.csv`` for a second configuration of the same model on
-the same repository), added to the ``data`` list of the module's
-``__manifest__.py``, the module version is increased, and the change is
-committed and pushed to the branch. A notification confirms the result:
-**Exports completed**, or **Exports failed** when the clone or the push
-did not succeed.
+the same repository; the name is kept in **Export File** after the first
+export), added to the ``data`` list of the module's ``__manifest__.py``,
+the module version is increased, and the change is committed and pushed
+to the branch. A notification confirms the result: **Exports
+completed**, or **Exports failed** when the clone or the push did not
+succeed.
 
 |The Exports completed notification after Generate File|
 
@@ -198,7 +200,9 @@ Changelog
 - Two configurations of the same model on the same repository wrote the
   same CSV file, so the second one overwrote the first. The first
   configuration keeps ``data/<model>.csv``; the others write
-  ``data/<model>-<id>.csv``.
+  ``data/<model>-<id>.csv``. The name is stored in the new **Export
+  File** field at the first successful export, so deleting another
+  configuration does not change it.
 - **Actions > Export CSV** in the list showed no notification. It now
   shows the same notification as the form, and both the form and the
   list are reloaded after the export.

@@ -79,7 +79,8 @@ module's <code class="border rounded px-2" style="font-family:ui-monospace,SFMon
 of one repository go into a single commit, pushed to the branch.</p>
 <p><strong>One file per configuration</strong>: the first configuration of a model on a repository
 writes <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;.csv</code>; the next ones write <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;-&lt;id&gt;.csv</code>, so two
-configurations of the same model do not overwrite each other.</p>
+configurations of the same model do not overwrite each other. The name is stored in
+<strong>Export File</strong> at the first successful export and reused afterwards.</p>
 <p><strong>Trace in the chatter</strong>: each configuration keeps the generated CSV as an attachment
 in its chatter, with the result of the push. A rejected push is reported as a failure
 and <strong>Last Export</strong> is updated only for the configurations that reached the
@@ -136,7 +137,8 @@ optional <strong>Domain</strong> to filter the records, and the <strong>Git Repo
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">3. Export</h3>
 <p>Click <strong>Generate File</strong>. The repository is cloned in a temporary folder, the CSV is
 written to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;module&gt;/data/&lt;model&gt;.csv</code> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;model&gt;-&lt;id&gt;.csv</code> for a second configuration of
-the same model on the same repository), added to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data</code> list of the module's
+the same model on the same repository; the name is kept in <strong>Export File</strong> after the
+first export), added to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data</code> list of the module's
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__manifest__.py</code>, the module version is increased, and the change is committed and
 pushed to the branch. A notification confirms the result: <strong>Exports completed</strong>, or
 <strong>Exports failed</strong> when the clone or the push did not succeed.</p>
@@ -198,7 +200,8 @@ still pushed and the failure is written in the chatter of its configurations. Us
 <ul>
 <li>Two configurations of the same model on the same repository wrote the same CSV file, so
   the second one overwrote the first. The first configuration keeps <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;.csv</code>; the
-  others write <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;-&lt;id&gt;.csv</code>.</li>
+  others write <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;-&lt;id&gt;.csv</code>. The name is stored in the new <strong>Export File</strong> field at
+  the first successful export, so deleting another configuration does not change it.</li>
 <li><strong>Actions &gt; Export CSV</strong> in the list showed no notification. It now shows the same
   notification as the form, and both the form and the list are reloaded after the export.</li>
 <li>An error on one repository (missing <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__manifest__.py</code>) rolled back the chatter and

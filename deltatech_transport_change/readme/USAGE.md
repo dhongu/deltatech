@@ -27,7 +27,8 @@ optional **Domain** to filter the records, and the **Git Repository**.
 
 Click **Generate File**. The repository is cloned in a temporary folder, the CSV is
 written to `<module>/data/<model>.csv` (`<model>-<id>.csv` for a second configuration of
-the same model on the same repository), added to the `data` list of the module's
+the same model on the same repository; the name is kept in **Export File** after the
+first export), added to the `data` list of the module's
 `__manifest__.py`, the module version is increased, and the change is committed and
 pushed to the branch. A notification confirms the result: **Exports completed**, or
 **Exports failed** when the clone or the push did not succeed.

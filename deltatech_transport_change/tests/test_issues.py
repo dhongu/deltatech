@@ -282,6 +282,38 @@ class TestExportIssue4568(TransactionCase):
         self.assertEqual(cfg1._export_filename(), "res.partner.category.csv")
         self.assertEqual(self._cfg(self.repo_b)._export_filename(), "res.partner.category.csv")
 
+    def test_export_filename_is_kept_after_the_first_export(self):
+        cfg1 = self._cfg(self.repo_a, "First")
+        cfg2 = self._cfg(self.repo_a, "Second")
+        self._export(cfg1 | cfg2, {self.repo_a.id: self._clone_dir("module_a")})
+        self.assertEqual(cfg1.export_filename, "res.partner.category.csv")
+        self.assertEqual(cfg2.export_filename, f"res.partner.category-{cfg2.id}.csv")
+        # deleting the first configuration does not move the second one to `<model>.csv`
+        cfg1.unlink()
+        self.assertEqual(cfg2._export_filename(), f"res.partner.category-{cfg2.id}.csv")
+        # a new configuration does not take the file of an exported one
+        cfg3 = self._cfg(self.repo_a, "Third")
+        cfg2.export_filename = "res.partner.category.csv"
+        self.assertEqual(cfg3._export_filename(), f"res.partner.category-{cfg3.id}.csv")
+
+    def test_export_filename_reset_on_another_repository(self):
+        cfg = self._cfg(self.repo_a)
+        self._export(cfg, {self.repo_a.id: self._clone_dir("module_a")})
+        self.assertTrue(cfg.export_filename)
+        cfg.repo_id = self.repo_b
+        self.assertFalse(cfg.export_filename)
+
+    def test_failed_push_does_not_store_the_filename(self):
+        cfg = self._cfg(self.repo_a)
+        root, repo_obj = self._clone_dir("module_a")
+        with (
+            patch(f"{REPO_PATH}._clone_to_temp", autospec=True, return_value=(root, repo_obj)),
+            patch(f"{REPO_PATH}._commit_and_push", autospec=True, side_effect=UserError("rejected")),
+            patch("shutil.rmtree"),
+        ):
+            cfg.action_export_csv()
+        self.assertFalse(cfg.export_filename)
+
     def test_failing_repository_keeps_trace_of_pushed_one(self):
         cfg_a = self._cfg(self.repo_a)
         cfg_b = self._cfg(self.repo_b)

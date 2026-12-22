@@ -25,7 +25,8 @@ of one repository go into a single commit, pushed to the branch.
 
 **One file per configuration**: the first configuration of a model on a repository
 writes `data/<model>.csv`; the next ones write `data/<model>-<id>.csv`, so two
-configurations of the same model do not overwrite each other.
+configurations of the same model do not overwrite each other. The name is stored in
+**Export File** at the first successful export and reused afterwards.
 
 **Trace in the chatter**: each configuration keeps the generated CSV as an attachment
 in its chatter, with the result of the push. A rejected push is reported as a failure

@@ -80,7 +80,8 @@ duce deci la o ramură nouă, nu la o eroare.
 **Setări → Tehnic → Transport → Configurări** → **Nou(ă)**:
 
 - **Model** — modelul de exportat (de exemplu **Etichete Partener**); la alegerea modelului, **Nume** se
-  completează cu numele modelului și se poate schimba (o nouă schimbare a modelului îl rescrie), iar câmpurile alese
+  completează cu numele modelului și se poate schimba. La o nouă schimbare a modelului, **Nume** se înlocuiește
+  doar dacă este gol sau este numele unui model; un nume tastat de utilizator se păstrează. Câmpurile alese
   anterior se golesc;
 - **Câmpuri** — câmpurile de exportat, doar din modelul ales (de exemplu Nume, Categorie, Culoare);
 - **Domeniu** — filtrul înregistrărilor (de exemplu **Nume conține Distribuitori**); editorul arată
@@ -188,6 +189,14 @@ actualizarea modulului în baza țintă, rezolvarea conflictelor din depozit câ
 - [ ] Un depozit cu **Tip credențiale** = **Cheie SSH** sau fără token dă **Exports failed** și, în
       chatter, **[Git] Repository clone failed: Repository must be configured for HTTPS ...**.
 - [ ] Un push respins lasă **Ultimul export** neschimbat și afișează **Exports failed**.
+- [ ] La exportul din listă pe două depozite, dacă al doilea nu are modulul (**Cod modul** greșit), primul
+      se exportă (commit, **Ultimul export**, mesaj de succes), iar configurările celui de-al doilea au în
+      chatter **[Git] Export failed on ...** și notificarea este **Exports failed**.
+- [ ] La exportul din listă cu o configurare fără înregistrări în domeniu apare dialogul
+      **<nume configurare>: There are no records for the given domain.** și niciun depozit nu primește
+      commit.
+- [ ] După primul export, **Fișier export** arată numele fișierului; schimbarea depozitului sau a
+      modelului îl golește.
 - [ ] Actualizarea modulului de configurări în baza țintă actualizează înregistrările existente, fără
       dubluri.
 
@@ -196,9 +205,10 @@ actualizarea modulului în baza țintă, rezolvarea conflictelor din depozit câ
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Dialog: `All selected configurations must have a Repository set with a module_name.` | Configurare fără **Repository Git** | Completați depozitul pe configurare |
-| Dialog: `There are no records for the given domain.` | Domeniul nu selectează nicio înregistrare | Corectați domeniul |
-| Dialog: `You have not specified fields to export.` | Câmpuri necompletate | Alegeți cel puțin un câmp |
-| Dialog: `__manifest__.py was not found in ...` | **Cod modul** nu corespunde unui folder de modul din depozit | Corectați codul sau creați modulul în depozit |
+| Dialog: `<nume configurare>: There are no records for the given domain.` | Domeniul configurării numite nu selectează nicio înregistrare | Corectați domeniul |
+| Dialog: `<nume configurare>: You have not specified fields to export.` | Câmpuri necompletate pe configurarea numită | Alegeți cel puțin un câmp |
+| Chatter: `[Git] Export failed on <ramură>: __manifest__.py was not found in ...` | **Cod modul** nu corespunde unui folder de modul din depozit | Corectați codul sau creați modulul în depozit, apoi rulați din nou exportul |
+| Chatter: `[Git] Export failed on <ramură>: ...` (alt motiv) | Fișierul nu s-a putut scrie în clonă (de exemplu `__manifest__.py` care nu se poate citi ca dicționar) | Corectați modulul din depozit și rulați din nou exportul |
 | La salvare: `The module code may contain only letters, digits and underscores (got: ...).` | Cod modul cu `/`, `.` sau spații | Folosiți numele folderului modulului |
 | La salvare: `All selected fields must belong to the chosen model.` | Câmpuri din alt model | Realegeți câmpurile după schimbarea modelului |
 | Chatter: `[Git] Repository clone failed: Repository must be configured for HTTPS with username and token (password).` | **Tip credențiale** = Cheie SSH, sau lipsește utilizatorul ori tokenul | Treceți pe **HTTPS** și completați **Utilizator Git** și **Token Git / Parolă** |
@@ -208,11 +218,14 @@ actualizarea modulului în baza țintă, rezolvarea conflictelor din depozit câ
 | Chatter: `[Git] Push failed on <ramură>: ...` (de exemplu `Push to branch ... was rejected`) | Ramura a avansat în depozit sau tokenul nu are drept de scriere | Rulați din nou exportul (se clonează din nou ultima versiune); verificați drepturile tokenului |
 
 La butonul **Generează fișierul**, erorile din chatter sunt însoțite de notificarea galbenă **Exports failed** (... repository export(s)
-failed; see the chatter of the configurations.), iar **Ultimul export** nu se modifică. Erorile de tip
-dialog opresc exportul înainte de commit-ul depozitului respectiv și anulează tot ce s-a înregistrat
-în Odoo la acel export (chatter, **Ultimul export**). La exportul din listă pe mai multe depozite, un
-depozit procesat înaintea erorii poate avea deja commit-ul trimis: verificați depozitele și rulați din
-nou exportul după corectare.
+failed; see the chatter of the configurations.), iar **Ultimul export** nu se modifică pentru
+configurările depozitului care a eșuat. Celelalte depozite se exportă oricum și păstrează mesajul
+de succes și **Ultimul export**.
+
+Erorile de tip dialog apar înainte de clonarea primului depozit: fișierele CSV ale tuturor
+configurărilor selectate se generează înainte de orice push. O configurare fără înregistrări sau fără
+câmpuri oprește tot exportul, fără niciun commit în vreun depozit. Corectați configurarea numită în
+mesaj și rulați din nou exportul.
 
 Mesajele modulului (notificări, chatter, erori) sunt în engleză și în interfața în română.
 
@@ -243,8 +256,9 @@ GIF-ul demo `en/demo.gif`.
 ## 11. Observații pentru manual
 
 - **Același model în două configurări ale aceluiași depozit:** prima configurare (cea mai veche) scrie
-  `data/<model>.csv`, următoarele `data/<model>-<id>.csv`. Dacă ștergeți prima configurare, următoarea
-  preia numele `data/<model>.csv` la exportul următor.
+  `data/<model>.csv`, următoarele `data/<model>-<id>.csv`. Numele se salvează în **Fișier export** la
+  primul export reușit și nu se mai schimbă, nici dacă ștergeți altă configurare. Se alege din nou doar
+  când schimbați depozitul sau modelul configurării; fișierul vechi rămâne în depozit și se șterge manual.
 - `__manifest__.py` al modulului țintă este rescris la fiecare export, din conținutul lui citit: se pierd
   comentariile și formatarea, iar cheile rămân în aceeași ordine.
 - Formatul este doar CSV; nu există descărcare directă a fișierului fără depozit Git (CSV-ul rămâne totuși

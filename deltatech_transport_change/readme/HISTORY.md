@@ -2,7 +2,8 @@
 
 - Two configurations of the same model on the same repository wrote the same CSV file, so
   the second one overwrote the first. The first configuration keeps `data/<model>.csv`; the
-  others write `data/<model>-<id>.csv`.
+  others write `data/<model>-<id>.csv`. The name is stored in the new **Export File** field at
+  the first successful export, so deleting another configuration does not change it.
 - **Actions > Export CSV** in the list showed no notification. It now shows the same
   notification as the form, and both the form and the list are reloaded after the export.
 - An error on one repository (missing `__manifest__.py`) rolled back the chatter and
