@@ -6,32 +6,27 @@ from odoo import api, fields, models
 class ProductTemplate(models.Model):
     _inherit = "product.template"
 
-    # {"<warehouse id>": quantity}, only for the shops that have something. Filled only when
-    # the POS asks for it (see `_load_pos_data_read`); everywhere else it stays empty.
+    # {"<warehouse id>": quantity}, only for the shops that have something. Filled only in the
+    # data sent to the POS (see `_load_pos_data_read`); read anywhere else, it stays empty. It
+    # used to be computed from warehouse ids passed in the context, which let any user read the
+    # stock of any warehouse over RPC.
     pos_shop_stock = fields.Json(
         string="Stock in Other Shops",
         compute="_compute_pos_shop_stock",
-        compute_sudo=False,
     )
 
-    @api.depends_context("pos_shop_warehouse_ids", "pos_shop_free_qty")
     def _compute_pos_shop_stock(self):
-        warehouse_ids = self.env.context.get("pos_shop_warehouse_ids")
-        stock = {}
-        if warehouse_ids and self._origin:
-            stock = self._origin._get_pos_shop_stock(warehouse_ids, self.env.context.get("pos_shop_free_qty"))
-        for template in self:
-            template.pos_shop_stock = stock.get(template._origin.id, {})
+        self.pos_shop_stock = {}
 
-    def _get_pos_shop_stock(self, warehouse_ids, free_qty=False):
+    def _get_pos_shop_stock(self, warehouses, free_qty=False):
         """Quantity per template and warehouse, in one grouped read over the quants.
 
         Reading `qty_available` with a `warehouse_id` context would cost one query per shop.
         The other shops are read with sudo: a cashier may not have access to the stock of
         another warehouse, but knowing how much is there is the whole point. The warehouses
-        come from the POS configuration, already limited to its company.
+        come from `pos.config._get_stock_shop_warehouses`, never from the caller.
         """
-        warehouses = self.env["stock.warehouse"].sudo().browse(warehouse_ids).exists()
+        warehouses = warehouses.sudo()
         variants = self.product_variant_ids
         if not warehouses or not variants:
             return {}
@@ -78,10 +73,12 @@ class ProductTemplate(models.Model):
     def _load_pos_data_read(self, records, config):
         # Also the path of `_notify_pos_stock_change` (deltatech_pos_stock): a sale in one shop
         # pushes the fresh figures to the registers of the other shops as well.
+        result = super()._load_pos_data_read(records, config)
         warehouses = config._get_stock_shop_warehouses()
-        if warehouses:
-            records = records.with_context(
-                pos_shop_warehouse_ids=warehouses.ids,
-                pos_shop_free_qty=config.stock_badge_quantity == "available",
-            )
-        return super()._load_pos_data_read(records, config)
+        if not (warehouses and result):
+            return result
+        templates = self.browse([values["id"] for values in result])
+        stock = templates._get_pos_shop_stock(warehouses, config.stock_badge_quantity == "available")
+        for values in result:
+            values["pos_shop_stock"] = stock.get(values["id"], {})
+        return result

@@ -89,7 +89,9 @@ the card and in a filter, limits it to the shops, and keeps it available offline
 <li>Go to <em>Point of Sale &gt; Configuration &gt; Settings</em> and pick the point of sale.</li>
 <li>In the <em>Product Stock</em> block, tick <em>Show stock</em>, then <em>Show the stock of the other shops</em>.</li>
 <li>Optionally choose the <em>Shops</em>. Left empty, the warehouses of the other points of sale of the
-   company are used. The warehouse of the register itself is never listed as another shop.</li>
+   company are used. The warehouse of the register itself is never listed as another shop. That
+   is the warehouse whose stock the badge shows: the one of the <em>Operation Type</em> or, with <em>Allow
+   Ship Later</em>, the <em>Warehouse</em> chosen under it.</li>
 <li>Reload the POS page if a session is already open: the stock of the other shops is loaded when
    the register opens.</li>
 </ol>
@@ -166,21 +168,31 @@ the card and in a filter, limits it to the shops, and keeps it available offline
 </div>
 <ol start="5">
 <li>Without network, the same action opens a smaller popup with the quantity per shop, built from
-   the figures loaded with the session.</li>
+   the figures loaded with the session; this shop comes first, in bold.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units" src="en/05_pos_stoc_fara_conexiune.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord 0 Units, Magazin Sud 5 Units" src="en/05_pos_stoc_fara_conexiune.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord 0 Units, Magazin Sud 5 Units</span>
   </div>
 </div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Security: the stock of the other shops is filled only in the data sent to the POS, from the
+  shops of the register. It is no longer computed from warehouse ids in the context, which let
+  any internal user read the stock of any warehouse over RPC (#4566).</li>
+<li>Product info popup: the shop of the register is found by id and shown first, also when the
+  operation type has no warehouse.</li>
+<li>The current shop is bold in the offline popup; the <em>Shops</em> field of the settings takes the
+  full width.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
 <ul>
 <li>Migrated to Odoo 20.0.</li>
