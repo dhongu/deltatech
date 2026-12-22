@@ -216,3 +216,25 @@ class TestPriceCategCompanyCost(TransactionCase):
             .search([("id", "=", self.product.id), ("price_issue", "=", True)])
         )
         self.assertFalse(found)
+
+    def test_taxes_of_other_company_are_ignored(self):
+        # a shared product can carry the taxes of several companies: only those of the current company count
+        country = self.company_a.country_id or self.env.ref("base.ro")
+        group = self.env["account.tax.group"].create({"name": "Test price categ B", "country_id": country.id})
+        tax_b = self.env["account.tax"].create(
+            {
+                "name": "Test 21% included B",
+                "amount_type": "percent",
+                "amount": 21,
+                "type_tax_use": "sale",
+                "company_id": self.company_b.id,
+                "tax_group_id": group.id,
+                "country_id": country.id,
+                "price_include_override": "tax_included",
+            }
+        )
+        self.product.sudo().taxes_id = [(6, 0, tax_b.ids)]
+        prod_a = self.product.with_company(self.company_a)
+        prod_b = self.product.with_company(self.company_b)
+        self.assertAlmostEqual(prod_a.list_price_bronze, 110.0)
+        self.assertAlmostEqual(prod_b.list_price_bronze, 220.0 * 1.21)

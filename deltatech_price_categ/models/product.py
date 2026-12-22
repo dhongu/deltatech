@@ -124,7 +124,7 @@ class ProductTemplate(models.Model):
     def _compute_price_list(self):
         for product in self:
             # de regula este o singura  taxa
-            taxe = product.taxes_id.sudo()
+            taxe = product.taxes_id.sudo()._filter_taxes_by_company(self.env.company)
             taxe_inc = taxe.flatten_taxes_hierarchy().filtered("price_include")
 
             if product.list_price_base == "standard_price":

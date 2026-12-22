@@ -27,7 +27,7 @@ Key Features
 Usage
 =====
 
-1.  Open a **Product Template** and navigate to the **Sales** or **Inventory** tab where the new price fields are located.
+1.  Open a **Product Template** and the new price fields are in the **General Information** tab.
 2.  Select the **Base Price** method (List Price, Cost, or Last Purchase).
 3.  Enter the percentage markups for each tier (Bronze Percent, Silver Percent, etc.).
 4.  The system will automatically compute and display the resulting tier prices.
