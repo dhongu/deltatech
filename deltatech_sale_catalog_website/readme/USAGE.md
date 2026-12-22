@@ -26,11 +26,17 @@ shorter list, or **All** to see every product again. The filter works together w
 
 ![Catalog filtered on the parent category Mobilier de birou, highlighted and unfolded with its sub-categories Birouri and Scaune; 5 products shown, 1-5 / 5](static/description/en/03_catalog_categorie_parinte.png)
 
+If there are more website categories to show than the panel limit (200), the panel shows the standard Odoo message
+**Too many items to display.** instead of an incomplete tree. Use the search bar to find the products.
+
 ## Full-Size Product Image
 
-Click the product image on a card to open it full size in a dialog. The click does not add the product to the order.
+Click the product image on a card to open it full size in a dialog. The dialog title is the product name. The click
+does not add the product to the order.
 
-![Product dialog over the catalog, showing the enlarged image of a corner desk](static/description/en/04_catalog_imagine_marita.png)
+Without a mouse: press Tab until the product image is selected, then press Enter or Space.
+
+![Birou de colț dialog over the catalog, with the product name as title and the enlarged image of a corner desk](static/description/en/04_catalog_imagine_marita.png)
 
 ## Adding Products
 
