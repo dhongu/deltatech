@@ -14,7 +14,7 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 Modulul este o **punte** între modulul standard de cheltuieli al Odoo (`hr_expense`) și Decontul de
 cheltuieli din avans de trezorerie (`deltatech_expenses`, cont 542). Companiile care folosesc ambele
 fluxuri riscă să contabilizeze aceeași cheltuială de două ori: o dată prin nota de cheltuială standard
-și o dată prin Decont. Acest modul permite **preluarea** unei cheltuieli `hr.expense` deja aprobate ca
+și o dată prin Decont. Acest modul permite **preluarea** unei cheltuieli `hr.expense` deja depuse sau aprobate ca
 linie de decont și **dezactivează** automat postarea ei standard, astfel încât contabilizarea rămâne
 unică.
 
@@ -47,7 +47,7 @@ Date minime pentru demo:
 - un Decont de cheltuieli (`deltatech.expenses.deduction`) în starea Ciornă sau Avans, cu un angajat
   asociat (vezi fișa `deltatech_expenses` pentru pregătirea companiei/jurnalelor);
 - o cheltuială `hr.expense` a **aceluiași** angajat, cu un produs marcat „Poate fi cheltuit"
-  (`can_be_expensed`), aprobată (`approval_state = approved`), cu **Plătit de** = „Angajat (pentru a
+  (`can_be_expensed`), depusă sau aprobată (`state` = `submitted` / `approved`), cu **Plătit de** = „Angajat (pentru a
   rambursa)" (`payment_mode = own_account`) și fără notă contabilă proprie.
 
 ## 5. Configurare inițială
@@ -61,7 +61,7 @@ Date minime pentru demo:
 ### Pasul 1 — Preluarea unei cheltuieli din modulul standard `hr_expense`
 
 Pe formularul unui Decont de cheltuieli aflat în starea Ciornă sau Avans, butonul **„Preia cheltuieli
-HR"** deschide un wizard cu cheltuielile `hr.expense` eligibile ale angajatului decontului — aprobate,
+HR"** deschide un wizard cu cheltuielile `hr.expense` eligibile ale angajatului decontului — depuse sau aprobate,
 **plătite de angajat**, fără notă contabilă proprie și nelegate de alt decont. Puteți selecta mai
 multe cheltuieli dintr-o dată.
 
@@ -78,6 +78,19 @@ La confirmare (**Preia**), fiecare cheltuială selectată devine o **linie de de
 furnizorul și contul de cheltuială preluate din `hr.expense`) și este **legată** de decont. TVA-ul este
 mapat corect indiferent de configurarea taxei (TVA inclus în preț sau „pe deasupra"), astfel încât
 netul și TVA-ul liniei corespund exact cu cheltuiala originală.
+
+**Moneda sumei preluate.** Linia de decont are suma în moneda decontului (moneda jurnalului de casă):
+
+| Decont | Cheltuială | Suma liniei |
+|---|---|---|
+| aceeași monedă | — | suma din document, fără conversie (100 EUR rămâne 100 EUR) |
+| în lei | în valută | contravaloarea în lei din cheltuială |
+| în valută | în lei sau în altă valută | suma din document, convertită la cursul de la data cheltuielii |
+
+Cursul este cel încărcat în Odoo pentru data cheltuielii; actualizați cursurile BNR (OMFP 1802/2014
+pct. 319). Coloana **Total** din wizard arată suma în moneda companiei, nu suma liniei. Un curs
+modificat manual pe cheltuială se păstrează numai la decontul în lei. Dacă îl modificați, păstrați
+documentul care îl justifică.
 
 > **Al doilea mod de a prelua:** din lista **Cheltuieli** (meniul standard), selectați (bifați) mai
 > multe cheltuieli ale aceluiași angajat → meniul **Acțiuni → „Adaugă în decont de cheltuieli"** →
@@ -109,18 +122,21 @@ evitând dublarea. Cheltuielile **nelegate** de niciun decont se postează norma
 
 Ce este automat: instalarea modulului (când ambele module sunt prezente), maparea TVA-ului la preluare,
 dezactivarea postării standard pe cheltuiala legată, eliberarea cheltuielii la invalidarea decontului.
-Ce rămâne manual: aprobarea cheltuielii standard (`hr.expense`) înainte de a fi eligibilă pentru
+Ce rămâne manual: depunerea cheltuielii standard (`hr.expense`) înainte de a fi eligibilă pentru
 preluare, alegerea deciziei de a folosi decontul sau fluxul standard pentru fiecare cheltuială.
 
 ## 8. Verificări pentru consultant
 
 - [ ] Modulul se instalează automat când `deltatech_expenses` și `hr_expense` sunt ambele prezente.
 - [ ] Butonul „Preia cheltuieli HR" e vizibil doar în stările Ciornă/Avans ale decontului.
-- [ ] Wizardul arată doar cheltuielile aprobate, plătite de angajat, fără notă contabilă proprie, ale
+- [ ] Wizardul arată doar cheltuielile depuse sau aprobate, plătite de angajat, fără notă contabilă proprie, ale
   angajatului decontului.
 - [ ] O cheltuială cu **Plătit de** = „Companie" nu apare în wizard și este respinsă dacă se încearcă
   preluarea ei (de exemplu, din lista Cheltuieli → Acțiuni → „Adaugă în decont de cheltuieli").
 - [ ] Linia de decont creată reproduce corect suma, TVA-ul și contul cheltuielii originale.
+- [ ] O cheltuială de 100 EUR preluată într-un decont în EUR dă o linie de 100 EUR, nu contravaloarea
+  în lei; într-un decont în lei dă contravaloarea în lei; o cheltuială în lei preluată într-un decont
+  în EUR este convertită la cursul de la data cheltuielii.
 - [ ] Cheltuiala `hr.expense` legată nu se mai postează prin `action_post` standard.
 - [ ] Invalidarea decontului șterge liniile importate și eliberează cheltuielile aferente.
 - [ ] O cheltuială a altui angajat sau dintr-o altă companie este respinsă la preluare.
@@ -129,9 +145,9 @@ preluare, alegerea deciziei de a folosi decontul sau fluxul standard pentru fiec
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |-----------------|-----------------|-----------|
-| Nu pot prelua cheltuieli HR | Decontul nu este în Ciornă/Avans, sau cheltuielile nu sunt eligibile | Aduceți decontul în Ciornă/Avans; verificați că cheltuielile sunt aprobate, plătite de angajat și nelegate de alt decont |
+| Nu pot prelua cheltuieli HR | Decontul nu este în Ciornă/Avans, sau cheltuielile nu sunt eligibile | Aduceți decontul în Ciornă/Avans; verificați că cheltuielile sunt depuse sau aprobate, plătite de angajat și nelegate de alt decont |
 | „Cheltuielile pot fi preluate doar într-un decont în starea Draft sau Advance." | S-a încercat preluarea într-un decont Finalizat/Anulat | Deschideți/creați un decont în Ciornă sau Avans |
-| „Următoarele cheltuieli nu pot fi preluate în acest decont…" | Cheltuiala e a altui angajat/altei companii, neaprobată, deja contabilizată sau plătită de companie (**Plătit de** = „Companie") | Selectați doar cheltuieli aprobate, plătite de angajat, ale aceluiași angajat, nelegate de alt decont; cheltuielile plătite de companie se postează prin fluxul standard `hr_expense` |
+| „Următoarele cheltuieli nu pot fi preluate în acest decont…" | Cheltuiala e a altui angajat/altei companii, nedepusă sau refuzată, deja contabilizată sau plătită de companie (**Plătit de** = „Companie") | Selectați doar cheltuieli depuse sau aprobate, plătite de angajat, ale aceluiași angajat, nelegate de alt decont; cheltuielile plătite de companie se postează prin fluxul standard `hr_expense` |
 | Cheltuiala standard „nu se postează" | Este legată de un decont (`expenses_deduction_id`) | Comportament intenționat — contabilizarea se face prin decont |
 | Bifa „Cheltuieli" (Expenses) nu apare pe produs | Produsul nu e marcat ca vânzabil/achiziționabil (`purchase_ok`) sau modulul `hr_expense` nu e instalat | Bifați „Achiziții" pe produs; verificați instalarea `hr_expense` |
 
