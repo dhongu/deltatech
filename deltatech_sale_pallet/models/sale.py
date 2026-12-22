@@ -46,26 +46,24 @@ class SaleOrder(models.Model):
             self.order_line -= line
 
     def recompute_pallet_lines(self, delete_if_under=False):
+        """Numărul de paleți necesar, pe fiecare produs palet.
+
+        Paleții se calculează pe cantitatea însumată a tuturor liniilor care
+        folosesc același palet (#4523): 60 + 60 de bucăți la 100 pe palet dau
+        1 palet. Fiecare linie contribuie cu fracțiunea ei de palet
+        (cantitate / cantitate minimă), ca produsele cu cantități minime
+        diferite să poată împărți același palet.
+        """
         pallets = {}
-        for line in self.order_line:
-            if line.product_id.pallet_product_id and line.product_id.pallet_qty_min:
-                # search for lines with same pallet
-                product = line.product_id.pallet_product_id
-                prod_with_pallet_lines = self.order_line.filtered(
-                    lambda p, product_id=product.id: p.product_id.pallet_product_id.id == product_id
-                )
-
-                # compute sum for all lines with pallets
-                qty = 0
-                for prod_with_pallet_line in prod_with_pallet_lines:
-                    qty += prod_with_pallet_line.compute_pallet_number(delete_if_under)
-
-                pallets[line.product_id.pallet_product_id.id] = {
-                    "product_uom_qty": qty,
-                    "product_id": line.product_id.pallet_product_id.id,
-                    "state": "draft",
-                    "order_id": self.id,
-                }
+        lines = self.order_line.filtered(lambda sol: sol.product_id.pallet_product_id and sol.product_id.pallet_qty_min)
+        for pallet_product in lines.product_id.pallet_product_id:
+            pallet_lines = lines.filtered(lambda sol, pallet=pallet_product: sol.product_id.pallet_product_id == pallet)
+            pallets[pallet_product.id] = {
+                "product_uom_qty": pallet_lines._compute_pallet_number_total(delete_if_under),
+                "product_id": pallet_product.id,
+                "state": "draft",
+                "order_id": self.id,
+            }
         return pallets
 
 
@@ -98,3 +96,25 @@ class SaleOrderLine(models.Model):
                 else:
                     res = math.ceil(pallets - epsilon)  # round up
         return res
+
+    def _compute_pallet_number_total(self, delete_if_under=False):
+        """Numărul de paleți pentru cantitatea însumată a liniilor din `self`.
+
+        Toate liniile trebuie să folosească același palet. Rotunjirea e aceeași
+        ca în `compute_pallet_number`: în jos (doar paleți plini) cu
+        `delete_if_under`, altfel în sus.
+        """
+        digits = self.env["decimal.precision"].precision_get("Product Unit")
+        pallets = 0.0
+        epsilon = 0.0
+        for line in self:
+            qty_min = line.product_id.pallet_qty_min
+            if not (line.product_id.pallet_product_id and qty_min):
+                continue
+            pallets += line.product_uom_qty / qty_min
+            # toleranța = jumătate din precizia cantității, raportată la un palet,
+            # ca erorile de virgulă mobilă să nu schimbe numărul de paleți
+            epsilon += 0.5 * 10**-digits / qty_min
+        if delete_if_under:
+            return max(math.floor(pallets + epsilon), 0)  # round down
+        return max(math.ceil(pallets - epsilon), 0)  # round up

@@ -86,10 +86,10 @@ Usage
    |Sales Analysis pivot: EURO pallet at 45, Qty Delivered 3.00, Qty
    Invoiced 1.00, Unit Price 45.00 lei|
 
-Pallets are counted on each order line: two lines of 60 units at 100 per
-pallet add no pallet. The line quantity is not converted to the product
-unit of measure. Products without a **Pallet Product** or a **Pallet Qty
-Min** are sold as usual.
+Pallets are counted on the summed quantity of the lines that share a
+pallet: two lines of 60 units at 100 per pallet add one pallet. The line
+quantity is not converted to the product unit of measure. Products
+without a **Pallet Product** or a **Pallet Qty Min** are sold as usual.
 
 .. |Product category Pallets with the Pallet checkbox (1) enabled| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_pallet/static/description/en/01_categorie_palet.png
 .. |Product form, tab Inventory, section Palletizing: Pallet Product (1) EURO pallet, Pallet Qty Min (2) 100.00 and the computed Pallet Price (3) 295.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_pallet/static/description/en/02_produs_paletizare.png
@@ -99,6 +99,17 @@ Min** are sold as usual.
 
 Changelog
 =========
+
+19.0.1.0.15 (2026-12-22)
+------------------------
+
+- Pallets are computed on the summed quantity of all order lines that
+  share the same pallet product, not per line (#4523): 60 + 60 units at
+  100 per pallet now give one pallet. Each line adds its fraction of a
+  pallet (quantity / pallet minimum quantity), so products with
+  different minimum quantities can share a pallet. When rounding up,
+  several lines below one pallet now give one pallet in total instead of
+  one pallet each.
 
 19.0.1.0.14 (2026-12-09)
 ------------------------

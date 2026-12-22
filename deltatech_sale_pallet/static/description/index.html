@@ -139,12 +139,22 @@
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales Analysis pivot: EURO pallet at 45, Qty Delivered 3.00, Qty Invoiced 1.00, Unit Price 45.00 lei</span>
   </div>
 </div>
-<p>Pallets are counted on each order line: two lines of 60 units at 100 per pallet add no pallet. The
+<p>Pallets are counted on the summed quantity of the lines that share a pallet: two lines of 60 units
+at 100 per pallet add one pallet. The
 line quantity is not converted to the product unit of measure. Products without a <strong>Pallet
 Product</strong> or a <strong>Pallet Qty Min</strong> are sold as usual.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Pallets are computed on the summed quantity of all order lines that share
+  the same pallet product, not per line (#4523): 60 + 60 units at 100 per
+  pallet now give one pallet. Each line adds its fraction of a pallet
+  (quantity / pallet minimum quantity), so products with different minimum
+  quantities can share a pallet. When rounding up, several lines below one
+  pallet now give one pallet in total instead of one pallet each.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-09)</span></h2>
 <ul>
 <li>Fix (#4544): the "Show pallets status" button on the invoice now filters the
