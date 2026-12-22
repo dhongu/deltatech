@@ -1,3 +1,10 @@
+## 19.0.1.0.7 (2026-12-22)
+
+- The cart gets the pallets filled by the summed quantity of the lines that
+  share a pallet (60 + 60 units at 100 per pallet give one pallet), through
+  the fix in `deltatech_sale_pallet` (#4523). Description, usage and
+  consultant sheet updated.
+
 ## 19.0.1.0.6 (2026-12-07)
 
 - The pallet price on the product page is computed like the unit price shown

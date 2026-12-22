@@ -18,5 +18,6 @@
 
    ![Order summary of the cart: the solid brick line (1) with quantity 250 and 625.00 lei, the EURO pallet line (2) with quantity 2 and 90.00 lei, total 715.00 lei](static/description/en/03_cos_linie_palet.png)
 
-Products without a **Pallet Product** or a **Pallet Qty Min** are sold in the shop as usual. Each
-cart line counts its own full pallets: two lines of 60 units at 100 per pallet add no pallet.
+Products without a **Pallet Product** or a **Pallet Qty Min** are sold in the shop as usual. Pallets
+are counted on the summed quantity of the cart lines that share a pallet: two lines of 60 units at
+100 per pallet add one pallet.

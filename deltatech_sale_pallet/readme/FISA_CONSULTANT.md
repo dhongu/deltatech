@@ -36,9 +36,11 @@ Modulul nu are temei legal specific: este o regulă comercială. Context pentru 
   facturării, nu de acest modul.
 - Numărul de paleți se rotunjește **în jos**: pe comandă se pun doar paleții plini. O cantitate sub
   un palet întreg nu adaugă palet.
-- Paleții se calculează **pe fiecare linie** de produs, apoi se adună pentru liniile care folosesc
-  același palet. Două linii de câte 60 de bucăți, la 100 pe palet, nu adaugă niciun palet (0 + 0),
-  deși împreună ar umple unul. Comportamentul este în curs de confirmare (issue #4523).
+- Paleții se calculează pe **cantitatea însumată** a liniilor care folosesc același palet. Două
+  linii de câte 60 de bucăți, la 100 pe palet, adaugă un palet (120 de bucăți = un palet plin).
+  Fiecare linie contribuie cu fracțiunea ei de palet (cantitate / cantitate minimă palet), deci
+  produse cu cantități minime diferite pot împărți același palet: 50 de bucăți la 100 pe palet și
+  100 de bucăți la 200 pe palet dau un palet.
 - Cantitatea din comandă se compară cu **Cantitate minimă palet** așa cum e scrisă pe linie, fără
   conversie de unitate de măsură: dacă vindeți în altă unitate decât cea a produsului (ex. bax în loc
   de bucată), numărul de paleți nu este corect.
@@ -219,7 +221,8 @@ tratamentul paleților returnați, conversia cantităților vândute în altă u
 - [ ] Ofertă cu 250 de bucăți la 100 pe palet: linia de palet are cantitatea 2.
 - [ ] Ofertă cu 50 de bucăți (sub un palet): nu apare linie de palet.
 - [ ] Cantitatea schimbată din 250 în 400: linia de palet trece la 4.
-- [ ] Două produse cu același palet (60 + 60 de bucăți, 100 pe palet): niciun palet (calcul pe linie).
+- [ ] Două produse cu același palet (60 + 60 de bucăți, 100 pe palet): un palet (calcul pe cantitatea
+      însumată a liniilor).
 - [ ] Ștergerea produsului de pe o ofertă elimină linia lui de palet; o linie de palet adăugată manual,
       fără produs, rămâne.
 - [ ] Pe o comandă confirmată, ștergerea produsului lasă linia de palet cu cantitatea 0.
@@ -239,7 +242,7 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 |---|---|---|
 | Nu apare linia de palet pe ofertă | **Produs palet** sau **Cantitate minimă palet** necompletate, sau cantitatea e sub un palet întreg | Completați paletizarea; paleții se adaugă doar de la un palet plin |
 | Comanda importată sau creată din altă aplicație nu are paleți | Calculul rulează doar în formularul comenzii | Deschideți comanda și modificați o linie, sau adăugați paletul manual |
-| Numărul de paleți nu corespunde cantității fizice | Linia e în altă unitate de măsură decât produsul (nu se face conversie), sau paleții se calculează pe fiecare linie, nu pe total | Vindeți în unitatea produsului; ajustați manual linia de palet după salvare |
+| Numărul de paleți nu corespunde cantității fizice | Linia e în altă unitate de măsură decât produsul (nu se face conversie) | Vindeți în unitatea produsului; ajustați manual linia de palet după salvare |
 | Agentul modifică cantitatea de pe linia de palet, dar ea revine | Cantitatea se recalculează la fiecare modificare a liniilor | Comportament normal; o corecție manuală se face după ultima modificare a liniilor de produs |
 | Linia de palet a rămas cu cantitatea 0 | Cantitatea a coborât sub un palet, sau produsul a fost scos dintr-o comandă confirmată | Ștergeți linia pe ofertă; pe comanda confirmată rămâne cu 0 |
 | Butonul de pe factură deschide un tabel gol | Produsul palet nu e într-o categorie cu bifa **Palet**, sau clientul nu are comenzi confirmate cu paleți | Bifați **Palet** pe categoria paleților (și pe subcategoriile ei, bifa nu se moștenește) |
@@ -270,8 +273,8 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 
 ## 11. Observații pentru manual
 
-- Explicați rotunjirea în jos și calculul pe fiecare linie: clientul plătește doar paleții plini ai
-  fiecărei linii.
+- Explicați rotunjirea în jos și calculul pe cantitatea totală: clientul plătește doar paleții plini
+  pe care îi umple împreună cantitatea tuturor liniilor cu același palet.
 - Precizați că bifa **Palet** de pe categorie servește doar situației de pe factură, nu adăugării
   paleților.
 - Arătați calculul **Preț palet** cu un exemplu numeric și precizați că folosește prețul de vânzare
