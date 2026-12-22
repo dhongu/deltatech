@@ -221,7 +221,8 @@ tratamentul paleților returnați, conversia cantităților vândute în altă u
 - [ ] Ofertă cu 250 de bucăți la 100 pe palet: linia de palet are cantitatea 2.
 - [ ] Ofertă cu 50 de bucăți (sub un palet): nu apare linie de palet.
 - [ ] Cantitatea schimbată din 250 în 400: linia de palet trece la 4.
-- [ ] Două produse cu același palet (60 + 60 de bucăți, 100 pe palet): niciun palet (calcul pe linie).
+- [ ] Două produse cu același palet (60 + 60 de bucăți, 100 pe palet): un palet (calcul pe cantitatea
+      însumată a liniilor).
 - [ ] Ștergerea produsului de pe o ofertă elimină linia lui de palet; o linie de palet adăugată manual,
       fără produs, rămâne.
 - [ ] Pe o comandă confirmată, ștergerea produsului lasă linia de palet cu cantitatea 0.
