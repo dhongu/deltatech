@@ -135,6 +135,12 @@ pași.
 
 ![Livrarea comenzii S00102 facturată parțial: câmpul Factura e completat, De facturat rămâne bifat, iar butonul Facturează e încă vizibil](../static/description/06_livrare_facturata_partial.png)
 
+**Avansul nu închide livrarea.** Dacă din asistentul de facturare al livrării (**Facturează**) alegeți
+**Plată în avans (procent)** sau **Plată în avans (valoare fixă)**, factura conține doar avansul, iar livrarea **rămâne
+De facturat**, fără legătură către factura de avans: avansul nu facturează marfa livrată (TVA se
+datorează la avans, iar avansul se regularizează pe factura finală). Livrarea se închide abia când o
+factură normală (**Factură normală**, pe cantitățile livrate) acoperă cantitatea livrată.
+
 ### Pasul 7 — Recepția cu numărul facturii furnizorului
 
 **Inventar → Operații → Transferuri → Recepții**, deschideți recepția validată a comenzii **P00101**. Completați
@@ -265,6 +271,8 @@ readucere în ciornă, numărul facturii furnizorului copiat pe comandă și pe 
 - [ ] La anularea facturii, livrarea redevine **De facturat** și pierde legătura; la readucerea facturii
   în ciornă, legătura revine.
 - [ ] O livrare facturată doar în parte rămâne **De facturat**, cu legătura către factură.
+- [ ] După o factură de avans emisă din livrare, livrarea rămâne **De facturat**, fără legătură către avans;
+  după factura pe cantitatea livrată, **De facturat** se debifează.
 - [ ] Pe o recepție fără **Nr. factură furnizor**, **Factură** se oprește cu mesaj; cu numărul completat,
   comanda de achiziție are **Referință furnizor** egală cu el (butonul **Achiziții** al facturii).
 - [ ] Pe factura furnizorului creată din recepție, **Referință factură** este completată cu **Nr. factură

@@ -22,9 +22,9 @@ Invoice Pickings
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_invoice_picking/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-25%20automated%20tests%20%C2%B7%2080%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-29%20automated%20tests%20%C2%B7%2080%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_invoice_picking
-    :alt: 25 automated tests · 80% code coverage
+    :alt: 29 automated tests · 80% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -187,6 +187,21 @@ transfer, the quantities are still those of the transfer.
 
 Changelog
 =========
+
+19.0.1.0.24 (2026-12-22)
+------------------------
+
+- A down payment invoice created from a delivery no longer closes it:
+  the transfer stays *To invoice*. The invoice created with the transfer
+  context links the transfer and derives the *To invoice* flag from the
+  cumulative invoiced quantities, so a partial invoice does not close
+  the delivery (#3390).
+
+19.0.1.0.23 (2026-12-11)
+------------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.22 (2026-12-03)
 ------------------------
