@@ -23,7 +23,8 @@ Check the PDF before sending it:
 - the header shows the company logo and address, followed by the *Company* block;
 - each card shows the image, the internal reference, the name and the visible alternative
   codes; an underscore (`_`) replaces a missing reference or an empty code list;
-- long names are cut at the width of the card and the alternative codes after 20 characters;
+- long names and long lists of alternative codes are cut at the width of the card and end in
+  an ellipsis (`…`); the codes are separated by commas;
 - the footer shows the phone, email, website, tax ID, the company report footer and the page
   number;
 - no prices and no stock are printed.
