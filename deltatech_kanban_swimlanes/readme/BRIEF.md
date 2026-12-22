@@ -20,7 +20,8 @@ configuration and no access rights of its own.
 ## Scope
 
 - **Model:** none (one small override of the generic `_open_groups` on `base`). **Depends on:**
-  `web` only — the module is generic and touches no business app.
+  `web`, plus `web_tour` and `bus` for the tour test (both auto-installed with `web` in every
+  database, so they add nothing for the customer) — the module is generic and touches no business app.
 - Any grouped kanban view (not one2many kanbans inside forms).
 
 ## Flow
