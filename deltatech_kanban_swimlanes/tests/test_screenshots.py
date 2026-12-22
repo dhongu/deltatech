@@ -158,7 +158,8 @@ class TestKanbanSwimlanesScreenshots(ScreenshotCase or object):
                 "url": self._url(self.action),
                 "name": "01_kanban_standard.png",
                 "wait": ".o_kanban_record",
-                "highlight": ".o_searchview_dropdown_toggler",
+                # in 20 the menu toggler has no arrow on desktop: a click in the empty bar opens it
+                "highlight": ".o_cp_searchview",
             },
             {
                 "url": self._url(self.action_group_by),
@@ -215,7 +216,8 @@ class TestKanbanSwimlanesScreenshots(ScreenshotCase or object):
             {"caption": "The usual pipeline: one column per stage", "hold": 2200},
             {
                 "caption": "Group by Salesperson, then by Stage",
-                "click": ".o_searchview_dropdown_toggler",
+                # in 20 a click in the empty search bar opens the menu (no arrow on desktop)
+                "click": ".o_searchview_input",
                 "wait_after": ".o_group_by_menu",
                 "hold": 1200,
             },

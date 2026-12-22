@@ -1,11 +1,11 @@
 1. Open any grouped kanban, for example **CRM > Sales > My Pipeline** (remove the **My Pipeline**
    filter to see the whole team). The usual board shows one column per stage.
 
-   ![The standard CRM pipeline, one column per stage, with the arrow that opens the search panel highlighted](static/description/en/01_kanban_standard.png)
+   ![The standard CRM pipeline, one column per stage, with the search bar that opens the search panel highlighted](static/description/en/01_kanban_standard.png)
 
-2. Open the search panel and, under **Group By**, check first the lane field (**Salesperson**),
-   then the column field (**Stage**). The order matters: the first field gives the lanes, the
-   second the columns. The search bar shows **Salesperson > Stage**.
+2. Click in the empty search bar to open the search panel and, under **Group By**, check first
+   the lane field (**Salesperson**), then the column field (**Stage**). The order matters: the
+   first field gives the lanes, the second the columns. The search bar shows **Salesperson > Stage**.
 
    ![The search panel open: Salesperson and Stage checked under Group By, in this order, and the facet Salesperson > Stage](static/description/en/02_grupare_doua_campuri.png)
 

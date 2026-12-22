@@ -62,14 +62,14 @@ Date minime pentru demo (exemplul din fișă este pipeline-ul CRM):
 
 Deschideți un kanban grupat, de exemplu **CRM → Vânzări → Oportunitățile mele** (pipeline-ul), și
 scoateți filtrul **Oportunitățile mele** din bara de căutare dacă vreți să vedeți toată echipa.
-Kanbanul arată, ca de obicei, câte o coloană pentru fiecare etapă. Gruparea se schimbă din săgeata
-din dreapta barei de căutare, marcată pe captură.
+Kanbanul arată, ca de obicei, câte o coloană pentru fiecare etapă. Gruparea se schimbă din meniul
+căutării, care se deschide cu un clic în bara de căutare goală, marcată pe captură.
 
-![Pipeline-ul CRM în forma standard: coloanele Nou(ă), Calificat, Propunere și Câștigat(ă) cu oportunitățile agenților amestecate, iar în dreapta barei de căutare săgeata care deschide meniul căutării, marcată](../static/description/01_kanban_standard.png)
+![Pipeline-ul CRM în forma standard: coloanele Nou(ă), Calificat, Propunere și Câștigat(ă) cu oportunitățile agenților amestecate, iar deasupra bara de căutare, din care se deschide meniul căutării, marcată](../static/description/01_kanban_standard.png)
 
 ### Pasul 2 — Gruparea după două câmpuri
 
-Deschideți meniul căutării cu săgeata din dreapta barei de căutare. În coloana **Grupează după**
+Deschideți meniul căutării cu un clic în bara de căutare goală. În coloana **Grupează după**
 bifați **întâi** câmpul benzilor, **Agent de vânzări**, și **apoi** câmpul coloanelor, **Etapă**.
 Ordinea contează: primul câmp bifat dă benzile, al doilea coloanele. În bara de căutare apare
 gruparea **Agent de vânzări > Etapă**.
@@ -184,7 +184,7 @@ SRL, lei). Testul rulează doar dacă CRM este instalat:
 
 | Fișier | Ce arată |
 |---|---|
-| `01_kanban_standard.png` | Pipeline-ul CRM obișnuit, cu săgeata meniului căutării marcată |
+| `01_kanban_standard.png` | Pipeline-ul CRM obișnuit, cu bara de căutare marcată |
 | `02_grupare_doua_campuri.png` | Meniul Grupează după cu Agent de vânzări și Etapă bifate |
 | `03_benzi_agent.png` | Kanbanul pe benzi, câte una pe agent |
 | `04_banda_pliata.png` | O bandă pliată |
