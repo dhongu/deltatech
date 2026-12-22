@@ -5,7 +5,7 @@ import base64
 import json
 import logging
 import re
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -236,7 +236,7 @@ class BusinessProject(models.Model):
                 {
                     "github_sync_state": "error",
                     "github_sync_error": self.env._("GitHub rate limit reached; the sync resumes later."),
-                    "github_resume_at": datetime.fromtimestamp(exc.reset, tz=UTC).replace(tzinfo=None)
+                    "github_resume_at": datetime.fromtimestamp(exc.reset, tz=timezone.utc).replace(tzinfo=None)
                     if exc.reset
                     else False,
                 }
