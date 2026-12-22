@@ -11,6 +11,7 @@
     "depends": ["account", "product"],
     "data": ["views/product_view.xml"],
     "license": "LGPL-3",
+    "consultant_sheet": "full",
     "development_status": "Mature",
     "maintainers": ["dhongu", "VoicuStefan2001"],
     "images": ["static/description/main_screenshot.png"],
