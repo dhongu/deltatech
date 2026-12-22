@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_issue_form_github" model="ir.ui.view">
+        <field name="name">Business issue: GitHub</field>
+        <field name="model">business.issue</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_issue_form" />
+        <field name="arch" type="xml">
+            <!-- D3: on a Subscriber project, Terrabit sets Allocated, Solved and In Test -->
+            <xpath expr="//button[@name='button_in_progress']" position="attributes">
+                <attribute name="invisible">state not in ('open','reopened') or github_role == 'subscriber' and github_enabled</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_solved']" position="attributes">
+                <attribute name="invisible">state != 'allocated' or github_role == 'subscriber' and github_enabled</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_in_test']" position="attributes">
+                <attribute name="invisible">state != 'solved' or github_role == 'subscriber' and github_enabled</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="github_role" invisible="1" />
+                <field name="github_enabled" invisible="1" />
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="github_button_box" invisible="not github_url">
+                    <field name="github_url" widget="url" text="Open in GitHub" class="oe_stat_button" />
+                </div>
+                <widget
+                    name="web_ribbon"
+                    title="Pending sync"
+                    bg_color="text-bg-warning"
+                    invisible="github_sync_status != 'pending'"
+                />
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="after">
+                <div invisible="not github_number" class="text-muted mb-2">
+                    GitHub issue #<field name="github_number" class="oe_inline" readonly="1" />
+                </div>
+                <field name="github_sync_status" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_business_issue_tree_github" model="ir.ui.view">
+        <field name="name">Business issue list: GitHub</field>
+        <field name="model">business.issue</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_issue_tree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="github_number" optional="show" string="GitHub #" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
