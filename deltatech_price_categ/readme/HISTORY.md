@@ -1,3 +1,8 @@
+## 19.0.1.1.0 (2026-12-22)
+
+- The Bronze, Copper, Silver and Gold prices and the price issue flag are computed per company, from the cost, last purchase price and taxes of the current company, instead of one value stored for all companies (PRICE-003). A product shared between companies with different costs now shows the right prices in each of them.
+- The four prices and the price issue flag are no longer stored: changes on them are no longer tracked in the chatter (the cost, list price and percentages are still tracked), and the "Price Issue" filter is evaluated on the current company when searching. The old columns are dropped on upgrade.
+
 ## 19.0.1.0.4 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
