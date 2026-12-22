@@ -84,6 +84,10 @@ Catalogul afișează produsele vandabile ca fișe (nume, preț din lista de pre�
 
 Categoriile interne de produs nu mai apar în panou.
 
+Dacă numărul de categorii de afișat atinge limita panoului (200), zona **Categorie de pe site-ul web** afișează mesajul
+standard Odoo **Prea multe elemente de afișat.**, în loc de un arbore incomplet. Produsele se găsesc atunci prin
+căutarea din bara de sus.
+
 ![Catalogul ofertei: în stânga, zona Secțiuni cu Fără secțiune 0 și, evidențiată cu 1, zona Categorie de pe site-ul web cu Tot selectat și categoriile Mobilier de birou, Iluminat și Depozitare; în dreapta, cele 8 produse cu prețul în lei și butonul Adăugare](../static/description/02_catalog_categorii_site.png)
 
 ### Pasul 3 — Filtrarea pe o categorie-părinte
@@ -99,10 +103,12 @@ restrânsă, sau **Tot** ca să reveniți la toate produsele. Filtrul se combin�
 ### Pasul 4 — Imaginea produsului la dimensiune completă
 
 Apăsați imaginea mică din colțul fișei unui produs. Se deschide o fereastră cu imaginea la dimensiune completă, ca să
-verificați modelul, culoarea sau detaliile înainte de a-l adăuga. Clicul pe imagine **nu** adaugă produsul pe ofertă.
-Închideți fereastra cu **×** sau tasta Esc.
+verificați modelul, culoarea sau detaliile înainte de a-l adăuga. Titlul ferestrei este numele produsului. Clicul pe
+imagine **nu** adaugă produsul pe ofertă. Închideți fereastra cu **×** sau tasta Esc.
 
-![Fereastra Produs deschisă peste catalog, cu imaginea mărită a biroului de colț pe toată lățimea ferestrei și butonul de închidere în dreapta sus](../static/description/04_catalog_imagine_marita.png)
+Fără mouse: apăsați Tab până ajungeți la imaginea produsului, apoi apăsați Enter sau Spațiu.
+
+![Fereastra Birou de colț deschisă peste catalog, cu numele produsului ca titlu și imaginea mărită a biroului de colț pe toată lățimea ferestrei și butonul de închidere în dreapta sus](../static/description/04_catalog_imagine_marita.png)
 
 ### Pasul 5 — Adăugarea produselor și cantitățile
 
@@ -144,7 +150,6 @@ imaginilor.
 Limitări:
 - produsele fără categorie de site se găsesc doar la **Tot** (sau prin căutare);
 - panoul nu afișează numărul de produse din fiecare categorie;
-- titlul ferestrei de mărire este generic (**Produs**), nu numele produsului;
 - schimbarea se aplică doar catalogului deschis din oferta / comanda de vânzare.
 
 ## 8. Verificări pentru consultant
@@ -157,6 +162,11 @@ Limitări:
       produsele puse direct pe părinte).
 - [ ] Un produs pus în două categorii ale site-ului apare la ambele.
 - [ ] Clicul pe imaginea unui produs deschide fereastra cu imaginea mărită și **nu** schimbă cantitatea de pe ofertă.
+- [ ] Titlul ferestrei cu imaginea mărită este numele produsului.
+- [ ] Imaginea se deschide și de la tastatură: Tab până la imagine, apoi Enter sau Spațiu.
+- [ ] După schimbarea imaginii unui produs, fereastra de mărire arată imaginea nouă, nu pe cea veche.
+- [ ] Cu peste 200 de categorii de afișat, panoul arată mesajul **Prea multe elemente de afișat.**, nu un arbore
+      incomplet.
 - [ ] Zona **Secțiuni** funcționează: secțiunea aleasă primește produsele adăugate, iar contorul ei crește.
 - [ ] Catalogul unei comenzi de achiziție păstrează categoriile interne de produs și imaginea fără mărire.
 
@@ -167,6 +177,8 @@ Limitări:
 | Categoria site-ului nu apare în panou | Nu are niciun produs vandabil (direct sau într-o subcategorie) | Atribuiți categoria pe produs (tabul **Vânzări** → **Categorii**) și bifați **Vânzări** sub numele produsului |
 | Un produs lipsește la categoria lui | Produsul are doar categoria internă, nu și pe cea a site-ului | Completați **Categorii** (ale site-ului) pe produs |
 | Fișa produsului nu are miniatură, deci imaginea nu se poate mări | Produsul nu are imagine | Încărcați imaginea pe produs |
+| În panoul **Categorie de pe site-ul web** apare **Prea multe elemente de afișat.** | Numărul de categorii de afișat atinge limita panoului (200) | Căutați produsele din bara de sus; reduceți arborele de categorii ale site-ului (comasați sau arhivați categoriile nefolosite) |
+| Fereastra de mărire arată imaginea veche a produsului | Versiune a modulului anterioară 19.0.1.0.6 (imaginea venea din memoria browserului) | Actualizați modulul la 19.0.1.0.6 sau mai nouă |
 | Imaginea mărită e mică sau neclară | Imaginea încărcată are rezoluție mică | Încărcați o imagine la rezoluție bună |
 | La deschiderea catalogului apare o eroare Owl (`setSelectedSection is not a function`) | Versiune a modulului anterioară 19.0.1.0.5 | Actualizați modulul la 19.0.1.0.5 sau mai nouă |
 
