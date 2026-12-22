@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import format_amount
 
 
 class InvoiceWizard(models.TransientModel):
@@ -26,13 +27,14 @@ class InvoiceWizard(models.TransientModel):
                 self.price_state = "equal"
                 self.alert_message = self.env._("The price of the products is the same")
             else:
+                currency = self.env.company.currency_id
                 self.price_state = "different"
                 self.alert_message = self.env._(
                     "Careful! %(from_product)s costs %(from_price)s and %(to_product)s costs %(to_price)s",
-                    from_product=self.from_product_id.name,
-                    from_price=self.from_product_id.standard_price,
-                    to_product=self.to_product_id.name,
-                    to_price=self.to_product_id.standard_price,
+                    from_product=self.from_product_id.display_name,
+                    from_price=format_amount(self.env, self.from_product_id.standard_price, currency),
+                    to_product=self.to_product_id.display_name,
+                    to_price=format_amount(self.env, self.to_product_id.standard_price, currency),
                 )
         else:
             self.price_state = "draft"
@@ -49,15 +51,33 @@ class InvoiceWizard(models.TransientModel):
             warehouse = self.env["stock.warehouse"].search(
                 [("view_location_id", "parent_of", self.location_adjustment.id)], limit=1
             )
-            picking_type_id = self.env["stock.picking.type"].search(
+            self.operation_type = self._get_internal_picking_type(warehouse)
+
+    def _get_internal_picking_type(self, warehouse):
+        # the warehouse's own Internal Transfers type, not the first internal one by sequence (which can be
+        # Pick or Pack in multi-step routes); it is archived when Storage Locations is off, but still valid
+        # for a one-step move between the stock and the adjustment location
+        picking_type = warehouse.with_context(active_test=False).int_type_id
+        if not picking_type:
+            picking_type = self.env["stock.picking.type"].search(
                 [("code", "=", "internal"), ("warehouse_id", "=", warehouse.id)], limit=1
             )
-            if not picking_type_id:
-                raise UserError(self.env._("You don't have internal picking type defined for this warehouse"))
-            else:
-                self.operation_type = picking_type_id.id
+        if not picking_type:
+            raise UserError(
+                self.env._(
+                    "Warehouse %(warehouse)s has no internal operation type. "
+                    "Select an operation type of type Internal Transfer.",
+                    warehouse=warehouse.display_name,
+                )
+            )
+        return picking_type
 
     def action_confirm(self):
+        self.ensure_one()
+        if self.from_product_id == self.to_product_id:
+            raise UserError(self.env._("The product to transfer and the replacement product must be different."))
+        if self.quantity <= 0:
+            raise UserError(self.env._("The quantity must be greater than zero."))
         picking_id = self.env["stock.picking"].create(
             {
                 "picking_type_id": self.operation_type.id,
@@ -104,4 +124,6 @@ class InvoiceWizard(models.TransientModel):
         # Validate the source leg first; the replacement leg is validated in stock.picking._action_done
         # for the quantity actually removed, so a pending backorder confirmation is returned to the user
         # instead of completing the replacement alone
-        return picking_id.with_context(transfer_product_target_picking_id=picking_id2.id).button_validate()
+        # the link is stored, so the replacement also follows a source validated later, outside the wizard
+        picking_id.transfer_target_picking_id = picking_id2
+        return picking_id.button_validate()

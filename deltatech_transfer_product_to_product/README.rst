@@ -53,10 +53,6 @@ standard backorder confirmation applies to both transfers.
 Usage
 =====
 
-**Prerequisite:** enable **Storage Locations** in **Inventory →
-Configuration → Settings**, so the warehouse's **Internal Transfers**
-operation type is active.
-
 **Open the wizard**
 
 Go to **Inventory → Operations → Adjustments → Transfer Product to
@@ -69,8 +65,8 @@ highlighted under Adjustments|
 
 - **From Product**: the product whose quantity leaves the stock;
 - **Adjustment Location**: the stock location where the swap happens; it
-  fills in **Operation Type** with the warehouse's first active internal
-  operation type;
+  fills in **Operation Type** with the warehouse's **Internal
+  Transfers** type (also when **Storage Locations** is off);
 - **To Product**: the product that receives the quantity;
 - **Quantity**: the same figure is removed from the first product and
   added to the second, each in its own unit of measure.
@@ -123,8 +119,10 @@ credit -220.00|
 The standard **Create Backorder?** dialog opens. **Create Backorder**
 validates both transfers for the available quantity and keeps the rest
 in a backorder on each side; **No Backorder** validates both for the
-available quantity only; **Discard** leaves both transfers open, to be
-cancelled manually.
+available quantity only; **Discard** leaves both transfers open and
+linked: validating the outgoing transfer later, from its form, also
+validates the incoming one for the same quantity, and cancelling it also
+cancels the incoming one.
 
 |Create Backorder? dialog with the Create Backorder and No Backorder
 buttons highlighted|
@@ -145,6 +143,22 @@ buttons highlighted|
 
 Changelog
 =========
+
+19.0.0.0.7 (2026-12-22)
+-----------------------
+
+- Fix #4572: the outgoing transfer keeps a stored link to the incoming
+  one (**Replacement Transfer**), instead of a context key. After
+  **Discard** in the backorder dialog, validating the outgoing transfer
+  later from its form also validates the incoming one; the link moves to
+  the backorders, and cancelling the outgoing transfer cancels the
+  incoming one.
+- The wizard refuses the same product on both sides and a quantity of
+  zero.
+- The cost warning shows the amounts formatted in the company currency.
+- The operation type is the warehouse's **Internal Transfers** type
+  (also when archived, without Storage Locations), not the first
+  internal type by sequence.
 
 19.0.0.0.6 (2026-12-06)
 -----------------------
