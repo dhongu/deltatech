@@ -212,6 +212,9 @@ introdusă manual, amânare) și lansarea comenzilor din ecranul **Reaproviziona
 
 - [ ] În **Reaprovizionare**, cu un rând bifat, meniul **Acțiuni** conține **De ce această
   reaprovizionare?** și deschide dialogul pentru acel rând.
+- [ ] Cu două sau mai multe rânduri bifate, **De ce această reaprovizionare?** afișează mesajul
+  **Selectați o singură regulă de reaprovizionare ca să vedeți de ce este reaprovizionată.** și nu
+  deschide dialogul.
 - [ ] **De comandat acum** din dialog este egală cu coloana **De comandat** a regulii din listă.
 - [ ] În secțiunea 1, Disponibil + Recepții − Cerere (± În curs) = **Prognoză**, iar prognoza
   corespunde coloanei **Estimare** din listă.
