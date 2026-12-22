@@ -39,7 +39,7 @@ Date necesare pentru demo:
 
 ## 5. Configurare inițială
 
-1. Instalați modulul. Odoo creează patru liste de prețuri: **Listă de prețuri bronz**, **cupru**, **silver** și **aur**. Listele nu conțin reguli.
+1. Instalați modulul. Odoo creează patru liste de prețuri: **Listă de prețuri bronz**, **cupru**, **silver** și **aur**. Listele nu conțin reguli. Ele aparțin companiei în care se instalează modulul. Pentru a le folosi în toate companiile, goliți câmpul **Companie** de pe listă; altfel creați câte o listă în fiecare companie.
 2. Deschideți un produs și alegeți baza de preț (pasul 1 din fluxul de mai jos).
 3. Completați procentele pe produs.
 
@@ -154,7 +154,7 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
 - Prețurile de treaptă nu mai sunt stocate: nu apar în istoricul modificărilor (chatter) și nu se pot grupa în rapoarte.
 - Filtrul **Problema prețului** se evaluează pe compania curentă.
 - Prețul de treaptă este calculat pe produs, deci este același pentru toate variantele; suplimentele de preț ale atributelor nu se adaugă.
-- La produsele cu mai multe variante, baza **Preț de cost** dă 0.
+- La produsele cu mai multe variante, baza **Preț de cost** dă 0; la fel baza **Ultimul preț de achiziție**, dacă nicio variantă nu are preț de achiziție.
 - Cele patru liste de prețuri create la instalare sunt goale: regulile se adaugă manual.
 
 ---

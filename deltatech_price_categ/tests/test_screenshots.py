@@ -2,7 +2,7 @@
 # See README.rst file on addons root folder for license details
 #
 # Capturi de ecran pentru fișa „Prețuri pe trepte" — generate în timpul testelor, în limba RO,
-# pe compania „RO Company" în RON.
+# pe compania „RO Company" (sumele apar în moneda companiei de test).
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_price_categ,deltatech_doc_screenshots \
@@ -81,8 +81,6 @@ class TestPriceCategScreenshots(ScreenshotCase or object):
             "settle": 2000,
             "eval": "() => document.querySelector(\"div[name='list_price_base']\").scrollIntoView({block: 'center'})",
         }
-        if "eval" in extra:
-            extra["eval"] = extra["eval"]
         shot.update(extra)
         return shot
 
