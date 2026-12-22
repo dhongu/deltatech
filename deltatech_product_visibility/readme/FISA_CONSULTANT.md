@@ -60,7 +60,7 @@ Criteriile implicite și ponderile lor (total 100):
 | Galerie de imagini (≥ 2) | produsul are cel puțin două imagini suplimentare (*Media eCommerce*), pe lângă cea principală | 10 |
 | Descriere eCommerce (scurtă) | descrierea eCommerce a produsului nu e goală | 10 |
 | Preț de vânzare setat | prețul de vânzare este mai mare decât zero | 5 |
-| Cod produs (SKU) | **Referința internă** este completată pe produs sau, la un produs cu variante, pe cel puțin o variantă | 5 |
+| Cod produs (SKU) | **Referința internă** este completată pe produs sau, la un produs cu variante, pe cel puțin o variantă activă (variantele arhivate nu contează) | 5 |
 
 Nivelurile: **Invizibil** 0–39 (roșu), **Slab** 40–69 (portocaliu), **Bun** 70–89 (turcoaz),
 **Optim** 90–100 (verde), cu aceleași culori pe fișă și în listă.
@@ -227,7 +227,7 @@ Regenerare:
 - După orice schimbare de ponderi rulați recalcularea; altfel produsele vechi păstrează scorul
   vechi, iar cele la care se modifică ulterior un câmp verificat primesc scorul nou.
 - La produsele cu mai multe variante, criteriul **Cod produs (SKU)** se îndeplinește când cel
-  puțin o variantă are referința internă completată. Fila **Vizibilitate website** apare și pe
+  puțin o variantă activă are referința internă completată; variantele arhivate nu contează. Fila **Vizibilitate website** apare și pe
   fișa variantei, cu scorul produsului.
 - Galeria cere **cel puțin două imagini suplimentare**, pe lângă imaginea principală.
 - Criteriul SEO se îndeplinește doar cu toate trei câmpurile SEO completate (titlu, descriere,

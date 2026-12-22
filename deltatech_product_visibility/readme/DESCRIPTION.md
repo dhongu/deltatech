@@ -40,7 +40,7 @@ criteria and weights (total 100):
 | Image gallery (≥ 2 extra images besides the main one) | `product_template_image_ids` | 10 |
 | eCommerce description (short) | `description_ecommerce` | 10 |
 | Sale price set | `list_price` | 5 |
-| Internal reference (SKU), on the product or on at least one variant | `default_code` | 5 |
+| Internal reference (SKU), on the product or on at least one active variant | `default_code` | 5 |
 
 Levels: *Invisible* 0–39 (red), *Weak* 40–69 (orange), *Good* 70–89 (teal),
 *Optimal* 90–100 (green), with the same colors on the form and in the list. The

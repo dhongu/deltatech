@@ -91,7 +91,7 @@ Default criteria and weights (total 100):
 +------------------------------+--------------------------------+--------+
 | Internal reference (SKU), on | ``default_code``               | 5      |
 | the product or on at least   |                                |        |
-| one variant                  |                                |        |
+| one active variant           |                                |        |
 +------------------------------+--------------------------------+--------+
 
 Levels: *Invisible* 0–39 (red), *Weak* 40–69 (orange), *Good* 70–89
@@ -238,7 +238,7 @@ What each default criterion checks:
 | Internal reference (SKU) | the **Internal Reference** is    | 5      |
 |                          | set on the product or, for a     |        |
 |                          | product with variants, on at     |        |
-|                          | least one variant                |        |
+|                          | least one active variant         |        |
 +--------------------------+----------------------------------+--------+
 
 Levels: *Invisible* 0-39 (red), *Weak* 40-69 (orange), *Good* 70-89
@@ -291,8 +291,8 @@ Changelog
 - **Recompute Visibility Scores** is shown only to Settings
   administrators and no longer fails with an access error.
 - The *Internal reference (SKU)* criterion is met on a product with
-  variants when at least one variant has an internal reference; the
-  score of these products is recomputed on upgrade.
+  variants when at least one active variant has an internal reference;
+  the score of these products is recomputed on upgrade.
 - The *Good* level has the same color on the form and in the product
   list.
 

@@ -52,7 +52,7 @@ What each default criterion checks:
 | Image gallery | the product has at least two extra images (**eCommerce Media**) | 10 |
 | eCommerce description | the eCommerce description is not empty | 10 |
 | Sales price set | the sales price is above zero | 5 |
-| Internal reference (SKU) | the **Internal Reference** is set on the product or, for a product with variants, on at least one variant | 5 |
+| Internal reference (SKU) | the **Internal Reference** is set on the product or, for a product with variants, on at least one active variant | 5 |
 
 Levels: *Invisible* 0-39 (red), *Weak* 40-69 (orange), *Good* 70-89 (teal), *Optimal* 90-100
 (green), with the same colors on the form and in the list.
