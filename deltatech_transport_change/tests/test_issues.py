@@ -10,9 +10,8 @@ import unittest
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
-from odoo.tools import mute_logger
 
 try:
     import git
@@ -119,6 +118,11 @@ class TestRejectedPush(TransactionCase):
             cw.set_value("user", "name", "Test")
             cw.set_value("user", "email", "test@example.com")
 
+    def _remote_files(self):
+        bare = git.Repo(self.bare_dir)
+        self.addCleanup(bare.close)
+        return bare.git.ls_tree("-r", "--name-only", self.branch).split()
+
     def _commit_file(self, repo, name, content):
         with open(os.path.join(repo.working_tree_dir, name), "w", encoding="utf-8") as f:
             f.write(content)
@@ -138,8 +142,8 @@ class TestRejectedPush(TransactionCase):
     def test_rejected_tracked_push_raises(self):
         clone = self._stale_clone()
         self.assertIsNotNone(clone.head.reference.tracking_branch())
-        # GitPython logs the rejected push lines as a WARNING; the test expects the rejection
-        with self.assertRaises(UserError), mute_logger("git.remote"):
+        # GitPython logs the rejected push as a WARNING; it is the expected outcome here
+        with self.assertRaises(UserError), self.assertLogs("git.remote", "WARNING"):
             self.repo_rec._commit_and_push(clone, "Transport export")
         remote_files = self._remote_files()
         self.assertNotIn("export.csv", remote_files)
@@ -200,3 +204,193 @@ class TestRejectedPush(TransactionCase):
             action = cfg.action_export_csv()
         self.assertFalse(cfg.last_export)
         self.assertNotEqual(action["params"]["type"], "success")
+
+
+@tagged("post_install", "-at_install")
+@unittest.skipIf(git is None, "GitPython not installed; skip Git-related tests")
+class TestExportIssue4568(TransactionCase):
+    """#4568: file per configuration, notification from the list, no push without trace."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.model = cls.env["ir.model"]._get("res.partner.category")
+        cls.name_field = cls.env["ir.model.fields"]._get("res.partner.category", "name")
+        cls.category = cls.env["res.partner.category"].create({"name": "Issue 4568 Cat"})
+        cls.repo_a = cls._repo("Repo A", "module_a")
+        cls.repo_b = cls._repo("Repo B", "module_b")
+
+    @classmethod
+    def _repo(cls, name, module):
+        return cls.env["transport.repo"].create(
+            {
+                "name": name,
+                "module_name": module,
+                "repo_url": f"https://example.com/org/{module}.git",
+                "repo_branch": "main",
+                "credential_type": "https",
+                "username": "user",
+                "password": "token",
+            }
+        )
+
+    def _cfg(self, repo, name="Categories", domain=None):
+        return self.env["transport.config"].create(
+            {
+                "name": name,
+                "model_id": self.model.id,
+                "field_ids": [(6, 0, self.name_field.ids)],
+                "domain": domain or f"[('id', '=', {self.category.id})]",
+                "repo_id": repo.id,
+            }
+        )
+
+    def _clone_dir(self, module, with_manifest=True):
+        root = tempfile.mkdtemp(prefix="odoo_transport_4568_")
+        self.addCleanup(shutil.rmtree, root, ignore_errors=True)
+        os.makedirs(os.path.join(root, module))
+        if with_manifest:
+            with open(os.path.join(root, module, "__manifest__.py"), "w", encoding="utf-8") as f:
+                f.write('{"name": "M", "version": "19.0.0.0.1", "data": []}\n')
+        repo_obj = git.Repo.init(root)
+        self.addCleanup(repo_obj.close)
+        return root, repo_obj
+
+    def _export(self, configs, clones):
+        """Run the export with a local clone per repository; return (action, pushed repositories)."""
+        pushed = []
+
+        def _clone(repo):
+            return clones[repo.id]
+
+        def _push(repo, repo_obj, message):
+            pushed.append(repo)
+
+        with (
+            patch(f"{REPO_PATH}._clone_to_temp", autospec=True, side_effect=_clone),
+            patch(f"{REPO_PATH}._commit_and_push", autospec=True, side_effect=_push),
+            patch("shutil.rmtree"),
+        ):
+            action = configs.action_export_csv()
+        return action, pushed
+
+    def test_same_model_configs_write_distinct_files(self):
+        cfg1 = self._cfg(self.repo_a, "First")
+        cfg2 = self._cfg(self.repo_a, "Second")
+        root, repo_obj = self._clone_dir("module_a")
+        action, pushed = self._export(cfg1 | cfg2, {self.repo_a.id: (root, repo_obj)})
+        self.assertEqual(action["params"]["type"], "success")
+        data_dir = os.path.join(root, "module_a", "data")
+        self.assertEqual(
+            sorted(os.listdir(data_dir)),
+            sorted(["res.partner.category.csv", f"res.partner.category-{cfg2.id}.csv"]),
+        )
+        # the first configuration keeps the historical name; another repository is independent
+        self.assertEqual(cfg1._export_filename(), "res.partner.category.csv")
+        self.assertEqual(self._cfg(self.repo_b)._export_filename(), "res.partner.category.csv")
+
+    def test_export_filename_is_kept_after_the_first_export(self):
+        cfg1 = self._cfg(self.repo_a, "First")
+        cfg2 = self._cfg(self.repo_a, "Second")
+        self._export(cfg1 | cfg2, {self.repo_a.id: self._clone_dir("module_a")})
+        self.assertEqual(cfg1.export_filename, "res.partner.category.csv")
+        self.assertEqual(cfg2.export_filename, f"res.partner.category-{cfg2.id}.csv")
+        # deleting the first configuration does not move the second one to `<model>.csv`
+        cfg1.unlink()
+        self.assertEqual(cfg2._export_filename(), f"res.partner.category-{cfg2.id}.csv")
+        # a new configuration does not take the file of an exported one
+        cfg3 = self._cfg(self.repo_a, "Third")
+        cfg2.export_filename = "res.partner.category.csv"
+        self.assertEqual(cfg3._export_filename(), f"res.partner.category-{cfg3.id}.csv")
+
+    def test_export_filename_reset_on_another_repository(self):
+        cfg = self._cfg(self.repo_a)
+        self._export(cfg, {self.repo_a.id: self._clone_dir("module_a")})
+        self.assertTrue(cfg.export_filename)
+        cfg.repo_id = self.repo_b
+        self.assertFalse(cfg.export_filename)
+
+    def test_failed_push_does_not_store_the_filename(self):
+        cfg = self._cfg(self.repo_a)
+        root, repo_obj = self._clone_dir("module_a")
+        with (
+            patch(f"{REPO_PATH}._clone_to_temp", autospec=True, return_value=(root, repo_obj)),
+            patch(f"{REPO_PATH}._commit_and_push", autospec=True, side_effect=UserError("rejected")),
+            patch("shutil.rmtree"),
+        ):
+            cfg.action_export_csv()
+        self.assertFalse(cfg.export_filename)
+
+    def test_failing_repository_keeps_trace_of_pushed_one(self):
+        cfg_a = self._cfg(self.repo_a)
+        cfg_b = self._cfg(self.repo_b)
+        clones = {
+            self.repo_a.id: self._clone_dir("module_a"),
+            self.repo_b.id: self._clone_dir("module_b", with_manifest=False),
+        }
+        action, pushed = self._export(cfg_a | cfg_b, clones)
+        self.assertEqual(pushed, [self.repo_a])
+        self.assertTrue(cfg_a.last_export)
+        self.assertFalse(cfg_b.last_export)
+        self.assertEqual(action["params"]["type"], "warning")
+        self.assertIn("1 repository export(s) failed", action["params"]["message"])
+        self.assertTrue(any("Commit &amp; push succeeded" in m.body for m in cfg_a.message_ids))
+        self.assertTrue(any("Export failed on main" in m.body for m in cfg_b.message_ids))
+
+    def test_invalid_configuration_stops_before_any_push(self):
+        cfg_a = self._cfg(self.repo_a)
+        cfg_b = self._cfg(self.repo_b, "Empty", domain="[('id', '=', 0)]")
+        clones = {self.repo_a.id: self._clone_dir("module_a"), self.repo_b.id: self._clone_dir("module_b")}
+        with self.assertRaisesRegex(UserError, "Empty"):
+            self._export(cfg_a | cfg_b, clones)
+
+    def test_export_closes_the_clone(self):
+        cfg = self._cfg(self.repo_a)
+        root, repo_obj = self._clone_dir("module_a")
+        with patch.object(type(repo_obj), "close", autospec=True) as close:
+            self._export(cfg, {self.repo_a.id: (root, repo_obj)})
+        # Repo.__del__ also calls close() on the repositories of other tests collected meanwhile
+        own_calls = [c for c in close.call_args_list if c.args[0] is repo_obj]
+        self.assertEqual(len(own_calls), 1)
+
+    def test_notification_reloads_the_view(self):
+        cfg = self._cfg(self.repo_a)
+        action, _pushed = self._export(cfg, {self.repo_a.id: self._clone_dir("module_a")})
+        self.assertEqual(action["params"]["next"]["tag"], "soft_reload")
+
+    def test_list_server_action_returns_the_notification(self):
+        cfg = self._cfg(self.repo_a)
+        server_action = self.env.ref("deltatech_transport_change.server_action_transport_config_export")
+        with patch(
+            "odoo.addons.deltatech_transport_change.models.transport_config.TransportConfig.action_export_csv",
+            autospec=True,
+            return_value={"type": "ir.actions.client", "tag": "display_notification"},
+        ):
+            action = server_action.with_context(active_model=cfg._name, active_ids=cfg.ids).run()
+        self.assertEqual(action["tag"], "display_notification")
+
+
+@tagged("post_install", "-at_install")
+class TestConfigFormIssue4568(TransactionCase):
+    """#4568: labels, default credential type and the name proposed from the model."""
+
+    def test_model_fields_have_distinct_labels(self):
+        labels = self.env["transport.config"].fields_get(["model_id", "model_name"], ["string"])
+        self.assertNotEqual(labels["model_id"]["string"], labels["model_name"]["string"])
+
+    def test_new_repository_defaults_to_https(self):
+        self.assertEqual(self.env["transport.repo"].default_get(["credential_type"])["credential_type"], "https")
+
+    def test_onchange_keeps_a_manual_name(self):
+        category_model = self.env["ir.model"]._get("res.partner.category")
+        country_model = self.env["ir.model"]._get("res.country")
+        with Form(self.env["transport.config"]) as form:
+            form.model_id = category_model
+            self.assertEqual(form.name, category_model.name)
+            # the proposed name follows the model
+            form.model_id = country_model
+            self.assertEqual(form.name, country_model.name)
+            # a name typed by the user is kept
+            form.name = "Countries for the shops"
+            form.model_id = category_model
+            self.assertEqual(form.name, "Countries for the shops")

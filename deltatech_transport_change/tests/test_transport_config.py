@@ -65,10 +65,17 @@ class TestTransportConfigValidation(TransactionCase):
         self.assertFalse(cfg.field_ids)
 
     def test_onchange_model_sets_name(self):
-        cfg = self.env["transport.config"].new({"name": "Old Name"})
+        cfg = self.env["transport.config"].new({"name": ""})
         cfg.model_id = self.model
         cfg._onchange_model_id()
         self.assertEqual(cfg.name, self.model.name)
+
+    def test_onchange_model_keeps_manual_name(self):
+        # #4568: a name typed by the user is not overwritten
+        cfg = self.env["transport.config"].new({"name": "Old Name"})
+        cfg.model_id = self.model
+        cfg._onchange_model_id()
+        self.assertEqual(cfg.name, "Old Name")
 
 
 class TestTransportConfigGenerateCsv(TransactionCase):
@@ -292,8 +299,11 @@ class TestTransportConfigMultiExport(TransactionCase):
         self.assertIsInstance(action, dict)
 
         module_path = os.path.join(self.temp_dir, self.module_name)
-        expected_csv = os.path.join(module_path, "data", "res.partner.category.csv")
-        self.assertTrue(os.path.exists(expected_csv))
+        # two configurations of the same model do not overwrite each other's file
+        first_csv = os.path.join(module_path, "data", "res.partner.category.csv")
+        second_csv = os.path.join(module_path, "data", f"res.partner.category-{self.cfg2.id}.csv")
+        self.assertTrue(os.path.exists(first_csv))
+        self.assertTrue(os.path.exists(second_csv))
 
     def test_multi_config_last_export_updated(self):
         self.assertFalse(self.cfg1.last_export)
