@@ -1,3 +1,22 @@
+## 19.0.0.2.0 (2026-12-22)
+
+- Posting a customer invoice converts the order prices again when the date of the rate changed since the
+  draft (draft created on another day, batch or RPC posting); the old and new rate are written in the
+  chatter. A draft shows a warning and a button *Convert again at the current rate*.
+- The rate date is the date the tax becomes due: the invoice date, or the delivery date when all the goods
+  were delivered on one day before the invoice date (needs `sale_stock`). Goods delivered on different days
+  keep the invoice date, with a chatter note.
+- Posting is refused when there is no rate for the date or before it, or when the latest rate is older
+  than 4 days (system parameter `deltatech_sale_currency.max_rate_age_days`), instead of converting at
+  another rate.
+- Prices typed by hand on the invoice lines are kept at posting, with a chatter note.
+- Final invoice with down payments: the down payment line is reversed with the amount of the down payment
+  invoices, not converted again, and a *Base adjustment* line brings the part of the delivery covered by the
+  down payment to the down payment rate (HG 1/2016, Title VII, point 35 para. (2)). Down payments in another
+  currency than the final invoice are refused. The down payment amount in the order currency uses the
+  rate of the down payment invoice, also when typed by hand.
+- Tests for posting on another day, delivery date, missing rate, down payments.
+
 ## 19.0.0.1.0 (2026-12-21)
 
 - New **Customer Rate** on customer invoices created from orders in another currency: shows the rate

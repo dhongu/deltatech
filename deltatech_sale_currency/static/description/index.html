@@ -14,11 +14,11 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 4 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 23 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
-        <div class="rounded-pill" style="height:8px;width:75%;background-color:#57B952;"></div>
+        <div class="rounded-pill" style="height:8px;width:76%;background-color:#57B952;"></div>
       </div>
-      <div class="mt-1" style="font-size:13px;color:#cdeccf;">75% code coverage</div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">76% code coverage</div>
     </div>
   </div>
 </div>
@@ -87,6 +87,25 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.2.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Posting a customer invoice converts the order prices again when the date of the rate changed since the
+  draft (draft created on another day, batch or RPC posting); the old and new rate are written in the
+  chatter. A draft shows a warning and a button <em>Convert again at the current rate</em>.</li>
+<li>The rate date is the date the tax becomes due: the invoice date, or the delivery date when all the goods
+  were delivered on one day before the invoice date (needs <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>). Goods delivered on different days
+  keep the invoice date, with a chatter note.</li>
+<li>Posting is refused when there is no rate for the date or before it, or when the latest rate is older
+  than 4 days (system parameter <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_currency.max_rate_age_days</code>), instead of converting at
+  another rate.</li>
+<li>Prices typed by hand on the invoice lines are kept at posting, with a chatter note.</li>
+<li>Final invoice with down payments: the down payment line is reversed with the amount of the down payment
+  invoices, not converted again, and a <em>Base adjustment</em> line brings the part of the delivery covered by the
+  down payment to the down payment rate (HG 1/2016, Title VII, point 35 para. (2)). Down payments in another
+  currency than the final invoice are refused. The down payment amount in the order currency uses the
+  rate of the down payment invoice, also when typed by hand.</li>
+<li>Tests for posting on another day, delivery date, missing rate, down payments.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>
 <ul>
 <li>New <strong>Customer Rate</strong> on customer invoices created from orders in another currency: shows the rate
