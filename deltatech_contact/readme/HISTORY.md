@@ -4,6 +4,9 @@
   without an employer (#4314): Contacts opens new partners as companies and the
   person/company toggle is gone in 20.0, so the tab is now hidden only for a
   company without parent and with a VAT number. Same rule on the quick-create form.
+- Consultant sheet (`readme/FISA_CONSULTANT.md`) and usage page (`readme/USAGE.md`) with
+  screenshots in Romanian and English; Romanian translation completed; the demo GIF no
+  longer needs an employer to show the Personal Data tab.
 
 ## 20.0.1.4.14 (2026-11-24)
 
