@@ -16,45 +16,40 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__birthdate
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__birthdate
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__birthdate model:ir.model.fields,field_description:deltatech_contact.field_res_users__birthdate
 msgid "Birthdate"
 msgstr "Dată naștere"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__cnp
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__cnp
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__cnp model:ir.model.fields,field_description:deltatech_contact.field_res_users__cnp
 msgid "CNP"
-msgstr ""
+msgstr "CNP"
 
 #. module: deltatech_contact
+#. odoo-python
 #: code:addons/deltatech_contact/models/res_partner.py:0
-#, python-format
 msgid "CNP invalid"
-msgstr ""
+msgstr "CNP invalid"
 
 #. module: deltatech_contact
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
 msgid "Card ID Issued"
 msgstr "CI Eliberat"
 
 #. module: deltatech_contact
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
 msgid "Card ID Number"
 msgstr "CI"
 
 #. module: deltatech_contact
 #: model:ir.model,name:deltatech_contact.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #. module: deltatech_contact
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
 msgid "Ex: 01.01.2000"
-msgstr ""
+msgstr "Ex: 01.01.2000"
 
 #. module: deltatech_contact
 #: model:ir.model.fields.selection,name:deltatech_contact.selection__res_partner__gender__female
@@ -62,32 +57,27 @@ msgid "Female"
 msgstr "Feminin"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__gender
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__gender
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__gender model:ir.model.fields,field_description:deltatech_contact.field_res_users__gender
 msgid "Gender"
 msgstr "Gen"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_issued_at
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_issued_at
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_issued_at model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_issued_at
 msgid "ID Issued at"
 msgstr "Eliberat la"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_issued_by
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_issued_by
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_issued_by model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_issued_by
 msgid "ID Issued by"
 msgstr "Eliberat de"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_nr
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_nr
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_nr model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_nr
 msgid "ID Nr"
 msgstr "Nr CI"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_series
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_series
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id_series model:ir.model.fields,field_description:deltatech_contact.field_res_users__id_series
 msgid "ID series"
 msgstr "Serie CI"
 
@@ -97,21 +87,14 @@ msgid "Male"
 msgstr "Masculin"
 
 #. module: deltatech_contact
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__mean_transp
-#: model:ir.model.fields,field_description:deltatech_contact.field_res_users__mean_transp
-msgid "Mean transport"
-msgstr "Mijloc transport"
-
-#. module: deltatech_contact
 #: model:ir.model.fields.selection,name:deltatech_contact.selection__res_partner__gender__other
 msgid "Other"
 msgstr "Altul"
 
 #. module: deltatech_contact
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
-#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_simple_form
 msgid "SPCLEP .."
-msgstr ""
+msgstr "SPCLEP .."
 
 #. module: deltatech_contact
 #: model_terms:ir.ui.view,arch_db:deltatech_contact.view_res_partner_filter
@@ -122,3 +105,68 @@ msgstr "Companii"
 #: model_terms:ir.ui.view,arch_db:deltatech_contact.view_res_partner_filter
 msgid "Persons"
 msgstr "Persoane"
+
+#. module: deltatech_contact
+#: model:ir.model,website_form_label:deltatech_contact.model_res_partner
+msgid "Create a Customer"
+msgstr ""
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_res_partner_filter
+msgid "Delivery"
+msgstr "Livrare"
+
+#. module: deltatech_contact
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_contact
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
+msgid "Identity Card"
+msgstr "Carte de identitate"
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_res_partner_filter
+msgid "Invoice"
+msgstr "Factură"
+
+#. module: deltatech_contact
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__is_department model:ir.model.fields,field_description:deltatech_contact.field_res_users__is_department
+msgid "Is Department"
+msgstr "Este departament"
+
+#. module: deltatech_contact
+#: model:ir.model.fields,field_description:deltatech_contact.field_res_partner__mean_transp model:ir.model.fields,field_description:deltatech_contact.field_res_users__mean_transp
+msgid "Mean Transport"
+msgstr "Mijloc transport"
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
+msgid "Number"
+msgstr "Număr"
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
+msgid "Other Information"
+msgstr "Alte informații"
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
+msgid "Personal Data"
+msgstr "Date personale"
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
+msgid "Series"
+msgstr "Serie"
+
+#. module: deltatech_contact
+#: model_terms:ir.ui.view,arch_db:deltatech_contact.view_partner_form
+msgid "XX"
+msgstr "XX"
