@@ -85,7 +85,9 @@ class GithubClient:
     def request(self, method, path, params=None, json=None, conditional=False):
         """Send a request; with ``conditional`` return ``NOT_MODIFIED`` on HTTP 304."""
         url = self._url(path)
-        cache_key = url + ("?" + "&".join(f"{k}={v}" for k, v in sorted(params.items())) if params else "")
+        # one ETag per list, not per ``since`` value: the old values would pile up forever
+        key_params = {k: v for k, v in (params or {}).items() if k != "since"}
+        cache_key = url + ("?" + "&".join(f"{k}={v}" for k, v in sorted(key_params.items())) if key_params else "")
         etag = None
         if conditional and cache_key in self.etags:
             etag = self.etags[cache_key]

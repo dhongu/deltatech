@@ -103,8 +103,10 @@ class BusinessProject(models.Model):
         return GithubClient(project.github_repo, project.github_token, etags=dict(project.github_etags or {}))
 
     def _github_save_etags(self, client):
-        if dict(self.github_etags or {}) != client.etags:
-            self.sudo().github_etags = dict(client.etags)
+        # entries keyed by a ``since`` value (written by earlier versions) are never read again
+        etags = {key: value for key, value in client.etags.items() if "since=" not in key}
+        if dict(self.github_etags or {}) != etags:
+            self.sudo().github_etags = etags
 
     def _github_file_url(self, path):
         return f"https://github.com/{self.sudo().github_repo}/blob/{self.github_branch or 'main'}/{path}"
@@ -128,15 +130,20 @@ class BusinessProject(models.Model):
         return super().write(vals)
 
     @api.model
-    def _github_author_partner(self, name):
+    def _github_author_partner(self, name, cache=None):
         """Partner shown as author of a message coming from GitHub (name only, no e-mail)."""
         name = (name or "").strip()
         if not name:
             return self.env["res.partner"]
+        if cache is not None and name in cache:
+            return cache[name]
         # the name comes from free text in GitHub: never reuse a real partner with the same name
         Partner = self.env["res.partner"].sudo()
         partner = Partner.search([("name", "=", name), ("ref", "=", GITHUB_AUTHOR_REF)], limit=1)
-        return partner or Partner.create({"name": name, "ref": GITHUB_AUTHOR_REF})
+        partner = partner or Partner.create({"name": name, "ref": GITHUB_AUTHOR_REF})
+        if cache is not None:
+            cache[name] = partner
+        return partner
 
     # ------------------------------------------------------------------ actions
     def action_github_connect(self):
@@ -427,10 +434,43 @@ class BusinessProject(models.Model):
             return
         uuid8 = (self.env["ir.config_parameter"].sudo().get_param("database.uuid") or "")[:8]
         Issue = self.env["business.issue"]
+        issues = [data for data in issues if not data.get("pull_request")]
+        # one read for the whole page instead of one search per issue
+        local = {
+            issue.github_number: issue
+            for issue in Issue.search(
+                [("project_id", "=", self.id), ("github_number", "in", [data["number"] for data in issues])]
+            )
+        }
+        codes = {
+            Issue._github_label_value({label["name"] for label in data.get("labels") or []}, "process")
+            for data in issues
+        }
+        processes = {
+            process.code: process
+            for process in self.env["business.process"].search(
+                [("project_id", "=", self.id), ("code", "in", [code for code in codes if code])]
+            )
+        }
+        # a local change still waiting in the outbox wins over the older state read from GitHub
+        waiting = set(
+            self.env["business.github.outbox"]
+            .sudo()
+            .search(
+                [
+                    ("project_id", "=", self.id),
+                    ("res_model", "=", "business.issue"),
+                    ("operation", "=", "issue_update"),
+                    ("state", "=", "pending"),
+                ]
+            )
+            .mapped("res_id")
+        )
+        authors = {}
         for data in issues:
-            if data.get("pull_request"):
+            issue = local.get(data["number"], Issue)
+            if issue.id in waiting:
                 continue
-            issue = Issue.search([("project_id", "=", self.id), ("github_number", "=", data["number"])], limit=1)
             text, author, key = split_body(data.get("body"))
             if not issue and key.startswith(f"{uuid8}:"):
                 # created by this database; its outbox entry links it on retry
@@ -445,10 +485,7 @@ class BusinessProject(models.Model):
                     vals["description"] = text
                 issue.write(vals)
                 continue
-            process_code = Issue._github_label_value(labels, "process")
-            process = self.env["business.process"].search(
-                [("project_id", "=", self.id), ("code", "=", process_code)], limit=1
-            )
+            process = processes.get(Issue._github_label_value(labels, "process"), self.env["business.process"])
             vals.update(
                 {
                     "project_id": self.id,
@@ -456,7 +493,9 @@ class BusinessProject(models.Model):
                     "area_id": process.area_id.id,
                     "description": text,
                     "github_number": data["number"],
-                    "raise_by_id": self._github_author_partner(author or (data.get("user") or {}).get("login")).id,
+                    "raise_by_id": self._github_author_partner(
+                        author or (data.get("user") or {}).get("login"), authors
+                    ).id,
                 }
             )
             vals.setdefault("state", "open")
@@ -475,17 +514,31 @@ class BusinessProject(models.Model):
         Message = self.env["mail.message"].sudo()
         Issue = self.env["business.issue"]
         subtype = self.env.ref("mail.mt_comment")
+
+        def issue_number(data):
+            return int((data.get("issue_url") or "0").rstrip("/").rsplit("/", 1)[-1] or 0)
+
+        # one read for the whole page instead of one search per comment
+        known = set(
+            Message.search([("github_comment_id", "in", [data["id"] for data in comments])]).mapped("github_comment_id")
+        )
+        local = {
+            issue.github_number: issue
+            for issue in Issue.search(
+                [("project_id", "=", self.id), ("github_number", "in", [issue_number(data) for data in comments])]
+            )
+        }
+        authors = {}
         for data in comments:
-            if Message.search_count([("github_comment_id", "=", data["id"])], limit=1):
+            if data["id"] in known:
                 continue
             text, author, key = split_body(data.get("body"))
             if key.startswith(f"{uuid8}:"):
                 continue  # written by this database, linked by its outbox entry
-            number = int((data.get("issue_url") or "0").rstrip("/").rsplit("/", 1)[-1] or 0)
-            issue = Issue.search([("project_id", "=", self.id), ("github_number", "=", number)], limit=1)
+            issue = local.get(issue_number(data))
             if not issue:
                 continue
-            partner = self._github_author_partner(author or (data.get("user") or {}).get("login"))
+            partner = self._github_author_partner(author or (data.get("user") or {}).get("login"), authors)
             Message.create(
                 {
                     "model": issue._name,

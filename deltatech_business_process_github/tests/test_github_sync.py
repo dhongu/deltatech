@@ -604,6 +604,32 @@ class TestGithubSync(TransactionCase):
         self._sync()
         self.assertTrue(self._process())
 
+    def test_etags_one_entry_per_list(self):
+        """The ETag of the issue and comment lists does not depend on ``since``: no entry piles up."""
+        self._connect()
+        self._sync()
+        self._sent_issue()
+        self.github.add_comment(1, "Answer\n\n<!-- bp-meta -->\n---\n_Written by Ion Consultant in Odoo._")
+        self._sync()
+        self._sync()
+        keys = list(self.project.github_etags)
+        self.assertFalse([key for key in keys if "since=" in key])
+        self.assertEqual(len([key for key in keys if "/issues?" in key]), 1)
+
+    def test_pending_local_change_not_overwritten(self):
+        """A local change still in the outbox is not overwritten by the older state from GitHub."""
+        self._connect()
+        self._sync()
+        issue = self._sent_issue()
+        self.github.down = True
+        issue.with_user(self.tester).severity = "critical"
+        self.github.down = False
+        self.github.edit_issue(1, title="Renamed in GitHub")
+        self._sync()
+        self.assertEqual(issue.severity, "critical")
+        labels = {label["name"] for label in self.github.issues[1]["labels"]}
+        self.assertIn("bp:severity:critical", labels)
+
     def test_token_hidden_from_users(self):
         """Only a Business Admin can read the token."""
         self._connect()
