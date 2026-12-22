@@ -11,13 +11,16 @@
                  onGlobalClick, which would add/increment the order quantity. -->
             <attribute name="t-on-click.stop">onImageClick</attribute>
             <attribute name="role">button</attribute>
+            <!-- keyboard access: focusable, opens the preview on Enter / Space -->
+            <attribute name="tabindex">0</attribute>
+            <attribute name="t-on-keydown.stop">onImageKeydown</attribute>
         </xpath>
     </t>
 
     <t t-name="deltatech_sale_catalog_website.ImageZoomDialog">
         <Dialog title="props.title" size="'lg'">
             <div class="text-center">
-                <img t-att-src="props.src" class="img img-fluid" alt="Product" />
+                <img t-att-src="props.src" class="img img-fluid" t-att-alt="props.title or 'Product'" />
             </div>
         </Dialog>
     </t>
