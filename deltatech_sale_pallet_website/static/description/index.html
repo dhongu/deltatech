@@ -68,9 +68,9 @@ price is ...</em>, where the price is the minimum pallet quantity at the sales
 price plus the price of the pallet product.</p>
 <p><strong>Pallet lines in the cart.</strong> Each time a product is added to the cart or its
 quantity is changed, the pallet lines are recalculated: one line per pallet
-product, with the full pallets of each cart line that uses that pallet,
-added up. Each line counts only its full pallets, so a quantity below one
-full pallet adds no pallet. When the
+product, with the full pallets filled by the summed quantity of the cart
+lines that use that pallet (60 + 60 units at 100 per pallet give one
+pallet). A total below one full pallet adds no pallet. When the
 last product that needs a pallet is removed from the cart, its pallet line is
 removed too.</p>
 <p><strong>Delivery price includes the pallets.</strong> The pallet lines are updated before
@@ -136,11 +136,19 @@ as usual. The <strong>Pallet</strong> flag on product categories is not used by 
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Order summary of the cart: the solid brick line (1) with quantity 250 and 625.00 lei, the EURO pallet line (2) with quantity 2 and 90.00 lei, total 715.00 lei</span>
   </div>
 </div>
-<p>Products without a <strong>Pallet Product</strong> or a <strong>Pallet Qty Min</strong> are sold in the shop as usual. Each
-cart line counts its own full pallets: two lines of 60 units at 100 per pallet add no pallet.</p>
+<p>Products without a <strong>Pallet Product</strong> or a <strong>Pallet Qty Min</strong> are sold in the shop as usual. Pallets
+are counted on the summed quantity of the cart lines that share a pallet: two lines of 60 units at
+100 per pallet add one pallet.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>The cart gets the pallets filled by the summed quantity of the lines that
+  share a pallet (60 + 60 units at 100 per pallet give one pallet), through
+  the fix in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_pallet</code> (#4523). Description, usage and
+  consultant sheet updated.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Migration to 20.0.</li>

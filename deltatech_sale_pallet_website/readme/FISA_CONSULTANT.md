@@ -143,7 +143,7 @@ returnați.
 - [ ] Coș cu 250 de bucăți la 100 pe palet: linia de palet are cantitatea 2.
 - [ ] Coș cu 50 de bucăți (sub un palet): nu apare linie de palet.
 - [ ] Două produse cu același palet (ex. 60 + 60 de bucăți, 100 pe palet): paleții se calculează pe
-      fiecare linie și se adună (0 + 0 = niciun palet), nu pe cantitatea totală.
+      cantitatea totală (120 de bucăți = un palet), deci coșul are o linie de palet cu cantitatea 1.
 - [ ] Ștergerea produsului din coș elimină și linia lui de palet.
 - [ ] Cu o metodă de livrare calculată după greutate sau preț, prețul livrării include paleții.
 - [ ] Un produs fără **Produs palet** sau fără **Cantitate minimă palet** se vinde fără paleți.
@@ -187,7 +187,7 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
   palet facturat.
 - Arătați calculul prețului pe palet cu un exemplu numeric și precizați că folosește prețul de
   vânzare din produs.
-- Precizați că paleții se calculează pe fiecare linie de produs, apoi se adună pe același palet.
+- Precizați că paleții se calculează pe cantitatea însumată a liniilor care folosesc același palet.
 
 ---
 

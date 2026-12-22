@@ -1,3 +1,12 @@
+## 20.0.1.0.15 (2026-12-22)
+
+- Pallets are computed on the summed quantity of all order lines that share
+  the same pallet product, not per line (#4523): 60 + 60 units at 100 per
+  pallet now give one pallet. Each line adds its fraction of a pallet
+  (quantity / pallet minimum quantity), so products with different minimum
+  quantities can share a pallet. When rounding up, several lines below one
+  pallet now give one pallet in total instead of one pallet each.
+
 ## 20.0.1.0.14 (2026-10-16)
 
 - Forward-port from 19.0 (#3556): pallets are now added to the quotation also
