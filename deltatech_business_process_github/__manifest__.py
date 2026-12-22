@@ -14,6 +14,7 @@
     "depends": ["deltatech_business_process"],
     "data": [
         "security/ir.model.access.csv",
+        "security/business_github_outbox_security.xml",
         "data/ir_cron.xml",
         "views/business_project_view.xml",
         "views/business_process_view.xml",

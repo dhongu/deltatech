@@ -1,6 +1,9 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 
+import re
+from urllib.parse import quote
+
 from odoo import fields, models
 from odoo.tools import html2plaintext
 
@@ -29,7 +32,9 @@ class MailMessage(models.Model):
             lines = [html2plaintext(self.body or "").strip()]
             for attachment in self.attachment_ids:
                 if not attachment.github_path:
-                    path = f"attachments/{issue.github_number}/{attachment.id}-{attachment.name}"
+                    # a name with "#", "?" or spaces would break the API path and the link
+                    safe_name = re.sub(r"[^\w.-]+", "_", attachment.name or "file")
+                    path = f"attachments/{issue.github_number}/{attachment.id}-{safe_name}"
                     branch = project.github_branch or "main"
                     message = f"Attachment of issue #{issue.github_number}"
                     try:
@@ -41,7 +46,8 @@ class MailMessage(models.Model):
                         sha = client.get_file_sha(path, branch)
                         client.put_file(path, attachment.raw or b"", message, branch, sha=sha)
                     attachment.sudo().github_path = path
-                lines.append(f"- [{attachment.name}]({project._github_file_url(attachment.github_path)})")
+                label = re.sub(r"[\[\]]", "", attachment.name or "file")
+                lines.append(f"- [{label}]({project._github_file_url(quote(attachment.github_path))})")
             author = self.author_id.name or self.email_from or ""
             footer = f"_Written by {author} in Odoo._"
             existing = client.create_comment(

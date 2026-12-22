@@ -5,7 +5,7 @@ import base64
 import json
 import logging
 import re
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -17,6 +17,9 @@ _logger = logging.getLogger(__name__)
 
 PROCESS_PATH = re.compile(r"^processes/([^/]+)/process\.json$")
 TEST_PATH = re.compile(r"^tests/[^/]+\.json$")
+# wrong data in a repository file: the file is skipped, the other files are imported
+FILE_DATA_ERRORS = (ValueError, TypeError, AttributeError, KeyError)
+CONNECTION_FIELDS = ("github_repo", "github_role")
 META_SEPARATOR = "<!-- bp-meta -->"
 KEY_MARKER = re.compile(r"<!-- bp-key: ([^ ]+) -->")
 AUTHOR_LINE = re.compile(r"^_(?:Reported by|Written by) (.+?) in Odoo", re.MULTILINE)
@@ -105,8 +108,22 @@ class BusinessProject(models.Model):
         return f"https://github.com/{self.sudo().github_repo}/blob/{self.github_branch or 'main'}/{path}"
 
     def _github_check_manager(self):
+        if self.env.su or self.env.context.get("github_sync"):
+            return
         if not self.env.user.has_group("deltatech_business_process.group_business_process_manager"):
             raise UserError(self.env._("Only a Business Admin can change the GitHub connection."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if any(vals.get("github_repo") for vals in vals_list):
+            self._github_check_manager()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        # the repository and the role decide where Odoo writes and what is read-only
+        if any(field in vals for field in CONNECTION_FIELDS):
+            self._github_check_manager()
+        return super().write(vals)
 
     @api.model
     def _github_author_partner(self, name):
@@ -176,7 +193,18 @@ class BusinessProject(models.Model):
                 continue
             if project.github_resume_at and project.github_resume_at > now:
                 continue
-            project.with_company(project.company_id or self.env.company)._github_sync()
+            # one project with bad data must not stop the sync of the others
+            try:
+                with self.env.cr.savepoint():
+                    project.with_company(project.company_id or self.env.company)._github_sync()
+            except Exception as exc:
+                _logger.exception("GitHub sync failed for project %s", project.display_name)
+                project.write(
+                    {
+                        "github_sync_state": "error",
+                        "github_sync_error": self.env._("Sync failed: %(error)s", error=exc),
+                    }
+                )
 
     # ------------------------------------------------------------------ synchronization
     def _github_sync(self):
@@ -208,7 +236,9 @@ class BusinessProject(models.Model):
                 {
                     "github_sync_state": "error",
                     "github_sync_error": self.env._("GitHub rate limit reached; the sync resumes later."),
-                    "github_resume_at": datetime.fromtimestamp(exc.reset) if exc.reset else False,
+                    "github_resume_at": datetime.fromtimestamp(exc.reset, tz=UTC).replace(tzinfo=None)
+                    if exc.reset
+                    else False,
                 }
             )
             return False
@@ -251,7 +281,11 @@ class BusinessProject(models.Model):
             data = self._github_read_json(client, path, sha, errors)
             if data is None:
                 continue
-            self._github_upsert_process(process, path, sha, data)
+            try:
+                with self.env.cr.savepoint():
+                    self._github_upsert_process(process, path, sha, data)
+            except FILE_DATA_ERRORS as exc:
+                errors.append(self.env._("Skipped %(path)s: %(error)s", path=path, error=exc))
         return errors
 
     def _github_upsert_process(self, process, path, sha, data):
@@ -288,6 +322,8 @@ class BusinessProject(models.Model):
         existing = {step.github_key: step for step in Step.search([("process_id", "=", process.id)]) if step.github_key}
         seen = Step
         for index, step_data in enumerate(data.get("steps") or []):
+            if not isinstance(step_data, dict):
+                raise ValueError(self.env._("step %(index)s is not a JSON object", index=index + 1))
             key = step_data.get("code") or f"{process.code}-{index + 1}"
             step_vals = {
                 "name": step_data.get("name") or key,
@@ -320,32 +356,40 @@ class BusinessProject(models.Model):
             data = self._github_read_json(client, path, sha, errors)
             if data is None:
                 continue
-            process = self.env["business.process"].search(
-                [("project_id", "=", self.id), ("code", "=", data.get("process_code"))], limit=1
-            )
-            if not process:
-                errors.append(
-                    self.env._("Skipped %(path)s: process %(code)s not found", path=path, code=data.get("process_code"))
-                )
-                continue
-            tester = self._github_author_partner(data.get("tester"))
-            vals = {
-                "name": data.get("name") or path,
-                "process_id": process.id,
-                "scope": data.get("scope") or "user_acceptance",
-                "state": data.get("state") or "done",
-                "tester_id": tester.id,
-                "date_start": data.get("date_start") or False,
-                "date_end": data.get("date_end") or False,
-                "github_path": path,
-                "github_sha": sha,
-            }
-            if test:
-                test.write(vals)
-            else:
-                test = Test.create(vals)
-            self._github_write_step_tests(test, process, data.get("steps") or [])
+            try:
+                with self.env.cr.savepoint():
+                    self._github_upsert_test(test, path, sha, data, errors)
+            except FILE_DATA_ERRORS as exc:
+                errors.append(self.env._("Skipped %(path)s: %(error)s", path=path, error=exc))
         return errors
+
+    def _github_upsert_test(self, test, path, sha, data, errors):
+        Test = self.env["business.process.test"]
+        process = self.env["business.process"].search(
+            [("project_id", "=", self.id), ("code", "=", data.get("process_code"))], limit=1
+        )
+        if not process:
+            errors.append(
+                self.env._("Skipped %(path)s: process %(code)s not found", path=path, code=data.get("process_code"))
+            )
+            return
+        tester = self._github_author_partner(data.get("tester"))
+        vals = {
+            "name": data.get("name") or path,
+            "process_id": process.id,
+            "scope": data.get("scope") or "user_acceptance",
+            "state": data.get("state") or "done",
+            "tester_id": tester.id,
+            "date_start": data.get("date_start") or False,
+            "date_end": data.get("date_end") or False,
+            "github_path": path,
+            "github_sha": sha,
+        }
+        if test:
+            test.write(vals)
+        else:
+            test = Test.create(vals)
+        self._github_write_step_tests(test, process, data.get("steps") or [])
 
     def _github_write_step_tests(self, test, process, steps_data):
         StepTest = self.env["business.process.step.test"]
