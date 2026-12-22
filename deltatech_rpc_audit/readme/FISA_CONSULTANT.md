@@ -63,11 +63,12 @@ Opțional:
    Parametri → Parametri sistem** (mod dezvoltator) → **Nou**: cheia `rpc_audit.ignore_ips`, valoarea
    — adresele separate prin virgulă, de exemplu `10.0.0.5,10.0.0.6`. Pe un server propriu se poate folosi
    și cheia `rpc_audit_ignore_ips` din fișierul de configurare; cele două liste se adună. Parametrul de
-   sistem acționează asupra tuturor apelurilor, inclusiv a celor de serviciu (autentificare, versiune).
+   sistem acționează și asupra apelurilor de serviciu (autentificare, versiune); limita pentru serverele
+   cu mai multe baze este în secțiunea 11.
 2. **Oprirea auditului fără dezinstalare:** parametrul de sistem `rpc_audit.enabled` = `False` (merge și
    pe Odoo.sh, fără rebuild) sau cheia `rpc_audit_enabled = False` în fișierul de configurare. Oricare
-   dintre cele două oprește auditul pentru toate apelurile, inclusiv cele de serviciu (autentificare,
-   versiune). Valorile `0`,
+   dintre cele două oprește auditul, inclusiv pentru apelurile de serviciu (autentificare, versiune; vezi
+   limita din secțiunea 11). Valorile `0`,
    `false`, `no`, `off` (sau gol, în fișierul de configurare) înseamnă „oprit".
 3. **Server în spatele unui proxy** (nginx, Odoo.sh): serverul trebuie pornit cu `proxy_mode` (pe Odoo.sh
    este mereu activ); altfel toate apelurile apar cu adresa proxy-ului (de exemplu `10.0.0.2`).
@@ -117,7 +118,8 @@ jurnal) și filtrați după `odoo.rpc.audit`.
 
 **Setări → Tehnic → Parametri → Parametri sistem** → parametrul `rpc_audit.enabled` = `False`. După cel
 mult un minut, niciun apel nu mai este scris în jurnal: nici cele pe `/xmlrpc/2/object`, `/jsonrpc` și
-`/json/2`, nici apelurile de serviciu (autentificare, versiune).
+`/json/2`, nici apelurile de serviciu (autentificare, versiune). Pe un server cu mai multe baze și fără
+`dbfilter` există o excepție, descrisă în secțiunea 11.
 Repornirea: valoarea `True` (sau ștergerea parametrului).
 
 ### Note de monografie și raportare
@@ -184,9 +186,16 @@ pentru Odoo Apps. Liniile de jurnal rămân extrase de text în pasul 2 din sec�
 - Linia se scrie **înainte** de executarea apelului: pe punctele de acces vechi apare și pentru
   apelurile care eșuează ulterior (drepturi lipsă, parolă greșită). Pe `/json/2`, apelurile cu cheie API
   invalidă sunt respinse înainte de audit și nu apar.
-- Parametrii de sistem `rpc_audit.enabled` și `rpc_audit.ignore_ips` se aplică tuturor apelurilor.
-  Pentru apelurile de serviciu (autentificare, versiune, operații pe baze de date) se citesc din baza
-  de date la care este legată cererea (pe Odoo.sh, baza unică).
+- Parametrii de sistem `rpc_audit.enabled` și `rpc_audit.ignore_ips` se citesc din baza de date a
+  apelului:
+  - apelurile pe obiecte și autentificarea (`common.login`, `common.authenticate`): baza numită în apel,
+    dacă serverul o servește; altfel, baza la care este legată cererea;
+  - `version`, `about` și operațiile pe baze de date: baza la care este legată cererea (pe Odoo.sh,
+    baza unică; pe un server propriu, cea aleasă de `dbfilter`).
+
+  **Limită:** pe un server cu mai multe baze și fără `dbfilter`, cererile fără bază (de exemplu
+  `version`) nu sunt legate de nicio bază. Pentru ele contează doar cheile `rpc_audit_enabled` și
+  `rpc_audit_ignore_ips` din fișierul de configurare.
 - Pe XML-RPC, o metodă care nu întoarce nimic (de exemplu o reconciliere fără nimic de reconciliat)
   răspunde cu `False` în loc de eroarea Odoo standard „cannot marshal None".
 - Când jurnalul `odoo.rpc.audit` este redus peste `INFO` (de exemplu cu

@@ -60,11 +60,14 @@ the line as ``xff=...``, never used to decide whether a call is skipped.
 The module can be turned on/off without uninstalling it, via the
 config-file key ``rpc_audit_enabled`` (self-hosted) or the System
 Parameter ``rpc_audit.enabled`` (works on Odoo.sh, no rebuild). The
-System Parameters apply to every call: the ``common`` and ``db`` service
-calls (authenticate, version, database operations) read them from the
-database the request is bound to. System Parameters are re-read at most
-once a minute. When the ``odoo.rpc.audit`` logger is muted above INFO,
-the module does no work at all.
+System Parameters are read from the database of the call: ORM calls and
+``common.login`` / ``common.authenticate`` use the database they name
+(if the server serves it); ``version``, ``about`` and the ``db`` service
+use the database the request is bound to. On a multi-database server
+without ``dbfilter`` those requests are bound to no database, so only
+the config-file keys apply to them. System Parameters are re-read at
+most once a minute. When the ``odoo.rpc.audit`` logger is muted above
+INFO, the module does no work at all.
 
 Noisy IPs (health checks, monitoring) can be skipped via:
 
@@ -133,9 +136,10 @@ Set the System Parameter ``rpc_audit.enabled`` to ``False`` (works on
 Odoo.sh, no rebuild), or the config-file key
 ``rpc_audit_enabled = False``. Either one turns it off.
 
-System Parameters are re-read at most once a minute. They apply to every
-call, including the ``common`` and ``db`` service calls (authenticate,
-version).
+System Parameters are re-read at most once a minute. They apply to the
+``common`` and ``db`` service calls too (authenticate, version).
+Exception: on a multi-database server without ``dbfilter``, calls that
+name no database (such as ``version``) follow only the config-file keys.
 
 Behind a reverse proxy, run the server with ``proxy_mode`` (always on
 for Odoo.sh), or every call is logged with the proxy address.
