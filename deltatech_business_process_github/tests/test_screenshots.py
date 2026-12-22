@@ -257,12 +257,14 @@ class TestBusinessProcessGithubScreenshots(ScreenshotCase or object):
         outbox_action = self.project.action_github_view_outbox()
         outbox_action_rec = self.env["ir.actions.act_window"].create(
             {
-                "name": "GitHub",
+                "name": "GitHub Outbox",
                 "res_model": "business.github.outbox",
                 "view_mode": "list",
                 "domain": outbox_action["domain"],
             }
         )
+        # same title as the action opened by the smart button, in both languages
+        outbox_action_rec.update_field_translations("name", {"ro_RO": "Coadă de trimitere GitHub"})
         return [
             {
                 "url": self._form(self.project_new),

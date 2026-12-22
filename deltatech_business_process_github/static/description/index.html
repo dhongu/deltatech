@@ -233,6 +233,9 @@ the labels of the issue. <strong>GitHub issue #N</strong> appears under the titl
 issue in GitHub. In the <strong>Issues</strong> list, the optional <strong>GitHub #</strong> column shows the number.</p>
 <p>After <strong>Send</strong>, a change of the name, <strong>Severity</strong>, <strong>Category</strong>, process or step test updates
 the GitHub issue: its title and its <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:</code> labels. The description is not sent again.</p>
+<p><strong>Caution:</strong> at each synchronization, the title, the labels and the description from GitHub
+replace the values in Odoo. A description that you change in Odoo after <strong>Send</strong> is lost. Write
+additions as chatter messages.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A sent issue: GitHub issue #1 and the Open in GitHub link" src="en/09_problema_trimisa.png"/>
@@ -283,6 +286,8 @@ consultant. When Terrabit sets the issue to <strong>Solved</strong>, the state c
 </ol>
 <p>Odoo closes the GitHub issue and sets the label <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:state:closed</code>. Labels that Terrabit added in
 GitHub, without the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:</code> prefix, stay on the issue.</p>
+<p>If the issue is not solved, click <strong>Reopen</strong> in the same state. Odoo reopens the GitHub issue
+with the label <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bp:state:reopened</code>.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A closed issue with the Closed Date filled in" src="en/12_problema_inchisa.png"/>
@@ -330,7 +335,8 @@ again every 15 minutes. An error in one project does not stop the other projects
 it in <strong>GitHub Token</strong> and click <strong>Connect</strong>.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Pending GitHub <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">writes</span></h2>
 <p>If a write to GitHub fails, the project shows the <strong>Pending sync</strong> smart button with the number of
-pending writes. The list shows the operation, the attempts and the last error.</p>
+pending writes. The button opens the <strong>GitHub Outbox</strong> list, with the operation, the attempts and
+the last error. Only the <strong>Business Admin</strong> group sees the button and the list.</p>
 <ol>
 <li>Click <strong>Retry</strong> to send the write again.</li>
 </ol>

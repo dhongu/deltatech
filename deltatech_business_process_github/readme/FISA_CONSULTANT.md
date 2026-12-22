@@ -192,6 +192,11 @@ După trimitere, Odoo actualizează issue-ul din GitHub când schimbați numele,
 **Categorie**, procesul sau pasul de test: numele devine titlul issue-ului, iar celelalte devin
 etichete `bp:`. Descrierea nu se retrimite.
 
+**Atenție:** la sincronizare, valorile din GitHub înlocuiesc valorile din Odoo: titlul, etichetele
+de stare, severitate și categorie și descrierea issue-ului. O descriere completată în Odoo după
+**Trimite** se pierde la următoarea sincronizare. Scrieți completările ca mesaj în chatter. Excepție:
+o modificare din Odoo care încă așteaptă în coadă nu este înlocuită, ci trimisă în GitHub.
+
 ![Problema trimisă: starea Deschis, Issue GitHub #1 sub titlu și butonul Deschide în GitHub; butoanele În desfășurare, Rezolvat și În testare lipsesc din antet](../static/description/09_problema_trimisa.png)
 
 **Atenție:** dacă GitHub nu răspunde la **Trimite**, problema se salvează totuși. Pe formular apare
@@ -218,6 +223,10 @@ este în **Ciornă** rămân în Odoo: ajung în GitHub doar mesajele scrise dup
 După ce retestați, în starea **În testare la client**, completați **Data închiderii** și apăsați
 **Efectuat**. Odoo închide issue-ul în GitHub și pune eticheta `bp:state:closed`. Etichetele puse
 de Terrabit în GitHub, care nu încep cu `bp:`, rămân pe issue.
+
+Dacă problema nu este rezolvată, apăsați **Redeschide**, tot în starea **În testare la client**.
+Problema trece în **Redeschis**, iar Odoo redeschide issue-ul în GitHub, cu eticheta
+`bp:state:reopened`. Terrabit vede problema redeschisă la următoarea sincronizare.
 
 ![Problema închisă, starea Închis, cu Data închiderii completată și Issue GitHub #3](../static/description/12_problema_inchisa.png)
 
@@ -248,12 +257,13 @@ următoarea sincronizare.
 
 Când o scriere în GitHub nu a reușit, pe proiect apare butonul inteligent **De sincronizat**, cu
 numărul scrierilor neconfirmate. Butonul apare chiar dacă **Stare GitHub** este **Sincronizat**:
-starea se referă la ultima citire din GitHub, nu la scrieri. Butonul deschide lista **GitHub**, cu
-operația, încercările și ultima eroare. Butonul **Reîncearcă** trimite
+starea se referă la ultima citire din GitHub, nu la scrieri. Butonul deschide lista **Coadă de
+trimitere GitHub**, cu operația, încercările și ultima eroare. Butonul **De sincronizat** și lista
+sunt vizibile doar pentru grupul **Admin procese**. Butonul **Reîncearcă** trimite
 din nou scrierea. După 10 încercări eșuate, scrierea trece în **Eșuat** și nu mai este reîncercată
 automat.
 
-![Lista GitHub a scrierilor în așteptare: operația Creare problemă, 1 încercare, ultima eroare GitHub is unreachable și butonul Reîncearcă](../static/description/15_coada_trimitere.png)
+![Lista Coadă de trimitere GitHub: operația Creare problemă, 1 încercare, ultima eroare GitHub is unreachable și butonul Reîncearcă](../static/description/15_coada_trimitere.png)
 
 ### Note de monografie și raportare
 
@@ -300,6 +310,8 @@ Modulul nu generează note contabile.
 - [ ] Pe un proiect fără modificări în GitHub, o sincronizare nu schimbă nicio înregistrare.
 - [ ] Un utilizator fără **Admin procese** nu vede **Token GitHub** și nu poate schimba **Repository GitHub** sau **Rol GitHub**.
 - [ ] După trimitere, schimbarea numelui sau a severității unei probleme actualizează titlul și etichetele issue-ului.
+- [ ] O descriere schimbată în GitHub înlocuiește descrierea din Odoo la sincronizare.
+- [ ] O problemă redeschisă la client este deschisă și în GitHub, cu eticheta `bp:state:reopened`.
 - [ ] Pe un proiect Publisher, un test UAT închis nu scrie niciun fișier în `tests/`.
 - [ ] Cu un token revocat, **Sincronizează acum** trece proiectul în **Eroare**, iar **Ultima sincronizare** nu se schimbă.
 - [ ] Un fișier greșit în repository este omis, iar celelalte procese sau teste se importă.
@@ -353,7 +365,7 @@ Capturile sunt generate automat din `tests/test_screenshots.py`, cu mixinul `Scr
 | `12_problema_inchisa.png` | problema închisă |
 | `13_test_de_la_client.png` | testul clientului în baza Terrabit |
 | `14_problema_de_la_client.png` | problema clientului în baza Terrabit |
-| `15_coada_trimitere.png` | coada scrierilor GitHub în așteptare |
+| `15_coada_trimitere.png` | lista Coadă de trimitere GitHub, cu scrierile în așteptare |
 
 ## 11. Observații pentru manual
 

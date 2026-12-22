@@ -87,6 +87,10 @@ issue in GitHub. In the **Issues** list, the optional **GitHub #** column shows 
 After **Send**, a change of the name, **Severity**, **Category**, process or step test updates
 the GitHub issue: its title and its `bp:` labels. The description is not sent again.
 
+**Caution:** at each synchronization, the title, the labels and the description from GitHub
+replace the values in Odoo. A description that you change in Odoo after **Send** is lost. Write
+additions as chatter messages.
+
 ![A sent issue: GitHub issue #1 and the Open in GitHub link](static/description/en/09_problema_trimisa.png)
 
 **Caution:** if GitHub does not answer, Odoo still saves the issue and shows the **Pending sync**
@@ -116,6 +120,9 @@ consultant. When Terrabit sets the issue to **Solved**, the state changes in you
 
 Odoo closes the GitHub issue and sets the label `bp:state:closed`. Labels that Terrabit added in
 GitHub, without the `bp:` prefix, stay on the issue.
+
+If the issue is not solved, click **Reopen** in the same state. Odoo reopens the GitHub issue
+with the label `bp:state:reopened`.
 
 ![A closed issue with the Closed Date filled in](static/description/en/12_problema_inchisa.png)
 
@@ -149,7 +156,8 @@ it in **GitHub Token** and click **Connect**.
 ## Pending GitHub writes
 
 If a write to GitHub fails, the project shows the **Pending sync** smart button with the number of
-pending writes. The list shows the operation, the attempts and the last error.
+pending writes. The button opens the **GitHub Outbox** list, with the operation, the attempts and
+the last error. Only the **Business Admin** group sees the button and the list.
 
 1. Click **Retry** to send the write again.
 
