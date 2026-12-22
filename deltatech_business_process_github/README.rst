@@ -14,10 +14,10 @@ Business Process GitHub Sync
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_github
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_business_process_github
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_business_process_github/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_business_process_github/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 
 |badge1| |badge2| |badge_fisa|
@@ -295,26 +295,26 @@ Access rights
 - Only a user in the **Business Admin** group can see the token and
   change the connection.
 
-.. |Project not connected: GitHub Repository, GitHub Role and the Connect button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/01_proiect_neconectat.png
-.. |Connected project: GitHub Status Synchronized and the Sync now button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/02_proiect_conectat.png
-.. |Connection failed: the red message No access to the repository, GitHub 404: Not Found| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/03_eroare_conectare.png
-.. |Publisher project: the Publish processes button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/04_proiect_publisher.png
-.. |The processes in the customer database after the synchronization| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/05_procese_sincronizate.png
-.. |A synchronized process: the blue read-only message and the GitHub Path field| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/06_proces_doar_citire.png
-.. |A user acceptance test in progress: the results of the steps and the Done button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/07_test_uat.png
-.. |A closed test with the GitHub Path filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/08_test_inchis.png
-.. |A sent issue: GitHub issue #1 and the Open in GitHub link| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/09_problema_trimisa.png
-.. |An issue sent while GitHub was unavailable: the Pending sync ribbon| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/10_problema_de_sincronizat.png
-.. |The chatter of the issue: the message of the customer and the answer from Terrabit| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/11_discutie.png
-.. |A closed issue with the Closed Date filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/12_problema_inchisa.png
-.. |The customer's test in the Terrabit database: the blue read-only message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/13_test_de_la_client.png
-.. |The customer's issue in the Terrabit database: the In progress button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/14_problema_de_la_client.png
-.. |The pending GitHub writes: the operation, the last error and the Retry button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_github/static/description/en/15_coada_trimitere.png
+.. |Project not connected: GitHub Repository, GitHub Role and the Connect button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/01_proiect_neconectat.png
+.. |Connected project: GitHub Status Synchronized and the Sync now button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/02_proiect_conectat.png
+.. |Connection failed: the red message No access to the repository, GitHub 404: Not Found| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/03_eroare_conectare.png
+.. |Publisher project: the Publish processes button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/04_proiect_publisher.png
+.. |The processes in the customer database after the synchronization| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/05_procese_sincronizate.png
+.. |A synchronized process: the blue read-only message and the GitHub Path field| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/06_proces_doar_citire.png
+.. |A user acceptance test in progress: the results of the steps and the Done button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/07_test_uat.png
+.. |A closed test with the GitHub Path filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/08_test_inchis.png
+.. |A sent issue: GitHub issue #1 and the Open in GitHub link| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/09_problema_trimisa.png
+.. |An issue sent while GitHub was unavailable: the Pending sync ribbon| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/10_problema_de_sincronizat.png
+.. |The chatter of the issue: the message of the customer and the answer from Terrabit| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/11_discutie.png
+.. |A closed issue with the Closed Date filled in| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/12_problema_inchisa.png
+.. |The customer's test in the Terrabit database: the blue read-only message| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/13_test_de_la_client.png
+.. |The customer's issue in the Terrabit database: the In progress button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/14_problema_de_la_client.png
+.. |The pending GitHub writes: the operation, the last error and the Retry button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_github/static/description/en/15_coada_trimitere.png
 
 Changelog
 =========
 
-19.0.1.0.0 (2026-12-22)
+20.0.1.0.0 (2026-12-22)
 -----------------------
 
 - Initial version: a private GitHub repository shared by the Terrabit
@@ -353,6 +353,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_github>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_business_process_github>`_ project on GitHub.
 
 You are welcome to contribute.
