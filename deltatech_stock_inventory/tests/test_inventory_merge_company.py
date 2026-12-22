@@ -17,8 +17,13 @@ class TestInventoryMergeCompany(TransactionCase):
         cls.company_a = cls.env.company
         cls.company_b = cls.env["res.company"].create({"name": "MERGE-4134 company B"})
         cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=(cls.company_a | cls.company_b).ids))
-        cls.product = cls.env["product.product"].create({"name": "MERGE-4134", "is_storable": True})
-        cls.product_2 = cls.env["product.product"].create({"name": "MERGE-4134 bis", "is_storable": True})
+        # shared products: deltatech_product_category defaults company_id to the current company
+        cls.product = cls.env["product.product"].create(
+            {"name": "MERGE-4134", "is_storable": True, "company_id": False}
+        )
+        cls.product_2 = cls.env["product.product"].create(
+            {"name": "MERGE-4134 bis", "is_storable": True, "company_id": False}
+        )
         cls.location_a = (
             cls.env["stock.warehouse"].search([("company_id", "=", cls.company_a.id)], limit=1).lot_stock_id
         )

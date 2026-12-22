@@ -77,6 +77,12 @@ Usage
 Changelog
 =========
 
+20.0.0.0.6 (2026-12-22)
+-----------------------
+
+- Tests: the kit tests also pass when *Auto Reorder Rule* is installed
+  in the same database.
+
 20.0.0.0.5 (2026-12-03)
 -----------------------
 
