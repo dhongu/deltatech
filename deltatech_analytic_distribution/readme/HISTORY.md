@@ -1,3 +1,12 @@
+## 19.0.0.0.8 (2026-12-22)
+
+- **Fix (ANALYTICENFORCE-003): sections and notes no longer block posting.** With the validation enabled, a vendor
+  bill that had a section, subsection or note was refused with *Analytic distribution is required for all invoice
+  lines*, because these descriptive rows have no distribution. Only the product lines are checked now; a product line
+  without distribution is still refused.
+- Docs: consultant sheet added (`consultant_sheet: simple`); the description now says that only product lines are
+  checked. No other code change.
+
 ## 19.0.0.0.7 (2026-10-11)
 
 - Docs: emoji symbols added to the bold headings of the module description, for a uniform look on the Odoo Apps page. No code change.
