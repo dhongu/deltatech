@@ -151,6 +151,20 @@ categories.
 Changelog
 =========
 
+19.0.1.0.6 (2026-12-22)
+-----------------------
+
+- Fix: with more website categories than the panel limit (200) the
+  category tree was cut without any message and sub-categories whose
+  parent fell out disappeared; the panel now shows the standard "Too
+  many items to display." message, like the other search panels.
+- Fix: the full-size image could show the old picture from the browser
+  cache after the product image was changed.
+- The product image can be opened from the keyboard (Tab, then Enter or
+  Space).
+- The zoom dialog title is the product name instead of the generic
+  "Product".
+
 19.0.1.0.5 (2026-12-06)
 -----------------------
 

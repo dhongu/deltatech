@@ -171,6 +171,16 @@ line with <strong>Remove</strong>, then click <strong>Back to Quotation</strong>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Fix: with more website categories than the panel limit (200) the category tree was cut
+  without any message and sub-categories whose parent fell out disappeared; the panel now
+  shows the standard "Too many items to display." message, like the other search panels.</li>
+<li>Fix: the full-size image could show the old picture from the browser cache after the
+  product image was changed.</li>
+<li>The product image can be opened from the keyboard (Tab, then Enter or Space).</li>
+<li>The zoom dialog title is the product name instead of the generic "Product".</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
 <ul>
 <li>Fix: the Sales product catalog opened from an order failed with an OwlError
