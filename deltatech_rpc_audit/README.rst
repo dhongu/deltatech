@@ -37,9 +37,9 @@ to say so.
 
 For each call it logs the client IP, database, user id, model, method
 and a trimmed representation of the arguments, under the logger
-``odoo.rpc.audit``. On the legacy endpoints the positional arguments are
-logged (only the first one for the old ``execute`` method; the keyword
-arguments of ``execute_kw`` are not); on ``/json/2`` all of them are.
+``odoo.rpc.audit``. All the arguments are logged: on the legacy
+endpoints as ``args=`` (positional) and ``kwargs=`` (the keyword
+arguments of ``execute_kw``), on ``/json/2`` together under ``args=``.
 The caller's credentials (password, API key) are never logged; the
 arguments of the call are, so data an integration passes as an argument
 ends up in the log. Lines from the modern endpoint carry an extra
@@ -60,12 +60,11 @@ the line as ``xff=...``, never used to decide whether a call is skipped.
 The module can be turned on/off without uninstalling it, via the
 config-file key ``rpc_audit_enabled`` (self-hosted) or the System
 Parameter ``rpc_audit.enabled`` (works on Odoo.sh, no rebuild). The
-System Parameters apply to the calls that carry a database (ORM calls
-and ``/json/2``); the ``common`` and ``db`` service calls (authenticate,
-version, database operations) follow only the config-file keys. System
-Parameters are re-read at most once a minute. When the
-``odoo.rpc.audit`` logger is muted above INFO, the module does no work
-at all.
+System Parameters apply to every call: the ``common`` and ``db`` service
+calls (authenticate, version, database operations) read them from the
+database the request is bound to. System Parameters are re-read at most
+once a minute. When the ``odoo.rpc.audit`` logger is muted above INFO,
+the module does no work at all.
 
 Noisy IPs (health checks, monitoring) can be skipped via:
 
@@ -99,17 +98,16 @@ call gives one line:
 
 .. code:: text
 
-   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=search_count args=[[['is_company', '=', True]]]
-   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=read args=[[1], ['name']] xff='203.0.113.7'
+   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=search_count args=[[['is_company', '=', True]]] kwargs={}
+   INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 db=mydb uid=2 model=res.partner method=read args=[[1]] kwargs={'fields': ['name']} xff='203.0.113.7'
    INFO mydb odoo.rpc.audit: RPC ip=127.0.0.1 service=common method=authenticate
 
 - ``ip``: the client address resolved by the server; ``db``, ``uid``:
   database and user id; ``model``, ``method``: what was called;
-  ``args``: the arguments, cut at 500 characters.
-- On ``/xmlrpc`` and ``/jsonrpc`` only the positional arguments are
-  logged: the keyword arguments of ``execute_kw`` (such as ``fields`` or
-  ``limit``) are not, and the old ``execute`` method shows only its
-  first argument.
+  ``args``: the positional arguments, ``kwargs``: the keyword arguments
+  of ``execute_kw`` (such as ``fields`` or ``limit``), each cut at 500
+  characters. The old ``execute`` method has all its arguments under
+  ``args``.
 - Calls on ``/json/2/<model>/<method>`` carry an extra ``via=json2``.
   Lines without it come from the deprecated ``/xmlrpc``, ``/xmlrpc/2``
   or ``/jsonrpc`` endpoints: those are the integrations still to be
@@ -135,15 +133,29 @@ Set the System Parameter ``rpc_audit.enabled`` to ``False`` (works on
 Odoo.sh, no rebuild), or the config-file key
 ``rpc_audit_enabled = False``. Either one turns it off.
 
-System Parameters are re-read at most once a minute, and they apply to
-calls that carry a database (ORM calls and ``/json/2``); the ``common``
-and ``db`` service calls follow only the config-file keys.
+System Parameters are re-read at most once a minute. They apply to every
+call, including the ``common`` and ``db`` service calls (authenticate,
+version).
 
 Behind a reverse proxy, run the server with ``proxy_mode`` (always on
 for Odoo.sh), or every call is logged with the proxy address.
 
 Changelog
 =========
+
+19.0.1.2.7 (2026-12-22)
+-----------------------
+
+- Fix: the System Parameters ``rpc_audit.enabled`` and
+  ``rpc_audit.ignore_ips`` now apply to the ``common`` and ``db``
+  service calls too (authenticate, version, database operations). They
+  are read from the database the request is bound to; before, only the
+  config-file keys applied, so the audit could not be fully turned off
+  on Odoo.sh.
+- Fix: the legacy endpoints log all the arguments of the ORM call: the
+  keyword arguments of ``execute_kw`` as ``kwargs=...``, and every
+  positional argument of the old ``execute`` method (before, only the
+  first one). The line gets a new ``kwargs=`` field.
 
 19.0.1.2.6 (2026-12-06)
 -----------------------
