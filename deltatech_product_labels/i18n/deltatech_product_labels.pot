@@ -357,12 +357,12 @@ msgid "Deposit (not incl.):"
 msgstr ""
 
 #. module: deltatech_product_labels
-#: code:addons/deltatech_product_labels/models/product.py
+#: code:addons/deltatech_product_labels/models/product.py:0
 msgid "%(name)s: the net content unit and the unit price reference must be of the same kind."
 msgstr ""
 
 #. module: deltatech_product_labels
-#: code:addons/deltatech_product_labels/models/product.py
+#: code:addons/deltatech_product_labels/models/product.py:0
 msgid "%s: set a positive net content and its unit for the price per unit."
 msgstr ""
 

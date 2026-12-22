@@ -363,12 +363,12 @@ msgid "Deposit (not incl.):"
 msgstr "Garanție (neinclusă):"
 
 #. module: deltatech_product_labels
-#: code:addons/deltatech_product_labels/models/product.py
+#: code:addons/deltatech_product_labels/models/product.py:0
 msgid "%(name)s: the net content unit and the unit price reference must be of the same kind."
 msgstr "%(name)s: unitatea conținutului net și unitatea de referință a prețului unitar trebuie să fie de același fel."
 
 #. module: deltatech_product_labels
-#: code:addons/deltatech_product_labels/models/product.py
+#: code:addons/deltatech_product_labels/models/product.py:0
 msgid "%s: set a positive net content and its unit for the price per unit."
 msgstr "%s: completați un conținut net pozitiv și unitatea lui pentru prețul unitar."
 

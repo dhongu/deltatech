@@ -97,7 +97,7 @@ Modulul **nu generează note contabile** și nu atinge conturi. Date minime pent
    (secțiunea 6, pasul 10).
 5. Opțional, pentru prețul pe unitatea de măsură: pe formularul produsului, în grupul **Eticheta de
    raft**, completați **Conținut net** (ex. 500), unitatea lui (ex. g) și **Unitate de referință
-   preț unitar** (ex. kg). Produsul de 10,00 lei cu 500 g iese cu „20,00 lei / kg”. Unitățile trebuie să
+   preț unitar** (ex. kg). Prețul unitar se calculează din prețul cu TVA: produsul de 10,00 lei + TVA 21% (12,10 lei) cu 500 g iese cu „24,20 lei / kg”. Unitățile trebuie să
    fie de același fel (greutate cu greutate, volum cu volum), iar conținutul pozitiv.
 6. Opțional, pentru imprimantele Zebra: machetele ZPL se definesc la implementare, ca rapoarte de tip
    **Text** pe modelul asistentului (`product.product.label`); dimensiunea etichetei se trece pe raport
@@ -165,6 +165,10 @@ pe pagina ei, la dimensiunea rolei (chenarul punctat din capturi marchează marg
 Verificați pe primele etichete că imprimanta are formatul de hârtie corect (A4 la coli, rola de
 40×25 sau 100×50 la imprimanta termică) și că scanerul citește codul de bare, înainte de a tipări
 tot lotul.
+
+Pe toate cele trei machete eticheta mai poate avea, sub prețul cu TVA, **prețul pe unitatea de măsură**
+(când produsul are conținut net, pasul 11) și, separat, **garanția** (când un modul punte o completează).
+Fără aceste date, eticheta arată ca până acum.
 
 ### Pasul 4 — Etichete pentru o comandă de vânzare
 
@@ -274,12 +278,18 @@ din **Etichete produs** (primul rând al meniului ⚙). Ștergeți parametrul sa
    referință preț unitar** (ex. kg). Salvați.
 2. Unitățile trebuie să fie de același fel (greutate cu greutate, volum cu volum), iar conținutul
    pozitiv; altfel Odoo refuză salvarea (secțiunea 9).
+
+![Formularul produsului „Cafea măcinată 500 g”, grupul „Eticheta de raft”, cu conținutul net 500 g și referința kg](screenshots/15_produs_eticheta_de_raft.png)
+
 3. Deschideți asistentul **Etichete produs** (pasul 1) și tipăriți pe oricare dintre machetele A4 3x8,
-   100x50 și 40x25. Un produs de 10,00 lei fără TVA, cu 500 g, iese cu prețul de vânzare și, sub el,
-   „20,00 lei / kg”. La 40x25, prețul unitar este în corp mic sub preț.
+   100x50 și 40x25. Un produs de 10,00 lei fără TVA (12,10 lei cu TVA 21%), cu 500 g, iese cu prețul cu TVA și, sub el,
+   „24,20 lei / kg”. La 40x25, prețul unitar este în corp mic sub preț.
 4. Prețul unitar **nu se tipărește** când produsul nu are conținut net sau când conținutul net este
    egal cu unitatea de referință (de exemplu 1 kg cu referință kg): atunci coincide cu prețul de
    vânzare (Directiva 98/6/CE, art. 3).
+
+![Coala A4 3x8 cu eticheta cafelei: 12,10 cu TVA și 24,20 / kg dedesubt](screenshots/16_eticheta_pret_unitar.png)
+
 5. **Garanția** (de exemplu SGR) apare pe etichetă pe o linie separată, „Garanție (neinclusă):”, la 40x25
    ca „+ valoare”, și **nu** intră în prețul cu TVA. Modulul de bază nu are garanție: linia apare doar
    când un modul punte (cu `l10n_ro_sgr`) completează cârligul `_get_label_deposit()`.
@@ -330,7 +340,7 @@ hârtie al machetei, crearea machetelor ZPL de client și validarea recepției.
 - [ ] Din lot, **Nr. etich.** = stocul lotului.
 - [ ] **Previzualizare** apare doar la machetele ZPL (Text) și deschide un PDF cu eticheta la
       dimensiunea de pe raport.
-- [ ] Un produs de 10,00 lei fără TVA, cu conținut net 500 g și referință kg, iese cu „20,00 / kg” sub
+- [ ] Un produs de 10,00 lei fără TVA, cu conținut net 500 g și referință kg, iese cu prețul cu TVA împărțit la 0,5 kg (ex. 12,10 lei → „24,20 / kg”) sub
       preț pe A4 3x8, 100x50 și 40x25; un produs cu conținut net 1 kg și referință kg iese fără
       preț unitar.
 - [ ] Cu un modul punte care completează `_get_label_deposit()`, eticheta arată „Garanție (neinclusă):”
@@ -377,6 +387,8 @@ internet.
 12. `12_asistent_zpl_previzualizare.png` — asistentul cu macheta ZPL propusă și butonul „Previzualizare”.
 13. `13_previzualizare_zpl.png` — PDF-ul de previzualizare primit de la Labelary.
 14. `14_parametru_buton_etichete.png` — parametrul de sistem `terrabit_labels.override_print_button`.
+15. `15_produs_eticheta_de_raft.png` — grupul „Eticheta de raft” de pe produs, cu conținutul net și referința prețului unitar.
+16. `16_eticheta_pret_unitar.png` — eticheta cu prețul pe unitatea de măsură (A4 3x8).
 
 Regenerare:
 
