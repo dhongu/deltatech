@@ -156,6 +156,10 @@
                         white-space: nowrap;
                         font-weight: bold;
                         }
+                        .dt_label_unit_price, .dt_label_deposit {
+                        text-align: right;
+                        white-space: nowrap;
+                        }
                         .dt_label_price_note {
                         text-align: right;
                         white-space: nowrap;
@@ -186,7 +190,22 @@
                 VAT incl. /
                 <t t-out="line.product_id.uom_id.name" />
             </div>
+            <div t-if="line.unit_price_incl" class="dt_label_unit_price" t-att-style="note_style">
+                <t
+                    t-out="line.unit_price_incl"
+                    t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                />
+                /
+                <t t-out="line.unit_price_uom_id.name" />
+            </div>
         </t>
+        <div t-if="line.deposit" class="dt_label_deposit" t-att-style="note_style">
+            Deposit (not incl.):
+            <t
+                t-out="line.deposit"
+                t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+            />
+        </div>
     </template>
     <template id="set_barcode">
         <t t-set="code" t-value="line.product_id.barcode or line.product_id.default_code" />
@@ -333,6 +352,21 @@
                                     t-out="line.price_incl"
                                     t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
                                 />
+                                <div t-if="line.unit_price_incl" class="dt_label_unit_price" style="font-size: 5pt">
+                                    <t
+                                        t-out="line.unit_price_incl"
+                                        t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                                    />
+                                    /
+                                    <t t-out="line.unit_price_uom_id.name" />
+                                </div>
+                                <div t-if="line.deposit" class="dt_label_deposit" style="font-size: 5pt">
+                                    +
+                                    <t
+                                        t-out="line.deposit"
+                                        t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                                    />
+                                </div>
                             </td>
                         </tr>
                     </table>
