@@ -68,9 +68,8 @@ Date minime pentru demo (cele din capturi):
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_transfer_product_to_product` (depinde de `product` și `stock`).
-2. **Inventar → Configurare → Setări**, activați **Locații de stocare**. Altfel tipul de operațiune
-   **Transferuri interne** al depozitului rămâne arhivat, iar asistentul afișează mesajul „Nu aveți
-   definit un tip de operațiune internă pentru acest depozit" (secțiunea 9).
+2. Nu este necesară setarea **Locații de stocare**: asistentul folosește tipul de operațiune
+   **Transferuri interne** al depozitului și când acesta este arhivat (setarea dezactivată).
 3. Verificați costul produselor (câmpul **Cost** din fișa produsului): asistentul compară costurile
    celor două produse și avertizează când diferă; pentru aceeași marfă fizică, costurile trebuie
    aliniate înainte de transfer (pasul 4). Alinierea costului se face doar dacă produsul nou nu are
@@ -94,8 +93,8 @@ Date minime pentru demo (cele din capturi):
 
 - **Din produsul** — produsul a cărui cantitate iese din stoc (GV-OLD);
 - **Locația ajustată** — locația de stoc în care se face înlocuirea (*WH/Stock*); la alegerea ei,
-  **Tip operațiune** se completează cu primul tip de operațiune internă activ al depozitului
-  (*Depozit central: Transferuri interne*);
+  **Tip operațiune** se completează cu tipul **Transferuri interne** al depozitului
+  (*Depozit central: Transferuri interne*), nu cu un tip de picking sau ambalare;
 - **În produsul** — produsul care primește cantitatea (GV-NEW);
 - **Cantitate** — aceeași valoare numerică se scade din primul produs și se adaugă celui de-al doilea,
   fiecare în unitatea lui de măsură.
@@ -171,7 +170,9 @@ Dacă produsul vechi are mai puțin decât **Cantitate** (în exemplu, 8 m² cer
 - **Creați restanță** — ambele transferuri se validează pentru cantitatea disponibilă (6), iar restul
   (2) rămâne în câte o restanță pe fiecare parte, nevalidată;
 - **Fără restanță** — ambele transferuri se validează pentru cantitatea disponibilă, restul se anulează;
-- **Abandonează** — nu se validează nimic; cele două transferuri rămân deschise (vezi secțiunea 9).
+- **Abandonează** — nu se validează nimic; cele două transferuri rămân deschise și legate. Când
+  transferul de ieșire se validează ulterior din formularul lui, intrarea se validează automat pentru
+  aceeași cantitate. Anularea ieșirii anulează și intrarea.
 
 Dacă tipul de operațiune are politica de restanță **Niciodată**, dialogul nu apare și se transferă
 direct cantitatea disponibilă, fără restanță.
@@ -220,8 +221,8 @@ insuficient, tratarea restanțelor rămase și documentul intern de aprobare.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Meniul **Ajustări → Transfer produs în produs** apare, iar asistentul se deschide fără mesajul
-  despre tipul de operațiune intern (**Locații de stocare** activ).
+- [ ] Meniul **Ajustări → Transfer produs în produs** apare, iar la alegerea locației **Tip
+  operațiune** se completează cu **Transferuri interne** al depozitului.
 - [ ] La alegerea produselor, mesajul este roșu când costurile diferă și verde când sunt egale.
 - [ ] După **Confirmă**, în **Transferuri** apar două transferuri interne **Efectuat**, în sensuri
   opuse între locația aleasă și *Inventory adjustment*.
@@ -234,15 +235,18 @@ insuficient, tratarea restanțelor rămase și documentul intern de aprobare.
 - [ ] Cazul de evitat (costuri diferite): diferența apare în 371 și în 607, ca în exemplul din capturi.
 - [ ] Cu stoc insuficient, **Creați restanță** lasă câte o restanță pe ambele părți, iar **Fără
   restanță** validează ambele transferuri doar pentru cantitatea disponibilă.
+- [ ] După **Abandonează**, validarea ulterioară a transferului de ieșire validează și intrarea; în
+  formularul ieșirii, câmpul **Transfer de înlocuire** arată transferul de intrare.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| `Nu aveți definit un tip de operațiune internă pentru acest depozit` | Locația aleasă nu aparține unui depozit cu tip de operațiune internă activ (implicit arhivat fără **Locații de stocare**) | Activați **Locații de stocare** în setările Inventarului sau alegeți o locație dintr-un depozit |
+| `Depozitul ... nu are un tip de operațiune internă. ...` | Locația aleasă nu aparține unui depozit cu tip de operațiune internă | Alegeți o locație dintr-un depozit sau completați manual **Tip operațiune** |
+| `Produsul de transferat și produsul de înlocuire trebuie să fie diferite.` | Același produs a fost ales în ambele câmpuri | Alegeți produsul nou în **În produsul** |
 | `Alertă de probleme de transfer! Validarea unui transfer de cantitate zero? ...` | Produsul vechi nu are stoc în locația aleasă | Verificați stocul produsului vechi în locația aleasă |
 | `Este necesar să specificați un nr de Lot/Număr serial pentru produse ...` | Produsul nou este urmărit pe loturi sau numere de serie; asistentul nu permite alegerea lotului | Asistentul nu se folosește pentru produse noi cu loturi; nu se modifică nimic |
-| Cele două transferuri au rămas deschise | Dialogul de restanță a fost închis cu **Abandonează** | Anulați ambele transferuri și reluați asistentul; validarea manuală a ieșirii nu mai validează automat intrarea |
+| Cele două transferuri au rămas deschise | Dialogul de restanță a fost închis cu **Abandonează** | Validați transferul de ieșire (intrarea se validează automat) sau anulați-l (intrarea se anulează automat) |
 | Avertisment roșu de cost | Produsele au costuri diferite | Nu confirmați: dacă produsul nou nu are stoc, aliniați-i costul la cel al produsului vechi, ca transferul să fie neutru valoric; dacă are stoc, alinierea i-ar reevalua stocul, deci decideți tratamentul cu contabilul (de regulă fără asistent); o depreciere reală se tratează separat, prin ajustări pentru depreciere |
 
 ## 10. Capturi de ecran
@@ -283,8 +287,8 @@ Regenerare (în monorepo-ul 19, pe o bază cu planul de conturi RO și `l10n_ro_
   când produsul nou nu are stoc; altfel, cazul se discută cu contabilul.
 - Cantitatea este aceeași valoare numerică pe ambele produse, fiecare în unitatea lui de măsură; la
   produse cu unități diferite (m² și cutii), operatorul trebuie să convertească singur.
-- Dialogul de restanță trebuie explicat: **Abandonează** lasă două transferuri deschise care trebuie
-  anulate manual.
+- Dialogul de restanță trebuie explicat: **Abandonează** lasă două transferuri deschise, legate;
+  se lucrează doar pe transferul de ieșire (validare sau anulare), intrarea îl urmează.
 - Produsul nou nu poate fi urmărit pe loturi sau numere de serie.
 
 ---

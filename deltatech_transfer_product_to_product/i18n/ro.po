@@ -42,7 +42,9 @@ msgstr "Anulează"
 msgid ""
 "Careful! %(from_product)s costs %(from_price)s and %(to_product)s costs "
 "%(to_price)s"
-msgstr "Atenție! %(from_product)s costă %(from_price)s, iar %(to_product)s costă %(to_price)s"
+msgstr ""
+"Atenție! %(from_product)s costă %(from_price)s, iar %(to_product)s costă "
+"%(to_price)s"
 
 #. module: deltatech_transfer_product_to_product
 #: model_terms:ir.ui.view,arch_db:deltatech_transfer_product_to_product.view_transfer_wizard
@@ -102,10 +104,28 @@ msgid "Quantity"
 msgstr "Cantitate"
 
 #. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_stock_picking__transfer_target_picking_id
+msgid "Replacement Transfer"
+msgstr "Transfer de înlocuire"
+
+#. module: deltatech_transfer_product_to_product
 #. odoo-python
 #: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
 msgid "The price of the products is the same"
 msgstr "Costul produselor este același"
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid "The product to transfer and the replacement product must be different."
+msgstr ""
+"Produsul de transferat și produsul de înlocuire trebuie să fie diferite."
+
+#. module: deltatech_transfer_product_to_product
+#. odoo-python
+#: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
+msgid "The quantity must be greater than zero."
+msgstr "Cantitatea trebuie să fie mai mare decât zero."
 
 #. module: deltatech_transfer_product_to_product
 #: model:ir.model.fields,field_description:deltatech_transfer_product_to_product.field_transfer_product_to_product__to_product_id
@@ -130,10 +150,23 @@ msgid "Transfer Wizard"
 msgstr "Asistent transfer"
 
 #. module: deltatech_transfer_product_to_product
+#: model:ir.model.fields,help:deltatech_transfer_product_to_product.field_stock_picking__transfer_target_picking_id
+msgid ""
+"Transfer that brings in the replacement product. It is validated "
+"automatically, for the same quantity, when this transfer is validated."
+msgstr ""
+"Transferul care aduce produsul de înlocuire. Se validează automat, pentru "
+"aceeași cantitate, la validarea acestui transfer."
+
+#. module: deltatech_transfer_product_to_product
 #. odoo-python
 #: code:addons/deltatech_transfer_product_to_product/wizard/transfer_product_to_product_wizard.py:0
-msgid "You don't have internal picking type defined for this warehouse"
-msgstr "Nu aveți definit un tip de operațiune internă pentru acest depozit"
+msgid ""
+"Warehouse %(warehouse)s has no internal operation type. Select an operation "
+"type of type Internal Transfer."
+msgstr ""
+"Depozitul %(warehouse)s nu are un tip de operațiune internă. Alegeți un tip "
+"de operațiune de tip Transfer intern."
 
 #. module: deltatech_transfer_product_to_product
 #: model:ir.model.fields.selection,name:deltatech_transfer_product_to_product.selection__transfer_product_to_product__price_state__different
