@@ -23,6 +23,9 @@ class PosConfig(models.Model):
     # Loaded with pos.config (which reads every field): the register needs the shop names
     # without stock.warehouse being a POS model.
     stock_shop_list = fields.Json(compute="_compute_stock_shop_list")
+    # The shop of this register, for the product info popup: the server does not always list
+    # it first (only when the operation type has a warehouse), so it is picked by id.
+    stock_shop_own_warehouse_id = fields.Integer(compute="_compute_stock_shop_list")
 
     @api.depends(
         "display_stock",
@@ -36,13 +39,15 @@ class PosConfig(models.Model):
             config.stock_shop_list = [
                 {"id": warehouse.id, "name": warehouse.name} for warehouse in config._get_stock_shop_warehouses()
             ]
+            config.stock_shop_own_warehouse_id = config.sudo().warehouse_id.id
 
     def _get_stock_shop_warehouses(self):
         """The warehouses shown as other shops, without the shop of this register.
 
         Read with sudo: it runs while the session of a cashier loads, and a cashier does not
-        necessarily have access to warehouses. The shop of a register is its `warehouse_id`
-        (pos_stock), the warehouse whose stock the badge of deltatech_pos_stock shows.
+        necessarily have access to warehouses. The shop of a register is its `warehouse_id`,
+        the warehouse whose stock the badge of deltatech_pos_stock shows; with "Ship later" it
+        may differ from the warehouse of the operation type.
         """
         self.ensure_one()
         config = self.sudo()

@@ -1,3 +1,13 @@
+## 20.0.1.0.2 (2026-12-22)
+
+- Security: the stock of the other shops is filled only in the data sent to the POS, from the
+  shops of the register. It is no longer computed from warehouse ids in the context, which let
+  any internal user read the stock of any warehouse over RPC (#4566).
+- Product info popup: the shop of the register is found by id and shown first, also when the
+  operation type has no warehouse.
+- The current shop is bold in the offline popup; the *Shops* field of the settings takes the
+  full width.
+
 ## 20.0.1.0.1 (2026-12-06)
 
 - Migrated to Odoo 20.0.
