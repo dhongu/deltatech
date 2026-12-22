@@ -96,7 +96,9 @@ Configuration
    of the other shops*.
 3. Optionally choose the *Shops*. Left empty, the warehouses of the
    other points of sale of the company are used. The warehouse of the
-   register itself is never listed as another shop.
+   register itself is never listed as another shop. That is the
+   warehouse whose stock the badge shows: the one of the *Operation
+   Type* or, with *Allow Ship Later*, the *Warehouse* chosen under it.
 4. Reload the POS page if a session is already open: the stock of the
    other shops is loaded when the register opens.
 
@@ -149,17 +151,18 @@ Usage
    forecasted, without the central warehouse|
 
 5. Without network, the same action opens a smaller popup with the
-   quantity per shop, built from the figures loaded with the session.
+   quantity per shop, built from the figures loaded with the session;
+   this shop comes first, in bold.
 
    |Offline popup for the honey: Offline, the figures are the ones
-   loaded with the session; Magazin Centru 3 Units, Magazin Nord 0
-   Units, Magazin Sud 5 Units|
+   loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord
+   0 Units, Magazin Sud 5 Units|
 
 .. |Product Stock block of the Point of Sale settings: Show the stock of the other shops ticked and the Shops field left empty, with the hint The other points of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/01_setari_alte_magazine.png
 .. |Product cards with the stock here and, below it, the total of the other shops: the coffee shows 25 and +12, the chocolate 0 and +10; the filter buttons All products, In stock here and In other shops above the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/02_pos_badge_alte_magazine.png
 .. |The In other shops filter active: only the coffee, the chocolate (none here, +10 elsewhere) and the honey remain| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/03_pos_filtru_alte_magazine.png
 .. |Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/04_pos_info_stoc_magazine.png
-.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
+.. |Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord 0 Units, Magazin Sud 5 Units| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_pos_stock_shops/static/description/en/05_pos_stoc_fara_conexiune.png
 
 Changelog
 =========

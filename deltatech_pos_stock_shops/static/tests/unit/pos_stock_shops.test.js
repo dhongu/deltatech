@@ -157,5 +157,10 @@ describe("deltatech_pos_stock_shops", () => {
         ]);
         expect(popup.rows[0].isCurrent).toBe(true);
         expect(".o_pos_shop_stock_popup tbody tr").toHaveCount(3);
+        // The current shop is bold on its cells: on the row, the table styles of the cells win.
+        // fw-bolder, as in the POS order lines: fw-bold is only 500 in Odoo, barely visible.
+        const weight = (selector) => Number(getComputedStyle(document.querySelector(selector)).fontWeight);
+        expect(weight(".o_pos_shop_stock_popup tbody tr:first-child td")).toBeGreaterThan(500);
+        expect(weight(".o_pos_shop_stock_popup tbody tr:nth-child(2) td")).toBeLessThan(500);
     });
 });
