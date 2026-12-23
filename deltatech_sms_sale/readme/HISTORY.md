@@ -1,3 +1,9 @@
+## 19.0.1.0.8 (2026-12-23)
+
+- An order confirmed online (signature or payment) gets one SMS, the confirmation one, instead of two. The
+  post SMS is sent when the confirmation SMS is off or has no template.
+- The SMS options are shown in **Settings** also without the *Sales* app (`sale_management`).
+
 ## 19.0.1.0.7 (2026-12-23)
 
 - A Sales Administrator can read the SMS templates of other documents again; the restriction to sales order templates applies only to create, edit and delete.

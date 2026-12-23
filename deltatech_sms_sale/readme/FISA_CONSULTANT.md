@@ -16,9 +16,9 @@ Clientul vrea să afle imediat că a fost primită și confirmată comanda lui, 
 trimite automat un SMS clientului comenzii de vânzare, prin serviciul SMS configurat în Odoo, în două momente:
 
 - la **confirmarea comenzii** (butonul **Confirmă** din backend, semnătura sau plata online) — SMS-ul de confirmare;
-- la trimiterea **e-mailului de confirmare a comenzii** — SMS-ul de „plasare". În Odoo 19 acest e-mail pleacă la
-  confirmarea online a comenzii (semnătura sau plata în portal / magazin), deci în acest caz clientul primește
-  **două SMS-uri**: cel de plasare și cel de confirmare.
+- la trimiterea **e-mailului de confirmare a comenzii** — SMS-ul de „plasare". Pentru o comandă deja
+  confirmată, el pleacă doar dacă SMS-ul de confirmare e debifat sau nu are șablon: clientul primește
+  **un singur SMS**.
 
 Textele vin din două șabloane SMS editabile, alese per companie în setările Vânzări.
 
@@ -49,7 +49,8 @@ modulului nu se aplică la citire: șabloanele SMS ale altor documente se pot ci
 
 Modulul nu folosește conturi contabile și nu generează note contabile. Datele minime pentru demo:
 
-- aplicația **Vânzări** instalată (modulul `sale_management`), ca să apară pagina de setări Vânzări;
+- aplicația **Vânzări** (`sale_management`) este recomandată, pentru meniul **Vânzări**; fără ea, opțiunile SMS sunt în
+  aplicația **Setări**, fila **Vânzări**;
 - un cont IAP de SMS cu credit (pentru trimitere reală) — la testare se poate lucra fără credit: SMS-ul apare în
   eroare „Credit insuficient";
 - clienți cu **Telefon** completat pe fișa de contact și cu țara setată (numărul se formatează internațional după
@@ -118,17 +119,14 @@ comenzii, în limba clientului.
 
 ![Comanda confirmată pentru Mihai Dumitrescu: în chatter, mesajul marcat SMS cu textul Demo Magazin SRL: Comanda dvs., urmat de numărul comenzii, a fost confirmata. Va multumim!, evidențiat](../static/description/04_comanda_sms_confirmare.png)
 
-### Pasul 5 — Confirmarea online: e-mail și două SMS-uri
+### Pasul 5 — Confirmarea online: e-mail și un SMS
 
 Când clientul confirmă singur oferta, prin semnătura sau plata online din portal / magazin, Odoo trimite și e-mailul de
-confirmare a comenzii. În acest caz, în chatter apar, în ordine: SMS-ul de **plasare**, e-mailul de confirmare și
-SMS-ul de **confirmare** (dacă e-mailurile comenzilor sunt trimise asincron, e-mailul apare în chatter mai târziu).
-Ambele SMS-uri intră în coada SMS și pleacă împreună, în câteva secunde după salvarea confirmării; ordinea în care
-ajung pe telefonul clientului nu este garantată, ordinea sigură este cea din chatter. Același lucru se întâmplă la
-orice confirmare care trimite e-mailul de confirmare. Dacă nu doriți două SMS-uri pentru aceeași comandă, debifați
-una dintre opțiuni la Pasul 1.
+confirmare a comenzii. În acest caz, în chatter apar e-mailul de confirmare și SMS-ul de **confirmare** (dacă
+e-mailurile comenzilor sunt trimise asincron, e-mailul apare în chatter mai târziu). SMS-ul de plasare nu se trimite,
+decât dacă SMS-ul de confirmare e debifat sau nu are șablon.
 
-![Comanda confirmată online pentru Elena Radu: în chatter, de jos în sus, SMS-ul Am primit comanda dvs., e-mailul de confirmare cu comanda atașată și SMS-ul Comanda dvs. a fost confirmata; cele două SMS-uri sunt evidențiate](../static/description/05_comanda_online_doua_sms.png)
+![Comanda confirmată online pentru Elena Radu: în chatter, e-mailul de confirmare cu comanda atașată și SMS-ul Comanda dvs. a fost confirmata, evidențiat](../static/description/05_comanda_online_sms.png)
 
 ### Pasul 6 — SMS-urile netrimise
 
@@ -150,10 +148,10 @@ facturat de Odoo.
 
 | Modul | Rol |
 |---|---|
-| `sale` / `sale_management` | Comanda de vânzare, confirmarea și pagina de setări Vânzări |
+| `sale` / `sale_management` | Comanda de vânzare și confirmarea; `sale_management` adaugă meniul Vânzări |
 | `sms` | Șabloanele SMS, trimiterea prin IAP, lista SMS și mesajele SMS din chatter |
 | `sales_team` | Grupul Vânzări: Administrator, care primește drept de creare, modificare și ștergere pe șabloanele SMS ale comenzilor (citirea celorlalte șabloane SMS rămâne deschisă) |
-| `website_sale` / plata online (opțional) | Confirmarea online care trimite e-mailul de confirmare și deci ambele SMS-uri |
+| `website_sale` / plata online (opțional) | Confirmarea online care trimite e-mailul de confirmare și SMS-ul de confirmare |
 
 **Ce e automat:** trimiterea SMS-ului la confirmare și la e-mailul de confirmare, înregistrarea lui în chatter.
 **Ce rămâne manual:** textul șabloanelor și traducerile lor, completarea telefonului pe clienți, creditul IAP,
@@ -177,7 +175,7 @@ Limitări:
 - [ ] O comandă confirmată, anulată, trecută în ofertă și confirmată din nou are în chatter un singur SMS de confirmare;
       o copie a ei (**Acțiune → Duplicare**) primește la confirmare SMS-ul ei.
 - [ ] Cu șablonul opțiunii șters (opțiunea rămasă bifată), confirmarea nu pune niciun SMS în chatter, nici unul gol.
-- [ ] Confirmarea online (semnătură / plată) produce SMS-ul de plasare, e-mailul de confirmare și SMS-ul de confirmare.
+- [ ] Confirmarea online (semnătură / plată) produce e-mailul de confirmare și un singur SMS, cel de confirmare.
 - [ ] Fără credit IAP, SMS-ul apare în **Setări → Tehnic → Telefon / SMS → SMS** cu **Credit insuficient**, iar comanda
       rămâne confirmată.
 - [ ] Un utilizator **Vânzări: Administrator** (fără drepturi de administrare) poate edita șabloanele SMS ale comenzilor.
@@ -192,8 +190,6 @@ Limitări:
 | Clientul nu primește SMS, fără nicio eroare | Clientul nu are **Telefon**, opțiunea e debifată, șablonul SMS al opțiunii lipsește în Setări, sau comanda a primit deja acest SMS (de exemplu, reconfirmată după anulare) | Completați telefonul; verificați opțiunea și șablonul la Pasul 1. SMS-ul nu se trimite a doua oară pentru aceeași comandă |
 | SMS-ul conține text de cod (ex. `${object.name}`) | Textul folosește sintaxa veche `${...}`, pe care Odoo 19 nu o mai interpretează | Actualizați modulul: șabloanele livrate sunt reparate automat, în toate limbile. Rescrieți manual cu `{{ ... }}` (Pasul 2) doar ce rămâne: alte șabloane sau alte expresii `${...}` |
 | La salvarea șablonului: **Only members of Mail Template Editor group are allowed to edit templates containing sensible placeholders** | Baza restricționează editarea șabloanelor, iar textul folosește câmpuri pe care Odoo le permite doar acestui grup (de exemplu numele companiei) | Adăugați utilizatorului grupul **Mail Template Editor** |
-| Clientul primește două SMS-uri | Confirmare online, cu e-mail de confirmare: pleacă și SMS-ul de plasare | Debifați una dintre opțiuni dacă nu doriți ambele |
-| Secțiunea Vânzări lipsește din Setări | Aplicația Vânzări (`sale_management`) nu e instalată | Instalați aplicația Vânzări |
 
 ## 10. Capturi de ecran
 
@@ -207,15 +203,15 @@ test: niciun SMS nu pleacă real; numărul `0733 …` primește răspunsul „cr
 | `02_sablon_sms_confirmare.png` | Șablonul SMS de confirmare, cu textul în română |
 | `03_oferta_de_confirmat.png` | Oferta de confirmat: butonul Confirmă și clientul |
 | `04_comanda_sms_confirmare.png` | Comanda confirmată, cu SMS-ul de confirmare în chatter |
-| `05_comanda_online_doua_sms.png` | Comanda confirmată online: SMS de plasare, e-mail și SMS de confirmare |
+| `05_comanda_online_sms.png` | Comanda confirmată online: e-mail și SMS de confirmare |
 | `06_lista_sms_eroare.png` | Lista tehnică SMS cu un mesaj în eroare Credit insuficient |
 
 Regenerare: `./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_sms_sale,sale_management,deltatech_doc_screenshots --test-tags=/deltatech_sms_sale:TestSmsSaleScreenshots --stop-after-init`
 
 ## 11. Observații pentru manual
 
-- Explicați diferența dintre cele două SMS-uri: „confirmare" la orice confirmare, „plasare" doar când pleacă e-mailul de
-  confirmare (în practică, la confirmarea online) — de aici cele două SMS-uri pentru aceeași comandă.
+- Explicați diferența dintre cele două opțiuni: „confirmare" la orice confirmare, „plasare" doar când pleacă e-mailul
+  de confirmare și SMS-ul de confirmare nu e activ. Clientul nu primește două SMS-uri pentru aceeași comandă.
 - Textele livrate sunt în engleză; manualul trebuie să ceară adaptarea lor la limba clienților, cu acolade duble.
 - Recomandați textele fără diacritice, pentru costul SMS-ului.
 - Meniurile tehnice SMS (șabloane, lista SMS) cer modul dezvoltator.
