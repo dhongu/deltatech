@@ -50,21 +50,24 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">City Extension for <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Website</span></h2>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module enhances the address management system in the Odoo eCommerce and Portal areas by providing structured city selection. It's particularly useful for regions where city names need to be validated or selected from a predefined list rather than being entered as free text.</p>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module enhances the address management system in the Odoo eCommerce and Portal areas by providing structured city selection. It's particularly useful for regions where city names need to be selected from a predefined list rather than being entered as free text.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Key <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Features</span></h2>
 <ol>
 <li>
 <p><strong>Structured City Selection</strong>:</p>
-<ul>
-<li>Replaces the standard free-text city input with a structured selection mechanism on the website checkout and portal address pages.</li>
-<li>Integrates with the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">base_address_extended</code> module to leverage Odoo's built-in city management.</li>
-</ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-globe" style="" aria-hidden="true"></span></span><div>For every country with <strong>Enforce Cities</strong> and with cities defined, replaces the free-text city input with a city list on the website checkout and portal address pages. In Odoo 20 the standard list is offered only for a few countries (Brazil, Chile, Peru, Colombia, Taiwan).</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>The city list is loaded with the state, and the state becomes required.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-plug" style="" aria-hidden="true"></span></span><div>Integrates with the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">base_address_extended</code> module to leverage Odoo's built-in city management.</div></div></li></ul>
 </li>
 <li>
 <p><strong>Automatic ZIP/Postcode Mapping</strong>:</p>
 <ul>
-<li>Facilitates automatic population or validation of postal codes based on the selected city.</li>
+<li>Fills in the postal code from the selected city, and clears it when no city is selected.</li>
 <li>Reduces user entry errors during the checkout process, leading to better delivery accuracy.</li>
+</ul>
+</li>
+<li>
+<p><strong>Carrier City Catalog</strong>:</p>
+<ul>
+<li>On the delivery address, when the chosen carrier gives its own city catalog (a carrier module that defines <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">delivery.carrier._get_city_domain()</code>), the list offers only the cities served by the carrier.</li>
 </ul>
 </li>
 <li>
@@ -77,14 +80,19 @@
 </ol>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
-<li>Navigate to <strong>Contacts &gt; Configuration &gt; Cities</strong> (requires <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">base_address_extended</code>).</li>
+<li>Navigate to <strong>Contacts &gt; Configuration &gt; Localization &gt; Cities</strong> (requires <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">base_address_extended</code>).</li>
 <li>Define the list of cities and their corresponding ZIP codes and states.</li>
+<li>In <strong>Contacts &gt; Configuration &gt; Localization &gt; Countries</strong>, open the country and enable <strong>Enforce Cities</strong>.</li>
 <li>Go to the website shop and proceed to the checkout address page.</li>
-<li>Users will now be able to select cities from the predefined list, and the system will assist with the corresponding address details.</li>
+<li>After choosing the state, users select the city from the list, and the postal code is filled in from the city.</li>
 </ol>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.2.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) for Odoo 20 and screenshots, generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code>. Description corrected: the city list needs <em>Enforce Cities</em> on the country, the postal code is filled in (not validated), and the carrier city catalog is described. No code change.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.2.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
 <ul>
 <li>Polish translation (i18n/pl.po), forward-ported from 19.0. No functional change.</li>
