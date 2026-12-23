@@ -98,9 +98,14 @@ class AccountAnalyticSplit(models.Model):
     def action_create_analytic_lines(self):
         self._check_can_confirm()
         analytic_lines = self.env["account.analytic.line"]
+        # The split name is optional, the name of an analytic item is not.
+        names = [self.name]
+        if self.split_type == "line":
+            names.append(self.line_to_split.name)
+        name = " | ".join(filter(None, names)) or "/"
         for line in self.line_ids:
             value = {
-                "name": self.name if self.split_type == "amount" else self.name + " | " + self.line_to_split.name,
+                "name": name,
                 "account_id": line.analytic_id.id,
                 "amount": line.amount,
                 "date": self.date,
