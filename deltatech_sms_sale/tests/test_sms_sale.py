@@ -1,5 +1,7 @@
 from unittest.mock import patch
 
+from lxml import etree
+
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, new_test_user
 
@@ -178,3 +180,35 @@ class TestSaleOrderSmsNotifications(TransactionCase):
         company_model = self.env["ir.model"]._get("res.company")
         with self.assertRaises(AccessError):
             Template.create({"name": "Company SMS", "model_id": company_model.id, "body": "Hi"})
+
+    def _enable_sms(self):
+        self.company.write(
+            {
+                "sale_order_sms_confirm": True,
+                "sale_order_sms_confirm_template_id": self.env.ref(
+                    "deltatech_sms_sale.sms_template_data_sale_order_confirm"
+                ).id,
+                "sale_order_sms_post": True,
+                "sale_order_sms_post_template_id": self.env.ref(
+                    "deltatech_sms_sale.sms_template_data_sale_order_post"
+                ).id,
+            }
+        )
+
+    def test_sms_online_confirmation_sends_one_sms(self):
+        self._enable_sms()
+        self.sale_order.with_context(send_email=True).action_confirm()
+        self.assertEqual(len(self.sent_sms), 1)
+        self.assertIn("confirmed", self.sent_sms[0]["body"])
+
+    def test_sms_online_confirmation_without_confirm_sms_sends_post(self):
+        self._enable_sms()
+        self.company.sale_order_sms_confirm = False
+        self.sale_order.with_context(send_email=True).action_confirm()
+        self.assertEqual(len(self.sent_sms), 1)
+        self.assertIn("posted", self.sent_sms[0]["body"])
+
+    def test_settings_tab_shown_without_sale_management(self):
+        arch = self.env["res.config.settings"].get_view(view_type="form")["arch"]
+        app = etree.fromstring(arch).find(".//app[@name='sale_management']")
+        self.assertEqual(app.get("notApp"), "0")

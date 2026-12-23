@@ -141,8 +141,7 @@ class TestSmsSaleScreenshots(ScreenshotCase or object):
         # confirmare din backend: un SMS „confirmată"
         cls.order_backend = order(customer("Mihai Dumitrescu", "0723 456 789"), 2)
         cls.order_backend.action_confirm()
-        # confirmare online (semnătură / plată în portal): e-mailul de confirmare declanșează și SMS-ul
-        # „plasată", apoi vine SMS-ul „confirmată"
+        # confirmare online (semnătură / plată în portal): e-mailul de confirmare și un singur SMS
         cls.order_online = order(customer("Elena Radu", "0744 321 654"), 1)
         cls.order_online.with_context(send_email=True).action_confirm()
         # clientul fără credit SMS disponibil: SMS-ul rămâne în eroare
@@ -186,7 +185,7 @@ class TestSmsSaleScreenshots(ScreenshotCase or object):
             },
             {
                 "url": f"id={self.order_online.id}&model=sale.order&view_type=form",
-                "name": "05_comanda_online_doua_sms.png",
+                "name": "05_comanda_online_sms.png",
                 "wait": ".o-mail-Message",
                 "hide_chatter": False,
                 "eval": SCROLL_TO_CHATTER,

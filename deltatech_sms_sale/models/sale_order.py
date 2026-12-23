@@ -14,10 +14,22 @@ class SaleOrder(models.Model):
     # La instalare (registrul nu e gata) nu se trimite nimic, ca în mail.thread: comenzile confirmate
     # din datele demo ar cere contul IAP printr-un cursor nou, blocat de tranzacția de instalare.
 
+    def _is_covered_by_confirmation_sms(self):
+        self.ensure_one()
+        company = self.company_id
+        return (
+            self.state == "sale" and company.sale_order_sms_confirm and bool(company.sale_order_sms_confirm_template_id)
+        )
+
     def _send_order_confirmation_mail(self):
         if not self.env.registry.ready:
             return super()._send_order_confirmation_mail()
-        sales = self.filtered(lambda o: o.company_id.sale_order_sms_post and o.partner_id.phone)
+        # one SMS per step: a confirmed order gets the confirmation SMS only, when that one is set up
+        sales = self.filtered(
+            lambda o: (
+                o.company_id.sale_order_sms_post and o.partner_id.phone and not o._is_covered_by_confirmation_sms()
+            )
+        )
         for sale in sales:
             # Sudo as the user has not always the right to read this sms template.
             template = sale.company_id.sudo().sale_order_sms_post_template_id

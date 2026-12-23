@@ -30,10 +30,10 @@ length with **Preview**.
 
 ![Confirmed sales order: in the chatter, the SMS message with the confirmation text sent to the customer, highlighted](static/description/en/04_comanda_sms_confirmare.png)
 
-When the customer confirms online (signature or payment), Odoo also sends the order confirmation e-mail, so the
-customer gets the post SMS, the e-mail and the confirmation SMS.
+When the customer confirms online (signature or payment), Odoo also sends the order confirmation e-mail. The
+customer gets the e-mail and one SMS, the confirmation one.
 
-![Order confirmed online: in the chatter, the post SMS, the confirmation e-mail and the confirmation SMS, with both SMS highlighted](static/description/en/05_comanda_online_doua_sms.png)
+![Order confirmed online: in the chatter, the confirmation e-mail and the confirmation SMS, the SMS highlighted](static/description/en/05_comanda_online_sms.png)
 
 ## Messages Not Sent
 

@@ -1,3 +1,9 @@
+## 20.0.1.0.5 (2026-12-24)
+
+- An order confirmed online (signature or payment) gets one SMS, the confirmation one, instead of two. The
+  post SMS is sent when the confirmation SMS is off or has no template.
+- The SMS options are shown in **Settings** also without the *Sales* app (`sale_management`).
+
 ## 20.0.1.0.4 (2026-12-06)
 
 - Migration to 20.0. The SMS options are in the *Quotations & Orders* block of the Sales settings.
