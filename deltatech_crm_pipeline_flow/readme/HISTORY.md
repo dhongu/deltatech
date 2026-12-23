@@ -1,6 +1,6 @@
 ## 20.0.1.0.1 (2026-12-23)
 
-- Published on the Odoo Apps Store at 39 EUR.
+- Published on the Odoo Apps Store at 40 EUR.
 
 ## 20.0.1.0.0 (2026-12-21)
 
