@@ -16,8 +16,11 @@ CRM Pipeline Flow
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_crm_pipeline_flow
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_crm_pipeline_flow/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 CRM Pipeline Flow shows how your opportunities really move through the
 pipeline, as an interactive Sankey diagram.
@@ -27,12 +30,13 @@ Each opportunity's path is rebuilt from its stage history: from
 kanban), to **Won** or **Lost**. The width of every flow is the number
 of opportunities or, with one click, their expected revenue.
 
-- See at a glance where the pipeline leaks: every stage has its own flow
-  to **Lost**.
+- See at a glance where the pipeline leaks: every stage where deals were
+  lost has its own flow to **Lost**.
 - See rework: opportunities moved back to an earlier stage are drawn as
   dashed arcs.
 - Headline figures for the cohort: opportunities, won, lost and still
-  open, with count, value and share.
+  open, with count and value, plus the share of the total for won, lost
+  and still open.
 - Hover a flow for its numbers and its share of the source stage; click
   a flow or a stage to open the list of the opportunities behind it.
 - Uses the standard CRM reporting search bar: salesperson, sales team,
@@ -48,17 +52,67 @@ The diagram is available under **CRM > Reporting > Pipeline Flow**.
 Usage
 =====
 
-1. Go to **CRM > Reporting > Pipeline Flow**. By default the diagram
-   shows the opportunities created this year.
-2. Change the period, the salesperson or the sales team from the search
-   bar; the diagram redraws for the matching opportunities.
-3. Use **Count** / **Value** to size the flows by number of
-   opportunities or by expected revenue.
-4. Hover a flow or a stage to read its figures; click it to open the
-   opportunities behind it.
+1. Go to **CRM > Reporting > Pipeline Flow**. The screen opens with the
+   **Created on** filter set to the current year. Four cards show the
+   **Opportunities**, **Won**, **Lost** and **Still open** totals; below
+   them, the diagram goes from **Created**, through every stage in
+   kanban order, to the won stage (top) and **Lost** (bottom). Dashed
+   arcs with ↺ are opportunities moved back to an earlier stage.
+
+   |Pipeline Flow screen: the four headline cards and the Sankey diagram
+   from Created through New, Qualified and Proposition to Won and Lost|
+
+2. Hover a flow to read it: the other flows fade out and a tooltip shows
+   the number of opportunities, their expected revenue and their share
+   of the source stage.
+
+   |The New to Lost flow highlighted, with its tooltip: 15
+   opportunities, 107,000.00 lei, 17% of New|
+
+3. Click **Value** to size the flows by expected revenue instead of by
+   number of opportunities; **Count** switches back. The cards and the
+   stage labels follow the selected measure.
+
+   |The diagram in Value mode: the cards and the stage labels show
+   amounts and their share of the total value|
+
+4. Filter from the standard CRM reporting search bar: salesperson, sales
+   team, creation or closing period, won/lost filters, saved favourites.
+   The diagram redraws for the matching opportunities.
+
+   |The diagram filtered on one salesperson, Ana Popescu|
+
+5. Click a flow or a stage to open the list of the opportunities behind
+   it, lost ones included.
+
+   |The list of the opportunities of the New to Lost flow, opened from
+   the diagram|
+
+6. When no opportunity matches the filters, the standard empty-state
+   message is shown instead of the diagram.
+
+   |The empty screen for a salesperson without opportunities|
+
+.. |Pipeline Flow screen: the four headline cards and the Sankey diagram from Created through New, Qualified and Proposition to Won and Lost| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_crm_pipeline_flow/static/description/en/01_flux_pipeline.png
+.. |The New to Lost flow highlighted, with its tooltip: 15 opportunities, 107,000.00 lei, 17% of New| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_crm_pipeline_flow/static/description/en/02_detaliu_flux.png
+.. |The diagram in Value mode: the cards and the stage labels show amounts and their share of the total value| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_crm_pipeline_flow/static/description/en/03_mod_valoare.png
+.. |The diagram filtered on one salesperson, Ana Popescu| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_crm_pipeline_flow/static/description/en/04_filtru_agent.png
+.. |The list of the opportunities of the New to Lost flow, opened from the diagram| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_crm_pipeline_flow/static/description/en/05_lista_oportunitati.png
+.. |The empty screen for a salesperson without opportunities| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_crm_pipeline_flow/static/description/en/06_fara_rezultate.png
 
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-23)
+-----------------------
+
+- Added the Odoo Apps page (``index.html``), generated from the readme
+  files.
+
+19.0.1.0.1 (2026-12-23)
+-----------------------
+
+- Published on the Odoo Apps Store at 40 EUR.
 
 19.0.1.0.0
 ----------
