@@ -3,9 +3,11 @@
 
 {
     "name": "CRM Pipeline Flow",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Voicu Stefan",
     "license": "OPL-1",
+    "price": 39.00,
+    "currency": "EUR",
     "consultant_sheet": "full",
     "website": "https://www.terrabit.ro",
     "summary": "Sankey diagram of how opportunities flow between CRM stages, where they are won and where they leak",
