@@ -3,7 +3,7 @@
 
 {
     "name": "CRM Pipeline Flow",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.0.2",
     "author": "Terrabit, Voicu Stefan",
     "license": "OPL-1",
     "price": 40.00,
