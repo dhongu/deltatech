@@ -3,6 +3,7 @@
 # See README.rst file on addons root folder for license details
 
 
+from datetime import date
 from unittest.mock import patch
 
 from psycopg2 import IntegrityError
@@ -2361,3 +2362,145 @@ class TestExpenses(TransactionCase):
         self.assertNotEqual(ded2.employee_id, emp1)
         self.assertEqual(ded2.employee_id.company_id, company2)
         self.assertEqual(ded2.employee_id.work_contact_id, partner)
+
+    # Avans în valută reevaluat la final de lună (l10n_ro_currency_revaluation, dacă e instalat):
+    # implicit avans 100 la 5,00 (20.10), reevaluare la 31.10 la 5,20, decont în 10.11 la 5,30
+
+    def _reval_setup(self, account_currency=True):
+        if "l10n.ro.currency.revaluation" not in self.env:
+            self.skipTest("l10n_ro_currency_revaluation is not installed")
+        foreign = self._foreign_currency(self.company)
+        account = self.env["account.account"]
+        self.acc_765 = account.create({"name": "Ven. curs", "code": "765TEST", "account_type": "income_other"})
+        self.acc_665 = account.create({"name": "Ch. curs", "code": "665TEST", "account_type": "expense"})
+        journal_misc = self.env["account.journal"].create({"name": "Reval", "code": "RVL", "type": "general"})
+        self.company.write(
+            {
+                "income_currency_exchange_account_id": self.acc_765.id,
+                "expense_currency_exchange_account_id": self.acc_665.id,
+                "account_revaluation_income_provision_account_id": self.acc_765.id,
+                "account_revaluation_expense_provision_account_id": self.acc_665.id,
+                "account_revaluation_journal_id": journal_misc.id,
+                "l10n_ro_fx_revaluation_standard": "omfp_1802",
+            }
+        )
+        # 542 ca în planul RO: asset_cash; analitic în valută dacă account_currency
+        self.acc_542.write({"account_type": "asset_cash", "currency_id": account_currency and foreign.id})
+        # cursul publicat în ultima zi bancară a lunii se aplică din ziua următoare
+        for day, rate in (
+            (date(2026, 9, 20), 5.1),
+            (date(2026, 10, 20), 5.0),
+            (date(2026, 11, 1), 5.2),
+            (date(2026, 11, 10), 5.3),
+            (date(2026, 12, 1), 5.4),
+            (date(2026, 12, 10), 5.3),
+        ):
+            self._set_rate(foreign, day, rate)
+        self.cash = self._foreign_cash_journal(foreign)
+        # casa nu intră în scenariu (altfel reevaluarea ei amestecă 665 / 765)
+        self.cash.default_account_id.exclude_provision_currency_ids = foreign
+
+    def _reval_advance(self, day=date(2026, 10, 20), decont=date(2026, 11, 10)):
+        return self._new_deduction(100.0, journal_id=self.cash.id, date_advance=day, date_expense=decont)
+
+    def _reval_settle(self, deduction, amount=100.0, day=date(2026, 11, 10)):
+        self._new_line(deduction, amount, date=day)
+        deduction.validate_expenses()
+
+    def _reval_scenario(self, account_currency=True):
+        self._reval_setup(account_currency)
+        deduction = self._reval_advance()
+        self._reval_run(date(2026, 10, 31))
+        self._reval_settle(deduction)
+        return deduction
+
+    def _reval_run(self, day):
+        reval = self.env["l10n.ro.currency.revaluation"].create(
+            {"date": day, "journal_id": self.company.account_revaluation_journal_id.id}
+        )
+        reval.action_compute()
+        if reval.line_ids:
+            reval.action_post()
+            self.assertEqual(reval.move_id.state, "posted")
+        return reval
+
+    def _reval_assert(self, balance_542, loss, gain):
+        """Soldul 542, pierderea netă pe 665 și câștigul net pe 765 din notele postate."""
+        lines = self.env["account.move.line"].search([("parent_state", "=", "posted")])
+        of = lambda account: lines.filtered(lambda line: line.account_id == account)  # noqa: E731
+        result = (
+            sum(of(self.acc_542).mapped("balance")),
+            sum(of(self.acc_665).mapped("balance")),
+            -sum(of(self.acc_765).mapped("balance")),
+        )
+        self.assertEqual(tuple(round(value, 2) for value in result), (balance_542, loss, gain))
+
+    def test_reval_542_is_closed_by_the_deduction(self):
+        self._reval_scenario()
+        self._reval_assert(0.0, 0.0, 30.0)
+
+    def test_reval_next_month_revaluation_after_deduction(self):
+        self._reval_scenario()
+        self._reval_run(date(2026, 11, 30))
+        self._reval_assert(0.0, 0.0, 30.0)
+
+    def test_reval_control_542_without_currency_is_not_revalued(self):
+        self._reval_scenario(account_currency=False)
+        self._reval_assert(0.0, 0.0, 30.0)
+
+    def test_reval_only_the_last_revaluation_counts(self):
+        self._reval_setup()
+        deduction = self._reval_advance(decont=date(2026, 12, 10))
+        self._reval_run(date(2026, 10, 31))
+        self._reval_run(date(2026, 11, 30))
+        self._reval_settle(deduction, day=date(2026, 12, 10))
+        # reevaluat la 5,40 (540 lei), decontat la 5,30: pierdere de 10 lei
+        self._reval_assert(0.0, 10.0, 40.0)
+
+    def test_reval_receipt_dated_before_the_revaluation(self):
+        """Bon din octombrie, introdus în decont după închiderea lunii: reevaluarea nu l-a văzut."""
+        self._reval_setup()
+        deduction = self._reval_advance()
+        self._reval_run(date(2026, 10, 31))
+        self._reval_settle(deduction, day=date(2026, 10, 25))
+        self._reval_assert(0.0, 20.0, 20.0)
+
+    def test_reval_cancelled_revaluation_is_ignored(self):
+        self._reval_setup()
+        deduction = self._reval_advance()
+        self._reval_run(date(2026, 10, 31)).action_cancel()
+        self._reval_settle(deduction)
+        self._reval_assert(0.0, 0.0, 30.0)
+
+    def test_reval_two_advances_on_the_same_account(self):
+        self._reval_setup()
+        first = self._reval_advance()
+        second = self._reval_advance(day=date(2026, 9, 20))
+        self._reval_run(date(2026, 10, 31))
+        self._reval_settle(first)
+        # al doilea avans (510 lei, reevaluat 520) rămâne deschis
+        self._reval_assert(520.0, 0.0, 40.0)
+        self._reval_settle(second)
+        self._reval_assert(0.0, 0.0, 50.0)
+
+    def test_reval_expense_below_advance_with_refund(self):
+        self._reval_setup()
+        deduction = self._reval_advance()
+        self._reval_run(date(2026, 10, 31))
+        self._reval_settle(deduction, amount=60.0)
+        self._reval_assert(0.0, 0.0, 30.0)
+
+    def test_reval_revalidation_after_invalidate(self):
+        deduction = self._reval_scenario()
+        deduction.invalidate_expenses()
+        deduction.validate_advance()
+        deduction.validate_expenses()
+        self._reval_assert(0.0, 0.0, 30.0)
+
+    def test_reval_decont_dated_on_the_revaluation_day(self):
+        """Decont datat în luna închisă, validat după reevaluare: 542 se închide și atunci."""
+        self._reval_setup()
+        deduction = self._reval_advance(decont=date(2026, 10, 31))
+        self._reval_run(date(2026, 10, 31))
+        self._reval_settle(deduction, day=date(2026, 10, 25))
+        self._reval_assert(0.0, 20.0, 20.0)

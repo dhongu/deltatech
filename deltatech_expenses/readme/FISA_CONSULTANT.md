@@ -280,6 +280,13 @@ total se regularizează în casă cu aceeași dată, cea a decontului: în exemp
 
 ![Restituirea diferenței în casă (Dr 5311 = Cr 542)](screenshots/09_nota_restituire.png)
 
+**Avans reevaluat la final de lună.** Dacă reevaluarea lunară (`l10n_ro_currency_revaluation`) a
+cuprins avansul, diferența de la decont se calculează față de **valoarea reevaluată**, nu față de
+cursul avansului. Exemplu: avans de 100 EUR la 5,00; reevaluare la 31.10 la 5,20 (**Dr 542 = Cr 765**,
+20 lei); decont în noiembrie la 5,30: **Dr 542 = Cr 765**, 10 lei. Total pe 765: 30 lei, iar 542 este
+zero. Dacă introduceți un avans **după** reevaluarea lunii lui, anulați și recalculați reevaluarea
+înainte de a valida decontul.
+
 **Atenție la diurnă:** modulul contează integral diurna introdusă și **nu verifică plafonul fiscal**.
 Valoarea implicită de 42,50 lei/zi e doar un punct de pornire, nu plafonul legal. Ce depășește
 plafonul de neimpozitare (secțiunea 2) trebuie preluat în salarizare ca venit impozabil. Modulul
@@ -536,6 +543,7 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] Decont în valută: nota de avans are suma în valută și contravaloarea în lei la cursul din data avansului.
 - [ ] Decont în valută: după validare, 542 este zero atât în valută, cât și în lei; diferența de curs
   este pe 665 (nefavorabilă) sau 765 (favorabilă).
+- [ ] Avans în valută reevaluat la final de lună: nota de diferență de la decont pornește de la valoarea reevaluată, iar 542 este zero în lei.
 - [ ] Fără note de plată: decontul se validează din Ciornă, fără butonul „Avans”, și nu are nicio notă pe casă sau bancă.
 - [ ] Fără note de plată: toate cheltuielile (chitanțe, plăți furnizor, diurnă) sunt pe credit 542 cu angajatul, inclusiv la cardul firmei.
 - [ ] Fără note de plată: „Sold 542” (sau „Sold angajat (542)” pentru angajat și aprobator) este egal cu soldul din fișa contului 542 pentru angajat.
