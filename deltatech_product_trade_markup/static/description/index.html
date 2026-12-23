@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -57,18 +62,61 @@ the product form, in the <em>General Information</em> tab, next to <em>Sales Pri
 and <em>Cost</em>. It is shared by all the variants of a product, and its changes
 are logged in the product chatter.</p>
 <p><strong>Base for other modules.</strong> The field is used by the Terrabit module
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_purchase_price</code>, which recomputes the sales price from the last
-purchase price and the trade markup and offers a wizard to set the markup on
-several products at once. Install that module if you want the sales price to
-follow the markup automatically.</p>
+<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_purchase_price</code>, which offers a wizard to set the markup on several
+products at once. When its <em>Update list price</em> setting is enabled (Purchase &#8594;
+Configuration &#8594; Settings), it also recomputes the sales price from the last
+purchase price and the trade markup. Install that module and enable the setting
+if you want the sales price to follow the markup automatically.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
 <ul>
 <li>Installed alone, this module does not change the sales price: the markup
   is informative until a module such as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_purchase_price</code> uses it.</li>
 </ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Step 1 &#8212; Set the trade markup on the product</strong></p>
+<p>Go to <strong>Sales &#8594; Products &#8594; Products</strong> and open the product. If the Sales app is not installed, use
+<strong>Invoicing &#8594; Customers &#8594; Products</strong>. In the <strong>General Information</strong> tab, the <strong>Trade Markup</strong> field
+is the last field of the right column, in the group with <strong>Sales Price</strong> and <strong>Cost</strong>, after
+<strong>Tags</strong> (and after <strong>Company</strong>, in multi-company databases).</p>
+<p>Type the percentage as a number: for a 25% markup, type <strong>25</strong>. The field does not show the % sign.
+Save the product.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form of Laptop business 14 inch, General Information tab: Sales Price 4,500.00 lei, Cost 3,600.00 lei and Trade Markup 25.00, with the three fields highlighted" src="en/01_produs_adaos_comercial.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form of Laptop business 14 inch, General Information tab: Sales Price 4,500.00 lei, Cost 3,600.00 lei and Trade Markup 25.00, with the three fields highlighted</span>
+  </div>
+</div>
+<p>The field is on the product, not on the variant: all the variants of a product have the same trade
+markup. Odoo does not check the value and does not change the sales price.</p>
+<p><strong>Step 2 &#8212; Check the change history in the chatter</strong></p>
+<p>Odoo tracks the changes of the <strong>Trade Markup</strong> field. Each time you save a new value, the product
+chatter gets a line with the user, the time, the old value and the new value.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Laptop business 14 inch with the chatter on the right: the Administrator line shows the change 20.00 &#8594; 25.00 on Trade Markup; the chatter line and the Trade Markup field are highlighted" src="en/02_istoric_adaos_comercial.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Laptop business 14 inch with the chatter on the right: the Administrator line shows the change 20.00 &#8594; 25.00 on Trade Markup; the chatter line and the Trade Markup field are highlighted</span>
+  </div>
+</div>
+<p><strong>Note:</strong> installed alone, this module does not change the sales price. To recompute the sales price
+from the last purchase price and the trade markup, install <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_purchase_price</code> and enable
+<strong>Purchase &#8594; Configuration &#8594; Settings &#8594; Update list price</strong>.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>), usage guide (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code>) and screenshots, generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code>. Description corrected: with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_purchase_price</code>, the sales price follows the markup only when its <em>Update list price</em> setting is enabled. No code change.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-08)</span></h2>
 <ul>
 <li>Contact address is now support@terrabit.ro in the manifest (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">support</code>). No code change.</li>
