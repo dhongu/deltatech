@@ -1,3 +1,7 @@
+## 20.0.1.0.1 (2026-12-23)
+
+- Published on the Odoo Apps Store at 25 EUR.
+
 ## 20.0.1.0.0 (2026-12-22)
 
 - Migration to Odoo 20: the components on Owl 3 (`useProps`, `this.` in the templates, `t-out`),
