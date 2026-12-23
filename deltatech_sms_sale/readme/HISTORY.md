@@ -1,3 +1,9 @@
+## 19.0.1.0.7 (2026-12-23)
+
+- A Sales Administrator can read the SMS templates of other documents again; the restriction to sales order templates applies only to create, edit and delete.
+- Existing databases: templates still holding the old `${...}` syntax (seen in the Romanian text, sent to the customer as code) are rewritten with `{{ ... }}`.
+- The default texts no longer begin with an empty line and write "no." instead of "n°"; fixed the typo in the Romanian name of the confirmation template.
+
 ## 19.0.1.0.6 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

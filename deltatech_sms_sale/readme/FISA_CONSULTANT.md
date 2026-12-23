@@ -38,9 +38,12 @@ Modulul nu implementează o obligație legală și nu generează documente fisca
 
 | Rol | Ce face | Grup recomandat la testare |
 |---|---|---|
-| Responsabil vânzări | Activează opțiunile, alege și editează șabloanele SMS ale comenzilor | Vânzări: Administrator |
+| Responsabil vânzări | Activează opțiunile, alege și editează șabloanele SMS ale comenzilor | Vânzări: Administrator (plus **Mail Template Editor**, dacă baza restricționează editarea șabloanelor) |
 | Agent de vânzări | Confirmă comenzile; SMS-ul pleacă automat | Vânzări: Utilizator: Numai documente proprii |
 | Administrator | Urmărește SMS-urile în eroare (meniul tehnic SMS) și creditul IAP | Setări (Administrare) |
+
+Grupul **Vânzări: Administrator** poate crea, modifica și șterge șabloanele SMS ale comenzilor de vânzare. Restricția
+modulului nu se aplică la citire: șabloanele SMS ale altor documente se pot citi în continuare.
 
 ## 4. Conturi și date implicate
 
@@ -90,8 +93,7 @@ română: se salvează ca traducerea română a șablonului; textul englezesc r�
 Recomandare: scrieți fără diacritice, ca un SMS să încapă în 160 de caractere (cu diacritice, limita scade la 70 de
 caractere pe SMS și costul crește). Contorul de sub text numără și codul dintre acolade și, din cauza acoladelor, arată
 mereu „UNICODE" și mai multe SMS-uri; mesajul trimis, fără acolade și fără diacritice, rămâne la 160 de caractere pe
-SMS. Lungimea reală se vede cu **Previzualizare**. Rescrieți și textul englezesc livrat: începe cu un rând gol și
-spații și conține „n°", caracter care face mesajul Unicode, deci mai scump.
+SMS. Lungimea reală se vede cu **Previzualizare**.
 
 ![Formularul șablonului SMS Confirmare comandă: Se aplică pentru Comandă de vânzare și, în tabul Conținut, textul în română cu numele companiei și numărul comenzii între acolade duble, ambele evidențiate](../static/description/02_sablon_sms_confirmare.png)
 
@@ -150,7 +152,7 @@ facturat de Odoo.
 |---|---|
 | `sale` / `sale_management` | Comanda de vânzare, confirmarea și pagina de setări Vânzări |
 | `sms` | Șabloanele SMS, trimiterea prin IAP, lista SMS și mesajele SMS din chatter |
-| `sales_team` | Grupul Vânzări: Administrator, care primește drepturi pe șabloanele SMS ale comenzilor |
+| `sales_team` | Grupul Vânzări: Administrator, care primește drept de creare, modificare și ștergere pe șabloanele SMS ale comenzilor (citirea celorlalte șabloane SMS rămâne deschisă) |
 | `website_sale` / plata online (opțional) | Confirmarea online care trimite e-mailul de confirmare și deci ambele SMS-uri |
 
 **Ce e automat:** trimiterea SMS-ului la confirmare și la e-mailul de confirmare, înregistrarea lui în chatter.
@@ -179,6 +181,7 @@ Limitări:
 - [ ] Fără credit IAP, SMS-ul apare în **Setări → Tehnic → Telefon / SMS → SMS** cu **Credit insuficient**, iar comanda
       rămâne confirmată.
 - [ ] Un utilizator **Vânzări: Administrator** (fără drepturi de administrare) poate edita șabloanele SMS ale comenzilor.
+      Dacă baza restricționează editarea șabloanelor, îi trebuie și grupul **Mail Template Editor**.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -187,7 +190,8 @@ Limitări:
 | SMS în eroare **Credit insuficient** | Contul IAP de SMS nu are credit | Cumpărați credit, apoi **Reîncearcă** din lista SMS |
 | SMS în eroare **Format greșit de număr** | Telefonul clientului e incomplet sau fără țară | Corectați telefonul / țara pe contact și reîncercați |
 | Clientul nu primește SMS, fără nicio eroare | Clientul nu are **Telefon**, opțiunea e debifată, șablonul SMS al opțiunii lipsește în Setări, sau comanda a primit deja acest SMS (de exemplu, reconfirmată după anulare) | Completați telefonul; verificați opțiunea și șablonul la Pasul 1. SMS-ul nu se trimite a doua oară pentru aceeași comandă |
-| SMS-ul conține text de cod (ex. `${object.name}`) | Textul șablonului folosește sintaxa veche `${...}`, pe care Odoo 19 nu o mai interpretează | Rescrieți textul cu acolade duble `{{ ... }}` (Pasul 2), pentru fiecare limbă |
+| SMS-ul conține text de cod (ex. `${object.name}`) | Textul folosește sintaxa veche `${...}`, pe care Odoo 19 nu o mai interpretează | Actualizați modulul: șabloanele livrate sunt reparate automat, în toate limbile. Rescrieți manual cu `{{ ... }}` (Pasul 2) doar ce rămâne: alte șabloane sau alte expresii `${...}` |
+| La salvarea șablonului: **Only members of Mail Template Editor group are allowed to edit templates containing sensible placeholders** | Baza restricționează editarea șabloanelor, iar textul folosește câmpuri pe care Odoo le permite doar acestui grup (de exemplu numele companiei) | Adăugați utilizatorului grupul **Mail Template Editor** |
 | Clientul primește două SMS-uri | Confirmare online, cu e-mail de confirmare: pleacă și SMS-ul de plasare | Debifați una dintre opțiuni dacă nu doriți ambele |
 | Secțiunea Vânzări lipsește din Setări | Aplicația Vânzări (`sale_management`) nu e instalată | Instalați aplicația Vânzări |
 
@@ -212,7 +216,7 @@ Regenerare: `./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_sms_sale,sale_man
 
 - Explicați diferența dintre cele două SMS-uri: „confirmare" la orice confirmare, „plasare" doar când pleacă e-mailul de
   confirmare (în practică, la confirmarea online) — de aici cele două SMS-uri pentru aceeași comandă.
-- Textele livrate sunt în engleză (cu „n°" și spații la început); manualul trebuie să ceară adaptarea lor la limba clienților, cu acolade duble.
+- Textele livrate sunt în engleză; manualul trebuie să ceară adaptarea lor la limba clienților, cu acolade duble.
 - Recomandați textele fără diacritice, pentru costul SMS-ului.
 - Meniurile tehnice SMS (șabloane, lista SMS) cer modul dezvoltator.
 
