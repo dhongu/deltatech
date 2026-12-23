@@ -108,14 +108,27 @@ jobs:
         ports:
           - 5432:5432
 
-    env:
-      # Fallback when the OCA wheelhouse (the index of the image) is unreachable: pip skips
-      # an index that does not answer and takes the PyPI packages from here.
-      PIP_EXTRA_INDEX_URL: https://pypi.org/simple
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      # The OCA wheelhouse (the index of the image) is the only source of Odoo addons.
+      # When it does not answer, pip takes the usual packages from PyPI through this local index,
+      # which never serves an `odoo-addon-*`. See pypi_filter_index.py.
+      - name: Start the PyPI fallback index
+        shell: bash
+        run: |
+          nohup python3 .github/scripts/pypi_filter_index.py 8765 > /tmp/pypi_filter_index.log 2>&1 &
+          for _ in $(seq 20); do
+            if python3 -c "import socket; socket.create_connection(('127.0.0.1', 8765), 1)" 2> /dev/null; then
+              echo "PIP_EXTRA_INDEX_URL=http://127.0.0.1:8765/simple" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "::warning::The PyPI fallback index did not start: pip uses only the OCA wheelhouse"
+          cat /tmp/pypi_filter_index.log
 
       - name: Install addons and dependencies
         run: oca_install_addons
