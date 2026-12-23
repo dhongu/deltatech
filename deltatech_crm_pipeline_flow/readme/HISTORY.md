@@ -1,3 +1,7 @@
+## 20.0.1.0.1 (2026-12-23)
+
+- Published on the Odoo Apps Store at 40 EUR.
+
 ## 20.0.1.0.0 (2026-12-21)
 
 - Migration to Odoo 20: the view on Owl 3 (`useProps`, signal refs, `proxy` state, `this.` in
