@@ -29,8 +29,8 @@ SMS on Sale Order Confirmation
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Customers like to hear straight away that their order went through. This
-module sends them an SMS when a sales order is confirmed and when its
-confirmation e-mail is sent, using SMS templates you can edit.
+module sends them an SMS when a sales order is confirmed, using SMS
+templates you can edit.
 
 - **Confirmation SMS**: When a sales order is confirmed, the customer
   receives the message of the *SMS Template* chosen under *SMS Sale
@@ -39,8 +39,9 @@ confirmation e-mail is sent, using SMS templates you can edit.
 - **Post SMS**: Each time Odoo sends the order confirmation e-mail, the
   message chosen under *SMS Sale Order Post* goes out the same way. The
   settings call this posting the order. Odoo sends that e-mail when the
-  customer confirms online (signature or payment), so such an order gets
-  both messages: the post SMS first, then the confirmation SMS.
+  customer confirms online (signature or payment). Such an order gets
+  one message only, the confirmation SMS; the post SMS is sent when the
+  confirmation SMS is off or has no template.
 - **Default texts**: Both default templates are in English, begin with
   the company name and state that the order number has been confirmed or
   posted. Edit them, and their translations, to match your customers'
@@ -114,11 +115,11 @@ field highlighted|
 confirmation text sent to the customer, highlighted|
 
 When the customer confirms online (signature or payment), Odoo also
-sends the order confirmation e-mail, so the customer gets the post SMS,
-the e-mail and the confirmation SMS.
+sends the order confirmation e-mail. The customer gets the e-mail and
+one SMS, the confirmation one.
 
-|Order confirmed online: in the chatter, the post SMS, the confirmation
-e-mail and the confirmation SMS, with both SMS highlighted|
+|Order confirmed online: in the chatter, the confirmation e-mail and the
+confirmation SMS, the SMS highlighted|
 
 Messages Not Sent
 -----------------
@@ -135,11 +136,39 @@ Insufficient Credit, SMS Status Error, with Retry and Cancel|
 .. |SMS template form: Applies to Sales Order and, in the Content tab, the confirmation text with the company name and the order number between double braces, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/02_sablon_sms_confirmare.png
 .. |Quotation in the Quotation stage: the Confirm button and the Customer field highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/03_oferta_de_confirmat.png
 .. |Confirmed sales order: in the chatter, the SMS message with the confirmation text sent to the customer, highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/04_comanda_sms_confirmare.png
-.. |Order confirmed online: in the chatter, the post SMS, the confirmation e-mail and the confirmation SMS, with both SMS highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/05_comanda_online_doua_sms.png
+.. |Order confirmed online: in the chatter, the confirmation e-mail and the confirmation SMS, the SMS highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/05_comanda_online_sms.png
 .. |SMS list: a message to +40733987654 for Andrei Stoica, Failure Type Insufficient Credit, SMS Status Error, with Retry and Cancel| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sms_sale/static/description/en/06_lista_sms_eroare.png
 
 Changelog
 =========
+
+19.0.1.0.8 (2026-12-23)
+-----------------------
+
+- An order confirmed online (signature or payment) gets one SMS, the
+  confirmation one, instead of two. The post SMS is sent when the
+  confirmation SMS is off or has no template.
+- The SMS options are shown in **Settings** also without the *Sales* app
+  (``sale_management``).
+
+19.0.1.0.7 (2026-12-23)
+-----------------------
+
+- A Sales Administrator can read the SMS templates of other documents
+  again; the restriction to sales order templates applies only to
+  create, edit and delete.
+- Existing databases: templates still holding the old ``${...}`` syntax
+  (seen in the Romanian text, sent to the customer as code) are
+  rewritten with ``{{ ... }}``.
+- The default texts no longer begin with an empty line and write "no."
+  instead of "n°"; fixed the typo in the Romanian name of the
+  confirmation template.
+
+19.0.1.0.6 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.5 (2026-12-07)
 -----------------------
