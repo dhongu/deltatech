@@ -6,7 +6,7 @@
   settled against its revalued amount. Before, the expense report booked the exchange difference
   from the rate of the advance: the gain or loss was recorded twice and 542 kept a balance in
   company currency (#4844). Reports validated earlier are not changed. If an advance is entered after
-  the revaluation of its month, cancel and recompute that revaluation first.
+  the revaluation of its month, redo that revaluation first: cancel it, delete it, create a new one.
 
 ## 20.0.3.9.0 (2026-12-08)
 

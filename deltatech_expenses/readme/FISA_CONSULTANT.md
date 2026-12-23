@@ -283,9 +283,18 @@ total se regularizează în casă cu aceeași dată, cea a decontului: în exemp
 **Avans reevaluat la final de lună.** Dacă reevaluarea lunară (`l10n_ro_currency_revaluation`) a
 cuprins avansul, diferența de la decont se calculează față de **valoarea reevaluată**, nu față de
 cursul avansului. Exemplu: avans de 100 EUR la 5,00; reevaluare la 31.10 la 5,20 (**Dr 542 = Cr 765**,
-20 lei); decont în noiembrie la 5,30: **Dr 542 = Cr 765**, 10 lei. Total pe 765: 30 lei, iar 542 este
-zero. Dacă introduceți un avans **după** reevaluarea lunii lui, anulați și recalculați reevaluarea
-înainte de a valida decontul.
+20 lei); cheltuială și decont în noiembrie la 5,30: **Dr 542 = Cr 765**, 10 lei. Total pe 765: 30 lei,
+iar contul 542 este zero.
+
+- **Bon din octombrie, decontat în noiembrie:** nota cu furnizorul are data bonului, iar diferența de
+  curs are data decontului. La 31.10 rămâne pe 542 un sold în lei, care se închide în noiembrie. Cât
+  timp luna octombrie e deschisă, este recomandat să refaceți reevaluarea.
+- **Decont datat într-o lună deja reevaluată:** dacă s-a postat și reevaluarea unei luni **ulterioare**,
+  refaceți reevaluările. Altfel diferența lunii următoare ajunge pe data decontului.
+- **Avans introdus după reevaluarea lunii lui:** refaceți reevaluarea înainte de a valida decontul.
+
+Pentru a reface o reevaluare: anulați-o, **ștergeți-o** (cu drept de manager contabil), apoi creați una
+nouă la aceeași dată.
 
 **Atenție la diurnă:** modulul contează integral diurna introdusă și **nu verifică plafonul fiscal**.
 Valoarea implicită de 42,50 lei/zi e doar un punct de pornire, nu plafonul legal. Ce depășește
@@ -488,7 +497,7 @@ Operațiuni de perioadă, în afara decontului (OMFP 1802/2014, funcțiunea cont
 - avansurile nejustificate în termen se trec în 428 și se recuperează de la angajat;
 - pentru un sold 542 în valută, diferențele de curs se înregistrează la **finele fiecărei luni**
   (`Dr 665 = Cr 542` / `Dr 542 = Cr 765`), prin reevaluarea lunară din localizare
-  (`l10n_ro_currency_revaluation`), pe fiecare angajat, fără stornare. Reevaluarea ia contul 542 doar
+  (`l10n_ro_currency_revaluation`), pe cont și valută (fără angajat), fără stornare. Reevaluarea ia contul 542 doar
   dacă are **valuta setată pe cont**: de aceea, în varianta fără note de plată, un decont în valută se
   validează numai pe un jurnal de avansuri al cărui cont 542 analitic e în valuta decontului (de ex.
   542.02 în EUR), iar un decont în lei numai pe 542 fără valută. La schimbarea valutei pe decont,
@@ -550,7 +559,7 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] Fără note de plată: un decont cu avans completat este refuzat la validare.
 - [ ] Fără note de plată: decontul validat apare la filtrul „Efectuat”, iar decontul tipărit nu are rândurile de avans și diferență.
 - [ ] Fără note de plată: un decont în valută se validează doar pe un jurnal de avansuri cu cont 542 în valuta lui (valuta setată pe cont), iar un decont în lei doar pe 542 fără valută; la schimbarea valutei pe decont se propune jurnalul potrivit.
-- [ ] Fără note de plată: soldul 542 în valută al angajatului apare în reevaluarea lunară (`l10n_ro_currency_revaluation`), cu nota pe 665/765 și angajatul ca partener.
+- [ ] Fără note de plată: soldul 542 în valută apare în reevaluarea lunară (`l10n_ro_currency_revaluation`), cu nota pe 665/765, pe cont și valută (fără partener).
 - [ ] Fără note de plată: o ridicare de bani din casă sau din extras (Dr 542, angajatul ca partener) se reconciliază pe 542 cu cheltuielile decontului.
 - [ ] Fără note de plată, în extras: retragerea de numerar și plata cu cardul firmei se operează cu angajatul ca partener și contul 542 („Setează partenerul”, apoi „Setează contul”), nu pe comerciant; plata diferenței către angajat se închide cu „Reconciliază” pe notele lui deschise pe 542.
 - [ ] Bifa „Avansul și lichidarea prin extras de bancă / registru de casă” e pe jurnalele de casă / bancă / card care merg prin extras; un decont în Ciornă o preia la schimbarea bifei, unul în „Avans” sau „Efectuat” își păstrează fluxul.
