@@ -17,18 +17,12 @@ msgstr ""
 
 #. module: deltatech_sms_sale
 #: model:sms.template,body:deltatech_sms_sale.sms_template_data_sale_order_confirm
-msgid ""
-"\n"
-"                {{ (object.company_id.name + ': We are glad to inform you that your order n° ' + object.name + ' has been confirmed.' ) }}\n"
-"            "
+msgid "{{ object.company_id.name }}: We are glad to inform you that your order no. {{ object.name }} has been confirmed."
 msgstr ""
 
 #. module: deltatech_sms_sale
 #: model:sms.template,body:deltatech_sms_sale.sms_template_data_sale_order_post
-msgid ""
-"\n"
-"                {{ (object.company_id.name + ': We are glad to inform you that your order n° ' + object.name + ' has been posted.' ) }}\n"
-"            "
+msgid "{{ object.company_id.name }}: We are glad to inform you that your order no. {{ object.name }} has been posted."
 msgstr ""
 
 #. module: deltatech_sms_sale

@@ -90,8 +90,7 @@ română: se salvează ca traducerea română a șablonului; textul englezesc r�
 Recomandare: scrieți fără diacritice, ca un SMS să încapă în 160 de caractere (cu diacritice, limita scade la 70 de
 caractere pe SMS și costul crește). Contorul de sub text numără și codul dintre acolade și, din cauza acoladelor, arată
 mereu „UNICODE" și mai multe SMS-uri; mesajul trimis, fără acolade și fără diacritice, rămâne la 160 de caractere pe
-SMS. Lungimea reală se vede cu **Previzualizare**. Rescrieți și textul englezesc livrat: începe cu un rând gol și
-spații și conține „n°", caracter care face mesajul Unicode, deci mai scump.
+SMS. Lungimea reală se vede cu **Previzualizare**.
 
 ![Formularul șablonului SMS Confirmare comandă: Se aplică pentru Comandă de vânzare și, în tabul Conținut, textul în română cu numele companiei și numărul comenzii între acolade duble, ambele evidențiate](../static/description/02_sablon_sms_confirmare.png)
 
@@ -178,7 +177,8 @@ Limitări:
 - [ ] Confirmarea online (semnătură / plată) produce SMS-ul de plasare, e-mailul de confirmare și SMS-ul de confirmare.
 - [ ] Fără credit IAP, SMS-ul apare în **Setări → Tehnic → Telefon / SMS → SMS** cu **Credit insuficient**, iar comanda
       rămâne confirmată.
-- [ ] Un utilizator **Vânzări: Administrator** (fără drepturi de administrare) poate edita șabloanele SMS ale comenzilor.
+- [ ] Un utilizator **Vânzări: Administrator** (fără drepturi de administrare) poate edita șabloanele SMS ale comenzilor. Dacă baza restricționează
+  editarea șabloanelor, îi trebuie și grupul **Mail Template Editor** (altfel Odoo refuză salvarea textului cu câmpuri).
 
 ## 9. Mesaje de eroare frecvente
 
@@ -212,7 +212,7 @@ Regenerare: `./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_sms_sale,sale_man
 
 - Explicați diferența dintre cele două SMS-uri: „confirmare" la orice confirmare, „plasare" doar când pleacă e-mailul de
   confirmare (în practică, la confirmarea online) — de aici cele două SMS-uri pentru aceeași comandă.
-- Textele livrate sunt în engleză (cu „n°" și spații la început); manualul trebuie să ceară adaptarea lor la limba clienților, cu acolade duble.
+- Textele livrate sunt în engleză; manualul trebuie să ceară adaptarea lor la limba clienților, cu acolade duble.
 - Recomandați textele fără diacritice, pentru costul SMS-ului.
 - Meniurile tehnice SMS (șabloane, lista SMS) cer modul dezvoltator.
 
