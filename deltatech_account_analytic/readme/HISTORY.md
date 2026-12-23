@@ -1,3 +1,9 @@
+## 19.0.0.0.12 (2026-12-23)
+
+- Fixed ANALYTIC-001: a split without a *Name* could not be confirmed. A
+  *Line* split now takes the name of the split analytic item, and an *Amount*
+  split names the analytic items `/`.
+
 ## 19.0.0.0.11 (2026-11-03)
 
 - Description rewritten from the code: removed the automatic split of sale

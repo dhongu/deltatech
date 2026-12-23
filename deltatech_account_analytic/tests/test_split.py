@@ -112,3 +112,26 @@ class TestSplit(TransactionCase):
         )
         split.action_reset_split()
         self.assertFalse(lines.exists())
+
+    def test_confirm_amount_split_without_name(self):
+        """ANALYTIC-001: the split name is optional"""
+        split = self._amount_split()
+        split.name = False
+        split.action_prepare_lines()
+        lines = split.action_create_analytic_lines()
+        self.assertEqual(lines.mapped("name"), ["/", "/"])
+        self.assertEqual(split.state, "confirmed")
+
+    def test_confirm_line_split_without_name(self):
+        split, source = self._line_split()
+        split.name = False
+        split.action_prepare_lines()
+        lines = split.action_create_analytic_lines()
+        self.assertEqual(lines.mapped("name"), ["Source", "Source"])
+        self.assertFalse(source.exists())
+
+    def test_line_split_name_joins_source(self):
+        split, _source = self._line_split()
+        split.action_prepare_lines()
+        lines = split.action_create_analytic_lines()
+        self.assertEqual(lines.mapped("name"), ["line_split | Source"] * 2)
