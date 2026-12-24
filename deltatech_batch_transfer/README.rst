@@ -161,6 +161,9 @@ Validate a batch (empty-picking handling)
      according to the ``deltatech_batch_keep_pickings`` parameter (see
      CONFIGURE).
    - Non-empty pickings proceed to validation as usual.
+   - If at least one picking is processed, the pickings that have only
+     reserved, not picked quantities are removed from the batch and stay
+     open.
 
 Print the Deliveries batch report
 ---------------------------------
@@ -185,6 +188,24 @@ The batch form shows three extra fields added by this module:
 
 Changelog
 =========
+
+19.0.0.0.10 (2026-12-24)
+------------------------
+
+- **Fix: an unprocessed transfer no longer blocks the validation of the
+  whole batch.** If a transfer had reserved quantities that were not
+  picked, plus a line with zero quantity still marked as picked,
+  **Validate** stopped with the zero quantity error, even if the other
+  transfers were processed. Now the processed transfers are validated.
+  The unprocessed transfer is removed from the batch and stays open with
+  its reserved quantities. A batch with no processed transfer is still
+  blocked, as before.
+
+19.0.0.0.9 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.0.0.8 (2026-10-22)
 -----------------------
