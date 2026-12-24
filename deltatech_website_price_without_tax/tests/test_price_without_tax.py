@@ -53,6 +53,8 @@ class TestPriceWithoutTax(WebsiteSaleCommon):
             }
         )
         product = self._create_product(list_price=100.0, taxes_id=[Command.set(tax.ids)])
+        # pricelists are disabled on a database without demo data, as in CI
+        self.env["res.config.settings"].create({"group_product_pricelist": True}).execute()
         self.pricelist.item_ids = [
             Command.clear(),
             Command.create({"compute_price": "percentage", "percent_price": 10.0}),
