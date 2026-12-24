@@ -16,11 +16,14 @@ Price Category
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_price_categ
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_price_categ/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_price_categ
     :alt: 10 automated tests · 90% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Price Category
 ==============
@@ -59,19 +62,27 @@ Key Features
    - Includes a calculated field to detect inconsistencies in the price
      hierarchy (e.g., if a Gold price is higher than a Silver price).
 
+5. **Multi-company**:
+
+   - The tier prices and the price issue flag are computed for the
+     current company, using the cost, last purchase price and taxes of
+     that company; the percentages and the base price method are shared
+     by all companies.
+
 Usage
 =====
 
-1. Open a **Product Template** and navigate to the **Sales** or
-   **Inventory** tab where the new price fields are located.
+1. Open a **Product Template** and the new price fields are in the
+   **General Information** tab.
 2. Select the **Base Price** method (List Price, Cost, or Last
    Purchase).
 3. Enter the percentage markups for each tier (Bronze Percent, Silver
-   Percent, etc.).
+   Percent, etc.) as a fraction: 0.10 means 10%.
 4. The system will automatically compute and display the resulting tier
    prices.
-5. In **Pricelists**, you can now create items that use these calculated
-   prices as a base for further discounts or rules.
+5. In **Pricelists**, add a rule of type **Surcharge** and choose one of
+   the tier prices as its base; a 0% surcharge gives the tier price
+   itself.
 
 **Table of contents**
 
@@ -80,6 +91,22 @@ Usage
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-24)
+-----------------------
+
+- The Bronze, Copper, Silver and Gold prices and the price issue flag
+  are computed per company, from the cost, last purchase price and taxes
+  of the current company, instead of one value stored for all companies
+  (PRICE-003, #3417). Port of 19.0.1.1.0.
+- The four prices and the price issue flag are no longer stored: changes
+  on them are no longer tracked in the chatter (the cost and the list
+  price are still tracked), and the "Price Issue" filter is evaluated on
+  the current company when searching. The old columns are dropped on
+  upgrade.
+- The four prices are computed as superuser, so that website visitors,
+  who cannot read the cost, get them without an access error.
+- Consultant guide with screenshots of the Odoo 20 screens.
 
 19.0.1.0.3 (2026-10-01)
 -----------------------
