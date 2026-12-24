@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 13 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 21 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:84%;background-color:#57B952;"></div>
       </div>
@@ -67,8 +67,8 @@ this module removes single values from the variant selector of the product page.
 of the active values of its attribute lines, so the customer cannot choose them in the variant
 selector. In the back office the values remain available on the products, sales orders and variants.</p>
 <p><strong>Hidden from the specifications and the comparison.</strong> The <em>Specifications</em> table of the product
-page and the product comparison page leave the hidden values out as well; an attribute whose only
-value on the product is hidden is not listed in the table.</p>
+page and the product comparison page leave the hidden values out as well. An attribute left with only
+hidden values, and an attribute category left without attributes, are not listed at all.</p>
 <p><strong>Where to configure it.</strong> <em>Website &gt; eCommerce &gt; Products &gt; Attributes</em> (or <em>Sales &gt; Configuration &gt;
 Products &gt; Attributes</em>), open the attribute and set <em>Visibility</em> on the values to hide. The menu is
 available when <em>Variants</em> is enabled in the settings.</p>
@@ -156,6 +156,13 @@ available when <em>Variants</em> is enabled in the settings.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>No empty rows or headers left behind by the hidden values (dhongu/deltatech#4534): an attribute
+  with only hidden values, and an attribute category left without attributes, are not listed in
+  the <em>Specifications</em> table or on the product comparison page. A product with nothing left to
+  show has no <em>Specifications</em> section.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Migration to 20.0.</li>

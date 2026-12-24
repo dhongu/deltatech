@@ -1,3 +1,10 @@
+## 20.0.1.1.1 (2026-12-24)
+
+- No empty rows or headers left behind by the hidden values (dhongu/deltatech#4534): an attribute
+  with only hidden values, and an attribute category left without attributes, are not listed in
+  the *Specifications* table or on the product comparison page. A product with nothing left to
+  show has no *Specifications* section.
+
 ## 20.0.1.1.0 (2026-12-04)
 
 - Migration to 20.0.
