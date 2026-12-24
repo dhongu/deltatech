@@ -16,11 +16,14 @@ MRP Validation Date
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_validation_date
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_mrp_validation_date/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_mrp_validation_date
     :alt: 2 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Tracks the exact date when a manufacturing order is validated (marked as
 done), giving production managers a reliable audit trail of order
@@ -29,11 +32,15 @@ completion times.
 **✨ Key features:**
 
 - Adds a **Validation Date** field to the manufacturing order form,
-  automatically populated when the operator clicks **Mark as Done**.
-- The field is read-only — it is set by the system and cannot be changed
-  manually, ensuring data integrity.
+  automatically populated when the order is finished with the
+  **Produce** button.
+- The date is written only when the order is actually finished: if Odoo
+  asks about a backorder or about the consumed quantities and the
+  question is discarded, nothing is written.
+- The field is read-only on the form — it is set by the system, not
+  typed in by the user.
 - Works alongside the standard MRP scheduling fields (scheduled date,
-  date finished) to provide a complete production timeline.
+  end date) to provide a complete production timeline.
 
 **Table of contents**
 
@@ -46,18 +53,59 @@ Usage
 Using the Validation Date
 -------------------------
 
-1. Open **Manufacturing > Manufacturing Orders** and select or create a
-   production order.
-2. Process the order normally (confirm, produce components, set
-   quantities).
-3. Click **Mark as Done** to complete the order.
-4. The **Validation Date** field (displayed in the order header, next to
-   the Responsible user) is automatically set to today's date.
-5. The field is read-only — it reflects the actual date the order was
-   validated and cannot be edited manually.
+1. Open **Manufacturing > Operations > Manufacturing Orders** and select
+   or create a manufacturing order. Confirm it and set the quantity
+   produced. The **Validation Date** field, above **Responsible**, is
+   empty.
+
+|Confirmed manufacturing order with 6 of 10 shelves produced: the
+Validation Date field is empty and the Produce button is highlighted|
+
+2. Click **Produce** to finish the order. If less than the initial
+   demand was produced, Odoo first asks whether to create a backorder.
+   If you click **Discard**, the order stays unfinished and the
+   **Validation Date** stays empty.
+
+|Dialog You produced less than the initial demand, with the buttons
+Create Backorder (highlighted), Close Production and Discard|
+
+3. When the order becomes **Done**, the **Validation Date** is set to
+   today's date, in the user's timezone. The field is read-only on the
+   form.
+
+   After **Create Backorder**, Odoo opens the backorder; go back to the
+   finished order with the **Backorders** button.
+
+|Done manufacturing order for 6 shelves, with the Validation Date set|
+
+4. The backorder gets its own **Validation Date** when it is finished;
+   until then the field is empty.
+
+|Confirmed backorder for the remaining 4 shelves, with an empty
+Validation Date|
+
+Duplicating a done order copies its **Validation Date** to the new
+order, and **Set to In Progress** keeps the old date; it is rewritten
+when the order is finished.
+
+.. |Confirmed manufacturing order with 6 of 10 shelves produced: the Validation Date field is empty and the Produce button is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/01_comanda_confirmata.png
+.. |Dialog You produced less than the initial demand, with the buttons Create Backorder (highlighted), Close Production and Discard| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/02_intrebare_restanta.png
+.. |Done manufacturing order for 6 shelves, with the Validation Date set| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/03_comanda_efectuata.png
+.. |Confirmed backorder for the remaining 4 shelves, with an empty Validation Date| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/04_restanta_fara_data.png
 
 Changelog
 =========
+
+20.0.0.0.4 (2026-12-03)
+-----------------------
+
+- Fixed MRPDATE-001: the validation date was written on every *Mark as
+  Done* click, even when Odoo first opened a wizard (backorder,
+  consumption) and the order stayed unfinished after the wizard was
+  cancelled. The date is now set only on the orders actually done, in
+  the user's timezone, and the date of an order already done is kept.
+- Docs: consultant sheet (Romanian) and usage steps with screenshots;
+  the description names the current **Produce** button.
 
 20.0.0.0.3 (2026-10-11)
 -----------------------

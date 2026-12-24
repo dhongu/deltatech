@@ -64,3 +64,17 @@ class TestMrpValidationDate(TransactionCase):
         self.assertEqual(action.get("res_model"), "mrp.production.backorder")
         self.assertNotEqual(production.state, "done")
         self.assertFalse(production.validation_date)
+
+    def test_validation_date_set_only_on_done_part(self):
+        """After the backorder wizard is confirmed, the done order gets the date and the backorder does not"""
+        production = self._create_production()
+        production.product_qty = 2.0
+        production.qty_producing = 1.0
+        action = production.with_context(skip_consumption=True).button_mark_done()
+        self.env[action["res_model"]].with_context(**action["context"]).create({}).action_backorder()
+
+        backorder = production.production_group_id.production_ids - production
+        self.assertEqual(production.state, "done")
+        self.assertEqual(production.validation_date, fields.Date.context_today(production))
+        self.assertEqual(len(backorder), 1)
+        self.assertFalse(backorder.validation_date)

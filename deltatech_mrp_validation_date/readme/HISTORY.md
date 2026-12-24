@@ -5,6 +5,8 @@
   order stayed unfinished after the wizard was cancelled. The date is now set
   only on the orders actually done, in the user's timezone, and the date of an
   order already done is kept.
+- Docs: consultant sheet (Romanian) and usage steps with screenshots; the
+  description names the current **Produce** button.
 
 ## 20.0.0.0.3 (2026-10-11)
 
