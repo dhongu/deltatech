@@ -32,7 +32,7 @@ standard ale comenzii (**Dată planificată**, **Dată început**, **Dată sfâr
 | Rol | Ce face |
 |---|---|
 | Operator de producție (**Producție / Operator**) | Completează cantitatea produsă și apasă **Produce** |
-| Responsabil producție (**Producție / Administrator**) | Verifică data validării pe comenzile efectuate |
+| Responsabil producție (**Producție / Administrator**) | Verifică data validării pe comenzile efectuate; le readuce în lucru cu **Setează în curs** |
 
 Modulul nu adaugă drepturi proprii: câmpul este vizibil oricui poate deschide comanda de producție.
 
@@ -44,7 +44,9 @@ capturi):
 - compania **Demo Mobilier SRL**;
 - produsul **Raft perete 80 cm** (RP-80), cu o listă de materiale de fabricație: 1 **Blat stejar
   80 cm** (BS-80) și 2 **Consolă metalică** (CM-01), ambele cu stoc;
-- două comenzi de producție a câte 10 rafturi, cu 6 rafturi produse.
+- două comenzi de producție a câte 10 rafturi, cu 6 rafturi produse;
+- o comandă de 10 rafturi finalizată integral, pentru readucerea în lucru, și duplicatul unei
+  comenzi efectuate.
 
 ## 5. Configurare inițială
 
@@ -106,6 +108,25 @@ goală. Își primește propria dată când este finalizată.
 
 ![Restanța în starea Confirmat, pentru 4,00 rafturi: câmpul Data validare (1) este gol](../static/description/04_restanta_fara_data.png)
 
+### Pasul 5 — Readuceți în lucru o comandă efectuată
+
+Dacă o comandă a fost finalizată din greșeală, un utilizator **Producție / Administrator** o deschide
+din **Producție → Operații → Comenzi de producție** și apasă **Setează în curs**, butonul din partea
+de sus a comenzii efectuate (vizibil în captura 03). Comanda nu mai este finalizată, deci **Data
+validare** se golește. După corecturi, apăsați din nou **Produce**: câmpul primește ziua noii
+finalizări.
+
+![Comanda de producție readusă în lucru, în starea În desfășurare, cu 10,00 din 10,00 rafturi și butonul Produce din nou disponibil: câmpul Data validare (1) este gol](../static/description/05_readusa_in_lucru.png)
+
+### Pasul 6 — Duplicați o comandă efectuată
+
+Pentru a produce din nou același lucru, deschideți comanda efectuată din **Producție → Operații →
+Comenzi de producție** și alegeți **Duplicare** din meniul **⋮** de lângă numărul comenzii.
+Duplicatul este o comandă nouă, în starea **Ciornă**, cu **Data validare** goală, chiar dacă
+originalul are dată.
+
+![Duplicatul unei comenzi efectuate, în starea Ciornă, cu cantitatea 6,00 și butonul Confirmă: câmpul Data validare (1) este gol](../static/description/06_duplicat_fara_data.png)
+
 ### Note de monografie și raportare
 
 Modulul **nu generează note contabile**. Consumul de componente și obținerea produsului finit se
@@ -162,6 +183,8 @@ engleză (`static/description/en/`) pentru `readme/USAGE.md`.
 | 2 | `02_intrebare_restanta.png` | Întrebarea despre restanță, afișată înainte de finalizare |
 | 3 | `03_comanda_efectuata.png` | Comanda **Efectuat**, cu **Data validare** completată |
 | 4 | `04_restanta_fara_data.png` | Restanța pentru 4 bucăți, cu **Data validare** goală |
+| 5 | `05_readusa_in_lucru.png` | Comanda readusă în lucru cu **Setează în curs**, cu **Data validare** golită |
+| 6 | `06_duplicat_fara_data.png` | Duplicatul ciornă al unei comenzi efectuate, cu **Data validare** goală |
 
 Regenerare:
 
