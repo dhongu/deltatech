@@ -22,9 +22,9 @@ eCommerce Attribute Values
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_sale_attributes/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_sale_attributes
-    :alt: 13 automated tests · 84% code coverage
+    :alt: 21 automated tests · 84% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -46,8 +46,9 @@ variants.
 
 **Hidden from the specifications and the comparison.** The
 *Specifications* table of the product page and the product comparison
-page leave the hidden values out as well; an attribute whose only value
-on the product is hidden is not listed in the table.
+page leave the hidden values out as well. An attribute left with only
+hidden values, and an attribute category left without attributes, are
+not listed at all.
 
 **Where to configure it.** *Website > eCommerce > Products > Attributes*
 (or *Sales > Configuration > Products > Attributes*), open the attribute
@@ -114,6 +115,15 @@ Usage
 
 Changelog
 =========
+
+20.0.1.1.1 (2026-12-24)
+-----------------------
+
+- No empty rows or headers left behind by the hidden values
+  (dhongu/deltatech#4534): an attribute with only hidden values, and an
+  attribute category left without attributes, are not listed in the
+  *Specifications* table or on the product comparison page. A product
+  with nothing left to show has no *Specifications* section.
 
 20.0.1.1.0 (2026-12-04)
 -----------------------

@@ -5,7 +5,7 @@
     "name": "eCommerce Attribute Values",
     "category": "Website",
     "summary": "Hide chosen attribute values from the online shop",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "license": "LGPL-3",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",

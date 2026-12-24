@@ -11,8 +11,8 @@ of the active values of its attribute lines, so the customer cannot choose them 
 selector. In the back office the values remain available on the products, sales orders and variants.
 
 **Hidden from the specifications and the comparison.** The *Specifications* table of the product
-page and the product comparison page leave the hidden values out as well; an attribute whose only
-value on the product is hidden is not listed in the table.
+page and the product comparison page leave the hidden values out as well. An attribute left with only
+hidden values, and an attribute category left without attributes, are not listed at all.
 
 **Where to configure it.** *Website > eCommerce > Products > Attributes* (or *Sales > Configuration >
 Products > Attributes*), open the attribute and set *Visibility* on the values to hide. The menu is

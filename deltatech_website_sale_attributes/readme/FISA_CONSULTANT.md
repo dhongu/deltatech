@@ -104,7 +104,9 @@ produs).
 1. **Găsiți pe ecran** rândul **Culoare** din tabel.
 2. **Verificați** că rândul arată doar **Negru** și **Alb**, fără **Roșu**. La fel, pagina de
    comparare a produselor nu mai listează valoarea ascunsă (produsul rămas fără valoare arată „-”).
-   Un atribut care are pe produs o singură valoare, ascunsă, nu mai apare deloc în tabel.
+   Un atribut care are pe produs doar valori ascunse nu mai apare deloc în tabel, iar o categorie de
+   atribute rămasă fără rânduri nu își mai arată titlul. La comparare, atributul lipsește dacă niciun
+   produs comparat nu are o valoare vizibilă.
 
 ![Secțiunea Specificații de pe pagina produsului Husă silicon: rândul Culoare (1) cu Negru și Alb, fără valoarea ascunsă](../static/description/04_specificatii_fara_valoare.png)
 
@@ -148,6 +150,8 @@ magazinului, care arată în continuare valorile ascunse.
 - [ ] Trecerea valorii înapoi pe **Vizibil** o face din nou disponibilă în magazin.
 - [ ] Tabelul **Specificații** de pe pagina produsului și pagina de comparare nu arată valoarea
       ascunsă.
+- [ ] Un atribut cu toate valorile **Ascuns** pe produs nu lasă rând gol sau titlu de categorie gol în
+      **Specificații** și în pagina de comparare.
 - [ ] Filtrele de atribute din lista magazinului arată încă valoarea ascunsă (limitare cunoscută).
 - [ ] Pe fiecare atribut al unui produs publicat rămâne cel puțin o valoare **Vizibil**.
 - [ ] Verificarea în magazin se face ca vizitator (fereastră privată).

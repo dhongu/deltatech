@@ -8,14 +8,19 @@ from odoo import models
 class ProductTemplateAttributeLine(models.Model):
     _inherit = "product.template.attribute.line"
 
+    def _get_website_visible_value_ids(self):
+        """Values of the lines that the online shop may show."""
+        return self.value_ids.filtered(lambda value: value._is_website_visible())
+
+    def _filter_website_visible(self):
+        """Lines that still have at least one value the online shop may show."""
+        return self.filtered(lambda line: line._get_website_visible_value_ids())
+
+    def _prepare_categories_for_display(self):
+        """Specifications of the product page: a line with only hidden values is left out, so
+        an attribute category (or the whole section) left without lines is not shown."""
+        return super(ProductTemplateAttributeLine, self._filter_website_visible())._prepare_categories_for_display()
+
     def _prepare_single_value_for_display(self):
-        """Specifications table of the product page: a single-value line whose value is
-        hidden from the online shop is left out (its value would be shown otherwise)."""
-        res = super()._prepare_single_value_for_display()
-        for attribute in list(res):
-            lines = res[attribute].filtered(lambda line: line.value_ids.filtered(lambda v: v.visibility != "hidden"))
-            if lines:
-                res[attribute] = lines
-            else:
-                del res[attribute]
-        return res
+        """Same rule for the single-value rows of the Specifications table."""
+        return super(ProductTemplateAttributeLine, self._filter_website_visible())._prepare_single_value_for_display()
