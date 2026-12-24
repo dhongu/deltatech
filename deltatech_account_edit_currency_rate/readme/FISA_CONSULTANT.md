@@ -25,8 +25,8 @@ La companiile din România, câmpul se lasă gol:
 - **Contabilitate:** tranzacția în valută se înregistrează la cursul comunicat de BNR la data
   efectuării operațiunii (**OMFP 1802/2014, pct. 319**). Dacă factura a preluat un curs greșit, se
   corectează data facturii sau cursul BNR din tabela de cursuri.
-- **TVA:** **art. 290 alin. (2)** din Codul fiscal (Legea 227/2015) permite și cursul BCE sau cursul
-  băncii prin care se face decontarea, când contractul prevede acest lucru, dar numai pentru baza de
+- **TVA:** **art. 290 alin. (2)** din Codul fiscal (Legea 227/2015) permite și cursul BCE sau, dacă
+  este menționat în contract, cursul băncii prin care se face decontarea, dar numai pentru baza de
   impozitare. Modulul aplică un singur curs întregii facturi, deci nu acoperă acest caz.
 - **Import de bunuri:** cursul vamal se folosește în DVI, nu pe factura furnizorului extern.
 
@@ -41,13 +41,17 @@ lună (665 / 765) se calculează față de acest curs.
 
 | Rol | Ce face |
 |---|---|
-| Contabil (Facturare / Contabilitate) | Introduce cursul propriu pe factura în ciornă, verifică valorile în lei, confirmă factura |
+| Contabil (Facturare / Contabilitate) | Introduce cursul propriu pe factura în ciornă (numai la companii din afara României), verifică valorile în lei, confirmă factura |
 | Manager contabilitate | Verifică facturile confirmate cu curs propriu, emite notele de credit |
 
 Roluri recomandate pentru testare: un utilizator cu drept de **Facturare** sau **Contabil**. Modulul
 nu adaugă grupuri sau drepturi.
 
 ## 4. Conturi și date implicate
+
+> ⚠️ **Exemplu de mecanism, nu model pentru România.** Exemplele și capturile folosesc planul RO doar pentru că
+> acesta este în baza de test. O companie din România lasă câmpul gol și înregistrează la cursul BNR (secțiunea 2);
+> un curs propriu i-ar denatura nota contabilă, D300, D394 și SAF-T.
 
 Conturi RO care primesc valorile în lei calculate la cursul propriu:
 
@@ -63,11 +67,15 @@ Date minime pentru demo:
 
 ## 5. Configurare inițială
 
-1. Activați moneda EUR: **Contabilitate → Configurare → Contabilitate → Monede**.
+1. Activați moneda EUR: **Contabilitate → Configurare → Contabilitate → Valute**.
 2. Introduceți sau actualizați automat cursul EUR pentru ziua facturii.
 3. Instalați modulul; nu are alte setări.
 
 ## 6. Flux de utilizare
+
+> ⚠️ **Exemplu de mecanism, nu model pentru România.** Exemplele și capturile folosesc planul RO doar pentru că
+> acesta este în baza de test. O companie din România lasă câmpul gol și înregistrează la cursul BNR (secțiunea 2);
+> un curs propriu i-ar denatura nota contabilă, D300, D394 și SAF-T.
 
 ### Pasul 1 — Factura în valută, în ciornă
 
@@ -88,6 +96,11 @@ zecimale).
 Ce se întâmplă: factura se recalculează la cursul introdus. Valorile în lei ale liniilor, TVA-ul și
 totalurile se refac imediat; același calcul se face și când factura este creată sau modificată prin
 import ori prin integrare, nu doar din formular.
+
+⚠️ Cât timp cursul propriu este completat, nu editați cursul de sub **Monedă** și nu apăsați butonul lui de
+reîmprospătare: sumele în lei trec la cursul din antet, dar **Curs valutar** rămâne 5,0000, iar factura se poate
+confirma așa. Dacă s-a întâmplat, goliți câmpul, salvați și introduceți cursul din nou. Pentru revenirea la cursul
+oficial, goliți câmpul.
 
 Cursul propriu se folosește doar pe facturi; pe notele contabile câmpul nu apare, iar un curs propriu
 trimis prin import sau integrare este refuzat (vezi secțiunea 9).
@@ -125,6 +138,8 @@ readuce în ciornă (**Resetare la ciornă**), se corectează cursul și se conf
 ![Nota de credit RINV/2026/00001, inversarea facturii INV/2026/00002, confirmată, cu tabul Alte informații deschis: câmpul Curs valutar, evidențiat, are tot 5,0000, cursul facturii originale](../static/description/05_nota_credit.png)
 
 ### Note de monografie și raportare
+
+Notele de mai jos arată mecanismul la un curs propriu, cu avertismentul de la începutul secțiunii 6.
 
 Factură către client pentru servicii, 100 EUR + TVA 21%, curs propriu 5,0000 lei/EUR (pentru
 mărfuri, venitul se înregistrează pe 707 în loc de 704):
@@ -181,6 +196,8 @@ refuzarea cursului propriu pe notele contabile.
 
 ## 8. Verificări pentru consultant
 
+- [ ] La o companie din România, facturile în valută au câmpul **Curs valutar** gol și sunt la cursul BNR.
+- [ ] Pe facturile cu curs propriu, cursul de sub **Monedă** corespunde câmpului (5,0000 → 1 RON = 0,200000 EUR).
 - [ ] Câmpul **Curs valutar** apare în **Alte informații** doar pe facturile în valută.
 - [ ] Cu 100 EUR la cursul 5,0000, nota are 500 / 105 / 605 lei.
 - [ ] Golirea câmpului readuce valorile la cursul oficial al zilei.
@@ -199,7 +216,7 @@ refuzarea cursului propriu pe notele contabile.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| `You cannot change the custom currency rate of the posted entry ... Reset it to draft first.` | Cursul a fost schimbat pe o factură confirmată (de exemplu prin import sau integrare) | Readuceți factura în ciornă, schimbați cursul, confirmați din nou |
+| `You cannot change the custom currency rate of the posted entry ... Reset it to draft first.` (în română: *Nu puteți modifica cursul valutar personalizat al înregistrării postate ... Readuceți-o mai întâi în ciornă.*) | Cursul a fost schimbat pe o factură confirmată (de exemplu prin import sau integrare) | Readuceți factura în ciornă, schimbați cursul, confirmați din nou |
 | `The custom currency rate can only be set on invoices, not on the journal entry ...` (în română: *Cursul valutar personalizat poate fi setat doar pe facturi, nu și pe nota contabilă ...*) | Un import sau o integrare a completat cursul propriu pe o notă contabilă, nu pe o factură | Lăsați cursul propriu necompletat pe nota contabilă; dacă e nevoie de alte valori în lei, introduceți direct sumele în lei (Debit / Credit) pe linii |
 | Câmpul **Curs valutar** nu apare | Factura este în moneda companiei (lei) | Nu e nevoie de curs propriu |
 
