@@ -1,0 +1,11 @@
+{
+  "title": "eCommerce Attribute Values - Comparison",
+  "summary": "Hidden values out of Specifications and comparison",
+  "icon": "bag",
+  "lang": "en",
+  "features": [
+    "Specifications table without hidden values",
+    "Comparison page without hidden values",
+    "Installed automatically"
+  ]
+}
