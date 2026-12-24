@@ -78,10 +78,16 @@
 <li>Includes a calculated field to detect inconsistencies in the price hierarchy (e.g., if a Gold price is higher than a Silver price).</li>
 </ul>
 </li>
+<li>
+<p><strong>Multi-company</strong>:</p>
+<ul>
+<li>The tier prices and the price issue flag are computed for the current company, using the cost, last purchase price and taxes of that company; the percentages and the base price method are shared by all companies.</li>
+</ul>
+</li>
 </ol>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
-<li>Open a <strong>Product Template</strong> and navigate to the <strong>Sales</strong> or <strong>Inventory</strong> tab where the new price fields are located.</li>
+<li>Open a <strong>Product Template</strong> and the new price fields are in the <strong>General Information</strong> tab.</li>
 <li>Select the <strong>Base Price</strong> method (List Price, Cost, or Last Purchase).</li>
 <li>Enter the percentage markups for each tier (Bronze Percent, Silver Percent, etc.).</li>
 <li>The system will automatically compute and display the resulting tier prices.</li>
@@ -90,6 +96,12 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>The Bronze, Copper, Silver and Gold prices and the price issue flag are computed per company, from the cost, last purchase price and taxes of the current company, instead of one value stored for all companies (PRICE-003, #3417). Port of 19.0.1.1.0.</li>
+<li>The four prices and the price issue flag are no longer stored: changes on them are no longer tracked in the chatter (the cost, list price and percentages are still tracked), and the "Price Issue" filter is evaluated on the current company when searching. The old columns are dropped on upgrade.</li>
+<li>The four prices are computed as superuser, so that website visitors, who cannot read the cost, get them without an access error.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-01)</span></h2>
 <ul>
 <li>Category prices add the price-included taxes through the Odoo tax engine: fixed and grouped taxes are no longer treated as percentages, and taxes not included in the price are no longer added (PRICE-001).</li>

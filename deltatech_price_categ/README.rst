@@ -59,11 +59,18 @@ Key Features
    - Includes a calculated field to detect inconsistencies in the price
      hierarchy (e.g., if a Gold price is higher than a Silver price).
 
+5. **Multi-company**:
+
+   - The tier prices and the price issue flag are computed for the
+     current company, using the cost, last purchase price and taxes of
+     that company; the percentages and the base price method are shared
+     by all companies.
+
 Usage
 =====
 
-1. Open a **Product Template** and navigate to the **Sales** or
-   **Inventory** tab where the new price fields are located.
+1. Open a **Product Template** and the new price fields are in the
+   **General Information** tab.
 2. Select the **Base Price** method (List Price, Cost, or Last
    Purchase).
 3. Enter the percentage markups for each tier (Bronze Percent, Silver
@@ -80,6 +87,21 @@ Usage
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-24)
+-----------------------
+
+- The Bronze, Copper, Silver and Gold prices and the price issue flag
+  are computed per company, from the cost, last purchase price and taxes
+  of the current company, instead of one value stored for all companies
+  (PRICE-003, #3417). Port of 19.0.1.1.0.
+- The four prices and the price issue flag are no longer stored: changes
+  on them are no longer tracked in the chatter (the cost, list price and
+  percentages are still tracked), and the "Price Issue" filter is
+  evaluated on the current company when searching. The old columns are
+  dropped on upgrade.
+- The four prices are computed as superuser, so that website visitors,
+  who cannot read the cost, get them without an access error.
 
 19.0.1.0.3 (2026-10-01)
 -----------------------
