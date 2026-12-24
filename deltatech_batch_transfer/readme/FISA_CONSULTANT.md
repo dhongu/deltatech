@@ -137,6 +137,10 @@ Introduceți sau corectați cantitățile (manual sau cu scanerul) și apăsați
   dar nu se validează. Dacă niciun transfer nu are cantitate, apare eroarea „No effective quantities
   set”.
 
+Dacă lotul are cel puțin un transfer procesat, transferurile care au doar cantități rezervate, neridicate,
+sunt scoase din lot și rămân deschise, indiferent de parametru. O linie cu cantitate zero rămasă marcată ca
+ridicată pe un astfel de transfer nu mai blochează validarea lotului.
+
 La anularea unui lot (**Cancel**), transferurile sunt eliberate din lot.
 
 ![Lotul de livrare BATCH/DC/OUT cu Referință Tura dimineață și Direcție Plecare, în desfășurare, cu liniile din DC/OUT/00001 și DC/OUT/00002 cu cantitățile completate și butonul Validează evidențiat](../static/description/06_lot_livrare_validare.png)
@@ -187,6 +191,8 @@ s-a folosit lista), validarea lotului, procesarea ulterioară a transferurilor s
 - [ ] Pagina **Received** apare pe loturile de recepție confirmate și arată doar liniile cu cantitate.
 - [ ] La **Validate**, un transfer fără nicio cantitate este scos din lot și rămâne deschis.
 - [ ] Cu `deltatech_batch_keep_pickings` = `True`, transferul fără cantitate rămâne în lot, nevalidat.
+- [ ] Un lot cu un transfer procesat și unul cu cantități doar rezervate, plus o linie cu cantitate zero
+  marcată ca ridicată, se validează; transferul neprocesat iese din lot și își păstrează rezervarea.
 - [ ] **Print → Deliveries** produce un PDF cu avizele tuturor transferurilor din lot.
 - [ ] La anularea lotului, transferurile nu mai au lot.
 - [ ] Butonul **Add to batch** se vede pe un transfer deschis fără lot și este ascuns pe un transfer

@@ -135,9 +135,17 @@ Prepare a batch from purchase/sale orders
    selected partner and mode, creates a confirmed batch, assigns
    availability, and opens the new batch.
 
+|Prepare batch wizard for vendor Beta Materiale SRL in Purchase mode,
+reference AVZ 7788, Set Done Qty ticked and one product line; Partner
+(1), Mode (2), the product list (3) and Confirm (4) are highlighted|
+
 Alternatively, from a **Sale Orders** list view select one or more
 orders and use the action **Prepare batch** (bound to the sale order
 list) — the wizard pre-fills the customer and sets mode to *Sale*.
+
+|Sales Orders list with the Prepare batch wizard on top: Partner Gamma
+Retail SRL taken from the orders and Mode Sale; Partner (1), Mode (2)
+and Confirm (3) are highlighted|
 
 Add a single transfer to a batch
 --------------------------------
@@ -146,8 +154,14 @@ Add a single transfer to a batch
    batch.
 2. Click the **Add to batch** button (visible when the transfer has no
    batch assigned and is not in state Done/Cancelled).
-3. The standard Odoo "Add to batch" dialog opens; select or create the
-   target batch and confirm.
+
+|Delivery DC/OUT/00003 for Delta Office SRL, Ready and not in a batch,
+with the Add to batch button highlighted| 3. The standard Odoo "Add to
+batch" dialog opens; select or create the target batch and confirm.
+
+|Standard Add to batch dialog over delivery DC/OUT/00003, with the
+options an existing batch transfer and a new batch transfer and the
+Confirm button highlighted|
 
 Validate a batch (empty-picking handling)
 -----------------------------------------
@@ -161,6 +175,13 @@ Validate a batch (empty-picking handling)
      according to the ``deltatech_batch_keep_pickings`` parameter (see
      CONFIGURE).
    - Non-empty pickings proceed to validation as usual.
+   - If at least one picking is processed, the pickings that have only
+     reserved, not picked quantities are removed from the batch and stay
+     open.
+
+|Outgoing batch with reference Tura dimineață, In progress, with the
+lines of DC/OUT/00001 and DC/OUT/00002 filled in and the Validate button
+highlighted|
 
 Print the Deliveries batch report
 ---------------------------------
@@ -169,6 +190,9 @@ Print the Deliveries batch report
 2. Click **Print > Deliveries** (report bound to batch transfers).
 3. A PDF is generated containing the standard delivery document for each
    picking in the batch.
+
+|Deliveries report of the outgoing batch: delivery slips DC/OUT/00002
+and DC/OUT/00001 for Gamma Retail SRL, one after the other|
 
 Reading the batch form
 ----------------------
@@ -183,8 +207,32 @@ The batch form shows three extra fields added by this module:
   lines that have a done quantity > 0 (shown in bold); zero-quantity
   lines appear muted.
 
+|Incoming batch with Reference AVZ 4521 (1), Direction Incoming (2) and
+the Received tab (3) listing the two received lines: 40.00 sunflower oil
+and 100.00 flour|
+
+.. |Prepare batch wizard for vendor Beta Materiale SRL in Purchase mode, reference AVZ 7788, Set Done Qty ticked and one product line; Partner (1), Mode (2), the product list (3) and Confirm (4) are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/01_asistent_pregatire_lot.png
+.. |Sales Orders list with the Prepare batch wizard on top: Partner Gamma Retail SRL taken from the orders and Mode Sale; Partner (1), Mode (2) and Confirm (3) are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/02_asistent_din_comenzi_vanzare.png
+.. |Delivery DC/OUT/00003 for Delta Office SRL, Ready and not in a batch, with the Add to batch button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/03_transfer_buton_add_to_batch.png
+.. |Standard Add to batch dialog over delivery DC/OUT/00003, with the options an existing batch transfer and a new batch transfer and the Confirm button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/04_dialog_add_to_batch.png
+.. |Outgoing batch with reference Tura dimineață, In progress, with the lines of DC/OUT/00001 and DC/OUT/00002 filled in and the Validate button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/06_lot_livrare_validare.png
+.. |Deliveries report of the outgoing batch: delivery slips DC/OUT/00002 and DC/OUT/00001 for Gamma Retail SRL, one after the other| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/07_avize_lot_pdf.png
+.. |Incoming batch with Reference AVZ 4521 (1), Direction Incoming (2) and the Received tab (3) listing the two received lines: 40.00 sunflower oil and 100.00 flour| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_batch_transfer/static/description/en/05_lot_receptie_primit.png
+
 Changelog
 =========
+
+20.0.0.0.10 (2026-12-24)
+------------------------
+
+- **Fix: an unprocessed transfer no longer blocks the validation of the
+  whole batch.** If a transfer had reserved quantities that were not
+  picked, plus a line with zero quantity still marked as picked,
+  **Validate** stopped with the zero quantity error, even if the other
+  transfers were processed. Now the processed transfers are validated.
+  The unprocessed transfer is removed from the batch and stays open with
+  its reserved quantities. A batch with no processed transfer is still
+  blocked, as before.
 
 20.0.0.0.9 (2026-12-11)
 -----------------------
