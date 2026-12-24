@@ -36,7 +36,7 @@ class StockPicking(models.Model):
         if invoice_ids:
             subdomains = [
                 ("res_model", "=", "account.move"),
-                ("res_id", "=", invoice_ids),
+                ("res_id", "in", invoice_ids),
             ]
             domain = Domain.OR([subdomains, domain])
 
