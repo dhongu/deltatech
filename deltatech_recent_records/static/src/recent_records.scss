@@ -1,0 +1,94 @@
+.o_recent_records {
+    width: 380px;
+    max-width: 100vw;
+
+    .o_recent_records_header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: $dropdown-bg;
+    }
+
+    .o_recent_section_title {
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .o_recent_section_pinned {
+        padding-bottom: 0.25rem;
+    }
+
+    .o_recent_record {
+        cursor: pointer;
+        border-left: 3px solid transparent;
+
+        &:hover,
+        &:focus,
+        &.focus {
+            background-color: $dropdown-link-hover-bg;
+            outline: none;
+
+            .o_recent_record_pin {
+                opacity: 1;
+            }
+        }
+    }
+
+    .o_recent_record_current {
+        border-left-color: $o-action;
+    }
+
+    .o_recent_record_name {
+        font-weight: 500;
+    }
+
+    .o_recent_record_now {
+        color: $o-action;
+    }
+
+    .o_recent_record_pin {
+        opacity: 0;
+        transition:
+            opacity 0.15s,
+            transform 0.15s;
+
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        .oi {
+            transform: rotate(35deg);
+            transition: transform 0.15s;
+        }
+    }
+
+    .o_recent_record_pinned {
+        color: $o-action;
+        opacity: 1;
+
+        .oi {
+            transform: none;
+        }
+    }
+
+    // No hover on touch screens: the pin is always visible
+    @media (hover: none) {
+        .o_recent_record_pin {
+            opacity: 1;
+        }
+    }
+}
+
+.o_recent_record_image {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+
+    .o_recent_command & {
+        width: 22px;
+        height: 22px;
+    }
+}
