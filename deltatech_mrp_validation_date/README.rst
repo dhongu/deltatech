@@ -84,17 +84,36 @@ Create Backorder (highlighted), Close Production and Discard|
 |Confirmed backorder for the remaining 4 shelves, with an empty
 Validation Date|
 
-Duplicating a done order copies its **Validation Date** to the new
-order, and **Set to In Progress** keeps the old date; it is rewritten
-when the order is finished.
+5. If an order was finished by mistake, a manufacturing administrator
+   can click **Set to In Progress** on it. The **Validation Date** is
+   cleared and it is set again when the order is finished.
+
+|Reopened manufacturing order, in progress again, with an empty
+Validation Date|
+
+6. A duplicate of a done order (**⋮ > Duplicate**) is a new draft order,
+   without a **Validation Date**.
+
+|Draft duplicate of a done manufacturing order, with an empty Validation
+Date|
 
 .. |Confirmed manufacturing order with 6 of 10 shelves produced: the Validation Date field is empty and the Produce button is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/01_comanda_confirmata.png
 .. |Dialog You produced less than the initial demand, with the buttons Create Backorder (highlighted), Close Production and Discard| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/02_intrebare_restanta.png
 .. |Done manufacturing order for 6 shelves, with the Validation Date set| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/03_comanda_efectuata.png
 .. |Confirmed backorder for the remaining 4 shelves, with an empty Validation Date| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/04_restanta_fara_data.png
+.. |Reopened manufacturing order, in progress again, with an empty Validation Date| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/05_readusa_in_lucru.png
+.. |Draft duplicate of a done manufacturing order, with an empty Validation Date| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/06_duplicat_fara_data.png
 
 Changelog
 =========
+
+20.0.0.0.5 (2026-12-24)
+-----------------------
+
+- Fixed: duplicating a done manufacturing order copied its validation
+  date to the new, unfinished order.
+- Fixed: *Set to In Progress* kept the validation date on the reopened
+  order, and a backorder made from it inherited the date.
 
 20.0.0.0.4 (2026-12-03)
 -----------------------

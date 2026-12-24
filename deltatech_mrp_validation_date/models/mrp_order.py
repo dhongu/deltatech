@@ -4,7 +4,7 @@ from odoo import fields, models
 class MrpProduction(models.Model):
     _inherit = "mrp.production"
 
-    validation_date = fields.Date(string="Validation Date", readonly=True)
+    validation_date = fields.Date(string="Validation Date", readonly=True, copy=False)
 
     def button_mark_done(self):
         # the parent may return a wizard (backorder, consumption...) before finishing the orders:
@@ -13,4 +13,10 @@ class MrpProduction(models.Model):
         res = super().button_mark_done()
         for production in to_finish.filtered(lambda production: production.state == "done"):
             production.validation_date = fields.Date.context_today(production)
+        return res
+
+    def action_reset_to_progress(self):
+        res = super().action_reset_to_progress()
+        # the order is no longer finished: it gets a new date when it is done again
+        self.validation_date = False
         return res

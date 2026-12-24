@@ -25,6 +25,13 @@
 
 ![Confirmed backorder for the remaining 4 shelves, with an empty Validation Date](static/description/en/04_restanta_fara_data.png)
 
-Duplicating a done order copies its **Validation Date** to the new order, and
-**Set to In Progress** keeps the old date; it is
-rewritten when the order is finished.
+5. If an order was finished by mistake, a manufacturing administrator can click
+   **Set to In Progress** on it. The **Validation Date** is cleared and it is set
+   again when the order is finished.
+
+![Reopened manufacturing order, in progress again, with an empty Validation Date](static/description/en/05_readusa_in_lucru.png)
+
+6. A duplicate of a done order (**⋮ > Duplicate**) is a new draft order, without a
+   **Validation Date**.
+
+![Draft duplicate of a done manufacturing order, with an empty Validation Date](static/description/en/06_duplicat_fara_data.png)

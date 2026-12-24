@@ -126,12 +126,45 @@ giving production managers a reliable audit trail of order completion times.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmed backorder for the remaining 4 shelves, with an empty Validation Date</span>
   </div>
 </div>
-<p>Duplicating a done order copies its <strong>Validation Date</strong> to the new order, and
-<strong>Set to In Progress</strong> keeps the old date; it is
-rewritten when the order is finished.</p>
+<ol start="5">
+<li>If an order was finished by mistake, a manufacturing administrator can click
+   <strong>Set to In Progress</strong> on it. The <strong>Validation Date</strong> is cleared and it is set
+   again when the order is finished.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Reopened manufacturing order, in progress again, with an empty Validation Date" src="en/05_readusa_in_lucru.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Reopened manufacturing order, in progress again, with an empty Validation Date</span>
+  </div>
+</div>
+<ol start="6">
+<li>A duplicate of a done order (<strong>&#8942; &gt; Duplicate</strong>) is a new draft order, without a
+   <strong>Validation Date</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Draft duplicate of a done manufacturing order, with an empty Validation Date" src="en/06_duplicat_fara_data.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft duplicate of a done manufacturing order, with an empty Validation Date</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>Fixed: duplicating a done manufacturing order copied its validation date to the
+  new, unfinished order.</li>
+<li>Fixed: <em>Set to In Progress</em> kept the validation date on the reopened order, and
+  a backorder made from it inherited the date.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-03)</span></h2>
 <ul>
 <li>Fixed MRPDATE-001: the validation date was written on every <em>Mark as Done</em>

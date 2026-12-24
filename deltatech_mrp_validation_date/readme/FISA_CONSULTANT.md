@@ -17,10 +17,10 @@ Responsabilul de producție vrea să știe în ce zi a fost declarată finalizat
 producție. Modulul adaugă pe comanda de producție câmpul **Data validare**, completat automat cu
 ziua în care comanda ajunge în starea **Efectuat**. Câmpul nu se completează de mână pe formular.
 
-Data se scrie doar la finalizarea efectivă. Dacă la apăsarea butonului **Produce** Odoo deschide
-mai întâi o întrebare (restanță sau diferențe de consum) și utilizatorul renunță, comanda rămâne
-nefinalizată, iar data nu se scrie. Excepțiile (comenzi duplicate sau readuse în lucru) sunt în
-secțiunea 9.
+Data apare doar pe comenzile finalizate efectiv. Dacă la apăsarea butonului **Produce** Odoo
+deschide mai întâi o întrebare (restanță sau diferențe de consum) și utilizatorul renunță, comanda
+rămâne nefinalizată, iar câmpul rămâne gol. O comandă duplicată pornește fără dată, iar una readusă
+în lucru cu **Setează în curs** o pierde până la o nouă finalizare.
 
 ## 2. Bază legală și context
 
@@ -32,7 +32,7 @@ standard ale comenzii (**Dată planificată**, **Dată început**, **Dată sfâr
 | Rol | Ce face |
 |---|---|
 | Operator de producție (**Producție / Operator**) | Completează cantitatea produsă și apasă **Produce** |
-| Responsabil producție (**Producție / Administrator**) | Verifică data validării pe comenzile efectuate |
+| Responsabil producție (**Producție / Administrator**) | Verifică data validării pe comenzile efectuate; le readuce în lucru cu **Setează în curs** |
 
 Modulul nu adaugă drepturi proprii: câmpul este vizibil oricui poate deschide comanda de producție.
 
@@ -44,7 +44,9 @@ capturi):
 - compania **Demo Mobilier SRL**;
 - produsul **Raft perete 80 cm** (RP-80), cu o listă de materiale de fabricație: 1 **Blat stejar
   80 cm** (BS-80) și 2 **Consolă metalică** (CM-01), ambele cu stoc;
-- două comenzi de producție a câte 10 rafturi, cu 6 rafturi produse.
+- două comenzi de producție a câte 10 rafturi, cu 6 rafturi produse;
+- o comandă de 10 rafturi finalizată integral, pentru readucerea în lucru, și duplicatul unei
+  comenzi efectuate.
 
 ## 5. Configurare inițială
 
@@ -106,6 +108,25 @@ goală. Își primește propria dată când este finalizată.
 
 ![Restanța în starea Confirmat, pentru 4,00 rafturi: câmpul Data validare (1) este gol](../static/description/04_restanta_fara_data.png)
 
+### Pasul 5 — Readuceți în lucru o comandă efectuată
+
+Dacă o comandă a fost finalizată din greșeală, un utilizator **Producție / Administrator** o deschide
+din **Producție → Operații → Comenzi de producție** și apasă **Setează în curs**, butonul din partea
+de sus a comenzii efectuate (vizibil în captura 03). Comanda nu mai este finalizată, deci **Data
+validare** se golește. După corecturi, apăsați din nou **Produce**: câmpul primește ziua noii
+finalizări.
+
+![Comanda de producție readusă în lucru, în starea În desfășurare, cu 10,00 din 10,00 rafturi și butonul Produce din nou disponibil: câmpul Data validare (1) este gol](../static/description/05_readusa_in_lucru.png)
+
+### Pasul 6 — Duplicați o comandă efectuată
+
+Pentru a produce din nou același lucru, deschideți comanda efectuată din **Producție → Operații →
+Comenzi de producție** și alegeți **Duplicare** din meniul **⋮** de lângă numărul comenzii.
+Duplicatul este o comandă nouă, în starea **Ciornă**, cu **Data validare** goală, chiar dacă
+originalul are dată.
+
+![Duplicatul unei comenzi efectuate, în starea Ciornă, cu cantitatea 6,00 și butonul Confirmă: câmpul Data validare (1) este gol](../static/description/06_duplicat_fara_data.png)
+
 ### Note de monografie și raportare
 
 Modulul **nu generează note contabile**. Consumul de componente și obținerea produsului finit se
@@ -122,6 +143,8 @@ influențează data mișcărilor de stoc și nici data înregistrărilor.
 despre restanță sau consum și la finalizarea mai multor comenzi din listă, cu acțiunea **Marchează
 ca Efectuat**.
 
+Data se golește automat la **Setează în curs** și nu se copiază la duplicare.
+
 **Ce rămâne manual:** completarea cantității produse și apăsarea butonului **Produce**.
 
 ## 8. Verificări pentru consultant
@@ -132,6 +155,9 @@ ca Efectuat**.
 - [ ] După **Creați restanță**, comanda este **Efectuat** și are data de azi, iar restanța are
       câmpul gol.
 - [ ] La **Produce** cu toată cantitatea, comanda trece direct în **Efectuat**, cu data de azi.
+- [ ] Duplicatul unei comenzi efectuate are **Data validare** goală.
+- [ ] După **Setează în curs** pe o comandă efectuată (cu drept de administrator), **Data validare**
+      se golește; la o nouă finalizare primește ziua respectivă.
 - [ ] Câmpul **Data validare** nu se poate modifica pe formular.
 
 ## 9. Mesaje de eroare frecvente
@@ -142,7 +168,7 @@ Modulul nu afișează mesaje de eroare proprii. Situații întâlnite:
 |---|---|---|
 | **Data validare** e goală deși s-a apăsat **Produce** | S-a renunțat la întrebarea despre restanță sau consum, deci comanda nu e finalizată | Apăsați din nou **Produce** și confirmați |
 | **Data validare** e goală pe o comandă efectuată | Comanda a fost finalizată înainte de instalarea modulului | Folosiți câmpul standard **Dată sfârșit** |
-| O comandă nefinalizată are **Data validare** completată | Comanda a fost duplicată dintr-una efectuată, readusă în lucru cu **Setează în curs** sau atinsă de versiunile dinainte de 20.0.0.0.4 | Data se rescrie corect la finalizare; până atunci luați în calcul starea comenzii. O restanță creată dintr-o comandă readusă în lucru preia și ea data veche, până la finalizare |
+| O comandă nefinalizată are **Data validare** completată | Data provine din versiunile dinainte de 20.0.0.0.5: comandă duplicată, readusă în lucru sau cu o întrebare abandonată | Data se rescrie corect la finalizare; până atunci luați în calcul starea comenzii |
 
 ## 10. Capturi de ecran
 
@@ -157,6 +183,8 @@ engleză (`static/description/en/`) pentru `readme/USAGE.md`.
 | 2 | `02_intrebare_restanta.png` | Întrebarea despre restanță, afișată înainte de finalizare |
 | 3 | `03_comanda_efectuata.png` | Comanda **Efectuat**, cu **Data validare** completată |
 | 4 | `04_restanta_fara_data.png` | Restanța pentru 4 bucăți, cu **Data validare** goală |
+| 5 | `05_readusa_in_lucru.png` | Comanda readusă în lucru cu **Setează în curs**, cu **Data validare** golită |
+| 6 | `06_duplicat_fara_data.png` | Duplicatul ciornă al unei comenzi efectuate, cu **Data validare** goală |
 
 Regenerare:
 

@@ -4,10 +4,12 @@
 # Capturi de ecran pentru fișa „Data validării pe comanda de producție", pe compania
 # „Demo Mobilier SRL": în RO pentru fișă și în EN (static/description/en/) pentru readme/USAGE.md.
 #
-# Seedează produsul „Raft perete 80 cm" (listă de materiale: 1 blat + 2 console) și două comenzi
-# de producție a câte 10 bucăți, cu 6 bucăți produse:
+# Seedează produsul „Raft perete 80 cm" (listă de materiale: 1 blat + 2 console) și comenzi
+# de producție a câte 10 bucăți; primele două au 6 bucăți produse:
 # - prima rămâne confirmată: butonul Produce deschide întrebarea despre restanță;
-# - a doua e finalizată cu restanță: comanda efectuată are data validării, restanța nu.
+# - a doua e finalizată cu restanță: comanda efectuată are data validării, restanța nu;
+# - a treia e finalizată integral, apoi readusă în lucru (butonul Setează în curs, în captură);
+# - a patra e duplicatul ciornă al comenzii efectuate.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_mrp_validation_date,l10n_ro,deltatech_doc_screenshots \
@@ -67,13 +69,13 @@ class TestValidationDateScreenshots(ScreenshotCase or object):
             }
         )
 
-        def production():
+        def production(done=6):
             order = env["mrp.production"].create(
                 {"product_id": shelf.id, "bom_id": bom.id, "product_qty": 10, "user_id": admin.id}
             )
             order.action_confirm()
             order.action_assign()
-            order.qty_producing = 6
+            order.qty_producing = done
             order.set_qty_producing()
             return order
 
@@ -83,6 +85,9 @@ class TestValidationDateScreenshots(ScreenshotCase or object):
         wizard = env[res["res_model"]].with_context(**res["context"]).create({})
         wizard.action_backorder()
         cls.backorder = cls.done_order.production_group_id.production_ids - cls.done_order
+        cls.reopened_order = production(done=10)
+        cls.reopened_order.button_mark_done()
+        cls.duplicate = cls.done_order.copy()
         env.flush_all()
 
     def _url(self, record):
@@ -117,6 +122,20 @@ class TestValidationDateScreenshots(ScreenshotCase or object):
             {
                 "url": self._url(self.backorder),
                 "name": "04_restanta_fara_data.png",
+                "wait": ".o_form_view",
+                "highlight": ["label[for^='validation_date']"],
+            },
+            {
+                "url": self._url(self.reopened_order),
+                "name": "05_readusa_in_lucru.png",
+                "wait": "button[name='action_reset_to_progress']",
+                "click_btn": "button[name='action_reset_to_progress']",
+                "wait_after": "button[name='button_mark_done']",
+                "highlight": ["label[for^='validation_date']"],
+            },
+            {
+                "url": self._url(self.duplicate),
+                "name": "06_duplicat_fara_data.png",
                 "wait": ".o_form_view",
                 "highlight": ["label[for^='validation_date']"],
             },
