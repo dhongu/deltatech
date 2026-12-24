@@ -64,3 +64,12 @@ class TestMrpValidationDate(TransactionCase):
         self.assertEqual(action.get("res_model"), "mrp.production.backorder")
         self.assertNotEqual(production.state, "done")
         self.assertFalse(production.validation_date)
+
+    def test_validation_date_not_copied(self):
+        """The duplicate of a done order is not finished: it has no validation date"""
+        production = self._create_production()
+        production.qty_producing = production.product_qty
+        production.with_context(skip_consumption=True).button_mark_done()
+        self.assertTrue(production.validation_date)
+
+        self.assertFalse(production.copy().validation_date)

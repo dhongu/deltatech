@@ -4,7 +4,7 @@ from odoo import fields, models
 class MrpProduction(models.Model):
     _inherit = "mrp.production"
 
-    validation_date = fields.Date(string="Validation Date", readonly=True)
+    validation_date = fields.Date(string="Validation Date", readonly=True, copy=False)
 
     def button_mark_done(self):
         # the parent may return a wizard (backorder, consumption...) before finishing the orders:
