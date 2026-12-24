@@ -19,8 +19,11 @@ eCommerce Attribute Values - Comparison
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes_comparison
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attributes_comparison/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 Bridge between *eCommerce Attribute Values*
 (``deltatech_website_sale_attributes``) and the standard product
@@ -45,6 +48,41 @@ the attribute values.
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Open the attribute from *Website > eCommerce > Products >
+   Attributes*. In the **Attribute Values** tab, set **Visibility** to
+   **Hidden** on the values to keep out of the shop, then save.
+
+   |Attribute Color: Black and White are Visible, Red is Hidden|
+
+2. On the product page, the **Specifications** table lists only the
+   visible values.
+
+   |Specifications table: Color with Black, White and Finish with Matte|
+
+3. Add two products to the comparison with the button next to **Add to
+   cart**.
+
+   |Product page with the comparison button highlighted|
+
+4. On the comparison page, the hidden values are left out for every
+   product.
+
+   |Comparison page: Color and Finish rows show Black and Matte for both
+   products|
+
+Keep at least one visible value on every attribute of a published
+product: when all the values of an attribute are hidden, the product
+page reports that the product has no valid combination and the product
+cannot be bought.
+
+.. |Attribute Color: Black and White are Visible, Red is Hidden| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes_comparison/static/description/en/01_valoare_ascunsa.png
+.. |Specifications table: Color with Black, White and Finish with Matte| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes_comparison/static/description/en/02_specificatii.png
+.. |Product page with the comparison button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes_comparison/static/description/en/03_buton_compara.png
+.. |Comparison page: Color and Finish rows show Black and Matte for both products| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes_comparison/static/description/en/04_pagina_comparare.png
 
 Changelog
 =========

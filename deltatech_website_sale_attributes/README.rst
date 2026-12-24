@@ -22,9 +22,9 @@ eCommerce Attribute Values
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attributes/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes
-    :alt: 7 automated tests · 83% code coverage
+    :alt: 10 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -118,7 +118,7 @@ Usage
 Changelog
 =========
 
-19.0.1.0.7 (2026-12-08)
+19.0.1.0.8 (2026-12-24)
 -----------------------
 
 - The *Specifications* table of the product page and the product
@@ -128,6 +128,12 @@ Changelog
   helpers
   ``product.template.attribute.line._get_website_visible_value_ids()``
   and ``_filter_website_visible()`` (issue #4534).
+
+19.0.1.0.7 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.6 (2026-11-03)
 -----------------------

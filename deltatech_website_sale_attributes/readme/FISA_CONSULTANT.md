@@ -103,9 +103,10 @@ produs).
 eCommerce).
 
 1. **Găsiți pe ecran** rândul **Culoare** din tabel.
-2. **Verificați** că rândul arată doar **Negru** și **Alb**; **Roșu** lipsește. La fel, pagina de
-   comparare a produselor nu listează valoarea ascunsă. Un atribut care are pe produs numai valori
-   ascunse nu primește rând în tabel.
+2. **Verificați** că rândul arată doar **Negru** și **Alb**; **Roșu** lipsește. Un atribut care are pe
+   produs numai valori ascunse nu primește rând în tabel.
+3. Valoarea lipsește și din pagina **Compară produse**, deschisă din butonul **Compară** al magazinului.
+   Pașii sunt în fișa modulului `deltatech_website_sale_attributes_comparison`.
 
 ![Secțiunea Specificații de pe pagina produsului Husă silicon: rândul Culoare (1) cu doar Negru și Alb](../static/description/04_specificatii_fara_valoare.png)
 
@@ -148,8 +149,8 @@ magazinului, care arată în continuare valorile ascunse.
 - [ ] Aceeași valoare rămâne pe linia de atribut a produsului și pe variantele lui, în backend.
 - [ ] O comandă de vânzare creată din backend poate folosi varianta cu valoarea ascunsă.
 - [ ] Trecerea valorii înapoi pe **Vizibil** o face din nou disponibilă în magazin.
-- [ ] Tabelul **Specificații** de pe pagina produsului și pagina de comparare nu arată valoarea
-      ascunsă.
+- [ ] Tabelul **Specificații** de pe pagina produsului nu arată valoarea ascunsă.
+- [ ] Pagina **Compară produse**, deschisă cu două produse care au valoarea, nu o arată la niciunul.
 - [ ] Filtrele de atribute din lista magazinului arată încă valoarea ascunsă (limitare cunoscută).
 - [ ] Pe fiecare atribut al unui produs publicat rămâne cel puțin o valoare **Vizibil**.
 - [ ] Verificarea în magazin se face ca vizitator (fereastră privată).
