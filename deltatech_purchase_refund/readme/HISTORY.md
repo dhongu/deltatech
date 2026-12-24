@@ -1,3 +1,10 @@
+## 20.0.1.0.4 (2026-12-24)
+
+- The vendor credit note filled from a purchase order line gets the right sign: its total was
+  negative and the expense was debited instead of credited (dhongu/deltatech#4121).
+- An order line added to a vendor bill or credit note in a foreign currency keeps its amount in
+  that currency, instead of zero.
+
 ## 20.0.1.0.3 (2026-10-15)
 
 - Opening the vendor bills from a purchase order with negative quantities to invoice

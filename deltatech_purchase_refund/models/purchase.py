@@ -50,11 +50,9 @@ class PurchaseOrderLine(models.Model):
             if self.uom_id.compare(qty, 0.0) <= 0:
                 qty = 0.0
             res["quantity"] = qty
-        # fix the balance
-
-        res["balance"] = self.currency_id._convert(
-            self.price_unit_discounted * res["quantity"],
-            self.company_id.currency_id,
-            round=False,
-        )
+        if move:
+            # purchase_stock computes the balance from the quantity to invoice of the order line.
+            # Written on an existing document it is kept as it is, whatever the quantity set above,
+            # and the amount in foreign currency stays zero: let the accounting compute both.
+            res.pop("balance", None)
         return res
