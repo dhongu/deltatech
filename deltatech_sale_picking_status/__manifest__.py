@@ -4,7 +4,7 @@
 {
     "name": "Sale Delivery Status",
     "summary": "Get sale order status from pickings",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "category": "Sales",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
@@ -14,5 +14,5 @@
     "data": ["views/sale_view.xml"],
     "development_status": "Production/Stable",
     "images": ["static/description/main_screenshot.png"],
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "VoicuStefan2001", "danila12"],
 }

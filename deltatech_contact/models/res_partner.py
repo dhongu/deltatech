@@ -3,7 +3,7 @@
 # See README.rst file on addons root folder for license details
 
 
-import time
+import datetime
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
@@ -56,7 +56,7 @@ class Partner(models.Model):
         if not cnp or not cnp.strip():
             return True
         cnp = cnp.strip()
-        if len(cnp) != 13:
+        if len(cnp) != 13 or not (cnp.isascii() and cnp.isdigit()):
             return False
 
         rest = self._get_cnp_checksum(cnp)
@@ -64,29 +64,44 @@ class Partner(models.Model):
         ok = rest == int(cnp[12])
         return ok
 
+    @api.model
+    def _get_cnp_birthdate(self, cnp):
+        """Birthdate encoded in a CNP, or False when it cannot be derived."""
+        cnp = (cnp or "").strip()
+        if len(cnp) < 7 or not (cnp.isascii() and cnp[:7].isdigit()):
+            return False
+        century = {"1": 1900, "2": 1900, "3": 1800, "4": 1800, "5": 2000, "6": 2000}.get(cnp[0])
+        if not century:
+            return False
+        try:
+            return datetime.date(century + int(cnp[1:3]), int(cnp[3:5]), int(cnp[5:7]))
+        except ValueError:
+            return False
+
     @api.onchange("cnp")
     def cnp_change(self):
-        if self.cnp and len(self.cnp) > 7:
-            birthdate = self.cnp[1:7]
-            if self.cnp[0] in ["1", "2"]:
-                birthdate = "19" + birthdate
-            else:
-                birthdate = "20" + birthdate
-            self.birthdate = time.strftime("%Y-%m-%d", time.strptime(birthdate, "%Y%m%d"))
-            if self.cnp[0] in ["1", "5"]:
-                self.gender = "male"
-            else:
-                self.gender = "female"
+        cnp = (self.cnp or "").strip()
+        if len(cnp) < 7 or not (cnp.isascii() and cnp[:7].isdigit()):
+            return
+        birthdate = self._get_cnp_birthdate(cnp)
+        if birthdate:
+            self.birthdate = birthdate
+        if cnp[0] in ("1", "3", "5", "7"):
+            self.gender = "male"
+        elif cnp[0] in ("2", "4", "6", "8"):
+            self.gender = "female"
 
     @api.onchange("birthdate")
     def birthdate_change(self):
-        if self.cnp and self.birthdate:
-            cnp = self.cnp
-            cnp = cnp[0] + self.birthdate.strftime("%y%m%d") + cnp[7:12]
-
-            rest = self._get_cnp_checksum(cnp)
-
-            self.cnp = cnp + str(rest)
+        # The CNP typed by the user is never rewritten: only a valid CNP whose
+        # date digits differ from the birthdate edited by hand is adjusted.
+        cnp = (self.cnp or "").strip()
+        if not self.birthdate or len(cnp) != 13 or not self.check_single_cnp(cnp) or cnp[0] not in "123456":
+            return
+        if self._get_cnp_birthdate(cnp) == self.birthdate:
+            return
+        cnp = cnp[0] + self.birthdate.strftime("%y%m%d") + cnp[7:12]
+        self.cnp = cnp + str(self._get_cnp_checksum(cnp))
 
     cnp = fields.Char(string="CNP", size=13)
 
@@ -101,13 +116,13 @@ class Partner(models.Model):
     gender = fields.Selection([("male", "Male"), ("female", "Female"), ("other", "Other")])
 
     # nu se mai afiseaza compania la contacte
-    def _get_contact_name(self, partner, name):
+    def _get_complete_name(self):
+        self.ensure_one()
+        partner = self
         get_param = self.env["ir.config_parameter"].sudo().get_param
-        contact_get_name = get_param("contact.get_name_only", default=False)
-        if partner.type == "contact" and contact_get_name:
-            return name
-        else:
-            return super()._get_contact_name(partner, name)
+        if self.type == "contact" and get_param("contact.get_name_only", default=False):
+            partner = self.with_context(partner_display_name_hide_company=True)
+        return super(Partner, partner)._get_complete_name()
 
     def _compute_display_name(self):
         res = super()._compute_display_name()
@@ -157,7 +172,8 @@ class Partner(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for values in vals_list:
-            if values.get("cnp", False):
+            # on file import the validation is skipped: an invalid CNP is cleared
+            if "install_mode" in self.env.context and values.get("cnp"):
                 if not self.check_single_cnp(values["cnp"]):
                     values["cnp"] = ""
         return super().create(vals_list)

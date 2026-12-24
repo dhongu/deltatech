@@ -3,7 +3,7 @@
 {
     "name": "Simple MRP",
     "summary": "Simple production without a BoM: consume components, output products, cost computed",
-    "version": "19.0.1.1.5",
+    "version": "19.0.1.1.8",
     "author": "Terrabit, Dorin Hongu, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Manufacturing",
@@ -20,5 +20,5 @@
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "development_status": "Mature",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "danila12"],
 }

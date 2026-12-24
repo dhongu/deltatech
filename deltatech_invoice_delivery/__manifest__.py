@@ -5,8 +5,8 @@
 
 {
     "name": "Invoice Delivery",
-    "summary": "Create delivery form invoice",
-    "version": "19.0.1.0.0",
+    "summary": "Create delivery from invoice",
+    "version": "19.0.1.0.3",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
@@ -15,5 +15,5 @@
     "data": ["views/account_journal_view.xml"],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Mature",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

@@ -19,11 +19,8 @@ Markdown Field Widget
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_markdown_field/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_markdown_field/tests
-    :alt: 3 automated tests
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 **Markdown Field Widget** adds a new OWL field widget — **``markdown``**
 — for any ``Text`` field in the Odoo backend.
@@ -60,6 +57,15 @@ offline and needs no external CDN.
 
    <field name="notes" widget="markdown"/>
    <field name="notes" widget="markdown" options="{'min_height': 300}"/>
+
+Odoo Online
+===========
+
+The module contains no Python code, only JavaScript, QWeb templates and
+a style sheet (the marked and turndown libraries are bundled with it).
+Besides Odoo.sh and on-premise installations, it can be used on Odoo
+Online (Custom plan): download the zip and load it from **Apps > Import
+Module**.
 
 **Table of contents**
 
@@ -128,6 +134,44 @@ paragraphs is not displayed|
 
 Changelog
 =========
+
+19.0.1.1.2 (2026-12-08)
+-----------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
+19.0.1.1.1 (2026-11-16)
+-----------------------
+
+- Empty ``__init__.py`` restored: the OCA tools (manifestoo,
+  oca-checks-odoo-module) do not recognize a module without it, so the
+  CI of the suites that depend on this module failed. The module still
+  has no Python code and still imports on Odoo Online.
+- Explicit Odoo Online marker: ``"online": true`` in
+  ``static/description/banner.json`` (the banner no longer infers it
+  from the missing ``.py`` files).
+
+19.0.1.1.0 (2026-11-16)
+-----------------------
+
+- Data-only module, importable on Odoo Online (Custom plan) from **Apps
+  > Import Module**: the ``__init__.py`` files and the ``tests/`` folder
+  were removed, because Odoo Apps treats any ``.py`` file as Python code
+  and does not list the module as available on Odoo Online.
+- The Python runner of the JavaScript tests (``tests/test_js.py``) and
+  the screenshot test of the consultant sheet
+  (``tests/test_screenshots.py``) were removed; the Hoot tests stay in
+  ``static/tests/`` and run with the web unit tests
+  (``/web/tests?filter=@deltatech_markdown_field``).
+- The asset paths are listed file by file: an imported module rejects
+  glob wildcards in asset paths.
+
+19.0.1.0.7 (2026-11-14)
+-----------------------
+
+- Apps Store banner: the "Odoo Online" badge shows that the module has
+  no Python code and installs on Odoo Online.
 
 19.0.1.0.6 (2026-11-08)
 -----------------------

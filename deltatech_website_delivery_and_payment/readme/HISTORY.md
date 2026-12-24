@@ -1,3 +1,32 @@
+## 19.0.2.1.13 (2026-12-03)
+
+- Consultant sheet and USAGE: the refusal at transaction creation ("This payment method is not available for
+  your order."), the server-side check in the automatic behaviour, a verification step and the new error message; Romanian translation of the refusal message.
+
+## 19.0.2.1.12 (2026-12-03)
+
+- Fix: the provider restrictions (value limit, restricted partner tags, providers allowed by the carrier) are
+  now enforced when the transaction is created (`/shop/payment/transaction/<order_id>`), not only when the
+  list of providers is displayed. A request with the id of an excluded provider is refused.
+
+## 19.0.2.1.11 (2026-11-24)
+
+- The demo GIF is kept only in English (`static/description/en/demo.gif`), the language of the Apps Store page; the Romanian copy is removed.
+
+## 19.0.2.1.10 (2026-11-20)
+
+- Description: delivery methods read only the tags of the customer's company; payment providers read the tags of
+  the customer and of the company.
+- Consultant sheet: demo data of the reseller step, which rules apply on invoice payments and payment links.
+  Reseller company in Romanian on the screenshots; clearer image descriptions in USAGE.md.
+
+## 19.0.2.1.9 (2026-11-20)
+
+- The tag restriction of a payment provider also reads the tags of the customer's company, so a tag set
+  only on the company hides the provider for its contact persons too (as for delivery methods).
+- The tag restriction of a payment provider now also applies when there is no order: paying an invoice
+  from the portal, a payment link, saved payment methods.
+
 ## 19.0.2.1.8 (2026-11-03)
 
 - Description rewritten to match the code: value limit of a payment provider, weight limits of a

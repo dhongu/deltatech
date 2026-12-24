@@ -30,13 +30,15 @@ with tax, while a company buyer wants the net price. This module adds a
 line with the price without tax to the product page of the website.
 
 - **Net price line**: The price block of the product page gets a muted
-  line *Preț fără TVA:* (Romanian for "price without VAT") with the
-  amount in the website currency. The line is hidden when the amount is
-  zero.
+  line *Price without tax:* with the amount in the website currency. The
+  line is hidden when the amount is zero.
 - **Follows the display mode**: When the website shows prices tax
-  excluded, the line repeats the displayed price. Otherwise the product
-  taxes are taken out of the displayed price, as if every tax were
-  included in it.
+  excluded, the line repeats the displayed price. A pricelist discount
+  is included: the net price is computed from the price the customer
+  pays.
+- **Follows the variant**: Choosing another variant on the product page
+  updates the line. Otherwise the product taxes are taken out of the
+  displayed price, as if every tax were included in it.
 - **Display only**: The module adds a ``list_price_without_tax`` entry
   to the product price data and a template that shows it. Other prices,
   the cart, orders and invoices are not touched.
@@ -45,9 +47,8 @@ line with the price without tax to the product page of the website.
   website.
 
 The module depends on Website and eCommerce (``website_sale``); every
-visitor sees the line. The label is written in Romanian in the template
-and has no translation. The amount comes from the ``list_price`` entry,
-not from ``price``, so test products that have a pricelist discount.
+visitor sees the line. The label is in English, with a Romanian
+translation (*Preț fără TVA:*).
 
 **Table of contents**
 
@@ -56,6 +57,18 @@ not from ``price``, so test products that have a pricelist discount.
 
 Changelog
 =========
+
+19.0.1.0.9 (2026-12-24)
+=======================
+
+- Fix: the net price was computed from the price before the pricelist
+  discount, so on a discounted product it was higher than the real price
+  without tax. It is now computed from the price the customer pays.
+- Fix: the net price stayed at the value of the first variant when
+  another variant was chosen on the product page.
+- Fix: the label was written in Romanian in the template and could not
+  be translated. It is now *Price without tax:*, with the Romanian
+  translation.
 
 19.0.1.0.8 (2026-11-11)
 =======================

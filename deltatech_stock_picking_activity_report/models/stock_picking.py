@@ -1,8 +1,7 @@
 import logging
 import re
-from datetime import datetime
 
-from odoo import models
+from odoo import fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -51,8 +50,11 @@ class StockPicking(models.Model):
     def _log_picking_activity_report(self, log_msg):
         try:
             if self.env.user.has_group("base.group_user") and self.env.user.login != "__system__":
-                today = datetime.now().date()
-                now = datetime.now().strftime("%H:%M:%S")
+                # Data și ora în fusul utilizatorului, nu ale serverului (UTC în
+                # producție): altfel ora din jurnal diferă de cea din chatter, iar
+                # activitatea de după miezul nopții cade pe ziua anterioară.
+                today = fields.Date.context_today(self)
+                now = fields.Datetime.context_timestamp(self, fields.Datetime.now()).strftime("%H:%M:%S")
                 full_log_msg = f"{now} - {truncate(log_msg, MAX_MESSAGE_LENGTH)}\n"
                 for picking in self:
                     picking_id = picking.id
@@ -147,6 +149,10 @@ class StockPicking(models.Model):
                                 selection = fields_info[f_name].get("selection", [])
                                 return dict(selection).get(val, val)
                             elif f_type in ["one2many", "many2many"]:
+                                if isinstance(val, models.BaseModel):
+                                    # valoarea veche e un recordset, nu o listă de comenzi:
+                                    # o arătăm prin numele liniilor, nu ca „stock.move(7, 8)"
+                                    return " | ".join(format_record_ref(None, rec) for rec in val)
                                 formatted_commands = []
                                 target_model_name = fields_info[f_name]["relation"]
                                 target_model = self.env[target_model_name]
@@ -231,9 +237,16 @@ class StockPicking(models.Model):
         res = super().message_post(**kwargs)
         body = kwargs.get("body", "")
         if body:
-            clean_body = re.sub("<.*?>", "", body)
-            if clean_body.strip():
-                self.with_context(chatter_message=True)._log_picking_activity_report(f"Message: {clean_body.strip()}")
+            # Spațiile și rândurile goale rămase din HTML se comprimă într-un singur spațiu.
+            clean_body = " ".join(re.sub("<.*?>", " ", body).split())
+            if clean_body:
+                # Doar mesajele și notele scrise de utilizator (tip „comment") bifează
+                # „Mesaj chatter"; notele automate ale Odoo (ex. „Cantitatea necesară
+                # inițială a fost actualizată") rămân doar în jurnal, ca note de sistem.
+                if kwargs.get("message_type") == "comment":
+                    self.with_context(chatter_message=True)._log_picking_activity_report(f"Message: {clean_body}")
+                else:
+                    self._log_picking_activity_report(f"System note: {clean_body}")
         return res
 
     def action_confirm(self):

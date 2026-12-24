@@ -19,9 +19,9 @@ Stock Account Extension
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_account/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_account
-    :alt: 6 automated tests · 88% code coverage
+    :alt: 7 automated tests · 88% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -149,6 +149,21 @@ example the average cost recomputed at a receipt) are not restricted.
 Changelog
 =========
 
+19.0.1.0.12 (2026-11-30)
+------------------------
+
+- Fixed #3964: the currency of the transfer amount is now the currency
+  of the transfer's company, not of the company active when the transfer
+  was created (the transfer value is in the company currency).
+
+19.0.1.0.11 (2026-11-28)
+------------------------
+
+- Fixed Romanian translations (#3955): *Amount* is now "Valoare" (was
+  "Sold"); translated the Change Product Price group, the Propagate
+  Accounts action and the cost price access error; ro.po resynchronised
+  with the .pot.
+
 19.0.1.0.10 (2026-11-03)
 ------------------------
 
@@ -208,10 +223,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-VoicuStefan2001| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_account>`_ project on GitHub.
 

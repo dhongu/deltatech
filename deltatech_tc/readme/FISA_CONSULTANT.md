@@ -19,7 +19,7 @@ Modulul este baza comună a tuturor funcțiilor Terrabit Connect:
 
 - **registrul stațiilor**: câte o înregistrare pentru fiecare calculator pe care rulează Terrabit
   Connect, cu o cheie API proprie, data ultimei legături și datele raportate de stație (versiunea,
-  sistemul de operare, funcționalitățile, driverul casei de marcat);
+  sistemul de operare, funcționalitățile, driverul casei de marcat, imprimantele);
 - **coada de joburi**: Odoo pune în coadă lucrările, stația le preia, le execută local și trimite
   rezultatul înapoi;
 - **descărcarea configurației**: fișierul `station.conf`, gata completat cu adresa Odoo și cheia
@@ -71,8 +71,19 @@ Nu se folosesc conturi contabile. Date minime pentru demo:
    automat).
 3. Verificați parametrul de sistem `web.base.url` (**Setări → Tehnic → Parametri → Parametri
    sistem**): este adresa Odoo scrisă în `station.conf`.
-4. Instalați Terrabit Connect pe calculatorul clientului (kiturile de instalare sunt publicate pe
-   [terrabit-connect-releases](https://github.com/dhongu/terrabit-connect-releases/releases/latest)).
+4. Instalați Terrabit Connect pe calculatorul clientului. Kiturile de instalare sunt publicate la
+   `https://github.com/dhongu/terrabit-connect-releases/releases/latest`.
+
+   ![Fereastra principală Terrabit Connect: serviciul TC rulează, conexiunea Odoo și tokenul deblocat sunt marcate Conectat, coada Joburi ANAF / SPV are 2 joburi în lucru și 1 eroare](../static/description/11_tc_app_principal.png)
+
+5. Verificați limba partenerului companiei (**Contacte → compania → Preferințe → Limbă**): cu limba
+   aplicației pe **Auto** (implicit), Terrabit Connect pornește în română pentru `ro_RO` și în engleză
+   pentru orice altă limbă. Odoo trimite limba la fiecare heartbeat; dacă partenerul nu are limbă,
+   trimite `en_US`.
+6. Joburile în **Eroare** se păstrează 7 zile (parametrul `deltatech_tc.error_ttl_days`; înainte de
+   versiunea 19.0.1.3.0 erau 90). O eroare repetată rămâne oricum în ultimul ei job, cu numărul de
+   repetări și data primei apariții. Parametrul `deltatech_tc.group_errors` (implicit `1`) grupează
+   erorile repetate; cu `0` fiecare job în eroare rămâne separat.
 
 ## 6. Flux de utilizare
 
@@ -103,11 +114,27 @@ TERRABIT_STATION_KEY=<cheia stației>
 ```
 
 Copiați fișierul pe calculatorul stației și importați-l în Terrabit Connect (**Setări → Importă
-config**). La pornire, stația trimite primul heartbeat: în dreapta formularului se completează
-**Văzut ultima dată**, **Versiune TC**, **Sistem de operare**, **Funcționalități** și **Driver
-fiscal**. Butonul **Joburi** de deasupra formularului deschide joburile stației.
+config**; în interfața în engleză, **Settings → Import config**). La pornire, stația trimite primul
+heartbeat: în dreapta formularului se completează **Văzut ultima dată**, **Versiune TC**, **Sistem de
+operare**, **Funcționalități** și **Driver fiscal**, iar în răspuns Odoo îi trimite limba partenerului
+companiei, după care aplicația (pe **Auto**) își alege limba interfeței. Butonul **Joburi** de
+deasupra formularului deschide joburile stației.
 
-![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat](../static/description/02_formular_statie.png)
+![Setările Terrabit Connect: profilul de configurare Default, activ, pe firma-demo.odoo.com cu stație, și funcționalitățile Semnătură ANAF și Punte Odoo activate](../static/description/13_tc_app_setari.png)
+
+![Setările Terrabit Connect, conexiunea Odoo: instanța https://firma-demo.odoo.com, cheia API mascată, accesul din browser și secțiunea Token & ANAF](../static/description/14_tc_app_conexiune_odoo.png)
+
+![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat; dedesubt, tabul Imprimante cu HP LaserJet M404, ZDesigner GK420t și Zebra Depozit](../static/description/02_formular_statie.png)
+
+**Imprimantele stației.** Cu funcția **Etichete** activă, Terrabit Connect (versiunile de după 1.6.26)
+trimite la heartbeat și imprimantele pe care le poate folosi. Ele apar în tabul **Imprimante** al
+stației: numele, conexiunea (*Imprimantă instalată pe stație* sau *Rețea*), identificatorul folosit
+în lucrările de tipărire și ce acceptă fiecare (**Etichete (ZPL)**, **Documente (PDF)**). Lista este
+doar pentru citire și se schimbă la heartbeat, odată cu imprimantele stației. Dacă opriți funcția
+**Etichete**, rămâne ultima listă primită. Tabul nu apare cât timp stația nu a raportat nicio imprimantă.
+Modulul `deltatech_print_queue` propune aceste imprimante la definirea unei imprimante în Odoo.
+
+![Formularul stației PC Contabilitate, tabul Imprimante: Zebra Depozit în rețea, pentru etichete ZPL, și imprimantele instalate pe stație HP LaserJet M404 și ZDesigner GK420t](../static/description/06_imprimante_statie.png)
 
 ### Pasul 3 — Stația simulată
 
@@ -137,9 +164,17 @@ stația, **Tip job** și **Stare**:
 - **Finalizat** (rând verde) — executat cu succes;
 - **Eroare** (rând roșu) — stația a raportat o eroare.
 
+La joburile în **Eroare**, coloana **Repetări** arată de câte ori a apărut aceeași eroare, iar
+coloana **Prima eroare** (ascunsă implicit, se afișează din meniul coloanelor opționale) data primei
+apariții.
+
 Filtrele **În așteptare**, **Preluat**, **Finalizat** și **Eroare** și grupările după stație, tip și
 stare ajută la urmărire. Un job rămâne **În așteptare** dacă pe stație nu e activată preluarea
 joburilor (`TERRABIT_POLL_JOBS=1`, vezi `CONFIGURE.md`).
+
+Pe calculatorul stației, aceeași coadă se vede în aplicație, la **Joburi ANAF / SPV**:
+
+![Coada de joburi din aplicația Terrabit Connect: o validare de declarație (DUK) în Eroare, o sincronizare de mesaje SPV În așteptare, o descărcare de document Preluat și o sincronizare SPV Finalizat](../static/description/12_tc_app_joburi.png)
 
 ![Lista Joburi Terrabit Connect: un job Ping Finalizat pe rând verde, o Cerere HTTP (rețea locală) în Eroare pe rând roșu, una Preluat pe rând estompat și un Ping În așteptare pe stația Casa 1 Magazin (test)](../static/description/04_lista_joburi.png)
 
@@ -155,6 +190,13 @@ preluare (15 minute implicit): joburile care nu schimbă nimic dacă se repetă 
 executat deja. Înainte de **Reîncearcă** pe un astfel de job, verificați pe aparat sau la ANAF dacă
 operația a avut loc.
 
+**Erorile repetate.** Când un job pică la fel ca un job anterior aflat încă în **Eroare** (aceeași
+stație, același tip de job, același modul care l-a cerut și același mesaj de eroare), jobul nou
+preia contorul celor vechi, iar acestea se șterg. În listă rămâne un singur job, cu **Repetări** = de
+câte ori a apărut eroarea și **Prima eroare** = când a început. Tab-ul **Eroare** al formularului
+arată ambele câmpuri deasupra mesajului. Un alt mesaj sau altă stație rămâne job separat.
+**Reîncearcă** readuce **Repetări** la 1 și golește **Prima eroare**.
+
 ![Formularul unui job HTTP request (LAN), de tip Cerere HTTP (rețea locală), în starea Eroare, cu tab-ul Eroare deschis și mesajul host 192.168.1.60 is not in TERRABIT_HTTP_ALLOW; butonul Reîncearcă din antet este evidențiat 1](../static/description/05_job_eroare.png)
 
 ### Note de monografie și raportare
@@ -168,10 +210,11 @@ este `station.conf`, prezentat la pasul 2.
 |---|---|
 | `bus` | Notificarea managerilor la heartbeat-ul manual trimis din Terrabit Connect |
 | Modulele Terrabit Connect specializate (mesaje ANAF, casa de marcat, etichete Zebra, DUKIntegrator) | Adaugă tipuri de joburi proprii și transformă rezultatul stației în documente Odoo |
+| `deltatech_print_queue` | Propune imprimantele raportate de stație la definirea unei imprimante |
 | `deltatech_ecr_fiscal` | Câmpurile de pe documente cu rezultatul casei de marcat, inclusiv câmpul **Simulated receipt** (bon simulat) |
 
 **Ce e automat:** generarea cheii API, actualizarea datelor stației la fiecare heartbeat (inclusiv
-marcajul de simulare), preluarea joburilor de către stație, reluarea joburilor care se pot repeta,
+marcajul de simulare și lista de imprimante), preluarea joburilor de către stație, reluarea joburilor care se pot repeta,
 curățarea zilnică a joburilor vechi (acțiunea planificată „Terrabit Connect: queue cleanup”).
 
 **Ce rămâne manual:** înregistrarea stației, importul `station.conf` pe calculator, activarea
@@ -188,11 +231,19 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
   `TERRABIT_POLL_JOBS=1` pe stație).
 - [ ] O stație cu Terrabit Connect în mod simulat are panglica **Simulare**, avertismentul galben cu
   aparatele simulate, **Driver fiscal** = `simulated` și textul rândului colorat în listă.
+- [ ] Cu funcția **Etichete** activă pe stație, după un heartbeat, tabul **Imprimante** arată imprimantele
+  calculatorului; o imprimantă scoasă de pe stație dispare la un heartbeat următor.
 - [ ] După scoaterea stației din simulare și un heartbeat nou, panglica și avertismentul dispar.
+- [ ] Cu limba aplicației pe **Auto** și partenerul companiei pe `ro_RO`, interfața Terrabit Connect
+  este în română; cu partenerul pe altă limbă (de exemplu `en_US`), după următorul heartbeat este în
+  engleză. **Română** sau **English** din **Setări → Aspect → Limbă** au prioritate față de Odoo.
 - [ ] Un utilizator cu rolul **Operator** nu vede meniul **Setări → Terrabit Connect**.
 - [ ] După **Regenerează cheia**, stația nu se mai conectează până la importul noului `station.conf`.
 - [ ] Un job în **Eroare** are mesajul în tab-ul **Eroare**, iar **Reîncearcă** îl readuce **În
-  așteptare**.
+  așteptare**, cu **Repetări** = 1 și **Prima eroare** goală.
+- [ ] Aceeași eroare repetată (de exemplu un aparat care nu răspunde) lasă un singur job în
+  **Eroare**, cu **Repetări** egal cu numărul de apariții și **Prima eroare** = prima; un alt mesaj
+  de eroare rămâne job separat. Joburile în **Eroare** mai vechi de 7 zile dispar la curățare.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -200,9 +251,11 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 |---|---|---|
 | Joburile rămân **În așteptare** | Preluarea joburilor nu e activată pe stație | Setați `TERRABIT_POLL_JOBS=1` în profilul stației |
 | **Văzut ultima dată** nu se actualizează | Cheie greșită sau regenerată, stație arhivată, adresă Odoo greșită | Descărcați din nou `station.conf` și importați-l; verificați că stația e activă |
+| Un job în **Eroare** are **Repetări** mai mare de 1, iar joburile anterioare cu aceeași eroare nu mai apar în listă | Aceeași eroare s-a repetat (de exemplu aparatul sau rețeaua nu răspunde); se păstrează doar ultimul job, cu contorul și **Prima eroare** | Comportament intenționat: remediați cauza (rețea, aparat); **Prima eroare** arată de când durează problema |
 | Jobul HTTP în **Eroare**: aparatul nu e în lista permisă | Aparatul nu e în `TERRABIT_HTTP_ALLOW` pe calculatorul stației | Adăugați adresa aparatului în profilul stației |
 | „Un job HTTP are nevoie de „url” în parametri.” (*An HTTP job needs a 'url' in its payload.*) | Jobul HTTP nu are adresă | Corectați modulul sau parametrii jobului |
 | Pagină negăsită la **Descarcă config** | Utilizatorul nu este Manager Terrabit Connect sau stația este a altei companii | Dați rolul de Manager sau lucrați în compania stației |
+| Tabul **Imprimante** nu apare pe stație | Funcția **Etichete** nu e activă, versiunea Terrabit Connect nu raportează imprimantele (1.6.26 sau mai veche) sau stația nu are imprimante | Activați **Etichete** și actualizați Terrabit Connect, apoi așteptați următorul heartbeat |
 | Panglica **Simulare** pe o stație de producție | Terrabit Connect a rămas în mod simulat pe calculator | Opriți simularea în Terrabit Connect; marcajul dispare la următorul heartbeat |
 | Panglica **Simulare** nu dispare după ieșirea din simulare | Versiunea Terrabit Connect nu raportează aparatele simulate la heartbeat, deci marcajul vechi rămâne | Actualizați Terrabit Connect la o versiune care raportează aparatele simulate |
 
@@ -220,6 +273,11 @@ engleză, pentru `readme/USAGE.md`, sunt în `static/description/en/`.
 | `03_statie_simulata.png` | Stația simulată: panglica Simulare, avertismentul și driverul `simulated` |
 | `04_lista_joburi.png` | Coada de joburi, cu joburi în toate stările |
 | `05_job_eroare.png` | Un job în Eroare, cu mesajul stației și butonul Reîncearcă |
+| `06_imprimante_statie.png` | Tabul Imprimante al stației, cu imprimantele raportate la heartbeat |
+| `11_tc_app_principal.png` | Aplicația Terrabit Connect: fereastra principală (captură din aplicație, nu din test) |
+| `12_tc_app_joburi.png` | Aplicația Terrabit Connect: coada de joburi |
+| `13_tc_app_setari.png` | Aplicația Terrabit Connect: setări, profil și funcționalități |
+| `14_tc_app_conexiune_odoo.png` | Aplicația Terrabit Connect: setări, conexiunea Odoo |
 
 Regenerare:
 
@@ -235,7 +293,10 @@ Regenerare:
 - Cheia API este o parolă; după o compromitere folosiți **Regenerează cheia**.
 - Marcajul **Simulare** vine de la stație, nu se poate pune sau scoate din Odoo.
 - Numele jobului (de exemplu `#3 HTTP request (LAN)`) rămâne în engleză; tipul din coloana **Tip job** este tradus.
-- Interfața Terrabit Connect este în română (**Setări → Importă config**), indiferent de limba Odoo.
+- Interfața Terrabit Connect este în română sau engleză, deci etichetele meniurilor ei (de exemplu
+  **Setări → Importă config** / **Settings → Import config**) depind de limba aleasă. Implicit (**Setări → Aspect → Limbă → Auto**)
+  urmează limba partenerului companiei stației din Odoo (română pentru `ro_RO`, engleză altfel);
+  **Română** sau **English** o fixează pe profilul stației.
 - Parametrii cozii (termenul de preluare, numărul de încercări, păstrarea joburilor) sunt descriși în
   `readme/CONFIGURE.md`.
 

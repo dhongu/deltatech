@@ -22,9 +22,9 @@ Partner Match
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_partner_match/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-20%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_partner_match
-    :alt: 20 automated tests · 83% code coverage
+    :alt: 21 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -103,6 +103,29 @@ For developers. Add ``deltatech_partner_match`` to ``depends``, then:
 
 Changelog
 =========
+
+19.0.1.3.4 (2026-12-21)
+-----------------------
+
+- ``_find_similar_partners`` scores all the candidates and applies
+  ``limit`` after the sort. The limit was applied in the search, before
+  the scoring: with more candidates than ``limit`` on the same VAT
+  number, email or phone, the order by name chose which ones were
+  scored, so the best match could be left out (#4182).
+
+19.0.1.3.3 (2026-12-10)
+-----------------------
+
+- Added the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
+
+19.0.1.3.2 (2026-11-16)
+-----------------------
+
+- The phone key uses ``phone_sanitized`` only when the ``phonenumbers``
+  library is installed: without it ``phone_validation`` stores the
+  number as it was typed ("0722 123 456"), not in E.164, and no partner
+  was found by phone. The search then compares the national digits.
 
 19.0.1.3.1 (2026-10-28)
 -----------------------
@@ -217,6 +240,14 @@ Authors
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+
+Current maintainer:
+
+|maintainer-dhongu| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_partner_match>`_ project on GitHub.
 

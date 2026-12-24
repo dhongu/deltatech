@@ -19,8 +19,14 @@ Sale Feedback
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_sale_feedback
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_feedback/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_feedback
+    :alt: 8 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Asks customers to rate the products they bought, by e-mail, a few days
 after the invoice.
@@ -38,30 +44,24 @@ of Odoo.
 
 **Scheduled sending.** The *Request Feedback* scheduled action (inactive
 at install) runs once a day and sends the e-mail for the customer
-invoices dated a given number of days ago, 3 by default. The delay is
-read from the ``sale.days_request_feedback`` system parameter (*Settings
-> Technical > Parameters > System Parameters*).
+invoices dated a given number of days ago, 3 by default, only for the
+companies with *Email feedback after sale* enabled, each with its own
+*Email Template Request Feedback*. The delay is read from the
+``sale.days_request_feedback`` system parameter (*Settings > Technical >
+Parameters > System Parameters*).
 
 **Manual sending.** On customer invoices, *Actions > Request feedback*
 sends the e-mail for the selected invoices.
 
-**Links on the company website.** When the invoice company has a website
-address, the module tries to build the links in the e-mail on that
-address instead of the database ``web.base.url``.
+**Links on the company website.** When no website domain applies to the
+invoice, the links in the feedback e-mail are meant to use the company's
+*Website* address instead of ``web.base.url``. The other e-mails are not
+changed by the module and keep the standard Odoo base URL.
 
 Limitations
 -----------
 
-- On 19.0 the sending does not work: the code still calls
-  ``xmlid_to_res_id`` and ``message_post_with_template``, which no
-  longer exist in Odoo, so both the scheduled action and *Request
-  feedback* stop with an error. The subject, sender, recipient and
-  language of the template also use the old ``${...}`` syntax, which is
-  no longer rendered.
-- The *Email feedback after sale* option and its e-mail template in
-  *Sales > Configuration > Settings* are stored but not used: the e-mail
-  always uses the module's own template, whatever the option says.
-- The scheduled action picks every customer invoice of that date, posted
+- The scheduled action picks the customer invoices of that date, posted
   or not.
 
 **Table of contents**
@@ -69,8 +69,99 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+1. In **Sales > Configuration > Settings**, section **Invoicing**, tick
+   **Email feedback after sale**. The **Email Template Request
+   Feedback** field shows the module's template, *Invoice: request
+   feedback*. The option and the template are used by the sending: only
+   the companies with the option ticked are processed by the scheduled
+   action, each with its own template.
+
+   |Sales settings, Invoicing section: Email feedback after sale is
+   ticked and Email Template Request Feedback is set to Invoice: request
+   feedback|
+
+2. The delay after the invoice date is the
+   ``sale.days_request_feedback`` system parameter (**Settings >
+   Technical > Parameters > System Parameters**, developer mode), 3 days
+   by default.
+
+   |System parameter form with Key sale.days_request_feedback and Value
+   3|
+
+3. The **Request Feedback** scheduled action (**Settings > Technical >
+   Automation > Scheduled Actions**) runs daily and is inactive at
+   install. Once active, it sends the e-mail for the customer invoices
+   dated that many days ago, of the companies with the option ticked.
+
+   |Request Feedback scheduled action on Journal Entry, run daily by
+   OdooBot, with the Active toggle off and model.cron_request_feedback()
+   in the Code tab|
+
+4. To send it by hand, open a customer invoice, click the **Actions**
+   gear and choose **Request feedback** (it also works on several
+   invoices selected in the list).
+
+   |Posted customer invoice INV/2026/00001 for Magazin Exemplu SRL with
+   the Actions menu open and Request feedback highlighted|
+
+5. The e-mail is the *Invoice: request feedback* template (**Settings >
+   Technical > Email > Templates**): per invoice line, the product
+   image, a link to the product page, the quantity and the three rating
+   links. Its subject, sender, recipient and language use the
+   ``{{ ... }}`` syntax and are rendered on sending. Previewing it
+   creates an empty rating on each product shown.
+
+.. |Sales settings, Invoicing section: Email feedback after sale is ticked and Email Template Request Feedback is set to Invoice: request feedback| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_feedback/static/description/en/01_setari_feedback.png
+.. |System parameter form with Key sale.days_request_feedback and Value 3| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_feedback/static/description/en/02_parametru_zile.png
+.. |Request Feedback scheduled action on Journal Entry, run daily by OdooBot, with the Active toggle off and model.cron_request_feedback() in the Code tab| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_feedback/static/description/en/03_actiune_programata.png
+.. |Posted customer invoice INV/2026/00001 for Magazin Exemplu SRL with the Actions menu open and Request feedback highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_feedback/static/description/en/04_meniu_actiuni_factura.png
+
 Changelog
 =========
+
+19.0.1.0.11 (2026-12-02)
+------------------------
+
+- Fixed (#3528): the scheduled action now sends only for the companies
+  with *Email feedback after sale* enabled, and each invoice uses the
+  *Email Template Request Feedback* of its company (the module template
+  remains the fallback).
+- Fixed (#3527): the template subject, sender, recipient and language
+  use the ``{{ ... }}`` syntax of Odoo 19, so they are rendered instead
+  of kept as literal ``${...}`` text.
+- Sending ported to Odoo 19 (``message_post_with_source`` instead of the
+  removed ``xmlid_to_res_id`` / ``message_post_with_template``), needed
+  to use the company template (#3525).
+- Tests for the company filter, the company template and the rendered
+  template fields.
+
+19.0.1.0.10 (2026-11-18)
+------------------------
+
+- Consultant sheet (FISA_CONSULTANT.md) and usage page (USAGE.md), with
+  screenshots in Romanian and English generated by
+  tests/test_screenshots.py.
+- Description: the company website address is documented as applying
+  only when no website domain applies to the invoice, and only once the
+  sending is ported to 19.0.
+- Romanian translation: "Șablon" with diacritics in the template field
+  labels.
+
+19.0.1.0.9 (2026-11-18)
+-----------------------
+
+- Fixed: e-mails sent from any template (for example the AWB e-mail of a
+  delivery) failed with *Base URL must be a string*, and the SMS sent
+  right after failed on ``/sms/status``. The module read
+  ``web.base.url`` from the wrong context key and kept the empty result
+  in the parameter cache, so every later call of the same user got no
+  base URL.
+- The company website now replaces ``web.base.url`` only for the
+  feedback e-mail; the other e-mails keep the database base URL, as in
+  standard Odoo.
 
 19.0.1.0.8 (2026-11-03)
 -----------------------

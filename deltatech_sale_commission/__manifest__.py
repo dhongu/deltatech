@@ -4,7 +4,7 @@
 {
     "name": "Sale Commission",
     "summary": "Salesperson commissions on the profit report of the invoices",
-    "version": "19.0.2.0.1",
+    "version": "19.0.2.0.2",
     "category": "Sales",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
@@ -21,5 +21,5 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Mature",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001", "danila12"],
 }

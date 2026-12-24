@@ -2,12 +2,14 @@
 # See README.rst file on addons root folder for license details
 
 import base64
+import logging
 import zipfile
 from io import BytesIO
-from os import path
 
 from odoo import fields, models
-from odoo.tools import safe_eval
+from odoo.tools.safe_eval import safe_eval
+
+_logger = logging.getLogger(__name__)
 
 
 class ExportAttachment(models.TransientModel):
@@ -18,40 +20,65 @@ class ExportAttachment(models.TransientModel):
     data_file = fields.Binary(string="File", readonly=True)
     state = fields.Selection([("choose", "choose"), ("get", "get")], default="choose")
     domain = fields.Char(default='[("mimetype","not in",["application/pdf"])]')
+    exported_count = fields.Integer(string="Exported attachments", readonly=True)
+    skipped_url_count = fields.Integer(string="Skipped URL attachments", readonly=True)
+    missing_info = fields.Text(string="Attachments without content", readonly=True)
+
+    def _get_archive_member_name(self, attachment):
+        """Filestore attachments keep their hashed path (unchanged behaviour);
+        database-stored ones get a unique name under ``db/``."""
+        if attachment.store_fname:
+            return attachment.store_fname
+        name = (attachment.name or "").replace("/", "_") or "attachment"
+        return f"db/{attachment.id}_{name}"
 
     def do_export(self):
         buff = BytesIO()
-
-        # This is my zip file
         zip_archive = zipfile.ZipFile(buff, mode="w")
 
         domain = safe_eval(self.domain)
         attachments = self.env["ir.attachment"].search(domain)
+        exported = 0
+        skipped_url = 0
+        missing = []
         for attachment in attachments:
-            if attachment.store_fname:
-                full_path = attachment._full_path(str(attachment.store_fname))
-                if path.exists(full_path):
-                    # file = open(full_path,'rb').read()
-                    file_name = attachment.store_fname
-                    zip_archive.write(full_path, file_name)
+            if attachment.type == "url":
+                # URL attachments have no binary content to back up
+                skipped_url += 1
+                continue
+            # ``raw`` reads the content from any storage backend
+            # (filestore or database, ``db_datas``)
+            content = attachment.raw
+            if not content and attachment.file_size:
+                # declared size but nothing readable (e.g. file lost from the filestore)
+                missing.append(f"[{attachment.id}] {attachment.name}")
+                continue
+            zip_archive.writestr(self._get_archive_member_name(attachment), content or b"")
+            exported += 1
 
-        # Here you finish editing your zip. Now all the information is
-        # in your buff StringIO object
         zip_archive.close()
         out = base64.encodebytes(buff.getvalue())
         buff.close()
 
-        filename = "ExportOdooAttachment"
-        extension = "zip"
+        if missing:
+            _logger.warning("Attachment export: %s attachments without content: %s", len(missing), missing)
 
-        name = f"{filename}.{extension}"
-        self.write({"state": "get", "data_file": out, "name": name})
+        self.write(
+            {
+                "state": "get",
+                "data_file": out,
+                "name": "ExportOdooAttachment.zip",
+                "exported_count": exported,
+                "skipped_url_count": skipped_url,
+                "missing_info": "\n".join(missing) or False,
+            }
+        )
 
         return {
             "type": "ir.actions.act_window",
+            "name": self.env._("Export attachment"),
             "res_model": "export.attachment",
             "view_mode": "form",
-            "view_type": "form",
             "res_id": self.id,
             "views": [(False, "form")],
             "target": "new",

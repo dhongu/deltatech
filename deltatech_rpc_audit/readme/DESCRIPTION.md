@@ -9,7 +9,12 @@ endpoints would go quiet without anything failing to say so.
 
 For each call it logs the client IP, database, user id, model, method and a
 trimmed representation of the arguments, under the logger `odoo.rpc.audit`.
-Credentials are never logged. Lines from the modern endpoint carry an extra
+All the arguments are logged: on the legacy endpoints as `args=` (positional)
+and `kwargs=` (the keyword arguments of `execute_kw`), on `/json/2` together
+under `args=`. The caller's
+credentials (password, API key) are never logged; the arguments of the call are,
+so data an integration passes as an argument ends up in the log.
+Lines from the modern endpoint carry an extra
 `via=json2`, so the two can be told apart during a migration while a single grep
 still finds every call.
 
@@ -25,8 +30,14 @@ appended to the line as `xff=...`, never used to decide whether a call is skippe
 
 The module can be turned on/off without uninstalling it, via the config-file
 key `rpc_audit_enabled` (self-hosted) or the System Parameter
-`rpc_audit.enabled` (works on Odoo.sh, no rebuild). When the `odoo.rpc.audit`
-logger is muted above INFO, the module does no work at all.
+`rpc_audit.enabled` (works on Odoo.sh, no rebuild). The System Parameters are
+read from the database of the call: ORM calls and `common.login` /
+`common.authenticate` use the database they name (if the server serves it);
+`version`, `about` and the `db` service use the database the request is bound to.
+On a multi-database server without `dbfilter` those requests are bound to no
+database, so only the config-file keys apply to them. System
+Parameters are re-read at most once a minute. When the `odoo.rpc.audit` logger is
+muted above INFO, the module does no work at all.
 
 Noisy IPs (health checks, monitoring) can be skipped via:
 

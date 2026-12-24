@@ -421,8 +421,13 @@ class BusinessProcessLibrary(models.AbstractModel):
             if module:
                 process.module_ids = [(4, module.id)]
 
+        Step = self.env["business.process.step"]
+        # The step codes are regenerated on create, so keep the source code -> new step
+        # mapping: the test evaluations reference their step by this source code.
+        steps = Step
+        step_by_source_code = {}
         for step in data.get("steps") or []:
-            self.env["business.process.step"].create(
+            new_step = Step.create(
                 {
                     "process_id": process.id,
                     "name": step.get("name"),
@@ -431,6 +436,9 @@ class BusinessProcessLibrary(models.AbstractModel):
                     "details": step.get("details") or "",
                 }
             )
+            steps |= new_step
+            if step.get("code"):
+                step_by_source_code[step["code"]] = new_step
 
         raw_tests = data.get("tests") or []
         # JSON-urile mai vechi pot stoca un singur test ca dict, nu ca lista
@@ -446,8 +454,8 @@ class BusinessProcessLibrary(models.AbstractModel):
                 }
             )
             for st in test.get("test_steps") or []:
-                step = self.env["business.process.step"].search(
-                    [("process_id", "=", process.id), ("name", "=", st.get("step"))], limit=1
+                step = step_by_source_code.get(st.get("step_code")) or Step._find_for_import(
+                    steps, name=st.get("step"), test_name=test.get("name")
                 )
                 if not step:
                     _logger.warning(

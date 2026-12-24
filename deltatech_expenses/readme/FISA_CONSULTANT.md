@@ -216,8 +216,9 @@ contravaloarea în lei la cursul BNR din data avansului (casa este 5314).
 
 Adăugați liniile de cheltuieli: dată, referință (ce s-a cumpărat), **Total** = suma de pe bon sau
 factură, **cu TVA inclus**, taxa de achiziție, furnizor și contul de cheltuială. Modulul extrage
-baza și TVA-ul din total, oricum ar fi configurată taxa („inclusă în preț" sau „pe deasupra"); cu o
-taxă „pe deasupra" poate apărea o rotunjire de 1 ban față de bon. Alegeți cota corectă la data
+baza și TVA-ul din total, oricum ar fi configurată taxa („inclusă în preț" sau „pe deasupra"), iar
+totalul chitanței rămâne cel de pe bon. Cu o singură taxă procentuală „pe deasupra” (repartiție 100%),
+diferența de 1 ban dintre baza rotunjită și TVA-ul recalculat se absoarbe în TVA-ul chitanței. Alegeți cota corectă la data
 operațiunii (de ex. cazarea are 11%) și puneți taxă doar dacă documentul dă drept de deducere:
 factura sau un bon fiscal de cel mult 100 euro cu **codul de TVA al firmei** tipărit. Un bon fără cod
 de TVA sau peste 100 euro se introduce fără taxă, iar TVA-ul rămâne în cheltuială (pentru sume mari
@@ -341,6 +342,22 @@ sensului diferenței (665 sau 765), validarea se oprește cu un mesaj care cere 
 Exemplu: avans de 100 EUR la cursul 5,00 = 500 lei; cheltuiala de 100 EUR decontată la cursul 5,10 =
 510 lei. În valută 542 este zero, dar în lei rămâne un sold creditor de 10 lei, închis cu nota
 **Dr 542 = Cr 765**, 10 lei.
+
+**Avans reevaluat la final de lună.** Dacă reevaluarea lunară (`l10n_ro_currency_revaluation`) a
+cuprins avansul, diferența de la decont se calculează față de **valoarea reevaluată**, nu față de
+cursul avansului. Exemplu: avans de 100 EUR la 5,00; reevaluare la 31.10 la 5,20 (**Dr 542 = Cr 765**,
+20 lei); cheltuială și decont în noiembrie la 5,30: **Dr 542 = Cr 765**, 10 lei. Total pe 765: 30 lei,
+iar contul 542 este zero.
+
+- **Bon din octombrie, decontat în noiembrie:** nota cu furnizorul are data bonului, iar diferența de
+  curs are data decontului. La 31.10 rămâne pe 542 un sold în lei, care se închide în noiembrie. Cât
+  timp luna octombrie e deschisă, este recomandat să refaceți reevaluarea.
+- **Decont datat într-o lună deja reevaluată:** dacă s-a postat și reevaluarea unei luni **ulterioare**,
+  refaceți reevaluările. Altfel diferența lunii următoare ajunge pe data decontului.
+- **Avans introdus după reevaluarea lunii lui:** refaceți reevaluarea înainte de a valida decontul.
+
+Pentru a reface o reevaluare: anulați-o, **ștergeți-o** (cu drept de manager contabil), apoi creați una
+nouă la aceeași dată.
 
 **Atenție la diurnă:** modulul contează integral diurna introdusă și **nu verifică plafonul fiscal**.
 Valoarea implicită de 42,50 lei/zi e doar un punct de pornire, nu plafonul legal. Ce depășește
@@ -499,7 +516,7 @@ Operațiuni de perioadă, în afara decontului (OMFP 1802/2014, funcțiunea cont
 - avansurile nejustificate în termen se trec în 428 și se recuperează de la angajat;
 - pentru un sold 542 în valută, diferențele de curs se înregistrează la **finele fiecărei luni**
   (`Dr 665 = Cr 542` / `Dr 542 = Cr 765`), prin reevaluarea lunară din localizare
-  (`l10n_ro_currency_revaluation`), pe fiecare angajat, fără stornare. Reevaluarea ia contul 542 doar
+  (`l10n_ro_currency_revaluation`), pe cont și valută (fără angajat), fără stornare. Reevaluarea ia contul 542 doar
   dacă are **valuta setată pe cont**: de aceea, în varianta fără note de plată, un decont în valută se
   validează numai pe un jurnal de avansuri al cărui cont 542 analitic e în valuta decontului (de ex.
   542.02 în EUR), iar un decont în lei numai pe 542 fără valută. La schimbarea valutei pe decont,
@@ -535,6 +552,7 @@ după validare.
 - [ ] Contabilul are rolul Contabil, iar cel care aprobă avansul rolul Aprobator; angajații nu au roluri în modul.
 - [ ] Liniile de deplasare au contul 625, nu 623 implicit.
 - [ ] Un bon de 555 lei cu TVA 11% dă bază 500 și TVA 55; „Total chitanțe" este egal cu suma bonurilor.
+- [ ] Un bon de 199,85 lei cu TVA 21% „pe deasupra” dă bază 165,17 și TVA 34,68; chitanța are totalul 199,85, iar cu un avans tot de 199,85 lei nu apare nicio notă de diferență, iar 542 se închide la zero.
 - [ ] Diferența = cheltuieli + diurnă − avans (negativă = angajatul restituie).
 - [ ] Nota de diferență din casă are data decontului, nu data avansului.
 - [ ] O linie „Plată furnizor” are contul 401 din „Cont de plătit” al furnizorului, fără taxe, iar nota Dr 401 = Cr 542 e pe totalul liniei.
@@ -553,13 +571,14 @@ după validare.
 - [ ] Decont în valută: moneda decontului este cea a jurnalului de plată (la „Card de firmă", a jurnalului cardului).
 - [ ] Decont în valută: fiecare notă are suma în valută și contravaloarea în lei la cursul BNR din data ei (avans — data avansului, chitanță — data liniei, diurnă și diferență — data cheltuielii).
 - [ ] Decont în valută: după validare, soldul 542 este zero în valută și în lei; diferența de curs, dacă există, este pe 665 sau 765.
+- [ ] Avans în valută reevaluat la final de lună: nota de diferență de la decont pornește de la valoarea reevaluată, iar 542 este zero în lei.
 - [ ] Fără note de plată: decontul se validează din Ciornă, fără butonul „Avans”, și nu are nicio notă pe casă sau bancă.
 - [ ] Fără note de plată: toate cheltuielile (chitanțe, plăți furnizor, diurnă) sunt pe credit 542 cu angajatul, inclusiv la cardul firmei.
 - [ ] Fără note de plată: „Sold 542” (sau „Sold angajat (542)” pentru angajat și aprobator) este egal cu soldul din fișa contului 542 pentru angajat.
 - [ ] Fără note de plată: un decont cu avans completat este refuzat la validare.
 - [ ] Fără note de plată: decontul validat apare la filtrul „Efectuat”, iar decontul tipărit nu are rândurile de avans și diferență.
 - [ ] Fără note de plată: un decont în valută se validează doar pe un jurnal de avansuri cu cont 542 în valuta lui (valuta setată pe cont), iar un decont în lei doar pe 542 fără valută; la schimbarea valutei pe decont se propune jurnalul potrivit.
-- [ ] Fără note de plată: soldul 542 în valută al angajatului apare în reevaluarea lunară (`l10n_ro_currency_revaluation`), cu nota pe 665/765 și angajatul ca partener.
+- [ ] Fără note de plată: soldul 542 în valută apare în reevaluarea lunară (`l10n_ro_currency_revaluation`), cu nota pe 665/765, pe cont și valută (fără partener).
 - [ ] Fără note de plată: o ridicare de bani din casă sau din extras (Dr 542, angajatul ca partener) se reconciliază pe 542 cu cheltuielile decontului.
 - [ ] Fără note de plată, în extras: retragerea de numerar și plata cu cardul firmei se operează cu angajatul ca partener și contul 542 („Setează partenerul”, apoi „Setează contul”), nu pe comerciant; plata diferenței către angajat se închide cu „Reconciliază” pe notele lui deschise pe 542.
 - [ ] Bifa „Avansul și lichidarea prin extras de bancă / registru de casă” e pe jurnalele de casă / bancă / card care merg prin extras; un decont în Ciornă o preia la schimbarea bifei, unul în „Avans” sau „Efectuat” își păstrează fluxul.
@@ -597,7 +616,8 @@ după validare.
 | „The bill ... is not a bill of the supplier ... in this company.” | Furnizorul liniei a fost schimbat după alegerea facturilor | Alegeți din nou facturile furnizorului |
 | „Only a supplier payment line can pay bills: line ... is an expense.” | Tipul liniei a fost schimbat în „Cheltuieli” după alegerea facturilor | Scoateți facturile alese sau readuceți tipul „Plată furnizor” |
 | „A bill can be allocated only once on a supplier payment line.” | Aceeași factură a fost aleasă de două ori pe linie | Păstrați un singur rând pentru factură, cu suma totală alocată |
-| „Total chitanțe" diferă cu 1 ban de bon | Taxă „pe deasupra": TVA-ul se recalculează pe baza rotunjită | Folosiți o taxă „inclusă în preț" pentru potrivire exactă |
+| „The generated receipt does not match the gross amount of line ...” („Chitanța generată nu se potrivește cu suma brută a liniei ...”) | Linie cu o singură taxă procentuală „pe deasupra”, la care chitanța generată diferă de bon cu mai mult de 1 ban sau are alt grup de taxe (de ex. o poziție fiscală care schimbă taxa) | Verificați taxa liniei și poziția fiscală a furnizorului; folosiți o taxă „inclusă în preț” sau corectați taxa, apoi validați din nou |
+| „Total chitanțe" diferă cu 1 ban de bon | Linie cu mai multe taxe sau cu o taxă „pe deasupra” care nu e procentuală simplă (repartiție diferită de 100%): TVA-ul se recalculează pe baza rotunjită | Folosiți o taxă „inclusă în preț" pentru potrivire exactă |
 
 Mesajele despre contul 5125, jurnalul de numerar / bancă și cardul de firmă nu au încă traducere în
 română și apar în engleză, chiar și în interfața în română. În ele, „...” din locul numărului decontului este numărul `DEC/…`,

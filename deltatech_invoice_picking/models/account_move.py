@@ -20,19 +20,13 @@ class AccountMove(models.Model):
             res.write({"from_pickings": True})
             pickings = self.env["stock.picking"].browse(self.env.context["picking_ids"])
             for move in res:  # if multiple invoices from multiple SO are created
-                sale_orders = self.env["sale.order"]
-                for line in move.invoice_line_ids:
-                    if line.sale_line_ids:
-                        for sale_line in line.sale_line_ids:
-                            if sale_line.order_id not in sale_orders:
-                                sale_orders |= sale_line.order_id
-                    invoice_pickings = pickings.filtered(lambda p: p.sale_id in sale_orders)  # noqa B023
-                    invoice_pickings.write(
-                        {
-                            "account_move_id": move.id,
-                            "to_invoice": False,
-                        }
-                    )
+                # a down payment does not invoice the delivered goods
+                goods_lines = move.invoice_line_ids.filtered(lambda ml: not ml.is_downpayment)
+                sale_orders = goods_lines.sale_line_ids.order_id
+                invoice_pickings = pickings.filtered(lambda p: p.sale_id in sale_orders)  # noqa B023
+                # the to invoice flag is derived from the cumulative invoiced quantities
+                invoice_pickings.write({"account_move_id": move.id})
+            res.update_pickings()
         if "receipt_picking_ids" in self.env.context:
             res.write({"from_pickings": True})
             pickings = self.env["stock.picking"].browse(self.env.context["receipt_picking_ids"])
@@ -50,6 +44,11 @@ class AccountMove(models.Model):
                             "to_invoice": False,
                         }
                     )
+                if not move.ref:
+                    numbers = pickings.filtered(lambda p: p.account_move_id == move).mapped("supplier_invoice_number")  # noqa B023
+                    ref = ", ".join(dict.fromkeys(n for n in numbers if n))
+                    if ref:
+                        move.ref = ref
             for line in res.invoice_line_ids:
                 if line.quantity == 0.0:
                     line.with_context(unlink_all=True).unlink()

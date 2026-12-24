@@ -57,3 +57,14 @@ class TestPaymentForecast(AccountTestInvoicingCommon):
         forecast_lines = self.env["payment.forecast"].search([])
         total = sum(forecast_lines.mapped("move_amount_residual"))
         self.assertEqual(total, 600)
+
+    def test_forecast_line_display(self):
+        self.env["payment.forecast.wizard"].create({"date_to": self.due_date}).get_forecast_lines()
+        line = self.env["payment.forecast"].search([], limit=1)
+        # the form breadcrumb shows the invoice, not "payment.forecast,<id>"
+        self.assertEqual(line.display_name, line.move_id.display_name)
+        # customer invoices are "outgoing" (key unchanged), labelled as customer receipts
+        self.assertEqual(line.move_type, "outgoing")
+        labels = dict(self.env["payment.forecast"]._fields["move_type"]._description_selection(self.env))
+        self.assertEqual(labels["outgoing"], "Customer receipts")
+        self.assertEqual(labels["incoming"], "Vendor payments")

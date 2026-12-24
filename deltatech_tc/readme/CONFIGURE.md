@@ -36,12 +36,21 @@ The downloaded file contains two environment variables consumed by Terrabit Conn
 | `TERRABIT_ODOO_BASE` | Base URL of the Odoo instance (e.g. `https://yourcompany.odoo.com`) |
 | `TERRABIT_STATION_KEY` | The station's API key — treat it as a secret |
 
-In Terrabit Connect, import `station.conf` from **Setări → Importă config** (the
-agent's interface is in Romanian). The values are stored in the active profile of
+In Terrabit Connect, import `station.conf` from **Settings → Import config**
+(**Setări → Importă config** in the Romanian interface). The values are stored in the active profile of
 the workstation (`~/.terrabit-anaf-agent/profiles/<profile>.conf`) and applied
 without a restart.
+
+The agent's interface language is set in **Settings → Appearance → Language**:
+**Auto** (default) follows the language of the station company's partner, sent by
+Odoo in the heartbeat answer (Romanian for `ro_RO`, English otherwise); **Română**
+or **English** fix it for the workstation profile (`TERRABIT_LANG=ro` / `en`).
 No other network configuration is required: the agent initiates all connections
 outbound to Odoo (no inbound port needs to be opened on the client side).
+
+![Terrabit Connect settings: configuration profile Default, active, on firma-demo.odoo.com with a station, and the features ANAF signature and Odoo bridge enabled](static/description/13_tc_app_setari.png)
+
+![Terrabit Connect settings, Odoo connection: Odoo instance https://firma-demo.odoo.com, the API key masked, browser access and the token / ANAF section](static/description/14_tc_app_conexiune_odoo.png)
 
 ## Job polling and heartbeat (workstation side)
 
@@ -62,7 +71,8 @@ System parameters (**Settings → Technical → System Parameters**), all option
 | `deltatech_tc.claim_timeout_minutes` | 15 | A claimed job without result after this long counts as lost. `0` turns recovery off |
 | `deltatech_tc.max_attempts` | 3 | Offers of a retry-safe job before it fails |
 | `deltatech_tc.done_ttl_days` | 30 | Finished jobs older than this are deleted by the daily cleanup (`0` = keep) |
-| `deltatech_tc.error_ttl_days` | 90 | Same for jobs in error |
+| `deltatech_tc.error_ttl_days` | 7 | Same for jobs in error (90 before 19.0.1.3.0) |
+| `deltatech_tc.group_errors` | 1 | A repeated error (same station, job type, callback and error text) keeps only its latest job, with **Repeats** and **First error**. `0` keeps every job |
 | `deltatech_tc.pending_ttl_hours` | 0 | Pending jobs no station picked up expire after this long. `0` = never |
 
 Keep the claim timeout above the longest job you run (a DUKIntegrator validation, a slow

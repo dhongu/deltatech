@@ -52,6 +52,10 @@ ANAF cu datele partenerului de la momentul transmiterii (secțiunea 11).
 | Responsabil comasare în masă | aplică un lot simulat (șterge sau arhivează fișe) | **Comasare parteneri / Aplicare** (`deltatech_partner_merge.group_partner_merge_apply`) |
 | Contabil | decide pentru grupurile din categoriile C și D ale lotului (facturi sau sold pe mai multe fișe) | — (consultat, nu operează) |
 
+Modulul are meniul principal propriu, **Comasare parteneri**, vizibil pentru orice utilizator cu grupul
+**Comasare parteneri / Pregătire și simulare** (sau **Aplicare**). Nu e nevoie de drepturi de
+administrare.
+
 Grupurile modulului se dau din **Setări → Utilizatori și companii → Utilizatori**, pe fișa
 utilizatorului: cu **modul dezvoltator** activat, secțiunea **Extra drepturi**. Fără modul
 dezvoltator, secțiunea nu apare.
@@ -112,7 +116,7 @@ RO, monedă RON:
 
 ### Pasul 1 — O căutare nouă și criteriile ei
 
-Deschideți **Setări → Comasare parteneri → Caută dubluri** și apăsați **Nou**. Alegeți criteriile:
+Deschideți **Comasare parteneri → Caută dubluri** și apăsați **Nou**. Alegeți criteriile:
 
 1. **Potrivire pe**: **Același CUI**, **Același telefon**, **Același email**, **Nume asemănător**. Toate
    sunt bifate implicit. **Doar persoane fizice** lasă deoparte companiile.
@@ -171,7 +175,7 @@ real e sărit, măriți **Grup maxim pe o valoare** și apăsați **Caută din n
 
 ### Pasul 4 — Îmbinarea unui grup
 
-Deschideți grupul din tab-ul **Grupuri** (sau din **Setări → Comasare parteneri → Grupuri de dubluri**).
+Deschideți grupul din tab-ul **Grupuri** (sau din **Comasare parteneri → Grupuri de dubluri**).
 Formularul grupului arată scorul, motivele și lista partenerilor, cu CUI, email, telefon, stradă,
 localitate și data creării. Dacă un partener din listă nu e dublură, scoateți-l din grup înainte de
 îmbinare.
@@ -201,7 +205,7 @@ de grup îl readuce la **De verificat** și uită perechile reținute.
 Grupurile nu se șterg din listă: un grup șters ar dispărea fără să rețină perechile, deci folosiți
 **Nu sunt dubluri**.
 
-Lista **Setări → Comasare parteneri → Grupuri de dubluri** arată toate grupurile, din toate căutările.
+Lista **Comasare parteneri → Grupuri de dubluri** arată toate grupurile, din toate căutările.
 Implicit e filtrată pe **De verificat**. Scoateți filtrul ca să vedeți și grupurile îmbinate și pe cele
 marcate „nu sunt dubluri”. Pe formularul căutării, **Actualizează grupurile îmbinate** trece în
 **Îmbinat** grupurile rămase cu o singură fișă.
@@ -212,7 +216,7 @@ marcate „nu sunt dubluri”. Pe formularul căutării, **Actualizează grupuri
 
 ### Pasul 6 — Un lot nou
 
-Deschideți **Setări → Comasare parteneri → Loturi de comasare** și apăsați **Nou**. Completați:
+Deschideți **Comasare parteneri → Loturi de comasare** și apăsați **Nou**. Completați:
 
 1. **Categorii**: ce grupuri intră în lot, separate prin virgulă, implicit `A,B`:
    - **A** — o fișă are documentele, celelalte sunt goale;

@@ -1,3 +1,21 @@
+## 19.0.0.3.2 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.0.3.1 (2026-11-26)
+
+- A tax code already stored with spaces or punctuation between its last digits (`RO12345678 9 7`)
+  is now recognised as a duplicate when another customer types it without them (`RO1234567897`).
+  Before, the search for candidates missed it and the duplicate was accepted
+  (dhongu/deltatech#3508).
+
+## 19.0.0.3.0 (2026-11-13)
+
+- A person who fills in a company name and a tax code in the billing address at checkout gets the
+  company created as a partner, with this address and tax code, and becomes its contact: the order
+  is invoiced to the company. Only for a tax code no other customer has; a visitor who types the
+  tax code of a customer is not attached to that company.
+
 ## 19.0.0.2.1 (2026-11-03)
 
 - Description rewritten to match the code: duplicate e-mail check, checks only for logged-in

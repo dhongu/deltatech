@@ -4,7 +4,7 @@
 {
     "name": "Picking Services",
     "summary": "Service lines in pickings",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.0.5",
     "category": "Stock",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
@@ -14,5 +14,5 @@
     "data": ["security/ir.model.access.csv", "security/security.xml", "views/stock_picking.xml"],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "VoicuStefan2001", "danila12"],
 }

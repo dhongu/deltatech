@@ -9,15 +9,17 @@
         priority="100"
     >
         <xpath expr="//div[@name='product_price_container']" position="inside">
-            <t t-if="combination_info.get('list_price_without_tax')">
-                <span class="text-muted oe_price_without_tax mb-0 h6" style="white-space: nowrap;">
-                    <span>Preț fără TVA:</span>
-                    <span
-                        t-out="combination_info['list_price_without_tax']"
-                        t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"
-                    />
-                </span>
-            </t>
+            <!-- Always rendered, so that it can be updated when another variant is chosen -->
+            <span
+                t-attf-class="text-muted oe_price_without_tax mb-0 h6 {{'' if combination_info.get('list_price_without_tax') else 'd-none'}}"
+                style="white-space: nowrap;"
+            >
+                <span>Price without tax:</span>
+                <span
+                    t-out="combination_info.get('list_price_without_tax', 0.0)"
+                    t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"
+                />
+            </span>
         </xpath>
     </template>
 

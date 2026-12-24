@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_kanban_swimlanes.Renderer">
+        <t t-if="isSwimlaneMode">
+            <KanbanSwimlanes list="props.list" Renderer="Renderer" rendererProps="laneProps" sumField="sumField"/>
+        </t>
+        <t t-else="" t-component="Renderer" t-props="props"/>
+    </t>
+
+    <t t-name="deltatech_kanban_swimlanes.Board">
+        <div class="o_kanban_swimlanes o_renderer">
+            <section t-foreach="props.list.groups" t-as="lane" t-key="lane.id"
+                     class="o_swimlane"
+                     t-att-class="{ 'o_swimlane_folded': lane.isFolded }"
+                     t-att-data-id="lane.id"
+                     t-attf-style="--Swimlane-color: {{ laneColor(lane_index) }};">
+                <header class="o_swimlane_header" t-on-click="() => this.toggleLane(lane)">
+                    <i t-attf-class="fa fa-fw {{ lane.isFolded ? 'fa-caret-right' : 'fa-caret-down' }} o_swimlane_caret"/>
+                    <t t-set="avatar" t-value="laneAvatar(lane)"/>
+                    <img t-if="avatar" class="o_swimlane_avatar" t-att-src="avatar" alt=""/>
+                    <span t-else="" class="o_swimlane_initial" t-esc="laneInitial(lane)"/>
+                    <span class="o_swimlane_title" t-esc="laneName(lane)"/>
+                    <span class="o_swimlane_count badge rounded-pill" t-esc="lane.count"/>
+                    <t t-set="total" t-value="laneTotal(lane)"/>
+                    <span t-if="total" class="o_swimlane_total">
+                        <i class="fa fa-money me-1" role="img" aria-label="Total"/>
+                        <t t-esc="total"/>
+                    </span>
+                    <span t-if="lane.isFolded" class="o_swimlane_hint text-muted">Click to unfold</span>
+                </header>
+                <div t-if="!lane.isFolded" class="o_swimlane_body">
+                    <t t-component="props.Renderer" t-props="rendererPropsFor(lane)"/>
+                </div>
+            </section>
+        </div>
+    </t>
+
+</templates>

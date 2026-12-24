@@ -5,7 +5,7 @@
 {
     "name": "Business Process Handover Document",
     "summary": "Print a PDF handover document for a business project and its developments",
-    "version": "19.0.0.0.8",
+    "version": "19.0.0.0.10",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -21,6 +21,6 @@
     ],
     "development_status": "Production/Stable",
     "images": ["static/description/main_screenshot.png"],
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
     "application": True,
 }

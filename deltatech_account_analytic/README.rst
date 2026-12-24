@@ -102,6 +102,13 @@ Limitations
 Changelog
 =========
 
+19.0.0.0.12 (2026-12-23)
+------------------------
+
+- Fixed ANALYTIC-001: a split without a *Name* could not be confirmed. A
+  *Line* split now takes the name of the split analytic item, and an
+  *Amount* split names the analytic items ``/``.
+
 19.0.0.0.11 (2026-11-03)
 ------------------------
 
@@ -202,13 +209,16 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 .. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
     :target: https://github.com/danila12
     :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-danila12| 
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_account_analytic>`_ project on GitHub.
 

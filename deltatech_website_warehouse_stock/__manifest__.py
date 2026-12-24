@@ -5,7 +5,7 @@
     "name": "eCommerce Warehouse Stock",
     "category": "Website",
     "summary": "Stock availability per warehouse on the eCommerce product page",
-    "version": "19.0.0.0.7",
+    "version": "19.0.0.0.8",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "depends": ["website", "website_sale_stock"],
@@ -26,5 +26,5 @@
     "license": "OPL-1",
     "consultant_sheet": "full",
     "development_status": "Alpha",
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

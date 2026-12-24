@@ -5,7 +5,7 @@
 {
     "name": "Warehouse Access",
     "summary": "Restrict warehouse operations to authorized users per warehouse",
-    "version": "19.0.1.0.2",
+    "version": "19.0.1.0.4",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",
@@ -17,5 +17,6 @@
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "development_status": "Mature",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

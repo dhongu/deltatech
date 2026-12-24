@@ -5,7 +5,7 @@
 {
     "name": "Promissory Notes",
     "summary": "Track issued and received promissory notes with due dates and status",
-    "version": "19.0.1.0.9",
+    "version": "19.0.1.0.11",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules/Stock",
@@ -20,5 +20,5 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "danila12"],
 }

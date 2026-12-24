@@ -3,7 +3,7 @@
 {
     "name": "Account Analytic Split",
     "summary": "Analytic distribution by sales team and percentage split of analytic amounts",
-    "version": "19.0.0.0.11",
+    "version": "19.0.0.0.12",
     "author": "Terrabit, Dan Stoica",
     "license": "OPL-1",
     "consultant_sheet": "simple",
@@ -21,5 +21,5 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "danila12"],
 }

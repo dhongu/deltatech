@@ -65,7 +65,12 @@ mijloc de transport), o adresă de livrare și o adresă de facturare.
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_contact` (depinde de `contacts`).
-2. Nu există setări proprii: fila **Date personale** apare imediat pe contactele de tip persoană.
+2. Fila **Date personale** apare imediat pe contactele de tip persoană, fără setări.
+3. Opțional, pentru a afișa o persoană doar cu numele ei, fără firmă, creați parametrul de sistem
+   `contact.get_name_only` (**Setări → Tehnic → Parametri → Parametri de sistem**) cu o valoare
+   nevidă, de exemplu `1`. Efectul: un contact de tip **Contact** apare doar cu numele persoanei (de
+   exemplu „Andrei Popescu"); adresele de livrare și de facturare și firma își păstrează afișarea
+   neschimbată („Agro Prod SRL, Depozit" / „Agro Prod SRL").
 
 ## 6. Flux de utilizare
 
@@ -82,6 +87,10 @@ tipul de adresă **Contact**; la firme și la adresele de livrare sau facturare 
 Pe o persoană legată de o firmă, fila standard **Contacte** (contactele și adresele) e ascunsă:
 contactele se țin pe firmă, nu pe persoană.
 
+Aceleași câmpuri (CI, CNP, dată naștere, gen, mijloc de transport) apar și în fereastra care se deschide
+la clic pe o persoană (sau **Adaugă**) din fila **Contacte** a unei firme, doar pentru tipul de adresă
+**Contact**; la adresele de livrare și facturare sunt ascunse.
+
 ![Fișa contactului Andrei Popescu, persoană la Agro Prod SRL, pe fila Date personale: seria PH marcată cu 1 și numărul 123456, emitentul SPCLEP Ploiești marcat cu 2 și data 10 mai 2020; în dreapta CNP 1850101123451 marcat cu 3, data nașterii 1 ian. 1985 marcată cu 4 și genul Masculin marcat cu 5; filele Vânzări & Achiziții, Note și Date personale, fără fila Contacte](../static/description/01_contact_date_personale.png)
 
 ### Pasul 2 — Completarea automată din CNP
@@ -89,32 +98,32 @@ contactele se țin pe firmă, nu pe persoană.
 **Contacte → Contacte**, butonul **Nou(ă)**. Alegeți **Persoană** (formularul pornește pe
 **Companie**), scrieți numele, apoi pe fila **Date personale** scrieți CNP-ul. La ieșirea din câmp:
 
-- **Dată naștere** se completează din cifrele 2–7 (prima cifră 1 sau 2 → anii 1900, altfel anii 2000);
-- **Gen** devine **Masculin** dacă prima cifră e 1 sau 5, altfel **Feminin**.
+- **Dată naștere** se completează din cifrele 2–7, cu secolul dat de prima cifră: 1 sau 2 → anii 1900,
+  3 sau 4 → anii 1800, 5 sau 6 → anii 2000. La prima cifră 7, 8 sau 9 (rezidenți străini) secolul nu se
+  poate deduce, deci data nașterii rămâne cea introdusă manual;
+- **Gen** devine **Masculin** la prima cifră 1, 3, 5 sau 7 și **Feminin** la 2, 4, 6 sau 8; la 9 rămâne
+  necompletat.
 
-Dacă modificați apoi data nașterii, CNP-ul se rescrie cu noua dată și cu cifra de control recalculată.
+CNP-ul tastat nu e niciodată rescris. Dacă modificați manual data nașterii pe un CNP valid (13 cifre,
+prima cifră 1–6) a cărui dată diferă, cifrele 2–7 se rescriu cu noua dată și cifra de control se
+recalculează. Pe un CNP invalid sau incomplet, data nașterii nu modifică nimic.
 
 ![Formularul unui contact nou, Persoană, Maria Ionescu, pe fila Date personale: CNP 2900315400018 marcat cu 1, data nașterii completată 15 mar. 1990 marcată cu 2 și genul Feminin marcat cu 3; câmpurile cărții de identitate goale](../static/description/02_cnp_completare_automata.png)
 
-Atenție: completarea automată **corectează tăcut cifra de control**. Un CNP de 13 cifre cu ultima cifră
-greșită (sau unul de 12 cifre) e rescris cu cifra de control calculată, fără niciun mesaj. Verificați CNP-ul
-după ieșirea din câmp: dacă ultima cifră s-a schimbat, CNP-ul introdus avea o greșeală de tastare,
-care poate fi și în altă cifră decât ultima (issue dhongu/deltatech#3921).
+Atenție: pentru că CNP-ul nu e corectat automat, o greșeală de tastare (cifră de control greșită, cifre în
+plus sau în minus) rămâne în câmp și e semnalată la salvare (pasul 3), nu la ieșirea din câmp.
 
 ### Pasul 3 — CNP invalid la salvare
 
-La salvarea unui contact **existent** cu un CNP invalid, Odoo refuză salvarea cu mesajul **Eroare de
+La salvarea unui contact, **existent sau nou**, cu un CNP invalid (cifră de control greșită, litere sau
+alte caractere, mai puțin sau mai mult de 13 cifre), Odoo refuză salvarea cu mesajul **Eroare de
 validare — CNP invalid**. Corectați CNP-ul (sau ștergeți-l) și salvați din nou. Un CNP gol e acceptat.
-
-În formular, eroarea apare practic doar la un CNP prea scurt (sub 8 caractere): de la 8 cifre
-în sus, completarea automată de la pasul 2 intervine înainte de salvare (vezi secțiunea 9). O cifră de
-control greșită dă eroarea doar la un import care modifică un contact existent.
 
 ![Fișa lui Andrei Popescu cu CNP-ul scurtat la 1850101, după butonul de salvare: fereastra Eroare de validare cu mesajul CNP invalid și butonul Închide, marcată cu 1](../static/description/03_cnp_invalid.png)
 
-La un contact **nou**, un CNP invalid nu oprește salvarea: contactul se salvează **fără CNP**, fără
-mesaj. La fel la importul de contacte noi; un import care actualizează contacte existente se oprește cu
-**CNP invalid**. Verificați după salvare că CNP-ul a rămas (issue dhongu/deltatech#3923).
+Excepție: la **importul de fișiere** (modul de instalare/import) validarea CNP e sărită, iar la contactele
+noi un CNP invalid este golit tăcut, fără mesaj. După un import, verificați că CNP-urile au rămas
+(issue dhongu/deltatech#3923).
 
 ### Pasul 4 — Mijlocul de transport
 
@@ -163,23 +172,29 @@ introdus e chiar al persoanei (modulul verifică doar lungimea și cifra de cont
 - [ ] Pe o persoană (Contact), fila **Date personale** apare; pe o firmă și pe o adresă de livrare nu.
 - [ ] CNP `2900315400018` pe un contact nou → **Dată naștere** 15.03.1990 și **Gen** Feminin.
 - [ ] CNP `1850101123451` → 01.01.1985, Masculin.
-- [ ] Schimbarea datei nașterii rescrie cifrele 2–7 ale CNP-ului și cifra de control.
+- [ ] CNP `3850101…` → data nașterii 1885 (anii 1800); `6050101…` → 2005, Feminin.
+- [ ] CNP care începe cu 7 → Gen Masculin, 8 → Feminin, data nașterii nemodificată; la 9, nici genul.
+- [ ] Schimbarea manuală a datei nașterii pe un CNP valid rescrie cifrele 2–7 și cifra de control; pe un
+      CNP invalid nu modifică nimic.
 - [ ] CNP `1850101` pe un contact existent → **Eroare de validare — CNP invalid**; CNP gol → salvare fără
       mesaj.
-- [ ] CNP `1850101123459` (cifră de control greșită) → după ieșirea din câmp devine `1850101123451`, fără
-      mesaj (comportamentul de la pasul 2).
+- [ ] CNP `1850101123459` (cifră de control greșită) rămâne neschimbat în câmp, iar la salvare, și pe un
+      contact nou, apare **CNP invalid**.
+- [ ] CNP cu litere, de 8–11 cifre sau cu luna 13 → fără eroare de server; la salvare, **CNP invalid**.
+- [ ] Fereastra unei persoane din fila **Contacte** a firmei arată grupul CI/CNP; adresa de livrare nu.
 - [ ] **Mijloc de transport** apare în **Vânzări & Achiziții → Diverse** pe persoană, nu pe firmă.
 - [ ] Filtrul **Livrare** arată doar adresele de livrare, **Facturare** doar pe cele de facturare.
 - [ ] Filtrul **Persoane** nu arată persoanele de contact ale firmelor.
+- [ ] Cu parametrul `contact.get_name_only` setat, persoana apare doar cu numele ei („Andrei Popescu"), iar
+      adresa de livrare a aceleiași firme păstrează firma („Agro Prod SRL, Depozit"); fără parametru,
+      persoana apare ca „Agro Prod SRL, Andrei Popescu".
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Eroare de validare — **CNP invalid** | La salvarea unui contact existent, CNP-ul e prea scurt (sub 8 caractere); la importul care modifică un contact existent, și cifra de control greșită | Corectați CNP-ul sau ștergeți-l |
-| Eroare Server Odoo, „string index out of range" | CNP de 8–11 cifre: completarea automată nu are destule cifre | Scrieți CNP-ul complet, de 13 cifre (issue dhongu/deltatech#3922) |
-| Eroare Server Odoo, „unconverted data remains" sau „does not match format" | Cifrele 2–7 nu formează o dată validă (de exemplu luna 13) sau CNP-ul conține litere | Verificați CNP-ul; cifrele 2–7 sunt data nașterii AAMMZZ (issue-urile dhongu/deltatech#3922 și #3379) |
-| (fără mesaj) CNP-ul dispare după salvare | Contact nou sau import de contacte noi cu CNP invalid: CNP-ul e golit tăcut | Corectați CNP-ul și salvați din nou |
+| Eroare de validare — **CNP invalid** | La salvare (contact existent sau nou), CNP-ul nu are 13 cifre sau are cifra de control greșită ori caractere care nu sunt cifre | Corectați CNP-ul sau ștergeți-l |
+| (fără mesaj) CNP-ul dispare după salvare | Doar la importul de fișiere: un CNP invalid pe un contact nou e golit tăcut | Corectați CNP-ul din fișierul de import și reimportați |
 
 ## 10. Capturi de ecran
 
@@ -204,18 +219,13 @@ Regenerare:
 
 ## 11. Observații pentru manual
 
-- Păstrați atenționarea de la pasul 2: completarea automată ascunde greșelile de tastare din CNP,
-  pentru că rescrie cifra de control. Miza e contabilă: CNP-ul ajunge drept cod fiscal al persoanei
-  fizice în exporturile WinMentor și ContWin. CNP-ul se verifică pe actul de identitate.
-- Calculul secolului și al genului ține cont doar de cifrele 1, 2, 5 și 6. La prima cifră 3, 4 (născuți
-  în anii 1800), 7, 8 sau 9 (rezidenți străini), anul nașterii iese greșit, în anii 2000 (de exemplu
-  `7850101…` dă anul 2085). Genul iese greșit la 3 și 7 (apare Feminin), iar la 9 nu se poate deduce.
-  Corectați-le manual (issue dhongu/deltatech#3924).
-- În fereastra care se deschide la clic pe o persoană din fila **Contacte** a unei firme, câmpurile de
-  CI și CNP **nu apar**, deși modulul le adaugă acolo. Datele personale se completează din fișa
-  persoanei (pasul 1) (issue dhongu/deltatech#3925).
-- Descrierea modulului menționează parametrul de sistem `contact.get_name_only` (numele contactului fără
-  firmă). În Odoo 19 parametrul nu mai are efect: persoana apare tot ca „Agro Prod SRL, Andrei Popescu" (issue dhongu/deltatech#3926).
+- CNP-ul nu mai e corectat automat: miza e contabilă, pentru că ajunge drept cod fiscal al persoanei
+  fizice în exporturile WinMentor și ContWin, iar validarea la salvare oprește un CNP greșit. CNP-ul se
+  verifică pe actul de identitate. La rezidenții străini (7, 8, 9) data nașterii se introduce manual.
+- Parametrul de sistem `contact.get_name_only` funcționează în Odoo 19: cu parametrul setat, un contact
+  de tip **Contact** apare doar cu numele persoanei („Andrei Popescu"), în loc de „Agro Prod SRL, Andrei
+  Popescu"; fără parametru, afișarea rămâne cea standard. Se aplică doar tipului **Contact**, nu și
+  adreselor de livrare sau facturare, nici firmei (issue dhongu/deltatech#3926).
 - Datele personale sunt vizibile oricui vede contactul. Dacă firma are nevoie de acces restrâns la CNP,
   se discută la implementare (nu e acoperit de modul).
 

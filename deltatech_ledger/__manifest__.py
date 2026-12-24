@@ -2,7 +2,7 @@
     "name": "Incoming and Outgoing Document Register",
     "summary": "Register of incoming and outgoing documents",
     "category": "Productivity",
-    "version": "19.0.0.1.1",
+    "version": "19.0.0.1.4",
     "author": "Terrabit, Voicu Stefan",
     "depends": ["base", "mail"],
     "website": "https://www.terrabit.ro",
@@ -17,6 +17,6 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
     "application": True,
 }

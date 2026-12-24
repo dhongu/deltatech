@@ -3,7 +3,7 @@
 {
     "name": "Batch Transfer Extension",
     "summary": "Batch transfer improvements",
-    "version": "19.0.0.0.8",
+    "version": "19.0.0.0.9",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",
@@ -19,5 +19,5 @@
     "consultant_sheet": "simple",
     "development_status": "Beta",
     "images": ["static/description/main_screenshot.png"],
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "danila12"],
 }

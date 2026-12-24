@@ -1,8 +1,9 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Transport Change",
-    "version": "19.0.0.1.9",
+    "version": "19.0.0.1.12",
     "license": "LGPL-3",
+    "maintainers": ["dhongu"],
     "category": "Technical",
     "summary": "Export configuration data to CSV in a Git module, to carry it between databases",
     "author": "Terrabit, Dorin Hongu",
@@ -21,4 +22,6 @@
     ],
     "installable": True,
     "application": False,
+    "development_status": "Beta",
+    "consultant_sheet": "full",
 }

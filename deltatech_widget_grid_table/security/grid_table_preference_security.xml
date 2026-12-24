@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ©  2026 Deltatech
+     See README.rst file on addons root folder for license details -->
+<odoo>
+    <record id="rule_deltatech_grid_table_preference_own" model="ir.rule">
+        <field name="name">Grid table preference: own rows</field>
+        <field name="model_id" ref="model_deltatech_grid_table_preference" />
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    </record>
+</odoo>

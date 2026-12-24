@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_vehicle_fitment"
+        name="Vehicle Fitments"
+        parent="sale.product_menu_catalog"
+        action="action_vehicle_fitment"
+        sequence="40"
+    />
+    <menuitem id="menu_vehicle_config" name="Vehicles" parent="sale.menu_sale_config" sequence="45">
+        <menuitem id="menu_vehicle_model" action="action_vehicle_model" sequence="10" />
+        <menuitem id="menu_vehicle_brand" action="action_vehicle_brand" sequence="20" />
+        <menuitem id="menu_vehicle_series" action="action_vehicle_series" sequence="30" />
+        <menuitem id="menu_vehicle_type" action="action_vehicle_type" sequence="40" />
+        <menuitem id="menu_vehicle_attribute" action="action_vehicle_attribute" sequence="50" />
+    </menuitem>
+</odoo>

@@ -6,7 +6,7 @@
 {
     "name": "Test System Indicator",
     "summary": "Set system status: test or production",
-    "version": "19.0.0.0.12",
+    "version": "19.0.0.0.14",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Tools",
@@ -20,6 +20,6 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
     "auto_install": False,
 }

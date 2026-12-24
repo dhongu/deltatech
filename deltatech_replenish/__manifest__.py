@@ -5,7 +5,7 @@
 {
     "name": "Replenish Vendor (Compatibility)",
     "summary": "Compatibility module: vendor choice in replenishment is now standard in Odoo 19",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Purchase",
@@ -15,5 +15,5 @@
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

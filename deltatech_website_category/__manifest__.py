@@ -5,7 +5,7 @@
     "name": "eCommerce Product Category",
     "category": "Website",
     "summary": "Archive eCommerce categories without deleting them",
-    "version": "19.0.1.1.2",
+    "version": "19.0.1.1.3",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
@@ -18,5 +18,6 @@
     },
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Alpha",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

@@ -35,4 +35,4 @@ account of the **SMS** service (create it if it is missing). On the form, fill i
 - Delivery reports are not received from the provider: a sent SMS stays
   *Pending* and never reaches *Delivered*.
 - The SMS account registration and sender-name verification flows of Odoo IAP
-  do not work while this module is installed.
+  are not replaced by the module: they keep calling Odoo IAP as usual.

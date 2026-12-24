@@ -11,6 +11,11 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import SQL
 
+# cate coduri ocupate se sar pe rand, inainte de a muta secventa
+CODE_SKIP_LIMIT = 1000
+# cat de departe de numarul curent cauta rezerva codul cel mai mare
+CODE_SYNC_WINDOW = 100000
+
 
 class ProductCategory(models.Model):
     _inherit = "product.category"
@@ -122,31 +127,50 @@ class ProductTemplate(models.Model):
 
     @api.model
     def _sync_code_sequence(self, sequence):
-        """Muta secventa peste cel mai mare numar deja folosit cu prefixul/sufixul ei.
+        """Rezerva pentru un bloc mare de coduri consecutive deja folosite.
 
-        Contorul secventei nu stie de codurile create pe alte cai (importuri de catalog,
-        renumerotari, coduri scrise manual), asa ca poate propune coduri deja folosite.
+        Muta secventa peste cel mai mare numar folosit cu prefixul/sufixul ei, dar doar in
+        fereastra [urmatorul, urmatorul + CODE_SYNC_WINDOW): un cod izolat, mult mai mare (import
+        vechi, cod scris de mana, produs arhivat), nu trebuie sa duca contorul dupa el.
         """
         if sequence.use_date_range:
             return
         prefix, suffix = sequence._get_prefix_suffix()
         pattern = "^" + re.escape(prefix) + "([0-9]{1,18})" + re.escape(suffix) + "$"
+        current = sequence.number_next_actual
         query = SQL(
-            "SELECT max(substring(default_code FROM %s)::bigint) FROM product_product WHERE default_code ~ %s",
-            pattern,
-            pattern,
+            """SELECT max(number) FROM (
+                   SELECT substring(default_code FROM %(pattern)s)::bigint AS number
+                     FROM product_product WHERE default_code ~ %(pattern)s
+               ) codes WHERE number >= %(low)s AND number < %(high)s""",
+            pattern=pattern,
+            low=current,
+            high=current + CODE_SYNC_WINDOW,
         )
         self.env.cr.execute(query)
         max_number = self.env.cr.fetchone()[0] or 0
-        if max_number >= sequence.number_next_actual:
+        if max_number >= current:
             sequence.sudo().write({"number_next_actual": max_number + 1})
 
     @api.model
     def _get_free_code(self, sequence):
+        """Urmatorul cod liber al secventei: sare doar peste codurile ocupate, nu peste cel mai mare."""
+        for _attempt in range(CODE_SKIP_LIMIT):
+            code = sequence.next_by_id()
+            if not code or not self._is_code_used(code):
+                return code
+        # bloc lung de coduri consecutive ocupate (de ex. dupa un import): se muta secventa in fereastra
+        self._sync_code_sequence(sequence)
         code = sequence.next_by_id()
         if code and self._is_code_used(code):
-            self._sync_code_sequence(sequence)
-            code = sequence.next_by_id()
+            raise UserError(
+                self.env._(
+                    "No free code found in the sequence %(sequence)s after the code %(code)s. "
+                    "Check the next number of the sequence.",
+                    sequence=sequence.display_name,
+                    code=code,
+                )
+            )
         return code
 
     @api.model
@@ -176,6 +200,11 @@ class ProductTemplate(models.Model):
         # doua produse create simultan nu trebuie sa primeasca acelasi cod
         self.env.cr.execute(SQL("SELECT pg_advisory_xact_lock(hashtext(%s))", "gs1_gtin:" + prefix))
         reference = self._get_gs1_last_reference(prefix) + 1
+        # la crearea in lot produsele nu sunt inca in baza de date: se continua
+        # dupa ultima referinta alocata in acelasi create (vezi ProductProduct.create)
+        pending = self.env.context.get("gs1_pending_references")
+        if pending is not None and prefix in pending:
+            reference = max(reference, pending[prefix] + 1)
         reference_length = 12 - len(prefix)
         if reference >= 10**reference_length:
             raise UserError(
@@ -184,6 +213,8 @@ class ProductTemplate(models.Model):
                     prefix=prefix,
                 )
             )
+        if pending is not None:
+            pending[prefix] = reference
         barcode = prefix + str(reference).zfill(reference_length) + "0"
         return self.env["barcode.nomenclature"].sanitize_ean(barcode)
 
@@ -293,6 +324,11 @@ class ProductProduct(models.Model):
     def create(self, vals_list):
         # In 18.0 this guard was absent — the sequence would overwrite any manually set default_code.
         # In 19.0 we preserve the manually set code (behavior kept intentionally).
+        # referintele GS1 alocate in acest lot, pe prefix -- produsele nu sunt inca in
+        # baza de date, deci fara ele toate ar primi acelasi GTIN
+        code_model = self.env["product.template"]
+        if "gs1_pending_references" not in self.env.context:
+            code_model = code_model.with_context(gs1_pending_references={})
         for vals in vals_list:
             if "default_code" not in vals or vals["default_code"] in ["/", "", False]:
                 categ_id = vals.get("categ_id")
@@ -301,7 +337,7 @@ class ProductProduct(models.Model):
                     categ = self.env["product.category"].browse(categ_id)
                     default_code = vals.get("default_code", False)
                     barcode = vals.get("barcode", False)
-                    values = self.env["product.template"].get_new_code(categ, default_code, barcode)
+                    values = code_model.get_new_code(categ, default_code, barcode)
                     vals.update(values)
                 elif "product_tmpl_id" in vals and vals.get("product_tmpl_id"):
                     # daca se creaza variante din tempalte ele nu o sa aiba categorie asa ca testam pe template daca are categorie de generare coduri
@@ -320,7 +356,7 @@ class ProductProduct(models.Model):
                         ignore_code_template = True
                     if categ:  # nu cred ca poate sa fie fata dar prefer sa nu aflu
                         if not template.default_code or ignore_code_template:
-                            values = self.env["product.template"].get_new_code(
+                            values = code_model.get_new_code(
                                 categ, vals.get("default_code", False), vals.get("barcode", False)
                             )
                             if force_code_template:

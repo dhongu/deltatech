@@ -56,3 +56,12 @@ class TestGenericPartnerRestriction(TransactionCase):
         payment = self._new_payment(self.regular_partner)
 
         self.assertEqual(payment.journal_id._origin, self.restricted_journal)
+
+    def test_restricted_journal_is_hidden_for_contact_of_generic_partner(self):
+        contact = self.env["res.partner"].create(
+            {"name": "Generic, Shop 1", "parent_id": self.generic_partner.id, "type": "contact"}
+        )
+        payment = self._new_payment(contact)
+
+        self.assertNotIn(self.restricted_journal, payment.available_journal_ids._origin)
+        self.assertEqual(payment.journal_id._origin, self.allowed_journal)

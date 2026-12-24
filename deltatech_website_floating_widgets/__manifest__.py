@@ -2,7 +2,7 @@
 # See README.rst file on addons root folder for license details
 {
     "name": "Website Floating Widgets",
-    "version": "19.0.0.0.3",
+    "version": "19.0.0.0.5",
     "category": "Website",
     "summary": "Floating widgets on the right side of the website",
     "author": "Terrabit, Voicu Stefan",
@@ -22,5 +22,5 @@
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "development_status": "Mature",
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["VoicuStefan2001", "dhongu"],
 }

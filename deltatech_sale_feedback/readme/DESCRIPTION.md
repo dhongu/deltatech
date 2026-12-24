@@ -10,23 +10,19 @@ a click on a rating link records the customer's rating for that product through 
 `/rate` page of Odoo.
 
 **Scheduled sending.** The *Request Feedback* scheduled action (inactive at install) runs once a day
-and sends the e-mail for the customer invoices dated a given number of days ago, 3 by default. The
+and sends the e-mail for the customer invoices dated a given number of days ago, 3 by default, only for
+the companies with *Email feedback after sale* enabled, each with its own *Email Template Request
+Feedback*. The
 delay is read from the `sale.days_request_feedback` system parameter
 (*Settings > Technical > Parameters > System Parameters*).
 
 **Manual sending.** On customer invoices, *Actions > Request feedback* sends the e-mail for the
 selected invoices.
 
-**Links on the company website.** When the invoice company has a website address, the module tries
-to build the links in the e-mail on that address instead of the database `web.base.url`.
+**Links on the company website.** When no website domain applies to the invoice, the links in the
+feedback e-mail are meant to use the company's *Website* address instead of `web.base.url`. The other e-mails are not changed by the module and keep the standard
+Odoo base URL.
 
 ## Limitations
 
-- On 19.0 the sending does not work: the code still calls `xmlid_to_res_id` and
-  `message_post_with_template`, which no longer exist in Odoo, so both the scheduled action and
-  *Request feedback* stop with an error. The subject, sender, recipient and language of the template
-  also use the old `${...}` syntax, which is no longer rendered.
-- The *Email feedback after sale* option and its e-mail template in *Sales > Configuration >
-  Settings* are stored but not used: the e-mail always uses the module's own template, whatever the
-  option says.
-- The scheduled action picks every customer invoice of that date, posted or not.
+- The scheduled action picks the customer invoices of that date, posted or not.

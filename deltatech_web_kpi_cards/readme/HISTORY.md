@@ -1,3 +1,14 @@
+## 19.0.1.2.2 (2026-12-14)
+
+- Category *Extra Tools* instead of *Hidden/Tools*, so the module is listed on the Odoo Apps Store.
+- No consultant sheet (`consultant_sheet: none`): a technical module for developers, with no
+  operator flow of its own.
+
+## 19.0.1.2.1 (2026-11-14)
+
+- Apps Store banner: the "Odoo Online" badge shows that the module has no Python code and installs on
+  Odoo Online.
+
 ## 19.0.1.2.0 (2026-09-30)
 
 - A card can also show a figure followed over time, each part drawn only when given: `delta`

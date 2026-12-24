@@ -1,7 +1,7 @@
 {
     "name": "Product Chatter Protection",
     "summary": "Restrict deletion of chatter messages on products unless user belongs to a special group",
-    "version": "19.0.1.0.7",
+    "version": "19.0.1.0.8",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -14,5 +14,5 @@
     "installable": True,
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

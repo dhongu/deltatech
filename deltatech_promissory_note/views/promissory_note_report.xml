@@ -21,16 +21,114 @@
 
     <template id="report_promissory_note">
         <t t-call="web.html_container">
-            <div class="page">
-
-            </div>
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Promissory Note <span t-field="o.name" /></h2>
+                        <table class="table table-sm o_main_table">
+                            <tbody>
+                                <tr>
+                                    <th>Status</th>
+                                    <td><span t-field="o.state" /></td>
+                                    <th>Type</th>
+                                    <td><span t-field="o.type" /></td>
+                                </tr>
+                                <tr>
+                                    <th>Issuer</th>
+                                    <td><span t-field="o.issuer_id" /></td>
+                                    <th>Beneficiary</th>
+                                    <td><span t-field="o.beneficiary_id" /></td>
+                                </tr>
+                                <tr>
+                                    <th>Bank Account Issuer</th>
+                                    <td>
+                                        <span t-field="o.acc_issuer" />
+                                        <br />
+                                        <span t-field="o.bank_issuer_id" />
+                                    </td>
+                                    <th>Bank Account Beneficiary</th>
+                                    <td>
+                                        <span t-field="o.acc_beneficiary" />
+                                        <br />
+                                        <span t-field="o.bank_beneficiary_id" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Amount</th>
+                                    <td>
+                                        <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                                    </td>
+                                    <th>Due Date</th>
+                                    <td><span t-field="o.date_due" /></td>
+                                </tr>
+                                <tr>
+                                    <th>Agreement</th>
+                                    <td><span t-field="o.agreement" /></td>
+                                    <th>Invoice</th>
+                                    <td><span t-field="o.invoice_id" /></td>
+                                </tr>
+                                <tr t-if="o.state == 'cashed'">
+                                    <th>Cashed Amount</th>
+                                    <td>
+                                        <span t-field="o.cashed_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                                    </td>
+                                    <th>Cashed Date</th>
+                                    <td><span t-field="o.cashed_date" /></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.note"><span t-field="o.note" /></p>
+                    </div>
+                </t>
+            </t>
         </t>
     </template>
     <template id="report_promissory_note_content">
         <t t-call="web.html_container">
-            <div class="page">
-
-            </div>
+            <t t-call="web.external_layout">
+                <t t-set="company" t-value="docs[:1].company_id" />
+                <div class="page">
+                    <h2>Promissory Notes Inventory</h2>
+                    <table class="table table-sm o_main_table">
+                        <thead>
+                            <tr>
+                                <th>Series and number</th>
+                                <th>Issuer</th>
+                                <th>Beneficiary</th>
+                                <th>Agreement</th>
+                                <th>Due Date</th>
+                                <th class="text-end">Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="o">
+                                <td><span t-field="o.name" /></td>
+                                <td><span t-field="o.issuer_id" /></td>
+                                <td><span t-field="o.beneficiary_id" /></td>
+                                <td><span t-field="o.agreement" /></td>
+                                <td><span t-field="o.date_due" /></td>
+                                <td class="text-end">
+                                    <span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}" />
+                                </td>
+                                <td><span t-field="o.state" /></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr t-foreach="docs.mapped('currency_id')" t-as="currency">
+                                <th colspan="5">Total</th>
+                                <th class="text-end">
+                                    <span
+                                        t-out="sum(docs.filtered(lambda n: n.currency_id == currency).mapped('amount'))"
+                                        t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                    />
+                                </th>
+                                <th />
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
         </t>
     </template>
 

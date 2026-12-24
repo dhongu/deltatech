@@ -11,32 +11,31 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 
 ## 1. Scop business
 
-Odoo convertește o factură în valută la cursul oficial din ziua facturii. În practică, uneori factura
-trebuie înregistrată la alt curs: cursul BCE în loc de cel BNR, cursul băncii prin care se face
-decontarea, sau cursul din factura furnizorului. Modulul adaugă pe factură un câmp de **curs propriu**:
+Odoo convertește o factură în valută la cursul oficial din ziua facturii. În unele țări,
+factura poate fi înregistrată la alt curs, de exemplu cel convenit în contract. Modulul adaugă pe factură un câmp de **curs propriu**:
 când este completat, toate valorile în lei ale facturii (liniile, TVA-ul, totalurile, nota contabilă)
 se calculează la acest curs, nu la cursul zilei. Când este golit, factura revine la cursul oficial.
 
+**Modulul nu este destinat companiilor care țin contabilitatea în România** (vezi secțiunea 2).
+
 ## 2. Bază legală și context
 
-Codul fiscal (Legea 227/2015), **art. 290**, stabilește cursul de schimb folosit pentru baza de
-impozitare a TVA în cazul operațiunilor în valută: ultimul curs comunicat de BNR sau ultimul curs
-publicat de BCE, din data exigibilității taxei; cursul băncii prin care se efectuează decontările se
-poate folosi doar dacă în contract s-a prevăzut acest lucru (art. 290 alin. (2), teza finală).
-Normele metodologice (HG 1/2016, Titlul VII, pct. 35) precizează ce înseamnă „ultimul curs BNR” și ce
-curs se păstrează la facturile de avans. Textul de ajutor al câmpului amintește această regulă.
-Modulul nu verifică ce curs se introduce: răspunderea alegerii cursului rămâne a contabilului.
+La companiile din România, câmpul se lasă gol:
 
-Cursul propriu schimbă **toate** valorile în lei ale facturii, nu doar baza TVA: creanța sau datoria,
-venitul sau cheltuiala și TVA-ul se înregistrează la cursul ales, iar diferențele de curs de la
-încasare sau plată se calculează față de acest curs.
+- **Contabilitate:** tranzacția în valută se înregistrează la cursul comunicat de BNR la data
+  efectuării operațiunii (**OMFP 1802/2014, pct. 319**). Dacă factura a preluat un curs greșit, se
+  corectează data facturii sau cursul BNR din tabela de cursuri.
+- **TVA:** **art. 290 alin. (2)** din Codul fiscal (Legea 227/2015) permite și cursul BCE sau cursul
+  băncii prin care se face decontarea, când contractul prevede acest lucru, dar numai pentru baza de
+  impozitare. Modulul aplică un singur curs întregii facturi, deci nu acoperă acest caz.
+- **Import de bunuri:** cursul vamal se folosește în DVI, nu pe factura furnizorului extern.
 
-Din punct de vedere contabil, OMFP 1802/2014 pct. 319 cere înregistrarea inițială a tranzacției în
-valută la cursul BNR de la data operațiunii; art. 290 din Codul fiscal permite cursul BCE sau al
-băncii doar pentru baza TVA. Dacă introduceți alt curs decât cel BNR, toată nota facturii (creanța
-sau datoria, venitul sau cheltuiala) se înregistrează la acel curs: stabiliți tratamentul cu
-contabilul. Diferența față de cursul BNR se închide la încasare sau plată și la reevaluarea de final
-de lună (665 / 765).
+Textul de ajutor al câmpului amintește această regulă. Modulul nu verifică ce curs se introduce:
+răspunderea rămâne a contabilului.
+
+Cursul propriu schimbă **toate** valorile în lei ale facturii: creanța sau datoria, venitul sau
+cheltuiala și TVA-ul. Diferențele de curs de la încasare sau plată și de la reevaluarea de final de
+lună (665 / 765) se calculează față de acest curs.
 
 ## 3. Utilizatori și roluri
 
@@ -178,7 +177,7 @@ propriu; modulul nu le modifică direct.
 confirmată, păstrarea cursului pe nota de credit, revenirea la cursul oficial când câmpul se golește,
 refuzarea cursului propriu pe notele contabile.
 
-**Ce rămâne manual:** alegerea și introducerea cursului corect, conform art. 290 din Codul fiscal.
+**Ce rămâne manual:** alegerea și introducerea cursului; la companiile din România, câmpul se lasă gol.
 
 ## 8. Verificări pentru consultant
 
@@ -230,7 +229,7 @@ Regenerare:
 - Cursul se introduce ca **lei pentru o unitate de valută** (5,0000), nu invers.
 - În interfața în română câmpul se numește tot **Curs valutar**, ca și cursul standard al facturii;
   manualul îl indică prin poziția lui (tabul **Alte informații**, grupul **Contabilitate**).
-- Trimiterea la art. 290 din Codul fiscal se păstrează: modulul nu validează cursul ales.
+- Modulul nu este destinat companiilor din România și nu validează cursul introdus.
 - Cursul propriu se aplică **doar pe facturi** (de client și de furnizor, inclusiv notele de credit).
   Notele contabile folosesc întotdeauna cursul oficial; cursul propriu pe o notă contabilă este
   refuzat, iar stornarea unei note contabile nu preia un curs propriu.

@@ -6,7 +6,7 @@
 {
     "name": "Price Change",
     "summary": "Track list price changes, price change report and document",
-    "version": "19.0.1.2.3",
+    "version": "19.0.1.2.4",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules",
@@ -24,5 +24,5 @@
     "images": ["images/main_screenshot.png"],
     "installable": True,
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

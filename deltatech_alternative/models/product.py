@@ -18,12 +18,25 @@ _logger = logging.getLogger(__name__)
 _CODE_SEPARATOR_RE = re.compile(r"[;,]+")
 
 
+def _int_param(get_param, key, default):
+    """Integer system parameter; ``default`` when missing or not a number."""
+    try:
+        return int(get_param(key, default))
+    except (TypeError, ValueError):
+        return default
+
+
 def _name_search_alternative(model, res, name, domain, operator, limit, code_path):
     """Append to ``res`` the records of ``model`` whose alternative code matches ``name``.
 
     The caller's domain (sale_ok, category, company...) and the record rules
     still apply: the alternative code is only one more condition of the search
     on ``model``, not a separate search on ``product.alternative``.
+
+    ``alternative.length_min`` (default 3) is the minimum length of the text
+    searched in the alternative codes: a shorter text cannot use the trigram
+    index and would scan the whole table. ``alternative.limit`` (default 10)
+    caps the number of records added by alternative code; 0 means no cap.
     """
     if not name or operator in Domain.NEGATIVE_OPERATORS:
         return res
@@ -32,8 +45,13 @@ def _name_search_alternative(model, res, name, domain, operator, limit, code_pat
     get_param = model.env["ir.config_parameter"].sudo().get_param
     if not safe_eval(get_param("alternative.search_name", "False")):
         return res
+    if len(name.strip()) < _int_param(get_param, "alternative.length_min", 3):
+        return res
 
     left = limit - len(res) if limit else None
+    alt_limit = _int_param(get_param, "alternative.limit", 10)
+    if alt_limit > 0:
+        left = min(left, alt_limit) if left else alt_limit
     alt_domain = Domain(domain or Domain.TRUE) & Domain(code_path, operator, name)
     if res:
         alt_domain &= Domain("id", "not in", [r[0] for r in res])
@@ -62,7 +80,7 @@ class ProductTemplate(models.Model):
             if not product.alternative_ids:
                 product.alternative_ids = self.env["product.alternative"].create({"name": product.alternative_code})
 
-    @api.depends("alternative_ids")
+    @api.depends("alternative_ids", "alternative_ids.name", "alternative_ids.hide", "alternative_ids.sequence")
     def _compute_alternative_code(self):
         for product in self:
             codes = []

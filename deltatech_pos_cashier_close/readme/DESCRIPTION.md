@@ -1,6 +1,7 @@
 With *Log in with Employees*, Odoo keeps **Close Register** for the managers, together with
-cash in/out, payment editing, product creation and price changes. To let the cashier who
-worked the shift close it, you would have to give all of them.
+other manager rights such as editing payments, creating products and, with *Price Control*,
+changing prices. To let the cashier who worked the shift close it, you would have to give all
+of them.
 
 This module moves only the button:
 
@@ -13,3 +14,5 @@ This module moves only the button:
   it to the cashiers where the shop runs on shifts.
 
 The option is on by default: installing the module is the decision.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

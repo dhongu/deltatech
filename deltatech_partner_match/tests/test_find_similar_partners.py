@@ -5,6 +5,8 @@ from unittest.mock import patch
 
 from odoo.tests import TransactionCase, tagged
 
+from ..tools import partner_match as pm
+
 
 @tagged("post_install", "-at_install")
 class TestFindSimilarPartners(TransactionCase):
@@ -49,6 +51,12 @@ class TestFindSimilarPartners(TransactionCase):
             result = self._find({"name": "Ion Pmatchescu", "phone": "+40722914456"})
         self.assertEqual({item["partner"] for item in result}, {self.ion, self.ana})
 
+    def test_phone_without_phonenumbers(self):
+        """Without phonenumbers, phone_sanitized keeps the typed number: the digits are compared."""
+        with patch.object(pm, "phonenumbers", None):
+            result = self._find({"name": "Ion Pmatchescu", "phone": "0040722914456"})
+        self.assertEqual({item["partner"] for item in result}, {self.ion, self.ana})
+
     def test_email_and_vat(self):
         result = self._find({"name": "Maria", "email": "maria.pmatch@example.com"})
         self.assertEqual([item["partner"] for item in result], [self.maria])
@@ -66,6 +74,14 @@ class TestFindSimilarPartners(TransactionCase):
         result = self._find(values, domain=[("is_company", "=", False)])
         self.assertEqual({item["partner"] for item in result}, {self.ion, self.ana})
         self.assertEqual(len(self._find(values, limit=1)), 1)
+
+    def test_limit_keeps_the_best(self):
+        """The limit is applied after the scoring: the best candidate is never cut."""
+        values = {"name": "Ion Pmatchescu", "phone": "0722914456"}
+        best = self._find(values)[0]["partner"]
+        self.assertEqual(best, self.ion)
+        # the default order (by name) puts Ana first, scored lower
+        self.assertEqual([item["partner"] for item in self._find(values, limit=1)], [self.ion])
 
     def test_no_strong_key(self):
         self.assertEqual(self._find({"name": "Ion Pmatchescu"}), [], "a name alone selects nobody")

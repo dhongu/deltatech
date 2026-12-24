@@ -123,3 +123,9 @@ msgstr "Greutate minimă"
 #: model_terms:ir.ui.view,arch_db:deltatech_website_delivery_and_payment.view_delivery_carrier_form
 msgid "Weight limits"
 msgstr "Limite greutate"
+
+#. module: deltatech_website_delivery_and_payment
+#. odoo-python
+#: code:addons/deltatech_website_delivery_and_payment/controllers/payment.py:0
+msgid "This payment method is not available for your order."
+msgstr "Această metodă de plată nu este disponibilă pentru comanda dvs."

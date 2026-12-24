@@ -18,7 +18,7 @@ msgstr ""
 #. module: deltatech_invoice_delivery
 #: model:ir.model.fields,field_description:deltatech_invoice_delivery.field_sale_order__from_invoice_id
 msgid "Generated from the invoice"
-msgstr "Generat din factură"
+msgstr "Generat din factura"
 
 #. module: deltatech_invoice_delivery
 #: model:ir.model,name:deltatech_invoice_delivery.model_account_move
@@ -76,8 +76,11 @@ msgstr ""
 #. module: deltatech_invoice_delivery
 #. odoo-python
 #: code:addons/deltatech_invoice_delivery/models/sale.py:0
-msgid "%(product)s: available %(available)s %(uom)s, requested %(requested)s %(uom)s"
-msgstr "%(product)s: disponibil %(available)s %(uom)s, cerut %(requested)s %(uom)s"
+msgid ""
+"%(product)s: available %(available)s %(uom)s, requested %(requested)s "
+"%(uom)s"
+msgstr ""
+"%(product)s: disponibil %(available)s %(uom)s, cerut %(requested)s %(uom)s"
 
 #. module: deltatech_invoice_delivery
 #. odoo-python
@@ -92,5 +95,5 @@ msgid ""
 "The invoice cannot be posted, the stock is not enough:\n"
 "%s"
 msgstr ""
-"Factura nu poate fi validată, stocul nu este suficient:\n"
+"Factura nu poate fi validată, deoarece stocul este insuficient:\n"
 "%s"

@@ -1,5 +1,7 @@
 from odoo.tests.common import TransactionCase
 
+from odoo.addons.deltatech_product_category import post_init_hook
+
 
 class TestProductCategory(TransactionCase):
     def setUp(self):
@@ -72,3 +74,10 @@ class TestProductCategory(TransactionCase):
         settings.set_values()
         self.assertFalse(goods.company_id, "The standard categories must stay without a company")
         self.assertTrue(self.env.ref("deltatech_product_category.product_category_comp_rule").active)
+
+    def test_post_init_hook_keeps_existing_categories_shared(self):
+        category = self.env["product.category"].create({"name": "Existing Category"})
+        self.assertEqual(category.company_id, self.env.company, "A new category gets the current company")
+        post_init_hook(self.env)
+        self.assertFalse(category.company_id, "The categories existing at installation must stay shared")
+        self.assertFalse(self.product_category.company_id)

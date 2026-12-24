@@ -4,7 +4,7 @@
 {
     "name": "Agreement Management",
     "summary": "Manage agreements numbers, date, state",
-    "version": "19.0.0.0.8",
+    "version": "19.0.0.0.9",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Services/Agreement",
@@ -19,5 +19,5 @@
     "images": ["static/description/main_screenshot.png"],
     "application": False,
     "development_status": "Production/Stable",
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "danila12"],
 }

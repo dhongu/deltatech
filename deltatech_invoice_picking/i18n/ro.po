@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2022-08-24 05:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -18,7 +19,7 @@ msgstr ""
 #. module: deltatech_invoice_picking
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_stock_picking__account_move_id
 msgid "Account Move"
-msgstr "Factura"
+msgstr "Factură"
 
 #. module: deltatech_invoice_picking
 #: model:ir.model,name:deltatech_invoice_picking.model_stock_picking_batch
@@ -33,12 +34,12 @@ msgstr "Factură"
 #. module: deltatech_invoice_picking
 #: model:ir.actions.server,name:deltatech_invoice_picking.action_picking_supplier_invoice
 msgid "Create Purchase Invoices"
-msgstr "Creează factură furnizor"
+msgstr "Creează facturi de achiziție"
 
 #. module: deltatech_invoice_picking
 #: model:ir.actions.server,name:deltatech_invoice_picking.action_picking_invoice
 msgid "Create Sale Invoices"
-msgstr "Creează factură vânzare"
+msgstr "Creează facturi de vânzare"
 
 #. module: deltatech_invoice_picking
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_account_bank_statement_line__from_pickings
@@ -57,7 +58,7 @@ msgstr "Creat din transferuri"
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_stock_picking__display_name
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_stock_picking_batch__display_name
 msgid "Display Name"
-msgstr "Afiseaza nume"
+msgstr "Nume afișat"
 
 #. module: deltatech_invoice_picking
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_sale_order__force_invoice_order
@@ -74,7 +75,7 @@ msgstr "Facturează cantitatea comandată"
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_stock_picking__id
 #: model:ir.model.fields,field_description:deltatech_invoice_picking.field_stock_picking_batch__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_invoice_picking
 #: model_terms:ir.ui.view,arch_db:deltatech_invoice_picking.view_batch_form_invoice
@@ -123,7 +124,7 @@ msgstr "Linie comandă de achiziție"
 #. module: deltatech_invoice_picking
 #: model:ir.model,name:deltatech_invoice_picking.model_sale_advance_payment_inv
 msgid "Sales Advance Payment Invoice"
-msgstr "Factura Vânzare cu Plată în Avans"
+msgstr "Factură Vânzare cu Plată în Avans"
 
 #. module: deltatech_invoice_picking
 #: model:ir.model,name:deltatech_invoice_picking.model_sale_order
@@ -155,7 +156,7 @@ msgstr "De facturat"
 #. module: deltatech_invoice_picking
 #: model:ir.model,name:deltatech_invoice_picking.model_stock_picking
 msgid "Transfer"
-msgstr ""
+msgstr "Transfer"
 
 #. module: deltatech_invoice_picking
 #: code:addons/deltatech_invoice_picking/models/account_move.py:0

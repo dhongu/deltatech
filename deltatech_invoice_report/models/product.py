@@ -8,6 +8,7 @@ from odoo.tools import SQL
 class ProductInvoiceHistory(models.TransientModel):
     _name = "product.invoice.history"
     _description = "product.invoice.history"
+    _order = "year desc"
 
     template_id = fields.Many2one("product.template")
     year = fields.Char(string="Year")
@@ -19,11 +20,20 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     invoice_history = fields.One2many("product.invoice.history", "template_id")
-    last_sale_date = fields.Date()
-    last_invoice_history_computed = fields.Datetime(string="Last Computed Invoice History")
+    last_invoice_history_computed = fields.Datetime(string="Last Computed Invoice History", readonly=True)
 
     def refresh_invoice_history(self):
         self._compute_invoice_history_sql()
+        # Set in SQL, like the history itself: the cron refreshes every product at once.
+        now = fields.Datetime.now()
+        if self.ids:
+            query = SQL(
+                "UPDATE product_template SET last_invoice_history_computed = %s WHERE id IN %s", now, tuple(self.ids)
+            )
+        else:
+            query = SQL("UPDATE product_template SET last_invoice_history_computed = %s", now)
+        self.env.cr.execute(query)
+        self.env["product.template"].invalidate_model(["last_invoice_history_computed"])
 
     def _compute_invoice_history_sql(self):
         """Rebuild the yearly net quantities invoiced, in the unit of the product.
@@ -67,72 +77,11 @@ class ProductTemplate(models.Model):
             )
         )
 
-    def _compute_invoice_history(self):
-        for template in self:
-            products = template.product_variant_ids
-            domain = [
-                ("move_type", "in", ["out_invoice", "out_refund"]),
-                ("product_id", "in", products.ids),
-            ]
-            groups_out = self.env["account.invoice.report"]._read_group(
-                domain=domain,
-                groupby=["invoice_date:year"],
-                aggregates=["quantity:sum"],
-            )
-
-            domain = [
-                ("move_type", "in", ["in_invoice", "in_refund"]),
-                ("product_id", "in", products.ids),
-            ]
-            groups_in = self.env["account.invoice.report"]._read_group(
-                domain=domain,
-                groupby=["invoice_date:year"],
-                aggregates=["quantity:sum"],
-            )
-
-            history = {}
-            for period, quantity in groups_out:
-                year = str(period.year) if period else False
-                history[year] = {
-                    "template_id": template.id,
-                    "year": year,
-                    "qty_out": quantity,
-                }
-
-            for period, quantity in groups_in:
-                year = str(period.year) if period else False
-                if year in history:
-                    history[year]["qty_in"] = -1 * quantity
-                else:
-                    history[year] = {
-                        "template_id": template.id,
-                        "year": year,
-                        "qty_in": -1 * quantity,
-                    }
-            history_values = list(history.values())
-            invoice_history = self.env["product.invoice.history"].create(history_values)
-            template.invoice_history = invoice_history
-
     def _cron_invoice_history(self):
         self.refresh_invoice_history()
 
     def action_view_invoice(self):
-        action = self.env["ir.actions.actions"]._for_xml_id("account.action_account_invoice_report_all")
-        products = self.env["product.product"]
-        for template in self:
-            products |= template.product_variant_ids
-        action["context"] = {
-            "group_by": ["date:year"],
-            "measures": ["product_qty", "price_average"],
-            "col_group_by": ["move_type"],
-            "group_by_no_leaf": 1,
-            "search_disable_custom_filters": True,
-        }
-        action["domain"] = [
-            ("move_type", "in", ["out_invoice", "out_refund"]),
-            ("product_id", "in", products.ids),
-        ]
-        return action
+        return self.product_variant_ids._action_view_invoice_analysis()
 
 
 class ProductProduct(models.Model):
@@ -142,15 +91,19 @@ class ProductProduct(models.Model):
         return self.product_tmpl_id.refresh_invoice_history()
 
     def action_view_invoice(self):
+        return self._action_view_invoice_analysis()
+
+    def _action_view_invoice_analysis(self):
+        """Open Invoice Analysis on the sales invoices of these products, by year and move type."""
         action = self.env["ir.actions.actions"]._for_xml_id("account.action_account_invoice_report_all")
         action["context"] = {
-            "group_by": ["date:year"],
-            "measures": ["product_qty", "price_average"],
-            "col_group_by": ["move_type"],
-            "group_by_no_leaf": 1,
+            "search_default_current": 1,
+            "group_by": ["invoice_date:year"],
+            "pivot_measures": ["quantity", "price_subtotal"],
+            "pivot_column_groupby": ["move_type"],
+            "graph_measure": "quantity",
             "search_disable_custom_filters": True,
         }
-
         action["domain"] = [
             ("move_type", "in", ["out_invoice", "out_refund"]),
             ("product_id", "in", self.ids),

@@ -1,12 +1,13 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Many2one Badge Widget",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.1.1",
     "category": "Web",
     "summary": "Many2one field widget displayed as colored badge, similar to many2many_tags",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "LGPL-3",
+    "maintainers": ["dhongu"],
     "consultant_sheet": "full",
     "depends": ["web"],
     "assets": {

@@ -23,6 +23,11 @@ is written to `<module>/data/<model>.csv`, the file is added to the `data` list 
 module's `__manifest__.py` and the module version is increased. All the configurations
 of one repository go into a single commit, pushed to the branch.
 
+**One file per configuration**: the first configuration of a model on a repository
+writes `data/<model>.csv`; the next ones write `data/<model>-<id>.csv`, so two
+configurations of the same model do not overwrite each other. The name is stored in
+**Export File** at the first successful export and reused afterwards.
+
 **Trace in the chatter**: each configuration keeps the generated CSV as an attachment
 in its chatter, with the result of the push. A rejected push is reported as a failure
 and **Last Export** is updated only for the configurations that reached the
@@ -36,7 +41,7 @@ installed on the server.
 ## Limitations
 
 - The export format is CSV only.
-- Only HTTPS with a user name and token works. The **SSH Key** credential type, the
+- Only HTTPS with a user name and token works (the default of a new repository). The **SSH Key** credential type, the
   **SSH Private Key** field and the **Local Path** field are stored but not used.
 - A configuration cannot be exported without a repository: there is no plain download
   of the CSV.

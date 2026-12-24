@@ -10,12 +10,13 @@ class AccountInvoice(models.Model):
     _inherit = "account.move"
 
     def show_pallets_status(self):
+        self.ensure_one()
         pallet_category = self.env["product.category"].search([("pallet", "=", True)])
         pallet_product = self.env["product.product"].search([("categ_id", "in", pallet_category.ids)])
 
         done_states = self.env["sale.report"]._get_done_states()
         domain = [
-            ("partner_id", "=", self.partner_id.id),
+            ("commercial_partner_id", "=", self.commercial_partner_id.id),
             ("product_id", "in", pallet_product.ids),
             ("state", "in", done_states),
         ]

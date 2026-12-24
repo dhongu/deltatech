@@ -10,6 +10,7 @@ from reportlab.graphics.barcode import createBarcodeDrawing
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
+from odoo.tools.barcode import check_barcode_encoding
 
 _logger = logging.getLogger(__name__)
 
@@ -335,15 +336,30 @@ class ProductProductLabelLine(models.TransientModel):
     price = fields.Float(compute="_compute_price")
     price_incl = fields.Float("Price incl. Taxes", compute="_compute_price_incl", digits="Product Price")
     currency_id = fields.Many2one("res.currency", compute="_compute_price_incl")
+    unit_price_incl = fields.Float("Unit Price incl. Taxes", compute="_compute_unit_price_incl", digits="Product Price")
+    unit_price_uom_id = fields.Many2one("uom.uom", compute="_compute_unit_price_incl")
+    deposit = fields.Float("Deposit", compute="_compute_deposit", digits="Product Price")
 
     def _compute_barcode_image(self):
         for line in self:
             line.barcode_image = False
-            if line.product_id.barcode:
+            barcode = line.product_id.barcode
+            if barcode and check_barcode_encoding(barcode, "ean13"):
                 barcode_image = createBarcodeDrawing(
                     "EAN13",
-                    value=line.product_id.barcode,
+                    value=barcode,
                     width=200,
+                    height=100,
+                    humanReadable=True,
+                )
+            elif barcode:
+                # EAN-13 keeps only the first 12 digits and recomputes the check digit, so an
+                # internal code with a wrong one (or of another length) would print as a
+                # different code, possibly another product's. Code128 prints it as it is.
+                barcode_image = createBarcodeDrawing(
+                    "Code128",
+                    value=barcode,
+                    width=600,
                     height=100,
                     humanReadable=True,
                 )
@@ -384,6 +400,7 @@ class ProductProductLabelLine(models.TransientModel):
                 location_line = location_lines[0]
         return location_line
 
+    @api.depends("product_id", "label_id.pricelist_id")
     def _compute_price(self):
         for label_line in self:
             if not label_line.product_id:
@@ -406,6 +423,36 @@ class ProductProductLabelLine(models.TransientModel):
             taxes = product.taxes_id.filtered(lambda t, c=company: t.company_id in c.parent_ids)
             line.currency_id = currency
             line.price_incl = taxes.compute_all(line.price, currency, product=product)["total_included"]
+
+    @api.depends("price_incl", "product_id")
+    def _compute_unit_price_incl(self):
+        # price per unit of measure (kg, l, m...), shown next to the selling price (Directive 98/6/EC, art. 3);
+        # not printed when it equals the selling price
+        for line in self:
+            line.unit_price_incl = 0.0
+            line.unit_price_uom_id = False
+            tmpl = line.product_id.product_tmpl_id
+            ref_uom = tmpl.label_unit_price_uom_id
+            if not ref_uom or not line.price_incl or tmpl.label_net_content <= 0 or not tmpl.label_net_content_uom_id:
+                continue
+            if not tmpl.label_net_content_uom_id._has_common_reference(ref_uom):
+                continue
+            content = tmpl.label_net_content_uom_id._compute_quantity(tmpl.label_net_content, ref_uom, round=False)
+            if not content or abs(content - 1.0) < 1e-9:
+                continue
+            line.unit_price_incl = line.price_incl / content
+            line.unit_price_uom_id = ref_uom
+
+    def _get_label_deposit(self):
+        """Hook: returning guarantee (for example the Romanian SGR) of the product, printed apart from
+        the price. Bridge modules override it; the base module has no deposit."""
+        self.ensure_one()
+        return 0.0
+
+    @api.depends("product_id")
+    def _compute_deposit(self):
+        for line in self:
+            line.deposit = line._get_label_deposit()
 
     def get_barcode_url(self, code_format="Code128", barcode="", width=200, height=60, humanreadable=1, quiet=0):
         self.ensure_one()

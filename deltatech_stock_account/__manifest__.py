@@ -5,7 +5,7 @@
 {
     "name": "Stock Account Extension",
     "summary": "Transfer value in the transfers list, category account propagation, cost change control",
-    "version": "19.0.1.0.10",
+    "version": "19.0.1.0.12",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules",
@@ -15,5 +15,5 @@
     "data": ["security/service_security.xml", "views/product_category_view.xml", "views/stock_picking_view.xml"],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

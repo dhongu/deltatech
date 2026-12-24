@@ -1,7 +1,7 @@
 {
     "name": "Website Cost Price Protection",
     "summary": "Prevent adding to cart if price is lower than cost price",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.5",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Website/Website",
@@ -14,5 +14,5 @@
     "consultant_sheet": "full",
     "installable": True,
     "development_status": "Beta",
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

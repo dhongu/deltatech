@@ -3,5 +3,6 @@
   "summary": "Hide chosen attribute values in the shop",
   "icon": "bag",
   "lang": "en",
-  "features": ["Visible / Hidden flag per value", "Hidden values left out on product page", "Back office unchanged"]
+  "features": ["Visible / Hidden flag per value", "Hidden values left out on product page", "Back office unchanged"],
+  "screenshot": "abstract"
 }

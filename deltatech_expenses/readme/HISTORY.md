@@ -1,4 +1,61 @@
+## 19.0.3.12.9 (2026-12-23)
+
+- Fix: an advance in foreign currency revalued at month end (`l10n_ro_currency_revaluation`) is now
+  settled against its revalued amount. Before, the expense report booked the exchange difference
+  from the rate of the advance: the gain or loss was recorded twice and 542 kept a balance in
+  company currency (#4844). Reports validated earlier are not changed. If an advance is entered after
+  the revaluation of its month, redo that revaluation first: cancel it, delete it, create a new one.
+
+## 19.0.3.12.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # Changelog
+
+## 19.0.3.12.7 (2026-12-03)
+
+- Fix: the 19.0.3.0.0 migration from partners to employees now works per deduction company: the
+  employee is searched and created in the company of the deduction and the update only touches the
+  deductions of that company, instead of giving one employee to the deductions of all companies
+  that share a work contact (#3385).
+
+## 19.0.3.12.6 (2026-11-28)
+
+- The totals of an expenses deduction (**Total Amount**, **Vouchers Amount**, **Total Diem** and
+  **Difference**) now depend on the tax and subtotal amounts of the lines, so editing the amount of an
+  existing line no longer leaves stale totals in the cache of the same transaction.
+
+## 19.0.3.12.5 (2026-11-26)
+
+- Moving a **supplier payment allocation** to a line of a done or cancelled deduction is refused, as
+  on create: the destination deduction is now checked as well as the source one (#3975).
+
+## 19.0.3.12.4 (2026-11-20)
+
+- An expense entered with the **gross receipt amount** and a single percentage tax excluded from price
+  keeps the receipt total: the one-cent rounding difference between the rounded base and the recomputed
+  VAT is absorbed in the VAT of the draft receipt, so a settlement with an advance equal to the receipt
+  no longer generates a cash move for a non-existent difference. Open settlements are recomputed on update.
+
+## 19.0.3.12.3 (2026-11-20)
+
+- An **Employee** without any accounting group can create and open an expenses deduction again: the
+  default cash/diem journal, the settlement mode change and the currency of the journal no longer need
+  read access to journals (no more "You are not allowed to access 'Journal'"), and the form hides the
+  journal fields from those without accounting rights. The employee gets no extra rights.
+
+## 19.0.3.12.2 (2026-11-18)
+
+- **Invalidate** works again for an expense accountant without full accounting rights when the
+  enterprise Accountant app is installed: cancelling the posted entries, receipts and payments no
+  longer stops with "Validated entries can only be changed by your accountant."
+
+## 19.0.3.12.1 (2026-11-18)
+
+- The per diem entry debits the header per diem as included in **Total Diem** (without the Per Diem
+  lines) instead of days × daily rate, so it stays balanced with the 542 credit when a module takes a
+  part out of the report (the taxable per diem paid through payroll by
+  `l10n_ro_expense_allowance_payroll`).
 
 ## 19.0.3.12.0 (2026-11-10)
 

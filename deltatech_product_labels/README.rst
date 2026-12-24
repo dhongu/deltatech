@@ -19,9 +19,9 @@ Product Labels
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_labels/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-23%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_labels
-    :alt: 17 automated tests · 84% code coverage
+    :alt: 23 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -57,6 +57,45 @@ Features:
 
 Changelog
 =========
+
+19.0.1.4.0 (2026-12-22)
+-----------------------
+
+- The shelf labels print the **price per unit of measure** (for example
+  per kg or per l), computed from the net content set on the product
+  (**Shelf label** group of the product form). It is printed next to the
+  price with VAT, and not printed when it equals the selling price
+  (Directive 98/6/EC, art. 3).
+- New hook ``_get_label_deposit()`` on the label line: a bridge module
+  returns the guarantee (for example the Romanian SGR), printed apart
+  from the price. The base module has no deposit. Refs #4037.
+
+19.0.1.3.6 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
+
+19.0.1.3.5 (2026-11-27)
+-----------------------
+
+- A barcode that is not a valid EAN-13 is printed on the label as it is,
+  in Code128. It was drawn as EAN-13, which recomputes the last digit:
+  an internal code with a wrong check digit came out as a different
+  code, sometimes another product's (5555500000372 printed as
+  5555500000371), and a code with letters stopped the report.
+
+19.0.1.3.4 (2026-11-12)
+-----------------------
+
+- The price of a new label line is computed as soon as the product is
+  chosen, not only after printing.
+
+19.0.1.3.3 (2026-11-12)
+-----------------------
+
+- Adding a new label line no longer fails when a price list is selected:
+  the price is computed only after a product is chosen.
 
 19.0.1.3.2 (2026-10-22)
 -----------------------
@@ -151,6 +190,17 @@ Authors
 
 Maintainers
 -----------
+
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
+
+Current maintainers:
+
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_product_labels>`_ project on GitHub.
 

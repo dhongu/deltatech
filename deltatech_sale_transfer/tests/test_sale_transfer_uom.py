@@ -6,7 +6,8 @@ from odoo.tests import TransactionCase, tagged
 
 @tagged("post_install", "-at_install")
 class TestSaleTransferUom(TransactionCase):
-    """SALETRANSFER-001: the transfer demand is computed in one unit (the product unit)."""
+    """SALETRANSFER-001: the transfer demand is computed in one unit (the product unit) and
+    only from the stock that is not committed to other orders."""
 
     @classmethod
     def setUpClass(cls):
@@ -29,12 +30,12 @@ class TestSaleTransferUom(TransactionCase):
     def _stock(self, warehouse, qty):
         self.env["stock.quant"]._update_available_quantity(self.product, warehouse.lot_stock_id, qty)
 
-    def _confirm(self, lines):
+    def _confirm(self, lines, warehouse=None):
         order = self.env["sale.order"].create(
             {
                 "partner_id": self.partner.id,
                 "company_id": self.company.id,
-                "warehouse_id": self.wh_sale.id,
+                "warehouse_id": (warehouse or self.wh_sale).id,
                 "order_line": [
                     (0, 0, {"product_id": self.product.id, "product_uom_qty": qty, "product_uom_id": uom.id})
                     for qty, uom in lines
@@ -71,3 +72,43 @@ class TestSaleTransferUom(TransactionCase):
         self.assertTrue(all(move.product_uom == self.uom_unit for move in moves))
         # missing: 24 - 6 = 18 units, but only 10 units are available at the source
         self.assertEqual(sum(moves.mapped("product_uom_qty")), 10.0)
+
+    def test_stock_reserved_for_other_orders_is_not_cover(self):
+        self._stock(self.wh_sale, 10)
+        self._stock(self.wh_source, 100)
+        # the 10 units of the sale warehouse are reserved for another delivery
+        other = self._confirm([(10, self.uom_unit)])
+        self.assertFalse(self._transfer_moves(other))
+        self.assertEqual(other.picking_ids.move_ids.quantity, 10.0)
+
+        order = self._confirm([(5, self.uom_unit)])
+
+        moves = self._transfer_moves(order)
+        self.assertEqual(sum(moves.mapped("product_uom_qty")), 5.0)
+
+    def test_no_transfer_when_free_stock_covers_the_order(self):
+        self._stock(self.wh_sale, 10)
+        self._stock(self.wh_source, 100)
+
+        # the forecast after confirmation is 4: the order itself must not be counted as missing
+        order = self._confirm([(6, self.uom_unit)])
+
+        self.assertFalse(self._transfer_moves(order))
+
+    def test_repeated_lines_transfer_only_the_missing_quantity(self):
+        self._stock(self.wh_sale, 10)
+        self._stock(self.wh_source, 100)
+
+        order = self._confirm([(6, self.uom_unit), (6, self.uom_unit)])
+
+        moves = self._transfer_moves(order)
+        self.assertEqual(sum(moves.mapped("product_uom_qty")), 2.0)
+
+    def test_source_stock_reserved_for_other_orders_is_not_transferred(self):
+        self._stock(self.wh_source, 10)
+        # the 10 units of the source warehouse are reserved for a delivery from the source
+        self._confirm([(10, self.uom_unit)], warehouse=self.wh_source)
+
+        order = self._confirm([(5, self.uom_unit)])
+
+        self.assertFalse(self._transfer_moves(order))

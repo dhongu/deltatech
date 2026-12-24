@@ -3,7 +3,7 @@
 # See README.rst file on addons root folder for license details
 {
     "name": "Fleet Map Sheets & Fuel",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.11",
     "author": "Dorin Hongu, Terrabit",
     "website": "https://www.terrabit.ro",
     "category": "Human Resources/Fleet",
@@ -23,5 +23,5 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

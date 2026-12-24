@@ -5,7 +5,7 @@
 {
     "name": "Internal Category Groups",
     "summary": "Groups for internal categories",
-    "version": "19.0.0.0.7",
+    "version": "19.0.0.0.8",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Other",
@@ -24,5 +24,5 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
-    "maintainers": ["danila12"],
+    "maintainers": ["dhongu", "danila12", "VoicuStefan2001"],
 }

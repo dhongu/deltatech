@@ -1,3 +1,40 @@
+## 19.0.1.4.0 (2026-12-24)
+
+- **The station's printers are known in Odoo**: Terrabit Connect with the **Labels** feature on sends
+  the printers it can use at heartbeat (key `printers`); the station form lists them in the
+  **Printers** tab. The list is read-only and follows the station: no key keeps the previous
+  list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200 printers): unusable entries are
+  skipped with a warning in the log, and the heartbeat still succeeds.
+- Feature modules read the list from `station.printer_ids` (`deltatech_print_queue` offers it when a
+  printer is defined).
+
+## 19.0.1.3.0 (2026-12-02)
+
+- **A repeated error keeps one job**: when a job fails with the same error as an earlier job in
+  error (same station, job type, callback and error text), the earlier jobs are deleted and the
+  latest one shows **Repeats** and **First error**. A device that can not be reached no longer
+  leaves one job in error per run. A different error stays a separate job.
+  `deltatech_tc.group_errors = 0` turns grouping off.
+- **Jobs in error are kept 7 days** (was 90): a repeated error now lives on in its latest job,
+  so the history is short. Set `deltatech_tc.error_ttl_days` to keep them longer.
+- The migration groups the jobs already in error the same way.
+
+## 19.0.1.2.7 (2026-11-15)
+
+- The heartbeat answer (`/tc/heartbeat`) carries `lang`, the language of the station company's
+  partner (`en_US` when it has none). Terrabit Connect set to **Auto** uses it for its
+  interface: Romanian for `ro_*`, English otherwise. Older agents ignore the key.
+- Docs: the agent's interface is available in Romanian and English; the consultant sheet covers
+  the language in the initial setup, the first heartbeat and the checks, and shows the app screenshots.
+
+## 19.0.1.2.6 (2026-11-15)
+
+- Docs: screenshots of the Terrabit Connect app (main window, job queue, settings) in the
+  description and the configuration section. The download address is now written out in
+  full, because the Odoo Apps page turns links in the description into plain text. No code
+  change.
+
 ## 19.0.1.2.5 (2026-11-07)
 
 - The station shows the fiscal driver and the devices Terrabit Connect simulates (from the

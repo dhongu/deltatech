@@ -5,7 +5,7 @@
 {
     "name": "SMS on Sale Order Confirmation",
     "summary": "send SMS at sale order confirmation",
-    "version": "19.0.1.0.3",
+    "version": "19.0.1.0.8",
     "author": "Terrabit, Dorin Hongu, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Hidden",
@@ -20,5 +20,6 @@
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "development_status": "Mature",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

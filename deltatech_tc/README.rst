@@ -19,9 +19,9 @@ Terrabit Connect - Base
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_tc/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-45%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-50%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_tc
-    :alt: 45 automated tests · 84% code coverage
+    :alt: 50 automated tests · 85% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -33,8 +33,22 @@ declaration validation (DUKIntegrator).
 
 Terrabit Connect is a desktop application for Windows, macOS and Linux,
 built with Tauri (Rust core, the operating system's own web view).
-Installers and signed automatic updates are published at
-`terrabit-connect-releases <https://github.com/dhongu/terrabit-connect-releases/releases/latest>`__.
+Installers and signed automatic updates are published at:
+
+``https://github.com/dhongu/terrabit-connect-releases/releases/latest``
+
+|Terrabit Connect main window: the TC service running, the Odoo
+connection and the unlocked token marked Connected, the ANAF / SPV job
+queue with 2 jobs in progress and 1 error, and the quick actions Open
+Odoo and Sync SPV|
+
+|Terrabit Connect job queue: a declaration validation (DUK) in Error, an
+SPV message sync Pending, a document download Claimed and a finished SPV
+sync|
+
+The agent's interface is in Romanian and English. By default (**Auto**)
+it follows the language of the station's company in Odoo; it can also be
+fixed per workstation profile.
 
 This module is the **generic foundation** every Terrabit Connect feature
 builds on: the connection layer, the job protocol, and the one job type
@@ -80,6 +94,9 @@ Callbacks are restricted to methods whose name starts with **``_tc_``**.
 The method name is stored in the database, so without that rule a
 modified record could call any ORM method. The prefix also makes
 "reachable from a job" a property you can grep for.
+
+.. |Terrabit Connect main window: the TC service running, the Odoo connection and the unlocked token marked Connected, the ANAF / SPV job queue with 2 jobs in progress and 1 error, and the quick actions Open Odoo and Sync SPV| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/11_tc_app_principal.png
+.. |Terrabit Connect job queue: a declaration validation (DUK) in Error, an SPV message sync Pending, a document download Claimed and a finished SPV sync| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/12_tc_app_joburi.png
 
 **Table of contents**
 
@@ -144,13 +161,27 @@ Terrabit Connect:
 |                          | secret                                    |
 +--------------------------+-------------------------------------------+
 
-In Terrabit Connect, import ``station.conf`` from **Setări → Importă
-config** (the agent's interface is in Romanian). The values are stored
-in the active profile of the workstation
+In Terrabit Connect, import ``station.conf`` from **Settings → Import
+config** (**Setări → Importă config** in the Romanian interface). The
+values are stored in the active profile of the workstation
 (``~/.terrabit-anaf-agent/profiles/<profile>.conf``) and applied without
-a restart. No other network configuration is required: the agent
-initiates all connections outbound to Odoo (no inbound port needs to be
-opened on the client side).
+a restart.
+
+The agent's interface language is set in **Settings → Appearance →
+Language**: **Auto** (default) follows the language of the station
+company's partner, sent by Odoo in the heartbeat answer (Romanian for
+``ro_RO``, English otherwise); **Română** or **English** fix it for the
+workstation profile (``TERRABIT_LANG=ro`` / ``en``). No other network
+configuration is required: the agent initiates all connections outbound
+to Odoo (no inbound port needs to be opened on the client side).
+
+|Terrabit Connect settings: configuration profile Default, active, on
+firma-demo.odoo.com with a station, and the features ANAF signature and
+Odoo bridge enabled|
+
+|Terrabit Connect settings, Odoo connection: Odoo instance|
+https://firma-demo.odoo.com\ |, the API key masked, browser access and
+the token / ANAF section|
 
 Job polling and heartbeat (workstation side)
 --------------------------------------------
@@ -194,7 +225,16 @@ optional:
 |                                        |         | daily cleanup (``0`` =      |
 |                                        |         | keep)                       |
 +----------------------------------------+---------+-----------------------------+
-| ``deltatech_tc.error_ttl_days``        | 90      | Same for jobs in error      |
+| ``deltatech_tc.error_ttl_days``        | 7       | Same for jobs in error (90  |
+|                                        |         | before 19.0.1.3.0)          |
++----------------------------------------+---------+-----------------------------+
+| ``deltatech_tc.group_errors``          | 1       | A repeated error (same      |
+|                                        |         | station, job type, callback |
+|                                        |         | and error text) keeps only  |
+|                                        |         | its latest job, with        |
+|                                        |         | **Repeats** and **First     |
+|                                        |         | error**. ``0`` keeps every  |
+|                                        |         | job                         |
 +----------------------------------------+---------+-----------------------------+
 | ``deltatech_tc.pending_ttl_hours``     | 0       | Pending jobs no station     |
 |                                        |         | picked up expire after this |
@@ -225,6 +265,10 @@ job actually needs.
 The server applies a 60-second throttle on ``last_seen`` writes to
 reduce database load when many stations are polling frequently; online
 detection remains accurate within the throttle window.
+
+.. |Terrabit Connect settings: configuration profile Default, active, on firma-demo.odoo.com with a station, and the features ANAF signature and Odoo bridge enabled| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/13_tc_app_setari.png
+.. |Terrabit Connect settings, Odoo connection: Odoo instance| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/14_tc_app_conexiune_odoo.png
+.. |, the API key masked, browser access and the token / ANAF section| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/14_tc_app_conexiune_odoo.png
 
 Usage
 =====
@@ -262,7 +306,8 @@ Registering a station
 
    |Station form PC Contabilitate: Ping and Download config in the
    header, Last Seen, TC Version 1.8.2, Operating System Windows 11,
-   Features and Fiscal Driver fiscalwire|
+   Features and Fiscal Driver fiscalwire; below, the Printers tab with
+   HP LaserJet M404, ZDesigner GK420t and Zebra Depozit|
 
 Verifying connectivity
 ----------------------
@@ -294,6 +339,22 @@ devices.
 
 |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with
 the simulated devices fiscal,terminal:demo and Fiscal Driver simulated|
+
+Printers of a station
+---------------------
+
+With the **Labels** feature on, Terrabit Connect (releases after 1.6.26)
+reports the printers it can use at heartbeat. The **Printers** tab of
+the station form lists them: the name, the connection (installed on the
+station or network), the identifier used in print jobs and what each one
+accepts (ZPL labels, PDF documents). The tab is hidden while the station
+has reported no printer. The list is read-only: to change it, change the
+printers on the workstation and wait for the next heartbeat. Turning the
+**Labels** feature off keeps the last reported list.
+
+|Station form PC Contabilitate, Printers tab: Zebra Depozit on the
+network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t
+installed on the station|
 
 Monitoring jobs
 ---------------
@@ -398,13 +459,61 @@ They appear automatically in the **Job Type** column of the job list
 once the feature module is installed.
 
 .. |Terrabit Connect Stations list: PC Contabilitate and Casa 1 Magazin (test), the latter highlighted with Simulation ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/01_lista_statii.png
-.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/02_formular_statie.png
+.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire; below, the Printers tab with HP LaserJet M404, ZDesigner GK420t and Zebra Depozit| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/02_formular_statie.png
 .. |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with the simulated devices fiscal,terminal:demo and Fiscal Driver simulated| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/03_statie_simulata.png
+.. |Station form PC Contabilitate, Printers tab: Zebra Depozit on the network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t installed on the station| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/06_imprimante_statie.png
 .. |Terrabit Connect Jobs list: a Ping Done (green), an HTTP request (LAN) in Error (red), one Claimed (muted) and a Ping Pending| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/04_lista_joburi.png
 .. |An HTTP request (LAN) job in Error, Error tab open with the message returned by the station, Retry button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/05_job_eroare.png
 
 Changelog
 =========
+
+19.0.1.4.0 (2026-12-24)
+-----------------------
+
+- **The station's printers are known in Odoo**: Terrabit Connect with
+  the **Labels** feature on sends the printers it can use at heartbeat
+  (key ``printers``); the station form lists them in the **Printers**
+  tab. The list is read-only and follows the station: no key keeps the
+  previous list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200
+  printers): unusable entries are skipped with a warning in the log, and
+  the heartbeat still succeeds.
+- Feature modules read the list from ``station.printer_ids``
+  (``deltatech_print_queue`` offers it when a printer is defined).
+
+19.0.1.3.0 (2026-12-02)
+-----------------------
+
+- **A repeated error keeps one job**: when a job fails with the same
+  error as an earlier job in error (same station, job type, callback and
+  error text), the earlier jobs are deleted and the latest one shows
+  **Repeats** and **First error**. A device that can not be reached no
+  longer leaves one job in error per run. A different error stays a
+  separate job. ``deltatech_tc.group_errors = 0`` turns grouping off.
+- **Jobs in error are kept 7 days** (was 90): a repeated error now lives
+  on in its latest job, so the history is short. Set
+  ``deltatech_tc.error_ttl_days`` to keep them longer.
+- The migration groups the jobs already in error the same way.
+
+19.0.1.2.7 (2026-11-15)
+-----------------------
+
+- The heartbeat answer (``/tc/heartbeat``) carries ``lang``, the
+  language of the station company's partner (``en_US`` when it has
+  none). Terrabit Connect set to **Auto** uses it for its interface:
+  Romanian for ``ro_*``, English otherwise. Older agents ignore the key.
+- Docs: the agent's interface is available in Romanian and English; the
+  consultant sheet covers the language in the initial setup, the first
+  heartbeat and the checks, and shows the app screenshots.
+
+19.0.1.2.6 (2026-11-15)
+-----------------------
+
+- Docs: screenshots of the Terrabit Connect app (main window, job queue,
+  settings) in the description and the configuration section. The
+  download address is now written out in full, because the Odoo Apps
+  page turns links in the description into plain text. No code change.
 
 19.0.1.2.5 (2026-11-07)
 -----------------------

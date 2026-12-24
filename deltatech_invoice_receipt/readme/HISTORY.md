@@ -1,3 +1,21 @@
+## 19.0.2.0.9 (2026-12-16)
+
+- [FIX] Confirming a partially matched vendor bill no longer adds again, on the linked purchase order, a product
+  that is already ordered. The bill stays in draft and the message lists the products to match. A product whose
+  order line is already fully billed through the same bill (e.g. free goods) is still added as a new line.
+
+## 19.0.2.0.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.2.0.7 (2026-12-03)
+
+- Consultant sheet (`FISA_CONSULTANT.md`), usage guide with screenshots and demo GIF added; screenshot tests added (#3539).
+
+## 19.0.2.0.6 (2026-12-03)
+
+- [FIX] The purchase order generated from a vendor bill takes the company of the bill, not the active company (#3539).
+
 ## 19.0.2.0.5 (2026-11-03)
 
 - Description rewritten from the code: the purchase order created from the bill stays a request for quotation and must be confirmed before the bill can be posted; it is not confirmed automatically.

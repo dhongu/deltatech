@@ -29,4 +29,4 @@ msgstr "Comanda de Producție"
 #: model:ir.model.fields,field_description:deltatech_ral.field_mrp_production__ral_id
 #: model:ir.model.fields,field_description:deltatech_ral.field_stock_lot__ral_id
 msgid "RAL"
-msgstr ""
+msgstr "RAL"

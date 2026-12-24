@@ -69,8 +69,9 @@ Usage
    price** and the **List Price**. Check the labels and prices, then
    select the lines and use **Actions > Export**; leave the **Quantity**
    column out when the partner should only see the stock level texts.
-   The **Description** column shows the internal product description
-   with its HTML tags, so leave it out of the export as well.
+   The **Reseller price** is the price for one unit (pricelist volume
+   rules are not applied), and the **Description** column shows the
+   internal product description as plain text.
 
    |The report lines; on the first one, USB-C docking station, Quantity
    4.00 (1), Qty Text Low stock (2), Reseller price 594.15 lei (3) and
@@ -78,7 +79,7 @@ Usage
 
 4. Group the lines by **Category of Product** (or **Product**) from the
    search options, or switch to the pivot view. On the group rows, the
-   price columns add up unit prices and are not meaningful.
+   unit price columns stay empty.
 
    |The same report grouped by Category of Product (1): the first
    category unfolded with its products and its total quantity|
@@ -90,6 +91,24 @@ Usage
 
 Changelog
 =========
+
+19.0.1.0.9 (2026-12-14)
+-----------------------
+
+- Fix: the *List Price* column shows the variant sales price, including
+  the attribute extra price, the same base the reseller price is
+  computed from (RESELLER-006).
+
+19.0.1.0.8 (2026-12-14)
+-----------------------
+
+- Fix: the reseller price is the price for one unit; it no longer
+  applies the pricelist volume rules (*Min. Quantity*) for the whole
+  free stock (RESELLER-004).
+- Fix: the *Description* column shows the internal product description
+  as plain text, without HTML tags (RESELLER-003).
+- Fix: on grouped rows the *List Price* and *Reseller price* columns are
+  no longer summed (RESELLER-005).
 
 19.0.1.0.7 (2026-10-22)
 -----------------------
@@ -145,10 +164,13 @@ Maintainers
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
+.. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
+    :target: https://github.com/danila12
+    :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-dhongu| |maintainer-danila12| 
 
 This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_reseller>`_ project on GitHub.
 

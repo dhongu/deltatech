@@ -117,16 +117,15 @@ class SaleConfirmPayment(models.TransientModel):
         order = self._get_order()
 
         if self.amount < 0:
-            raise UserError(self.env._("Then amount must be positive"))
+            raise UserError(self.env._("The amount must be positive"))
+        if not self.amount:
+            raise UserError(self.env._("Enter the amount received."))
 
         self._check_payment_values(order)
 
         if self.transaction_id:
             self._update_transaction(order)
             return self.transaction_id
-
-        if not self.amount:
-            return self.env["payment.transaction"]
 
         transaction = (
             self.env["payment.transaction"]

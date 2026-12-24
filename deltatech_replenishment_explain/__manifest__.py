@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Replenishment Explain",
-    "version": "19.0.1.1.7",
+    "version": "19.0.1.1.9",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Inventory",
@@ -17,5 +17,6 @@
         "data/replenishment_explain_server_action.xml",
     ],
     "development_status": "Beta",
-    "maintainers": ["VoicuStefan2001"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

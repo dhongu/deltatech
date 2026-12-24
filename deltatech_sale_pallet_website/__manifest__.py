@@ -4,7 +4,7 @@
 {
     "name": "Pallet Sales on Website",
     "summary": "Pallet quantities and information on eCommerce product pages",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.0.7",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Sales",
@@ -12,6 +12,7 @@
     "license": "OPL-1",
     "data": ["views/templates.xml"],
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "full",
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "maintainers": ["dhongu", "VoicuStefan2001"],
 }

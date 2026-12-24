@@ -6,5 +6,6 @@
     "Fiscal receipt, document and Z number",
     "Written by the cash register driver",
     "Read without the POS suite"
-  ]
+  ],
+  "screenshot": "abstract"
 }

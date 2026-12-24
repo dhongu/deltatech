@@ -1,6 +1,8 @@
 # ©  2008-2021 Deltatech
 # See README.rst file on addons root folder for license details
 
+from copy import deepcopy
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
@@ -19,7 +21,9 @@ class DeltatechExpensesDeduction(models.Model):
             return self.env["account.journal"].browse(self.env.context.get("default_journal_id"))
 
         domain = [("type", "=", "cash"), ("company_id", "=", self.env.company.id)]
-        return self.env["account.journal"].search(domain, limit=1)
+        # sudo: angajatul nu are drept de citire pe jurnale, dar decontul trebuie să poată fi creat;
+        # se returnează doar valoarea implicită (jurnalul de casă), fără a-i da acces la contabilitate
+        return self.env["account.journal"].sudo().search(domain, limit=1).sudo(False)
 
     @api.model
     def _default_journal_diem(self):
@@ -27,7 +31,8 @@ class DeltatechExpensesDeduction(models.Model):
             return self.env["account.journal"].browse(self.env.context.get("default_journal_diem_id"))
 
         domain = [("type", "=", "general"), ("company_id", "=", self.env.company.id)]
-        return self.env["account.journal"].search(domain, limit=1)
+        # sudo: vezi `_default_journal`
+        return self.env["account.journal"].sudo().search(domain, limit=1).sudo(False)
 
     @api.model
     def _default_account_diem(self):
@@ -317,7 +322,16 @@ class DeltatechExpensesDeduction(models.Model):
         if not self.date_expense or self.date_advance > self.date_expense:
             self.date_expense = self.date_advance
 
-    @api.depends("expenses_line_ids.amount", "expenses_line_ids.type", "days", "diem", "advance", "settlement_mode")
+    @api.depends(
+        "expenses_line_ids.amount",
+        "expenses_line_ids.type",
+        "expenses_line_ids.tax_amount",
+        "expenses_line_ids.price_subtotal",
+        "days",
+        "diem",
+        "advance",
+        "settlement_mode",
+    )
     def _compute_amount(self):
         for expense in self:
             total = 0.0
@@ -340,9 +354,16 @@ class DeltatechExpensesDeduction(models.Model):
     @api.onchange("settlement_mode")
     def _onchange_settlement_mode(self):
         journal_type = "bank" if self.settlement_mode == "transfer" else "cash"
-        if self.journal_id.type != journal_type:
-            self.journal_id = self.env["account.journal"].search(
-                [("type", "=", journal_type), ("company_id", "=", (self.company_id or self.env.company).id)], limit=1
+        # sudo: angajatul completează decontul fără drept de citire pe jurnale (doar valoarea se păstrează)
+        if self.journal_id.sudo().type != journal_type:
+            self.journal_id = (
+                self.env["account.journal"]
+                .sudo()
+                .search(
+                    [("type", "=", journal_type), ("company_id", "=", (self.company_id or self.env.company).id)],
+                    limit=1,
+                )
+                .sudo(False)
             )
         if self.settlement_mode == "company_card":
             self.advance = 0.0
@@ -367,7 +388,8 @@ class DeltatechExpensesDeduction(models.Model):
     def _compute_currency(self):
         for expense in self:
             # cu cardul firmei chitanțele se decontează pe jurnalul cardului: moneda lui e moneda decontului
-            journal = expense._settlement_journal()
+            # sudo: moneda jurnalului se citește și pentru angajatul fără drept de citire pe jurnale
+            journal = expense._settlement_journal().sudo()
             expense.currency_id = journal.currency_id or expense.company_id.currency_id
 
     def _settlement_label(self):
@@ -659,8 +681,9 @@ class DeltatechExpensesDeduction(models.Model):
                     self.env._("Decontul %s nu poate fi invalidat: nu este în starea Finalizat.") % (expenses.number,)
                 )
         # vezi validate_advance: contabilizarea (aici, anularea ei) rulează cu drepturi complete
-        # odată ce rolul de Contabil a fost verificat mai sus.
-        self = self.sudo()
+        # odată ce rolul de Contabil a fost verificat mai sus. sudo() nu schimbă has_group, așa că
+        # verificarea „checked” din accountant (enterprise) se ocolește explicit prin context.
+        self = self.sudo().with_context(skip_account_review_check=True)
         moves = self.env["account.move"]
         for expenses in self:
             if expenses.move_id:
@@ -1096,6 +1119,14 @@ class DeltatechExpensesDeduction(models.Model):
             expenses_vals = {"state": "done", "number": name, "accounted_by_id": self.env.user.id}
             expenses._check_bill_allocations()
             vouchers = self.env["account.move"]
+            # liniile 542 de dinainte de decontare (avansul): pe ele le-a putut prinde o reevaluare lunară
+            advance_lines = self.env["account.move.line"].search(
+                [
+                    ("move_id.expenses_deduction_id", "=", expenses.id),
+                    ("account_id", "=", expenses.expense_journal_id.default_account_id.id),
+                    ("parent_state", "=", "posted"),
+                ]
+            )
 
             # reconcile = self.env['account.full.reconcile'].create({'name':name})
 
@@ -1143,7 +1174,9 @@ class DeltatechExpensesDeduction(models.Model):
                             )
                         ],
                     }
-                    vouchers |= self.env["account.move"].create(voucher_value)
+                    voucher = self.env["account.move"].create(voucher_value)
+                    line._sync_receipt_rounding(voucher)
+                    vouchers |= voucher
                 else:
                     # plată directă către furnizor din avans (fără chitanță): Dr 401 = Cr 542,
                     # reconciliată cu facturile alese pe linie sau, fără ele, cu cele mai vechi datorii
@@ -1218,7 +1251,11 @@ class DeltatechExpensesDeduction(models.Model):
                 }
                 # Dr 625 = Cr 542: diurna din antet și fiecare linie de tip „Diurnă”, într-o singură notă
                 line_ids = []
-                header_diem = expenses.days * expenses.diem
+                diem_lines = expenses.expenses_line_ids.filtered(lambda ln: ln.type == "per_diem")
+                # diurna din antet e cea din „Total diurnă” (fără liniile de tip Diurnă), nu `days × diem`:
+                # un modul care scoate o parte din diurnă din decont (ex. partea impozabilă plătită prin
+                # salarii) o scade din `total_diem`, iar nota trebuie să rămână echilibrată cu 542
+                header_diem = expenses.total_diem - sum(diem_lines.mapped("amount"))
                 if header_diem:
                     line_ids.append(
                         (
@@ -1232,7 +1269,7 @@ class DeltatechExpensesDeduction(models.Model):
                             ),
                         )
                     )
-                for diem_line in expenses.expenses_line_ids.filtered(lambda ln: ln.type == "per_diem"):
+                for diem_line in diem_lines:
                     if not diem_line.expense_account_id:
                         raise UserError(
                             self.env._("Select an expense account for the per diem line %s.") % diem_line.name
@@ -1280,15 +1317,46 @@ class DeltatechExpensesDeduction(models.Model):
                 expenses_vals["move_id"] = move.id
                 move.action_post()
 
-            expenses._close_542_exchange_difference(date_expense, expenses_vals.get("move_id"))
+            expenses._close_542_exchange_difference(date_expense, expenses_vals.get("move_id"), advance_lines)
 
             expenses.write(expenses_vals)
 
-    def _close_542_exchange_difference(self, date, diem_move_id=False):
+    def _get_542_revaluation_difference(self, advance_lines):
+        """Diferența de curs deja înregistrată pe avans de reevaluarea lunară (`l10n_ro_currency_revaluation`,
+        dacă e instalat). Nota reevaluării e pe cont și valută, fără legătură cu decontul, deci partea
+        avansului se calculează din cursul ultimei reevaluări postate de la data avansului încoace. Ea a prins
+        avansul încă deschis (decontarea se înregistrează abia acum), chiar dacă decontul e datat înaintea ei."""
+        self.ensure_one()
+        if not advance_lines or "l10n.ro.currency.revaluation" not in self.env:
+            return 0.0
+        reval_lines = self.env["l10n.ro.currency.revaluation.line"].search(
+            [
+                ("account_id", "=", advance_lines.account_id.id),
+                ("currency_id", "=", self.currency_id.id),
+                ("revaluation_id.company_id", "=", self.company_id.id),
+                ("revaluation_id.state", "=", "posted"),
+                ("revaluation_id.date", ">=", min(advance_lines.mapped("date"))),
+            ]
+        )
+        if not reval_lines:
+            return 0.0
+        reval = max(reval_lines.revaluation_id, key=lambda r: r.date)
+        lines = advance_lines.filtered(lambda line: line.date <= reval.date)
+        revalued = self.currency_id._convert(
+            sum(lines.mapped("amount_currency")),
+            self.company_id.currency_id,
+            self.company_id,
+            reval._get_bnr_rate_date(),
+        )
+        return self.company_id.currency_id.round(revalued - sum(lines.mapped("balance")))
+
+    def _close_542_exchange_difference(self, date, diem_move_id=False, advance_lines=None):
         """Decont în valută: avansul, cheltuielile, diurna și diferența sunt fiecare la cursul BNR din
         data lor (OMFP 1802/2014 pct. 319), deci 542 se închide în valută, dar poate rămâne un sold în
         lei. Acesta e diferența de curs la decontare (pct. 322, funcțiunea contului 542):
-        Dr 665 = Cr 542 (nefavorabilă) sau Dr 542 = Cr 765 (favorabilă)."""
+        Dr 665 = Cr 542 (nefavorabilă) sau Dr 542 = Cr 765 (favorabilă).
+        Dacă avansul a fost reevaluat la final de lună, diferența se calculează față de valoarea
+        reevaluată, nu față de cursul avansului."""
         self.ensure_one()
         company = self.company_id
         # fără note de plată, 542 nu se închide în decont: diferența de curs apare la reconcilierea cu casa / banca
@@ -1303,7 +1371,9 @@ class DeltatechExpensesDeduction(models.Model):
             ("move_id", "=", diem_move_id or 0),
         ]
         lines_542 = self.env["account.move.line"].search(domain)
-        residual = company.currency_id.round(sum(lines_542.mapped("balance")))
+        residual = sum(lines_542.mapped("balance"))
+        residual += self._get_542_revaluation_difference(advance_lines)
+        residual = company.currency_id.round(residual)
         if company.currency_id.is_zero(residual):
             return
         if residual > 0:
@@ -1600,6 +1670,45 @@ class DeltatechExpensesDeductionLine(models.Model):
     def _get_company(self):
         return self.env.context.get("company_id", self.env.user.company_id.id)
 
+    def _uses_receipt_rounding(self):
+        self.ensure_one()
+        tax = self.tax_ids
+        return (
+            self.type == "expenses"
+            and len(tax) == 1
+            and tax.amount_type == "percent"
+            and tax.amount > 0
+            and not tax.price_include
+            and self.amount > 0
+            and tax.invoice_repartition_line_ids.filtered(lambda line: line.repartition_type == "tax").mapped(
+                "factor_percent"
+            )
+            == [100.0]
+        )
+
+    def _sync_receipt_rounding(self, voucher):
+        self.ensure_one()
+        if not self._uses_receipt_rounding():
+            return
+        currency = self.currency_id
+        delta = currency.round(self.amount - voucher.amount_total)
+        if currency.is_zero(delta):
+            return
+        totals = deepcopy(voucher.tax_totals or {})
+        groups = [group for subtotal in totals.get("subtotals", []) for group in subtotal["tax_groups"]]
+        if (
+            abs(delta) > currency.rounding
+            or len(groups) != 1
+            or groups[0]["id"] != self.tax_ids.tax_group_id.id
+            or currency.compare_amounts(voucher.amount_untaxed, self.price_subtotal)
+        ):
+            raise UserError(self.env._("The generated receipt does not match the gross amount of line %s.", self.name))
+        # Use the native tax group inverse, just like a correction on an invoice in draft.
+        groups[0]["tax_amount_currency"] = self.tax_amount
+        voucher.tax_totals = totals
+        if currency.compare_amounts(voucher.amount_total, self.amount):
+            raise UserError(self.env._("The generated receipt does not match the gross amount of line %s.", self.name))
+
     @api.depends("amount", "tax_ids", "type")
     def _compute_subtotal(self):
         for expenses in self:
@@ -1610,10 +1719,6 @@ class DeltatechExpensesDeductionLine(models.Model):
             if taxes:
                 price_unit = expenses.amount
                 if not all(taxes.mapped("price_include")):
-                    # suma e brută: baza se extrage ca pentru o taxă inclusă, apoi TVA-ul se
-                    # recalculează pe baza rotunjită, exact ca pe chitanța generată (care primește
-                    # netul), ca totalul decontului să fie identic cu cel al chitanței — altfel 542
-                    # nu s-ar închide la zero. Față de bon poate rămâne o rotunjire de 1 ban.
                     price_unit = expenses.currency_id.round(
                         taxes.with_context(force_price_include=True).compute_all(
                             expenses.amount, expenses.currency_id, quantity=1, partner=expenses.partner_id
@@ -1622,5 +1727,7 @@ class DeltatechExpensesDeductionLine(models.Model):
                 tax_info = taxes.compute_all(price_unit, expenses.currency_id, quantity=1, partner=expenses.partner_id)
                 tax_amount += sum(t.get("amount", 0.0) for t in tax_info.get("taxes", False))
                 price_subtotal = tax_info["total_excluded"]
+                if expenses._uses_receipt_rounding():
+                    tax_amount = expenses.currency_id.round(expenses.amount - price_subtotal)
             expenses.tax_amount = tax_amount
             expenses.price_subtotal = price_subtotal
