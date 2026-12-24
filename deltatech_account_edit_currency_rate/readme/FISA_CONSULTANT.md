@@ -97,10 +97,12 @@ Ce se întâmplă: factura se recalculează la cursul introdus. Valorile în lei
 totalurile se refac imediat; același calcul se face și când factura este creată sau modificată prin
 import ori prin integrare, nu doar din formular.
 
-⚠️ Cât timp cursul propriu este completat, nu editați cursul de sub **Monedă** și nu apăsați butonul lui de
-reîmprospătare: sumele în lei trec la cursul din antet, dar **Curs valutar** rămâne 5,0000, iar factura se poate
-confirma așa. Dacă s-a întâmplat, goliți câmpul, salvați și introduceți cursul din nou. Pentru revenirea la cursul
-oficial, goliți câmpul.
+Cursul de sub **Monedă** și **Curs valutar** merg împreună: câștigă ultima modificare. Dacă schimbați cursul de sub
+**Monedă** sau apăsați butonul lui de reîmprospătare, **Curs valutar** se golește, iar sumele în lei trec la cursul
+din antet. Pentru revenirea la cursul oficial, goliți câmpul sau apăsați butonul de reîmprospătare.
+
+⚠️ Facturile în ciornă modificate astfel înainte de versiunea 19.0.1.0.8 pot arăta un curs propriu care nu s-a
+aplicat. Verificați-le înainte de confirmare; dacă diferă, goliți câmpul, salvați și introduceți cursul din nou.
 
 Cursul propriu se folosește doar pe facturi; pe notele contabile câmpul nu apare, iar un curs propriu
 trimis prin import sau integrare este refuzat (vezi secțiunea 9).
@@ -201,6 +203,7 @@ refuzarea cursului propriu pe notele contabile.
 - [ ] Câmpul **Curs valutar** apare în **Alte informații** doar pe facturile în valută.
 - [ ] Cu 100 EUR la cursul 5,0000, nota are 500 / 105 / 605 lei.
 - [ ] Golirea câmpului readuce valorile la cursul oficial al zilei.
+- [ ] Butonul de reîmprospătare de sub **Monedă** golește **Curs valutar** și readuce valorile la cursul oficial.
 - [ ] Pe factura confirmată câmpul este needitabil; după **Resetare la ciornă** se poate schimba.
 - [ ] Factura duplicată nu are curs propriu.
 - [ ] Nota de credit are același curs ca factura originală (5,0000), iar sumele în lei sunt egale cu
