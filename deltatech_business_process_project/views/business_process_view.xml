@@ -22,7 +22,7 @@
                     class="oe_stat_button"
                     type="object"
                     name="action_view_odoo_tasks"
-                    icon="fa-tasks"
+                    icon="checklist"
                     invisible="not count_odoo_tasks"
                     groups="project.group_project_user"
                 >

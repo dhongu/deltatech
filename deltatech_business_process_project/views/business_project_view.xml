@@ -19,7 +19,7 @@
                     class="oe_stat_button"
                     type="object"
                     name="action_view_odoo_tasks"
-                    icon="fa-tasks"
+                    icon="checklist"
                     invisible="not odoo_project_id"
                     groups="project.group_project_user"
                 >

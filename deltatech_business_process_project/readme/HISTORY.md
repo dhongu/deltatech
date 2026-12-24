@@ -1,3 +1,7 @@
+## 20.0.1.0.0 (2026-12-24)
+
+- Migration to 20.0.
+
 ## 19.0.1.0.0 (2026-12-24)
 
 - Initial version: generate an Odoo project with tasks and sub-tasks from the business processes and

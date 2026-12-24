@@ -4,7 +4,7 @@
 {
     "name": "Business Process to Project Tasks",
     "summary": "Generate an Odoo project with tasks and sub-tasks from the documented business processes",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -12,7 +12,7 @@
     "category": "Generic Modules/Other",
     "depends": ["deltatech_business_process", "project"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizard/business_project_generate_tasks_view.xml",
         "views/business_project_view.xml",
         "views/business_process_view.xml",

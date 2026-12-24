@@ -60,7 +60,7 @@ class TestProcessProjectScreenshots(ScreenshotCase or object):
             {
                 "name": name,
                 "code": prefix,
-                "customer_id": cls.env["res.partner"].create({"name": customer, "is_company": True}).id,
+                "customer_id": cls.env["res.partner"].create({"name": customer}).id,
                 "project_manager_id": cls.ana.partner_id.id,
                 "date_start": "2026-01-12",
                 "date_go_live": "2026-06-30",
