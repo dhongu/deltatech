@@ -40,7 +40,7 @@ class TestSaleCatalogWebsite(TransactionCase):
         return {val["id"]: val for val in result["values"]}
 
     def test_action_add_from_catalog_swaps_views(self):
-        action = self.order.action_add_from_catalog()
+        action = self.order.with_context(child_field="order_line").action_add_from_catalog()
         kanban = self.env.ref("deltatech_sale_catalog_website.product_view_kanban_catalog_website")
         search = self.env.ref("deltatech_sale_catalog_website.product_view_search_catalog_website")
         self.assertEqual(action["views"], [(kanban.id, "kanban"), (False, "form")])

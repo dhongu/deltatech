@@ -3,3 +3,9 @@
         cursor: pointer;
     }
 }
+
+// The card menu (top right corner of the card, shown on hover) must not cover the image:
+// a click there would open the menu instead of the preview.
+.o_kanban_record .o_field_image_catalog_zoom {
+    margin-right: map-get($spacers, 4);
+}

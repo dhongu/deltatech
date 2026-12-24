@@ -24,7 +24,7 @@ except ImportError:
 
 CATALOG_BTN = "button[name='action_add_from_catalog']"
 CATALOG_READY = ".o_kanban_view .o_kanban_record"
-PANEL_SECTION = ".o_search_panel_section:has(.fa-sitemap)"
+PANEL_SECTION = "section.o_search_panel_section.o_search_panel_category"
 
 # click pe categoria-părinte din arborele de categorii site și așteptarea re-încărcării cardurilor
 SELECT_PARENT = """async () => {
@@ -60,7 +60,7 @@ class TestSaleCatalogWebsiteScreenshots(ScreenshotCase or object):
         admin.group_ids = [Command.link(env.ref("sales_team.group_sale_manager").id)]
 
         # fără blocul „Terms & Conditions" cu URL-ul serverului de test în subsolul ofertei
-        env["ir.config_parameter"].set_param("account.use_invoice_terms", False)
+        env["ir.config_parameter"].set_str("account.use_invoice_terms", False)
 
         # catalogul arată doar produsele seedate
         env["product.template"].search([("sale_ok", "=", True)]).write({"sale_ok": False})
@@ -119,7 +119,7 @@ class TestSaleCatalogWebsiteScreenshots(ScreenshotCase or object):
         product("Sertar mobil", "SM-030", 540.0, "product.product_product_27", storage)
 
         customer = env["res.partner"].create(
-            {"name": "Birou Plus SRL", "is_company": True, "city": "Brașov", "property_product_pricelist": pricelist.id}
+            {"name": "Birou Plus SRL", "city": "Brașov", "property_product_pricelist": pricelist.id}
         )
         order_vals = {"partner_id": customer.id, "company_id": company.id, "pricelist_id": pricelist.id}
         cls.order_empty = env["sale.order"].create(dict(order_vals))

@@ -1,5 +1,5 @@
 import {registry} from "@web/core/registry";
-import {AccountProductCatalogSearchPanel} from "@account/components/product_catalog/search/search_panel";
+import {AccountProductCatalogSearchPanel} from "@account/components/product_catalog/search/search_panel/search_panel";
 import {productCatalogKanbanView} from "@product/product_catalog/kanban_view";
 import {ProductCatalogWebsiteSearchModel} from "./search_model.esm";
 

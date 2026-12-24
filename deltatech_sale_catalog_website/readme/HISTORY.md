@@ -1,3 +1,8 @@
+## 20.0.1.0.6 (2026-12-24)
+
+- Migration to 20.0.
+- The product image sits left of the card menu, so the menu does not cover it.
+
 ## 19.0.1.0.6 (2026-12-22)
 
 - Fix: with more website categories than the panel limit (200) the category tree was cut

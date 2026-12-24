@@ -1,4 +1,4 @@
-import {Component} from "@odoo/owl";
+import {Component, t, useProps} from "@odoo/owl";
 import {registry} from "@web/core/registry";
 import {useService} from "@web/core/utils/hooks";
 import {Dialog} from "@web/core/dialog/dialog";
@@ -9,11 +9,11 @@ import {imageUrl} from "@web/core/utils/urls";
 export class ImageZoomDialog extends Component {
     static template = "deltatech_sale_catalog_website.ImageZoomDialog";
     static components = {Dialog};
-    static props = {
-        close: {type: Function, optional: true},
-        src: {type: String},
-        title: {type: String, optional: true},
-    };
+    props = useProps({
+        close: t.function().optional(),
+        src: t.string(),
+        title: t.string().optional(),
+    });
 }
 
 // Image field that opens the picture full size when clicked (used in the
