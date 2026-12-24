@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_process_tree" model="ir.ui.view">
+        <field name="name">business.process.list.project.tasks</field>
+        <field name="model">business.process</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_tree" />
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="odoo_task_progress" widget="progressbar" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_business_process_form" model="ir.ui.view">
+        <field name="name">business.process.form.project.tasks</field>
+        <field name="model">business.process</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_form" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <field name="count_odoo_tasks" invisible="1" />
+                <button
+                    class="oe_stat_button"
+                    type="object"
+                    name="action_view_odoo_tasks"
+                    icon="fa-tasks"
+                    invisible="not count_odoo_tasks"
+                    groups="project.group_project_user"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field
+                                name="odoo_task_progress"
+                                nolabel="1"
+                                digits="[5, 0]"
+                            />%</span>
+                        <span class="o_stat_text">Tasks Closed</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>
