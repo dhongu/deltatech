@@ -49,6 +49,8 @@ Compared the current local `19.0` source with the original audit snapshot. Repos
 
 ## PRICE-003 — P2: company-specific cost feeds globally stored tier prices
 
+- **Status:** Fixed in 20.0.1.1.0 (#3417). The four tier prices and the price issue flag are no longer stored; they are computed for the current company. Covered by `tests/test_product_price.py::TestPriceCategCompanyCost`.
+
 `models/product.py` declares list_price_bronze/copper/silver/gold as stored ordinary Float fields (:58–90), while `_compute_price_list()` reads standard_price or last_purchase_price in the current company (:135–144). Native standard_price and the sibling purchase-price field are company-dependent. Shared products therefore have one tier-price value despite different source costs per company: recomputation under B replaces the tier prices also read in A. Example costA100/costB200 and zero markup yields one stored value100 or200 rather than independent prices. Define the intended company/currency semantics and use per-company storage or contextual computation consistently.
 
 Evidence: all compute/field declarations inspected against native product.standard_price and declared deltatech_purchase_price provider. This is a source-supported storage-scope conflict; actual multi-company recomputation/pricelist/website scenario remains unexecuted.
