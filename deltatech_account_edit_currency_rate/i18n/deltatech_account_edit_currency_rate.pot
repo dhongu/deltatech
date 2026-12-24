@@ -74,5 +74,3 @@ msgstr ""
 msgid ""
 "The custom currency rate can only be set on invoices, not on the journal entry %(move)s."
 msgstr ""
-
-
