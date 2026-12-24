@@ -57,25 +57,86 @@
 giving production managers a reliable audit trail of order completion times.</p>
 <p><strong>&#10024; Key features:</strong></p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Adds a <strong>Validation Date</strong> field to the manufacturing order form, automatically
-  populated when the operator clicks <strong>Mark as Done</strong>.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>The field is read-only &#8212; it is set by the system and cannot be changed manually,
-  ensuring data integrity.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-industry" style="" aria-hidden="true"></span></span><div>Works alongside the standard MRP scheduling fields (scheduled date, date finished)
+  populated when the order is finished with the <strong>Produce</strong> or
+  <strong>Produce All</strong> button.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>The date is written only when the order is actually finished: if Odoo asks about
+  a backorder or about the consumed quantities and the question is discarded,
+  nothing is written.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>The field is read-only on the form &#8212; it is set by the system, not typed in by
+  the user.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-industry" style="" aria-hidden="true"></span></span><div>Works alongside the standard MRP scheduling fields (scheduled date, start date)
   to provide a complete production timeline.</div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Using the Validation <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Date</span></h2>
 <ol>
-<li>Open <strong>Manufacturing &gt; Manufacturing Orders</strong> and select or create a production order.</li>
-<li>Process the order normally (confirm, produce components, set quantities).</li>
-<li>Click <strong>Mark as Done</strong> to complete the order.</li>
-<li>The <strong>Validation Date</strong> field (displayed in the order header, next to the
-   Responsible user) is automatically set to today's date.</li>
-<li>The field is read-only &#8212; it reflects the actual date the order was validated
-   and cannot be edited manually.</li>
+<li>Open <strong>Manufacturing &gt; Operations &gt; Manufacturing Orders</strong> and select or create
+   a manufacturing order. Confirm it and set the quantity produced. The
+   <strong>Validation Date</strong> field, above <strong>Responsible</strong>, is empty.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Manufacturing order in progress with 6 of 10 shelves produced: the Validation Date field is empty and the Produce button is highlighted" src="en/01_comanda_in_desfasurare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Manufacturing order in progress with 6 of 10 shelves produced: the Validation Date field is empty and the Produce button is highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>Click <strong>Produce</strong> (<strong>Produce All</strong> when the whole quantity is made) to finish
+   the order. If less than the initial demand was
+   produced, Odoo first asks whether to create a backorder. If you click
+   <strong>Discard</strong>, the order stays unfinished and the <strong>Validation Date</strong> stays empty.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Dialog You produced less than the initial demand, with the buttons Create backorder (highlighted), No Backorder and Discard" src="en/02_intrebare_restanta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Dialog You produced less than the initial demand, with the buttons Create backorder (highlighted), No Backorder and Discard</span>
+  </div>
+</div>
+<ol start="3">
+<li>When the order becomes <strong>Done</strong>, the <strong>Validation Date</strong> is set to today's date,
+   in the user's timezone. The field is read-only on the form.</li>
+</ol>
+<p>After <strong>Create backorder</strong>, Odoo opens the backorder; go back to the finished
+   order with the <strong>Backorders</strong> button.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Done manufacturing order for 6 shelves, with the Validation Date set" src="en/03_comanda_efectuata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Done manufacturing order for 6 shelves, with the Validation Date set</span>
+  </div>
+</div>
+<ol start="4">
+<li>The backorder gets its own <strong>Validation Date</strong> when it is finished; until then
+   the field is empty.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmed backorder for the remaining 4 shelves, with an empty Validation Date" src="en/04_restanta_fara_data.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmed backorder for the remaining 4 shelves, with an empty Validation Date</span>
+  </div>
+</div>
+<p>A duplicated order starts without a <strong>Validation Date</strong>.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>Fixed: duplicating a done manufacturing order copied its validation date to the
+  new, unfinished order.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>Fixed MRPDATE-001: the validation date was written on every <em>Mark as Done</em>
