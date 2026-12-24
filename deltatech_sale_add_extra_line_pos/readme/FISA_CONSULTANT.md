@@ -87,8 +87,28 @@ niciun produs din bon nu mai cere produsul suplimentar, linia lui se șterge și
 
 ### Pasul 4 — Retur
 
-La un retur, cantitatea produsului principal este negativă, iar linia suplimentară se creează tot cu
-cantitate negativă, deci garanția sau taxa se restituie împreună cu produsul.
+**Retur de pe bon.** Casierul apasă **Retur** (*Refund*), alege bonul și introduce cantitatea
+returnată a produsului principal.
+
+- Cantitatea liniei suplimentare se completează singură:
+  `cantitatea returnată × Cantitate suplimentară`, cel mult cât a rămas nereturnat pe bon.
+- Regula se aplică și la un retur parțial, la un al doilea retur de pe același bon și la mai multe
+  produse cu același produs suplimentar.
+- Casierul poate schimba cantitatea propusă pe linia suplimentară. O nouă modificare a produsului
+  principal o recalculează.
+- Dacă un produs se scoate din comanda de retur, linia lui suplimentară scade sau dispare.
+
+Dacă pe același bon există deja un retur neîncasat, care conține linia suplimentară, finalizați-l
+înainte de a începe altul: până atunci linia suplimentară nu se poate adăuga în al doilea retur.
+
+**Retur fără bon** (cantitate negativă sau presetare de retur). Linia suplimentară se creează tot cu
+cantitate negativă.
+
+### Linii introduse manual de casier
+
+Casierul poate adăuga separat produsul suplimentar, de exemplu cu minus, pentru ambalaje goale aduse
+de client. Linia lui rămâne separată de cea generată și își păstrează cantitatea când se modifică
+produsele de pe bon.
 
 ### Pasul 5 — Plata și bonul
 
@@ -134,6 +154,10 @@ POS); prețul și taxele produsului suplimentar.
 - [ ] Ștergerea produsului principal reduce sau șterge linia suplimentară.
 - [ ] Anularea ferestrei de configurare/cântărire nu lasă în bon o linie suplimentară orfană.
 - [ ] La retur, linia suplimentară are cantitate negativă.
+- [ ] La returul de pe bon, cantitatea liniei suplimentare se completează după produsul returnat, și
+  la un retur parțial.
+- [ ] O linie a produsului suplimentar introdusă manual cu minus rămâne neschimbată după modificarea
+  unui produs principal.
 - [ ] Un produs suplimentar nedisponibil în POS nu se adaugă (verificați bifa înainte de a raporta o
   problemă).
 
@@ -155,8 +179,9 @@ Fișa este doar text: modulul nu are capturi ale fluxului și nici test `tests/t
 
 ## 11. Observații pentru manual
 
-- De explicat casierului că linia suplimentară nu se adaugă manual și nu trebuie ștearsă separat:
-  urmează singură produsul principal.
+- De explicat casierului că linia suplimentară a produselor vândute nu se adaugă manual și nu
+  trebuie ștearsă separat: urmează singură produsul principal.
+- După actualizarea la 19.0.1.1.0, sesiunile POS deschise trebuie reîncărcate.
 - Disponibilitatea în POS a produsului suplimentar este cea mai frecventă cauză a „liniei care nu
   apare”.
 - Diferența față de comenzile de vânzare: în POS nu se aplică **Procent suplimentar**.
