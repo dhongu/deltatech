@@ -32,8 +32,8 @@ Odoo a eliminat câmpul ``qty_multiple`` de pe
 ``stock.warehouse.orderpoint`` la trecerea la versiunea 19.0 (commit
 ``09d6c79f0e4``, "replace ``qty_multiple`` by replenishment unit in
 orderpoints"), înlocuindu-l cu ``replenishment_uom_id`` - o unitate de
-măsură alternativă legată explicit de produs sau de furnizor. Matematic
-mecanismul e echivalent, dar necesită UoM-uri configurate per
+măsură alternativă legată explicit de produs sau de furnizor. Mecanismul
+nou rotunjește mereu în sus și necesită UoM-uri configurate per
 produs/furnizor - infrastructură care de regulă nu există deja pentru
 clienții care doar aveau un multiplu simplu (ex. "100 buc/cutie")
 completat pe regula de aprovizionare.
@@ -47,9 +47,9 @@ direct la un multiplu al acestei valori; altfel comportamentul nativ
 Rotunjirea urmează Odoo <= 18.0 - în jos când există un plafon
 (``product_max_qty``), ca să nu fie depășit, în sus în rest - cu o
 singură abatere deliberată: niciodată până la zero. Când necesarul e mai
-mic decât multiplul, rotunjirea nativă îl duce la 0 și regula nu mai
-comandă niciodată, adică un plafon sub multiplu dezactivează regula în
-tăcere. În acest caz se comandă un multiplu întreg.
+mic decât multiplul, rotunjirea din Odoo <= 18.0 îl ducea la 0 și regula
+nu mai comanda niciodată, adică un plafon sub multiplu dezactiva regula
+în tăcere. În acest caz se comandă un multiplu întreg.
 
 **Table of contents**
 
@@ -61,7 +61,10 @@ Usage
 
 1. Open **Inventory > Operations > Procurement > Replenishment**. Click
    the column selector at the right of the list header and tick
-   **Multiple Quantity**.
+   **Multiple Quantity**. The menu requires the *Inventory /
+   Administrator* role and opens with only the manual, not snoozed rules
+   that have something to order; select **All** in the left panel and
+   clear the search filters to see every rule.
 
    |Replenishment list with the column selector open and the Multiple
    Quantity option highlighted|
@@ -75,7 +78,8 @@ Usage
 3. **To Order** is recomputed as soon as the line is saved:
 
    - with a maximum quantity, it is rounded down (1,138 becomes 1,100);
-   - without a maximum quantity, it is rounded up (38 becomes 100);
+   - without a maximum quantity (min and max are both 0), it is rounded
+     up (38 becomes 100);
    - when less than one multiple is needed, one full multiple is ordered
      (6 becomes 10);
    - with a multiple of 0, the standard Odoo quantity is kept.
@@ -95,7 +99,8 @@ Usage
    |Request for quotation with a quantity of 1,100.00|
 
 A quantity typed directly in **To Order** is kept as typed, without
-rounding.
+rounding, even if the multiple is changed afterwards, until it is reset
+with the undo arrow on the line or the order is launched.
 
 .. |Replenishment list with the column selector open and the Multiple Quantity option highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/01_coloana_multiplu.png
 .. |Rule being edited, with 100.00 in the Multiple Quantity column| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/02_multiplu_completat.png
