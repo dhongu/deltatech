@@ -1,0 +1,244 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_business_process_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 18:28+0000\n"
+"PO-Revision-Date: 2026-12-24 18:28+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_business_process_project
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_process_form
+msgid "<span class=\"o_stat_text\">Tasks Closed</span>"
+msgstr "<span class=\"o_stat_text\">Sarcini închise</span>"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_project_task__business_process_id
+msgid "Business Process"
+msgstr "Proces afaceri"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__project_id
+msgid "Business Project"
+msgstr "Proiect afaceri"
+
+#. module: deltatech_business_process_project
+#: model:ir.model,name:deltatech_business_process_project.model_business_process
+msgid "Business process"
+msgstr "Proces afaceri"
+
+#. module: deltatech_business_process_project
+#: model:ir.model,name:deltatech_business_process_project.model_business_project
+msgid "Business project"
+msgstr "Proiect afaceri"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project__can_generate_tasks
+msgid "Can Generate Tasks"
+msgstr "Poate genera sarcini"
+
+#. module: deltatech_business_process_project
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_generate_tasks_form
+msgid "Cancel"
+msgstr "Anulează"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_process__count_odoo_tasks
+msgid "Count Project Tasks"
+msgstr "Număr sarcini de proiect"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__create_date
+msgid "Created on"
+msgstr "Creat pe"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_process__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__display_name
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_project_task__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/models/business_project.py:0
+msgid "Done"
+msgstr "Finalizat"
+
+#. module: deltatech_business_process_project
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_generate_tasks_form
+msgid ""
+"Each process becomes a task and each step becomes a sub-task. Tasks "
+"generated earlier are not changed."
+msgstr ""
+"Fiecare proces devine o sarcină, iar fiecare pas devine o subsarcină. "
+"Sarcinile generate anterior nu se modifică."
+
+#. module: deltatech_business_process_project
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_generate_tasks_form
+msgid "Existing Tasks"
+msgstr "Sarcini existente"
+
+#. module: deltatech_business_process_project
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_generate_tasks_form
+msgid "Generate"
+msgstr "Generează"
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/models/business_project.py:0
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_form
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_generate_tasks_form
+msgid "Generate Project Tasks"
+msgstr "Generează sarcinile proiectului"
+
+#. module: deltatech_business_process_project
+#: model:ir.model,name:deltatech_business_process_project.model_business_project_generate_tasks
+msgid "Generate project tasks from business processes"
+msgstr "Generează sarcini de proiect din procesele de afaceri"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_process__id
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project__id
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__id
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_project_task__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/models/business_project.py:0
+msgid "In Progress"
+msgstr "În lucru"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project__odoo_project_id
+msgid "Odoo Project"
+msgstr "Proiect Odoo"
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/models/business_project.py:0
+msgid ""
+"Only a Business Admin who is also a Project Administrator can generate the "
+"project tasks."
+msgstr ""
+"Doar un utilizator din grupul Admin procese care este și administrator de "
+"Proiect poate genera sarcinile proiectului."
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,help:deltatech_business_process_project.field_business_process__odoo_task_progress
+msgid ""
+"Percentage of the process steps whose task is closed. Steps with an archived"
+" task are left out. For a process without steps, the task of the process "
+"counts."
+msgstr ""
+"Procentul pașilor din proces care au sarcina închisă. Pașii cu sarcina "
+"arhivată nu se iau în calcul. La un proces fără pași se ia în calcul sarcina"
+" procesului."
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_project_task__business_process_step_id
+msgid "Process Step"
+msgstr "Pas de proces"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project_generate_tasks__process_ids
+msgid "Processes"
+msgstr "Procese"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_process__odoo_task_ids
+msgid "Project Tasks"
+msgstr "Sarcini de proiect"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,help:deltatech_business_process_project.field_business_project__odoo_project_id
+msgid ""
+"Project generated from the processes and steps of this business project."
+msgstr "Proiect generat din procesele și pașii acestui proiect de afaceri."
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/wizard/business_project_generate_tasks.py:0
+msgid "Select at least one process."
+msgstr "Selectați cel puțin un proces."
+
+#. module: deltatech_business_process_project
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_generate_tasks_form
+msgid "Steps"
+msgstr "Pași"
+
+#. module: deltatech_business_process_project
+#: model:ir.model,name:deltatech_business_process_project.model_project_task
+msgid "Task"
+msgstr "Sarcină"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_process__odoo_task_progress
+msgid "Task Progress"
+msgstr "Progres sarcini"
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/models/business_process.py:0
+#: model:ir.model.fields,field_description:deltatech_business_process_project.field_business_project__count_odoo_tasks
+#: model_terms:ir.ui.view,arch_db:deltatech_business_process_project.view_business_project_form
+msgid "Tasks"
+msgstr "Sarcini"
+
+#. module: deltatech_business_process_project
+#. odoo-python
+#: code:addons/deltatech_business_process_project/models/business_project.py:0
+msgid "To Do"
+msgstr "De făcut"
+
+#. module: deltatech_business_process_project
+#: model:ir.model.fields,help:deltatech_business_process_project.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"        30h Allocate 30 hours to the task\n"
+"        #tags Set tags on the task\n"
+"        @user Assign the task to a user\n"
+"        ! Set the task a medium priority\n"
+"        !! Set the task a high priority\n"
+"        !!! Set the task a urgent priority\n"
+"\n"
+"        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
+msgstr ""
+"Utilizați aceste cuvinte-cheie în titlul sarcinii pentru a crea sarcini noi:\n"
+"\n"
+"        30h Alocați sarcinii 30 de ore\n"
+"        #tags Adăugați etichete sarcinii\n"
+"        @user Atribuiți sarcina unui utilizator\n"
+"        ! Setați prioritatea sarcinii la medie\n"
+"        !! Setați prioritatea sarcinii la ridicată\n"
+"        !!! Setați prioritatea sarcinii la urgentă\n"
+"\n"
+"        Asigurați-vă că respectați formatul și ordinea corecte, de exemplu: Îmbunătățiți ecranul de configurare 5h #feature #v16 @Mitchell !"
