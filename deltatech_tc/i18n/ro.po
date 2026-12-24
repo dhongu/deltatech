@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 06:53+0000\n"
+"POT-Creation-Date: 2026-12-24 09:35+0000\n"
 "PO-Revision-Date: 2026-07-30 07:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,15 +18,22 @@ msgstr ""
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "%(model)s has no method %(method)s."
 msgstr "%(model)s nu are metoda %(method)s."
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_station.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_station.py:0
 msgid "%(name)s sent a manual heartbeat."
 msgstr "%(name)s a trimis un heartbeat manual."
+
+#. module: deltatech_tc
+#: model:ir.model.constraint,message:deltatech_tc.constraint_deltatech_tc_station_printer_station_uid_uniq
+msgid "A station reports each printer only once."
+msgstr "O stație raportează fiecare imprimantă o singură dată."
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__api_key
@@ -39,7 +46,13 @@ msgid "Active"
 msgstr "Activ"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__uid
+msgid "Agent identifier"
+msgstr "Identificator în agent"
+
+#. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "An HTTP job needs a 'url' in its payload."
 msgstr "Un job HTTP are nevoie de „url” în parametri."
@@ -51,8 +64,7 @@ msgstr "Arhivat"
 
 #. module: deltatech_tc
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
-msgid ""
-"Are you sure? Terrabit Connect will need to be reconfigured with the new key."
+msgid "Are you sure? Terrabit Connect will need to be reconfigured with the new key."
 msgstr "Sigur? Terrabit Connect va trebui reconfigurat cu noua cheie."
 
 #. module: deltatech_tc
@@ -82,9 +94,7 @@ msgstr "Înregistrare de apel înapoi"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__fiscal_driver
-msgid ""
-"Cash register driver configured on the station (reported at heartbeat): "
-"fiscalwire, simulated..."
+msgid "Cash register driver configured on the station (reported at heartbeat): fiscalwire, simulated..."
 msgstr "Driverul casei de marcat configurat pe stație (raportat la heartbeat): fiscalwire, simulated..."
 
 #. module: deltatech_tc
@@ -100,12 +110,8 @@ msgstr "Preluat la"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__features
-msgid ""
-"Comma-separated list of features enabled on the station (reported at "
-"heartbeat)."
-msgstr ""
-"Lista funcționalităților activate pe stație, separate prin virgulă "
-"(raportate la heartbeat)."
+msgid "Comma-separated list of features enabled on the station (reported at heartbeat)."
+msgstr "Lista funcționalităților activate pe stație, separate prin virgulă (raportate la heartbeat)."
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__company_id
@@ -114,30 +120,40 @@ msgid "Company"
 msgstr "Companie"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__connection
+msgid "Connection"
+msgstr "Conexiune"
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__create_uid
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__create_uid
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__create_uid
 msgid "Created by"
 msgstr "Creat de"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__create_date
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__create_date
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__create_date
 msgid "Created on"
 msgstr "Creat în"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__simulated_devices
-msgid ""
-"Devices simulated by Terrabit Connect on this station (reported at "
-"heartbeat): the cash register (fiscal) and the card terminals (terminal:"
-"<id>). Their receipts and card payments are not real."
+msgid "Devices simulated by Terrabit Connect on this station (reported at heartbeat): the cash register (fiscal) and the card terminals (terminal:<id>). Their receipts and card payments are not real."
 msgstr "Aparatele simulate de Terrabit Connect pe această stație (raportate la heartbeat): casa de marcat (fiscal) și terminalele de card (terminal:<id>). Bonurile și plățile cu cardul de pe ele nu sunt reale."
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__display_name
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__display_name
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__pdf
+msgid "Documents (PDF)"
+msgstr "Documente (PDF)"
 
 #. module: deltatech_tc
 #: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_job__state__done
@@ -164,9 +180,19 @@ msgid "Error"
 msgstr "Eroare"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__error_key
+msgid "Error Key"
+msgstr "Cheie eroare"
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__features
 msgid "Features"
 msgstr "Funcționalități"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__first_error_at
+msgid "First error"
+msgstr "Prima eroare"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__fiscal_driver
@@ -179,18 +205,24 @@ msgid "HTTP request (LAN)"
 msgstr "Cerere HTTP (rețea locală)"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station_printer__uid
+msgid "How Terrabit Connect addresses the printer (sys:<name> or net:<host>:<port>)."
+msgstr "Cum adresează Terrabit Connect imprimanta (sys:<nume> sau net:<gazdă>:<port>)."
+
+#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__attempt_count
-msgid ""
-"How many times the job was handed to the station. A retry-safe job whose "
-"result never arrives is offered again, up to the configured limit."
-msgstr ""
-"De câte ori a fost dat jobul stației. Un job care se poate repeta fără "
-"efecte și al cărui rezultat nu mai vine este oferit din nou, până la limita "
-"configurată."
+msgid "How many times the job was handed to the station. A retry-safe job whose result never arrives is offered again, up to the configured limit."
+msgstr "De câte ori a fost dat jobul stației. Un job care se poate repeta fără efecte și al cărui rezultat nu mai vine este oferit din nou, până la limita configurată."
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__error_repeat_count
+msgid "How many times the same error happened on this station for the same job type and callback. Only the latest such job is kept; the earlier ones are deleted."
+msgstr "De câte ori a apărut aceeași eroare pe această stație, pentru același tip de job și callback. Se păstrează doar ultimul astfel de job; cele anterioare se șterg."
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__id
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__id
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__id
 msgid "ID"
 msgstr "ID"
 
@@ -221,6 +253,11 @@ msgid "Jobs"
 msgstr "Joburi"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__zpl
+msgid "Labels (ZPL)"
+msgstr "Etichete (ZPL)"
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__last_seen
 msgid "Last Seen"
 msgstr "Văzut ultima dată"
@@ -228,12 +265,14 @@ msgstr "Văzut ultima dată"
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__write_uid
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__write_uid
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__write_uid
 msgid "Last Updated by"
 msgstr "Ultima actualizare făcută de"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__write_date
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__write_date
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__write_date
 msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
 
@@ -250,17 +289,23 @@ msgstr "Metoda apelată cu jobul terminat. Trebuie să înceapă cu „_tc_”."
 #. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__callback_model
 msgid "Model whose method is called once the station reports the response."
-msgstr ""
-"Modelul a cărui metodă este apelată după ce stația raportează răspunsul."
+msgstr "Modelul a cărui metodă este apelată după ce stația raportează răspunsul."
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__name
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__name
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__name
 msgid "Name"
 msgstr "Nume"
 
 #. module: deltatech_tc
+#: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_station_printer__connection__network
+msgid "Network"
+msgstr "Rețea"
+
+#. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "No Terrabit Connect station given for the HTTP job."
 msgstr "Nu s-a indicat nicio stație Terrabit Connect pentru jobul HTTP."
@@ -272,16 +317,14 @@ msgstr "Nicio stație Terrabit Connect înregistrată"
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
-msgid ""
-"No result from the station after %(count)s attempts. Check the station, then "
-"use Retry."
-msgstr ""
-"Niciun rezultat de la stație după %(count)s încercări. Verificați stația, "
-"apoi folosiți Reîncearcă."
+msgid "No result from the station after %(count)s attempts. Check the station, then use Retry."
+msgstr "Niciun rezultat de la stație după %(count)s încercări. Verificați stația, apoi folosiți Reîncearcă."
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "No station picked the job up within %(hours)s hours - expired."
 msgstr "Nicio stație nu a preluat jobul în %(hours)s ore - expirat."
@@ -320,18 +363,32 @@ msgid "Ping"
 msgstr "Ping"
 
 #. module: deltatech_tc
+#: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_station_printer__connection__system
+msgid "Printer installed on the station"
+msgstr "Imprimantă instalată pe stație"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__printer_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
+msgid "Printers"
+msgstr "Imprimante"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__printer_ids
+msgid "Printers the station can print on (reported at heartbeat)."
+msgstr "Imprimantele pe care poate tipări stația (raportate la heartbeat)."
+
+#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__callback_res_id
 msgid "Record the callback is executed on. 0 calls the method on the model."
-msgstr ""
-"Înregistrarea pe care se execută apelul înapoi. 0 apelează metoda pe model."
+msgstr "Înregistrarea pe care se execută apelul înapoi. 0 apelează metoda pe model."
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "Refusing to call %(method)s - callbacks must start with '%(prefix)s'."
-msgstr ""
-"Refuz apelul %(method)s - apelurile înapoi trebuie să înceapă cu „%"
-"(prefix)s”."
+msgstr "Refuz apelul %(method)s - apelurile înapoi trebuie să înceapă cu „%(prefix)s”."
 
 #. module: deltatech_tc
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
@@ -341,13 +398,16 @@ msgstr "Regenerează cheia"
 #. module: deltatech_tc
 #: model_terms:ir.actions.act_window,help:deltatech_tc.action_deltatech_tc_station
 msgid ""
-"Register the workstation running Terrabit Connect, copy the API key into "
-"it,\n"
+"Register the workstation running Terrabit Connect, copy the API key into it,\n"
 "               and it will exchange jobs with this Odoo instance."
 msgstr ""
-"Înregistrați stația de lucru pe care rulează Terrabit Connect, copiați cheia "
-"API în ea,\n"
+"Înregistrați stația de lucru pe care rulează Terrabit Connect, copiați cheia API în ea,\n"
 "               iar aceasta va schimba joburi cu această instanță Odoo."
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__error_repeat_count
+msgid "Repeats"
+msgstr "Repetări"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__result
@@ -362,12 +422,8 @@ msgstr "Reîncearcă"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__api_key
-msgid ""
-"Secret used by Terrabit Connect in the X-Station-Key header. Regenerate as "
-"needed."
-msgstr ""
-"Secret folosit de Terrabit Connect în antetul X-Station-Key. Se regenerează "
-"la nevoie."
+msgid "Secret used by Terrabit Connect in the X-Station-Key header. Regenerate as needed."
+msgstr "Secret folosit de Terrabit Connect în antetul X-Station-Key. Se regenerează la nevoie."
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__simulated_devices
@@ -388,9 +444,15 @@ msgstr "Stare"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__station_id
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__station_id
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_job_search
 msgid "Station"
 msgstr "Stație"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__error_key
+msgid "Station, job type, callback and error code: jobs in error with the same key are grouped."
+msgstr "Stația, tipul jobului, callback-ul și codul erorii: joburile în eroare cu aceeași cheie se grupează."
 
 #. module: deltatech_tc
 #: model:ir.ui.menu,name:deltatech_tc.menu_deltatech_tc_station
@@ -415,6 +477,7 @@ msgstr "Job Terrabit Connect"
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_station.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_station.py:0
 #: model:ir.actions.act_window,name:deltatech_tc.action_deltatech_tc_job
 msgid "Terrabit Connect Jobs"
@@ -426,12 +489,18 @@ msgid "Terrabit Connect Station"
 msgstr "Stație Terrabit Connect"
 
 #. module: deltatech_tc
+#: model:ir.model,name:deltatech_tc.model_deltatech_tc_station_printer
+msgid "Terrabit Connect Station Printer"
+msgstr "Imprimantă stație Terrabit Connect"
+
+#. module: deltatech_tc
 #: model:ir.actions.act_window,name:deltatech_tc.action_deltatech_tc_station
 msgid "Terrabit Connect Stations"
 msgstr "Stații Terrabit Connect"
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_station.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_station.py:0
 msgid "Terrabit Connect heartbeat"
 msgstr "Heartbeat Terrabit Connect"
@@ -439,10 +508,11 @@ msgstr "Heartbeat Terrabit Connect"
 #. module: deltatech_tc
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
 msgid ""
-"Terrabit Connect runs in simulation on this station: the receipts and card "
-"payments of the\n"
+"Terrabit Connect runs in simulation on this station: the receipts and card payments of the\n"
 "                        simulated devices are not real. Simulated devices:"
-msgstr "Terrabit Connect rulează în simulare pe această stație: bonurile și plățile cu cardul de pe\n                        aparatele simulate nu sunt reale. Aparate simulate:"
+msgstr ""
+"Terrabit Connect rulează în simulare pe această stație: bonurile și plățile cu cardul de pe\n"
+"                        aparatele simulate nu sunt reale. Aparate simulate:"
 
 #. module: deltatech_tc
 #: model:ir.actions.server,name:deltatech_tc.ir_cron_deltatech_tc_gc_jobs_ir_actions_server
@@ -456,25 +526,22 @@ msgstr "Cheia API trebuie să fie unică."
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "The URL %(url)s has no host."
 msgstr "URL-ul %(url)s nu are gazdă."
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "The callback method %(method)s must start with '%(prefix)s'."
 msgstr "Metoda de apel înapoi %(method)s trebuie să înceapă cu „%(prefix)s”."
 
 #. module: deltatech_tc
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_job_form
-msgid ""
-"The station will run this job again. For a job with an effect outside Odoo "
-"(an ANAF upload, a POST to a device) check first that it did not already run."
-msgstr ""
-"Stația va executa din nou acest job. Pentru un job cu efect în afara Odoo (o "
-"depunere la ANAF, un POST către un echipament), verificați întâi că nu a "
-"rulat deja."
+msgid "The station will run this job again. For a job with an effect outside Odoo (an ANAF upload, a POST to a device) check first that it did not already run."
+msgstr "Stația va executa din nou acest job. Pentru un job cu efect în afara Odoo (o depunere la ANAF, un POST către un echipament), verificați întâi că nu a rulat deja."
 
 #. module: deltatech_tc
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_job_search
@@ -483,16 +550,17 @@ msgstr "Tip"
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "Unsupported HTTP method %(method)s."
 msgstr "Metoda HTTP %(method)s nu este acceptată."
 
 #. module: deltatech_tc
 #. odoo-python
+#: code:addons/.claude/worktrees/tc-station-printers/deltatech_tc/models/deltatech_tc_job.py:0
 #: code:addons/deltatech_tc/models/deltatech_tc_job.py:0
 msgid "Unsupported URL scheme %(scheme)s - only http and https are allowed."
-msgstr ""
-"Schema URL %(scheme)s nu este acceptată - sunt permise doar http și https."
+msgstr "Schema URL %(scheme)s nu este acceptată - sunt permise doar http și https."
 
 #. module: deltatech_tc
 #: model:res.groups,name:deltatech_tc.group_deltatech_tc_user
@@ -500,52 +568,11 @@ msgid "User"
 msgstr "Operator"
 
 #. module: deltatech_tc
-#: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
-msgid "e.g. Accounting PC"
-msgstr "ex. PC Contabilitate"
-
-#. module: deltatech_tc
-#. odoo-python
-#: code:addons/deltatech_tc/models/deltatech_tc_station.py:0
-msgid "station_id"
-msgstr ""
-
-#. module: deltatech_tc
-#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__error_repeat_count
-msgid "Repeats"
-msgstr "Repetări"
-
-#. module: deltatech_tc
-#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__error_repeat_count
-msgid ""
-"How many times the same error happened on this station for the same job "
-"type and callback. Only the latest such job is kept; the earlier ones are "
-"deleted."
-msgstr ""
-"De câte ori a apărut aceeași eroare pe această stație, pentru același tip de "
-"job și callback. Se păstrează doar ultimul astfel de job; cele anterioare se "
-"șterg."
-
-#. module: deltatech_tc
-#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__first_error_at
-msgid "First error"
-msgstr "Prima eroare"
-
-#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__first_error_at
 msgid "When the error repeated in this job happened for the first time."
 msgstr "Când a apărut prima dată eroarea repetată în acest job."
 
 #. module: deltatech_tc
-#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__error_key
-msgid "Error Key"
-msgstr "Cheie eroare"
-
-#. module: deltatech_tc
-#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__error_key
-msgid ""
-"Station, job type, callback and error code: jobs in error with the same key "
-"are grouped."
-msgstr ""
-"Stația, tipul jobului, callback-ul și codul erorii: joburile în eroare cu "
-"aceeași cheie se grupează."
+#: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
+msgid "e.g. Accounting PC"
+msgstr "ex. PC Contabilitate"

@@ -19,7 +19,7 @@ Modulul este baza comună a tuturor funcțiilor Terrabit Connect:
 
 - **registrul stațiilor**: câte o înregistrare pentru fiecare calculator pe care rulează Terrabit
   Connect, cu o cheie API proprie, data ultimei legături și datele raportate de stație (versiunea,
-  sistemul de operare, funcționalitățile, driverul casei de marcat);
+  sistemul de operare, funcționalitățile, driverul casei de marcat, imprimantele);
 - **coada de joburi**: Odoo pune în coadă lucrările, stația le preia, le execută local și trimite
   rezultatul înapoi;
 - **descărcarea configurației**: fișierul `station.conf`, gata completat cu adresa Odoo și cheia
@@ -124,7 +124,17 @@ deasupra formularului deschide joburile stației.
 
 ![Setările Terrabit Connect, conexiunea Odoo: instanța https://firma-demo.odoo.com, cheia API mascată, accesul din browser și secțiunea Token & ANAF](../static/description/14_tc_app_conexiune_odoo.png)
 
-![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat](../static/description/02_formular_statie.png)
+![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat; dedesubt, tabul Imprimante cu HP LaserJet M404, ZDesigner GK420t și Zebra Depozit](../static/description/02_formular_statie.png)
+
+**Imprimantele stației.** Cu funcția **Etichete** activă, Terrabit Connect (versiunile de după 1.6.26)
+trimite la heartbeat și imprimantele pe care le poate folosi. Ele apar în tabul **Imprimante** al
+stației: numele, conexiunea (*Imprimantă instalată pe stație* sau *Rețea*), identificatorul folosit
+în lucrările de tipărire și ce acceptă fiecare (**Etichete (ZPL)**, **Documente (PDF)**). Lista este
+doar pentru citire și se schimbă la heartbeat, odată cu imprimantele stației. Dacă opriți funcția
+**Etichete**, rămâne ultima listă primită. Tabul nu apare cât timp stația nu a raportat nicio imprimantă.
+Modulul `deltatech_print_queue` propune aceste imprimante la definirea unei imprimante în Odoo.
+
+![Formularul stației PC Contabilitate, tabul Imprimante: Zebra Depozit în rețea, pentru etichete ZPL, și imprimantele instalate pe stație HP LaserJet M404 și ZDesigner GK420t](../static/description/06_imprimante_statie.png)
 
 ### Pasul 3 — Stația simulată
 
@@ -200,10 +210,11 @@ este `station.conf`, prezentat la pasul 2.
 |---|---|
 | `bus` | Notificarea managerilor la heartbeat-ul manual trimis din Terrabit Connect |
 | Modulele Terrabit Connect specializate (mesaje ANAF, casa de marcat, etichete Zebra, DUKIntegrator) | Adaugă tipuri de joburi proprii și transformă rezultatul stației în documente Odoo |
+| `deltatech_print_queue` | Propune imprimantele raportate de stație la definirea unei imprimante |
 | `deltatech_ecr_fiscal` | Câmpurile de pe documente cu rezultatul casei de marcat, inclusiv câmpul **Simulated receipt** (bon simulat) |
 
 **Ce e automat:** generarea cheii API, actualizarea datelor stației la fiecare heartbeat (inclusiv
-marcajul de simulare), preluarea joburilor de către stație, reluarea joburilor care se pot repeta,
+marcajul de simulare și lista de imprimante), preluarea joburilor de către stație, reluarea joburilor care se pot repeta,
 curățarea zilnică a joburilor vechi (acțiunea planificată „Terrabit Connect: queue cleanup”).
 
 **Ce rămâne manual:** înregistrarea stației, importul `station.conf` pe calculator, activarea
@@ -220,6 +231,8 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
   `TERRABIT_POLL_JOBS=1` pe stație).
 - [ ] O stație cu Terrabit Connect în mod simulat are panglica **Simulare**, avertismentul galben cu
   aparatele simulate, **Driver fiscal** = `simulated` și textul rândului colorat în listă.
+- [ ] Cu funcția **Etichete** activă pe stație, după un heartbeat, tabul **Imprimante** arată imprimantele
+  calculatorului; o imprimantă scoasă de pe stație dispare la un heartbeat următor.
 - [ ] După scoaterea stației din simulare și un heartbeat nou, panglica și avertismentul dispar.
 - [ ] Cu limba aplicației pe **Auto** și partenerul companiei pe `ro_RO`, interfața Terrabit Connect
   este în română; cu partenerul pe altă limbă (de exemplu `en_US`), după următorul heartbeat este în
@@ -242,6 +255,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 | Jobul HTTP în **Eroare**: aparatul nu e în lista permisă | Aparatul nu e în `TERRABIT_HTTP_ALLOW` pe calculatorul stației | Adăugați adresa aparatului în profilul stației |
 | „Un job HTTP are nevoie de „url” în parametri.” (*An HTTP job needs a 'url' in its payload.*) | Jobul HTTP nu are adresă | Corectați modulul sau parametrii jobului |
 | Pagină negăsită la **Descarcă config** | Utilizatorul nu este Manager Terrabit Connect sau stația este a altei companii | Dați rolul de Manager sau lucrați în compania stației |
+| Tabul **Imprimante** nu apare pe stație | Funcția **Etichete** nu e activă, versiunea Terrabit Connect nu raportează imprimantele (1.6.26 sau mai veche) sau stația nu are imprimante | Activați **Etichete** și actualizați Terrabit Connect, apoi așteptați următorul heartbeat |
 | Panglica **Simulare** pe o stație de producție | Terrabit Connect a rămas în mod simulat pe calculator | Opriți simularea în Terrabit Connect; marcajul dispare la următorul heartbeat |
 | Panglica **Simulare** nu dispare după ieșirea din simulare | Versiunea Terrabit Connect nu raportează aparatele simulate la heartbeat, deci marcajul vechi rămâne | Actualizați Terrabit Connect la o versiune care raportează aparatele simulate |
 
@@ -259,6 +273,7 @@ engleză, pentru `readme/USAGE.md`, sunt în `static/description/en/`.
 | `03_statie_simulata.png` | Stația simulată: panglica Simulare, avertismentul și driverul `simulated` |
 | `04_lista_joburi.png` | Coada de joburi, cu joburi în toate stările |
 | `05_job_eroare.png` | Un job în Eroare, cu mesajul stației și butonul Reîncearcă |
+| `06_imprimante_statie.png` | Tabul Imprimante al stației, cu imprimantele raportate la heartbeat |
 | `11_tc_app_principal.png` | Aplicația Terrabit Connect: fereastra principală (captură din aplicație, nu din test) |
 | `12_tc_app_joburi.png` | Aplicația Terrabit Connect: coada de joburi |
 | `13_tc_app_setari.png` | Aplicația Terrabit Connect: setări, profil și funcționalități |
