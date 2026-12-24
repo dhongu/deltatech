@@ -18,3 +18,5 @@ This module adds one more step to the standard restriction:
 
 The lock is checked in the register screen. It does not verify the price of the orders
 on the server.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

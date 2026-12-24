@@ -7,7 +7,7 @@
 #
 # Seedează cursul EUR (ieri și cu o lună în urmă), jurnalul de achiziții fără monedă,
 # două jurnale de facturi furnizor în EUR, furnizorul român „Aluprof Distribuție SRL” și câte o comandă
-# în EUR pentru fiecare criteriu de acceptare din readme/BRIEF.md (CA1–CA14, fără CA6 și CA11, care nu se aplică pe 19.0), cu factura ei.
+# în EUR pentru fiecare criteriu de acceptare (CA1–CA14, fără CA6 și CA11, care nu se aplică pe 19.0), cu factura ei.
 #
 # Rulare:
 #   .venv/bin/python odoo/odoo-bin -c odoo.conf -d <db> \

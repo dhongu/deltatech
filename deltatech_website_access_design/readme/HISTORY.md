@@ -1,3 +1,7 @@
+## 19.0.1.1.1 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.0 (2026-11-07)
 
 - Installation no longer hides Contacts, Sales and Invoicing > Customers /

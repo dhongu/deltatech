@@ -6,5 +6,6 @@
     "Slashed price for fixed pricelist rules",
     "Works on /shop and /product pages",
     "No config needed — install and go"
-  ]
+  ],
+  "screenshot": "abstract"
 }

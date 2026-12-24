@@ -59,13 +59,15 @@ patch(PosStore.prototype, {
         const info = await super.getProductInfo(...arguments);
         const warehouses = info?.productInfo?.warehouses;
         if (warehouses?.length && hasShopStock(this.config)) {
-            // The server lists every warehouse of the company, the shop of the register first.
-            // Keep that one and the shops chosen on the register: the central warehouse or a
-            // transit location is not something a cashier can hand over.
+            // The server lists every warehouse of the company. Keep the shop of the register
+            // and the shops chosen on it: the central warehouse or a transit location is not
+            // something a cashier can hand over. The shop of the register is found by id and put
+            // first, as the server lists it first only when the operation type has a warehouse.
+            const ownId = this.config.stock_shop_own_warehouse_id;
             const shopIds = new Set(this.config.stock_shop_list.map((shop) => shop.id));
-            info.productInfo.warehouses = warehouses.filter(
-                (warehouse, index) => index === 0 || shopIds.has(warehouse.id)
-            );
+            info.productInfo.warehouses = warehouses
+                .filter((warehouse) => warehouse.id === ownId || shopIds.has(warehouse.id))
+                .sort((a, b) => (b.id === ownId) - (a.id === ownId));
         }
         return info;
     },

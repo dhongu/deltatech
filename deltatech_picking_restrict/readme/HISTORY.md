@@ -1,3 +1,7 @@
+## 19.0.1.0.4 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.3 (2026-10-17)
 
 - "Restrict done quantities to reserved" now compares the done quantity of each move

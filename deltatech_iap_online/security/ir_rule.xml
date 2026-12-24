@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Users create requests (the buttons of the services run with their rights), but the status, the
+         control fields and the activation are reserved: a request is prepared by the automation on create.
+         Server code running as superuser (e.g. a usage entry of a service module) is not limited. -->
+    <record id="rule_x_iap_online_request_user_create" model="ir.rule">
+        <field name="name">Terrabit: users create only unprepared requests</field>
+        <field name="model_id" ref="model_x_iap_online_request" />
+        <field name="domain_force">[
+            ('x_state', '=', False),
+            ('x_prepared', '=', False),
+            ('x_kind', '!=', 'register'),
+            ('x_token', '=', False),
+            ('x_callback_url', '=', False),
+            ('x_db_uuid', '=', False),
+            ('x_company_vat', '=', False),
+            ('x_company_name', '=', False),
+            ('x_error', '=', False),
+            ('x_result', '=', False),
+            ('x_cost', 'in', [False, 0]),
+            ('x_balance_after', 'in', [False, 0]),
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]" />
+        <field name="perm_read" eval="False" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+    <record id="rule_x_iap_online_request_system_create" model="ir.rule">
+        <field name="name">Terrabit: administrators create any request</field>
+        <field name="model_id" ref="model_x_iap_online_request" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('base.group_system'))]" />
+        <field name="perm_read" eval="False" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+</odoo>

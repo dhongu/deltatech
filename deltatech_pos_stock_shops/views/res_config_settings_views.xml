@@ -15,6 +15,7 @@
                     <field
                         name="pos_stock_shop_warehouse_ids"
                         widget="many2many_tags"
+                        class="w-100"
                         placeholder="The other points of sale"
                         options="{'no_create': True}"
                     />

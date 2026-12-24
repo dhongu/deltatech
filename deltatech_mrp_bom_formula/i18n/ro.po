@@ -1,0 +1,185 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_mrp_bom_formula
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:30+0000\n"
+"PO-Revision-Date: 2026-12-10 19:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_template_attribute_value__attribute_code
+msgid "Attribute Formula Code"
+msgstr "Cod formulă atribut"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model,name:deltatech_mrp_bom_formula.model_product_attribute_value
+msgid "Attribute Value"
+msgstr "Valoare atribut"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model,name:deltatech_mrp_bom_formula.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Listă de materiale"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model,name:deltatech_mrp_bom_formula.model_mrp_bom_line
+msgid "Bill of Material Line"
+msgstr "Linie listă de materiale"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_mrp_bom_line__display_name
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute__display_name
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute_value__display_name
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_template_attribute_value__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute__code
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute_value__code
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_template_attribute_value__code
+msgid "Formula Code"
+msgstr "Cod formulă"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_mrp_bom__id
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_mrp_bom_line__id
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute__id
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute_value__id
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_product__id
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_template_attribute_value__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_attribute_value__numeric_value
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_product_template_attribute_value__numeric_value
+msgid "Numeric Value"
+msgstr "Valoare numerică"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model,name:deltatech_mrp_bom_formula.model_product_attribute
+msgid "Product Attribute"
+msgstr "Atribut produs"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model,name:deltatech_mrp_bom_formula.model_product_template_attribute_value
+msgid "Product Template Attribute Value"
+msgstr "Valoare atribut șablon produs"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model,name:deltatech_mrp_bom_formula.model_product_product
+msgid "Product Variant"
+msgstr "Variantă produs"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_mrp_bom_line__qty_formula
+msgid ""
+"Python expression returning the quantity to consume. Two dictionaries are "
+"available: attr, mapping an attribute code to the code of the selected "
+"value, and num, mapping an attribute code to its numeric value. The quantity"
+" of this line is available as qty. Leave empty to use the quantity as it is."
+msgstr ""
+"Expresie Python care returnează cantitatea de consumat. Sunt disponibile "
+"două dicționare: attr, care asociază codul unui atribut cu codul valorii "
+"selectate, și num, care asociază codul unui atribut cu valoarea lui "
+"numerică. Cantitatea acestei linii este disponibilă ca qty. Lăsați gol "
+"pentru a folosi cantitatea ca atare."
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_formula.field_mrp_bom_line__qty_formula
+msgid "Quantity Formula"
+msgstr "Formulă de cantitate"
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_product_attribute__code
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_product_template_attribute_value__attribute_code
+msgid ""
+"Technical identifier used as key in the attribute dictionaries available in "
+"bill of material quantity formulas."
+msgstr ""
+"Identificator tehnic folosit drept cheie în dicționarele de atribute "
+"disponibile în formulele de cantitate din listele de materiale."
+
+#. module: deltatech_mrp_bom_formula
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_formula/models/product_attribute.py:0
+msgid ""
+"The formula code %(code)s is already used by the attribute %(name)s. Formula"
+" codes must be unique."
+msgstr ""
+"Codul de formulă %(code)s este deja folosit de atributul %(name)s. Codurile "
+"de formulă trebuie să fie unice."
+
+#. module: deltatech_mrp_bom_formula
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_formula/models/mrp_bom.py:0
+msgid ""
+"The quantity formula of the component %(product)s could not be evaluated: "
+"%(error)s"
+msgstr ""
+"Formula de cantitate a componentei %(product)s nu a putut fi evaluată: "
+"%(error)s"
+
+#. module: deltatech_mrp_bom_formula
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_formula/models/mrp_bom.py:0
+msgid ""
+"The quantity formula of the component %(product)s must return a number, but "
+"it returned %(result)s."
+msgstr ""
+"Formula de cantitate a componentei %(product)s trebuie să returneze un "
+"număr, dar a returnat %(result)s."
+
+#. module: deltatech_mrp_bom_formula
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_formula/models/mrp_bom.py:0
+msgid ""
+"The quantity formula of the component %(product)s refers to %(code)s, which "
+"is not the formula code of any attribute."
+msgstr ""
+"Formula de cantitate a componentei %(product)s face referire la %(code)s, "
+"care nu este codul de formulă al niciunui atribut."
+
+#. module: deltatech_mrp_bom_formula
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_formula/models/mrp_bom.py:0
+msgid ""
+"The quantity formula of the component %(product)s returned the negative "
+"quantity %(result)s."
+msgstr ""
+"Formula de cantitate a componentei %(product)s a returnat cantitatea "
+"negativă %(result)s."
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_product_attribute_value__code
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_product_template_attribute_value__code
+msgid ""
+"Value returned by the attr dictionary in bill of material quantity formulas."
+msgstr ""
+"Valoarea returnată de dicționarul attr în formulele de cantitate din listele"
+" de materiale."
+
+#. module: deltatech_mrp_bom_formula
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_product_attribute_value__numeric_value
+#: model:ir.model.fields,help:deltatech_mrp_bom_formula.field_product_template_attribute_value__numeric_value
+msgid ""
+"Value returned by the num dictionary in bill of material quantity formulas. "
+"Use it for attributes that carry a measurable characteristic, such as a "
+"length."
+msgstr ""
+"Valoarea returnată de dicționarul num în formulele de cantitate din listele "
+"de materiale. Folosiți-o pentru atributele care au o caracteristică "
+"măsurabilă, precum o lungime."

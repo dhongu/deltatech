@@ -277,6 +277,7 @@
                             Area
                         </th>
                         <th
+                            t-if="not o.handover_hide_duration"
                             style="background-color:#e0e0e0; font-weight:bold; text-align: center; vertical-align: middle;"
                         >
                             Duration
@@ -287,7 +288,7 @@
                     <t t-if="o.handover_development_ids.filtered(lambda d: d.area_id == area and d.state == 'production')">
 
                         <tr style="background-color:#f8f3dd; font-weight:bold; text-align: center;">
-                            <td colspan="4">
+                            <td t-att-colspan="3 if o.handover_hide_duration else 4">
                                 <t t-esc="area.name" />
                             </td>
                         </tr>
@@ -305,7 +306,7 @@
                                 <td style="text-align: center;">
                                     <span t-esc="development.area_id.name" />
                                 </td>
-                                <td style="text-align: center;">
+                                <td t-if="not o.handover_hide_duration" style="text-align: center;">
                                     <span t-esc="development.development_duration" />
                                 </td>
                             </tr>

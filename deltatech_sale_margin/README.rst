@@ -19,9 +19,9 @@ Sale Margin & Profit
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_sale_margin/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-47%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-50%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_sale_margin
-    :alt: 47 automated tests · 83% code coverage
+    :alt: 50 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -247,6 +247,20 @@ Changelog
 
 Changelog
 =========
+
+19.0.1.3.6 (2026-12-02)
+-----------------------
+
+- The daily cost refresh and *Update Purchase Price* with *Price from
+  delivery* no longer overwrite the cost of an invoice line that has no
+  delivery with the current product cost: a cost corrected by hand is
+  kept (dhongu/deltatech#3743).
+- *Update Purchase Price* without *Price from delivery* no longer writes
+  the product cost on credit notes: they take the credit note rule
+  (reversal: cost of the invoice line, price reduction: 0). The unit
+  conversion was already done in 19.0.1.3.4; the cost is stored in the
+  company currency, so no currency conversion is needed
+  (dhongu/deltatech#3742).
 
 19.0.1.3.5 (2026-11-12)
 -----------------------

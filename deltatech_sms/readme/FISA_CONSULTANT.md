@@ -25,7 +25,7 @@ generale privind acordul de comunicare și protecția datelor, la fel ca înaint
 
 | Rol | Ce face |
 |---|---|
-| Administrator (mod dezvoltator) | Configurează contul IAP de tip SMS și furnizorul |
+| Administrator cu dreptul **Administrare / Setări** (mod dezvoltator) | Configurează contul IAP de tip SMS și furnizorul; doar el vede câmpul **SMS Secret** |
 | Utilizator obișnuit | Trimite SMS-uri ca de obicei; nu vede diferența, în afară de motivul unui eșec |
 
 ## 4. Conturi și date implicate
@@ -41,6 +41,9 @@ parolă; Wapi: secretul API și ID-ul dispozitivului Android asociat contului).
 4. Salvați.
 
 Câmpurile apar pe formularul oricărui cont IAP, dar se folosesc doar pe contul serviciului SMS.
+
+**SMS Secret** este vizibil doar pentru utilizatorii cu dreptul **Administrare / Setări** și apare mascat
+pe formular. Un utilizator fără acest drept nu vede câmpul, dar poate trimite SMS-uri ca de obicei.
 
 ## 6. Flux de utilizare
 
@@ -59,6 +62,11 @@ printr-un apel HTTP GET, la Wapi printr-un apel HTTP POST (prin dispozitivul And
 - Mesajul refuzat de furnizor trece în *Eroare*, iar **motivul returnat de furnizor** apare pe
   notificarea eșuată din chatter. Dacă furnizorul răspunde cu o pagină care nu e JSON (de exemplu
   o eroare 502 la Wapi), SMS-ul tot trece în *Eroare*, cu textul primit ca motiv, fără excepție.
+- Dacă furnizorul nu poate fi contactat (timeout, rețea), SMS-ul trece în *Eroare* cu motivul
+  „Conectarea la furnizorul SMS <gazdă> a eșuat (<tipul erorii>)”.
+- La o trimitere în masă, o eroare la un destinatar nu oprește lotul: doar acel SMS trece în
+  *Eroare*, cu tipul erorii ca motiv, iar celelalte își păstrează rezultatul. La reîncercare se
+  retrimit doar SMS-urile în *Eroare*.
 
 ## 7. Legături cu alte module / declarații
 
@@ -76,6 +84,8 @@ refuz. **Manual:** configurarea contului și urmărirea creditului la furnizor.
 - [ ] Un SMS de test către un număr propriu ajunge, iar textul nu are diacritice.
 - [ ] Cu o parolă greșită, SMS-ul trece în *Eroare* și notificarea arată motivul furnizorului.
 - [ ] Deschiderea sau verificarea contului SMS din Conturi IAP nu dă eroare.
+- [ ] Un utilizator fără dreptul **Administrare / Setări** nu vede **SMS Secret**, dar SMS-ul lui pleacă.
+- [ ] La o trimitere în masă cu un număr greșit, doar acel SMS trece în *Eroare*; celelalte ajung.
 - [ ] Pe o bază neutralizată (copie de test), SMS Secret este golit: SMS-urile ies în *Eroare* până îl completați din nou.
 
 ## 9. Mesaje de eroare frecvente
@@ -84,6 +94,7 @@ refuz. **Manual:** configurarea contului și urmărirea creditului la furnizor.
 |---|---|---|
 | Notificare eșuată cu textul furnizorului (ex. „ERROR…") | Credit epuizat, parolă sau ID serviciu greșite | Corectați datele contului sau alimentați contul la furnizor |
 | Notificare eșuată cu cod HTML/502 | Serviciul Wapi indisponibil | Reîncercați mai târziu |
+| „Conectarea la furnizorul SMS <gazdă> a eșuat (<tipul erorii>)” | Furnizorul nu răspunde sau serverul Odoo nu are acces la internet | Verificați conexiunea serverului și reîncercați SMS-urile în *Eroare* |
 
 ## 10. Capturi de ecran
 

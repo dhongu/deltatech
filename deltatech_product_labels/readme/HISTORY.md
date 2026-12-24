@@ -1,3 +1,15 @@
+## 19.0.1.4.0 (2026-12-22)
+
+- The shelf labels print the **price per unit of measure** (for example per kg or per l), computed from
+  the net content set on the product (**Shelf label** group of the product form). It is printed next to
+  the price with VAT, and not printed when it equals the selling price (Directive 98/6/EC, art. 3).
+- New hook `_get_label_deposit()` on the label line: a bridge module returns the guarantee (for example
+  the Romanian SGR), printed apart from the price. The base module has no deposit. Refs #4037.
+
+## 19.0.1.3.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.5 (2026-11-27)
 
 - A barcode that is not a valid EAN-13 is printed on the label as it is, in Code128. It was

@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.5 (2026-10-17)
 
 - Fix: Deliver Notice no longer fails when the order has more than one ready transfer; the list of transfers opens.

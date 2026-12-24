@@ -1,0 +1,60 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_stock_orderpoint_multiple
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:30+0000\n"
+"PO-Revision-Date: 2026-12-10 19:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_stock_orderpoint_multiple
+#: model:ir.model.fields,field_description:deltatech_stock_orderpoint_multiple.field_stock_warehouse_orderpoint__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_stock_orderpoint_multiple
+#: model:ir.model.fields,field_description:deltatech_stock_orderpoint_multiple.field_stock_warehouse_orderpoint__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_stock_orderpoint_multiple
+#: model:ir.model,name:deltatech_stock_orderpoint_multiple.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
+msgstr "Regula inventarului minim"
+
+#. module: deltatech_stock_orderpoint_multiple
+#: model:ir.model.fields,field_description:deltatech_stock_orderpoint_multiple.field_stock_warehouse_orderpoint__qty_multiple
+msgid "Multiple Quantity"
+msgstr "Cantitate multiplu"
+
+#. module: deltatech_stock_orderpoint_multiple
+#: model:ir.model.constraint,message:deltatech_stock_orderpoint_multiple.constraint_stock_warehouse_orderpoint_qty_multiple_non_negative
+msgid "Multiple Quantity must be greater than or equal to zero."
+msgstr "Cantitatea multiplu trebuie să fie mai mare sau egală cu zero."
+
+#. module: deltatech_stock_orderpoint_multiple
+#: model:ir.model.fields,help:deltatech_stock_orderpoint_multiple.field_stock_warehouse_orderpoint__qty_multiple
+msgid ""
+"The procurement quantity will be rounded to a multiple of this field "
+"quantity: down when a maximum quantity is set (so the order stays within "
+"it), up otherwise. It is never rounded down to zero - a rule that needs less"
+" than one multiple orders one full multiple instead of nothing. If it is 0, "
+"the native 'Replenishment UoM' mechanism applies instead (if set), or no "
+"rounding is applied."
+msgstr ""
+"Cantitatea de aprovizionare va fi rotunjită la un multiplu al cantității din"
+" acest câmp: în jos când este setată o cantitate maximă (ca stocul comandat "
+"să rămână în limita ei), altfel în sus. Nu se rotunjește niciodată în jos la"
+" zero — o regulă care are nevoie de mai puțin de un multiplu comandă un "
+"multiplu întreg, nu nimic. Dacă este 0, se aplică în schimb mecanismul nativ"
+" „UM de reaprovizionare” (dacă este setată), altfel nu se aplică nicio "
+"rotunjire."

@@ -1,0 +1,386 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_report_layout
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:30+0000\n"
+"PO-Revision-Date: 2026-12-10 19:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9_css
+msgid ""
+"&amp;.o_header_style9 {\n"
+"                    .o_style9_title { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1_css
+msgid ""
+"&amp;.o_report_layout_style1 {\n"
+"                    thead th, #total .o_total td {\n"
+"                        background-color: mix(white,"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2_css
+msgid ""
+"&amp;.o_report_layout_style2 {\n"
+"                    #informations {\n"
+"                        border-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+msgid ""
+"&amp;.o_report_layout_style3 {\n"
+"                    thead th { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4_css
+msgid ""
+"&amp;.o_report_layout_style4 {\n"
+"                    #informations { position: relative; }\n"
+"                    #informations::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; border-bottom: 1px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5_css
+msgid ""
+"&amp;.o_report_layout_style5 {\n"
+"                    thead th, #total .o_total td {\n"
+"                        background-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6_css
+msgid ""
+"&amp;.o_report_layout_style6 {\n"
+"                    thead th { border-bottom: 1px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style7_css
+msgid ""
+"&amp;.o_report_layout_style7 {\n"
+"                    thead th { color: #000; border-bottom: 1px solid #000; }\n"
+"                    #total .o_total td { border-top: 1px solid #000; background-color: transparent; color: #000; strong { color: #000; } }\n"
+"                }\n"
+"                &amp;.o_header_style7 h2 { color: #000; }"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid ""
+"&amp;.o_report_layout_style8 {\n"
+"                    border-left: 8px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "(document name)"
+msgstr "(nume document)"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2_css
+msgid ""
+");\n"
+"\n"
+"                        strong {\n"
+"                            color: preview-color-contrast("
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5_css
+msgid ""
+");\n"
+"                        strong { color: preview-color-contrast("
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+msgid ""
+");\n"
+"                    h2 { color: preview-color-contrast("
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4_css
+msgid ""
+"); }\n"
+"                    }\n"
+"                }\n"
+"                &amp;.o_header_style4 .o_style4_title { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5_css
+msgid ""
+"); }\n"
+"                    }\n"
+"                }\n"
+"                &amp;.o_header_style5 .o_style5_titlebox {\n"
+"                    border: 1px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid ""
+", 88%);\n"
+"                        color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2_css
+msgid ""
+", 92%);\n"
+"                    }\n"
+"\n"
+"                    thead th, #total .o_total td {\n"
+"                        background-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1_css
+msgid ""
+", 92%);\n"
+"                    }\n"
+"                    #total .o_total td {\n"
+"                        background-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1_css
+msgid ""
+";\n"
+"\n"
+"                        strong {\n"
+"                            color: preview-color-contrast("
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2_css
+msgid ""
+";\n"
+"                        background-color: mix(white,"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5_css
+msgid ""
+";\n"
+"                        color: preview-color-contrast("
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid ""
+";\n"
+"                        strong { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+msgid ""
+";\n"
+"                    color: preview-color-contrast("
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5_css
+msgid ""
+";\n"
+"                    h2 { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid ""
+";\n"
+"                    padding-left: 16px;\n"
+"                    thead th { border-bottom: 2px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+msgid "; border-bottom: 2px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid "; color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9_css
+msgid ""
+"; }\n"
+"                    #informations strong { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid ""
+"; }\n"
+"                    #total .o_total td {\n"
+"                        background-color: mix(white,"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6_css
+msgid ""
+"; }\n"
+"                    #total .o_total td { border-top: 1px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9_css
+msgid ""
+"; }\n"
+"                    #total .o_total td { border-top: 2px solid"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9_css
+msgid ""
+"; }\n"
+"                    .o_style9_rule { border-top-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4_css
+msgid ""
+"; }\n"
+"                    thead th, #total .o_total td {\n"
+"                        background-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3_css
+msgid ""
+"; }\n"
+"                    }\n"
+"                }\n"
+"                &amp;.o_header_style3 .o_style3_band,\n"
+"                &amp;.o_footer_style3 .o_style3_footer_band {\n"
+"                    background-color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8_css
+msgid ""
+"; }\n"
+"                    }\n"
+"                }\n"
+"                &amp;.o_header_style8 .o_style8_title { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6_css
+msgid ""
+"; }\n"
+"                }\n"
+"                &amp;.o_header_style6 h3 { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9_css
+msgid ""
+"; }\n"
+"                }\n"
+"                &amp;.o_report_layout_style9 {\n"
+"                    thead th { color:"
+msgstr ""
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "<strong>Company address block</strong>"
+msgstr "<strong>Blocul adresei companiei</strong>"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "<strong>Company details block</strong>"
+msgstr "<strong>Bloc detalii companie</strong>"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "Company tagline"
+msgstr "Sloganul companiei"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "Contains the company address."
+msgstr "Conține adresa companiei."
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "Contains the company details."
+msgstr "Conține detaliile companiei."
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style7
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9
+msgid "Logo"
+msgstr "Sigla"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style7
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9
+msgid "Page <span class=\"page\"/> / <span class=\"topage\"/>"
+msgstr "Pagină <span class=\"page\"/> / <span class=\"topage\"/>"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style3
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style4
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style5
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style6
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style7
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style8
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style9
+msgid "Tax ID"
+msgstr "CIF"
+
+#. module: deltatech_report_layout
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style1
+#: model_terms:ir.ui.view,arch_db:deltatech_report_layout.external_layout_style2
+msgid "US12345671"
+msgstr "US12345671"

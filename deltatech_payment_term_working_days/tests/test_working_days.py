@@ -4,6 +4,7 @@
 from datetime import date, datetime, time, timedelta
 
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import Form, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -126,6 +127,61 @@ class TestPaymentTermWorkingDays(AccountTestInvoicingCommon):
         # Thursday 2026-04-30 + 1 working day: 1 May is still a holiday
         invoice = self._invoice(self._term(1), "2026-04-30")
         self.assertEqual(invoice.invoice_date_due, date(2026, 5, 4))
+
+    def test_empty_calendar_working_days(self):
+        self.calendar.attendance_ids.unlink()
+        with self.assertRaises(UserError):
+            self._invoice(self._term(1), "2026-03-06")
+
+    def test_empty_calendar_postpone(self):
+        self.calendar.attendance_ids.unlink()
+        with self.assertRaises(UserError):
+            self._invoice(self._term(1, "calendar", postpone=True), "2026-03-06")
+
+    def test_schedule_changed_after_first_invoice(self):
+        # Friday 2026-03-06 + 1 working day = Monday
+        term = self._term(1)
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 9))
+        # the company no longer works on Monday: the next invoice follows the new schedule at once
+        self.calendar.attendance_ids.filtered(lambda att: att.dayofweek == "0").unlink()
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 10))
+        # and Saturday becomes a working day
+        self.calendar.attendance_ids = [
+            Command.create({"name": "Saturday", "dayofweek": "5", "hour_from": 8, "hour_to": 12})
+        ]
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 7))
+
+    def test_two_weeks_schedule(self):
+        # Monday is worked only in the week of 2026-03-09, not in the one of 2026-03-16
+        attendance = self.env["resource.calendar.attendance"]
+        week_on = str(attendance.get_week_type(date(2026, 3, 9)))
+        week_off = str(attendance.get_week_type(date(2026, 3, 16)))
+        self.assertNotEqual(week_on, week_off)
+        lines = [Command.clear()]
+        for week, days in ((week_on, range(5)), (week_off, range(1, 5))):
+            # the heading of a week is a line of the schedule too, stored with Monday as its day
+            lines.append(
+                Command.create(
+                    {
+                        "name": f"Week {week}",
+                        "dayofweek": "0",
+                        "week_type": week,
+                        "display_type": "line_section",
+                        "hour_from": 0,
+                        "hour_to": 0,
+                    }
+                )
+            )
+            lines += [
+                Command.create(
+                    {"name": str(day), "dayofweek": str(day), "week_type": week, "hour_from": 8, "hour_to": 16}
+                )
+                for day in days
+            ]
+        self.calendar.write({"two_weeks_calendar": True, "attendance_ids": lines})
+        term = self._term(1)
+        self.assertEqual(self._invoice(term, "2026-03-06").invoice_date_due, date(2026, 3, 9))
+        self.assertEqual(self._invoice(term, "2026-03-13").invoice_date_due, date(2026, 3, 17))
 
     def test_calendar_term_unchanged(self):
         invoice = self._invoice(self._term(3, "calendar"), "2026-03-06")

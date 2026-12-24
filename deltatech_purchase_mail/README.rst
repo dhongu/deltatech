@@ -73,6 +73,12 @@ Limitations
 Changelog
 =========
 
+19.0.1.1.7 (2026-12-07)
+-----------------------
+
+- Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code
+  changes.
+
 19.0.1.1.6 (2026-11-03)
 -----------------------
 
@@ -132,8 +138,8 @@ Credits
 Authors
 -------
 
-* Deltatech
 * Terrabit
+* Dorin Hongu
 
 Maintainers
 -----------

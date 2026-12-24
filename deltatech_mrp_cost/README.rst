@@ -16,9 +16,9 @@ MRP Cost
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_mrp_cost
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_mrp_cost
-    :alt: 3 automated tests · 83% code coverage
+    :alt: 4 automated tests · 84% code coverage
 
 |badge1| |badge2| |badge_tests|
 
@@ -55,6 +55,16 @@ by those of its bill of materials at the first save.
 
 Changelog
 =========
+
+19.0.2.0.11 (2026-12-05)
+------------------------
+
+- Fixed MRPCOST-003: the costs and the cost duration given when the
+  manufacturing order is created (form, import, another module) were
+  replaced by the values of the bill of materials. The bill of materials
+  now only fills the costs left empty.
+- *Production Amount* and *Calculate Price* are recomputed in the form
+  when the quantity, the cost duration or the costs change (#4551).
 
 19.0.2.0.10 (2026-11-11)
 ------------------------

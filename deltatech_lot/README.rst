@@ -22,9 +22,9 @@ Lot Generation & Selection
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_lot/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_lot
-    :alt: 7 automated tests · 83% code coverage
+    :alt: 10 automated tests · 92% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -87,8 +87,10 @@ Usage
    B2 and VOP-2509-07, spread over two shelves, with an empty Location
    (1)|
 
-6. The lot form shows the same **Location**. Changing it moves the stock
-   of the lot when it is all in one location.
+6. Stock managers see the standard **Location** field in the
+   **Inventory** group of the lot form (the module adds no field of its
+   own). Changing it moves the stock of the lot when it is all in one
+   location; operators cannot do it from the lot form.
 
    |Lot 0000001 with Location WH/Stock/Raft A1 (1)|
 
@@ -100,9 +102,10 @@ Usage
    0000001|
 
 Lot numbers are generated only on receipts and dropships, only for
-products tracked by lots (not by serial numbers), and always from the
-general **Serial Numbers** sequence, not from the custom prefix set on
-the product.
+products tracked by lots (not by serial numbers), from the lot sequence
+of the product when it has a custom prefix, otherwise from the general
+**Serial Numbers** sequence. A line that already has a lot, or an
+operation type that does not **Create New**, never consumes a number.
 
 .. |Product form, General Information tab: Track Inventory ticked with By Lots (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_lot/static/description/en/01_produs_urmarire_loturi.png
 .. |Receipt from Vopsele Demo SRL in the Ready state, with the Validate button (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_lot/static/description/en/02_receptie_de_validat.png
@@ -114,6 +117,20 @@ the product.
 
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-03)
+-----------------------
+
+- Fix: the lot name generated at validation uses the lot sequence of the
+  product (custom prefix) instead of the generic sequence.
+- Fix: no lot number is consumed for a line that already has a lot, or
+  on operation types that do not create lots (no more gaps in the
+  numbering).
+- Fix: the location field is no longer added a second time to the lot
+  form; the standard field, visible to stock managers only, is used, so
+  operators cannot relocate stock from the lot form.
+- Removed dead code (``_default_lot_name``, ``onchange_location_id``).
+  Refs #3952.
 
 19.0.1.0.4 (2026-10-22)
 -----------------------

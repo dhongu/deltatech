@@ -16,11 +16,14 @@ Payment Forecast
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_payment_forecast
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2078%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_payment_forecast/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2078%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_payment_forecast
-    :alt: 7 automated tests · 78% code coverage
+    :alt: 11 automated tests · 78% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Finance teams need to know when invoices will really be paid. This
 module estimates the payments expected on open customer and vendor
@@ -29,31 +32,153 @@ invoices up to an end date, from how fast each partner usually pays.
 - **Generate the forecast**: The *Generate payment forecast* menu opens
   a window with *End Date* and *Company*. *Compute forecast* stores a
   line for each posted, unpaid or partly paid invoice, bill or credit
-  note due by that date.
+  note due by that date and opens the report on that run.
 - **Payment estimate**: A partner's usual delay is the average payment
-  time of its invoices from the last 365 days. If the invoice date plus
-  that delay falls after the end date, the line's *Payment amount* is
-  zero; otherwise it is the open amount.
+  time of its invoices from the last 365 days, weighted by amount. If
+  the invoice accounting date plus that delay falls after the end date,
+  the line's *Payment amount* is zero; otherwise it is the open amount.
 - **Report**: *Payment forecast report* lists partner, invoice, dates,
   amount and open amount in company currency, with form, pivot and graph
   views and grouping by *Days* and *Move type*.
 - **Snapshots**: A manual run replaces the earlier *Custom* lines of its
-  company. The wizard method ``get_forecast_cron(days)`` refreshes, for
-  each company of the user, the snapshot labeled with that number of
-  days; the scheduled action is not included.
+  company. The scheduled action *Payment forecast: 60 days* refreshes
+  daily, for each company, the snapshot labeled *60*; other horizons use
+  ``get_forecast_cron(days)``.
 
 The module depends on *Invoicing* and *Average Payment Period*, and the
 *Payment forecast* group sees the menus. The payment history comes from
-accounts with code 4111 (customers) or 401 (suppliers), as in the
-Romanian chart; a partner without history counts in full.
+the receivable (customers) and payable (suppliers) accounts, on any
+chart of accounts; a partner without history counts in full.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Generating the forecast
+-----------------------
+
+1. Go to **Invoicing > Reporting > Payment forecast > Generate payment
+   forecast** (**Accounting > Reporting > ...** with the Enterprise
+   Accounting app).
+2. In **Payment Forecast Wizard**, set the **End Date** (the forecast
+   horizon) and the **Company**, then press **Compute forecast**. The
+   report opens on the lines of this run.
+
+|Payment Forecast Wizard with the End Date and the Company, and the
+Compute forecast button|
+
+For each posted, unpaid or partly paid invoice, vendor bill or credit
+note due by the end date, the module takes the partner's average payment
+delay (accounting date to payment date, weighted by amount, on its fully
+reconciled invoices of the last 365 days). If the accounting date plus
+that delay falls after the end date, the **Payment amount** is 0;
+otherwise it is the open amount. A partner without payment history
+counts in full. A new manual run replaces the previous *Custom* lines of
+the same company.
+
+Reading the report
+------------------
+
+1. Open **Invoicing > Reporting > Payment forecast > Payment forecast
+   report**.
+2. Group by **Days**: *Custom* is the manual run, the other groups are
+   scheduled runs. Each row is an open invoice with its **Move Type**
+   (*Customer receipts* or *Vendor payments*), date, due date, amount,
+   open amount and **Payment amount**, in company currency; vendor bills
+   and customer credit notes are negative. The lines are read-only: they
+   are created by the forecast run.
+
+|Payment Forecast Report grouped by Days, with the Custom group open and
+one line per open invoice|
+
+3. Open a line, shown by its invoice number, to see the **Payment
+   amount** next to the **Invoice amount residual**. Below, the customer
+   usually pays in 75 days, so nothing is expected by the end date.
+
+|Forecast line of a slow-paying customer: Invoice amount residual
+9,680.00 and Payment amount 0.00|
+
+4. Switch to **Pivot**, choose the measures **Invoice amount residual**
+   and **Payment amount**, rows **Move Type** and **Partner**, columns
+   **Days**, to compare what is due with what is expected on each
+   horizon. The **Total** column adds the horizons together; compare the
+   horizon columns instead.
+
+|Pivot of the open amount and the payment amount by move type, partner
+and horizon|
+
+5. Switch to **Graph** with the **Payment amount** measure, grouped by
+   **Partner** and **Days**.
+
+|Bar chart of the payment amount per partner for the Custom and 60-day
+horizons|
+
+Scheduled forecast
+------------------
+
+The module installs the scheduled action **Payment forecast: 60 days**,
+which runs daily and replaces, for each company, the lines whose
+**Days** is 60. For another horizon, edit its code in **Settings >
+Technical > Automation > Scheduled Actions**
+(``model.get_forecast_cron(60)``, 60 = horizon in days) or duplicate it.
+
+Limits
+------
+
+- The delay is counted from the invoice accounting date, not from the
+  due date. A payment expected after the end date gives 0; it is not
+  moved to a later period, and invoices due after the end date are left
+  out.
+- The payment history uses the receivable and payable accounts of the
+  invoices; partners whose invoices are not reconciled with their
+  payments count in full.
+- Amounts are in company currency at the invoice rate. Unreconciled down
+  payments do not reduce the open amount.
+
+.. |Payment Forecast Wizard with the End Date and the Company, and the Compute forecast button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_forecast/static/description/en/01_generare_forecast.png
+.. |Payment Forecast Report grouped by Days, with the Custom group open and one line per open invoice| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_forecast/static/description/en/02_raport_lista.png
+.. |Forecast line of a slow-paying customer: Invoice amount residual 9,680.00 and Payment amount 0.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_forecast/static/description/en/03_detaliu_linie.png
+.. |Pivot of the open amount and the payment amount by move type, partner and horizon| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_forecast/static/description/en/04_pivot_prognoza.png
+.. |Bar chart of the payment amount per partner for the Custom and 60-day horizons| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_forecast/static/description/en/05_grafic_prognoza.png
+
 Changelog
 =========
+
+19.0.0.0.7 (2026-12-16)
+-----------------------
+
+- A scheduled action *Payment forecast: 60 days* is installed and runs
+  daily for every company, also those OdooBot is not a member of.
+- The report has its own form, pivot and graph views; *Compute forecast*
+  opens the report on the manual run, and the list shows the *Days*
+  column.
+- The payment history uses the receivable and payable accounts by type,
+  so it works with any chart of accounts (it matched codes containing
+  4111 or 401). A partner's delay is weighted by the invoice amounts.
+
+19.0.0.0.6 (2026-12-01)
+-----------------------
+
+- Forecast lines show their invoice number as title, instead of a
+  technical record name.
+- *Move type* labels follow the money: *Customer receipts* and *Vendor
+  payments* (were *Outgoing* and *Incoming*); the search filter typo is
+  fixed. The stored values are unchanged.
+- The forecast list shows the move type and the forecasted payment
+  amount, with wider columns, and no longer allows creating or editing
+  lines by hand.
+
+19.0.0.0.5 (2026-12-01)
+-----------------------
+
+- Consultant sheet (Romanian), usage guide with screenshots and an
+  animated demo for the Apps Store page, generated by a screenshot test.
+  Romanian translation with diacritics, including the *Company* label of
+  the forecast lines. No change in behavior.
 
 19.0.0.0.4 (2026-11-11)
 -----------------------

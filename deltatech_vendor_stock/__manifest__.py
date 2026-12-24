@@ -6,7 +6,7 @@
 {
     "name": "Vendor Stock",
     "summary": "Vendor stock and free stock per warehouse on sales order lines",
-    "version": "19.0.1.2.2",
+    "version": "19.0.1.2.3",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",

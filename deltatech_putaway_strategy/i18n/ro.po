@@ -44,8 +44,8 @@ msgid ""
 " stock quants (quantity > 0). For non-leaves, sum of children."
 msgstr ""
 "Cantitatea curentă disponibilă. Pentru locațiile finale, se calculează ca "
-"suma cantităților din stocurile cuantificate (cantitate > 0). Pentru "
-"celelalte, suma copiilor."
+"sumă cantităților din stocurile cuantificate (cantitate > 0). Pentru "
+"celelalte, sumă copiilor."
 
 #. module: deltatech_putaway_strategy
 #: model:ir.model.fields,field_description:deltatech_putaway_strategy.field_stock_location__display_name
@@ -62,7 +62,7 @@ msgid ""
 "locations, total capacity is computed as the sum of children."
 msgstr ""
 "Pentru locațiile finale, setați numărul maxim de produse. Pentru celelalte "
-"locații, capacitatea totală se calculează ca suma copiilor."
+"locații, capacitatea totală se calculează ca sumă copiilor."
 
 #. module: deltatech_putaway_strategy
 #: model:ir.model.fields,field_description:deltatech_putaway_strategy.field_stock_location__id
@@ -99,7 +99,7 @@ msgid ""
 "Maximum number of products allowed in this location (sum of children for "
 "non-leaf locations)."
 msgstr ""
-"Numărul maxim de produse permis în această locație (suma copiilor pentru "
+"Numărul maxim de produse permis în această locație (sumă copiilor pentru "
 "locațiile care nu sunt finale)."
 
 #. module: deltatech_putaway_strategy
@@ -129,8 +129,8 @@ msgid ""
 "from stock moves not done or cancelled. For non-leaves, sum of children."
 msgstr ""
 "Cantitate planificată (intrări). Pentru locațiile finale, se calculează ca "
-"suma cantităților din mișcările de stoc nefinalizate sau neanulate. Pentru "
-"celelalte, suma copiilor."
+"sumă cantităților din mișcările de stoc nefinalizate sau neanulate. Pentru "
+"celelalte, sumă copiilor."
 
 #. module: deltatech_putaway_strategy
 #: model:ir.model,name:deltatech_putaway_strategy.model_stock_move_line

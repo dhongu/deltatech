@@ -6,5 +6,6 @@
     "Consumption purpose on the voucher",
     "Value taken from the journal entry",
     "Pivot and XLSX, summary and detail"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/06_pivot_consumuri.png", "crop": [0, 0, 685]}
 }

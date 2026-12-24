@@ -186,6 +186,8 @@ creează un test de acceptanță.
 Butoanele de stare cer grupul **Responsabil proces** (sau **Admin procese**). Utilizatorul final nu
 le vede.
 
+![Procesul în Proiectare, cu butonul de stare Pornire test](screenshots/17_proces_proiectare.png)
+
 ### Pasul 4 — Pornirea testelor
 
 Din lista proceselor, **Acțiuni** (⚙) oferă:
@@ -268,6 +270,8 @@ numește în mesaj. Problemele deschise nu sunt verificate: urmăriți-le în te
 Când procesul e **Gata**, **Trecere producție** îl trece în *Producție*. **Resetează la ciornă**
 (din orice stare, în afară de *Ciornă*) și **Abandonează** sunt disponibile pentru corecturi.
 
+![Procesul Gata, cu butonul Trecere producție](screenshots/18_proces_gata_productie.png)
+
 ### Pasul 8 — Rapoarte
 
 *Proces afaceri → Rapoarte*:
@@ -302,6 +306,12 @@ Procesele unui proiect se pot refolosi la alt client:
 - **Import**: din formularul proiectului țintă, **Acțiuni → Import din fișier (JSON)**. Procesele
   existente în proiect (același cod) se actualizează, fără durate; cele noi se creează. Responsabilii
   se caută după nume: un nume care nu există în baza țintă creează un contact nou.
+- **Pași cu același nume**: un proces poate avea mai mulți pași cu același nume (de exemplu două
+  *Verificare*). Exportul scrie la fiecare evaluare de test și codul pasului, iar importul găsește
+  pasul după acest cod, deci fiecare evaluare rămâne pe pasul ei. La re-import, evaluările existente
+  se actualizează, nu se contopesc. Un fișier exportat cu o versiune mai veche a modulului nu are
+  codul pasului: dacă în procesul lui se repetă numele unui pas, importul se oprește cu un mesaj
+  (vezi secțiunea 9). Re-exportați procesul din baza sursă sau redenumiți pașii cu nume unice.
 
 ### Pasul 10 — Import din biblioteca de procese
 
@@ -313,7 +323,10 @@ afișează procesele disponibile, grupate pe arie, cu modulele legate și sursa.
 
 Bifați procesele și apăsați **Importă selectate**. Fiecare proces vine cu pașii și testele lui. Ca
 atașamente PDF vin fișa procesului și fișele consultant ale modulelor legate. Un proces al cărui cod
-există deja în proiect este sărit.
+există deja în proiect este sărit. Evaluările testelor se leagă de pași după codul pasului din
+bibliotecă, deci și pașii cu același nume își păstrează fiecare rezultatul. Un proces din bibliotecă
+fără codul pasului la evaluări, cu nume de pași repetate, oprește importul cu același mesaj ca la
+importul JSON.
 
 ## 7. Legături cu alte module / declarații
 
@@ -345,6 +358,10 @@ există deja în proiect este sărit.
       rapoarte.
 - [ ] **Import din bibliotecă** arată procesele din `l10n_ro_process_library` când modulul e
       instalat.
+- [ ] Un proces cu doi pași cu același nume (de exemplu *Verificare* la secvențele 10 și 20), unul
+      *Trecut* și unul *Eșuat* în același test, exportat și importat într-un alt proiect, păstrează
+      fiecare rezultat pe pasul lui. Un al doilea import actualizează cele două evaluări, nu le
+      contopește.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -358,6 +375,7 @@ există deja în proiect este sărit.
 | „No project selected!” la import | Asistentul de import a fost deschis fără un proiect sau proces curent | Deschideți-l din formularul proiectului țintă |
 | „Only local projects can install modules” | **Instalare module** pe un proiect *La distanță* | Comportament voit; instalați modulele în baza clientului |
 | Eroare de acces la **Calculează durata** sau la schimbarea stării proiectului | Doar *Admin procese* poate modifica proiectul | Comportament voit; operația se face de managerul de proiect |
+| „Procesul … are N pași numiți „…”, iar evaluarea din testul „…” nu spune căruia îi aparține (lipsește codul pasului). …” la import | Fișierul (sau procesul din bibliotecă) e exportat cu o versiune mai veche, fără codul pasului, iar procesul are pași cu același nume | Re-exportați procesul cu versiunea curentă a modulului sau redenumiți pașii cu nume unice, apoi importați din nou |
 | Pașii procesului nu se pot modifica | Procesul e în *Test* sau mai departe | **Resetează la ciornă**, modificați, apoi reluați |
 
 ## 10. Capturi de ecran
@@ -384,6 +402,8 @@ compania **Demo Consultanță SRL**, cu datele demo din secțiunea 4.
 | 14 | `14_export_json.png` | Asistentul **Export proces afaceri** |
 | 15 | `15_biblioteca_procese.png` | Biblioteca de procese RO, grupată pe arie |
 | 16 | `16_setari_biblioteca.png` | Setările bibliotecii de procese |
+| 17 | `17_proces_proiectare.png` | Procesul AC01 în *Proiectare*, cu butonul de stare **Pornire test** |
+| 18 | `18_proces_gata_productie.png` | Procesul CT01 *Gata*, cu butonul **Trecere producție** |
 
 Regenerare (captura 15 cere și `l10n_ro_process_library`; fără el se sare doar ea):
 

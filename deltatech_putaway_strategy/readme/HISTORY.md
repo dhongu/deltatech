@@ -1,3 +1,17 @@
+## 19.0.1.1.7 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.1.1.6 (2026-12-07)
+
+- Consultant sheet with screenshots and a demo GIF; usage in English for Odoo Apps. The
+  description names the menu *Operations Types* and says that the unit conversion is made
+  for the split of a line. No code changes.
+
+## 19.0.1.1.5 (2026-12-07)
+
+- Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code changes.
+
 ## 19.0.1.1.4 (2026-11-03)
 
 - Description rewritten after the code: no database index is added on putaway rules,

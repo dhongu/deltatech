@@ -1,0 +1,91 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_widget_step_input
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 08:15+0000\n"
+"PO-Revision-Date: 2026-12-10 08:15+0000\n"
+"Last-Translator: \n"
+"Language: ro\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/xml/step_input_field.xml:0
+msgid "Decrease"
+msgstr "Scade"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Digits"
+msgstr "Zecimale"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/xml/step_input_field.xml:0
+msgid "Increase"
+msgstr "Crește"
+
+#. module: deltatech_widget_step_input
+#: model:ir.module.module,summary:base.module_deltatech_widget_step_input
+msgid ""
+"Integer and float fields with large - / + buttons, bounds and units, for "
+"forms and lists"
+msgstr ""
+"Câmpuri întregi și zecimale cu butoane mari - / +, limite și unități, pentru "
+"formulare și liste"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Maximum"
+msgstr "Maxim"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Maximum field"
+msgstr "Câmp pentru maxim"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Minimum"
+msgstr "Minim"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Minimum field"
+msgstr "Câmp pentru minim"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Step"
+msgstr "Pas"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Step Input"
+msgstr "Câmp cu pași"
+
+#. module: deltatech_widget_step_input
+#: model:ir.module.module,shortdesc:base.module_deltatech_widget_step_input
+msgid "Step Input Field"
+msgstr "Câmp numeric cu pași"
+
+#. module: deltatech_widget_step_input
+#. odoo-javascript
+#: code:addons/deltatech_widget_step_input/static/src/js/step_input_field.esm.js:0
+msgid "Unit of measure field"
+msgstr "Câmp pentru unitatea de măsură"

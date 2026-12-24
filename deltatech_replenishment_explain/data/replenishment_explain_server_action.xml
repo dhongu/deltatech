@@ -8,7 +8,7 @@
         <field name="state">code</field>
         <field name="code">
 if records:
-    action = records[0].action_explain_replenishment()
+    action = records.action_explain_replenishment()
         </field>
     </record>
 </odoo>

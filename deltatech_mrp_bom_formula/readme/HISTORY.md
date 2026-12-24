@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.5 (2026-10-23)
 
 - Fix: exploding an empty bill of materials no longer fails with "Expected singleton:

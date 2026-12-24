@@ -70,6 +70,23 @@ class TestWarehouseAccess(TransactionCase):
             }
         )
 
+    def _form_arch(self, user):
+        views = self.env["stock.warehouse"].with_user(user).get_views([(False, "form")])
+        return views["views"]["form"]["arch"]
+
+    def test_users_field_visible_to_inventory_manager(self):
+        # the field must not depend on the multi-warehouse / multi-step routes groups of the
+        # standard notebook, which a simple database does not have
+        manager = self.env["res.users"].create(
+            {
+                "name": "Inventory Manager",
+                "login": "wa_inventory_manager",
+                "group_ids": [(6, 0, self.env.ref("stock.group_stock_manager").ids)],
+            }
+        )
+        self.assertIn('name="user_ids"', self._form_arch(manager))
+        self.assertNotIn('name="user_ids"', self._form_arch(self.user_denied))
+
     def test_user_without_access_cannot_validate(self):
         picking = self._new_picking()
         picking.action_confirm()

@@ -7,5 +7,6 @@
     "Internal, integration and user tests",
     "Issue tracking and JSON export/import"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

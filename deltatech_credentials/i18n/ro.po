@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2024-05-17 10:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -43,7 +44,7 @@ msgstr "Secret client / Cheie API"
 #. module: deltatech_credentials
 #: model:ir.model.fields.selection,name:deltatech_credentials.selection__access_credentials__access_type__client
 msgid "Client_id and client_secret"
-msgstr "Client_id si client_secret"
+msgstr "Client_id și client_secret"
 
 #. module: deltatech_credentials
 #: model:ir.model.fields,field_description:deltatech_credentials.field_access_credentials__code
@@ -77,7 +78,7 @@ msgstr "Nume afisat"
 #. module: deltatech_credentials
 #: model:ir.model.fields,field_description:deltatech_credentials.field_access_credentials__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_credentials
 #: model:ir.model.fields,field_description:deltatech_credentials.field_access_credentials____last_update
@@ -107,12 +108,12 @@ msgstr "Parola"
 #. module: deltatech_credentials
 #: model_terms:ir.ui.view,arch_db:deltatech_credentials.view_access_credentials_filter
 msgid "Search"
-msgstr "Cauta"
+msgstr "Caută"
 
 #. module: deltatech_credentials
 #: model:ir.model.fields.selection,name:deltatech_credentials.selection__access_credentials__access_type__user
 msgid "User and password"
-msgstr "Utilizator si parola"
+msgstr "Utilizator și parola"
 
 #. module: deltatech_credentials
 #: model:ir.model.fields,field_description:deltatech_credentials.field_access_credentials__username

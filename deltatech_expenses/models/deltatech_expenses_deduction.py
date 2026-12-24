@@ -1119,6 +1119,14 @@ class DeltatechExpensesDeduction(models.Model):
             expenses_vals = {"state": "done", "number": name, "accounted_by_id": self.env.user.id}
             expenses._check_bill_allocations()
             vouchers = self.env["account.move"]
+            # liniile 542 de dinainte de decontare (avansul): pe ele le-a putut prinde o reevaluare lunară
+            advance_lines = self.env["account.move.line"].search(
+                [
+                    ("move_id.expenses_deduction_id", "=", expenses.id),
+                    ("account_id", "=", expenses.expense_journal_id.default_account_id.id),
+                    ("parent_state", "=", "posted"),
+                ]
+            )
 
             # reconcile = self.env['account.full.reconcile'].create({'name':name})
 
@@ -1309,15 +1317,46 @@ class DeltatechExpensesDeduction(models.Model):
                 expenses_vals["move_id"] = move.id
                 move.action_post()
 
-            expenses._close_542_exchange_difference(date_expense, expenses_vals.get("move_id"))
+            expenses._close_542_exchange_difference(date_expense, expenses_vals.get("move_id"), advance_lines)
 
             expenses.write(expenses_vals)
 
-    def _close_542_exchange_difference(self, date, diem_move_id=False):
+    def _get_542_revaluation_difference(self, advance_lines):
+        """Diferența de curs deja înregistrată pe avans de reevaluarea lunară (`l10n_ro_currency_revaluation`,
+        dacă e instalat). Nota reevaluării e pe cont și valută, fără legătură cu decontul, deci partea
+        avansului se calculează din cursul ultimei reevaluări postate de la data avansului încoace. Ea a prins
+        avansul încă deschis (decontarea se înregistrează abia acum), chiar dacă decontul e datat înaintea ei."""
+        self.ensure_one()
+        if not advance_lines or "l10n.ro.currency.revaluation" not in self.env:
+            return 0.0
+        reval_lines = self.env["l10n.ro.currency.revaluation.line"].search(
+            [
+                ("account_id", "=", advance_lines.account_id.id),
+                ("currency_id", "=", self.currency_id.id),
+                ("revaluation_id.company_id", "=", self.company_id.id),
+                ("revaluation_id.state", "=", "posted"),
+                ("revaluation_id.date", ">=", min(advance_lines.mapped("date"))),
+            ]
+        )
+        if not reval_lines:
+            return 0.0
+        reval = max(reval_lines.revaluation_id, key=lambda r: r.date)
+        lines = advance_lines.filtered(lambda line: line.date <= reval.date)
+        revalued = self.currency_id._convert(
+            sum(lines.mapped("amount_currency")),
+            self.company_id.currency_id,
+            self.company_id,
+            reval._get_bnr_rate_date(),
+        )
+        return self.company_id.currency_id.round(revalued - sum(lines.mapped("balance")))
+
+    def _close_542_exchange_difference(self, date, diem_move_id=False, advance_lines=None):
         """Decont în valută: avansul, cheltuielile, diurna și diferența sunt fiecare la cursul BNR din
         data lor (OMFP 1802/2014 pct. 319), deci 542 se închide în valută, dar poate rămâne un sold în
         lei. Acesta e diferența de curs la decontare (pct. 322, funcțiunea contului 542):
-        Dr 665 = Cr 542 (nefavorabilă) sau Dr 542 = Cr 765 (favorabilă)."""
+        Dr 665 = Cr 542 (nefavorabilă) sau Dr 542 = Cr 765 (favorabilă).
+        Dacă avansul a fost reevaluat la final de lună, diferența se calculează față de valoarea
+        reevaluată, nu față de cursul avansului."""
         self.ensure_one()
         company = self.company_id
         # fără note de plată, 542 nu se închide în decont: diferența de curs apare la reconcilierea cu casa / banca
@@ -1332,7 +1371,9 @@ class DeltatechExpensesDeduction(models.Model):
             ("move_id", "=", diem_move_id or 0),
         ]
         lines_542 = self.env["account.move.line"].search(domain)
-        residual = company.currency_id.round(sum(lines_542.mapped("balance")))
+        residual = sum(lines_542.mapped("balance"))
+        residual += self._get_542_revaluation_difference(advance_lines)
+        residual = company.currency_id.round(residual)
         if company.currency_id.is_zero(residual):
             return
         if residual > 0:

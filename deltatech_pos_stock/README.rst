@@ -22,9 +22,9 @@ POS Stock Display
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_pos_stock/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_pos_stock
-    :alt: 14 automated tests · 93% code coverage
+    :alt: 15 automated tests · 93% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -137,6 +137,15 @@ Later*.
 
 Changelog
 =========
+
+19.0.1.2.6 (2026-12-07)
+-----------------------
+
+- **Fix: no empty badge on non-storable products.** With *Show stock*
+  ticked and *Show price* unticked, products that do not track inventory
+  showed an empty dark badge on their card; the badge is now rendered
+  only when it has a price or a quantity to show
+  (`#4364 <https://github.com/dhongu/deltatech/issues/4364>`__).
 
 19.0.1.2.5 (2026-11-28)
 -----------------------

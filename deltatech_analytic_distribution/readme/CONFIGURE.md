@@ -5,7 +5,7 @@ To enable analytic distribution enforcement for a company:
 3. Enable the checkbox **Enable Analytic Distribution Validation**.
 4. Click **Save**.
 
-Once enabled, every vendor bill line must have an analytic distribution that:
+Once enabled, every product line of a vendor bill must have an analytic distribution that:
 
 - is present (cannot be empty),
 - sums to exactly 100%,

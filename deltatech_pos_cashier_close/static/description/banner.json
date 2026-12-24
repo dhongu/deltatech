@@ -7,5 +7,6 @@
     "Close Register for basic-rights cashiers",
     "All other manager rights stay locked",
     "Enabled per point of sale"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/04_pos_meniu_drepturi_minime.png", "crop": [0, 0, 968]}
 }

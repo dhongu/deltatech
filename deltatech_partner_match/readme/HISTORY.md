@@ -1,3 +1,14 @@
+## 19.0.1.3.4 (2026-12-21)
+
+- `_find_similar_partners` scores all the candidates and applies `limit` after the sort. The
+  limit was applied in the search, before the scoring: with more candidates than `limit` on
+  the same VAT number, email or phone, the order by name chose which ones were scored, so the
+  best match could be left out (#4182).
+
+## 19.0.1.3.3 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.2 (2026-11-16)
 
 - The phone key uses `phone_sanitized` only when the `phonenumbers` library is installed:

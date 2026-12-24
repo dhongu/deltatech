@@ -1,6 +1,7 @@
 from datetime import datetime, time
 
 from odoo import fields, models
+from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.tools import float_compare, float_is_zero, format_date
 
@@ -16,6 +17,8 @@ class StockWarehouseOrderpoint(models.Model):
         """Open a read-only dialog that explains how this reordering rule
         reached its forecast and to-order quantity, and what could make it
         under- or over-order (visibility / horizon risks)."""
+        if len(self) > 1:
+            raise UserError(self.env._("Select a single reordering rule to see why it is replenished."))
         self.ensure_one()
         wizard = self.env["stock.replenishment.explanation"].create({"orderpoint_id": self.id})
         return {
@@ -124,7 +127,7 @@ class StockWarehouseOrderpoint(models.Model):
             rounded_to_order=rounded_to_order,
             raw_to_order=raw_to_order,
             no_vendor_delay=no_vendor_delay,
-            horizon_days=horizon_days,
+            horizon_days=int(horizon_days),
             beyond_qty=beyond_qty,
             beyond_date=beyond_date,
             lead_horizon_date=lead_horizon_date,
@@ -186,11 +189,11 @@ class StockWarehouseOrderpoint(models.Model):
     ):
         """Pure-arithmetic SVG geometry for the explanation diagram.
 
-        Returns absolute coordinates (viewBox 0 0 384 150) for two strips:
+        Returns absolute coordinates (viewBox 0 0 760 150) for two strips:
         a quantity bar (forecast vs Min / Max-target, with the 'to order' gap)
         and a horizon timeline (today -> lead-time -> lead horizon date).
-        Coordinates target a wide viewBox (0 0 760 150) so the SVG can fill the
-        dialog width instead of hugging the left. No field access / no
+        The wide viewBox lets the SVG fill the dialog width instead of hugging
+        the left. No field access / no
         ensure_one, so it is unit-testable on an empty recordset.
         """
         x0, x1 = 12.0, 748.0
@@ -277,7 +280,7 @@ class StockWarehouseOrderpoint(models.Model):
                 qty=fmt(kw["beyond_qty"]),
                 uom=uom,
                 date=format_date(op.env, kw["beyond_date"]) if kw["beyond_date"] else "",
-                horizon=kw["horizon_days"],
+                horizon=int(kw["horizon_days"]),
             )
             risks.append(
                 {"level": "warning", "title": self.env._("Demand beyond the horizon is invisible"), "detail": detail}

@@ -19,21 +19,26 @@ eCommerce Attribute Values
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attributes/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attributes
-    :alt: 7 automated tests · 83% code coverage
+    :alt: 10 automated tests · 83% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
-Hides chosen attribute values from the online shop while keeping them on
-the products in the back office.
+Hides chosen attribute values from the variant selector of the online
+shop while keeping them on the products in the back office.
 
 **Visibility per attribute value.** Each value of a product attribute
 gets a *Visibility* field, *Visible* (default) or *Hidden*, shown in the
-values list of the attribute form. Odoo has the same choice for a whole
-attribute; this one works on single values.
+values list of the attribute form. Odoo's own *eCommerce Filter* option
+on an attribute only removes the whole attribute from the shop filters;
+this module removes single values from the variant selector of the
+product page.
 
-**Hidden on the product page.** When the shop shows a product, the
+**Hidden from the variant selector.** When the shop shows a product, the
 hidden values are left out of the active values of its attribute lines,
 so the customer cannot choose them in the variant selector. In the back
 office the values remain available on the products, sales orders and
@@ -49,6 +54,9 @@ Limitations
 
 - The attribute filters in the shop sidebar still list the hidden
   values.
+- The *Specifications* table on the product page and the product
+  comparison page (``website_sale_comparison``) still list the hidden
+  values.
 - The shop page override computes a list of visible values
   (``value_ids``) that no standard template reads, so it has no effect
   on the shop page by itself.
@@ -57,6 +65,50 @@ Limitations
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Go to *Website > eCommerce > Products > Attributes* (or *Sales >
+   Configuration > Products > Attributes*; the menu needs **Variants**
+   enabled in the settings) and open the attribute. In the **Attribute
+   Values** tab, set **Visibility** to **Hidden** on the values to keep
+   out of the shop, then save. New values are **Visible** by default.
+
+   |Attribute Color, tab Attribute Values: the Visibility column, with
+   Black and White Visible and Red set to Hidden (1)|
+
+2. The hidden value stays on the products in the back office: here the
+   **Color** line of the product (tab **Attributes & Variants**) still
+   has Black, White and Red, so the red variant can still be sold from a
+   sales order.
+
+   |Product form, tab Attributes & Variants: the Color line with Black,
+   White and Red (1)|
+
+3. On the product page of the shop, the hidden value is left out of the
+   variant selector: only Black and White can be chosen.
+
+   |Product page in the shop: the Color selector (1) with only Black and
+   White|
+
+4. Limitation: the **Specifications** table further down the product
+   page (and the product comparison page) still lists all the values of
+   the product, the hidden one included.
+
+   |Specifications section of the product page: the Color row (1) with
+   Black, White, Red|
+
+5. Limitation: the attribute filters of the shop product list still show
+   the hidden value.
+
+   |Shop category page: the Color filter still lists Red (1)|
+
+.. |Attribute Color, tab Attribute Values: the Visibility column, with Black and White Visible and Red set to Hidden (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/01_atribut_vizibilitate_valori.png
+.. |Product form, tab Attributes & Variants: the Color line with Black, White and Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/02_produs_variante_backend.png
+.. |Product page in the shop: the Color selector (1) with only Black and White| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/03_pagina_produs_fara_valoare.png
+.. |Specifications section of the product page: the Color row (1) with Black, White, Red| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/04_specificatii_limitare.png
+.. |Shop category page: the Color filter still lists Red (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attributes/static/description/en/05_filtre_magazin_limitare.png
 
 Changelog
 =========

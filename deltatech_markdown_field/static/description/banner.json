@@ -7,5 +7,6 @@
     "WYSIWYG toolbar: bold, italic, headings, links",
     "Stores raw Markdown — portable & versionable",
     "Instant MD↔HTML via marked + turndown"
-  ]
+  ],
+  "screenshot": "abstract"
 }

@@ -57,7 +57,8 @@ Modulul nu folosește conturi contabile. Datele minime pentru demo:
 
 Valorile completate chiar la crearea produsului sunt păstrate: după salvare, ele se regăsesc pe produs
 și pe varianta lui (la un produs nou, ele nu mai revin la 1 și 0). Dacă produsul este creat direct cu
-mai multe variante, valorile se completează pe fiecare variantă.
+mai multe variante, valorile date la creare nu ajung pe variante: se setează apoi pe fiecare variantă
+(pașii de mai jos).
 
 Dacă produsul are mai multe variante, grupul nu apare pe fișa produsului; regulile se setează pe
 fiecare variantă: fișa produsului → butonul **Variante** → deschideți varianta → grupul **Cantitate**
@@ -107,6 +108,7 @@ nu afișează un mesaj la corectare: operatorul observă noua cantitate pe linie
 - [ ] Cu Cantitate multiplă 1 (sau 0) și Cantitate minimă 0, cantitatea nu este modificată.
 - [ ] Pe un produs cu mai multe variante, grupul **Cantitate** nu apare pe fișa produsului, dar apare pe formularul variantei.
 - [ ] Cu o unitate de măsură pe linie diferită de cea a produsului, regulile se aplică convertite.
+- [ ] Pe un produs fără reguli, schimbarea unității de măsură pe o linie salvată (1 Unitate → Duzină) păstrează cantitatea 1 după salvare.
 
 ## 9. Mesaje de eroare frecvente
 

@@ -1,8 +1,8 @@
-# 19.0.1.0.2
+## 19.0.1.0.2 (2026-09-29)
 
 - Own module icon, instead of the generic gears it had.
 
-# 19.0.1.0.1 (2026-09-23)
+## 19.0.1.0.1 (2026-09-23)
 
 - Own Apps Store banner. The module was carrying the screenshot the pre-commit
   hook copies from `deltatech`, which put another module's title on the page of
