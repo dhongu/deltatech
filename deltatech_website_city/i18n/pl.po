@@ -1,0 +1,72 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_website_city
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 16:25+0000\n"
+"PO-Revision-Date: 2026-12-10 16:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. module: deltatech_website_city
+#: model:ir.module.module,summary:base.module_deltatech_website_city
+msgid "Choose the city from a list in eCommerce and portal addresses"
+msgstr "Wybór miasta z listy w adresach eCommerce i portalu"
+
+#. module: deltatech_website_city
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country_state__city_ids
+msgid "City"
+msgstr "Miasto"
+
+#. module: deltatech_website_city
+#: model:ir.model,name:deltatech_website_city.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: deltatech_website_city
+#: model:ir.model,name:deltatech_website_city.model_res_country
+msgid "Country"
+msgstr "Kraj"
+
+#. module: deltatech_website_city
+#: model:ir.model,name:deltatech_website_city.model_res_country_state
+msgid "Country state"
+msgstr "Województwo"
+
+#. module: deltatech_website_city
+#: model:ir.model,website_form_label:deltatech_website_city.model_res_partner
+msgid "Create a Customer"
+msgstr "Utwórz klienta"
+
+#. module: deltatech_website_city
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country__display_name
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country_state__display_name
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nazwa wyświetlana"
+
+#. module: deltatech_website_city
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country__id
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country_state__id
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_website_city
+#. odoo-python
+#: code:addons/deltatech_website_city/controller/portal.py:0
+msgid "The selected city is not served by the chosen delivery method."
+msgstr "Wybrane miasto nie jest obsługiwane przez wybraną metodę dostawy."
+
+#. module: deltatech_website_city
+#: model:ir.module.module,shortdesc:base.module_deltatech_website_city
+msgid "Website City"
+msgstr "Miasto na stronie internetowej"

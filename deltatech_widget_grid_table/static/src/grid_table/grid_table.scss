@@ -1,0 +1,117 @@
+// ©  2026 Deltatech
+// See README.rst file on addons root folder for license details
+
+// Grid mode: fixed-height rows, text cut instead of wrapped, own striping (the spacer row
+// would shift the `nth-of-type` striping at every scroll).
+.o_list_renderer .o_list_table {
+    tr.o_grid_table_spacer > td {
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    &:has(> tbody > tr.o_grid_table_spacer) {
+        > tbody > tr.o_data_row,
+        > tbody > tr.o_grid_table_placeholder {
+            height: var(--o-grid-table-row-height, 33px);
+        }
+
+        > tbody > tr.o_data_row:not(.o_selected_row) > td.o_data_cell {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        // The totals of the whole search stay in view: without this they would be after the
+        // last of tens of thousands of rows. Above the frozen cells of the body.
+        // An opaque line with a top border, so the rows scrolling under it do not show through.
+        > tfoot {
+            position: sticky;
+            bottom: 0;
+            z-index: 4;
+
+            > tr > td {
+                background-color: $o-view-background-color;
+                background-image: linear-gradient(
+                    var(--ListRenderer-tfoot-bg-color),
+                    var(--ListRenderer-tfoot-bg-color)
+                );
+                box-shadow: inset 0 1px 0 $border-color;
+            }
+        }
+
+        &.table-striped > tbody > tr:nth-of-type(odd) > * {
+            --table-bg-type: initial;
+            --bs-table-bg-type: initial;
+        }
+
+        &.table-striped > tbody > tr.o_grid_table_odd > * {
+            --table-bg-type: var(--table-striped-bg);
+            --bs-table-bg-type: var(--bs-table-striped-bg);
+        }
+    }
+
+    tr.o_grid_table_placeholder > td {
+        padding-top: 0;
+        padding-bottom: 0;
+        vertical-align: middle;
+    }
+
+    .o_grid_table_skeleton {
+        display: block;
+        height: 0.75rem;
+        width: 60%;
+        border-radius: 0.25rem;
+        background: linear-gradient(90deg, $gray-200 25%, $gray-100 50%, $gray-200 75%);
+        background-size: 200% 100%;
+        animation: o_grid_table_shimmer 1.2s linear infinite;
+    }
+}
+
+@keyframes o_grid_table_shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
+    }
+}
+
+// Frozen columns: the first N cells of every row stay at the left edge.
+.o_list_renderer .o_list_table.o_grid_table_frozen {
+    @for $i from 1 through 6 {
+        &.o_grid_table_frozen_#{$i} > :is(thead, tbody, tfoot) > tr > :nth-child(-n + #{$i}) {
+            // `!important`: the header cells are `position: relative` (resize handle).
+            position: sticky !important;
+            z-index: 2;
+            background-color: $o-view-background-color;
+        }
+
+        > :is(thead, tbody, tfoot) > tr > :nth-child(#{$i}) {
+            left: var(--o-grid-table-left-#{$i}, 0);
+        }
+    }
+
+    // The sticky header stays above the frozen cells of the body.
+    > thead {
+        z-index: 4;
+    }
+
+    // A line on the right edge of the last frozen column.
+    @for $i from 1 through 6 {
+        &.o_grid_table_frozen_#{$i} > :is(thead, tbody, tfoot) > tr > :nth-child(#{$i}) {
+            box-shadow: inset -1px 0 0 $border-color;
+        }
+    }
+
+    // Spacer and placeholder rows have one cell over the whole width: not pinned.
+    > tbody > tr:is(.o_grid_table_spacer, .o_grid_table_placeholder) > td {
+        position: static !important;
+    }
+}
+
+.o_grid_table_frozen_count {
+    margin-left: 0.15rem;
+    font-size: 0.75rem;
+}

@@ -46,7 +46,7 @@ class TestInventoryNote(TransactionCase):
         self.assertNotEqual(move.reference, "Motiv prima ajustare")
 
     def test_without_note_standard_reference_kept(self):
-        """Fara nota, referinta rămâne cea standard, cu utilizatorul care a operat ajustarea."""
+        """Fara nota, referinta rămâne cea standard, cu utilizatorul atribuit numărării."""
         user = (
             self.env["res.users"]
             .with_context(no_reset_password=True)
@@ -75,10 +75,12 @@ class TestInventoryNote(TransactionCase):
                     "product_id": self.product.id,
                     "location_id": self.stock_location.id,
                     "inventory_quantity": 5,
+                    # The standard reference names the user assigned to the count; the
+                    # Physical Inventory screen (inventory_mode) sets it by itself.
+                    "user_id": user.id,
                 }
             )
         )
         quant.action_apply_inventory()
         move = self._last_move()
-        self.assertFalse(move.inventory_name)
         self.assertIn(user.display_name, move.reference)

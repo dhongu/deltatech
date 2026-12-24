@@ -3,5 +3,6 @@
   "summary": "Weights on sales, purchases, invoices",
   "icon": "box",
   "features": ["Net and gross weight on documents", "Totals from product weights", "Weight on printed invoice"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

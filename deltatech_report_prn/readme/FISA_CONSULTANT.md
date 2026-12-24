@@ -35,7 +35,7 @@ de rezervă (descărcarea fișierului `.prn`).
 | Rol | Ce face |
 |---|---|
 | Consultant tehnic / dezvoltator | Creează raportul de tip **PRN** și șablonul ZPL; configurează stațiile de lucru |
-| Operator (depozit, recepție, vânzări) | Tipărește eticheta din meniul **Tipăriți** al documentului |
+| Operator (depozit, recepție, vânzări) | Tipărește eticheta din meniul **Tipărire** al documentului |
 
 Modulul nu adaugă grupuri de drepturi. Crearea rapoartelor cere modul dezvoltator și drepturi de
 administrare; tipărirea cere doar dreptul de citire pe documentul de pe care se tipărește.
@@ -44,7 +44,7 @@ administrare; tipărirea cere doar dreptul de citire pe documentul de pe care se
 
 Nu se folosesc conturi contabile. Pentru demo sunt necesare:
 
-- un raport (acțiune de raport) cu **Tip raport** = **PRN**, legat de un model (de exemplu produse sau
+- un raport (acțiune de raport) cu **Format** = **PRN**, legat de un model (de exemplu produse sau
   transferuri) și cu un șablon QWeb care produce text ZPL;
 - o înregistrare a modelului respectiv (un produs, un transfer);
 - pe stația de lucru, asocierea extensiei `.prn` cu un script care trimite fișierul la imprimantă.
@@ -54,34 +54,42 @@ Nu se folosesc conturi contabile. Pentru demo sunt necesare:
 1. Instalați modulul `deltatech_report_prn` (depinde doar de `web`).
 2. Activați modul dezvoltator și deschideți **Setări → Tehnic → Acțiuni → Rapoarte**
    (*Settings → Technical → Actions → Reports*).
-3. Creați sau deschideți raportul de etichetă și setați **Tip raport** (*Report Type*) = **PRN**.
+3. Creați sau deschideți raportul de etichetă și setați **Format** = **PRN**.
    Șablonul QWeb al raportului trebuie să producă text ZPL (comenzi `^XA ... ^XZ`), nu HTML.
-4. Opțional, completați numele fișierului tipărit (expresia *Printed Report Name*), de exemplu cu
+4. Opțional, completați **Nume fișier** (fila **Setări**) cu o expresie, de exemplu cu
    codul produsului; altfel fișierul se numește după raport.
-5. În meniul **Tipăriți** al modelului, raportul apare dacă are legătura de meniu (*Add in the Print
-   menu*).
+5. Adăugați raportul în meniul **Tipărire** cu butonul din partea de sus a formularului; dacă butonul
+   este **Eliminare din meniul 'Tipărire'**, raportul e deja în meniu.
 6. Pe fiecare stație de lucru: asociați extensia `.prn` cu un script `.bat` care copiază fișierul la
    imprimantă (de exemplu prin `copy /b` către imprimanta partajată) și setați browserul să deschidă
    automat fișierele `.prn` descărcate.
+
+![Acțiunea de raport Etichetă adresă Zebra, cu Format PRN și expresia numelui de fișier evidențiate](../static/description/01_raport_prn.png)
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Tipărirea etichetei
 
 Operatorul deschide documentul (produsul, transferul) sau selectează mai multe înregistrări în listă,
-apoi alege raportul din meniul **Tipăriți** (*Print*). Ecranul se blochează scurt cât Odoo pregătește
+apoi alege raportul din meniul de acțiuni (⋮), unde rapoartele au iconița de imprimantă. Ecranul se blochează scurt cât Odoo pregătește
 fișierul.
+
+![Contactul Ferma Verde SRL cu meniul de acțiuni deschis și raportul Etichetă adresă Zebra evidențiat](../static/description/02_meniu_tiparire.png)
 
 ### Pasul 2 — Descărcarea fișierului `.prn`
 
 Browserul descarcă un fișier `.prn`:
 
-- pentru o singură înregistrare, cu numele dat de expresia *Printed Report Name*, dacă există;
+- pentru o singură înregistrare, cu numele dat de expresia **Nume fișier**, dacă există;
 - pentru mai multe înregistrări, sau fără expresie, cu numele raportului.
 
 Fișierul conține textul ZPL al tuturor etichetelor selectate.
 
-### Pasul 3 — Trimiterea la imprimantă
+![Conținutul fișierului Eticheta-CL00125.prn: comenzi ZPL între ^XA și ^XZ, cu numele, adresa și codul clientului](../static/description/03_fisier_prn.png)
+
+### După descărcare — trimiterea la imprimantă
+
+Acest pas are loc pe stația de lucru, în afara Odoo.
 
 Pe stația configurată, fișierul `.prn` se deschide automat cu scriptul asociat, care îl trimite la
 imprimanta Zebra. Operatorul verifică eticheta tipărită: format, cod de bare lizibil, date corecte.
@@ -109,10 +117,10 @@ extensiei și scriptul), verificarea etichetei tipărite.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Câmpul **Tip raport** al unei acțiuni de raport oferă valoarea **PRN**.
-- [ ] Raportul **PRN** apare în meniul **Tipăriți** al modelului legat.
+- [ ] Câmpul **Format** al unei acțiuni de raport oferă valoarea **PRN**.
+- [ ] Raportul **PRN** apare în meniul **Tipărire** al modelului legat.
 - [ ] La tipărire se descarcă un fișier cu extensia `.prn`, nu un PDF.
-- [ ] Pentru o singură înregistrare, numele fișierului urmează expresia *Printed Report Name*.
+- [ ] Pentru o singură înregistrare, numele fișierului urmează expresia **Nume fișier**.
 - [ ] Conținutul fișierului este text ZPL (începe cu `^XA`), fără HTML.
 - [ ] Pe stația configurată, fișierul ajunge la imprimantă și eticheta este corectă.
 - [ ] La selecția mai multor înregistrări, fișierul conține câte o etichetă pentru fiecare.
@@ -123,21 +131,24 @@ extensiei și scriptul), verificarea etichetei tipărite.
 |---|---|---|
 | Se descarcă fișierul, dar nu se tipărește nimic | Extensia `.prn` nu este asociată cu scriptul pe stația de lucru, sau browserul nu deschide automat fișierul | Configurați asocierea extensiei și deschiderea automată în browser |
 | Imprimanta tipărește text sau etichete goale | Șablonul produce HTML sau ZPL invalid | Corectați șablonul raportului (doar comenzi ZPL) |
-| Raportul nu apare în meniul **Tipăriți** | Raportul nu are legătura de meniu | Activați *Add in the Print menu* pe raport |
+| Raportul nu apare în meniul **Tipărire** | Raportul nu are legătura de meniu | Adăugați raportul în meniul **Tipărire**, cu butonul de pe formularul lui |
 | La dezinstalarea modulului, raportul devine PDF | Tipul **PRN** dispare, iar rapoartele lui revin la tipul implicit | Reinstalați modulul sau schimbați manual tipul rapoartelor |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**: modulul nu are capturi ale fluxului în `static/description/` (acolo sunt doar
-iconița și imaginea principală pentru Odoo Apps) și nici test `tests/test_screenshots.py`. Fluxul
-este în mare parte în afara Odoo (fișierul descărcat și imprimanta), iar modulul nu are un raport
-**PRN** propriu de captat; capturile (tipul de raport **PRN** în formularul raportului, meniul
-**Tipărire**) se pot genera ulterior cu skill-ul `fisa-screenshots`, dintr-un modul care definește un
-astfel de raport.
+Capturile sunt în `static/description/`, în limba română. Modulul nu are un raport **PRN** propriu, deci
+testul creează o etichetă de adresă de exemplu, pe contacte:
+
+1. `01_raport_prn.png` — acțiunea de raport cu **Format** = **PRN** (secțiunea 5).
+2. `02_meniu_tiparire.png` — raportul în meniul de acțiuni al contactului (pasul 1).
+3. `03_fisier_prn.png` — conținutul fișierului `.prn` descărcat (pasul 2).
+
+Se regenerează cu testul `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`).
 
 ## 11. Observații pentru manual
 
-- Manualul operatorului descrie doar pașii 1–3; configurarea raportului și a stațiilor de lucru este
+- Manualul operatorului descrie doar pașii 1–2 și trimiterea la imprimantă; configurarea raportului și a stațiilor de lucru este
   sarcina consultantului.
 - Fiecare stație de lucru nouă (sau profil Windows nou) trebuie configurată din nou pentru `.prn`.
 - Pe termen lung, tipărirea prin Zebra Browser Print (modulul companion) înlocuiește scriptul `.bat`;

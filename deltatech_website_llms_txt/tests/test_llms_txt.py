@@ -49,6 +49,18 @@ class TestLlmsTxt(HttpCase):
         self.assertIn(f"- [Sitemap]({self.site_url}/sitemap.xml)", lines)
         self.assertTrue(content.endswith("\n"))
 
+    def test_restricted_page_left_out(self):
+        for visibility in ("connected", "restricted_group", "password"):
+            self.page.visibility = visibility
+            if visibility == "restricted_group":
+                self.page.group_ids = self.env.ref("base.group_user")
+            elif visibility == "password":
+                self.page.visibility_password_display = "secret"
+            content = self.website._get_llms_txt()
+            self.assertNotIn("/llms-delivery", content, visibility)
+        self.page.visibility = "public"
+        self.assertIn("/llms-delivery", self.website._get_llms_txt())
+
     def test_description_from_template(self):
         # a theme page: the description is set in its template, not in the SEO field
         view = self.env["ir.ui.view"].create(

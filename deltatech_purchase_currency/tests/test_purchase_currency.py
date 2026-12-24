@@ -2,6 +2,8 @@
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
 
+from unittest.mock import patch
+
 from freezegun import freeze_time
 
 from odoo import Command, fields
@@ -210,3 +212,27 @@ class TestPurchaseCurrency(AccountTestInvoicingCommon):
         with self.assertRaises(ValidationError):
             bill.purchase_vendor_rate = -1.0
             bill.flush_recordset()
+
+    def test_ca15_rate_extension(self):
+        """CA15: an extension of the default rate (BNR + 2%) is kept in Vendor Rate and the prices."""
+        move_class = self.env.registry["account.move"]
+        odoo_rate = move_class._get_purchase_odoo_rate
+
+        def rate_plus_2_percent(move):
+            return odoo_rate(move) * 1.02
+
+        with patch.object(move_class, "_get_purchase_odoo_rate", rate_plus_2_percent):
+            bill = self._create_bill(self._create_po(self.journal_company))
+            self.assertAlmostEqual(bill.purchase_vendor_rate, 4.08)  # 1 / 0.25 * 1.02
+            self.assertAlmostEqual(bill.invoice_line_ids.price_unit, 408.0)
+            with Form(bill) as form:
+                form.invoice_date = fields.Date.to_date("2026-03-01")
+            self.assertAlmostEqual(bill.purchase_vendor_rate, 5.1)  # 1 / 0.2 * 1.02
+            self.assertAlmostEqual(bill.invoice_line_ids.price_unit, 510.0)
+            with Form(bill) as form:
+                form.purchase_vendor_rate = 5.3
+            self.assertAlmostEqual(bill.invoice_line_ids.price_unit, 530.0)
+            with Form(bill) as form:
+                form.purchase_vendor_rate = 0.0
+            self.assertAlmostEqual(bill.purchase_vendor_rate, 5.1)
+            self.assertAlmostEqual(bill.invoice_line_ids.price_unit, 510.0)

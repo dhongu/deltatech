@@ -19,9 +19,9 @@ Products Code
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_code/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-28%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-28%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_product_code
-    :alt: 28 automated tests · 92% code coverage
+    :alt: 28 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 

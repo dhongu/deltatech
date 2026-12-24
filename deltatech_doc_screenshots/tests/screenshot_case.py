@@ -263,20 +263,38 @@ class ScreenshotCase(HttpCase):
         Vezi ``activate_ro_lang`` pentru de ce instalarea termenilor rulează mereu. ``en_US``
         e limba sursă a termenilor, deci nu are ce instala: doar se setează pe utilizator.
         No-op dacă limba nu poate fi activată.
+
+        Rulează cu ``sudo()``: e pregătire de test, iar în Odoo 20 testele rulează ca utilizator
+        obișnuit. Încărcarea termenilor scrie traduceri pe toate modelele instalate (ex.
+        ``hr.salary.rule`` cu payroll), deci fără ``sudo()`` dă ``AccessError``. Activarea
+        limbii și setarea ei pe utilizator sunt separate de încărcarea termenilor: dacă termenii
+        nu se pot încărca, limba se setează totuși, ca să nu iasă toate capturile în engleză.
         """
         env = cls.env
         try:
             if code != "en_US":
-                lang = env["res.lang"].with_context(active_test=False).search([("code", "=", code)], limit=1)
-                if lang:
-                    # activează limba (dacă nu e) + încarcă termenii tuturor modulelor instalate
-                    env["base.language.install"].create(
-                        {"lang_ids": [(6, 0, lang.ids)], "overwrite": False}
-                    ).lang_install()
-            (user or env.ref("base.user_admin")).lang = code
+                lang = env["res.lang"].sudo().with_context(active_test=False).search([("code", "=", code)], limit=1)
+                if not lang:
+                    _logger.info("Screenshots: limba %s nu există, rămânem pe EN", code)
+                    return
+                lang.active = True
+                try:
+                    # încarcă termenii tuturor modulelor instalate; savepoint-ul păstrează tranzacția
+                    # validă dacă eroarea vine din baza de date
+                    with env.cr.savepoint():
+                        env["base.language.install"].sudo().create(
+                            {"lang_ids": [(6, 0, lang.ids)], "overwrite": False}
+                        ).lang_install()
+                except Exception:  # noqa: BLE001 - termenii lipsă nu trebuie să anuleze limba
+                    _logger.info(
+                        "Screenshots: încărcarea termenilor pentru %s a eșuat; setăm totuși limba",
+                        code,
+                        exc_info=True,
+                    )
+            (user or env.ref("base.user_admin")).sudo().lang = code
             env.flush_all()
-        except Exception:  # noqa: BLE001 - dacă limba nu e disponibilă, rămânem pe EN
-            _logger.debug("Screenshots: limba %s nu e disponibilă, rămânem pe EN", code, exc_info=True)
+        except Exception:  # noqa: BLE001 - dacă limba nu poate fi setată, rămânem pe EN
+            _logger.info("Screenshots: limba %s nu poate fi setată, rămânem pe EN", code, exc_info=True)
 
     @classmethod
     def force_light_theme(cls):
@@ -1341,31 +1359,83 @@ class ScreenshotCase(HttpCase):
         return clicks
 
     #: JS aplicat pe fiecare element evidențiat: contur portocaliu Odoo + halou translucid și,
-    #: dacă ``num`` nu e null, o bulină numerotată în colțul stânga-sus. ``num`` e dat o singură
-    #: dată per selector (pe primul element potrivit), ca numerotarea să urmeze pașii, nu liniile.
+    #: dacă ``num`` nu e null, o bulină numerotată în colțul stânga-sus. ``num`` e dat o singură dată per selector (pe
+    #: primul element potrivit), ca numerotarea să urmeze pașii, nu liniile.
+    #:
+    #: Conturul și bulina NU se pun în element, ci într-un strat separat atașat de ``body``
+    #: (``z-index`` maxim, ``pointer-events: none``), poziționat după ``getBoundingClientRect``.
+    #: Desenate în element, erau tăiate de părinții cu ``overflow`` (bara de stare, listele,
+    #: zona derulabilă), acoperite de vecinii cu fundal propriu și pierdute la o redesenare OWL;
+    #: pe un ``<input>`` bulina nu apărea deloc. Poziția se recalculează la fiecare cadru, ca
+    #: stratul să urmeze elementul dacă pagina se mai așază în timpul ``settle``; dacă elementul
+    #: dispare din DOM (redesenare), rămâne ultima poziție cunoscută.
     _HIGHLIGHT_JS = """
         (el, num) => {
-            el.style.outline = '3px solid #f0820e';
-            el.style.outlineOffset = '2px';
-            el.style.borderRadius = '5px';
-            el.style.boxShadow = '0 0 0 5px rgba(240,130,14,.20)';
-            if (num !== null) {
-                if (getComputedStyle(el).position === 'static') { el.style.position = 'relative'; }
-                const b = document.createElement('div');
-                b.textContent = num;
-                b.setAttribute('data-fise-badge', '1');
-                b.style.cssText = 'position:absolute;top:-13px;left:-13px;width:24px;height:24px;'
-                    + 'background:#f0820e;color:#fff;border-radius:50%;display:flex;align-items:center;'
-                    + 'justify-content:center;font-weight:700;font-size:13px;'
-                    + 'box-shadow:0 1px 3px rgba(0,0,0,.4);z-index:50;pointer-events:none;';
-                el.appendChild(b);
+            const ORANGE = '#f0820e', PAD = 5, BADGE = 24;
+            let layer = document.getElementById('fise-hl-layer');
+            if (!layer) {
+                layer = document.createElement('div');
+                layer.id = 'fise-hl-layer';
+                layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;'
+                    + 'overflow:visible;z-index:2147483000;pointer-events:none;';
+                document.body.appendChild(layer);
+                layer._items = [];
+                const place = () => {
+                    const docW = document.documentElement.scrollWidth;
+                    for (const it of layer._items) {
+                        if (it.el.isConnected) {
+                            const r = it.el.getBoundingClientRect();
+                            if (r.width || r.height) {
+                                it.rect = {x: r.left + window.scrollX, y: r.top + window.scrollY,
+                                           w: r.width, h: r.height};
+                            }
+                        }
+                        const r = it.rect;
+                        if (!r) { it.box.style.display = 'none'; if (it.badge) { it.badge.style.display = 'none'; } continue; }
+                        const bx = r.x - PAD, by = r.y - PAD, bw = r.w + 2 * PAD, bh = r.h + 2 * PAD;
+                        Object.assign(it.box.style, {display: 'block', left: bx + 'px', top: by + 'px',
+                                                     width: bw + 'px', height: bh + 'px'});
+                        if (!it.badge) { continue; }
+                        // bulina în colțul stânga-sus al elementului, ca înainte; strânsă în pagină
+                        let left = r.x - BADGE / 2 - 1, top = r.y - BADGE / 2 - 1;
+                        left = Math.max(2, Math.min(left, docW - BADGE - 2));
+                        top = Math.max(2, top);
+                        Object.assign(it.badge.style, {display: 'flex', left: left + 'px', top: top + 'px'});
+                    }
+                    layer._raf = requestAnimationFrame(place);
+                };
+                layer._place = place;
+                layer._raf = requestAnimationFrame(place);
             }
+            const box = document.createElement('div');
+            box.setAttribute('data-fise-box', '1');
+            box.style.cssText = 'position:absolute;box-sizing:border-box;border:3px solid ' + ORANGE + ';'
+                + 'border-radius:6px;box-shadow:0 0 0 4px rgba(240,130,14,.22);display:none;';
+            layer.appendChild(box);
+            let badge = null;
+            if (num !== null) {
+                badge = document.createElement('div');
+                badge.textContent = num;
+                badge.setAttribute('data-fise-badge', '1');
+                badge.style.cssText = 'position:absolute;width:' + BADGE + 'px;height:' + BADGE + 'px;'
+                    + 'background:' + ORANGE + ';color:#fff;border-radius:50%;display:none;'
+                    + 'align-items:center;justify-content:center;font:700 13px/1 sans-serif;'
+                    + 'border:2px solid #fff;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.45);';
+                layer.appendChild(badge);
+            }
+            layer._items.push({el, box, badge, rect: null});
+            layer._place();
+            cancelAnimationFrame(layer._raf);
+            layer._raf = requestAnimationFrame(layer._place);
         }
     """
 
     @classmethod
     def _apply_highlight(cls, page, highlight):
         """Evidențiază butoanele/câmpurile unui pas: contur portocaliu + halou + badge numerotat.
+
+        Desenul stă într-un strat peste pagină (vezi ``_HIGHLIGHT_JS``), deci nu e tăiat de
+        containerele cu ``overflow`` și nu e acoperit de elementele vecine.
 
         ``highlight`` e un selector (str) sau o listă de selectoare. Fiecare selector primește un
         număr (ordinea din listă); dacă prinde mai multe elemente (ex. o coloană pe toate liniile),

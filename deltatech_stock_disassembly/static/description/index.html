@@ -24,13 +24,13 @@
 </div>
 
 
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -58,26 +58,31 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Overview</span></h2>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">A <strong>disassembly report</strong> takes one product out of stock and brings in the products obtained
 from it, without a bill of materials or a manufacturing order. The cost of the disassembled
 product is split over the resulting products, and the module posts one journal entry for the
 whole report.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Features</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Numbered document</span><div>, draft &#8594; done (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">PVD/&lt;year&gt;/&lt;number&gt;</code>), with the committee, the reason
-  and a printable PDF report with signatures.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Disassembled product</span><div>taken from an internal location, with its lot or serial number, at
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Numbered document</span><div>, draft &#8594; done (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">PVD/&lt;year&gt;/&lt;number&gt;</code>), with the committee, the reason
+  and a printable PDF report with signatures.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Disassembled product</span><div>taken from an internal location, with its lot or serial number, at
   its <strong>actual cost</strong>: average cost, FIFO layers or lot cost, as computed by the stock valuation.
-  Only the own stock of the company can be disassembled, and never more than is available.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Resulting products</span><div>entered freely, each with its quantity, unit, destination location and
-  lot (an existing one or a new lot name, created at validation).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Cost allocation</span><div>by quantity, by reference price &#215; quantity, by percentages or by fixed
+  Only the own stock of the company can be disassembled, and never more than is available.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Resulting products</span><div>entered freely, each with its quantity, unit, destination location and
+  lot (an existing one or a new lot name, created at validation).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Cost allocation</span><div>by quantity, by reference price &#215; quantity, by percentages or by fixed
   values. Lines with a fixed value (for example recoverable waste at its net realisable value)
   are deducted first; rounding differences go to the last line. The resulting moves enter the
   stock exactly at their allocated value (average cost is updated, FIFO and lot layers are
-  created).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Loss lines</span><div>(technological loss, non-recoverable waste) sent to a loss location: within the
+  created).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Loss lines</span><div>(technological loss, non-recoverable waste) sent to a loss location: within the
   technological norm they get no value (the cost stays in the resulting products); above the norm
   they must get a value and are booked as an expense, with a reminder in the chatter and on the PDF
-  about the non-deductible expense and the input VAT adjustment.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div><span class="fw-bold">One journal entry per report</span><div>in the stock journal, at the date of the report, instead of one
-  entry per stock move. The lines carry the product and the quantity, and every stock move of the
-  report is linked to the entry.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-bar-chart" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Romanian chart of accounts</span><div>(fiscal country Romania), by synthetic account:<ul class="ps-3 mt-1 mb-0">
+  about the non-deductible expense and the input VAT adjustment.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div><span class="fw-bold">One journal entry per report</span><div>in the stock journal, at the date of the report, instead of one
+  entry per stock move. The lines carry the product and the quantity. The stock moves of the
+  disassembled product and of the resulting products are linked to the entry; the loss moves, between
+  virtual locations, are not.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-bar-chart" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Romanian chart of accounts</span><div>(fiscal country Romania), by synthetic account:<ul class="ps-3 mt-1 mb-0">
 <li class="small">stock to stock entry on the same synthetic account (371 &#8594; 371, 302 &#8594; 302) and where the chart
 provides the correspondence: own products used as materials or sold as goods (341 &#8594; 301/302,
 345 &#8594; 301/302/303/371, 347 &#8594; 301/302/371) and materials sold as goods (30x &#8594; 371); the lines on
@@ -88,8 +93,8 @@ disassembled product leaves through its expense account (60x/607, or 711 for own
 when the company allows it in the settings, as part of its accounting policy;</li>
 <li class="small">any other pair of accounts (for example residual products 346 into materials or goods) is
 refused before the stock is moved.</li>
-</ul></div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The disassembled product and the resulting products must have the same valuation (automated or
-  manual), so that the journal entry is complete.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>Works with the Romanian localization of stock accounting (accounts per location are used), and
+</ul></div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>The disassembled product and the resulting products must have the same valuation (automated or
+  manual), so that the journal entry is complete.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-balance-scale" style="" aria-hidden="true"></span></span><div>Works with the Romanian localization of stock accounting (accounts per location are used), and
   without it.</div></div></li></ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-configure" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -105,28 +110,175 @@ refused before the stock is moved.</li>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>Use a disassembly report to take one product out of stock and bring in the products that you get from it. Odoo
+splits the cost of the product over the resulting products and posts one journal entry for the report.</p>
+<p><strong>Step 1 &#8212; Create the report</strong></p>
 <ol>
-<li>Go to <strong>Inventory &#8594; Operations &#8594; Adjustments &#8594; Disassembly</strong> and create a report.</li>
-<li>Select the disassembled product, its lot or serial number, the quantity and the source location.
-   The estimated cost is displayed.</li>
-<li>Choose the allocation method and add the results:<ul>
-<li><em>Product</em> lines enter the stock (destination location, lot or new lot name);</li>
-<li><em>Loss</em> lines (technological loss, non-recoverable waste) go to the loss location; tick
- <strong>Above Norm</strong> for the loss above the technological norm and give it a value (fixed or
- percentage);</li>
-<li>tick <strong>Fixed</strong> and enter a value to keep it whatever the method (recoverable waste kept in
- stock, at its net realisable value).</li>
+<li>Go to <strong>Inventory &#8594; Operations &#8594; Adjustments &#8594; Disassembly</strong>. Click <strong>New</strong>.</li>
+<li>In <strong>Disassembled Product</strong>, select the product. If the product has lots or serial numbers, select the lot or
+   serial number.</li>
+<li>Enter the <strong>Quantity</strong>. Make sure that the <strong>Source Location</strong> is correct.</li>
+<li>Select the <strong>Allocation Method</strong>.</li>
+</ol>
+<p><strong>Value</strong> shows the estimated cost of the product. At validation, Odoo uses the actual cost of the stock: average
+cost, FIFO layers or lot cost.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Draft disassembly report: Disassembled Product Laptop service 15&quot;, Value 1,000.00 lei and Allocation Method Reference price highlighted" src="en/01_articol_dezmembrat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft disassembly report: Disassembled Product Laptop service 15&quot;, Value 1,000.00 lei and Allocation Method Reference price highlighted</span>
+  </div>
+</div>
+<p><strong>Step 2 &#8212; Add the resulting products</strong></p>
+<ol>
+<li>In the <strong>Results</strong> tab, add one line for each product that you get.</li>
+<li>Set <strong>Type</strong> to <strong>Product</strong> for a product that enters the stock. Recoverable waste that you keep in stock is also
+   a <strong>Product</strong> line.</li>
+<li>Set <strong>Type</strong> to <strong>Loss</strong> for a technological loss or non-recoverable waste. The line goes to the loss location.</li>
+<li>Enter the <strong>Quantity</strong> and the <strong>Unit</strong> of each line. Change the <strong>Destination</strong> if necessary.</li>
+<li>Fill in the column of the allocation method:<ul>
+<li><strong>Quantity</strong>: nothing more; the quantities are converted to the unit of each product;</li>
+<li><strong>Reference price</strong>: the <strong>Reference Price</strong>; by default it is the product cost, in the unit of the line;</li>
+<li><strong>Percentage</strong>: the percentage of each line; the percentages must add up to 100;</li>
+<li><strong>Fixed value</strong>: the <strong>Fixed Value</strong> of each line; the last line gets the difference.</li>
 </ul>
 </li>
-<li>Fill in the reason and the committee, then <strong>Validate</strong>. The product leaves the stock at its
-   actual cost, the value is split over the lines (the last line takes the rounding difference),
-   the results enter the stock and the journal entry is posted.</li>
-<li><strong>Print</strong> the disassembly report for signature. The stock moves and the journal entry are
-   available from the buttons on the report.</li>
 </ol>
+<p><strong>Unit Cost</strong> and <strong>Value</strong> show the allocation. Make sure that <strong>Allocated</strong> is equal to <strong>Value</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Results tab: Plac&#259; de baz&#259; 500.00 lei, Modul memorie RAM 8 GB 300.00 lei, De&#537;euri electronice 200.00 lei and a Loss line with 0.00 lei; the Reference Price column and Allocated 1,000.00 lei highlighted" src="en/02_rezultate_repartizare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Results tab: Plac&#259; de baz&#259; 500.00 lei, Modul memorie RAM 8 GB 300.00 lei, De&#537;euri electronice 200.00 lei and a Loss line with 0.00 lei; the Reference Price column and Allocated 1,000.00 lei highlighted</span>
+  </div>
+</div>
+<p><strong>Step 3 &#8212; Enter the committee and the reason</strong></p>
+<ol>
+<li>Open the <strong>Committee and Reason</strong> tab.</li>
+<li>Enter the <strong>Reason</strong>.</li>
+<li>In <strong>Committee</strong>, enter one member on each line, as "name, position".</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Committee and Reason tab with the reason and three committee members" src="en/03_comisie_motiv.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Committee and Reason tab with the reason and three committee members</span>
+  </div>
+</div>
+<p><strong>Step 4 &#8212; Validate the report</strong></p>
+<p>Click <strong>Validate</strong>. Odoo then:</p>
+<ol>
+<li>gives the report its number, <strong>PVD/<year>/<number></strong>;</li>
+<li>takes the product out of stock at its actual cost;</li>
+<li>splits the cost over the lines and brings the resulting products into the stock at their values;</li>
+<li>posts one journal entry for the report.</li>
+</ol>
+<p>The rounding difference goes to the last line. You can disassemble only the own stock of the company.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Validated report PVD/2026/00001 with the Stock Moves and Journal Entry buttons highlighted" src="en/04_proces_verbal_validat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Validated report PVD/2026/00001 with the Stock Moves and Journal Entry buttons highlighted</span>
+  </div>
+</div>
+<p><strong>Step 5 &#8212; Check the stock moves</strong></p>
+<p>Click <strong>Stock Moves</strong>. Odoo shows the move of the disassembled product and one move for each line, with the number of
+the report as the source document.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Stock moves of report PVD/2026/00001, all in the Done state" src="en/05_miscari_stoc.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Stock moves of report PVD/2026/00001, all in the Done state</span>
+  </div>
+</div>
+<p><strong>Step 6 &#8212; Check the journal entry</strong></p>
+<p>Click <strong>Journal Entry</strong>. The entry is in the stock journal, at the date of the report. Each line has the product.
+Odoo does not net the lines that are on the same account.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Journal entry of report PVD/2026/00001: 371000 to 371000 for the parts, 607000 and 346000 / 711000 for the residual products" src="en/06_nota_contabila.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Journal entry of report PVD/2026/00001: 371000 to 371000 for the parts, 607000 and 346000 / 711000 for the residual products</span>
+  </div>
+</div>
+<p><strong>Step 7 &#8212; Print the report</strong></p>
+<p>Click <strong>Print</strong>. The report shows the disassembled product, the resulting products, the losses, the totals and the
+signatures of the committee. Odoo prints the report in the language of the company.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Printed disassembly report PVD/2026/00001 with the tables, the totals and the signatures" src="en/07_proces_verbal_pdf.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Printed disassembly report PVD/2026/00001 with the tables, the totals and the signatures</span>
+  </div>
+</div>
+<p><strong>Losses above the norm</strong></p>
+<p>A loss within the technological norm gets no value: its cost stays in the resulting products. For a loss above the
+norm:</p>
+<ol>
+<li>Select <strong>Above Norm</strong> on the <strong>Loss</strong> line.</li>
+<li>Give the line a value: select <strong>Fixed</strong> and enter a <strong>Fixed Value</strong>, or use the <strong>Percentage</strong> method.</li>
+</ol>
+<p>Odoo books the loss as an expense. After validation, Odoo posts a message about the non-deductible expense and the
+input VAT adjustment.</p>
+<p><strong>Fixed values</strong></p>
+<p>Select <strong>Fixed</strong> on a line and enter a <strong>Fixed Value</strong> to keep this value with any method. Odoo deducts the fixed
+values first and splits the rest over the other lines. You can use this for recoverable waste at its net realisable
+value.</p>
+<p><strong>Romanian chart of accounts</strong></p>
+<p>For a company with the fiscal country Romania, Odoo selects the entry by the synthetic stock account:</p>
+<ul>
+<li>the same account (371 &#8594; 371): direct entry;</li>
+<li>own products used as materials or sold as goods, and materials sold as goods: direct entry;</li>
+<li>resulting products on 34x (for example 346): the product leaves through its expense account and the result enters
+  through 711;</li>
+<li>goods to materials (371 &#8594; 30x) and materials of another kind (301 &#8596; 302 &#8596; 303): only if
+  <strong>Disassembly: reclassify goods and materials</strong> is enabled in the Inventory settings;</li>
+<li>any other pair of accounts: Odoo refuses the validation before it moves the stock.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>Fixed: the stock of other owners (consignment) in the source location no longer blocks the
+  disassembly. The reservation takes only the own stock of the company (without an owner or owned
+  by the company) before the removal strategy picks the quants, so older consigned stock is left
+  untouched and the own stock is used. If the own stock is not enough, the report shows the
+  "Not enough stock" error (#4133).</li>
+<li>Consultant sheet: step 4 and the error table describe the consigned stock left out of the
+  reservation and the "Not enough stock" error when the own stock is not enough.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>The automatic <em>Reference price</em> of a resulting product is now expressed in the unit of the line,
+  like the quantity it is weighted with. Before, it was always the product cost per base unit, so a
+  line entered as 1 Dozen at a cost of 10 per Unit weighed 10 instead of 120 and the allocation by
+  reference price changed when an equivalent quantity was entered in another unit (#4132).</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) with screenshots in Romanian and English, generated by
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code>, the English usage page and the demo GIF (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">static/description/en/demo.gif</code>). The description now states that
+  the loss moves are not linked to the journal entry.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-12)</span></h2>
 <ul>
 <li>Migration to Odoo 20: the value of a stock move is signed (negative for the disassembled
@@ -156,8 +308,8 @@ refused before the stock is moved.</li>
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
@@ -175,7 +327,7 @@ refused before the stock is moved.</li>
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
@@ -185,6 +337,26 @@ refused before the stock is moved.</li>
     <a href="https://apps.odoo.com/apps/browse?author=Terrabit" target="_blank" rel="noopener"
        class="fw-semibold" style="color:#006F42;">All apps &rarr;</a></p>
   <div class="row g-3">
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_eudr" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">ED</span>
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_eudr/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">EUDR - Deforestation Regulation (Wood)</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Inventory/Inventory</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">EU Deforestation Regulation 2023/1115: DDS references, origin and geolocation by lot, printed downstream, 5-year&#8230;</p>
+        </div>
+      </a>
+    </div>
     <div class="col-md-3 col-sm-6">
       <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_import_lines_stock" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
@@ -202,6 +374,26 @@ refused before the stock is moved.</li>
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Load transfer moves and inventory counts from an XLSX, XLS, CSV or TXT file</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_move_negative_stock" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">RN</span>
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_move_negative_stock/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Replenish Negative Stock</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Inventory/Inventory</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Refill negative stock from another location in one click</p>
         </div>
       </a>
     </div>
@@ -302,46 +494,6 @@ refused before the stock is moved.</li>
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Visual warehouse map: navigate locations by hierarchy (levels, lines, racks, shelves, cells)</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">DE</span>
-              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Deltatech</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Tools</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Shared base for the Deltatech suite: common technical extensions used by all modules</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_account" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">AE</span>
-              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_account/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Accounting Extensions</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Accounting &amp; Finance</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Extra invoice views, journal options and an Anglo-Saxon cost recognition setting</p>
         </div>
       </a>
     </div>

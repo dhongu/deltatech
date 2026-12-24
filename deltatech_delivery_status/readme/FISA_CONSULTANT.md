@@ -77,6 +77,10 @@ Date minime pentru demo (cele din capturi):
 
    ![Formularul echipei de vânzări Vânzări online, cu câmpul Amână livrarea pentru plata prin transfer bifat și evidențiat](../static/description/02_echipa_vanzari_transfer.png)
 
+   Bifa **Amânată** de pe transfer și de pe tipul de operație, starea **În așteptarea altei
+   operații** și validarea blocată vin din modulul tehnic *Transferuri amânate*
+   (`deltatech_picking_postponed`), instalat odată cu acesta.
+
 4. Opțional, pe tipul de operație (**Inventar → Configurare → Gestiunea depozitului → Tipuri operații**), **Amânată** face
    ca transferurile create manual din acel tip de operație să pornească amânate. Nu se aplică
    livrărilor create de comenzile de vânzare.
@@ -175,6 +179,7 @@ facturate la livrare, factura se poate emite abia după eliberarea și validarea
 
 | Modul | Rol |
 |---|---|
+| `deltatech_picking_postponed` | Bifa **Amânată** pe transfer și pe tipul de operație, starea de așteptare, validarea blocată, parametrul `backorders.postponed` |
 | `payment` | Tranzacția de plată: la confirmare eliberează livrarea comenzilor furnizorilor cu **Livrare amânată** |
 | `sale_stock` / `stock_delivery` | Livrările comenzii de vânzare, pe care le amână modulul |
 | `sales_team` | Opțiunea de amânare pentru plata prin transfer, pe echipa de vânzări |

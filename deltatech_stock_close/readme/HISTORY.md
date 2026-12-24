@@ -1,3 +1,12 @@
+## 20.0.1.1.5 (2026-12-04)
+
+- Retired (`installable: False`). The Valuation Active flag comes from the
+  `stock.valuation.layer` era, where closed layers were archived after an opening balance was
+  posted. Since Odoo 19 the valuation lives on the stock move and closing creates no opening
+  balance, so the *Only active* storage sheet drops the history from the initial stock and no
+  longer matches the real stock or the 3xx balance. Use the period filter of the storage sheet
+  (`l10n_ro_stock_sheet`) instead.
+
 ## 20.0.1.1.4 (2026-11-04)
 
 - Migration to Odoo 20.0: time zone handling with `zoneinfo` (no `pytz`), access rights in

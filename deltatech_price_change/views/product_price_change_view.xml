@@ -42,8 +42,8 @@
                             <group>
                                 <field name="date" />
                                 <field name="partner_id" />
-                                <field name="warehouse_id" />
-                                <field name="location_id" />
+                                <field name="warehouse_id" readonly="state != 'draft'" />
+                                <field name="location_id" readonly="state != 'draft'" />
                                 <field name="parent_id" readonly="1" />
                             </group>
                             <group>

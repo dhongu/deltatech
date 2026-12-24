@@ -16,11 +16,14 @@ Invoice Delivery
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_invoice_delivery
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_invoice_delivery/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2089%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_invoice_delivery
-    :alt: 8 automated tests · 89% code coverage
+    :alt: 14 automated tests · 89% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Deliver the goods straight from the customer invoice: when an invoice is
 posted, the storable products are added to a sale order, the order is
@@ -34,14 +37,19 @@ separate quotation.
   keep the standard behaviour.
 - **Only what needs a delivery**: services and lines already linked to a
   sale order are left as they are.
-- **Same values as the invoice**: quantity, unit, price, discount and
-  taxes are copied to the order line, which stays linked to the invoice
-  line, so the order is shown as delivered and invoiced.
+- **Same values as the invoice**: quantity, unit, price, discount, taxes
+  and analytic distribution are copied to the order line, which stays
+  linked to the invoice line, so the order is shown as delivered and
+  invoiced.
 - **Stock check before posting**: when the stock is not enough, the
   invoice is not posted and the message lists each product with the
   available and the requested quantity.
 - **Returns on the same invoice**: a line with a negative quantity
   brings the goods back to stock.
+- **Every posting path**: the delivery is generated when the invoice is
+  confirmed with the button, validated in batch from the list or through
+  the confirmation wizard. An invoice scheduled with a future date is
+  delivered only when it is really posted.
 
 **Table of contents**
 
@@ -57,8 +65,8 @@ Configuration
    *Store invoices*, keeps the invoices issued from sale orders on the
    standard flow.
 3. The warehouse of the generated order must deliver in one step
-   (*Inventory > Configuration > Warehouses*, *Outgoing shipments:
-   Deliver goods directly*).
+   (*Inventory > Configuration > Warehouses*, *Outgoing Shipments:
+   Deliver in 1 step (ship)*).
 
 Usage
 =====
@@ -72,9 +80,25 @@ Usage
 4. To take goods back on the same invoice, add the product with a
    negative quantity: a return is validated together with the delivery.
 
-With ``l10n_ro_stock_account_date`` installed, the stock accounting
-entries of the delivery take the accounting date of the invoice, so the
-sale (707) and the cost of the goods sold (607) fall in the same period.
+The delivery is generated whichever way the invoice is posted: the
+**Confirm** button, the native batch validation from the invoice list or
+its confirmation wizard. An invoice with a future invoice date is only
+scheduled, so it is delivered when it is really posted.
+
+|Journal with Delivery from invoice checked| |Draft invoice with the
+Confirm button highlighted| |Posted invoice with the note that links to
+the sale order| |Sale order generated from the invoice, with delivered
+and invoiced lines| |Delivery validated for the sale order| |Journal
+items of the posted invoice| |Draft invoice with a negative quantity
+line for the return| |Sale order of the return invoice with the negative
+quantity| |Journal items of the invoice with the return| |Error message
+when the stock is not enough|
+
+With the standard Odoo automatic valuation, the cost of the goods sold
+(607) is on the entry of the invoice, so the sale (707) and the cost
+fall in the same period. With ``l10n_ro_stock_account`` and
+``l10n_ro_stock_account_date`` installed, the cost goes on the stock
+entry of the delivery, which takes the accounting date of the invoice.
 
 Limits:
 
@@ -87,8 +111,63 @@ Limits:
   for an exact reversal of the cost, return them from the original
   delivery and issue a credit note.
 
+.. |Journal with Delivery from invoice checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/01_jurnal_livrare_din_factura.png
+.. |Draft invoice with the Confirm button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/02_factura_ciorna.png
+.. |Posted invoice with the note that links to the sale order| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/03_factura_confirmata.png
+.. |Sale order generated from the invoice, with delivered and invoiced lines| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/04_comanda_generata.png
+.. |Delivery validated for the sale order| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/05_livrare_validata.png
+.. |Journal items of the posted invoice| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/06_nota_contabila.png
+.. |Draft invoice with a negative quantity line for the return| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/07_linie_cu_retur.png
+.. |Sale order of the return invoice with the negative quantity| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/08_comanda_cu_retur.png
+.. |Journal items of the invoice with the return| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/09_nota_retur.png
+.. |Error message when the stock is not enough| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_invoice_delivery/static/description/en/10_stoc_insuficient.png
+
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-21)
+-----------------------
+
+- [FIX] The generated sale order lines keep the analytic distribution of
+  the invoice lines. With a mandatory analytic plan, the order
+  confirmation (and so the invoice posting) no longer fails (#4205).
+
+20.0.1.0.5 (2026-12-21)
+-----------------------
+
+- [FIX] The sale order generated from the invoice keeps the invoice tax
+  mode (``document_tax_mode``). A tax-included invoice (121 = 100 + 21)
+  no longer becomes an order that taxes the gross price again (146.41)
+  (#4203).
+
+20.0.1.0.4 (2026-12-21)
+-----------------------
+
+- [FIX] A foreign currency invoice no longer turns its prices into
+  amounts of another currency. The sale order takes the customer's
+  pricelist when it is in the invoice currency, else another pricelist
+  in that currency, and then it is in the invoice currency. Without such
+  a pricelist, the order is in the company currency and the prices are
+  converted at the invoice date. Before, the order took the currency of
+  the customer's pricelist and kept the invoice prices as numbers, so
+  100 EUR became 100 USD (#4204).
+
+20.0.1.0.2 (2026-12-03)
+-----------------------
+
+- [DOC] Consultant sheet (``FISA_CONSULTANT.md``) with screenshots and
+  the demo animation; usage guide with images; the warehouse option in
+  the configuration guide uses the label of Odoo 20 (*Deliver in 1 step
+  (ship)*).
+
+20.0.1.0.1 (2026-12-03)
+-----------------------
+
+- [FIX] The delivery is also generated when the invoice is validated
+  through the native batch validation or its confirmation wizard (they
+  call ``_post`` directly, bypassing ``action_post``). A future dated
+  invoice that is only scheduled is not delivered until it is really
+  posted (#3538).
 
 19.0.1.0.0 (2026-10-12)
 -----------------------

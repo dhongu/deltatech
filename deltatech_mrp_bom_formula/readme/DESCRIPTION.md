@@ -11,8 +11,11 @@ the component line, evaluated against the configuration of the product being man
   - a **Formula Code** on attributes and attribute values, used as identifier in formulas
   - a **Numeric Value** on attribute values, for measurable characteristics such as a length
   - a **Quantity Formula** on the bill of material component line
-  - formulas are validated when saved, not when the manufacturing order is created
-  - on nested bills, the configuration of the root product stays available
+  - formulas are checked when saved against a sample configuration, so typos and syntax errors
+    are caught early; a result that is invalid only for a specific variant is reported when the
+    bill of material is exploded, for example when the manufacturing order is created
+  - on nested kit (phantom) bills, the configuration of the root product stays available, and
+    the formulas apply at every kit level
 
 Two dictionaries are available in a formula:
 

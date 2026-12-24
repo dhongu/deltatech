@@ -241,3 +241,26 @@ class TestHandoverDocument(TransactionCase):
         self.assertIn("Recipient SRL", html)
         self.assertIn("Proc Rendered", html)
         self.assertIn("Dev Rendered", html)
+
+    def test_hide_development_duration(self):
+        """The Duration column of the developments table follows the checkbox."""
+        dev_type = self.env["business.development.type"].create({"name": "Backend"})
+        dev = self.env["business.development"].create(
+            {
+                "name": "Dev Prod",
+                "type_id": dev_type.id,
+                "area_id": self.area.id,
+                "project_id": self.project.id,
+            }
+        )
+        dev.state = "production"
+        self.project._compute_development_ids()
+        report = "deltatech_business_process_handover_document.action_report_verbal_process"
+
+        html = self.env["ir.actions.report"]._render_qweb_html(report, self.project.ids)[0].decode()
+        self.assertIn("Duration", html)
+
+        self.project.handover_hide_duration = True
+        html = self.env["ir.actions.report"]._render_qweb_html(report, self.project.ids)[0].decode()
+        self.assertNotIn("Duration", html)
+        self.assertIn("Dev Prod", html)

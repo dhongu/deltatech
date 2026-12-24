@@ -31,6 +31,7 @@ TEXTS = {
         "home": "Unelte de grădină pentru casă și fermă.",
         "contact": "Telefonul, emailul și programul magazinului.",
         "description": "Costurile și termenele de livrare, plus returul în 14 zile.",
+        "private": "Zonă clienți",
     },
     "en_US": {
         "summary": "Online shop for garden tools, with delivery all over Romania.",
@@ -39,6 +40,7 @@ TEXTS = {
         "home": "Garden tools for home and farm.",
         "contact": "The phone, email and opening hours of the shop.",
         "description": "Delivery costs and times, plus returns within 14 days.",
+        "private": "Customer area",
     },
 }
 
@@ -78,6 +80,36 @@ class TestLlmsTxtScreenshots(ScreenshotCase or object):
                 "name": texts["page"],
                 "type": "qweb",
                 "arch": f'<t><t t-set="website_meta_description">{texts["description"]}</t><div/></t>',
+            }
+        )
+        # o pagină vizibilă doar utilizatorilor conectați: nu apare în fișier
+        private_view = self.env["ir.ui.view"].create(
+            {
+                "name": texts["private"],
+                "type": "qweb",
+                "arch": f'<t><t t-set="website_meta_description">{texts["private"]}</t><div/></t>',
+            }
+        )
+        self.private_page = self.env["website.page"].create(
+            {
+                "url": "/customer-area",
+                "view_id": private_view.id,
+                "website_id": self.website.id,
+                "is_published": True,
+                "visibility": "connected",
+            }
+        )
+        self.private_props = self.env["website.page.properties"].create(
+            {"target_model_id": self.private_page.id, "website_id": self.website.id}
+        )
+        # formularul dialogului Proprietăți pagină, ca în Site → Această pagină → Proprietăți
+        self.props_action = self.env["ir.actions.act_window"].create(
+            {
+                "name": texts["private"],
+                "res_model": "website.page.properties",
+                "res_id": self.private_props.id,
+                "view_mode": "form",
+                "views": [(self.env.ref("website.website_page_properties_view_form").id, "form")],
             }
         )
         self.env["website.page"].create(
@@ -121,6 +153,14 @@ class TestLlmsTxtScreenshots(ScreenshotCase or object):
             },
             # 3. Fișierul /llms.txt generat
             {"path": "/llms.txt", "name": "03_fisier_llms_txt.png", "wait": "body", "full": True},
+            # 4. Pagina cu vizibilitate restricționată, exclusă din fișier
+            {
+                "url": f"action={self.props_action.id}",
+                "name": "04_pagina_restrictionata.png",
+                "wait": ".o_form_view",
+                "settle": 2000,
+                "highlight": [".o_field_widget[name='visibility']"],
+            },
         ]
 
     def test_capture_fise(self):

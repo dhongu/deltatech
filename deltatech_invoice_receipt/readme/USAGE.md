@@ -13,10 +13,29 @@ bill.
 
 ![Draft bill after the first confirmation: the Purchases smart button with the generated order is highlighted and the Disc.% column shows the discount of the toner line](static/description/en/02_factura_dupa_confirmare.png)
 
+### Partially Matched Bill
+
+If a storable product on an unmatched bill line is already on a purchase order linked to the bill, with a line not
+matched to this bill or with a quantity left to bill, **Confirm** stops, lists the products and changes nothing.
+Match the bill lines with the **PO Matching** smart button, then click **Confirm** again. For a real additional quantity,
+update the purchase order first.
+
+When the order line is already fully billed through this bill, a further line with the same product, such as free
+goods, is added to the order as a new line.
+
+If the bill uses another tax mode (*Tax Incl.* / *Tax Excl.*) than the single purchase order its other lines come
+from, **Confirm** stops and adds nothing. While the bill is a draft, switch it to the order's tax mode, correct the
+unit prices (they are not recalculated) and click **Confirm** again.
+
+If that single purchase order is in another currency than the bill, the new lines are added to it and the order keeps
+its currency: the unit price is converted from the bill currency at the bill date. For example, with a rate of
+2 EUR = 1 USD, a bill line of EUR 100 is added to a USD order at USD 50.
+
 ## Confirm the Order and Post the Bill
 
 1. Click the **Purchases** smart button. The order is a request for quotation with the vendor, the bill
-   reference, the products, quantities, prices, discounts and taxes of the bill.
+   reference, the tax mode (*Tax Incl.* / *Tax Excl.*), the products, quantities, prices, discounts, taxes and
+   analytic distribution of the bill. Its untaxed amount, taxes and total match the bill.
 2. Click **Confirm Order**.
 
 ![Generated request for quotation: vendor reference, two lines with the discount column; the Confirm Order button and the vendor reference are highlighted](static/description/en/03_comanda_generata.png)

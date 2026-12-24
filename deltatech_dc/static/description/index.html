@@ -24,13 +24,13 @@
 </div>
 
 
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -38,6 +38,11 @@
     <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
        data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
   <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
@@ -49,11 +54,64 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Customers often ask suppliers for a declaration that delivered goods meet their technical standards. This module stores each product's quality references and prints a numbered Declaration of Conformity for lots, invoices and deliveries.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Quality references</span><div>A <em>Quality Control</em> tab on the product holds <em>Standard of Company</em>, <em>Data Sheet</em>, <em>Technical Specification</em> and <em>Standards</em>, printed when filled in.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Declaration records</span><div>A <em>Declaration of Conformity</em> list (Sales product catalog menu) shows <em>Number</em>, <em>Date of Declaration</em>, <em>Product</em> and <em>Lot</em>. Printing numbers them from the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">DC/</code> sequence; by hand, you type the number.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-print" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Print and create</span><div>The print action on a lot, a posted invoice or a delivery creates the missing declarations and prints them: one per lot, or per product and date without a lot. Services are skipped.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Production date</span><div>The lot's <em>Production Date</em> dates its declaration and prints as the quality plan date for lots with an expiration date. A delivery print uses today when it is empty; lot and invoice prints need it.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Second delivery form</span><div><em>Declaration of Conformity 2</em> on a delivery prints one declaration for all its lines, with product, quantity, lot, use date and storage conditions, and creates no records.</div></div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Quality references</span><div>A <em>Quality Control</em> tab on the product holds <em>Standard of Company</em>, <em>Data Sheet</em>, <em>Technical Specification</em> and <em>Standards</em>, printed when filled in.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Declaration records</span><div>A <em>Declaration of Conformity</em> list (Sales product catalog menu) shows <em>Number</em>, <em>Date of Declaration</em>, <em>Product</em> and <em>Lot</em>. Printing numbers them from the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">DC/</code> sequence; by hand, you type the number.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-print" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Print and create</span><div>The print action on a lot, a posted invoice or a delivery creates the missing declarations in the company of that document and prints them: one per lot, or per product and date without a lot. Services are skipped.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Production date</span><div>The lot gets a <em>Production Date</em> field. It dates the lot's declaration and, for lots with an expiration date, prints as the quality plan date. When it is empty, the declaration takes today's date.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Second delivery form</span><div><em>Declaration of Conformity 2</em> on a delivery prints one declaration for all its lines, with product, quantity, lot, use date and storage conditions, and creates no records.</div></div></div></li></ul>
 <p>The module depends on Sales, Manufacturing, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product_expiry</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">stock_account</code>. Internal users can edit declarations of their companies. The wording is fixed in the templates.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>On the product, open the <strong>Quality Control</strong> tab and fill in <em>Standard of Company</em>, <em>Data Sheet</em>,
+   <em>Technical Specification</em> and <em>Standards</em>. The declaration prints only the references that are filled in.</li>
+<li>For lot-tracked products, set the <em>Production Date</em> on the lot. It dates the
+   declaration of that lot; when it is empty, the declaration takes today's date.</li>
+<li>Print the declaration from the lot, the delivery or the posted invoice: <strong>&#8942; &#8594; Print &#8594; Declaration of
+   Conformity</strong>. The first print creates the declaration, numbered from the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">DC/</code> sequence, in the company
+   of that document. Later prints reuse it, so a lot keeps one number on every document.</li>
+<li>On a delivery, <strong>Declaration of Conformity 2</strong> prints one document for all its lines, with the lot,
+   the best-before date and the storage conditions, and creates no records.</li>
+<li>All declarations are listed in <strong>Sales &#8594; Products &#8594; Declaration of Conformity</strong>.</li>
+</ol>
+<p><img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Quality Control tab of the product with the four references highlighted" src="en/01_produs_control_calitate.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Lot form with the Production Date highlighted" src="en/02_lot_data_producere.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Declaration of Conformity printed from the lot" src="en/03_declaratie_din_lot.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Print menu of a delivery with the two declarations highlighted" src="en/04_livrare_meniu_tiparire.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Declarations printed from the delivery, one for the lot and one for the product without a lot" src="en/05_declaratie_din_livrare.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Declaration of Conformity 2 for the whole delivery" src="en/06_declaratie_formular_2.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Declarations printed from the posted invoice" src="en/07_declaratie_din_factura.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="List of declarations with number, date, product and lot" src="en/08_lista_declaratii.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Form of a declaration" src="en/09_declaratie_formular.png" /></p>
+<p>Limits:</p>
+<ul>
+<li>Declarations are created when they are printed, not when the delivery or the invoice is validated. A draft
+  or cancelled invoice prints no declaration.</li>
+<li>The quality references are not copied into the declaration: every print shows the current values of the
+  product.</li>
+<li>The wording is fixed in the templates. It does not replace the EU declaration of conformity required for
+  CE-marked products.</li>
+</ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-09)</span></h2>
+<ul>
+<li>Fix: printing the Declaration of Conformity from a lot or an invoice no
+  longer fails for lots without a production date; the declaration date falls
+  back to today, as on the delivery report.</li>
+<li>Fix: declarations generated from a lot, invoice or delivery belong to the
+  company of the source document (or of the lot), are searched only within
+  that company, and the report prints that company as issuer instead of the
+  current company. The NRC line is printed only when the field exists.</li>
+<li>Fix: the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">DC/</code> sequence is shared by all companies, so a declaration created
+  in a company other than the one of the install gets a number instead of
+  "New". A migration updates existing databases.</li>
+<li>Fix: printing declarations from an invoice no longer fails on lines without a
+  product (free text) or on subsections; they get no declaration.</li>
+<li>Fix: for a lot with an expiration date and no production date, the quality
+  plan date prints the declaration date instead of staying empty.</li>
+<li>Romanian wording of the printed declarations corrected (diacritics, typos, and
+  the trade register number labelled as such instead of "CIF").</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>), usage page and screenshots.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-11)</span></h2>
 <ul>
 <li>Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.</li>
@@ -82,8 +140,8 @@
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
@@ -101,7 +159,7 @@
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
@@ -148,6 +206,26 @@
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Print a PDF handover document for a business project and its developments</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_business_process_mining" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">BP</span>
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_business_process_mining/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Business Process Mining</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Generic Modules/Other</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Discover how documented business processes really run: process map, variants, bottlenecks, conformance and SLA from&#8230;</p>
         </div>
       </a>
     </div>
@@ -248,26 +326,6 @@
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Analytic distribution by sales team and percentage split of analytic amounts</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_account_edi_ubl_advice" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">UD</span>
-              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_account_edi_ubl_advice/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">UBL Despatch Advice</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Accounting &amp; Finance</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Deltatech Account UBL despatch advice</p>
         </div>
       </a>
     </div>

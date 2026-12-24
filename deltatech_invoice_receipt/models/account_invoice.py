@@ -61,7 +61,25 @@ class AccountInvoice(models.Model):
                 lambda line: line.product_id.type == "consu" and line.product_id.is_storable is True
             )
             if lines_without_purchase:
-                # trebuie sa verific daca sunt produse stocabile ?
+                # An unmatched bill line is not necessarily a new purchase.
+                # Check all linked orders before adding any lines or creating a new RFQ.
+                # An order line fully billed through this bill cannot be matched again, so a further
+                # bill line with the same product (e.g. free goods) is a real addition.
+                matched_lines = invoice.invoice_line_ids.purchase_line_id
+                open_lines = purchase_order.order_line.filtered(
+                    lambda line: line.product_id
+                    and (line not in matched_lines or line.uom_id.compare(line.qty_invoiced, line.product_qty) < 0)
+                )
+                conflicts = lines_without_purchase.product_id & open_lines.product_id
+                if conflicts:
+                    raise UserError(
+                        self.env._(
+                            "Products already on a linked purchase order: %(products)s. "
+                            "Match the bill lines to the existing order lines before posting. "
+                            "For additional quantities, update the purchase order first.",
+                            products=", ".join(conflicts.mapped("display_name")),
+                        )
+                    )
 
                 if len(purchase_order) != 1:
                     purchase_order = (
@@ -76,12 +94,35 @@ class AccountInvoice(models.Model):
                                 "fiscal_position_id": invoice.fiscal_position_id.id,
                                 "from_invoice_id": invoice.id,
                                 "currency_id": invoice.currency_id.id,  # Preluare Moneda in comanda de achizitie
+                                # The copied unit prices keep their meaning only in the bill's tax mode.
+                                "document_tax_mode": invoice.document_tax_mode,
                                 # "group_id": procurement_group.id
                             }
                         )
                     )
+                elif purchase_order.document_tax_mode != invoice.document_tax_mode:
+                    modes = dict(invoice._fields["document_tax_mode"]._description_selection(self.env))
+                    raise UserError(
+                        self.env._(
+                            "The bill uses %(bill_mode)s prices, but purchase order %(order)s uses "
+                            "%(order_mode)s prices. Use the same tax mode on both before posting.",
+                            bill_mode=modes.get(invoice.document_tax_mode),
+                            order=purchase_order.name,
+                            order_mode=modes.get(purchase_order.document_tax_mode),
+                        )
+                    )
 
                 for line in lines_without_purchase:
+                    price_unit = line.price_unit
+                    if invoice.currency_id != purchase_order.currency_id:
+                        # A reused order keeps its own currency: convert the bill price at the bill date.
+                        price_unit = invoice.currency_id._convert(
+                            price_unit,
+                            purchase_order.currency_id,
+                            invoice.company_id,
+                            invoice.invoice_date,
+                            round=False,
+                        )
                     line_po = (
                         self.env["purchase.order.line"]
                         .with_company(invoice.company_id)
@@ -93,10 +134,12 @@ class AccountInvoice(models.Model):
                                 "product_id": line.product_id.id,
                                 "uom_id": line.product_uom_id.id,
                                 "name": line.name,
-                                "price_unit": line.price_unit,
+                                "price_unit": price_unit,
                                 "product_qty": line.quantity,
                                 "discount": line.discount,
                                 "tax_ids": [(6, 0, line.tax_ids.ids)],
+                                # the analytic allocation of the bill line must also be on the generated order line (#4206)
+                                "analytic_distribution": line.analytic_distribution,
                             }
                         )
                     )

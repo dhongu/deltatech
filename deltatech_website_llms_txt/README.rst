@@ -19,9 +19,9 @@ Website llms.txt
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_llms_txt/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_llms_txt
-    :alt: 11 automated tests · 92% code coverage
+    :alt: 12 automated tests · 92% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -60,7 +60,7 @@ Configuration
    keep the *llms.txt* setting checked and click *Edit llms.txt*.
 2. In the *llms.txt* tab of the website, write a one or two sentence
    *llms.txt Summary*; without it the meta description of the homepage
-   is used.
+   is used (unless the homepage visibility is restricted).
 3. Optionally add *llms.txt Details* in Markdown, or a *Custom llms.txt*
    to replace the generated content.
 4. Click *View llms.txt* to check the file served at
@@ -87,10 +87,13 @@ Usage
 
 3. The file is served at ``https://<your-domain>/llms.txt``: the website
    name and the summary, the company contact, your details, the
-   published and indexed pages with their meta description, the shop
-   categories (with eCommerce) and the sitemap. Pages without a
-   description in their SEO settings use the one set in their template,
-   as theme pages do.
+   published, indexed and publicly visible pages with their meta
+   description, the shop categories (with eCommerce) and the sitemap.
+   Pages without a description in their SEO settings use the one set in
+   their template, as theme pages do. Pages whose *Visibility* is
+   restricted (*Signed In*, a group or a password) are not listed, even
+   if they are published and indexed, and are not used for the default
+   summary.
 
    |The /llms.txt file of the Grădina Demo website at|
    `www.gradina-demo.ro <http://www.gradina-demo.ro>`__\ |: title,
@@ -99,16 +102,36 @@ Usage
    Home, Contact Us and Delivery and returns, each with its description,
    and Optional with the Sitemap|
 
+   |The properties of the Customer area page with Visibility set to
+   Signed In: the page is published and indexed but it is left out of
+   /llms.txt|
+
 .. |Website settings, Tracking and SEO section: the llms.txt setting checked, with the Edit llms.txt and View llms.txt links highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_llms_txt/static/description/en/01_setare_llms_txt.png
 .. |The llms.txt tab of the Grădina Demo website: Publish llms.txt checked, the llms.txt Summary of the shop, llms.txt Details with a Delivery section in Markdown, an empty Custom llms.txt and the View llms.txt link| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_llms_txt/static/description/en/02_tab_llms_txt.png
 .. |The /llms.txt file of the Grădina Demo website at| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_llms_txt/static/description/en/03_fisier_llms_txt.png
 .. |: title, summary after the > sign, the Contact line with email, phone, city and country, the Delivery section from the details, then Pages with Home, Contact Us and Delivery and returns, each with its description, and Optional with the Sitemap| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_llms_txt/static/description/en/03_fisier_llms_txt.png
+.. |The properties of the Customer area page with Visibility set to Signed In: the page is published and indexed but it is left out of /llms.txt| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_llms_txt/static/description/en/04_pagina_restrictionata.png
 
 Changelog
 =========
 
 History
 =======
+
+20.0.1.1.2 (2026-12-03)
+-----------------------
+
+- Documentation: the consultant sheet and the usage steps now say that
+  pages with restricted visibility are left out of ``/llms.txt`` (new
+  check, troubleshooting row and screenshot); screenshots regenerated.
+
+20.0.1.1.1 (2026-12-03)
+-----------------------
+
+- Fix: pages whose visibility is restricted (logged-in users, a group or
+  a password) are no longer listed in the public ``/llms.txt``, nor used
+  for its default summary (on 20.0 only ``public`` pages are kept, as
+  ``visibility`` is required there).
 
 20.0.1.1.0 (2026-11-14)
 -----------------------

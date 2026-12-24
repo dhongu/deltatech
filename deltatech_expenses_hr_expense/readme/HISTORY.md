@@ -1,3 +1,12 @@
+## 20.0.1.1.4 (2026-12-08)
+
+Forward-port of 19.0.1.1.3.
+
+- Interface texts (button, wizard, server action, error messages, field helps and the
+  banner on the expense form) are written in English in the source, with the Romanian
+  texts moved to `i18n/ro.po`; users in other languages no longer see Romanian.
+  The `.pot` template is added so the module can be translated.
+
 ## 20.0.1.1.3 (2026-10-20)
 
 - The import test with a VAT-on-top tax runs again: `deltatech_expenses`

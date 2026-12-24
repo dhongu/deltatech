@@ -187,6 +187,13 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
             invoice_line_ids=[Command.create({"product_id": product.id, "quantity": 1, "price_unit": 1000.0})],
             post=True,
         )
+        # draft without a date: the due dates are computed again when it is confirmed
+        cls.invoice_blocked = cls._create_invoice(
+            partner_id=partner,
+            invoice_date=False,
+            invoice_payment_term_id=cls.term,
+            invoice_line_ids=[Command.create({"product_id": product.id, "quantity": 1, "price_unit": 1000.0})],
+        )
         # the label of the sales tax on the printed invoice, in the language of the screenshot
         tax = cls.invoice.invoice_line_ids.tax_ids
         tax.with_context(lang="ro_RO").invoice_label = "TVA 21%"
@@ -247,11 +254,32 @@ class TestPaymentTermWorkingDaysScreenshots(AccountTestInvoicingCommon, Screensh
             self.report_shot("account.report_invoice", self.invoice, "05_factura_tiparita.png"),
         ]
 
+    def _capture(self, **options):
+        self.capture_screenshots(self._shots(), viewport=(1500, 1000), **options)
+        # 6. a working schedule without any working time: the invoice cannot be confirmed
+        self.env.company.resource_calendar_id.attendance_ids.unlink()
+        self.env.flush_all()
+        invoices = self.env.ref("account.action_move_out_invoice").id
+        self.capture_screenshots(
+            [
+                {
+                    "url": f"action={invoices}&id={self.invoice_blocked.id}&model=account.move&view_type=form",
+                    "name": "06_program_fara_zile_lucratoare.png",
+                    "wait": ".o_form_view",
+                    "click_btn": "button[name='action_post']",
+                    "wait_after": ".o_form_view",
+                    "settle": 4000,
+                }
+            ],
+            viewport=(1500, 1000),
+            **options,
+        )
+
     def test_capture_fise(self):
-        self.capture_screenshots(self._shots(), viewport=(1500, 1000))
+        self._capture()
 
     def test_capture_usage(self):
-        self.capture_screenshots(self._shots(), viewport=(1500, 1000), lang="en_US")
+        self._capture(lang="en_US")
 
     def _gif_steps(self):
         env = self.env

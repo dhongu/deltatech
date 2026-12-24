@@ -55,8 +55,9 @@ ANAF cu datele partenerului de la momentul transmiterii (secțiunea 11).
 **Aplicare** include **Pregătire și simulare**, iar **Administrare / Setări** include **Aplicare**. Fără
 **Pregătire și simulare**, căutările, grupurile și loturile nu sunt accesibile.
 
-Meniul **Comasare parteneri** stă sub **Setări**. Un utilizator care nu e administrator îl vede doar dacă
-are, pe lângă grupul modulului, și dreptul **Administrare / Drepturi de acces**.
+Modulul are meniul principal propriu, **Comasare parteneri**, vizibil pentru orice utilizator cu grupul
+**Comasare parteneri / Pregătire și simulare** (sau **Aplicare**). Nu e nevoie de drepturi de
+administrare.
 
 Grupurile modulului se dau din **Setări → Utilizatori și companii → Utilizatori**, pe fișa
 utilizatorului: cu **modul dezvoltator** activat, secțiunea **Extra drepturi**. Fără modul
@@ -69,7 +70,7 @@ litere (ca la cele două fișe **Maria Ionescu**), le îmbină administratorul, 
 emailul pe fișe.
 
 Roluri recomandate pentru testare: administratorul și un utilizator intern cu grupul
-**Comasare parteneri / Pregătire și simulare** și cu **Administrare / Drepturi de acces**, care vede căutările și loturile, dar nu vede butonul
+**Comasare parteneri / Pregătire și simulare**, care vede căutările și loturile, dar nu vede butonul
 **Îmbină** și nu poate aplica un lot.
 
 ## 4. Conturi și date implicate
@@ -123,7 +124,7 @@ Căutarea și lotul iau doar partenerii companiilor selectate în comutatorul de
 companie (comuni) intră doar pentru un utilizator cu acces la toate companiile: comasarea unui partener
 comun mută documente din toate companiile. Selectați companiile înainte de **Caută** sau **Analizează**.
 
-Deschideți **Setări → Comasare parteneri → Caută dubluri** și apăsați **Nou**. Alegeți criteriile:
+Deschideți **Comasare parteneri → Caută dubluri** și apăsați **Nou**. Alegeți criteriile:
 
 1. **Potrivire pe**: **Același CUI**, **Același telefon**, **Același email**, **Nume asemănător**. Toate
    sunt bifate implicit. **Doar persoane fizice** lasă deoparte fișele principale ale firmelor (cu CUI);
@@ -185,7 +186,7 @@ cere confirmare și înlocuiește grupurile căutării, inclusiv pe cele deja ve
 
 ### Pasul 4 — Îmbinarea unui grup
 
-Deschideți grupul din tab-ul **Grupuri** (sau din **Setări → Comasare parteneri → Grupuri de dubluri**).
+Deschideți grupul din tab-ul **Grupuri** (sau din **Comasare parteneri → Grupuri de dubluri**).
 Formularul grupului arată scorul, motivele și lista partenerilor, cu CUI, email, telefon, stradă,
 localitate și data creării. Dacă un partener din listă nu e dublură, scoateți-l din grup înainte de
 îmbinare.
@@ -215,7 +216,7 @@ de grup îl readuce la **De verificat** și uită perechile reținute.
 Grupurile nu se șterg din listă: un grup șters ar dispărea fără să rețină perechile, deci folosiți
 **Nu sunt dubluri**.
 
-Lista **Setări → Comasare parteneri → Grupuri de dubluri** arată toate grupurile, din toate căutările.
+Lista **Comasare parteneri → Grupuri de dubluri** arată toate grupurile, din toate căutările.
 Implicit e filtrată pe **De verificat**. Scoateți filtrul ca să vedeți și grupurile îmbinate și pe cele
 marcate „nu sunt dubluri”. Pe formularul căutării, **Actualizează grupurile îmbinate** trece în
 **Îmbinat** grupurile rămase cu o singură fișă.
@@ -230,7 +231,7 @@ rămân reținute.
 
 ### Pasul 6 — Un lot nou
 
-Deschideți **Setări → Comasare parteneri → Loturi de comasare** și apăsați **Nou**. Completați:
+Deschideți **Comasare parteneri → Loturi de comasare** și apăsați **Nou**. Completați:
 
 1. **Categorii**: ce grupuri intră în lot, separate prin virgulă, implicit `A,B`:
    - **A** — o fișă are documentele, celelalte sunt goale;
@@ -363,7 +364,7 @@ De aceea:
 
 ## 8. Verificări pentru consultant
 
-- [ ] Un utilizator cu **Comasare parteneri / Pregătire și simulare** și **Administrare / Drepturi de acces** vede **Caută dubluri** și
+- [ ] Un utilizator cu **Comasare parteneri / Pregătire și simulare**, fără drepturi de administrare, vede **Caută dubluri** și
       **Loturi de comasare**, dar nu vede butoanele **Îmbină** (pe grup) și **Aplică** (pe lot).
 - [ ] Un utilizator cu **Contact: Creare**, care nu e administrator, nu poate îmbina cele două fișe
       **Maria Ionescu** (emailuri scrise diferit); administratorul le poate îmbina.
