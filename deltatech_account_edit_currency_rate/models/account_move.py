@@ -13,8 +13,9 @@ class AccountMove(models.Model):
     currency_rate_custom = fields.Float(
         digits=(6, 4),
         copy=False,
-        help="Use only a rate allowed by Art. 290 of the Fiscal Code: the NBR rate, the ECB rate, "
-        "or the rate of the settlement bank when the contract provides for it.",
+        help="Company currency for one unit of the invoice currency. It applies to the whole invoice, "
+        "including the journal entry. Leave it empty to use the official rate. "
+        "Romanian companies: leave it empty, invoices are recorded at the BNR rate.",
     )
 
     @api.depends("currency_rate_custom")

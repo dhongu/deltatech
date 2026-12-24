@@ -1,3 +1,7 @@
+## 19.0.1.3.9 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.3.8 (2026-12-05)
 
 - Fixed SALEPAY-009: *Confirm* or *Add* with the amount 0 closed the wizard without any message

@@ -19,9 +19,9 @@ Transfer Product to Product
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_transfer_product_to_product/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_transfer_product_to_product
-    :alt: 6 automated tests · 72% code coverage
+    :alt: 9 automated tests · 72% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -53,10 +53,6 @@ standard backorder confirmation applies to both transfers.
 Usage
 =====
 
-**Prerequisite:** enable **Storage Locations** in **Inventory →
-Configuration → Settings**, so the warehouse's **Internal Transfers**
-operation type is active.
-
 **Open the wizard**
 
 Go to **Inventory → Operations → Adjustments → Transfer Product to
@@ -69,8 +65,8 @@ highlighted under Adjustments|
 
 - **From Product**: the product whose quantity leaves the stock;
 - **Adjustment Location**: the stock location where the swap happens; it
-  fills in **Operation Type** with the warehouse's first active internal
-  operation type;
+  fills in **Operation Type** with the warehouse's **Internal
+  Transfers** type (also when **Storage Locations** is off);
 - **To Product**: the product that receives the quantity;
 - **Quantity**: the same figure is removed from the first product and
   added to the second, each in its own unit of measure.
@@ -94,7 +90,11 @@ quantity actually taken out.
 |Transfers list with the two done internal transfers, in opposite
 directions|
 
-|Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00|
+The outgoing transfer shows the incoming one in **Replacement
+Transfer**, under **Source Document**.
+
+|Outgoing transfer: WH/Stock to Inventory adjustment, Replacement
+Transfer set to the incoming transfer, GV-OLD 4.00|
 
 |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00|
 
@@ -123,8 +123,10 @@ credit -220.00|
 The standard **Create Backorder?** dialog opens. **Create Backorder**
 validates both transfers for the available quantity and keeps the rest
 in a backorder on each side; **No Backorder** validates both for the
-available quantity only; **Discard** leaves both transfers open, to be
-cancelled manually.
+available quantity only; **Discard** leaves both transfers open and
+linked: validating the outgoing transfer later, from its form, also
+validates the incoming one for the same quantity, and cancelling it also
+cancels the incoming one.
 
 |Create Backorder? dialog with the Create Backorder and No Backorder
 buttons highlighted|
@@ -137,7 +139,7 @@ buttons highlighted|
 .. |Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/01_meniu_transfer.png
 .. |Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/02_asistent_completat.png
 .. |Transfers list with the two done internal transfers, in opposite directions| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/03_transferuri_efectuate.png
-.. |Outgoing transfer: WH/Stock to Inventory adjustment, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
+.. |Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
 .. |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/05_transfer_intrare.png
 .. |Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/06_nota_iesire.png
 .. |Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/07_nota_intrare.png
@@ -145,6 +147,22 @@ buttons highlighted|
 
 Changelog
 =========
+
+19.0.0.0.7 (2026-12-22)
+-----------------------
+
+- Fix #4572: the outgoing transfer keeps a stored link to the incoming
+  one (**Replacement Transfer**), instead of a context key. After
+  **Discard** in the backorder dialog, validating the outgoing transfer
+  later from its form also validates the incoming one; the link moves to
+  the backorders, and cancelling the outgoing transfer cancels the
+  incoming one.
+- The wizard refuses the same product on both sides and a quantity of
+  zero.
+- The cost warning shows the amounts formatted in the company currency.
+- The operation type is the warehouse's **Internal Transfers** type
+  (also when archived, without Storage Locations), not the first
+  internal type by sequence.
 
 19.0.0.0.6 (2026-12-06)
 -----------------------

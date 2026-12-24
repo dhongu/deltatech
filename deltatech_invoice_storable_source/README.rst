@@ -19,9 +19,9 @@ Invoice Storable Products Only from Orders
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_invoice_storable_source/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_invoice_storable_source
-    :alt: 12 automated tests · 88% code coverage
+    :alt: 12 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -105,8 +105,16 @@ Usage
 Changelog
 =========
 
-19.0.1.0.0
-----------
+19.0.1.0.1 (2026-12-01)
+-----------------------
+
+- Tests: the vendor bill checks call ``_post`` directly, so they also
+  pass when ``deltatech_invoice_receipt`` is installed (its
+  ``action_post`` creates a draft purchase order for the storable lines
+  and stops before posting).
+
+19.0.1.0.0 (2026-11-24)
+-----------------------
 
 - Initial version: the check on the source of storable product lines,
   moved here from ``l10n_ro_stock_account_enhancement`` so it can be

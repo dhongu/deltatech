@@ -60,8 +60,7 @@ Date minime pentru demo:
    depozitului), **Ramură**, **Tip credențiale** = **HTTPS**, **Utilizator Git** și **Token Git /
    Parolă**. Salvați.
 3. Câmpurile **Cheie privată SSH** și **Cale locală** se salvează, dar nu sunt folosite: exportul merge
-   doar prin HTTPS cu token. Tipul implicit al unui depozit nou este **Cheie SSH**, deci trebuie schimbat
-   în **HTTPS**.
+   doar prin HTTPS cu token. Tipul implicit al unui depozit nou este **HTTPS**.
 
 ## 6. Flux de utilizare
 
@@ -81,7 +80,8 @@ duce deci la o ramură nouă, nu la o eroare.
 **Setări → Tehnic → Transport → Configurări** → **Nou(ă)**:
 
 - **Model** — modelul de exportat (de exemplu **Etichete Partener**); la alegerea modelului, **Nume** se
-  completează cu numele modelului și se poate schimba (o nouă schimbare a modelului îl rescrie), iar câmpurile alese
+  completează cu numele modelului și se poate schimba. La o nouă schimbare a modelului, **Nume** se înlocuiește
+  doar dacă este gol sau este numele unui model; un nume tastat de utilizator se păstrează. Câmpurile alese
   anterior se golesc;
 - **Câmpuri** — câmpurile de exportat, doar din modelul ales (de exemplu Nume, Categorie, Culoare);
 - **Domeniu** — filtrul înregistrărilor (de exemplu **Nume conține Distribuitori**); editorul arată
@@ -95,21 +95,24 @@ Salvați.
 ### Pasul 3 — Exportul
 
 Pe formularul configurării apăsați **Generează fișierul**. Modulul clonează depozitul într-un folder
-temporar, scrie fișierul `data/<model>.csv` în modulul de configurări, îl adaugă în lista `data` din
+temporar, scrie fișierul `data/<model>.csv` (`data/<model>-<id>.csv` pentru a doua configurare a
+aceluiași model pe același depozit) în modulul de configurări, îl adaugă în lista `data` din
 `__manifest__.py`, crește ultima cifră a versiunii modulului, face commit și push pe ramură, apoi șterge
 clona. În colțul ecranului apare notificarea **Exports completed. Exported 1 dataset(s).** (la eșec:
 **Exports failed**, notificare galbenă care rămâne pe ecran).
 
-![Formularul configurării după apăsarea butonului Generează fișierul: notificarea Exports completed. Exported 1 dataset(s). în colțul din dreapta sus este evidențiată; câmpul Ultimul export este încă gol](../static/description/03_rezultat_export.png)
+![Formularul configurării după apăsarea butonului Generează fișierul: notificarea Exports completed. Exported 1 dataset(s). în colțul din dreapta sus este evidențiată](../static/description/03_rezultat_export.png)
 
-Formularul nu se reîncarcă după export: **Ultimul export** și mesajele din chatter apar abia după
-redeschiderea înregistrării (pasul 4).
+După notificare formularul se reîncarcă: **Ultimul export** și mesajele din chatter apar imediat
+(pasul 4).
 
 ### Pasul 4 — Verificarea rezultatului
 
-Redeschideți configurarea (din listă sau cu reîncărcarea paginii).
+Formularul se reîncarcă singur după export; nu este nevoie să redeschideți configurarea.
 
-1. **Găsiți pe ecran:** **Ultimul export** cu data și ora exportului; în chatter, mesajul **CSV export
+1. **Găsiți pe ecran:** **Ultimul export** cu data și ora exportului; **Fișier export** cu numele
+   fișierului scris în depozit (de exemplu `res.partner.category.csv`), câmp care apare doar după primul
+   export reușit și pe care configurarea îl folosește la toate exporturile următoare; în chatter, mesajul **CSV export
    generated for model ...** cu fișierul CSV atașat și, deasupra lui, mesajul **[Git] Commit & push
    succeeded on <ramură>: data/<model>.csv**.
 2. **Verificați:** deschideți atașamentul CSV: prima coloană este `id` (identificatorul extern), câmpurile
@@ -119,7 +122,7 @@ Redeschideți configurarea (din listă sau cu reîncărcarea paginii).
 3. **Treceți mai departe:** în baza țintă actualizați modulul de configurări (pe Odoo.sh: push pe
    ramura bazei sau actualizarea modulului din **Aplicații**).
 
-![Configurarea redeschisă: Ultimul export completat cu data și ora; în chatter, mesajul cu fișierul res.partner.category.csv atașat și mesajul [Git] Commit & push succeeded on main: data/res.partner.category.csv, evidențiate](../static/description/04_jurnal_export.png)
+![Configurarea după export: Ultimul export completat cu data și ora; în chatter, mesajul cu fișierul res.partner.category.csv atașat și mesajul [Git] Commit & push succeeded on main: data/res.partner.category.csv, evidențiate](../static/description/04_jurnal_export.png)
 
 Fișierul scris în depozit (extras din exportul de mai sus):
 
@@ -143,9 +146,10 @@ Configurările aceluiași depozit intră într-un **singur commit** și un singu
 a versiunii modulului; pentru depozite diferite se face câte un commit pe depozit. Folosiți
 **Export CSV** (opțiunea modulului), nu **Exportă** (exportul standard Odoo, în fișier descărcat).
 
-La exportul din listă **nu apare nicio notificare** și lista nu se reîncarcă: reîncărcați pagina și
-verificați **Ultimul export** și chatter-ul fiecărei configurări. Nu relansați exportul doar pentru că
-nu ați văzut o confirmare: fiecare rulare face încă un commit și încă o creștere a versiunii.
+La exportul din listă apare aceeași notificare și lista se reîncarcă; verificați **Ultimul export** și
+chatter-ul fiecărei configurări. Dacă o configurare nu are înregistrări sau câmpuri, nu se face niciun
+push, iar eroarea numește configurarea. Dacă un depozit eșuează, celelalte se exportă oricum, iar
+eroarea apare în chatter-ul configurărilor depozitului respectiv (**[Git] Export failed on ...**).
 
 ![Lista Configurare transport cu două configurări bifate, Etichete contacte și Sectoare de activitate, și meniul Acțiuni deschis, cu opțiunea Export CSV evidențiată](../static/description/05_export_din_lista.png)
 
@@ -175,16 +179,26 @@ actualizarea modulului în baza țintă, rezolvarea conflictelor din depozit câ
 - [ ] Meniul **Setări → Tehnic → Transport** apare doar administratorilor, în mod dezvoltator.
 - [ ] Un **Cod modul** cu alte caractere decât litere, cifre și `_` (de exemplu `../x`) nu se poate salva.
 - [ ] Lista **Câmpuri** oferă doar câmpurile modelului ales; schimbarea modelului golește câmpurile.
-- [ ] **Generează fișierul** produce notificarea **Exports completed** și, după redeschidere, CSV-ul în
+- [ ] **Generează fișierul** produce notificarea **Exports completed** și, după reîncărcare, CSV-ul în
       chatter și mesajul **[Git] Commit & push succeeded**.
 - [ ] CSV-ul are prima coloană `id`, iar câmpurile relaționale au coloane `<câmp>/id`.
 - [ ] În depozit, modulul conține `data/<model>.csv`, fișierul apare în `data` din `__manifest__.py`, iar
       versiunea modulului a crescut cu 1 pe ultima poziție.
 - [ ] Două configurări ale aceluiași depozit exportate din listă dau un singur commit și o singură creștere
-      a versiunii; exportul din listă nu afișează notificare.
+      a versiunii; exportul din listă afișează notificarea și reîncarcă lista.
+- [ ] Două configurări ale aceluiași model pe același depozit scriu `data/<model>.csv` și
+      `data/<model>-<id>.csv`.
 - [ ] Un depozit cu **Tip credențiale** = **Cheie SSH** sau fără token dă **Exports failed** și, în
       chatter, **[Git] Repository clone failed: Repository must be configured for HTTPS ...**.
 - [ ] Un push respins lasă **Ultimul export** neschimbat și afișează **Exports failed**.
+- [ ] La exportul din listă pe două depozite, dacă al doilea nu are modulul (**Cod modul** greșit), primul
+      se exportă (commit, **Ultimul export**, mesaj de succes), iar configurările celui de-al doilea au în
+      chatter **[Git] Export failed on ...** și notificarea este **Exports failed**.
+- [ ] La exportul din listă cu o configurare fără înregistrări în domeniu apare dialogul
+      **<nume configurare>: There are no records for the given domain.** și niciun depozit nu primește
+      commit.
+- [ ] După primul export, **Fișier export** arată numele fișierului; schimbarea depozitului sau a
+      modelului îl golește.
 - [ ] Actualizarea modulului de configurări în baza țintă actualizează înregistrările existente, fără
       dubluri.
 
@@ -193,9 +207,10 @@ actualizarea modulului în baza țintă, rezolvarea conflictelor din depozit câ
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Dialog: `All selected configurations must have a Repository set with a module_name.` | Configurare fără **Repository Git** | Completați depozitul pe configurare |
-| Dialog: `There are no records for the given domain.` | Domeniul nu selectează nicio înregistrare | Corectați domeniul |
-| Dialog: `You have not specified fields to export.` | Câmpuri necompletate | Alegeți cel puțin un câmp |
-| Dialog: `__manifest__.py was not found in ...` | **Cod modul** nu corespunde unui folder de modul din depozit | Corectați codul sau creați modulul în depozit |
+| Dialog: `<nume configurare>: There are no records for the given domain.` | Domeniul configurării numite nu selectează nicio înregistrare | Corectați domeniul |
+| Dialog: `<nume configurare>: You have not specified fields to export.` | Câmpuri necompletate pe configurarea numită | Alegeți cel puțin un câmp |
+| Chatter: `[Git] Export failed on <ramură>: __manifest__.py was not found in ...` | **Cod modul** nu corespunde unui folder de modul din depozit | Corectați codul sau creați modulul în depozit, apoi rulați din nou exportul |
+| Chatter: `[Git] Export failed on <ramură>: ...` (alt motiv) | Fișierul nu s-a putut scrie în clonă (de exemplu `__manifest__.py` care nu se poate citi ca dicționar) | Corectați modulul din depozit și rulați din nou exportul |
 | La salvare: `The module code may contain only letters, digits and underscores (got: ...).` | Cod modul cu `/`, `.` sau spații | Folosiți numele folderului modulului |
 | La salvare: `All selected fields must belong to the chosen model.` | Câmpuri din alt model | Realegeți câmpurile după schimbarea modelului |
 | Chatter: `[Git] Repository clone failed: Repository must be configured for HTTPS with username and token (password).` | **Tip credențiale** = Cheie SSH, sau lipsește utilizatorul ori tokenul | Treceți pe **HTTPS** și completați **Utilizator Git** și **Token Git / Parolă** |
@@ -205,11 +220,14 @@ actualizarea modulului în baza țintă, rezolvarea conflictelor din depozit câ
 | Chatter: `[Git] Push failed on <ramură>: ...` (de exemplu `Push to branch ... was rejected`) | Ramura a avansat în depozit sau tokenul nu are drept de scriere | Rulați din nou exportul (se clonează din nou ultima versiune); verificați drepturile tokenului |
 
 La butonul **Generează fișierul**, erorile din chatter sunt însoțite de notificarea galbenă **Exports failed** (... repository export(s)
-failed; see the chatter of the configurations.), iar **Ultimul export** nu se modifică. Erorile de tip
-dialog opresc exportul înainte de commit-ul depozitului respectiv și anulează tot ce s-a înregistrat
-în Odoo la acel export (chatter, **Ultimul export**). La exportul din listă pe mai multe depozite, un
-depozit procesat înaintea erorii poate avea deja commit-ul trimis: verificați depozitele și rulați din
-nou exportul după corectare.
+failed; see the chatter of the configurations.), iar **Ultimul export** nu se modifică pentru
+configurările depozitului care a eșuat. Celelalte depozite se exportă oricum și păstrează mesajul
+de succes și **Ultimul export**.
+
+Erorile de tip dialog apar înainte de clonarea primului depozit: fișierele CSV ale tuturor
+configurărilor selectate se generează înainte de orice push. O configurare fără înregistrări sau fără
+câmpuri oprește tot exportul, fără niciun commit în vreun depozit. Corectați configurarea numită în
+mesaj și rulați din nou exportul.
 
 Mesajele modulului (notificări, chatter, erori) sunt în engleză și în interfața în română.
 
@@ -222,7 +240,7 @@ depozit Git local creat de test (pe ecran apare o adresă HTTPS fictivă):
 1. `01_depozit_git.png` — formularul depozitului Git (pasul 1);
 2. `02_configurare_export.png` — formularul configurării de export (pasul 2);
 3. `03_rezultat_export.png` — notificarea după **Generează fișierul** (pasul 3);
-4. `04_jurnal_export.png` — configurarea redeschisă: **Ultimul export** și chatter-ul cu CSV-ul și
+4. `04_jurnal_export.png` — configurarea după export: **Ultimul export** și chatter-ul cu CSV-ul și
    rezultatul push-ului (pasul 4);
 5. `05_export_din_lista.png` — exportul mai multor configurări din meniul **Acțiuni** (pasul 5).
 
@@ -239,10 +257,10 @@ GIF-ul demo `en/demo.gif`.
 
 ## 11. Observații pentru manual
 
-- **Același model în două configurări ale aceluiași depozit:** fișierul se numește după model
-  (`data/<model>.csv`), deci a doua configurare îl suprascrie pe al primei; în depozit rămâne doar
-  ultimul. Pentru un model folosiți o singură configurare, cu un domeniu care cuprinde toate
-  înregistrările de transportat.
+- **Același model în două configurări ale aceluiași depozit:** prima configurare (cea mai veche) scrie
+  `data/<model>.csv`, următoarele `data/<model>-<id>.csv`. Numele se salvează în **Fișier export** la
+  primul export reușit și nu se mai schimbă, nici dacă ștergeți altă configurare. Se alege din nou doar
+  când schimbați depozitul sau modelul configurării; fișierul vechi rămâne în depozit și se șterge manual.
 - `__manifest__.py` al modulului țintă este rescris la fiecare export, din conținutul lui citit: se pierd
   comentariile și formatarea, iar cheile rămân în aceeași ordine.
 - Formatul este doar CSV; nu există descărcare directă a fișierului fără depozit Git (CSV-ul rămâne totuși

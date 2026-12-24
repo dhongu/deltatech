@@ -30,6 +30,6 @@
    ![Product info of the coffee: the Inventory section lists Magazin Centru 25, Magazin Nord 10 and Magazin Sud 2 units available and forecasted, without the central warehouse](static/description/en/04_pos_info_stoc_magazine.png)
 
 5. Without network, the same action opens a smaller popup with the quantity per shop, built from
-   the figures loaded with the session.
+   the figures loaded with the session; this shop comes first, in bold.
 
-   ![Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units, Magazin Nord 0 Units, Magazin Sud 5 Units](static/description/en/05_pos_stoc_fara_conexiune.png)
+   ![Offline popup for the honey: Offline, the figures are the ones loaded with the session; Magazin Centru 3 Units in bold, Magazin Nord 0 Units, Magazin Sud 5 Units](static/description/en/05_pos_stoc_fara_conexiune.png)

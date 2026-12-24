@@ -23,7 +23,7 @@ msgstr "Factură la bon fiscal"
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_analysis_vat.view_report_pos_order_search
 msgid "Fiscal receipts also invoiced - the value is reported on the invoice"
 msgstr ""
-"Bonuri fiscale pentru care s-a emis și factură - valoarea este raportată pe "
+"Bonuri fiscale pentru care s-a emis și factura - valoarea este raportată pe "
 "factură"
 
 #. module: deltatech_sale_analysis_vat

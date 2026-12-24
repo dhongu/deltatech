@@ -48,11 +48,25 @@ Key Features
 
    - Converts unit prices from the sales order's currency to the
      invoice's currency during the invoicing process.
-   - Uses the exchange rate valid on the date of the conversion.
+   - Uses the rate of the date the VAT becomes due: the invoice date, or
+     the delivery date when all the goods were delivered on one earlier
+     day (with ``sale_stock``). The prices are converted again when the
+     invoice is posted if that date changed, and posting is refused when
+     the rate is missing or too old.
    - Ensures that financial records in the accounting journal reflect
      the correct values in the desired currency.
 
-3. **Cross-Module Integration**:
+3. **Customer Rate on the Invoice**:
+
+   - When the invoice lines come from orders in another currency, the
+     invoice shows a **Customer Rate** row (e.g.
+     ``5.3491 RON per 1 EUR``), filled in with the Odoo rate of the
+     invoice date.
+   - Type another rate (e.g. the one agreed with the customer) and the
+     prices are recomputed at once; changing the invoice date brings
+     back the Odoo rate, with a warning when a typed rate is replaced.
+
+4. **Cross-Module Integration**:
 
    - Seamlessly integrates with both the **Sales** and **Accounting**
      modules to ensure a consistent data flow.
@@ -63,7 +77,9 @@ Usage
 1. Create a **Sales Order** using a pricelist in a specific currency
    (e.g., USD).
 2. Ensure a **Sales Journal** with a different currency (e.g., EUR) is
-   associated with the sales order or configured as the default.
+   selected in the **Invoicing Journal** field of the sales order
+   (developer mode). When the field is empty, the invoice is in the
+   company currency.
 3. Confirm the sales order and click **Create Invoice**.
 4. The system will automatically convert the product prices from USD to
    EUR based on the current exchange rate and set the invoice's currency
@@ -76,6 +92,52 @@ Usage
 
 Changelog
 =========
+
+19.0.0.2.0 (2026-12-22)
+-----------------------
+
+- Posting a customer invoice converts the order prices again when the
+  date of the rate changed since the draft (draft created on another
+  day, batch or RPC posting); the old and new rate are written in the
+  chatter. A draft shows a warning and a button *Convert again at the
+  current rate*.
+- The rate date is the date the tax becomes due: the invoice date, or
+  the delivery date when all the goods were delivered on one day before
+  the invoice date (needs ``sale_stock``). Goods delivered on different
+  days keep the invoice date, with a chatter note.
+- Posting is refused when there is no rate for the date or before it, or
+  when the latest rate is older than 4 days (system parameter
+  ``deltatech_sale_currency.max_rate_age_days``), instead of converting
+  at another rate.
+- Prices typed by hand on the invoice lines are kept at posting, with a
+  chatter note.
+- Final invoice with down payments: the down payment line is reversed
+  with the amount of the down payment invoices, not converted again, and
+  a *Base adjustment* line brings the part of the delivery covered by
+  the down payment to the down payment rate (HG 1/2016, Title VII, point
+  35 para. (2)). Down payments in another currency than the final
+  invoice are refused. The down payment amount in the order currency
+  uses the rate of the down payment invoice, also when typed by hand.
+- A draft without invoice date, posted on another day, is dated today
+  and converted at that day's rate.
+- Credit notes keep the prices of the invoice they reverse (no
+  conversion at the credit note date).
+- Tests for posting on another day, delivery date, missing rate, down
+  payments.
+
+19.0.0.1.0 (2026-12-21)
+-----------------------
+
+- New **Customer Rate** on customer invoices created from orders in
+  another currency: shows the rate used for the order prices (invoice
+  currency for 1 unit of the order currency), filled in with the Odoo
+  rate of the invoice date and editable while the invoice is a draft. A
+  typed rate reprices the lines from the order; changing the invoice
+  date brings back the Odoo rate and warns when a typed rate is
+  replaced. Same behaviour as *Vendor Rate* in
+  ``deltatech_purchase_currency``.
+- The invoice prices are set from the order at the invoice date rate
+  also when the invoice is created by code, not only on screen.
 
 19.0.0.0.4 (2026-10-22)
 -----------------------

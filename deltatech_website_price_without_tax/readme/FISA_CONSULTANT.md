@@ -73,8 +73,9 @@ tot 121,00 lei și, sub el, 100,00 lei.
 **Ce verificați pe ecran:**
 - prețul net este prețul afișat împărțit la (1 + cota TVA): 121 / 1,21 = 100;
 - moneda rândului este moneda website-ului;
-- valoarea este calculată la încărcarea paginii, pentru varianta afișată inițial; la produsele cu
-  variante de prețuri diferite, reîncărcați pagina variantei pentru a verifica rândul.
+- la alegerea altei variante, rândul se actualizează odată cu prețul principal;
+- la un produs cu reducere din lista de prețuri, rândul este calculat din prețul redus: 100 lei plus
+  TVA 21% cu reducere 10% dau prețul 108,90 lei și **Preț fără TVA:** 90,00 lei.
 
 ### Pasul 2 — Pagina produsului cu prețurile afișate fără TVA
 
@@ -117,8 +118,9 @@ taxelor corecte pe produse.
 - [ ] Cu prețuri afișate fără TVA, rândul este egal cu prețul principal.
 - [ ] Rezultatul e același pentru taxă „inclusă în preț” și „exclusă din preț”.
 - [ ] Rândul apare atât pentru vizitatorul public, cât și pentru utilizatorul portal.
-- [ ] Pe un produs cu reducere din lista de prețuri, comparați rândul cu prețul redus (vezi
-  secțiunea 9).
+- [ ] Pe un produs cu reducere din lista de prețuri, rândul corespunde prețului redus, nu celui
+  tăiat.
+- [ ] La schimbarea variantei, rândul se actualizează.
 - [ ] Oprirea vizualizării **Product Price without tax** scoate rândul doar pe website-ul ales.
 
 ## 9. Mesaje de eroare frecvente
@@ -126,8 +128,8 @@ taxelor corecte pe produse.
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |-----------------|-----------------|-----------|
 | Rândul nu apare pe pagina produsului | prețul net este zero (produs fără preț) sau vizualizarea **Product Price without tax** este oprită | completați prețul; verificați starea vizualizării pe website |
-| Pe un produs cu reducere, „Preț fără TVA” este mai mare decât prețul redus fără TVA | rândul este calculat din prețul de dinainte de reducere (cel tăiat), nu din prețul redus | semnalat ca bug ([#3822](https://github.com/dhongu/deltatech/issues/3822)); până la corectare, verificați produsele cu reduceri |
-| Pe site-ul în engleză, eticheta apare tot „Preț fără TVA:” | eticheta este scrisă în română direct în șablon | semnalat ca bug ([#3822](https://github.com/dhongu/deltatech/issues/3822)); pe site-urile în română eticheta e corectă |
+| Pe un produs cu reducere, „Preț fără TVA” este mai mare decât prețul redus fără TVA, sau rândul nu se schimbă la alegerea altei variante | versiune veche a modulului | actualizați modulul la 19.0.1.0.9 |
+| Eticheta apare în engleză (**Price without tax:**) pe un site în română | traducerea în română nu este încărcată | verificați că limba română este instalată și actualizați modulul |
 | Prețul net este greșit (121 afișat ca net sau 82,64 în loc de 100) | versiune veche a modulului, când afișarea website-ului și setarea taxei erau diferite | actualizați modulul (corectat în 19.0.1.0.6) |
 | La actualizarea din 18.0 apare eroarea „Element `<xpath expr="//div[@itemprop='offers']">` cannot be located in parent view” | vizualizarea veche din 18.0 rămasă în bază | actualizați modulul la o versiune de la 19.0.1.0.4 încolo, care conține scriptul de migrare |
 
@@ -140,8 +142,7 @@ Fișa este, deocamdată, doar text: nu are capturi de ecran. Pașii din secțiun
 ## 11. Observații pentru manual
 
 Subliniați că rândul „Preț fără TVA” este informativ: prețul principal, comanda și factura nu se
-schimbă. Explicați că valoarea urmează modul de afișare a prețurilor ales pe website. La produsele cu reduceri, verificați valoarea până la corectarea
-calculului (secțiunea 9).
+schimbă. Explicați că valoarea urmează modul de afișare a prețurilor ales pe website.
 
 ---
 

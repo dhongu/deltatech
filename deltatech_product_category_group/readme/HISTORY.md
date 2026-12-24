@@ -1,3 +1,7 @@
+## 19.0.1.0.12 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.11 (2026-11-26)
 
 - `responsible_determination`: the candidates are now all the users who effectively have the category group, including those who get it through a group that implies it (`all_user_ids` instead of `user_ids`); before, only the users added directly to the group were considered, so a transfer could stay unassigned. The existing filters (active, internal, Inventory user, company) are unchanged. Test added. Fixes #3509.

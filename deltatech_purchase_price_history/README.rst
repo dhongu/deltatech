@@ -19,9 +19,9 @@ Purchase Price History
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_price_history/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_price_history
-    :alt: 1 automated test · 100% code coverage
+    :alt: 9 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -33,15 +33,16 @@ Features:
   can also be run manually.
 - The values are computed from the product lines of posted vendor bills,
   by accounting date: the line amount without taxes, after discount,
-  divided by the quantity. Vendor credit notes are not taken into
-  account.
+  divided by the quantity converted to the unit of measure of the
+  product. Vendor credit notes and lines with a zero or negative amount
+  are not taken into account.
+- A product without vendor bills in the last 12 months is reset.
 - The values are per product, not per variant: all the variants of a
   product are computed together.
-- The values are always in the company's currency.
+- The values are per company, in the company's currency: each company
+  sees only its own bills.
 - The average is the simple average of the bill lines, not weighted by
   the quantity.
-- Not recommended for multi-company environments: the bills of all
-  companies are computed together.
 
 **Table of contents**
 
@@ -60,7 +61,9 @@ Usage
    months|
 
 2. For each product line, the price is the line amount in the company
-   currency (after discount, without taxes) divided by the quantity.
+   currency (after discount, without taxes) divided by the quantity
+   converted to the unit of measure of the product. Lines with a zero or
+   negative amount are ignored.
 
    |Posted vendor bill with the Quantity and Price of the product line
    highlighted|
@@ -88,16 +91,12 @@ Limits:
 
 - The average is the simple average of the bill lines, not weighted by
   the quantity.
-- The price is per unit of measure of the bill line: if a product is
-  billed in different units (unit and box), the values mix them.
 - The values are per product, not per variant: all the variants of a
   product are computed together.
-- A product without vendor bills in the last 12 months keeps the last
-  computed values.
 - The Purchase tab of the product is shown only to the users of the
   Purchase app.
-- Not recommended for multi-company databases: the bills of all
-  companies are computed together.
+- The values are per company: each company sees the prices of its own
+  bills, in its own currency.
 
 .. |Vendor bills list with four posted bills, one of them older than 12 months| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/01_facturi_furnizor.png
 .. |Posted vendor bill with the Quantity and Price of the product line highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_price_history/static/description/en/02_factura_furnizor.png
@@ -106,6 +105,20 @@ Limits:
 
 Changelog
 =========
+
+19.0.1.1.0 (2026-12-08)
+-----------------------
+
+- Products without vendor bills in the last 12 months are reset instead
+  of keeping the old values.
+- The unit price is converted to the unit of measure of the product.
+- Lines with a zero or negative amount (free items, discount lines) are
+  no longer taken into account.
+- The values are per company (company dependent fields, in the company
+  currency).
+- The fields are read-only and use the Product Price precision.
+- Tests for the excluded bills, the unit of measure conversion, the
+  reset and multi-company.
 
 19.0.1.0.2 (2026-12-04)
 -----------------------

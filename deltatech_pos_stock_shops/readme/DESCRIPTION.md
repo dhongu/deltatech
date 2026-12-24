@@ -20,3 +20,5 @@ loaded with the POS session.
   not one query per shop.
 - **Same figure as the badge**: on hand or available (on hand minus reservations), following the
   *Quantity shown* setting of `deltatech_pos_stock`.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

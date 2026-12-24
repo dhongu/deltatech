@@ -28,7 +28,7 @@ default_language_version:
 repos:
   # Hook-urile comune Terrabit (licență, pyproject, iconiță, traduceri, API Odoo 19/20)
   - repo: https://github.com/dhongu/terrabit-pre-commit-hooks
-    rev: v1.8.1
+    rev: v1.24.0
     hooks:
       - id: license-compat
       - id: update-pyproject-name
@@ -158,10 +158,11 @@ repos:
   # README.rst cu insignele (fișă, teste) îl face tb-gen-readme, fără oca-gen-addon-readme.
   # Ordinea contează: tb-test-stats -> tb-gen-readme -> tb-gen-index.
   - repo: https://github.com/dhongu/terrabit-pre-commit-hooks
-    rev: v1.22.1
+    rev: v1.24.0
     hooks:
       - id: tb-test-stats
       - id: tb-gen-readme
         stages: [manual]
         args: [--org-name=dhongu, --repo-name=deltatech, --branch=19.0, --no-roadmap]
       - id: tb-gen-index
+      - id: check-history-index

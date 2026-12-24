@@ -208,6 +208,18 @@ class TestUblImportParse(TransactionCase):
             "⚠️ Avertisment\n✅ Vendor bill created: X",
         )
 
+    def test_log_json_for_the_log_view_widget(self):
+        """The result messages also go to the log_view widget: danger is the error level and the
+        lines after the first one are the details of the entry."""
+        log = self.Wizard._build_log_json(
+            [("danger", "Linii neasociate în comandă: X"), ("success", "Recepție"), ("info", "Furnizor: A\nCIF: 1")]
+        )
+        self.assertEqual([e["level"] for e in log["entries"]], ["error", "success", "info"])
+        self.assertEqual(log["entries"][0]["title"][0]["text"], "Linii neasociate în comandă: X")
+        self.assertEqual(log["entries"][2]["details"], "CIF: 1")
+        self.assertIsNone(log["entries"][1]["details"])
+        self.assertFalse(self.Wizard._build_log_json([]))
+
     def test_wizard_title(self):
         wizard = self.Wizard.new({"filename": "FMS-1.xml"})
         self.assertEqual(wizard.display_name, "Import Invoice: FMS-1.xml")

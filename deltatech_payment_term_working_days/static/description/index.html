@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 12 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 14 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:93%;background-color:#57B952;"></div>
       </div>
@@ -24,12 +24,12 @@
 </div>
 
 
-<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
-  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
     <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
      style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
@@ -221,9 +221,38 @@ the (moved) due date.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Payment term of 45 working days with the yellow warning that a line counted in working days may exceed 60 calendar days after the invoice date</span>
   </div>
 </div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Working schedule without working <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">days</span></h2>
+<p>If the working schedule of the company has no working time, or the public
+holidays cover a whole year, the due date cannot be computed. An invoice with
+such a payment term is not confirmed and a configuration error is shown. Correct
+the working schedule or the public holidays, then confirm the invoice again: the new
+schedule is used at once.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Error shown when the invoice is confirmed: no working day could be found in a year for the company, check its working schedule and its public holidays" src="en/06_program_fara_zile_lucratoare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Error shown when the invoice is confirmed: no working day could be found in a year for the company, check its working schedule and its public holidays</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>Fix: a change of the company working schedule is used at once for the due
+  dates. Before, they could follow the old schedule until the server restart.</li>
+<li>Fix: on a two-week working schedule, a Monday without working time is no
+  longer counted as a working day.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-17)</span></h2>
+<ul>
+<li>Fix: a company working schedule without any working time (or public holidays
+  covering a whole year) no longer hangs the due date computation or yields a
+  non-working due date. A configuration error is raised instead.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
 <ul>
 <li>Docs: consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>, in Romanian) with five
@@ -383,7 +412,7 @@ the (moved) due date.</p>
               <span class="d-block" style="font-size:13px;color:#3d4752;">Accounting</span>
             </span>
           </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery form invoice</p>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery from invoice</p>
         </div>
       </a>
     </div>

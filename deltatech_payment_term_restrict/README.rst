@@ -14,10 +14,16 @@ Deltatech Payment Term Restrict
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/18.0/deltatech_payment_term_restrict
+    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_payment_term_restrict
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_payment_term_restrict/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_payment_term_restrict/tests
+    :alt: 8 automated tests
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features:
 
@@ -28,6 +34,85 @@ Features:
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Activate the developer mode, then go to **Settings → Users &
+   Companies → Users**, open the user, tab **Access Rights**, section
+   **Extra Rights**, and check **Can modify payment terms**. No user has
+   this right after installation.
+
+   |User form in developer mode, Extra Rights section, with Can modify
+   payment terms checked|
+
+2. On the customer form, tab **Sales & Purchase**, a user without the
+   right sees the **Payment Terms** read-only. A user with the right can
+   pick another payment term.
+
+   |Customer form opened by a user without the right: the Payment Terms
+   field is read-only|
+
+   |The same customer form opened by an authorized user, with the list
+   of payment terms open|
+
+3. On a quotation, the payment term comes from the customer. Only an
+   authorized user can change it for this order.
+
+   |Quotation opened by a user without the right: the Payment Terms
+   field is read-only|
+
+   |The same quotation opened by an authorized user, with the list of
+   payment terms open|
+
+4. On a draft invoice, a user without the right can change neither the
+   payment term nor the due date. An authorized user can pick another
+   payment term, or clear it and set the due date directly.
+
+   |Draft customer invoice opened by a user without the right: the
+   Payment terms field is read-only|
+
+   |The same draft invoice opened by an authorized user, with the list
+   of payment terms open|
+
+Limits:
+
+- The restriction is applied in the user interface: imports and
+  integrations (external API) can still write the payment term.
+- The payment term on the vendor form and on purchase orders is not
+  restricted. On vendor bills, the payment term and the due date follow
+  the same right as on customer invoices (same form).
+
+.. |User form in developer mode, Extra Rights section, with Can modify payment terms checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/01_drept_utilizator.png
+.. |Customer form opened by a user without the right: the Payment Terms field is read-only| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/02_partener_fara_drept.png
+.. |The same customer form opened by an authorized user, with the list of payment terms open| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/02_partener_cu_drept.png
+.. |Quotation opened by a user without the right: the Payment Terms field is read-only| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/03_comanda_fara_drept.png
+.. |The same quotation opened by an authorized user, with the list of payment terms open| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/03_comanda_cu_drept.png
+.. |Draft customer invoice opened by a user without the right: the Payment terms field is read-only| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/04_factura_fara_drept.png
+.. |The same draft invoice opened by an authorized user, with the list of payment terms open| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_payment_term_restrict/static/description/en/04_factura_cu_drept.png
+
+Changelog
+=========
+
+19.0.1.0.1 (2026-12-08)
+-----------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
+19.0.1.0.0 (2026-12-06)
+-----------------------
+
+- Migration to 19.0: the *Can modify payment terms* group no longer uses
+  ``category_id`` (removed from ``res.groups``); the editable copies of
+  the payment term and due date on the invoice follow the 19.0 form
+  (placeholder, read-only when posted, due date hidden when a payment
+  term is set).
+- Module icon: the payment term calendar with a lock.
+- Romanian translation; the editable payment term on the partner keeps
+  the *Payment Terms* label.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store; Apps Store banner refreshed for 19.0.
 
 Bug Tracker
 ===========
@@ -49,14 +134,17 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
+    :target: https://github.com/dhongu
+    :alt: dhongu
 .. |maintainer-danila12| image:: https://github.com/danila12.png?size=40px
     :target: https://github.com/danila12
     :alt: danila12
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-danila12| 
+|maintainer-dhongu| |maintainer-danila12| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/18.0/deltatech_payment_term_restrict>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_payment_term_restrict>`_ project on GitHub.
 
 You are welcome to contribute.

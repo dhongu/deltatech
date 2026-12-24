@@ -19,9 +19,9 @@ Terrabit Connect - Base
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_tc/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-46%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-50%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_tc
-    :alt: 46 automated tests · 84% code coverage
+    :alt: 50 automated tests · 85% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -306,7 +306,8 @@ Registering a station
 
    |Station form PC Contabilitate: Ping and Download config in the
    header, Last Seen, TC Version 1.8.2, Operating System Windows 11,
-   Features and Fiscal Driver fiscalwire|
+   Features and Fiscal Driver fiscalwire; below, the Printers tab with
+   HP LaserJet M404, ZDesigner GK420t and Zebra Depozit|
 
 Verifying connectivity
 ----------------------
@@ -338,6 +339,22 @@ devices.
 
 |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with
 the simulated devices fiscal,terminal:demo and Fiscal Driver simulated|
+
+Printers of a station
+---------------------
+
+With the **Labels** feature on, Terrabit Connect (releases after 1.6.26)
+reports the printers it can use at heartbeat. The **Printers** tab of
+the station form lists them: the name, the connection (installed on the
+station or network), the identifier used in print jobs and what each one
+accepts (ZPL labels, PDF documents). The tab is hidden while the station
+has reported no printer. The list is read-only: to change it, change the
+printers on the workstation and wait for the next heartbeat. Turning the
+**Labels** feature off keeps the last reported list.
+
+|Station form PC Contabilitate, Printers tab: Zebra Depozit on the
+network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t
+installed on the station|
 
 Monitoring jobs
 ---------------
@@ -442,13 +459,28 @@ They appear automatically in the **Job Type** column of the job list
 once the feature module is installed.
 
 .. |Terrabit Connect Stations list: PC Contabilitate and Casa 1 Magazin (test), the latter highlighted with Simulation ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/01_lista_statii.png
-.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/02_formular_statie.png
+.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire; below, the Printers tab with HP LaserJet M404, ZDesigner GK420t and Zebra Depozit| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/02_formular_statie.png
 .. |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with the simulated devices fiscal,terminal:demo and Fiscal Driver simulated| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/03_statie_simulata.png
+.. |Station form PC Contabilitate, Printers tab: Zebra Depozit on the network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t installed on the station| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/06_imprimante_statie.png
 .. |Terrabit Connect Jobs list: a Ping Done (green), an HTTP request (LAN) in Error (red), one Claimed (muted) and a Ping Pending| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/04_lista_joburi.png
 .. |An HTTP request (LAN) job in Error, Error tab open with the message returned by the station, Retry button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_tc/static/description/en/05_job_eroare.png
 
 Changelog
 =========
+
+19.0.1.4.0 (2026-12-24)
+-----------------------
+
+- **The station's printers are known in Odoo**: Terrabit Connect with
+  the **Labels** feature on sends the printers it can use at heartbeat
+  (key ``printers``); the station form lists them in the **Printers**
+  tab. The list is read-only and follows the station: no key keeps the
+  previous list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200
+  printers): unusable entries are skipped with a warning in the log, and
+  the heartbeat still succeeds.
+- Feature modules read the list from ``station.printer_ids``
+  (``deltatech_print_queue`` offers it when a printer is defined).
 
 19.0.1.3.0 (2026-12-02)
 -----------------------

@@ -19,7 +19,7 @@
    (**Setări → Importă config**). The agent authenticates with the
    `X-Station-Key` header on every call.
 
-   ![Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire](static/description/en/02_formular_statie.png)
+   ![Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire; below, the Printers tab with HP LaserJet M404, ZDesigner GK420t and Zebra Depozit](static/description/en/02_formular_statie.png)
 
 ## Verifying connectivity
 
@@ -43,6 +43,17 @@ simulated devices; receipts and card payments made through them are not real. Th
 the station: it disappears on its own at the first heartbeat sent without simulated devices.
 
 ![Station form Casa 1 Magazin (test): Simulation ribbon, the warning with the simulated devices fiscal,terminal:demo and Fiscal Driver simulated](static/description/en/03_statie_simulata.png)
+
+## Printers of a station
+
+With the **Labels** feature on, Terrabit Connect (releases after 1.6.26) reports the printers it can
+use at heartbeat. The **Printers** tab of the station form lists them: the name, the connection
+(installed on the station or network), the identifier used in print jobs and what each one accepts
+(ZPL labels, PDF documents). The tab is hidden while the station has reported no printer. The list is
+read-only: to change it, change the printers on the workstation and wait for the next heartbeat. Turning the **Labels** feature off keeps the last
+reported list.
+
+![Station form PC Contabilitate, Printers tab: Zebra Depozit on the network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t installed on the station](static/description/en/06_imprimante_statie.png)
 
 ## Monitoring jobs
 

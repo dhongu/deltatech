@@ -17,8 +17,8 @@ msgstr ""
 
 #. module: deltatech_website_price_without_tax
 #: model_terms:ir.ui.view,arch_db:deltatech_website_price_without_tax.product_price_without_tax
-msgid "<span>Price without tax</span>"
-msgstr "<span>Preț fără TVA</span>"
+msgid "<span>Price without tax:</span>"
+msgstr "<span>Preț fără TVA:</span>"
 
 #. module: deltatech_website_price_without_tax
 #: model:ir.model,name:deltatech_website_price_without_tax.model_product_template

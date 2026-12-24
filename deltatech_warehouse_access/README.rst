@@ -19,9 +19,9 @@ Warehouse Access
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_warehouse_access/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_warehouse_access
-    :alt: 3 automated tests · 100% code coverage
+    :alt: 7 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -31,10 +31,10 @@ carry a list of authorized users, and only those users can click
 transfers (they can see, prepare and edit them), but the transfers are
 validated only by the people responsible for that warehouse.
 
-- **Users per warehouse**: a **Users** tab on the warehouse form lists
-  the users allowed to validate its transfers. The tab is shown in
-  developer mode, on databases with several warehouses or with
-  multi-step routes enabled.
+- **Users per warehouse**: a **Users** field on the warehouse form lists
+  the users allowed to validate its transfers. It is shown to inventory
+  administrators, on any database, including one with a single warehouse
+  and one-step routes.
 - **Validation check**: when a user who is not in the list clicks
   **Validate** on a transfer whose operation type belongs to that
   warehouse, the validation is refused with an access error that names
@@ -60,21 +60,19 @@ Usage
 Choosing the Users of a Warehouse
 ---------------------------------
 
-The **Users** tab is shown in developer mode, on the warehouse form of a
-database with at least two warehouses or with *Multi-Step Routes*
-enabled.
+The **Users** field is shown on the warehouse form to inventory
+administrators (*Inventory / Administrator*).
 
-1. Activate the developer mode.
-2. Go to *Inventory > Configuration > Warehouses* and open the
+1. Go to *Inventory > Configuration > Warehouses* and open the
    warehouse.
-3. Open the **Users** tab and, with **Add User**, pick the internal
-   users allowed to validate the transfers of this warehouse. Add the
+2. In the **Users** field, under **Short Name**, pick the internal users
+   allowed to validate the transfers of this warehouse. Add the
    inventory administrators too if they have to validate: the check
    applies to every user.
-4. Save the warehouse.
+3. Save the warehouse.
 
-|Depozit central warehouse in developer mode: the highlighted Users tab
-lists Administrator and Ana Ionescu, with the Add User button|
+|Depozit central warehouse: the highlighted Users field lists
+Administrator and Ana Ionescu|
 
 A warehouse with an empty **Users** list is not restricted.
 
@@ -100,12 +98,22 @@ moves done without the **Validate** button of a transfer (Point of Sale
 sessions, manufacturing orders, scrap, inventory adjustments) are not
 checked.
 
-.. |Depozit central warehouse in developer mode: the highlighted Users tab lists Administrator and Ana Ionescu, with the Add User button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/01_depozit_tab_utilizatori.png
+.. |Depozit central warehouse: the highlighted Users field lists Administrator and Ana Ionescu| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/01_depozit_tab_utilizatori.png
 .. |Delivery of Depozit central opened by Mihai Pop, who is not in the list: the Access Error dialog says the user has no access to the Depozit central warehouse| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/02_validare_refuzata.png
 .. |The same kind of delivery validated by Ana Ionescu, who is in the list: the highlighted status bar shows Done| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_access/static/description/en/03_validare_permisa.png
 
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-08)
+-----------------------
+
+- Fix: the **Users** list moved from a tab of the warehouse notebook to
+  a field under **Short Name**. The standard notebook is hidden on
+  databases with one warehouse and one-step routes, so the list could
+  not be filled there; the field is now shown to inventory
+  administrators on any database, without developer mode.
+- Fix: grammar of the English access error message.
 
 19.0.1.0.3 (2026-12-04)
 -----------------------

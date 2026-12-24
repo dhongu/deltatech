@@ -1,3 +1,7 @@
+## 19.0.1.0.1 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 19.0.1.0.0 (2026-12-06)
 
 - Migration to 19.0: the *Can modify payment terms* group no longer uses

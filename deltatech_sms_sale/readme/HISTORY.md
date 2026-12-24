@@ -1,3 +1,19 @@
+## 19.0.1.0.8 (2026-12-23)
+
+- An order confirmed online (signature or payment) gets one SMS, the confirmation one, instead of two. The
+  post SMS is sent when the confirmation SMS is off or has no template.
+- The SMS options are shown in **Settings** also without the *Sales* app (`sale_management`).
+
+## 19.0.1.0.7 (2026-12-23)
+
+- A Sales Administrator can read the SMS templates of other documents again; the restriction to sales order templates applies only to create, edit and delete.
+- Existing databases: templates still holding the old `${...}` syntax (seen in the Romanian text, sent to the customer as code) are rewritten with `{{ ... }}`.
+- The default texts no longer begin with an empty line and write "no." instead of "n°"; fixed the typo in the Romanian name of the confirmation template.
+
+## 19.0.1.0.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.5 (2026-12-07)
 
 - The order SMS are queued in the order transaction and sent by the SMS queue after the commit, no longer sent directly: a rolled-back confirmation sends no SMS and a retried one does not send it twice.

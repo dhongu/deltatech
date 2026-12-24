@@ -1,3 +1,15 @@
+## 19.0.3.12.9 (2026-12-23)
+
+- Fix: an advance in foreign currency revalued at month end (`l10n_ro_currency_revaluation`) is now
+  settled against its revalued amount. Before, the expense report booked the exchange difference
+  from the rate of the advance: the gain or loss was recorded twice and 542 kept a balance in
+  company currency (#4844). Reports validated earlier are not changed. If an advance is entered after
+  the revaluation of its month, redo that revaluation first: cancel it, delete it, create a new one.
+
+## 19.0.3.12.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # Changelog
 
 ## 19.0.3.12.7 (2026-12-03)

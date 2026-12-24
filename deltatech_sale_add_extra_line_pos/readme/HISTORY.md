@@ -1,3 +1,7 @@
+## 19.0.1.0.6 (2026-12-10)
+
+- Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.
+
 ## 19.0.1.0.5 (2026-10-22)
 
 - Listed on Odoo Apps as *POS Auto Extra Lines* (was *POS Add Extra Line*). The technical name `deltatech_sale_add_extra_line_pos` does not change.

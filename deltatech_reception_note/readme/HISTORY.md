@@ -1,3 +1,7 @@
+## 19.0.0.1.12 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 19.0.0.1.11 (2026-12-02)
 
 - Screenshot `03_rfq_doar_cereri.png` (RO and EN) regenerated: the *Date sent* of the RFQ created by

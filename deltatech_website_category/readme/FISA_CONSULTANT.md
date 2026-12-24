@@ -101,12 +101,11 @@ Câmpul adăugat de modul, pe categoria eCommerce:
 **Meniu:** lista filtrată de la pasul 2.
 
 1. **Găsiți pe ecran** rândurile rămase: sunt doar categoriile arhivate (aici una, **Colecția vară
-   2025**). **Atenție:** în listă, coloana **Nume afișat** apare goală pentru categoriile arhivate;
-   deschideți rândul ca să vedeți numele în formular.
+   2025**).
 2. Bifați rândul, deschideți **Acțiuni** și alegeți **Dezarhivează**.
 3. Categoria reapare în listă și în magazin, cu produsele ei.
 
-![Lista filtrată: un singur rând, categoria arhivată, bifat (1) și cu numele gol în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
+![Lista filtrată: un singur rând, categoria arhivată, bifat (1), cu numele Colecția vară 2025 în coloana Nume afișat; meniul Acțiuni deschis, cu comanda Dezarhivează (2)](../static/description/03_categorii_dezarhivare.png)
 
 ### Pasul 4 — Verificați meniul de categorii din magazin
 
@@ -155,6 +154,9 @@ personalizat.
 - [ ] Produsele categoriei arhivate rămân vizibile în celelalte categorii și în **Toate produsele**.
 - [ ] Filtrul personalizat **Activ** nu este setat arată doar categoriile arhivate; după
       **Dezarhivează**, categoria revine în magazin.
+- [ ] În aceeași listă filtrată, categoria arhivată apare cu numele ei în coloana **Nume afișat**.
+- [ ] În lista implicită a categoriilor, o subcategorie (activă) a unei categorii arhivate apare cu
+      calea completă în **Nume afișat** (ex. „Părinte / Copil”).
 - [ ] Cu lista de categorii pliabilă, sursa paginii **Magazin** nu conține subcategoriile ramurilor
       pliate; la deschiderea unei ramuri, subcategoriile apar.
 - [ ] Pe pagina unei categorii, ramura care duce la ea este deschisă și completă de la început.
@@ -167,7 +169,6 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 | Ce vede operatorul | Cauză | Remediere |
 |---|---|---|
 | Nu găsiți categoriile arhivate în listă | Lista nu are filtru gata făcut pentru ele | **Filtru personalizat**: **Activ** nu este setat |
-| Categoria arhivată apare cu numele gol în listă | Numele afișat (cu calea părinților) se construiește doar din categoriile active | Deschideți rândul pentru a vedea numele; comportament semnalat pentru corectare |
 | Subcategoriile unei categorii arhivate nu mai apar în meniul magazinului | Arborele pornește de la categoriile de prim nivel active; ramura arhivată cade cu tot cu copii | Mutați subcategoriile sub alt părinte sau dezarhivați părintele |
 | Ramura se deschide goală (nu apar subcategoriile) | Încărcarea de la server a eșuat (ex. conexiune întreruptă) | Închideți și redeschideți ramura; încărcarea se reia la următoarea deschidere |
 | Arborele nu e pliabil | Opțiunea **Restrânge categoria recursiv** nu este bifată | Bifați-o în editorul site-ului, pe pagina **Magazin**, la **Categorii** |
@@ -201,7 +202,6 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Explicați pașii filtrului personalizat pentru categoriile arhivate; nu există un filtru gata făcut.
 - Menționați că încărcarea la cerere nu cere nicio acțiune: e vizibilă doar ca o pagină mai rapidă pe
   cataloagele mari.
-- Atenționați că, până la corectare, categoriile arhivate apar fără nume în listă.
 
 ---
 

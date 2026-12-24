@@ -1,3 +1,7 @@
+## 19.0.0.1.5 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.0.1.4 (2026-10-29)
 
 - Fix: the amount margin is now compared with the total of the invoices included in the followup, not with the partner's overdue debit. Followups sent before or on the due date were skipped for partners without other overdue invoices.

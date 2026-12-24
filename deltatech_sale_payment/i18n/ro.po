@@ -94,7 +94,7 @@ msgstr "Efectuată"
 #: model:ir.model.fields,field_description:deltatech_sale_payment.field_sale_confirm_payment__id
 #: model:ir.model.fields,field_description:deltatech_sale_payment.field_sale_order__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_sale_payment
 #: model:ir.model.fields.selection,name:deltatech_sale_payment.selection__sale_order__payment_status__initiated
@@ -104,12 +104,12 @@ msgstr "Inițiată"
 #. module: deltatech_sale_payment
 #: model:ir.model.fields,field_description:deltatech_sale_payment.field_sale_confirm_payment__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare efectuată de"
 
 #. module: deltatech_sale_payment
 #: model:ir.model.fields,field_description:deltatech_sale_payment.field_sale_confirm_payment__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Data ultimei actualizări"
 
 #. module: deltatech_sale_payment
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_payment.view_sales_order_filter

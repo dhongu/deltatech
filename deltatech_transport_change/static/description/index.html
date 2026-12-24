@@ -24,12 +24,12 @@
 </div>
 
 
-<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
-  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
     <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
      style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
@@ -77,6 +77,10 @@ The credentials are visible only to administrators.</p>
 is written to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;module&gt;/data/&lt;model&gt;.csv</code>, the file is added to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data</code> list of the
 module's <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__manifest__.py</code> and the module version is increased. All the configurations
 of one repository go into a single commit, pushed to the branch.</p>
+<p><strong>One file per configuration</strong>: the first configuration of a model on a repository
+writes <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;.csv</code>; the next ones write <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;-&lt;id&gt;.csv</code>, so two
+configurations of the same model do not overwrite each other. The name is stored in
+<strong>Export File</strong> at the first successful export and reused afterwards.</p>
 <p><strong>Trace in the chatter</strong>: each configuration keeps the generated CSV as an attachment
 in its chatter, with the result of the push. A rejected push is reported as a failure
 and <strong>Last Export</strong> is updated only for the configurations that reached the
@@ -86,9 +90,7 @@ Repositories</strong> and <strong>Settings &gt; Technical &gt; Transport &gt; Co
 Settings administrators have access. The Python package <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">GitPython</code> must be
 installed on the server.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-upload" style="" aria-hidden="true"></span></span><div>The export format is CSV only.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>The file is named after the model (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;.csv</code>): two configurations of the
-  same model on the same repository write the same file, and only the last one is
-  kept.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Only HTTPS with a user name and token works. The <strong>SSH Key</strong> credential type, the
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-upload" style="" aria-hidden="true"></span></span><div>The export format is CSV only.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>Only HTTPS with a user name and token works (the default of a new repository). The <strong>SSH Key</strong> credential type, the
   <strong>SSH Private Key</strong> field and the <strong>Local Path</strong> field are stored but not used.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-sliders" style="" aria-hidden="true"></span></span><div>A configuration cannot be exported without a repository: there is no plain download
   of the CSV.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>The target <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__manifest__.py</code> is rewritten from its parsed content, so its comments
   and formatting are lost.</div></div></li></ul>
@@ -106,8 +108,7 @@ installed on the server.</p>
 <li><strong>Git URL</strong>: the HTTPS address of the repository;</li>
 <li><strong>Branch</strong>: the branch the changes are pushed to (it is created on the first push if it
   does not exist);</li>
-<li><strong>Credential Type</strong>: <strong>HTTPS</strong> (a new repository defaults to <strong>SSH Key</strong>, which is not
-  used), with <strong>Git Username</strong> and a token with write access in <strong>Git Token / Password</strong>.</li>
+<li><strong>Credential Type</strong>: <strong>HTTPS</strong> (the default; <strong>SSH Key</strong> is not used), with <strong>Git Username</strong> and a token with write access in <strong>Git Token / Password</strong>.</li>
 </ul>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -135,7 +136,9 @@ optional <strong>Domain</strong> to filter the records, and the <strong>Git Repo
 </div>
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">3. Export</h3>
 <p>Click <strong>Generate File</strong>. The repository is cloned in a temporary folder, the CSV is
-written to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;module&gt;/data/&lt;model&gt;.csv</code>, added to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data</code> list of the module's
+written to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;module&gt;/data/&lt;model&gt;.csv</code> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;model&gt;-&lt;id&gt;.csv</code> for a second configuration of
+the same model on the same repository; the name is kept in <strong>Export File</strong> after the
+first export), added to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data</code> list of the module's
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__manifest__.py</code>, the module version is increased, and the change is committed and
 pushed to the branch. A notification confirms the result: <strong>Exports completed</strong>, or
 <strong>Exports failed</strong> when the clone or the push did not succeed.</p>
@@ -150,18 +153,20 @@ pushed to the branch. A notification confirms the result: <strong>Exports comple
   </div>
 </div>
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">4. Check the result</h3>
-<p>The form is not reloaded after the export: open the configuration again. <strong>Last Export</strong>
-shows when the push reached the repository, and the chatter holds the generated CSV and
+<p>The form is reloaded after the export. <strong>Last Export</strong>
+shows when the push reached the repository, <strong>Export File</strong> shows the name of the file
+written in the repository (it appears after the first successful export and is reused by
+the next exports), and the chatter holds the generated CSV and
 the result of the push (<strong>[Git] Commit &amp; push succeeded on ...</strong> or <strong>[Git] Push failed
 on ...</strong> / <strong>[Git] Repository clone failed: ...</strong>).</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message" src="en/04_jurnal_export.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Configuration after the export: Last Export filled in, and in the chatter the attached CSV and the commit and push message" src="en/04_jurnal_export.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Configuration after the export: Last Export filled in, and in the chatter the attached CSV and the commit and push message</span>
   </div>
 </div>
 <p>The CSV starts with the External ID column; relational fields are written as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">field/id</code>
@@ -175,9 +180,10 @@ matched by their external IDs, so existing ones are updated instead of duplicate
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">5. Export several configurations at once</h3>
 <p>In the list of configurations, select them and use <strong>Actions &gt; Export CSV</strong>. The
 configurations of one repository go into a single commit, with a single version bump.
-No notification is shown and the list is not reloaded: reload the page and check <strong>Last
-Export</strong> and the chatter of each configuration before running the export again (each run
-makes another commit and another version bump). Use <strong>Export CSV</strong>, not the standard
+The same notification is shown and the list is reloaded: check <strong>Last Export</strong> and the
+chatter of each configuration. If a configuration has no records or no fields, nothing is
+pushed and the error names the configuration. If one repository fails, the others are
+still pushed and the failure is written in the chatter of its configurations. Use <strong>Export CSV</strong>, not the standard
 <strong>Export</strong>, which only downloads a file.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -192,6 +198,29 @@ makes another commit and another version bump). Use <strong>Export CSV</strong>,
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Two configurations of the same model on the same repository wrote the same CSV file, so
+  the second one overwrote the first. The first configuration keeps <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;.csv</code>; the
+  others write <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">data/&lt;model&gt;-&lt;id&gt;.csv</code>. The name is stored in the new <strong>Export File</strong> field at
+  the first successful export, so deleting another configuration does not change it.</li>
+<li><strong>Actions &gt; Export CSV</strong> in the list showed no notification. It now shows the same
+  notification as the form, and both the form and the list are reloaded after the export.</li>
+<li>An error on one repository (missing <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">__manifest__.py</code>) rolled back the chatter and
+  <strong>Last Export</strong> of the repositories already pushed. The CSV files are now generated before
+  the first push (a configuration without records or fields stops the export, nothing is
+  pushed), and a write error on one repository is written in the chatter of its
+  configurations while the other repositories are still exported.</li>
+<li>The <strong>Model Name</strong> field had the same label as <strong>Model</strong>, which logged a warning at load.</li>
+<li>The temporary clone is closed after the export, so no <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">git</code> child process is left behind.</li>
+<li>Choosing a model no longer replaces a name typed by the user.</li>
+<li>A new repository defaults to the <strong>HTTPS</strong> credential type, the only one that works.</li>
+<li>Removed the unused <strong>Export CSV</strong> button inside the form sheet.</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
+<ul>
+<li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.1.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-06)</span></h2>
 <ul>
 <li>Description corrected after the code where it differed.</li>

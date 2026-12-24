@@ -18,7 +18,9 @@ de tricouri, clientul vede și culorile hanoracelor, iar la alegerea lor obține
 Modulul `deltatech_website_sale_attribute_filter` restrânge valorile afișate în filtre la cele folosite
 de produsele găsite: în categoria deschisă, în rezultatul căutării și după filtrele deja alese (pe toate
 paginile rezultatului, nu doar pe pagina curentă). Valorile pe care nu le are niciun produs găsit nu mai
-apar. În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
+apar. Pentru un atribut din care s-a bifat deja o valoare, lista lui se calculează fără propria selecție,
+deci se pot bifa mai multe valori ale aceluiași atribut (de exemplu *Roșu* și *Albastru*).
+În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
 filtre desfăcute, panoul de filtre de pe mobil și poziția de derulare.
 
 ## 2. Bază legală și context
@@ -119,6 +121,21 @@ Modulul nu adaugă câmpuri și nu are setări.
 
 ![Rezultatele căutării pentru hanorac: caseta de căutare (1) cu textul hanorac; filtrele (2) Culoare doar cu negru și alb, Mărime doar cu L și XL; în dreapta, Hanorac cu glugă](../static/description/04_cautare_valori_filtrate.png)
 
+### Pasul 5 — Mai multe valori ale aceluiași atribut
+
+**Meniu:** magazinul online, *Magazin* (**Toate produsele**), în filtrul **Culoare** bifați *Roșu*.
+
+1. **Găsiți pe ecran** filtrele (1): *Roșu* apare bifat (bulina încercuită).
+2. **Verificați** că **Culoare** arată în continuare toate cele patru culori (*Roșu*, *Albastru*,
+   *Negru*, *Alb*), deci se poate bifa și a doua, iar **Mărime** s-a restrâns la mărimile produselor
+   roșii, *S* și *M*. În dreapta rămân *Tricou bumbac* și *Tricou sport*.
+3. Bifați și *Negru*: lista arată produsele cu oricare dintre culorile bifate (cele două tricouri și
+   *Hanorac cu glugă*), iar **Mărime** arată *S*, *M*, *L* și *XL*.
+4. O valoare bifată rămâne mereu în filtru, ca să poată fi debifată, chiar dacă o selecție din alt
+   atribut nu mai lasă niciun produs cu ea.
+
+![Toate produsele cu Roșu bifat: filtrele (1) Culoare cu toate cele patru culori, roșu bifat, și Mărime doar cu S și M; în dreapta, Tricou bumbac și Tricou sport](../static/description/05_doua_valori_acelasi_atribut.png)
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu apare în rapoarte sau declarații. Nu există monografie
@@ -144,12 +161,14 @@ produselor.
 - [ ] După o căutare, filtrele arată doar valorile produselor găsite.
 - [ ] Când rezultatul are mai multe pagini, filtrele includ valorile produselor de pe toate paginile,
       nu doar de pe pagina curentă.
+- [ ] După bifarea unei culori, celelalte culori ale produselor din categorie rămân în filtru și se
+      poate bifa a doua; lista arată produsele cu oricare dintre culorile bifate.
 - [ ] Restrângerea funcționează pentru fiecare tip de afișare folosit (Culoare, Radio, Multi-bifă,
       Pastile, Selectează, Imagine) și în panoul de filtre de pe mobil.
 - [ ] Cu filtrele în varianta pliabilă (opțiune a editorului site-ului), o secțiune desfăcută rămâne
       desfăcută după alegerea unei valori; pe mobil, panoul de filtre se redeschide singur.
-- [ ] Comportament actual, semnalat pentru corectare (vezi secțiunea 9): după alegerea unei valori,
-      lista se restrânge la valorile produselor rămase.
+- [ ] După alegerea unei valori, celelalte atribute se restrâng la valorile produselor rămase, iar
+      atributul ales își păstrează valorile; o valoare bifată rămâne în filtru și se poate debifa.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -159,7 +178,6 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 |---|---|---|
 | Un atribut nu apare deloc în filtre | Atributul are **Filtru pentru magazinul online** = *Ascuns* sau niciun produs găsit nu îl folosește | Setați *Vizibil* pe atribut; verificați produsele |
 | O valoare existentă lipsește din filtre | Niciun produs găsit nu are valoarea pe linia lui de atribute | Adăugați valoarea pe produs (tabul **Atribute și variante**) |
-| După alegerea unei culori, celelalte culori dispar din filtru și nu se mai poate bifa a doua | Lista de valori se calculează după produsele rămase după filtrare, deci valorile produselor excluse nu mai apar | Deselectați valoarea aleasă (sau reveniți la categorie) și alegeți alta; comportament semnalat pentru corectare |
 | Filtrele nu apar deloc | Filtrele de atribute sunt dezactivate pe pagina **Magazin** | Activați-le din editorul site-ului, pe pagina **Magazin** |
 
 ## 10. Capturi de ecran
@@ -180,6 +198,7 @@ arată la fel pentru un vizitator. Regenerare:
 | `02_magazin_toate_produsele.png` | Toate produsele: filtrele fără valorile nefolosite |
 | `03_categorie_valori_filtrate.png` | Categoria Tricouri: doar culorile și mărimile tricourilor |
 | `04_cautare_valori_filtrate.png` | Căutarea `hanorac`: doar valorile hanoracului |
+| `05_doua_valori_acelasi_atribut.png` | Roșu bifat: Culoare păstrează toate culorile, Mărime doar S și M |
 
 Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din aceleași shot-uri, în
 `static/description/en/`, împreună cu GIF-ul demo `en/demo.gif`.
@@ -189,8 +208,8 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Arătați aceeași categorie cu și fără modul: diferența se vede cel mai bine la atributele folosite de
   mai multe familii de produse (culoare, mărime).
 - Menționați că filtrele țin cont de tot rezultatul, nu doar de pagina curentă.
-- Explicați că după alegerea unei valori lista se restrânge; pentru o a doua valoare din același
-  atribut, clientul deselectează întâi prima.
+- Explicați că după alegerea unei valori se restrâng celelalte atribute, iar atributul ales își
+  păstrează valorile, ca să se poată bifa mai multe (de exemplu două culori).
 - Recomandați verificarea pe mobil: panoul de filtre rămâne deschis între selecții.
 
 ---

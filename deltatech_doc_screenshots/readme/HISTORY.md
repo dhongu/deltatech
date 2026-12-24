@@ -1,3 +1,7 @@
+## 19.0.1.5.3 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.5.2 (2026-12-06)
 
 - `highlight`: the outline and the numbered badge are now drawn in a layer attached to `body`

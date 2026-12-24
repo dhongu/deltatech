@@ -1,3 +1,13 @@
+# 19.0.1.0.9 (2026-12-24)
+
+- Fix: the net price was computed from the price before the pricelist discount, so on a discounted
+  product it was higher than the real price without tax. It is now computed from the price the
+  customer pays.
+- Fix: the net price stayed at the value of the first variant when another variant was chosen on
+  the product page.
+- Fix: the label was written in Romanian in the template and could not be translated. It is now
+  *Price without tax:*, with the Romanian translation.
+
 # 19.0.1.0.8 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.

@@ -43,8 +43,17 @@ class SaleOrder(models.Model):
             )
             sale[flag_field] = True
 
+    def _is_covered_by_confirmation_sms(self):
+        self.ensure_one()
+        company = self.company_id
+        return (
+            self.state == "sale" and company.sale_order_sms_confirm and bool(company.sale_order_sms_confirm_template_id)
+        )
+
     def _send_order_confirmation_mail(self):
-        self._queue_sale_sms("sale_order_sms_post", "sale_order_sms_post_template_id", "sms_post_queued")
+        # one SMS per step: a confirmed order gets the confirmation SMS only, when that one is set up
+        orders = self.filtered(lambda order: not order._is_covered_by_confirmation_sms())
+        orders._queue_sale_sms("sale_order_sms_post", "sale_order_sms_post_template_id", "sms_post_queued")
         return super()._send_order_confirmation_mail()
 
     def action_confirm(self):

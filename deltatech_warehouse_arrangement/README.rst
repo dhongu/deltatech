@@ -19,9 +19,9 @@ Warehouse Arrangement
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_warehouse_arrangement/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-25%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_warehouse_arrangement
-    :alt: 21 automated tests · 100% code coverage
+    :alt: 25 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -111,12 +111,12 @@ Usage
    label: **Lot** (1) and **Rack** (2) are filled in.
 
    |Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02
-   (2), Lot Scanned checked|
+   (2), Lot Scanned checked, Apply button (3)|
 
-   In Odoo 19 this screen opens full page and its **Apply** / **Reset**
-   buttons are not shown, so the scan does not change the lot. Until
-   this is fixed, choose the new rack directly on the lot, tab
-   **Locations**, field **Rack Location**, and save.
+   Click **Apply** to move the lot to the scanned rack (a confirmation
+   is shown and a fresh screen opens for the next scan) or **Reset** to
+   clear the scan. You can also choose the rack directly on the lot, tab
+   **Locations**, field **Rack Location**.
 
    |Lot LOT-2026-002, tab Locations: Rack Location (1) is now P02|
 
@@ -147,12 +147,44 @@ internal users can read them.
 .. |Product Copper cable 2.5 mm², tab Locations: Storehouse H1 to Rack Location P01 (1-5)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/05_produs_locatii.png
 .. |Done receipt, Detailed Operations: lots LOT-2026-001 and LOT-2026-002 (1) stored in WH/Stock (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/06_receptie_loturi.png
 .. |Lot LOT-2026-001, tab Locations: the arrangement H1 / Z1 / R01 / S1 / P01 (1-5) taken from the product| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/07_lot_locatii_receptie.png
-.. |Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/08_schimbare_locatie_lot.png
+.. |Change lot screen after scanning: Lot LOT-2026-002 (1) and Rack P02 (2), Lot Scanned checked, Apply button (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/08_schimbare_locatie_lot.png
 .. |Lot LOT-2026-002, tab Locations: Rack Location (1) is now P02| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/09_lot_polita_noua.png
 .. |Locations list for CBL-CU25: LOT-2026-001 on rack P01 and LOT-2026-002 on rack P02, both in WH/Stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_warehouse_arrangement/static/description/en/10_stoc_pe_polite.png
 
 Changelog
 =========
+
+19.0.0.1.10 (2026-12-02)
+------------------------
+
+- Fix the Change lot wizard: the menu action now opens it in a dialog
+  (``target="new"``), so the **Apply** and **Reset** buttons are shown
+  and the lot arrangement can be changed from the screen. After
+  **Apply** a confirmation is shown and a fresh wizard opens for the
+  next scan; **Reset** clears the scan. The technical "Barcode Scanned"
+  field is hidden with ``d-none`` (the scanner widget stays mounted, so
+  scanning keeps working). Refs #3949.
+- Complete the Romanian translation (``i18n/ro.po``) for the wizard,
+  location levels and rack labels. Refs #3949.
+- Change lot wizard: **Apply** without a scanned lot or rack now shows
+  an error instead of closing silently.
+- Refresh the Change lot screenshots (RO and EN) to show the dialog with
+  the Apply/Reset buttons.
+- Consultant sheet and usage guide: removed the "Odoo 19: Apply/Reset
+  missing" note, now obsolete (#4371).
+
+19.0.0.1.9 (2026-11-30)
+-----------------------
+
+- Fix the duplicate rack barcode crash in the lot change location
+  wizard: rack barcodes are now unique (a duplicate is rejected on save)
+  and, for duplicates already stored, scanning the code shows a clear
+  error instead of "Expected singleton".
+- Fix the storehouse on stock quants: it now follows the lot (like zone,
+  shelf, section and rack), so moving a lot to a rack of another
+  storehouse updates the stock report and the grouping by storehouse;
+  quants without a lot keep the product storehouse. Existing quants are
+  recomputed on update.
 
 19.0.0.1.8 (2026-10-04)
 -----------------------

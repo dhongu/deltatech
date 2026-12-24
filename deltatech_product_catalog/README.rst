@@ -19,9 +19,9 @@ Product Catalog
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_catalog/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_catalog
-    :alt: 2 automated tests · 100% code coverage
+    :alt: 5 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -35,9 +35,9 @@ products, or whole eCommerce categories, as a grid of cards in a PDF.
   prints every product of the selected categories and their
   sub-categories, published or not.
 - **Card content**: Each card shows the product image, internal
-  reference, name and alternative codes. Hidden codes are left out and
-  the list is cut after 20 characters. An underscore replaces a missing
-  reference or code.
+  reference, name and alternative codes. Hidden codes are left out, the
+  codes are separated by commas and a text longer than the card ends in
+  an ellipsis. An underscore replaces a missing reference or code.
 - **Company header and footer**: The catalog opens with the company name
   and address. Every page carries the company logo and address on top,
   and contact details, tax ID, the report footer text and page numbers
@@ -90,8 +90,9 @@ Check the PDF before sending it:
 - each card shows the image, the internal reference, the name and the
   visible alternative codes; an underscore (``_``) replaces a missing
   reference or an empty code list;
-- long names are cut at the width of the card and the alternative codes
-  after 20 characters;
+- long names and long lists of alternative codes are cut at the width of
+  the card and end in an ellipsis (``…``); the codes are separated by
+  commas;
 - the footer shows the phone, email, website, tax ID, the company report
   footer and the page number;
 - no prices and no stock are printed.
@@ -128,6 +129,24 @@ another category is left out|
 
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-22)
+-----------------------
+
+- Catalog footer: "Email:", "Web:", "Page:" and the tax ID label are now
+  translated in Romanian; no more space before the colon after the tax
+  ID label.
+- Product cards: long names and alternative codes end in an ellipsis;
+  the alternative codes are separated by commas, without a leading
+  space.
+- Apps Store banner: the catalog prints alternative codes, not prices.
+- Test: the category catalog test now checks the printed products.
+
+19.0.1.0.4 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.3 (2026-12-06)
 -----------------------

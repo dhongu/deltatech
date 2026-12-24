@@ -13,3 +13,5 @@ Key features:
   warning but does not block the sale.
 - Compatible with the Odoo 19 OWL architecture.
 - Only displays stock for storable products.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

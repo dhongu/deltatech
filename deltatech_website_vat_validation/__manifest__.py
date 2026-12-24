@@ -5,7 +5,7 @@
 {
     "name": "Website VAT Validation",
     "summary": "Block duplicate tax codes and e-mails, create the buying company at checkout",
-    "version": "19.0.0.3.1",
+    "version": "19.0.0.3.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",

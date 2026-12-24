@@ -6,5 +6,6 @@
     "Scan barcode to add consumed products",
     "Auto-increment quantity on re-scan",
     "Fallback lookup by internal reference"
-  ]
+  ],
+  "screenshot": "abstract"
 }

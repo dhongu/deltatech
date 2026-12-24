@@ -1,3 +1,11 @@
+## 19.0.1.1.6 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
+## 19.0.1.1.5 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 19.0.1.1.4 (2026-11-24)
 
 - Loss warning on drop-shipping purchase orders: purchase and sale prices are now compared after

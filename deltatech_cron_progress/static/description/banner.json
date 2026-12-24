@@ -6,5 +6,6 @@
     "Runs the next batch right away",
     "Progress saved after each batch",
     "Stops when a batch makes no progress"
-  ]
+  ],
+  "screenshot": "abstract"
 }

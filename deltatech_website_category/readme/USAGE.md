@@ -11,10 +11,9 @@
    ![Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)](static/description/en/02_filtru_categorii_arhivate.png)
 
 3. Check the archived category, open **Actions** and choose **Unarchive**: it is back in the list and
-   in the shop. Archived categories show an empty *Display Name* in the list; open the row to see the
-   name.
+   in the shop.
 
-   ![Filtered list with one archived category checked (1), its name column empty, and the Actions menu showing Unarchive (2)](static/description/en/03_categorii_dezarhivare.png)
+   ![Filtered list with one archived category checked (1), its name Summer 2025 collection shown in the Display Name column, and the Actions menu showing Unarchive (2)](static/description/en/03_categorii_dezarhivare.png)
 
 4. In the shop, the category list shows only active categories: *Black Friday deals* is gone, *Summer
    2025 collection* is back. With the collapsible category list (website editor, *Shop* page,

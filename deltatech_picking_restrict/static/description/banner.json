@@ -6,5 +6,6 @@
     "Restrict validation by security group",
     "Block done qty different from reserved",
     "Block unrecognized extra products"
-  ]
+  ],
+  "screenshot": "abstract"
 }

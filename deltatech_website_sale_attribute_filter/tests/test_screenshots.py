@@ -6,7 +6,7 @@
 #
 # Fluxul: atributul Culoare cu toate valorile lui (inclusiv una nefolosită), apoi magazinul:
 # toate produsele, o categorie și o căutare, unde filtrele din stânga arată doar valorile
-# produselor găsite.
+# produselor găsite, apoi o culoare bifată, cu celelalte culori păstrate.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
@@ -76,6 +76,7 @@ class TestAttributeFilterScreenshots(ScreenshotCase or object):
         cls.tshirts = cls._category("Tricouri", "T-shirts")
         cls.hoodies = cls._category("Hanorace", "Hoodies")
         red, blue, black, white = (cls._value(cls.color, n) for n in ("Roșu", "Albastru", "Negru", "Alb"))
+        cls.red = red
         s, m, size_l, xl = (cls._value(cls.size, n) for n in ("S", "M", "L", "XL"))
         cls._product("Tricou bumbac", "Cotton T-shirt", 59.0, cls.tshirts, [(cls.color, red | blue), (cls.size, s | m)])
         cls._product("Tricou sport", "Sports T-shirt", 79.0, cls.tshirts, [(cls.color, red), (cls.size, m)])
@@ -175,6 +176,15 @@ class TestAttributeFilterScreenshots(ScreenshotCase or object):
                 "wait": FILTERS,
                 "settle": 2500,
                 "highlight": ["form.o_wsale_products_searchbar_form", FILTERS],
+            },
+            # 5. Roșu bifat: Culoare păstrează toate cele patru culori (se poate bifa a doua),
+            #    Mărime se restrânge la mărimile produselor roșii (S, M)
+            {
+                "path": self._shop_path(f"/shop?attribute_values={self.color.id}-{self.red.id}"),
+                "name": "05_doua_valori_acelasi_atribut.png",
+                "wait": FILTERS,
+                "settle": 2500,
+                "highlight": [FILTERS],
             },
         ]
 

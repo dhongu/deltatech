@@ -78,12 +78,11 @@ Usage
    not set (1) and the Search button (2)|
 
 3. Check the archived category, open **Actions** and choose
-   **Unarchive**: it is back in the list and in the shop. Archived
-   categories show an empty *Display Name* in the list; open the row to
-   see the name.
+   **Unarchive**: it is back in the list and in the shop.
 
    |Filtered list with one archived category checked (1), its name
-   column empty, and the Actions menu showing Unarchive (2)|
+   Summer 2025 collection shown in the Display Name column, and the
+   Actions menu showing Unarchive (2)|
 
 4. In the shop, the category list shows only active categories: *Black
    Friday deals* is gone, *Summer 2025 collection* is back. With the
@@ -104,12 +103,20 @@ Usage
 
 .. |eCommerce Categories list: the Black Friday deals row is checked (1) and the Actions menu shows Archive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/01_categorii_arhivare.png
 .. |Custom Filter dialog over the categories list: the rule Active is not set (1) and the Search button (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/02_filtru_categorii_arhivate.png
-.. |Filtered list with one archived category checked (1), its name column empty, and the Actions menu showing Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
+.. |Filtered list with one archived category checked (1), its name Summer 2025 collection shown in the Display Name column, and the Actions menu showing Unarchive (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/03_categorii_dezarhivare.png
 .. |Shop page: the Categories list (1) with All Products, Clothing, Footwear and Summer 2025 collection, without Black Friday deals; branches collapsed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/04_magazin_arbore_categorii.png
 .. |Categories list with the Footwear branch expanded: the expand area (1) and the subcategories loaded on demand (2), Sneakers and Sandals| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_category/static/description/en/05_magazin_ramura_deschisa.png
 
 Changelog
 =========
+
+19.0.1.1.3 (2026-12-09)
+-----------------------
+
+- An archived category keeps its display name in the backend list, and a
+  sub-category of an archived category keeps its full path.
+  ``parents_and_self`` dropped the inactive records, so the name came
+  out empty (#4535).
 
 19.0.1.1.2 (2026-09-29)
 -----------------------

@@ -1,5 +1,7 @@
 from unittest.mock import patch
 
+from lxml import etree
+
 from odoo.tests import TransactionCase
 
 from odoo.addons.sms.models.sms_sms import SmsSms
@@ -180,3 +182,22 @@ class TestSaleOrderSmsNotifications(TransactionCase):
         self.company.sale_order_sms_confirm = False
         self.sale_order.action_confirm()
         self.assertFalse(self._order_sms(self.sale_order))
+
+    def test_sms_online_confirmation_sends_one_sms(self):
+        self._enable_sms()
+        self.sale_order.with_context(send_email=True).action_confirm()
+        self.assertEqual(len(self._order_sms(self.sale_order)), 1)
+        self.assertTrue(self.sale_order.sms_confirm_queued)
+        self.assertFalse(self.sale_order.sms_post_queued)
+
+    def test_sms_online_confirmation_without_confirm_sms_sends_post(self):
+        self._enable_sms()
+        self.company.sale_order_sms_confirm = False
+        self.sale_order.with_context(send_email=True).action_confirm()
+        self.assertEqual(len(self._order_sms(self.sale_order)), 1)
+        self.assertTrue(self.sale_order.sms_post_queued)
+
+    def test_settings_tab_shown_without_sale_management(self):
+        arch = self.env["res.config.settings"].get_view(view_type="form")["arch"]
+        app = etree.fromstring(arch).find(".//app[@name='sale_management']")
+        self.assertEqual(app.get("notApp"), "0")

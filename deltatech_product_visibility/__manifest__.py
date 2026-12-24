@@ -4,8 +4,8 @@
 
 {
     "name": "Product Website Visibility Score",
-    "summary": "Scor colorat de vizibilitate a produsului pe website (semafor + defalcare pe criterii)",
-    "version": "19.0.1.0.5",
+    "summary": "Colored website visibility score for products (traffic light + breakdown by criterion)",
+    "version": "19.0.1.0.7",
     "author": "Terrabit, Voicu Stefan",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",

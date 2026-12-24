@@ -90,9 +90,9 @@ class ReportDCInvoicePrint(models.AbstractModel):
                 dc = _get_or_create_dc(self.env, lot.product_id, _lot_dc_date(self.env, lot), company, lot=lot)
                 product_with_lots |= lot.product_id
                 declarations |= dc
-            for line in invoice.invoice_line_ids.filtered(
-                lambda m: m.display_type not in ("line_section", "line_note")
-            ):
+            # doar liniile de produs: secțiunile, subsecțiunile, notele și liniile fără produs
+            # (text liber) nu au declarație
+            for line in invoice.invoice_line_ids.filtered(lambda m: m.display_type == "product" and m.product_id):
                 if line.product_id in product_with_lots:
                     continue
                 if line.product_id.type == "service":

@@ -19,9 +19,9 @@ Replenish Negative Stock
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_move_negative_stock/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_move_negative_stock
-    :alt: 4 automated tests · 92% code coverage
+    :alt: 9 automated tests · 92% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -126,6 +126,17 @@ stock in WH/Showroom|
 
 Changelog
 =========
+
+19.0.1.1.7 (2026-12-08)
+-----------------------
+
+- Negative stock e-mail: the product is shown as ``[code] name``,
+  without empty brackets for products that have no internal reference,
+  and the quantity is rounded to the 'Product Unit' precision and
+  formatted in the manager's language (``-3.00`` instead of ``-3.0``).
+- The template is ``noupdate``: a migration reloads it, together with
+  its translations, on existing databases, unless it was customised.
+  This also brings the Romanian subject added in 19.0.1.1.6.
 
 19.0.1.1.6 (2026-12-04)
 -----------------------

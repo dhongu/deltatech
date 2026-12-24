@@ -3,3 +3,4 @@
 
 from . import test_json2_audit
 from . import test_client_ip
+from . import test_legacy_audit

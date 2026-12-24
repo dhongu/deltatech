@@ -18,12 +18,12 @@
 </div>
 
 
-<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
-  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
     <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
      style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
@@ -58,8 +58,9 @@ Invoicing, Accounting...).</p>
 <li><strong>Rapoarte V&#226;nz&#259;ri/Facturi: toate &#238;nregistr&#259;rile</strong> - sees every
   record.</li>
 </ul>
-<p>A user assigned to neither group sees these two reports empty (no
-access error). Nobody is granted either group automatically - assignment
+<p>A user assigned to neither group does not see the menus of these two
+reports. If the user still reaches them (a dashboard, an export, a direct
+link), the reports are empty, with no access error. Nobody is granted either group automatically - assignment
 is manual, from Settings &gt; Users.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -139,7 +140,9 @@ too; the user's own row keeps the same amount.</p>
   </div>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">User without a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">group</span></h2>
-<p>A user in neither group still sees the menus, but both reports open empty, without an access error.</p>
+<p>A user in neither group does not see the Sales Analysis and Invoice Analysis menus. When all four
+entries under Sales &#8594; Reporting are hidden, the Reporting menu disappears too. If the user reaches a
+report another way (for example, a direct link), it opens empty, without an access error.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Invoices Analysis for a user without any report group: no data, Odoo's faded sample chart in the background and its help text for an empty report" src="en/06_analiza_facturi_fara_grup.png"/>
@@ -152,8 +155,8 @@ too; the user's own row keeps the same amount.</p>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Notes</span></h2>
 <ul>
-<li>The Sales &#8594; Reporting menu requires the <strong>Sales: Administrator</strong> right in standard Odoo; the
-  module does not change menu access.</li>
+<li>The Sales &#8594; Reporting menu requires the <strong>Sales: Administrator</strong> right in standard Odoo. The
+  module adds one more condition to the report menus: one of the two report groups.</li>
 <li>These two analysis reports, and the figures computed from them (the <strong>Invoiced</strong> button on
   customers, the <strong>Sold</strong> button on products), are filtered; orders, invoices and accounting
   reports are not.</li>
@@ -161,6 +164,17 @@ too; the user's own row keeps the same amount.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>
+<ul>
+<li>The Sales Analysis menus (Sales &gt; Reporting &gt; Sales / Salespersons / Products / Customers) and
+  Invoicing &gt; Reporting &gt; Invoice Analysis are now hidden for a user in neither report group. The
+  groups were set only on the report actions, which Odoo does not use to hide menus
+  (dhongu/deltatech#4220).</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
+<ul>
+<li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-17)</span></h2>
 <ul>
 <li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>), <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code> and screenshots.</li>

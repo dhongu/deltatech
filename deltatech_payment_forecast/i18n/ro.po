@@ -202,3 +202,19 @@ msgstr "Opțiuni forecast"
 #: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_wizard_form
 msgid "or"
 msgstr "sau"
+
+#. module: deltatech_payment_forecast
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_search
+msgid "Manual run"
+msgstr "Rulare manuală"
+
+#. module: deltatech_payment_forecast
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_graph
+#: model_terms:ir.ui.view,arch_db:deltatech_payment_forecast.view_payment_forecast_report_pivot
+msgid "Payment Forecast"
+msgstr "Forecast plăți / încasări"
+
+#. module: deltatech_payment_forecast
+#: model:ir.actions.server,name:deltatech_payment_forecast.ir_cron_payment_forecast_60_ir_actions_server
+msgid "Payment forecast: 60 days"
+msgstr "Forecast plăți / încasări: 60 de zile"

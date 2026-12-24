@@ -1,3 +1,7 @@
+## 19.0.1.2.12 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.11 (2026-12-02)
 
 - Fix: the *invoiced* phase check on the order form was inverted; it now blocks selecting an *Invoiced* phase on an order that is not fully invoiced, instead of one that is.

@@ -1,3 +1,7 @@
+## 19.0.1.1.8 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.1.7 (2026-12-08)
 
 - Negative stock e-mail: the product is shown as `[code] name`, without empty brackets for

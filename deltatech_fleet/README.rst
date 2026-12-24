@@ -19,9 +19,9 @@ Fleet Map Sheets & Fuel
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_fleet/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-45%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-48%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_fleet
-    :alt: 45 automated tests · 97% code coverage
+    :alt: 48 automated tests · 96% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -156,6 +156,12 @@ between them (**Fleet → Fleet → Master data**).
 
 Changelog
 =========
+
+19.0.1.0.11 (2026-12-08)
+------------------------
+
+- Redrawn module icon: a van instead of the old car, for map sheets and
+  routes; colour unchanged.
 
 19.0.1.0.10 (2026-12-08)
 ------------------------

@@ -24,12 +24,12 @@
 </div>
 
 
-<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
-  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
     <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
      style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
@@ -98,8 +98,8 @@
    quantities excluded), with its <strong>Quantity</strong>, the stock level text (<strong>Qty Text</strong>), the <strong>Reseller
    price</strong> and the <strong>List Price</strong>. Check the labels and prices, then select the lines and use
    <strong>Actions &gt; Export</strong>; leave the <strong>Quantity</strong> column out when the partner should only see the stock
-   level texts. The <strong>Description</strong> column shows the internal product description with its HTML tags,
-   so leave it out of the export as well.</li>
+   level texts. The <strong>Reseller price</strong> is the price for one unit (pricelist volume rules are not
+   applied), and the <strong>Description</strong> column shows the internal product description as plain text.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -113,7 +113,7 @@
 </div>
 <ol start="4">
 <li>Group the lines by <strong>Category of Product</strong> (or <strong>Product</strong>) from the search options, or switch to the
-   pivot view. On the group rows, the price columns add up unit prices and are not meaningful.</li>
+   pivot view. On the group rows, the unit price columns stay empty.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -128,6 +128,16 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-14)</span></h2>
+<ul>
+<li>Fix: the <em>List Price</em> column shows the variant sales price, including the attribute extra price, the same base the reseller price is computed from (RESELLER-006).</li>
+</ul>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-14)</span></h2>
+<ul>
+<li>Fix: the reseller price is the price for one unit; it no longer applies the pricelist volume rules (<em>Min. Quantity</em>) for the whole free stock (RESELLER-004).</li>
+<li>Fix: the <em>Description</em> column shows the internal product description as plain text, without HTML tags (RESELLER-003).</li>
+<li>Fix: on grouped rows the <em>List Price</em> and <em>Reseller price</em> columns are no longer summed (RESELLER-005).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>Stock Report for Resellers</em> (was <em>Stock Report Reseller</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_stock_reseller</code> does not change.</li>

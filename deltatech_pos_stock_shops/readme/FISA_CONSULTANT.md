@@ -66,8 +66,11 @@ Date minime pentru demo:
 1. Instalați modulul `deltatech_pos_stock_shops`; instalează și `deltatech_pos_stock` (eticheta de
    preț și stoc pe carduri), de care depinde.
 2. Verificați că fiecare magazin are depozitul lui și că fiecare casă are **Tip operație** din
-   depozitul magazinului ei (**Punct de vânzare → Configurare → Setări**, secțiunea **Inventar**).
-   Depozitul tipului de operație este „magazinul” casei.
+   depozitul magazinului ei (**Punct de vânzare → Configurare → Setări**, blocul **Inventar**).
+   „Magazinul” casei este **depozitul casei**, același al cărui stoc îl arată eticheta modulului
+   `deltatech_pos_stock`. Odoo îl ia din **Tip operație**; cu **Permiteți livrarea mai târziu**
+   bifat, el este câmpul **Depozit** de sub bifă și poate fi altul decât depozitul tipului de
+   operație.
 3. Pe produsele urmărite, bifați **Urmărește stocul** și **Punct de vânzare** (disponibil în POS).
 4. Pe casa care trebuie să vadă celelalte magazine, activați setarea din Pasul 1. Setarea e
    **pe casă**; meniul **Setări** e vizibil doar utilizatorilor cu drepturi de **Administrare / Setări**.
@@ -83,16 +86,16 @@ Managerul POS deschide **Punct de vânzare → Configurare → Setări**, alege 
 **Stocul produsului** (al modulului `deltatech_pos_stock`). Sub **Cantitate afișată** apar:
 
 - **Arată stocul celorlalte magazine** — vizibil doar cu **Afișează stocul** bifat;
-- **Magazine** — vizibil după bifa de mai sus. Lăsat gol (se vede textul de ajutor „Celelalte
-  puncte de vânzare”, trunchiat de lățimea câmpului), se folosesc depozitele **celorlalte case**
-  ale companiei; un depozit fără casă (depozitul central, o locație de tranzit) apare doar dacă îl
+- **Magazine** — vizibil după bifa de mai sus, pe toată lățimea blocului. Lăsat gol (se vede
+  textul de ajutor „Celelalte puncte de vânzare”), se folosesc depozitele **celorlalte case** ale
+  companiei; un depozit fără casă (depozitul central, o locație de tranzit) apare doar dacă îl
   alegeți aici. Depozitul casei curente nu apare niciodată printre celelalte magazine, chiar dacă
-  e ales.
+  e ales, deci nu se numără de două ori (o dată pe etichetă și o dată în `+N`).
 
 Cifrele urmează setarea **Cantitate afișată**: **În stoc** (stocul fizic) sau **Disponibil** (stocul
 minus rezervările). Apăsați **Salvează**.
 
-![Setările Punctului de vânzare pentru casa Magazin Centru, blocul Stocul produsului: Afișează stocul și Afișează prețul bifate, Cantitate afișată În stoc, bifa Arată stocul celorlalte magazine activă și câmpul Magazine gol, cu textul de ajutor Celelalte puncte de vânzare, trunchiat](../static/description/01_setari_alte_magazine.png)
+![Setările Punctului de vânzare pentru casa Magazin Centru, blocul Stocul produsului: Afișează stocul și Afișează prețul bifate, Cantitate afișată În stoc, bifa Arată stocul celorlalte magazine activă și câmpul Magazine gol, cu textul de ajutor Celelalte puncte de vânzare](../static/description/01_setari_alte_magazine.png)
 
 ### Pasul 2 — Stocul celorlalte magazine pe cardul de produs
 
@@ -133,8 +136,11 @@ apasă lung pe cardul produsului, sau adaugă produsul în bon și, cu linia sel
 **⋮** (Acțiuni) de sub bon, apoi **Informații**.
 
 Secțiunea **Inventar** a ferestrei standard lista toate depozitele companiei; modulul o limitează la
-**magazinul curent** (primul rând) și la **celelalte magazine** ale casei. Depozitul central lipsește,
-pentru că nu e marfă pe care casierul o poate preda clientului. Cantitățile din această fereastră
+**magazinul curent** (depozitul casei, mereu pe primul rând) și la **celelalte magazine** ale casei.
+Modulul găsește magazinul curent după depozit și îl pune primul, și atunci când Odoo nu îl listează
+primul (de exemplu, când **Tip operație** nu are depozit). Pe o casă cu **Permiteți livrarea mai
+târziu** și alt **Depozit**, acel depozit apare o singură dată, ca magazin curent. Depozitul central
+lipsește, pentru că nu e marfă pe care casierul o poate preda clientului. Cantitățile din această fereastră
 sunt cele standard Odoo: **disponibil** (stocul minus rezervările) și **prognozat**, pe fiecare depozit.
 
 ![Fereastra de informații pentru Cafea boabe 1 kg: secțiunea Inventar listează Magazin Centru 25, Magazin Nord 10 și Magazin Sud 2 unități disponibile și prognozate, fără Depozit central; dedesubt, prețul cu și fără TVA](../static/description/04_pos_info_stoc_magazine.png)
@@ -144,11 +150,11 @@ sunt cele standard Odoo: **disponibil** (stocul minus rezervările) și **progno
 Dacă serverul nu răspunde (rețea căzută), casa nu poate cere fereastra standard. În locul ei,
 aceeași acțiune (**⋮ → Informații** sau apăsarea lungă) deschide o fereastră mai mică, cu mesajul
 **„Fără conexiune: cifrele sunt cele încărcate la deschiderea sesiunii.”** și cantitatea pe fiecare
-magazin: primul rând e casa curentă (cu numele casei), apoi celelalte magazine; o cantitate 0 sau negativă
-apare colorată. Cifrele sunt cele primite ultima dată de la server (la deschidere sau la ultima
+magazin: primul rând e casa curentă (cu numele casei), scris îngroșat, apoi celelalte magazine; o
+cantitate 0 sau negativă apare colorată. Cifrele sunt cele primite ultima dată de la server (la deschidere sau la ultima
 actualizare automată) și urmează setarea **Cantitate afișată**.
 
-![Fereastra fără conexiune pentru Miere poliflora 500 g: mesajul Fără conexiune, cifrele sunt cele încărcate la deschiderea sesiunii, apoi Magazin Centru 3 Unități, Magazin Nord 0 Unități colorat și Magazin Sud 5 Unități, cu butonul Închide](../static/description/05_pos_stoc_fara_conexiune.png)
+![Fereastra fără conexiune pentru Miere poliflora 500 g: mesajul Fără conexiune, cifrele sunt cele încărcate la deschiderea sesiunii, apoi Magazin Centru 3 Unități, îngroșat, Magazin Nord 0 Unități colorat și Magazin Sud 5 Unități, cu butonul Închide](../static/description/05_pos_stoc_fara_conexiune.png)
 
 ### Note de monografie și raportare
 
@@ -170,7 +176,8 @@ grupată pentru toate magazinele), totalul `+N` pe card, filtrele, limitarea fer
 la magazine, fereastra fără conexiune, actualizarea cifrelor la mișcările de stoc din orice magazin.
 
 **Ce rămâne manual:** setarea pe fiecare casă, alegerea magazinelor (dacă lista implicită nu e cea
-dorită), legătura casă–depozit prin **Tip operație**, transferul mărfii dintre magazine.
+dorită), legătura casă–depozit (prin **Tip operație** sau, cu **Permiteți livrarea mai târziu**, prin
+**Depozit**), transferul mărfii dintre magazine.
 
 ## 8. Verificări pentru consultant
 
@@ -184,13 +191,17 @@ dorită), legătura casă–depozit prin **Tip operație**, transferul mărfii d
   din acele magazine.
 - [ ] **În alte magazine** arată și produsele cu 0 aici, dar cu stoc în altă parte; **În stoc aici**
   arată doar produsele cu stoc pozitiv în magazinul curent; a doua apăsare scoate filtrul.
-- [ ] Fereastra de informații (**⋮ → Informații**) listează magazinul curent și celelalte magazine, fără
-  depozitul central.
+- [ ] Fereastra de informații (**⋮ → Informații**) listează magazinul curent pe primul rând și
+  celelalte magazine, fără depozitul central.
+- [ ] Pe o casă cu **Permiteți livrarea mai târziu** și alt **Depozit** decât cel al **Tipului de
+  operație**: eticheta arată stocul din **Depozit**, acel depozit nu intră în `+N`, iar în fereastra de
+  informații apare o singură dată, pe primul rând.
 - [ ] O vânzare sau o recepție validată în alt magazin schimbă `+N` pe casa deschisă, fără
   reîncărcarea paginii.
 - [ ] Pe o casă cu **Cantitate afișată = Disponibil**, o rezervare într-un alt magazin scade cifra
   acelui magazin.
-- [ ] Fără conexiune, **Informații** deschide fereastra cu mesajul „Fără conexiune…” și cifrele pe magazine.
+- [ ] Fără conexiune, **Informații** deschide fereastra cu mesajul „Fără conexiune…” și cifrele pe
+  magazine, cu magazinul curent îngroșat pe primul rând.
 - [ ] Cu bifa debifată, cifra `+N` și butoanele de filtrare dispar.
 
 ## 9. Mesaje de eroare frecvente
@@ -198,7 +209,7 @@ dorită), legătura casă–depozit prin **Tip operație**, transferul mărfii d
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | Nu apare `+N` pe carduri și nici butoanele de filtrare | Bifa **Arată stocul celorlalte magazine** nu e activă, **Afișează stocul** e debifat, sau nu există alt magazin (o singură casă și **Magazine** gol) | Activați setarea; alegeți magazinele în **Magazine** dacă firma are o singură casă; reîncărcați POS-ul |
-| Un magazin lipsește din total | Casa lui are **Tip operație** din alt depozit, sau a fost ales explicit un set de **Magazine** fără el | Verificați **Tip operație** al casei acelui magazin sau completați **Magazine** |
+| Un magazin lipsește din total | Depozitul casei lui e altul (**Tip operație** din alt depozit sau, cu **Permiteți livrarea mai târziu**, alt **Depozit**), sau a fost ales explicit un set de **Magazine** fără el | Verificați **Tip operație** și **Depozit** pe casa acelui magazin sau completați **Magazine** |
 | Depozitul central apare în fereastra de informații sau în total | A fost ales în **Magazine** | Scoateți-l din **Magazine**, dacă nu trebuie oferit clienților |
 | Fereastra de informații arată alte cifre decât eticheta | Fereastra standard arată cantitatea disponibilă și prognozată; eticheta urmează **Cantitate afișată** | Comportament standard; alegeți **Disponibil** pe casă dacă vreți aceeași cifră |
 | „Fără conexiune: cifrele sunt cele încărcate la deschiderea sesiunii.” | Serverul nu răspunde | Mesaj informativ; cifrele pot fi în urmă față de stocul real până la revenirea conexiunii |
@@ -235,8 +246,9 @@ Regenerare:
   card): în Odoo 19 cardul nu are un buton de informații propriu.
 - Fără conexiune, cifrele pot fi depășite; casierul confirmă telefonic înainte să trimită clientul în
   alt magazin.
-- Legătura casă–magazin se face prin depozitul **Tipului de operație**: la configurare, verificați-o
-  pentru fiecare casă.
+- Legătura casă–magazin se face prin **depozitul casei**: depozitul **Tipului de operație** sau, cu
+  **Permiteți livrarea mai târziu**, câmpul **Depozit**. La configurare, verificați-o pentru fiecare
+  casă.
 
 ---
 

@@ -22,9 +22,9 @@ Transport Change
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_transport_change/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-61%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-64%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_transport_change
-    :alt: 61 automated tests · 79% code coverage
+    :alt: 64 automated tests · 79% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -58,6 +58,12 @@ added to the ``data`` list of the module's ``__manifest__.py`` and the
 module version is increased. All the configurations of one repository go
 into a single commit, pushed to the branch.
 
+**One file per configuration**: the first configuration of a model on a
+repository writes ``data/<model>.csv``; the next ones write
+``data/<model>-<id>.csv``, so two configurations of the same model do
+not overwrite each other. The name is stored in **Export File** at the
+first successful export and reused afterwards.
+
 **Trace in the chatter**: each configuration keeps the generated CSV as
 an attachment in its chatter, with the result of the push. A rejected
 push is reported as a failure and **Last Export** is updated only for
@@ -72,12 +78,9 @@ Limitations
 -----------
 
 - The export format is CSV only.
-- The file is named after the model (``data/<model>.csv``): two
-  configurations of the same model on the same repository write the same
-  file, and only the last one is kept.
-- Only HTTPS with a user name and token works. The **SSH Key**
-  credential type, the **SSH Private Key** field and the **Local Path**
-  field are stored but not used.
+- Only HTTPS with a user name and token works (the default of a new
+  repository). The **SSH Key** credential type, the **SSH Private Key**
+  field and the **Local Path** field are stored but not used.
 - A configuration cannot be exported without a repository: there is no
   plain download of the CSV.
 - The target ``__manifest__.py`` is rewritten from its parsed content,
@@ -107,9 +110,9 @@ repository:
 - **Git URL**: the HTTPS address of the repository;
 - **Branch**: the branch the changes are pushed to (it is created on the
   first push if it does not exist);
-- **Credential Type**: **HTTPS** (a new repository defaults to **SSH
-  Key**, which is not used), with **Git Username** and a token with
-  write access in **Git Token / Password**.
+- **Credential Type**: **HTTPS** (the default; **SSH Key** is not used),
+  with **Git Username** and a token with write access in **Git Token /
+  Password**.
 
 |Repository form: Module Code, Git URL, Branch, Credential Type HTTPS
 and the masked token highlighted|
@@ -130,25 +133,30 @@ repository and the Generate File button highlighted|
 ~~~~~~~~~
 
 Click **Generate File**. The repository is cloned in a temporary folder,
-the CSV is written to ``<module>/data/<model>.csv``, added to the
-``data`` list of the module's ``__manifest__.py``, the module version is
-increased, and the change is committed and pushed to the branch. A
-notification confirms the result: **Exports completed**, or **Exports
-failed** when the clone or the push did not succeed.
+the CSV is written to ``<module>/data/<model>.csv``
+(``<model>-<id>.csv`` for a second configuration of the same model on
+the same repository; the name is kept in **Export File** after the first
+export), added to the ``data`` list of the module's ``__manifest__.py``,
+the module version is increased, and the change is committed and pushed
+to the branch. A notification confirms the result: **Exports
+completed**, or **Exports failed** when the clone or the push did not
+succeed.
 
 |The Exports completed notification after Generate File|
 
 4. Check the result
 ~~~~~~~~~~~~~~~~~~~
 
-The form is not reloaded after the export: open the configuration again.
-**Last Export** shows when the push reached the repository, and the
-chatter holds the generated CSV and the result of the push (**[Git]
-Commit & push succeeded on ...** or **[Git] Push failed on ...** /
-**[Git] Repository clone failed: ...**).
+The form is reloaded after the export. **Last Export** shows when the
+push reached the repository, **Export File** shows the name of the file
+written in the repository (it appears after the first successful export
+and is reused by the next exports), and the chatter holds the generated
+CSV and the result of the push (**[Git] Commit & push succeeded on ...**
+or **[Git] Push failed on ...** / **[Git] Repository clone failed:
+...**).
 
-|Configuration reopened: Last Export filled in, and in the chatter the
-attached CSV and the commit and push message|
+|Configuration after the export: Last Export filled in, and in the
+chatter the attached CSV and the commit and push message|
 
 The CSV starts with the External ID column; relational fields are
 written as ``field/id`` columns with the external IDs of the related
@@ -169,11 +177,13 @@ updated instead of duplicated.
 
 In the list of configurations, select them and use **Actions > Export
 CSV**. The configurations of one repository go into a single commit,
-with a single version bump. No notification is shown and the list is not
-reloaded: reload the page and check **Last Export** and the chatter of
-each configuration before running the export again (each run makes
-another commit and another version bump). Use **Export CSV**, not the
-standard **Export**, which only downloads a file.
+with a single version bump. The same notification is shown and the list
+is reloaded: check **Last Export** and the chatter of each
+configuration. If a configuration has no records or no fields, nothing
+is pushed and the error names the configuration. If one repository
+fails, the others are still pushed and the failure is written in the
+chatter of its configurations. Use **Export CSV**, not the standard
+**Export**, which only downloads a file.
 
 |Configurations list with two rows selected and the Actions menu open on
 Export CSV|
@@ -181,11 +191,44 @@ Export CSV|
 .. |Repository form: Module Code, Git URL, Branch, Credential Type HTTPS and the masked token highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/01_depozit_git.png
 .. |Configuration form: Model Partner Tags, the Color, Name and Category fields, the domain Name contains Distribuitori with 3 records, the Git repository and the Generate File button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/02_configurare_export.png
 .. |The Exports completed notification after Generate File| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/03_rezultat_export.png
-.. |Configuration reopened: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
+.. |Configuration after the export: Last Export filled in, and in the chatter the attached CSV and the commit and push message| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/04_jurnal_export.png
 .. |Configurations list with two rows selected and the Actions menu open on Export CSV| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transport_change/static/description/en/05_export_din_lista.png
 
 Changelog
 =========
+
+19.0.0.1.12 (2026-12-22)
+------------------------
+
+- Two configurations of the same model on the same repository wrote the
+  same CSV file, so the second one overwrote the first. The first
+  configuration keeps ``data/<model>.csv``; the others write
+  ``data/<model>-<id>.csv``. The name is stored in the new **Export
+  File** field at the first successful export, so deleting another
+  configuration does not change it.
+- **Actions > Export CSV** in the list showed no notification. It now
+  shows the same notification as the form, and both the form and the
+  list are reloaded after the export.
+- An error on one repository (missing ``__manifest__.py``) rolled back
+  the chatter and **Last Export** of the repositories already pushed.
+  The CSV files are now generated before the first push (a configuration
+  without records or fields stops the export, nothing is pushed), and a
+  write error on one repository is written in the chatter of its
+  configurations while the other repositories are still exported.
+- The **Model Name** field had the same label as **Model**, which logged
+  a warning at load.
+- The temporary clone is closed after the export, so no ``git`` child
+  process is left behind.
+- Choosing a model no longer replaces a name typed by the user.
+- A new repository defaults to the **HTTPS** credential type, the only
+  one that works.
+- Removed the unused **Export CSV** button inside the form sheet.
+
+19.0.0.1.11 (2026-12-11)
+------------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.0.1.10 (2026-12-06)
 ------------------------

@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 7 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 11 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:78%;background-color:#57B952;"></div>
       </div>
@@ -24,12 +24,12 @@
 </div>
 
 
-<div class="rounded-4 px-4 py-3 mb-4 text-center" style="background-color:#DEF1DD;color:#212529;">
-  <div class="mx-auto" style="font-size:16px;line-height:1.55;max-width:720px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
     <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-3 fw-bold text-decoration-none"
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
      style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
@@ -58,8 +58,8 @@
   <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
 </div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Finance teams need to know when invoices will really be paid. This module estimates the payments expected on open customer and vendor invoices up to an end date, from how fast each partner usually pays.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Generate the forecast</span><div>The <em>Generate payment forecast</em> menu opens a window with <em>End Date</em> and <em>Company</em>. <em>Compute forecast</em> stores a line for each posted, unpaid or partly paid invoice, bill or credit note due by that date.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Payment estimate</span><div>A partner's usual delay is the average payment time of its invoices from the last 365 days. If the invoice accounting date plus that delay falls after the end date, the line's <em>Payment amount</em> is zero; otherwise it is the open amount.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-bar-chart" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Report</span><div><em>Payment forecast report</em> lists partner, invoice, dates, amount and open amount in company currency, with form, pivot and graph views and grouping by <em>Days</em> and <em>Move type</em>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Snapshots</span><div>A manual run replaces the earlier <em>Custom</em> lines of its company. The wizard method <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">get_forecast_cron(days)</code> refreshes, for each company of the user, the snapshot labeled with that number of days; the scheduled action is not included.</div></div></div></li></ul>
-<p>The module depends on <em>Invoicing</em> and <em>Average Payment Period</em>, and the <em>Payment forecast</em> group sees the menus. The payment history comes from accounts with code 4111 (customers) or 401 (suppliers), as in the Romanian chart; a partner without history counts in full.</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Generate the forecast</span><div>The <em>Generate payment forecast</em> menu opens a window with <em>End Date</em> and <em>Company</em>. <em>Compute forecast</em> stores a line for each posted, unpaid or partly paid invoice, bill or credit note due by that date and opens the report on that run.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Payment estimate</span><div>A partner's usual delay is the average payment time of its invoices from the last 365 days, weighted by amount. If the invoice accounting date plus that delay falls after the end date, the line's <em>Payment amount</em> is zero; otherwise it is the open amount.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-bar-chart" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Report</span><div><em>Payment forecast report</em> lists partner, invoice, dates, amount and open amount in company currency, with form, pivot and graph views and grouping by <em>Days</em> and <em>Move type</em>.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Snapshots</span><div>A manual run replaces the earlier <em>Custom</em> lines of its company. The scheduled action <em>Payment forecast: 60 days</em> refreshes daily, for each company, the snapshot labeled <em>60</em>; other horizons use <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">get_forecast_cron(days)</code>.</div></div></div></li></ul>
+<p>The module depends on <em>Invoicing</em> and <em>Average Payment Period</em>, and the <em>Payment forecast</em> group sees the menus. The payment history comes from the receivable (customers) and payable (suppliers) accounts, on any chart of accounts; a partner without history counts in full.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
@@ -68,7 +68,7 @@
 <li>Go to <strong>Invoicing &gt; Reporting &gt; Payment forecast &gt; Generate payment forecast</strong>
    (<strong>Accounting &gt; Reporting &gt; ...</strong> with the Enterprise Accounting app).</li>
 <li>In <strong>Payment Forecast Wizard</strong>, set the <strong>End Date</strong> (the forecast horizon) and the
-   <strong>Company</strong>, then press <strong>Compute forecast</strong>.</li>
+   <strong>Company</strong>, then press <strong>Compute forecast</strong>. The report opens on the lines of this run.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -81,8 +81,8 @@
   </div>
 </div>
 <p>For each posted, unpaid or partly paid invoice, vendor bill or credit note due by the end date,
-the module takes the partner's average payment delay (accounting date to payment date, on
-its fully reconciled invoices of the last 365 days). If the accounting date plus that delay falls
+the module takes the partner's average payment delay (accounting date to payment date, weighted by
+amount, on its fully reconciled invoices of the last 365 days). If the accounting date plus that delay falls
 after the end date, the <strong>Payment amount</strong> is 0; otherwise it is the open amount. A partner without payment
 history counts in full. A new manual run replaces the previous <em>Custom</em> lines of the same company.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Reading the <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">report</span></h2>
@@ -148,24 +148,33 @@ history counts in full. A new manual run replaces the previous <em>Custom</em> l
   </div>
 </div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Scheduled <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">forecast</span></h2>
-<p>The module does not install a scheduled action. To refresh a forecast on a fixed horizon, create
-one in <strong>Settings &gt; Technical &gt; Automation &gt; Scheduled Actions</strong> on the model
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">payment.forecast.wizard</code>, with the code <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">model.get_forecast_cron(60)</code> (60 = horizon in days). Each
-run replaces, for each company of the action's user, the lines whose <strong>Days</strong> is that number.</p>
+<p>The module installs the scheduled action <strong>Payment forecast: 60 days</strong>, which runs daily and
+replaces, for each company, the lines whose <strong>Days</strong> is 60. For another horizon, edit its code in
+<strong>Settings &gt; Technical &gt; Automation &gt; Scheduled Actions</strong> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">model.get_forecast_cron(60)</code>, 60 = horizon
+in days) or duplicate it.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limits</span></h2>
 <ul>
 <li>The delay is counted from the invoice accounting date, not from the due date. A payment
   expected after the end date gives 0; it is not moved to a later period, and invoices due after the end date are
   left out.</li>
-<li>The payment history only uses accounts whose code contains 4111 (customers) or 401 (suppliers),
-  as in the Romanian chart of accounts. Partners on other receivable or payable accounts count in
-  full.</li>
+<li>The payment history uses the receivable and payable accounts of the invoices; partners whose
+  invoices are not reconciled with their payments count in full.</li>
 <li>Amounts are in company currency at the invoice rate. Unreconciled down payments do not reduce
   the open amount.</li>
 </ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
+<ul>
+<li>A scheduled action <em>Payment forecast: 60 days</em> is installed and runs daily for every company,
+  also those OdooBot is not a member of.</li>
+<li>The report has its own form, pivot and graph views; <em>Compute forecast</em> opens the report on the
+  manual run, and the list shows the <em>Days</em> column.</li>
+<li>The payment history uses the receivable and payable accounts by type, so it works with any chart
+  of accounts (it matched codes containing 4111 or 401). A partner's delay is weighted by the
+  invoice amounts.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-01)</span></h2>
 <ul>
 <li>Forecast lines show their invoice number as title, instead of a technical record name.</li>
@@ -331,7 +340,7 @@ run replaces, for each company of the action's user, the lines whose <strong>Day
               <span class="d-block" style="font-size:13px;color:#3d4752;">Accounting</span>
             </span>
           </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery form invoice</p>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Create delivery from invoice</p>
         </div>
       </a>
     </div>
