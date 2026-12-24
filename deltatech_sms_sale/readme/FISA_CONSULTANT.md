@@ -60,7 +60,8 @@ Modulul nu folosește conturi contabile și nu generează note contabile. Datele
 2. Pentru IAP, verificați contul de SMS și creditul lui în **Setări → Tehnic → IAP → Conturi IAP** (modul dezvoltator);
    creditul se cumpără din contul Odoo al companiei.
 3. Deschideți **Vânzări → Configurare → Setări**: cele două opțiuni SMS sunt bifate implicit, cu șabloanele modulului
-   (Pasul 1).
+   (Pasul 1). Fără aplicația **Vânzări** (`sale_management`), aceleași opțiuni sunt în aplicația **Setări**, fila
+   **Vânzări**.
 4. Adaptați textul șabloanelor la limba clienților (Pasul 2). Textele livrate sunt în engleză.
 5. Completați **Telefon** pe fișa clienților care trebuie să primească SMS.
 
@@ -68,10 +69,12 @@ Modulul nu folosește conturi contabile și nu generează note contabile. Datele
 
 ### Pasul 1 — Activarea SMS-urilor în setările Vânzări
 
-Deschideți **Vânzări → Configurare → Setări**, secțiunea **Oferte și Comenzi**, lângă confirmarea online a comenzii. Modulul adaugă două opțiuni, valabile
+Deschideți **Vânzări → Configurare → Setări**, secțiunea **Oferte și Comenzi**, lângă confirmarea online a comenzii (fără `sale_management`: aplicația **Setări**,
+fila **Vânzări**). Modulul adaugă două opțiuni, valabile
 pentru compania curentă:
 
-- **SMS plasare comandă vânzare** — SMS trimis odată cu e-mailul de confirmare a comenzii;
+- **SMS plasare comandă vânzare** — SMS trimis odată cu e-mailul de confirmare a comenzii. Pentru o comandă deja
+  confirmată nu se trimite, dacă SMS-ul de confirmare e bifat și are șablon;
 - **SMS Confirmare comandă vânzare** — SMS trimis la confirmarea comenzii.
 
 Fiecare opțiune bifată cere un **Șablon SMS** (câmp obligatoriu cât timp opțiunea e bifată); lista arată doar șabloanele
@@ -144,7 +147,7 @@ facturat de Odoo.
 | `sale` / `sale_management` | Comanda de vânzare, confirmarea și pagina de setări Vânzări |
 | `sms` | Șabloanele SMS, trimiterea prin IAP, lista SMS și mesajele SMS din chatter |
 | `sales_team` | Grupul Vânzări: Administrator, care primește drepturi pe șabloanele SMS ale comenzilor |
-| `website_sale` / plata online (opțional) | Confirmarea online care trimite e-mailul de confirmare și deci ambele SMS-uri |
+| `website_sale` / plata online (opțional) | Confirmarea online care trimite e-mailul de confirmare; clientul primește un singur SMS, cel de confirmare |
 
 **Ce e automat:** trimiterea SMS-ului la confirmare și la e-mailul de confirmare, înregistrarea lui în chatter.
 **Ce rămâne manual:** textul șabloanelor și traducerile lor, completarea telefonului pe clienți, creditul IAP,
@@ -158,6 +161,7 @@ Limitări:
 ## 8. Verificări pentru consultant
 
 - [ ] Pagina **Vânzări → Configurare → Setări** arată cele două opțiuni SMS, bifate, cu șabloanele completate.
+- [ ] Fără `sale_management`, cele două opțiuni SMS apar în aplicația **Setări**, fila **Vânzări**.
 - [ ] Debifarea unei opțiuni ascunde câmpul ei de șablon; cu opțiunea bifată, șablonul e obligatoriu la salvare.
 - [ ] Textul șabloanelor e adaptat la limba clienților și se previzualizează corect (butonul **Previzualizare**).
 - [ ] Confirmarea unei oferte pentru un client cu telefon pune în chatter un mesaj SMS cu textul de confirmare.
