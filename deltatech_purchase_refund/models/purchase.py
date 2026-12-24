@@ -43,7 +43,8 @@ class PurchaseOrderLine(models.Model):
 
     def _prepare_account_move_line(self, move=False):
         res = super()._prepare_account_move_line(move)
-        if move and move.move_type == "in_refund":
+        # sections, notes and some down payments have no unit of measure: they keep the standard quantity
+        if move and move.move_type == "in_refund" and self.product_uom_id:
             if self.product_id.purchase_method == "purchase":
                 qty = self.qty_invoiced - self.product_qty
             else:
@@ -51,11 +52,9 @@ class PurchaseOrderLine(models.Model):
             if float_compare(qty, 0.0, precision_rounding=self.product_uom_id.rounding) <= 0:
                 qty = 0.0
             res["quantity"] = qty
-        # fix the balance
-
-        res["balance"] = self.currency_id._convert(
-            self.price_unit_discounted * res["quantity"],
-            self.company_id.currency_id,
-            round=False,
-        )
+        if move:
+            # purchase_stock computes the balance from the quantity to invoice of the order line.
+            # Written on an existing document it is kept as it is, whatever the quantity set above,
+            # and the amount in foreign currency stays zero: let the accounting compute both.
+            res.pop("balance", None)
         return res

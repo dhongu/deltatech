@@ -1,3 +1,8 @@
+## 19.0.0.0.5 (2026-12-24)
+
+- Fixed: duplicating a done manufacturing order copied its validation date to the
+  new, unfinished order.
+
 ## 19.0.0.0.4 (2026-10-17)
 
 - Fixed MRPDATE-001: the validation date was written on every *Mark as Done*
