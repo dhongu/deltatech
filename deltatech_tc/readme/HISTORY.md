@@ -1,3 +1,14 @@
+## 19.0.1.4.0 (2026-12-24)
+
+- **The station's printers are known in Odoo**: Terrabit Connect with the **Labels** feature on sends
+  the printers it can use at heartbeat (key `printers`); the station form lists them in the
+  **Printers** tab. The list is read-only and follows the station: no key keeps the previous
+  list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200 printers): unusable entries are
+  skipped with a warning in the log, and the heartbeat still succeeds.
+- Feature modules read the list from `station.printer_ids` (`deltatech_print_queue` offers it when a
+  printer is defined).
+
 ## 19.0.1.3.0 (2026-12-02)
 
 - **A repeated error keeps one job**: when a job fails with the same error as an earlier job in
