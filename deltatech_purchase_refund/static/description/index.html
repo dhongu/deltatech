@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -53,15 +58,106 @@
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Features:</p>
 <ul>
 <li>Detect negative quantities to invoice on the purchase order</li>
-<li>Open the bill as a vendor credit note instead of a regular bill</li>
-<li>Post positive quantities on the refund line, with the balance recomputed in company currency</li>
+<li>Propose a vendor credit note, instead of a regular bill, for the new document created from the order</li>
+<li>Fill the refund line with positive quantities, with the same amounts and signs as a credit note entered by hand</li>
 <li>Select the originating purchase order directly on the vendor credit note form</li>
 </ul>
 </li>
 </ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>Use the module when a purchase order is invoiced in excess: goods already billed were returned to
+the vendor, or the ordered quantity was reduced after the bill.</p>
+<p><strong>1. Check the purchase order.</strong> In <em>Purchase &gt; Orders &gt; Purchase Orders</em>, open the order and compare
+the quantities on the line: 10 units are billed, only 7 are still received. Then click <em>Vendor Bills</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Purchase order with 10 units billed and 7 received, and the Vendor Bills button" src="en/01_comanda_dupa_retur.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Purchase order with 10 units billed and 7 received, and the Vendor Bills button</span>
+  </div>
+</div>
+<p><strong>2. Create the credit note.</strong> From the bill, click <em>New</em>. Because the order is invoiced in excess, the
+new document is a vendor credit note. Set the <em>Bill Date</em> and the <em>Bill Reference</em> from the vendor's
+document: the date is prefilled with the expected arrival of the order.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="New vendor credit note with the empty Purchase Order field" src="en/02_nota_credit_noua.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">New vendor credit note with the empty Purchase Order field</span>
+  </div>
+</div>
+<p><strong>3. Select the purchase order.</strong> Choose the order in the <em>Purchase Order</em> field. The lines are added
+with the quantity invoiced in excess, as positive values. Compare the total with the vendor's
+document, delete the lines with a zero quantity, then click <em>Confirm</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Vendor credit note filled with 3 units and its total" src="en/03_nota_credit_completata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Vendor credit note filled with 3 units and its total</span>
+  </div>
+</div>
+<p><strong>4. Check the journal entry.</strong> The expense (or stock) and the deductible VAT decrease, and so does the
+amount due to the vendor. With the Romanian chart of accounts the entry is reversed with negative
+amounts on the same side.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Posted vendor credit note, Journal Items tab: 604000 debit -300 lei, 442600 VAT deductible debit -63 lei, 401100 credit -363 lei" src="en/04_nota_contabila.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Posted vendor credit note, Journal Items tab: 604000 debit -300 lei, 442600 VAT deductible debit -63 lei, 401100 credit -363 lei</span>
+  </div>
+</div>
+<p><strong>5. Check the order again.</strong> The billed quantity is now equal to the received one.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Purchase order with 7 units received and 7 billed" src="en/05_comanda_dupa_nota_credit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Purchase order with 7 units received and 7 billed</span>
+  </div>
+</div>
+<p><strong>Foreign currency.</strong> The credit note takes the currency of the order. Odoo proposes the exchange rate
+of the credit note date; if you need the rate of the original bill, set it on the draft document
+before you confirm it. Set the date and select the order first: changing the date or the currency
+resets the rate.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Posted credit note in EUR at 1 RON = 0.200000 EUR: 604000 -90 EUR / -450 lei, 442600 -18.90 EUR / -94.50 lei, 401100 108.90 EUR / -544.50 lei" src="en/06_nota_contabila_valuta.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Posted credit note in EUR at 1 RON = 0.200000 EUR: 604000 -90 EUR / -450 lei, 442600 -18.90 EUR / -94.50 lei, 401100 108.90 EUR / -544.50 lei</span>
+  </div>
+</div>
+<p><strong>Invoicing policy.</strong> For products invoiced on received quantities, the excess appears after the
+return. For products invoiced on ordered quantities, it appears after you reduce the quantity on the
+order.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>The vendor credit note filled from a purchase order line gets the right sign: its total was
+  negative and the expense was debited instead of credited (dhongu/deltatech#4121).</li>
+<li>An order line added to a vendor bill or credit note in a foreign currency keeps its amount in
+  that currency, instead of zero.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-15)</span></h2>
 <ul>
 <li>Opening the vendor bills from a purchase order with negative quantities to invoice

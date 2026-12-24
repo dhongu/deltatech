@@ -19,18 +19,22 @@ Refund Purchase
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_purchase_refund
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_purchase_refund/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_purchase_refund
     :alt: 3 automated tests · 85% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 - Features:
 
   - Detect negative quantities to invoice on the purchase order
-  - Open the bill as a vendor credit note instead of a regular bill
-  - Post positive quantities on the refund line, with the balance
-    recomputed in company currency
+  - Propose a vendor credit note, instead of a regular bill, for the new
+    document created from the order
+  - Fill the refund line with positive quantities, with the same amounts
+    and signs as a credit note entered by hand
   - Select the originating purchase order directly on the vendor credit
     note form
 
@@ -39,8 +43,79 @@ Refund Purchase
 .. contents::
    :local:
 
+Usage
+=====
+
+Use the module when a purchase order is invoiced in excess: goods
+already billed were returned to the vendor, or the ordered quantity was
+reduced after the bill.
+
+**1. Check the purchase order.** In *Purchase > Orders > Purchase
+Orders*, open the order and compare the quantities on the line: 10 units
+are billed, only 7 are still received. Then click *Vendor Bills*.
+
+|Purchase order with 10 units billed and 7 received, and the Vendor
+Bills button|
+
+**2. Create the credit note.** From the bill, click *New*. Because the
+order is invoiced in excess, the new document is a vendor credit note.
+Set the *Bill Date* and the *Bill Reference* from the vendor's document:
+the date is prefilled with the expected arrival of the order.
+
+|New vendor credit note with the empty Purchase Order field|
+
+**3. Select the purchase order.** Choose the order in the *Purchase
+Order* field. The lines are added with the quantity invoiced in excess,
+as positive values. Compare the total with the vendor's document, delete
+the lines with a zero quantity, then click *Confirm*.
+
+|Vendor credit note filled with 3 units and its total|
+
+**4. Check the journal entry.** The expense (or stock) and the
+deductible VAT decrease, and so does the amount due to the vendor. With
+the Romanian chart of accounts the entry is reversed with negative
+amounts on the same side.
+
+|Posted vendor credit note, Journal Items tab: 604000 debit -300 lei,
+442600 VAT deductible debit -63 lei, 401100 credit -363 lei|
+
+**5. Check the order again.** The billed quantity is now equal to the
+received one.
+
+|Purchase order with 7 units received and 7 billed|
+
+**Foreign currency.** The credit note takes the currency of the order.
+Odoo proposes the exchange rate of the credit note date; if you need the
+rate of the original bill, set it on the draft document before you
+confirm it. Set the date and select the order first: changing the date
+or the currency resets the rate.
+
+|Posted credit note in EUR at 1 RON = 0.200000 EUR: 604000 -90 EUR /
+-450 lei, 442600 -18.90 EUR / -94.50 lei, 401100 108.90 EUR / -544.50
+lei|
+
+**Invoicing policy.** For products invoiced on received quantities, the
+excess appears after the return. For products invoiced on ordered
+quantities, it appears after you reduce the quantity on the order.
+
+.. |Purchase order with 10 units billed and 7 received, and the Vendor Bills button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_refund/static/description/en/01_comanda_dupa_retur.png
+.. |New vendor credit note with the empty Purchase Order field| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_refund/static/description/en/02_nota_credit_noua.png
+.. |Vendor credit note filled with 3 units and its total| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_refund/static/description/en/03_nota_credit_completata.png
+.. |Posted vendor credit note, Journal Items tab: 604000 debit -300 lei, 442600 VAT deductible debit -63 lei, 401100 credit -363 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_refund/static/description/en/04_nota_contabila.png
+.. |Purchase order with 7 units received and 7 billed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_refund/static/description/en/05_comanda_dupa_nota_credit.png
+.. |Posted credit note in EUR at 1 RON = 0.200000 EUR: 604000 -90 EUR / -450 lei, 442600 -18.90 EUR / -94.50 lei, 401100 108.90 EUR / -544.50 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_refund/static/description/en/06_nota_contabila_valuta.png
+
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-24)
+-----------------------
+
+- The vendor credit note filled from a purchase order line gets the
+  right sign: its total was negative and the expense was debited instead
+  of credited (dhongu/deltatech#4121).
+- An order line added to a vendor bill or credit note in a foreign
+  currency keeps its amount in that currency, instead of zero.
 
 20.0.1.0.3 (2026-10-15)
 -----------------------
