@@ -3,7 +3,7 @@
 {
     "name": "MRP Validation Date",
     "summary": "Validation date on production order",
-    "version": "20.0.0.0.4",
+    "version": "20.0.0.0.5",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Manufacturing",

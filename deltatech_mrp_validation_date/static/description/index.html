@@ -126,12 +126,18 @@ giving production managers a reliable audit trail of order completion times.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmed backorder for the remaining 4 shelves, with an empty Validation Date</span>
   </div>
 </div>
-<p>Duplicating a done order copies its <strong>Validation Date</strong> to the new order, and
-<strong>Set to In Progress</strong> keeps the old date; it is
-rewritten when the order is finished.</p>
+<p><strong>Set to In Progress</strong> on a done order clears the <strong>Validation Date</strong>; it is set
+again when the order is finished. A duplicated order starts without a date.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>Fixed: duplicating a done manufacturing order copied its validation date to the
+  new, unfinished order.</li>
+<li>Fixed: <em>Set to In Progress</em> kept the validation date on the reopened order, and
+  a backorder made from it inherited the date.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-03)</span></h2>
 <ul>
 <li>Fixed MRPDATE-001: the validation date was written on every <em>Mark as Done</em>

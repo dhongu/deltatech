@@ -17,10 +17,10 @@ Responsabilul de producție vrea să știe în ce zi a fost declarată finalizat
 producție. Modulul adaugă pe comanda de producție câmpul **Data validare**, completat automat cu
 ziua în care comanda ajunge în starea **Efectuat**. Câmpul nu se completează de mână pe formular.
 
-Data se scrie doar la finalizarea efectivă. Dacă la apăsarea butonului **Produce** Odoo deschide
-mai întâi o întrebare (restanță sau diferențe de consum) și utilizatorul renunță, comanda rămâne
-nefinalizată, iar data nu se scrie. Excepțiile (comenzi duplicate sau readuse în lucru) sunt în
-secțiunea 9.
+Data apare doar pe comenzile finalizate efectiv. Dacă la apăsarea butonului **Produce** Odoo
+deschide mai întâi o întrebare (restanță sau diferențe de consum) și utilizatorul renunță, comanda
+rămâne nefinalizată, iar câmpul rămâne gol. O comandă duplicată pornește fără dată, iar una readusă
+în lucru cu **Setează în curs** o pierde până la o nouă finalizare.
 
 ## 2. Bază legală și context
 
@@ -122,6 +122,8 @@ influențează data mișcărilor de stoc și nici data înregistrărilor.
 despre restanță sau consum și la finalizarea mai multor comenzi din listă, cu acțiunea **Marchează
 ca Efectuat**.
 
+Data se golește automat la **Setează în curs** și nu se copiază la duplicare.
+
 **Ce rămâne manual:** completarea cantității produse și apăsarea butonului **Produce**.
 
 ## 8. Verificări pentru consultant
@@ -132,6 +134,9 @@ ca Efectuat**.
 - [ ] După **Creați restanță**, comanda este **Efectuat** și are data de azi, iar restanța are
       câmpul gol.
 - [ ] La **Produce** cu toată cantitatea, comanda trece direct în **Efectuat**, cu data de azi.
+- [ ] Duplicatul unei comenzi efectuate are **Data validare** goală.
+- [ ] După **Setează în curs** pe o comandă efectuată (cu drept de administrator), **Data validare**
+      se golește; la o nouă finalizare primește ziua respectivă.
 - [ ] Câmpul **Data validare** nu se poate modifica pe formular.
 
 ## 9. Mesaje de eroare frecvente
@@ -142,7 +147,7 @@ Modulul nu afișează mesaje de eroare proprii. Situații întâlnite:
 |---|---|---|
 | **Data validare** e goală deși s-a apăsat **Produce** | S-a renunțat la întrebarea despre restanță sau consum, deci comanda nu e finalizată | Apăsați din nou **Produce** și confirmați |
 | **Data validare** e goală pe o comandă efectuată | Comanda a fost finalizată înainte de instalarea modulului | Folosiți câmpul standard **Dată sfârșit** |
-| O comandă nefinalizată are **Data validare** completată | Comanda a fost duplicată dintr-una efectuată, readusă în lucru cu **Setează în curs** sau atinsă de versiunile dinainte de 20.0.0.0.4 | Data se rescrie corect la finalizare; până atunci luați în calcul starea comenzii. O restanță creată dintr-o comandă readusă în lucru preia și ea data veche, până la finalizare |
+| O comandă nefinalizată are **Data validare** completată | Data provine din versiunile dinainte de 20.0.0.0.5: comandă duplicată, readusă în lucru sau cu o întrebare abandonată | Data se rescrie corect la finalizare; până atunci luați în calcul starea comenzii |
 
 ## 10. Capturi de ecran
 

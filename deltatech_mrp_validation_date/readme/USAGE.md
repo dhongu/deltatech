@@ -25,6 +25,5 @@
 
 ![Confirmed backorder for the remaining 4 shelves, with an empty Validation Date](static/description/en/04_restanta_fara_data.png)
 
-Duplicating a done order copies its **Validation Date** to the new order, and
-**Set to In Progress** keeps the old date; it is
-rewritten when the order is finished.
+**Set to In Progress** on a done order clears the **Validation Date**; it is set
+again when the order is finished. A duplicated order starts without a date.

@@ -84,9 +84,9 @@ Create Backorder (highlighted), Close Production and Discard|
 |Confirmed backorder for the remaining 4 shelves, with an empty
 Validation Date|
 
-Duplicating a done order copies its **Validation Date** to the new
-order, and **Set to In Progress** keeps the old date; it is rewritten
-when the order is finished.
+**Set to In Progress** on a done order clears the **Validation Date**;
+it is set again when the order is finished. A duplicated order starts
+without a date.
 
 .. |Confirmed manufacturing order with 6 of 10 shelves produced: the Validation Date field is empty and the Produce button is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/01_comanda_confirmata.png
 .. |Dialog You produced less than the initial demand, with the buttons Create Backorder (highlighted), Close Production and Discard| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_validation_date/static/description/en/02_intrebare_restanta.png
@@ -95,6 +95,14 @@ when the order is finished.
 
 Changelog
 =========
+
+20.0.0.0.5 (2026-12-24)
+-----------------------
+
+- Fixed: duplicating a done manufacturing order copied its validation
+  date to the new, unfinished order.
+- Fixed: *Set to In Progress* kept the validation date on the reopened
+  order, and a backorder made from it inherited the date.
 
 20.0.0.0.4 (2026-12-03)
 -----------------------

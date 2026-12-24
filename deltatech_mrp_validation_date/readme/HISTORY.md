@@ -1,3 +1,10 @@
+## 20.0.0.0.5 (2026-12-24)
+
+- Fixed: duplicating a done manufacturing order copied its validation date to the
+  new, unfinished order.
+- Fixed: *Set to In Progress* kept the validation date on the reopened order, and
+  a backorder made from it inherited the date.
+
 ## 20.0.0.0.4 (2026-12-03)
 
 - Fixed MRPDATE-001: the validation date was written on every *Mark as Done*
