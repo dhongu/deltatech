@@ -364,7 +364,8 @@ Registering a station
 
    |Station form PC Contabilitate: Ping and Download config in the
    header, Last Seen, TC Version 1.8.2, Operating System Windows 11,
-   Features and Fiscal Driver fiscalwire|
+   Features and Fiscal Driver fiscalwire; below, the Printers tab with
+   HP LaserJet M404, ZDesigner GK420t and Zebra Depozit|
 
 Verifying connectivity
 ----------------------
@@ -396,6 +397,22 @@ devices.
 
 |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with
 the simulated devices fiscal,terminal:demo and Fiscal Driver simulated|
+
+Printers of a station
+---------------------
+
+With the **Labels** feature on, Terrabit Connect (releases after 1.6.26)
+reports the printers it can use at heartbeat. The **Printers** tab of
+the station form lists them: the name, the connection (installed on the
+station or network), the identifier used in print jobs and what each one
+accepts (ZPL labels, PDF documents). The tab is hidden while the station
+has reported no printer. The list is read-only: to change it, change the
+printers on the workstation and wait for the next heartbeat. Turning the
+**Labels** feature off keeps the last reported list.
+
+|Station form PC Contabilitate, Printers tab: Zebra Depozit on the
+network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t
+installed on the station|
 
 Monitoring jobs
 ---------------
@@ -577,8 +594,9 @@ They appear automatically in the **Job Type** column of the job list
 once the feature module is installed.
 
 .. |Terrabit Connect Stations list: Casa 1 Magazin (test) highlighted with Simulation ticked, PC Contabilitate and Server ERP (the PostgreSQL agent, version 0.1.0)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/01_lista_statii.png
-.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/02_formular_statie.png
+.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire; below, the Printers tab with HP LaserJet M404, ZDesigner GK420t and Zebra Depozit| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/02_formular_statie.png
 .. |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with the simulated devices fiscal,terminal:demo and Fiscal Driver simulated| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/03_statie_simulata.png
+.. |Station form PC Contabilitate, Printers tab: Zebra Depozit on the network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t installed on the station| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/08_imprimante_statie.png
 .. |Terrabit Connect Jobs list: a Ping Done (green), an HTTP request (LAN) in Error (red), one Claimed (muted), a Ping Pending and three PostgreSQL query (LAN) pages on Server ERP, two Done and the third Pending| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/04_lista_joburi.png
 .. |An HTTP request (LAN) job in Error, Error tab open with the message returned by the station, Retry button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/05_job_eroare.png
 .. |Station Server ERP: Agent tc-postgresql (1), Features postgresql,pg:erp and PostgreSQL queries erp: articles, offers_since, orders_since (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/07_statie_postgresql.png
@@ -586,6 +604,20 @@ once the feature module is installed.
 
 Changelog
 =========
+
+20.0.1.7.0 (2026-12-24)
+-----------------------
+
+- **The station's printers are known in Odoo**: Terrabit Connect with
+  the **Labels** feature on sends the printers it can use at heartbeat
+  (key ``printers``); the station form lists them in the **Printers**
+  tab. The list is read-only and follows the station: no key keeps the
+  previous list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200
+  printers): unusable entries are skipped with a warning in the log, and
+  the heartbeat still succeeds.
+- Feature modules read the list from ``station.printer_ids``
+  (``deltatech_print_queue`` offers it when a printer is defined).
 
 20.0.1.6.0 (2026-12-02)
 -----------------------

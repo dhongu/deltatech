@@ -40,6 +40,11 @@ msgid "A PostgreSQL job needs either a query name or SQL, not both."
 msgstr ""
 
 #. module: deltatech_tc
+#: model:ir.model.constraint,message:deltatech_tc.constraint_deltatech_tc_station_printer_station_uid_uniq
+msgid "A station reports each printer only once."
+msgstr ""
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__api_key
 msgid "API Key"
 msgstr ""
@@ -52,6 +57,11 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__agent_name
 msgid "Agent"
+msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__uid
+msgid "Agent identifier"
 msgstr ""
 
 #. module: deltatech_tc
@@ -134,14 +144,21 @@ msgid "Company"
 msgstr ""
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__connection
+msgid "Connection"
+msgstr ""
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__create_uid
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__create_uid
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__create_date
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__create_date
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__create_date
 msgid "Created on"
 msgstr ""
 
@@ -156,7 +173,13 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__display_name
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__display_name
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__pdf
+msgid "Documents (PDF)"
 msgstr ""
 
 #. module: deltatech_tc
@@ -199,6 +222,13 @@ msgid "HTTP request (LAN)"
 msgstr ""
 
 #. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station_printer__uid
+msgid ""
+"How Terrabit Connect addresses the printer (sys:<name> or "
+"net:<host>:<port>)."
+msgstr ""
+
+#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__attempt_count
 msgid ""
 "How many times the job was handed to the station. A retry-safe job whose "
@@ -208,6 +238,7 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__id
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__id
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__id
 msgid "ID"
 msgstr ""
 
@@ -238,6 +269,11 @@ msgid "Jobs"
 msgstr ""
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__zpl
+msgid "Labels (ZPL)"
+msgstr ""
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__last_seen
 msgid "Last Seen"
 msgstr ""
@@ -245,12 +281,14 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__write_uid
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__write_uid
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__write_date
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__write_date
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -272,7 +310,13 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__name
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__name
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__name
 msgid "Name"
+msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_station_printer__connection__network
+msgid "Network"
 msgstr ""
 
 #. module: deltatech_tc
@@ -350,6 +394,22 @@ msgid "PostgreSQL query (LAN)"
 msgstr ""
 
 #. module: deltatech_tc
+#: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_station_printer__connection__system
+msgid "Printer installed on the station"
+msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__printer_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
+msgid "Printers"
+msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__printer_ids
+msgid "Printers the station can print on (reported at heartbeat)."
+msgstr ""
+
+#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__agent_name
 msgid "Program running on the station, as reported at heartbeat (e.g. tc-postgresql). Empty for the Terrabit Connect desktop app."
 msgstr ""
@@ -414,6 +474,7 @@ msgstr ""
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__station_id
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__station_id
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_job_search
 msgid "Station"
 msgstr ""
@@ -449,6 +510,11 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model,name:deltatech_tc.model_deltatech_tc_station
 msgid "Terrabit Connect Station"
+msgstr ""
+
+#. module: deltatech_tc
+#: model:ir.model,name:deltatech_tc.model_deltatech_tc_station_printer
+msgid "Terrabit Connect Station Printer"
 msgstr ""
 
 #. module: deltatech_tc
