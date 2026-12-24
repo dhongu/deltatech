@@ -1,0 +1,130 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_recent_records
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:08+0000\n"
+"PO-Revision-Date: 2026-12-24 12:08+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.xml:0
+msgid "Clear history"
+msgstr "Golește istoricul"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__res_id
+msgid "Document"
+msgstr "Document"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__res_model
+msgid "Document Model"
+msgstr "Model document"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "Earlier"
+msgstr "Mai devreme"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__last_visit
+msgid "Last Visit"
+msgstr "Ultima deschidere"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.xml:0
+msgid "Open now"
+msgstr "Deschis acum"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "Pin"
+msgstr "Fixează"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__pin_date
+msgid "Pin Date"
+msgstr "Data fixării"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "Pinned"
+msgstr "Fixate"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.xml:0
+#: code:addons/deltatech_recent_records/static/src/recent_records_provider.esm.js:0
+msgid "Recent records"
+msgstr "Istoric recent"
+
+#. module: deltatech_recent_records
+#: model:ir.model,name:deltatech_recent_records.model_deltatech_recent_record
+msgid "Recently Opened Record"
+msgstr "Înregistrare deschisă recent"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,help:deltatech_recent_records.field_deltatech_recent_record__pin_date
+msgid "Set while the record is pinned; pinned records are never trimmed"
+msgstr "Completată cât timp înregistrarea e fixată; cele fixate nu se șterg automat"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.xml:0
+msgid "The records you open will appear here."
+msgstr "Înregistrările pe care le deschizi vor apărea aici."
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "Today"
+msgstr "Astăzi"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "Unpin"
+msgstr "Anulează fixarea"
+
+#. module: deltatech_recent_records
+#: model:ir.model.fields,field_description:deltatech_recent_records.field_deltatech_recent_record__user_id
+msgid "User"
+msgstr "Utilizator"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "Yesterday"
+msgstr "Ieri"
+
+#. module: deltatech_recent_records
+#. odoo-javascript
+#: code:addons/deltatech_recent_records/static/src/recent_records_menu.esm.js:0
+msgid "just now"
+msgstr "chiar acum"
