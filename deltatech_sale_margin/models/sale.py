@@ -25,7 +25,9 @@ class SaleOrder(models.Model):
             for line in order.order_line:
                 if line.product_id and line.product_id.is_storable:
                     price_unit = line.price_reduce_taxexcl
-                    if price_unit and price_unit < line.purchase_price and line.purchase_price > 0:
+                    # sudo: the seller may have no access to the cost, only the warning is shown
+                    purchase_price = line.sudo().purchase_price
+                    if price_unit and price_unit < purchase_price and purchase_price > 0:
                         warning_message += _(
                             "The unit price of product %s is lower than the purchase price. The margin is negative."
                         ) % (line.product_id.display_name)
@@ -80,7 +82,8 @@ class SaleOrderLine(models.Model):
             if check_on_validate:
                 return res
             price_unit = self.price_reduce_taxexcl
-            if price_unit and price_unit < self.purchase_price and self.purchase_price > 0:
+            purchase_price = self.sudo().purchase_price
+            if price_unit and price_unit < purchase_price and purchase_price > 0:
                 warning = {
                     "title": _("Price Error!"),
                     "message": _("Do not sell below the purchase price."),
@@ -109,6 +112,17 @@ class SaleOrderLine(models.Model):
                 line.check_sale_price()
         return res
 
+    def _price_check_lines(self):
+        """The lines whose price can be checked now.
+
+        `write` also runs inside the recomputation of the amounts: the price computation writes
+        the technical price of the line. The subtotal is then still the old one, and reading
+        `price_reduce_taxexcl` there would store it as old subtotal / new quantity, for good. The
+        write that started the recomputation does the check, on the final amounts.
+        """
+        amounts = [self._fields[name] for name in ("price_subtotal", "price_reduce_taxexcl")]
+        return self.filtered(lambda line: not any(self.env.is_protected(field, line) for field in amounts))
+
     def check_sale_price(self):
         res = {}
         # daca in context este ignore_price_check atunci nu se verifica pretul
@@ -135,7 +149,7 @@ class SaleOrderLine(models.Model):
                 if self.order_id.website_id:
                     return res
 
-        for line in self.filtered(lambda li: li.qty_to_deliver):
+        for line in self._price_check_lines().filtered(lambda li: li.qty_to_deliver):
             if (
                 line.display_type in ("line_section", "line_note")
                 or line.product_type == "service"
@@ -154,15 +168,17 @@ class SaleOrderLine(models.Model):
                     message = _("Sale %s without price.") % line.product_id.name
                     line.order_id.message_post(body=message)
             price_unit = line.price_reduce_taxexcl
+            # sudo only for the cost: the groups below are those of the current user
+            purchase_price = line.sudo().purchase_price
             if price_unit:
-                if price_unit < line.purchase_price:
+                if price_unit < purchase_price:
                     if not self.env.user.has_group("deltatech_sale_margin.group_sale_below_purchase_price"):
                         raise UserError(_(f"You can not sell below the purchase price: {self[0].product_id.name}."))
                     else:
                         message = _("Sale %s under the purchase price.") % line.product_id.name
                         line.order_id.message_post(body=message)
 
-                margin = (price_unit - line.purchase_price) / price_unit * 100
+                margin = (price_unit - purchase_price) / price_unit * 100
                 if margin < margin_limit:
                     if not self.env.user.has_group("deltatech_sale_margin.group_sale_below_margin"):
                         raise UserError(_("You can not sell below margin: %s") % line.product_id.name)
