@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t
+        t-name="deltatech_sale_catalog_website.ImageCatalogZoomField"
+        t-inherit="web.ImageField"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//img" position="attributes">
+            <!-- .stop: opening the preview must not bubble to the catalog card's
+                 onGlobalClick, which would add/increment the order quantity. -->
+            <attribute name="t-on-click.stop">this.onImageClick</attribute>
+            <attribute name="role">button</attribute>
+            <!-- keyboard access: focusable, opens the preview on Enter / Space -->
+            <attribute name="tabindex">0</attribute>
+            <attribute name="t-on-keydown.stop">this.onImageKeydown</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="deltatech_sale_catalog_website.ImageZoomDialog">
+        <Dialog title="this.props.title" size="'lg'">
+            <div class="text-center">
+                <img t-att-src="this.props.src" class="img img-fluid" t-att-alt="this.props.title or 'Product'" />
+            </div>
+        </Dialog>
+    </t>
+
+</templates>

@@ -1,0 +1,10 @@
+{
+  "title": "Sales Catalog by Website Category",
+  "summary": "Browse the Sales catalog by the eCommerce categories",
+  "features": [
+    "Website categories tree in the catalog panel",
+    "Parent category includes its children",
+    "Full-size product image on click"
+  ],
+  "screenshot": {"file": "static/description/en/02_catalog_categorii_site.png", "crop": [160, 0, 520]}
+}
