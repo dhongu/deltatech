@@ -43,7 +43,8 @@ class PurchaseOrderLine(models.Model):
 
     def _prepare_account_move_line(self, move=False):
         res = super()._prepare_account_move_line(move)
-        if move and move.move_type == "in_refund":
+        # sections, notes and some down payments have no unit of measure: they keep the standard quantity
+        if move and move.move_type == "in_refund" and self.product_uom_id:
             if self.product_id.purchase_method == "purchase":
                 qty = self.qty_invoiced - self.product_qty
             else:

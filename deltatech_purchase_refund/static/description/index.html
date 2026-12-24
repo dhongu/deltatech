@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 3 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 13 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:85%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -60,6 +65,38 @@
 </li>
 </ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<ol>
+<li>Validate the return of the goods to the vendor. On the purchase order, the <em>Received</em> quantity is now lower
+   than the <em>Billed</em> one.</li>
+<li>Click <strong>Vendor Bills</strong> on the order, then <strong>New</strong>. The new document is a <strong>Vendor Credit Note</strong> with the vendor
+   filled in. Its <em>Bill Date</em> comes from the <em>Expected Arrival</em> of the order: replace it with the date of the
+   vendor's document, and enter the document number in <em>Bill Reference</em>.</li>
+<li>Select the order in the <strong>Purchase Order</strong> field. The lines are filled with the quantity billed in excess, as a
+   positive number, at the price and with the taxes of the order. Lines with nothing to refund get a zero quantity
+   and can be deleted.</li>
+<li>Check the total against the vendor's document and click <strong>Confirm</strong>. The billed quantity of the order goes down
+   by the refunded quantity as soon as the credit note is saved, even in draft.</li>
+</ol>
+<p>You can also start from <strong>Invoicing &#8594; Vendors &#8594; Refunds &#8594; New</strong>: choose the vendor first, then the purchase order.</p>
+<p><img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Purchase order with 7 units received and 10 billed" src="en/01_comanda_dupa_retur.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="New vendor credit note with the Purchase Order field highlighted" src="en/02_nota_credit_noua.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Credit note filled from the order: 3 units and a positive total" src="en/03_nota_credit_completata.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Journal items of the posted credit note" src="en/04_nota_contabila.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Purchase order after the credit note, with 7 units received and 7 billed" src="en/05_comanda_dupa_nota_credit.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Journal items of a credit note in EUR, with the amounts in both currencies" src="en/06_nota_contabila_valuta.png" /></p>
+<p>Notes:</p>
+<ul>
+<li>The <em>Control Policy</em> of the product decides what is compared with the billed quantity: the received quantity or
+  the ordered one.</li>
+<li>For an order in a foreign currency, check the rate on the credit note: Odoo proposes the rate of its date. When
+  the refund must follow the rate of the original bill, as for Romanian VAT, change the rate last: changing the
+  bill date or the currency resets it.</li>
+<li>Companies that use storno accounting, such as the Romanian ones, see negative amounts in the journal items. This
+  is the expected posting.</li>
+</ul>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
@@ -68,6 +105,9 @@
   negative and the expense was debited instead of credited (dhongu/deltatech#4121).</li>
 <li>An order line added to a vendor bill or credit note in a foreign currency keeps its amount in
   that currency, instead of zero.</li>
+<li>A purchase order with sections or notes can be selected on the vendor credit note: it raised an
+  error before.</li>
+<li>Added the consultant sheet and the usage page, with screenshots.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
 <ul>

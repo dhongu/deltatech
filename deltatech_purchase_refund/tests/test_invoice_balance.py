@@ -103,6 +103,26 @@ class TestInvoiceBalance(AccountTestInvoicingCommon):
             [{"quantity": 3.0, "amount_currency": -300.0, "balance": -150.0}],
         )
 
+    def test_select_order_with_section_and_note(self):
+        """The section and the note of the order have no unit of measure and are copied as they are."""
+        order = self._create_order(self.company_data["currency"])
+        order.order_line = [
+            Command.create({"display_type": "line_section", "name": "Section", "product_qty": 0, "sequence": 1}),
+            Command.create({"display_type": "line_note", "name": "Note", "product_qty": 0, "sequence": 20}),
+        ]
+        service_line = order.order_line.filtered("product_id")
+        order.action_create_invoice()
+        service_line.product_qty = 7
+        with Form(self.env["account.move"].with_context(default_move_type="in_refund")) as refund_form:
+            refund_form.partner_id = self.partner_a
+            refund_form.invoice_date = fields.Date.today()
+            refund_form.purchase_id = order
+        refund = refund_form.save()
+        self.assertRecordValues(refund, [{"move_type": "in_refund", "amount_total": 300.0}])
+        self.assertEqual(
+            sorted(refund.invoice_line_ids.mapped("display_type")), ["line_note", "line_section", "product"]
+        )
+
     def test_nothing_to_refund(self):
         """An order without excess gives a zero line, not the amount still to invoice."""
         order = self._create_order(self.company_data["currency"])

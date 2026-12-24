@@ -19,11 +19,14 @@ Refund Purchase
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_purchase_refund
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_purchase_refund/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_purchase_refund
-    :alt: 3 automated tests · 85% code coverage
+    :alt: 13 automated tests · 85% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 - Features:
 
@@ -39,6 +42,52 @@ Refund Purchase
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Validate the return of the goods to the vendor. On the purchase
+   order, the *Received* quantity is now lower than the *Billed* one.
+2. Click **Vendor Bills** on the order, then **New**. The new document
+   is a **Vendor Credit Note** with the vendor filled in. Its *Bill
+   Date* comes from the *Expected Arrival* of the order: replace it with
+   the date of the vendor's document, and enter the document number in
+   *Bill Reference*.
+3. Select the order in the **Purchase Order** field. The lines are
+   filled with the quantity billed in excess, as a positive number, at
+   the price and with the taxes of the order. Lines with nothing to
+   refund get a zero quantity and can be deleted.
+4. Check the total against the vendor's document and click **Confirm**.
+   The billed quantity of the order goes down by the refunded quantity
+   as soon as the credit note is saved, even in draft.
+
+You can also start from **Invoicing → Vendors → Refunds → New**: choose
+the vendor first, then the purchase order.
+
+|Purchase order with 7 units received and 10 billed| |New vendor credit
+note with the Purchase Order field highlighted| |Credit note filled from
+the order: 3 units and a positive total| |Journal items of the posted
+credit note| |Purchase order after the credit note, with 7 units
+received and 7 billed| |Journal items of a credit note in EUR, with the
+amounts in both currencies|
+
+Notes:
+
+- The *Control Policy* of the product decides what is compared with the
+  billed quantity: the received quantity or the ordered one.
+- For an order in a foreign currency, check the rate on the credit note:
+  Odoo proposes the rate of its date. When the refund must follow the
+  rate of the original bill, as for Romanian VAT, change the rate last:
+  changing the bill date or the currency resets it.
+- Companies that use storno accounting, such as the Romanian ones, see
+  negative amounts in the journal items. This is the expected posting.
+
+.. |Purchase order with 7 units received and 10 billed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_refund/static/description/en/01_comanda_dupa_retur.png
+.. |New vendor credit note with the Purchase Order field highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_refund/static/description/en/02_nota_credit_noua.png
+.. |Credit note filled from the order: 3 units and a positive total| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_refund/static/description/en/03_nota_credit_completata.png
+.. |Journal items of the posted credit note| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_refund/static/description/en/04_nota_contabila.png
+.. |Purchase order after the credit note, with 7 units received and 7 billed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_refund/static/description/en/05_comanda_dupa_nota_credit.png
+.. |Journal items of a credit note in EUR, with the amounts in both currencies| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_purchase_refund/static/description/en/06_nota_contabila_valuta.png
+
 Changelog
 =========
 
@@ -50,6 +99,9 @@ Changelog
   of credited (dhongu/deltatech#4121).
 - An order line added to a vendor bill or credit note in a foreign
   currency keeps its amount in that currency, instead of zero.
+- A purchase order with sections or notes can be selected on the vendor
+  credit note: it raised an error before.
+- Added the consultant sheet and the usage page, with screenshots.
 
 19.0.1.0.4 (2026-12-10)
 -----------------------

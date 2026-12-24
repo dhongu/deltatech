@@ -4,6 +4,9 @@
   negative and the expense was debited instead of credited (dhongu/deltatech#4121).
 - An order line added to a vendor bill or credit note in a foreign currency keeps its amount in
   that currency, instead of zero.
+- A purchase order with sections or notes can be selected on the vendor credit note: it raised an
+  error before.
+- Added the consultant sheet and the usage page, with screenshots.
 
 ## 19.0.1.0.4 (2026-12-10)
 
