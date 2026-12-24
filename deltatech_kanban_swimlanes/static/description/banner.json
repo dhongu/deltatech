@@ -1,0 +1,11 @@
+{
+  "title": "Kanban Swimlanes",
+  "summary": "A second axis on every kanban board",
+  "features": [
+    "Lanes per salesperson, team or priority",
+    "Works on every kanban, no setup",
+    "Fold lanes, drag and quick create inside"
+  ],
+  "screenshot": {"file": "static/description/en/banner_lanes.png", "crop": [0, 40, 760]},
+  "toast": "Ana Popescu · **10** deals · **153.0k**"
+}

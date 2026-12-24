@@ -6,5 +6,6 @@
     "Track competitor URLs per product",
     "One-click price fetch per line",
     "Smart extraction: JSON-LD + HTML fallback"
-  ]
+  ],
+  "screenshot": "abstract"
 }

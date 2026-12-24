@@ -21,7 +21,7 @@
       "tests": 2
     },
     "deltatech_account_edit_currency_rate": {
-      "coverage": 54.5,
+      "coverage": 57.6,
       "lines": 66,
       "tests": 11
     },
@@ -41,9 +41,9 @@
       "tests": 9
     },
     "deltatech_alternative": {
-      "coverage": 89.8,
-      "lines": 147,
-      "tests": 32
+      "coverage": 90.8,
+      "lines": 153,
+      "tests": 37
     },
     "deltatech_alternative_website": {
       "coverage": 95.8,
@@ -56,14 +56,14 @@
       "tests": 8
     },
     "deltatech_auto_reorder_rule": {
-      "coverage": 86.9,
-      "lines": 61,
-      "tests": 7
+      "coverage": 96.9,
+      "lines": 64,
+      "tests": 14
     },
     "deltatech_average_payment_period": {
-      "coverage": 75.4,
-      "lines": 114,
-      "tests": 5
+      "coverage": 81.5,
+      "lines": 135,
+      "tests": 12
     },
     "deltatech_backup_attachment": {
       "coverage": 47.1,
@@ -76,7 +76,7 @@
       "tests": 8
     },
     "deltatech_business_process": {
-      "coverage": 92.0,
+      "coverage": 92.2,
       "lines": 1618,
       "tests": 135
     },
@@ -84,6 +84,11 @@
       "coverage": 100.0,
       "lines": 36,
       "tests": 6
+    },
+    "deltatech_business_process_mining": {
+      "coverage": 85.1,
+      "lines": 840,
+      "tests": 27
     },
     "deltatech_card_payment": {
       "coverage": 100.0,
@@ -151,7 +156,7 @@
       "tests": 11
     },
     "deltatech_discount_policy": {
-      "coverage": 76.6,
+      "coverage": 73.4,
       "lines": 64,
       "tests": 4
     },
@@ -159,8 +164,8 @@
       "tests": 20
     },
     "deltatech_document_weight": {
-      "coverage": 94.0,
-      "lines": 116,
+      "coverage": 92.0,
+      "lines": 138,
       "tests": 24
     },
     "deltatech_download": {
@@ -186,7 +191,7 @@
     "deltatech_expenses": {
       "coverage": 91.5,
       "lines": 717,
-      "tests": 73
+      "tests": 82
     },
     "deltatech_expenses_hr_expense": {
       "coverage": 82.6,
@@ -206,12 +211,12 @@
     "deltatech_fleet": {
       "coverage": 76.9,
       "lines": 577,
-      "tests": 7
+      "tests": 49
     },
     "deltatech_fleet_geo": {
       "coverage": 95.7,
       "lines": 23,
-      "tests": 0
+      "tests": 6
     },
     "deltatech_followup": {
       "coverage": 98.5,
@@ -232,15 +237,39 @@
       "tests": 88
     },
     "deltatech_import_lines": {
+      "coverage": 85.1,
+      "lines": 450,
       "tests": 5
     },
-    "deltatech_import_lines_stock": {
+    "deltatech_import_lines_account": {
+      "coverage": 78.3,
+      "lines": 771,
+      "tests": 18
+    },
+    "deltatech_import_lines_mrp": {
+      "coverage": 92.9,
+      "lines": 28,
+      "tests": 5
+    },
+    "deltatech_import_lines_purchase": {
+      "coverage": 84.4,
+      "lines": 64,
       "tests": 6
     },
+    "deltatech_import_lines_sale": {
+      "coverage": 94.3,
+      "lines": 35,
+      "tests": 12
+    },
+    "deltatech_import_lines_stock": {
+      "coverage": 90.4,
+      "lines": 146,
+      "tests": 7
+    },
     "deltatech_invoice_delivery": {
-      "coverage": 89.3,
-      "lines": 84,
-      "tests": 8
+      "coverage": 89.7,
+      "lines": 87,
+      "tests": 14
     },
     "deltatech_invoice_number": {
       "coverage": 94.8,
@@ -248,9 +277,9 @@
       "tests": 9
     },
     "deltatech_invoice_picking": {
-      "coverage": 80.3,
-      "lines": 269,
-      "tests": 23
+      "coverage": 80.2,
+      "lines": 268,
+      "tests": 24
     },
     "deltatech_invoice_picking_automatically": {
       "coverage": 96.6,
@@ -263,13 +292,22 @@
     "deltatech_invoice_receipt": {
       "coverage": 82.4,
       "lines": 108,
-      "tests": 12
+      "tests": 16
     },
     "deltatech_invoice_report": {
+      "coverage": 95.8,
+      "lines": 72,
       "tests": 16
     },
     "deltatech_invoice_storable_source": {
+      "coverage": 94.4,
+      "lines": 36,
       "tests": 12
+    },
+    "deltatech_invoice_to_draft": {
+      "coverage": 100.0,
+      "lines": 35,
+      "tests": 14
     },
     "deltatech_invoice_weight": {
       "coverage": 95.2,
@@ -277,9 +315,9 @@
       "tests": 8
     },
     "deltatech_kit_price": {
-      "coverage": 87.0,
+      "coverage": 100.0,
       "lines": 23,
-      "tests": 4
+      "tests": 5
     },
     "deltatech_ledger": {
       "coverage": 91.1,
@@ -300,9 +338,9 @@
       "tests": 5
     },
     "deltatech_lot": {
-      "coverage": 83.7,
-      "lines": 43,
-      "tests": 7
+      "coverage": 92.3,
+      "lines": 26,
+      "tests": 10
     },
     "deltatech_mail": {
       "coverage": 96.4,
@@ -316,6 +354,11 @@
     },
     "deltatech_markdown_field": {
       "tests": 0
+    },
+    "deltatech_move_negative_stock": {
+      "coverage": 92.1,
+      "lines": 38,
+      "tests": 8
     },
     "deltatech_mrp": {
       "coverage": 83.8,
@@ -338,14 +381,19 @@
       "tests": 14
     },
     "deltatech_mrp_concentration": {
-      "coverage": 85.7,
-      "lines": 49,
-      "tests": 6
+      "coverage": 88.3,
+      "lines": 60,
+      "tests": 8
     },
     "deltatech_mrp_cost": {
-      "coverage": 93.2,
+      "coverage": 96.6,
       "lines": 59,
-      "tests": 3
+      "tests": 4
+    },
+    "deltatech_mrp_set_delivery": {
+      "coverage": 95.5,
+      "lines": 44,
+      "tests": 8
     },
     "deltatech_mrp_simple": {
       "coverage": 90.0,
@@ -381,11 +429,13 @@
       "tests": 32
     },
     "deltatech_partner_match": {
-      "coverage": 89.2,
+      "coverage": 89.9,
       "lines": 277,
       "tests": 23
     },
     "deltatech_partner_merge": {
+      "coverage": 87.3,
+      "lines": 519,
       "tests": 23
     },
     "deltatech_payment_default": {
@@ -394,9 +444,9 @@
       "tests": 9
     },
     "deltatech_payment_forecast": {
-      "coverage": 78.6,
-      "lines": 84,
-      "tests": 7
+      "coverage": 78.8,
+      "lines": 85,
+      "tests": 11
     },
     "deltatech_payment_report": {
       "coverage": 96.4,
@@ -404,14 +454,19 @@
       "tests": 4
     },
     "deltatech_payment_term": {
-      "coverage": 99.0,
-      "lines": 98,
-      "tests": 11
+      "coverage": 95.8,
+      "lines": 118,
+      "tests": 15
     },
     "deltatech_payment_term_working_days": {
       "coverage": 93.4,
       "lines": 91,
-      "tests": 12
+      "tests": 14
+    },
+    "deltatech_picking_number": {
+      "coverage": 90.5,
+      "lines": 21,
+      "tests": 7
     },
     "deltatech_picking_restrict": {
       "coverage": 69.2,
@@ -419,7 +474,7 @@
       "tests": 3
     },
     "deltatech_picking_restrict_entry_exit": {
-      "coverage": 92.6,
+      "coverage": 95.1,
       "lines": 81,
       "tests": 32
     },
@@ -429,28 +484,44 @@
       "tests": 4
     },
     "deltatech_picking_split": {
-      "coverage": 78.3,
-      "lines": 60,
-      "tests": 4
+      "coverage": 83.6,
+      "lines": 67,
+      "tests": 11
     },
     "deltatech_picking_transit": {
       "coverage": 75.9,
       "lines": 112,
-      "tests": 7
+      "tests": 10
     },
     "deltatech_pos_cashier_close": {
+      "coverage": 100.0,
+      "lines": 11,
       "tests": 7
     },
+    "deltatech_pos_fix": {
+      "coverage": 93.8,
+      "lines": 16,
+      "tests": 4
+    },
     "deltatech_pos_price_lock": {
+      "coverage": 100.0,
+      "lines": 11,
       "tests": 7
     },
     "deltatech_pos_price_sync": {
-      "coverage": 80.0,
+      "coverage": 88.0,
       "lines": 25,
       "tests": 6
     },
     "deltatech_pos_stock": {
+      "coverage": 93.2,
+      "lines": 74,
       "tests": 14
+    },
+    "deltatech_pos_stock_shops": {
+      "coverage": 93.4,
+      "lines": 76,
+      "tests": 13
     },
     "deltatech_price_categ": {
       "coverage": 90.0,
@@ -458,7 +529,7 @@
       "tests": 10
     },
     "deltatech_price_change": {
-      "coverage": 71.1,
+      "coverage": 70.4,
       "lines": 253,
       "tests": 8
     },
@@ -468,9 +539,9 @@
       "tests": 1
     },
     "deltatech_pricelist": {
-      "coverage": 90.5,
-      "lines": 21,
-      "tests": 2
+      "coverage": 93.5,
+      "lines": 31,
+      "tests": 6
     },
     "deltatech_pricelist_bulk": {
       "coverage": 91.5,
@@ -492,6 +563,21 @@
       "lines": 17,
       "tests": 5
     },
+    "deltatech_product_attribute_search": {
+      "coverage": 92.0,
+      "lines": 50,
+      "tests": 16
+    },
+    "deltatech_product_catalog": {
+      "coverage": 100.0,
+      "lines": 24,
+      "tests": 5
+    },
+    "deltatech_product_category": {
+      "coverage": 94.6,
+      "lines": 37,
+      "tests": 6
+    },
     "deltatech_product_category_color": {
       "coverage": 100.0,
       "lines": 17,
@@ -508,8 +594,8 @@
       "tests": 9
     },
     "deltatech_product_code": {
-      "coverage": 92.6,
-      "lines": 188,
+      "coverage": 94.9,
+      "lines": 195,
       "tests": 28
     },
     "deltatech_product_dimension": {
@@ -523,14 +609,14 @@
       "tests": 5
     },
     "deltatech_product_labels": {
-      "coverage": 84.3,
-      "lines": 313,
+      "coverage": 84.5,
+      "lines": 316,
       "tests": 18
     },
     "deltatech_product_list": {
-      "coverage": 100.0,
-      "lines": 11,
-      "tests": 2
+      "coverage": 83.3,
+      "lines": 24,
+      "tests": 4
     },
     "deltatech_product_mpn": {
       "coverage": 100.0,
@@ -552,6 +638,11 @@
       "lines": 76,
       "tests": 22
     },
+    "deltatech_product_visibility": {
+      "coverage": 92.9,
+      "lines": 85,
+      "tests": 8
+    },
     "deltatech_project_price_list": {
       "coverage": 78.0,
       "lines": 50,
@@ -563,8 +654,8 @@
       "tests": 7
     },
     "deltatech_purchase_add_extra_line": {
-      "coverage": 93.6,
-      "lines": 110,
+      "coverage": 90.1,
+      "lines": 181,
       "tests": 18
     },
     "deltatech_purchase_create_bill_button": {
@@ -593,9 +684,14 @@
       "tests": 5
     },
     "deltatech_purchase_price": {
-      "coverage": 88.7,
-      "lines": 256,
-      "tests": 30
+      "coverage": 89.5,
+      "lines": 258,
+      "tests": 32
+    },
+    "deltatech_purchase_price_history": {
+      "coverage": 100.0,
+      "lines": 13,
+      "tests": 4
     },
     "deltatech_purchase_refund": {
       "coverage": 85.0,
@@ -604,13 +700,18 @@
     },
     "deltatech_purchase_stock": {
       "coverage": 100.0,
-      "lines": 18,
-      "tests": 3
+      "lines": 21,
+      "tests": 5
+    },
+    "deltatech_purchase_target": {
+      "coverage": 98.1,
+      "lines": 158,
+      "tests": 14
     },
     "deltatech_purchase_ubl": {
-      "coverage": 93.9,
-      "lines": 672,
-      "tests": 133
+      "coverage": 94.0,
+      "lines": 679,
+      "tests": 137
     },
     "deltatech_purchase_xls": {
       "coverage": 56.0,
@@ -620,22 +721,22 @@
     "deltatech_putaway_strategy": {
       "coverage": 87.4,
       "lines": 206,
-      "tests": 35
+      "tests": 38
     },
     "deltatech_queue_job": {
-      "coverage": 70.9,
-      "lines": 234,
+      "coverage": 69.4,
+      "lines": 219,
       "tests": 33
     },
     "deltatech_ral": {
-      "coverage": 82.6,
-      "lines": 46,
-      "tests": 6
+      "coverage": 85.4,
+      "lines": 48,
+      "tests": 8
     },
     "deltatech_reception_note": {
-      "coverage": 80.2,
-      "lines": 111,
-      "tests": 12
+      "coverage": 88.4,
+      "lines": 112,
+      "tests": 16
     },
     "deltatech_record_type": {
       "coverage": 81.4,
@@ -645,11 +746,16 @@
     "deltatech_replenish": {
       "tests": 3
     },
+    "deltatech_replenishment_explain": {
+      "coverage": 100.0,
+      "lines": 130,
+      "tests": 29
+    },
     "deltatech_report_layout": {
       "tests": 0
     },
     "deltatech_report_packaging": {
-      "coverage": 97.3,
+      "coverage": 98.6,
       "lines": 146,
       "tests": 27
     },
@@ -661,8 +767,13 @@
     "deltatech_restrict_reports": {
       "tests": 3
     },
+    "deltatech_rpc_audit": {
+      "coverage": 79.0,
+      "lines": 124,
+      "tests": 10
+    },
     "deltatech_sale_activity_report": {
-      "coverage": 81.1,
+      "coverage": 80.3,
       "lines": 228,
       "tests": 22
     },
@@ -673,7 +784,7 @@
     },
     "deltatech_sale_add_extra_line": {
       "coverage": 100.0,
-      "lines": 79,
+      "lines": 130,
       "tests": 28
     },
     "deltatech_sale_add_extra_line_pos": {
@@ -702,7 +813,7 @@
       "tests": 9
     },
     "deltatech_sale_cost_product": {
-      "coverage": 100.0,
+      "coverage": 92.6,
       "lines": 27,
       "tests": 9
     },
@@ -727,12 +838,12 @@
       "tests": 12
     },
     "deltatech_sale_margin": {
-      "coverage": 83.7,
+      "coverage": 84.6,
       "lines": 570,
       "tests": 57
     },
     "deltatech_sale_margin_pos": {
-      "coverage": 88.9,
+      "coverage": 100.0,
       "lines": 36,
       "tests": 10
     },
@@ -742,9 +853,9 @@
       "tests": 16
     },
     "deltatech_sale_multiple": {
-      "coverage": 86.3,
-      "lines": 124,
-      "tests": 12
+      "coverage": 87.1,
+      "lines": 132,
+      "tests": 13
     },
     "deltatech_sale_multiple_website": {
       "coverage": 100.0,
@@ -757,14 +868,19 @@
       "tests": 3
     },
     "deltatech_sale_pallet": {
-      "coverage": 86.9,
-      "lines": 84,
-      "tests": 2
+      "coverage": 85.6,
+      "lines": 90,
+      "tests": 9
+    },
+    "deltatech_sale_pallet_website": {
+      "coverage": 73.9,
+      "lines": 23,
+      "tests": 8
     },
     "deltatech_sale_payment": {
-      "coverage": 94.2,
+      "coverage": 94.8,
       "lines": 154,
-      "tests": 43
+      "tests": 44
     },
     "deltatech_sale_phone": {
       "coverage": 100.0,
@@ -794,17 +910,17 @@
     "deltatech_sale_report": {
       "coverage": 100.0,
       "lines": 10,
-      "tests": 2
+      "tests": 8
     },
     "deltatech_sale_return_cause": {
-      "coverage": 95.3,
-      "lines": 64,
-      "tests": 7
+      "coverage": 93.2,
+      "lines": 73,
+      "tests": 11
     },
     "deltatech_sale_stage": {
-      "coverage": 75.4,
+      "coverage": 79.5,
       "lines": 122,
-      "tests": 10
+      "tests": 12
     },
     "deltatech_sale_team": {
       "coverage": 100.0,
@@ -817,9 +933,9 @@
       "tests": 8
     },
     "deltatech_sale_xls": {
-      "coverage": 98.3,
-      "lines": 58,
-      "tests": 12
+      "coverage": 97.1,
+      "lines": 70,
+      "tests": 14
     },
     "deltatech_saleorder_pickup_list": {
       "tests": 3
@@ -837,14 +953,22 @@
       "lines": 96,
       "tests": 8
     },
+    "deltatech_sms_sale": {
+      "coverage": 91.8,
+      "lines": 49,
+      "tests": 9
+    },
     "deltatech_stock_account": {
       "coverage": 92.2,
       "lines": 51,
       "tests": 10
     },
-    "deltatech_stock_close": {
+    "deltatech_stock_analytic": {
       "coverage": 100.0,
-      "lines": 53,
+      "lines": 45,
+      "tests": 10
+    },
+    "deltatech_stock_close": {
       "tests": 5
     },
     "deltatech_stock_consumption_report": {
@@ -873,7 +997,7 @@
       "tests": 1
     },
     "deltatech_stock_inventory": {
-      "coverage": 83.3,
+      "coverage": 83.1,
       "lines": 1028,
       "tests": 73
     },
@@ -893,9 +1017,9 @@
       "tests": 8
     },
     "deltatech_stock_picking_activity_report": {
-      "coverage": 91.2,
-      "lines": 226,
-      "tests": 20
+      "coverage": 88.6,
+      "lines": 229,
+      "tests": 29
     },
     "deltatech_stock_picking_image": {
       "coverage": 100.0,
@@ -905,7 +1029,7 @@
     "deltatech_stock_removal_priority": {
       "coverage": 78.6,
       "lines": 117,
-      "tests": 6
+      "tests": 9
     },
     "deltatech_stock_report": {
       "coverage": 100.0,
@@ -923,9 +1047,9 @@
       "tests": 7
     },
     "deltatech_tc": {
-      "coverage": 87.5,
-      "lines": 489,
-      "tests": 65
+      "coverage": 88.2,
+      "lines": 526,
+      "tests": 70
     },
     "deltatech_team_logo": {
       "coverage": 100.0,
@@ -933,9 +1057,19 @@
       "tests": 9
     },
     "deltatech_test_system": {
-      "coverage": 92.7,
-      "lines": 41,
-      "tests": 6
+      "coverage": 93.3,
+      "lines": 45,
+      "tests": 9
+    },
+    "deltatech_transfer_product_to_product": {
+      "coverage": 72.9,
+      "lines": 70,
+      "tests": 9
+    },
+    "deltatech_transport_change": {
+      "coverage": 79.0,
+      "lines": 334,
+      "tests": 64
     },
     "deltatech_uom_domain": {
       "coverage": 100.0,
@@ -947,10 +1081,20 @@
       "lines": 24,
       "tests": 22
     },
+    "deltatech_vehicle_fitment": {
+      "coverage": 89.7,
+      "lines": 358,
+      "tests": 14
+    },
     "deltatech_vendor_stock": {
       "coverage": 95.9,
       "lines": 121,
       "tests": 17
+    },
+    "deltatech_warehouse_access": {
+      "coverage": 100.0,
+      "lines": 22,
+      "tests": 6
     },
     "deltatech_warehouse_arrangement": {
       "coverage": 100.0,
@@ -988,10 +1132,20 @@
       "lines": 18,
       "tests": 6
     },
+    "deltatech_website_breadcrumb": {
+      "coverage": 75.0,
+      "lines": 28,
+      "tests": 7
+    },
+    "deltatech_website_category": {
+      "coverage": 83.6,
+      "lines": 61,
+      "tests": 13
+    },
     "deltatech_website_category_icon": {
-      "coverage": 100.0,
-      "lines": 75,
-      "tests": 6
+      "coverage": 99.3,
+      "lines": 149,
+      "tests": 26
     },
     "deltatech_website_checkout_confirm": {
       "coverage": 95.7,
@@ -999,7 +1153,7 @@
       "tests": 11
     },
     "deltatech_website_city": {
-      "coverage": 87.0,
+      "coverage": 88.0,
       "lines": 92,
       "tests": 17
     },
@@ -1028,6 +1182,11 @@
       "lines": 11,
       "tests": 3
     },
+    "deltatech_website_floating_widgets": {
+      "coverage": 93.9,
+      "lines": 33,
+      "tests": 8
+    },
     "deltatech_website_indexnow": {
       "coverage": 91.3,
       "lines": 149,
@@ -1041,7 +1200,17 @@
     "deltatech_website_llms_txt": {
       "coverage": 92.5,
       "lines": 93,
+      "tests": 12
+    },
+    "deltatech_website_pager_guard": {
+      "coverage": 100.0,
+      "lines": 27,
       "tests": 11
+    },
+    "deltatech_website_phone_validation": {
+      "coverage": 89.5,
+      "lines": 19,
+      "tests": 6
     },
     "deltatech_website_price_without_tax": {
       "coverage": 100.0,
@@ -1059,14 +1228,29 @@
       "tests": 4
     },
     "deltatech_website_product_url_image": {
-      "coverage": 96.6,
-      "lines": 119,
-      "tests": 32
+      "coverage": 96.7,
+      "lines": 123,
+      "tests": 35
+    },
+    "deltatech_website_sale_attribute_filter": {
+      "coverage": 91.2,
+      "lines": 34,
+      "tests": 7
+    },
+    "deltatech_website_sale_attributes": {
+      "coverage": 84.9,
+      "lines": 86,
+      "tests": 13
     },
     "deltatech_website_sale_cost_price": {
       "coverage": 85.7,
       "lines": 77,
       "tests": 7
+    },
+    "deltatech_website_sale_portal": {
+      "coverage": 93.3,
+      "lines": 60,
+      "tests": 5
     },
     "deltatech_website_sale_sort": {
       "coverage": 94.7,
@@ -1076,7 +1260,12 @@
     "deltatech_website_sale_status": {
       "coverage": 95.5,
       "lines": 154,
-      "tests": 39
+      "tests": 43
+    },
+    "deltatech_website_sale_wishlist": {
+      "coverage": 55.6,
+      "lines": 36,
+      "tests": 5
     },
     "deltatech_website_searchbar": {
       "tests": 4
@@ -1112,7 +1301,7 @@
     }
   },
   "branch": "20.0",
-  "commit": "05742e66dc5481e800ba01d70ccaa72df8933645",
-  "generated": "2026-11-30",
+  "commit": "4099c9cb77bc8dffa21d1fa01cbb945638f1e49a",
+  "generated": "2026-12-09",
   "source": "codecov:dhongu/deltatech"
 }

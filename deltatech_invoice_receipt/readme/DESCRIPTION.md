@@ -5,10 +5,14 @@ purchase order for you, and the receipt is validated when the bill is posted.
 **Purchase order created from the bill.** When you click **Confirm** on a vendor
 bill, every line with a storable product that is not linked to a purchase order
 is put on a purchase order: a new order with the vendor, the bill date, the bill
-reference, the fiscal position and the currency of the bill, or, when the other
+reference, the fiscal position, the currency and the tax mode (prices tax included or
+excluded) of the bill, or, when the other
 lines of the bill already come from a single purchase order, that order. The
-order lines take the product, unit, quantity, unit price, discount and taxes of
-the bill lines, and the bill lines are linked to them. A note with a link to the
+order lines take the product, unit, quantity, unit price, discount, taxes and analytic
+distribution of the bill lines, and the bill lines are linked to them. On an existing order in
+another currency, the unit price is converted from the bill currency to the order
+currency at the bill date (EUR 100 becomes USD 50 at a 2:1 rate), and the order
+keeps its currency. A note with a link to the
 new order is posted on the bill.
 
 **Confirm the order, then post the bill.** A new order is created as a request

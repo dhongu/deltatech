@@ -28,27 +28,113 @@ Sale Delivery Status
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
-Extends the standard **Delivery Status** of the sales order
-(``delivery_status``: Not Delivered, Started, Partially Delivered, Fully
-Delivered), computed by Odoo from the delivery orders:
+Sales teams need to see which sales orders still have deliveries to
+make. This module builds on the standard delivery status of sales orders
+and makes it easier to show, filter and follow.
 
-- the status is shown by default in the quotations and sales orders
-  lists;
-- search filters *Delivery in Progress*, *Partially Delivered* and
-  *Fully Delivered*, and grouping by delivery status;
-- the status changes are tracked in the chatter of the order.
+- **Standard status**: The module adds no status of its own. It works on
+  the standard ``delivery_status`` field of the sales order and leaves
+  its values and calculation unchanged.
+- **List column**: The delivery status shows by default as a column in
+  the quotation and order lists, as a colored badge in the quotation
+  list.
+- **Filters and grouping**: Three search filters, *Delivery in
+  Progress*, *Partially Delivered* and *Fully Delivered*, select orders
+  by delivery status. *Delivery in Progress* covers the pending, started
+  and partial values. A *Delivery Status* group-by option is added next
+  to the customer one.
+- **Chatter tracking**: Each change of the delivery status is tracked in
+  the order's chatter.
 
-Up to version 19 the module computed its own *Picking Status* (Done / In
-Progress). On upgrade, saved filters, export templates and grouping on
-the old field are moved to the standard delivery status.
+The module depends on ``sale_stock`` and ``mail_tracking`` and adds no
+groups, so anyone who can see sales orders sees the status. On upgrade
+from earlier versions, saved filters and export templates that used the
+former own status are rewritten on the standard one.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+**Deliver an order**
+
+1. Confirm the quotation. Its delivery is created and the order is **Not
+   Delivered**.
+
+   |Quotation S00301 with the Confirm button|
+
+2. On the delivery, set the quantity that ships and click **Validate**.
+
+   |Delivery of order S00302: demand 10, quantity 6, with the Validate
+   button|
+
+3. When less than the demand ships, **Create Backorder** keeps the rest
+   to deliver and the order becomes **Partially Delivered**.
+
+   |Create Backorder dialog|
+
+**Follow the delivery status**
+
+1. The **Delivery Status** column shows by default in the sales orders:
+   blue for not delivered or started, orange for partially delivered,
+   green for fully delivered and red for cancelled.
+
+   |Sales Orders list with the Delivery Status column|
+
+2. The same column shows in the quotations. A quotation that is not
+   confirmed has no delivery status.
+
+   |Quotations list with the Delivery Status column|
+
+3. The **Delivery in Progress** filter lists the orders still to
+   deliver. **Partially Delivered** and **Fully Delivered** are separate
+   filters.
+
+   |Sales Orders list with the Delivery in Progress filter|
+
+4. **Group By → Delivery Status** splits the orders by status, cancelled
+   deliveries included.
+
+   |Sales Orders list grouped by Delivery Status|
+
+5. Each change of the status is logged in the chatter of the order, with
+   its date and user.
+
+   |Order S00304 with the delivery status changes in the chatter|
+
+.. |Quotation S00301 with the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/01_confirmare_comanda.png
+.. |Delivery of order S00302: demand 10, quantity 6, with the Validate button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/02_validare_livrare.png
+.. |Create Backorder dialog| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/03_livrare_restanta.png
+.. |Sales Orders list with the Delivery Status column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/04_lista_comenzi.png
+.. |Quotations list with the Delivery Status column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/05_lista_oferte.png
+.. |Sales Orders list with the Delivery in Progress filter| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/06_filtru_livrare_in_curs.png
+.. |Sales Orders list grouped by Delivery Status| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/07_grupare_stare_livrare.png
+.. |Order S00304 with the delivery status changes in the chatter| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_picking_status/static/description/en/08_istoric_stare_livrare.png
+
 Changelog
 =========
+
+20.0.2.0.4 (2026-12-16)
+-----------------------
+
+- Fix the delivery status shown twice in the quotation list: Odoo 20 now
+  has its own column there, so the module shows the standard one by
+  default instead of adding another.
+- The new *Cancelled* delivery status (all the deliveries of the order
+  are cancelled) is shown in red in the quotation list, like in the
+  standard order list.
+- Usage instructions, screenshots and an animated demo added.
+- Requires an Odoo 20 build from 15 December 2026 or later.
+
+20.0.2.0.3 (2026-11-11)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
 
 20.0.2.0.2 (2026-10-22)
 -----------------------

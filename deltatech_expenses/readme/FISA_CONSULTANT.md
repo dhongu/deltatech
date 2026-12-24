@@ -210,14 +210,21 @@ pentru deplasări schimbați-l în **625**. Pe liniile „Plată furnizor” con
 completează automat cu **„Cont de plătit”** al furnizorului (401) și e doar pentru citire; dacă
 linia revine pe „Cheltuieli”, primește din nou contul implicit de cheltuieli.
 
-Taxa se completează doar pe liniile „Cheltuieli”. Pe „Plată furnizor” câmpul **Taxe** e doar pentru
-citire și se golește la schimbarea tipului: factura plătită are deja TVA-ul înregistrat, iar suma
-plătită este totalul liniei.
+Taxa se completează doar pe liniile „Cheltuieli”. Pe „Plată furnizor” și pe „Diurnă” câmpul **Taxe**
+e doar pentru citire și se golește la schimbarea tipului: factura plătită are deja TVA-ul înregistrat,
+iar diurna nu are TVA; suma liniei este totalul ei. Pe „Diurnă” contul se completează automat cu
+**„Cont diurnă”** al decontului (625 implicit) și se poate schimba pe linie (alegeți-l după ce ați completat celelalte câmpuri ale liniei), iar furnizorul nu e
+obligatoriu (nota se face pe angajat); furnizorul rămâne obligatoriu doar pe „Plată furnizor”.
 
 Fiecare linie are un **tip**:
 
 - **Cheltuieli** — justificată cu bon/factură; la validare se generează o **chitanță de achiziție** și
   decontarea din avans (vezi mai jos);
+- **Diurnă** — diurna unei deplasări, fără chitanță și fără TVA; se introduce direct suma liniei
+  (de ex. mai multe linii pentru mai multe deplasări, alături de diurna din antet, zile × sumă pe zi).
+  La validare, liniile de acest tip se contabilizează **Dr 625 = Cr 542** cu angajatul ca partener,
+  în aceeași notă cu diurna din antet. Se adună în **„Total Diurnă”** și, la „Card de firmă”, intră
+  în suma datorată angajatului;
 - **Plată furnizor** — angajatul a achitat direct o datorie a firmei către un furnizor (fără chitanță
   proprie și fără TVA pe linie); la validare se generează nota `Dr 401 = Cr 542`, pe totalul liniei, cu firma furnizorului pe 401 (chiar
   dacă pe linie e o persoană de contact a lui), care stinge facturile furnizorului ca o plată:
@@ -272,6 +279,22 @@ total se regularizează în casă cu aceeași dată, cea a decontului: în exemp
 ![Nota de diurnă (Dr 625 = Cr 542)](screenshots/10_nota_diurna.png)
 
 ![Restituirea diferenței în casă (Dr 5311 = Cr 542)](screenshots/09_nota_restituire.png)
+
+**Avans reevaluat la final de lună.** Dacă reevaluarea lunară (`l10n_ro_currency_revaluation`) a
+cuprins avansul, diferența de la decont se calculează față de **valoarea reevaluată**, nu față de
+cursul avansului. Exemplu: avans de 100 EUR la 5,00; reevaluare la 31.10 la 5,20 (**Dr 542 = Cr 765**,
+20 lei); cheltuială și decont în noiembrie la 5,30: **Dr 542 = Cr 765**, 10 lei. Total pe 765: 30 lei,
+iar contul 542 este zero.
+
+- **Bon din octombrie, decontat în noiembrie:** nota cu furnizorul are data bonului, iar diferența de
+  curs are data decontului. La 31.10 rămâne pe 542 un sold în lei, care se închide în noiembrie. Cât
+  timp luna octombrie e deschisă, este recomandat să refaceți reevaluarea.
+- **Decont datat într-o lună deja reevaluată:** dacă s-a postat și reevaluarea unei luni **ulterioare**,
+  refaceți reevaluările. Altfel diferența lunii următoare ajunge pe data decontului.
+- **Avans introdus după reevaluarea lunii lui:** refaceți reevaluarea înainte de a valida decontul.
+
+Pentru a reface o reevaluare: anulați-o, **ștergeți-o** (cu drept de manager contabil), apoi creați una
+nouă la aceeași dată.
 
 **Atenție la diurnă:** modulul contează integral diurna introdusă și **nu verifică plafonul fiscal**.
 Valoarea implicită de 42,50 lei/zi e doar un punct de pornire, nu plafonul legal. Ce depășește
@@ -343,7 +366,10 @@ cheltuială 121 la 5,10 lei, cu plata suplimentară de 21: 542 este zero în val
   firmă: **Dr 401 = Cr 5125** al jurnalului cardului), câte o linie 401 pentru fiecare factură aleasă,
   reconciliată cu ea (fără facturi alese: cu cele mai vechi facturi deschise); restul nealocat:
   **Dr 4092 = Cr 401**;
-- **Diurnă** (la validare): **Dr 625 = Cr 542** (totalul diurnei), cu data cheltuielii;
+- **Diurnă** (la validare): **Dr 625 = Cr 542** (totalul diurnei), cu data cheltuielii; o singură
+  notă, cu câte o linie de debit pentru diurna din antet și pentru fiecare linie de tip „Diurnă”
+  (pe contul liniei, implicit 625) și un singur credit 542 pe total; în valută, creditul 542 este
+  egal cu suma debitelor, la cursul din data cheltuielii;
 - **Diferență** (la validare), cu data cheltuielii (a decontului), ca soldul 542 al angajatului să
   devină **zero**:
   - angajatul restituie restul avansului: **Dr 5311 = Cr 542** (în modul Virament: **Dr 5125 = Cr 542**);
@@ -471,7 +497,7 @@ Operațiuni de perioadă, în afara decontului (OMFP 1802/2014, funcțiunea cont
 - avansurile nejustificate în termen se trec în 428 și se recuperează de la angajat;
 - pentru un sold 542 în valută, diferențele de curs se înregistrează la **finele fiecărei luni**
   (`Dr 665 = Cr 542` / `Dr 542 = Cr 765`), prin reevaluarea lunară din localizare
-  (`l10n_ro_currency_revaluation`), pe fiecare angajat, fără stornare. Reevaluarea ia contul 542 doar
+  (`l10n_ro_currency_revaluation`), pe cont și valută (fără angajat), fără stornare. Reevaluarea ia contul 542 doar
   dacă are **valuta setată pe cont**: de aceea, în varianta fără note de plată, un decont în valută se
   validează numai pe un jurnal de avansuri al cărui cont 542 analitic e în valuta decontului (de ex.
   542.02 în EUR), iar un decont în lei numai pe 542 fără valută. La schimbarea valutei pe decont,
@@ -515,6 +541,7 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] Partea nealocată a plății trece pe 4092 (Dr 4092 = Cr 401), iar pe 401 nu rămâne sold debitor.
 - [ ] O plată furnizor fără facturi alese, mai mică decât facturile deschise, stinge întâi factura cea mai veche.
 - [ ] După invalidarea decontului, facturile plătite din el revin la „Neplătit”.
+- [ ] O linie de tip „Diurnă” nu are TVA, are contul 625 (din „Cont diurnă”), nu cere furnizor, iar la validare nota Dr 625 = Cr 542 cu angajatul se adună cu diurna din antet și linia intră în „Total Diurnă”.
 - [ ] Diurna se încadrează în plafonul fiscal sau surplusul a fost transmis la salarizare.
 - [ ] După validare, soldul contului 542 al angajatului este zero.
 - [ ] Virament: avansul ajunge pe 5125 (plăți în curs), nu pe contul băncii, iar jurnalul de plată este de bancă.
@@ -525,13 +552,14 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] Decont în valută: nota de avans are suma în valută și contravaloarea în lei la cursul din data avansului.
 - [ ] Decont în valută: după validare, 542 este zero atât în valută, cât și în lei; diferența de curs
   este pe 665 (nefavorabilă) sau 765 (favorabilă).
+- [ ] Avans în valută reevaluat la final de lună: nota de diferență de la decont pornește de la valoarea reevaluată, iar 542 este zero în lei.
 - [ ] Fără note de plată: decontul se validează din Ciornă, fără butonul „Avans”, și nu are nicio notă pe casă sau bancă.
 - [ ] Fără note de plată: toate cheltuielile (chitanțe, plăți furnizor, diurnă) sunt pe credit 542 cu angajatul, inclusiv la cardul firmei.
 - [ ] Fără note de plată: „Sold 542” (sau „Sold angajat (542)” pentru angajat și aprobator) este egal cu soldul din fișa contului 542 pentru angajat.
 - [ ] Fără note de plată: un decont cu avans completat este refuzat la validare.
 - [ ] Fără note de plată: decontul validat apare la filtrul „Efectuat”, iar decontul tipărit nu are rândurile de avans și diferență.
 - [ ] Fără note de plată: un decont în valută se validează doar pe un jurnal de avansuri cu cont 542 în valuta lui (valuta setată pe cont), iar un decont în lei doar pe 542 fără valută; la schimbarea valutei pe decont se propune jurnalul potrivit.
-- [ ] Fără note de plată: soldul 542 în valută al angajatului apare în reevaluarea lunară (`l10n_ro_currency_revaluation`), cu nota pe 665/765 și angajatul ca partener.
+- [ ] Fără note de plată: soldul 542 în valută apare în reevaluarea lunară (`l10n_ro_currency_revaluation`), cu nota pe 665/765, pe cont și valută (fără partener).
 - [ ] Fără note de plată: o ridicare de bani din casă sau din extras (Dr 542, angajatul ca partener) se reconciliază pe 542 cu cheltuielile decontului.
 - [ ] Fără note de plată, în extras: retragerea de numerar și plata cu cardul firmei se operează cu angajatul ca partener și contul 542 („Setează partenerul”, apoi „Setează contul”), nu pe comerciant; plata diferenței către angajat se închide cu „Reconciliază” pe notele lui deschise pe 542.
 - [ ] Bifa „Avansul și lichidarea prin extras de bancă / registru de casă” e pe jurnalele de casă / bancă / card care merg prin extras; un decont în Ciornă o preia la schimbarea bifei, unul în „Avans” sau „Efectuat” își păstrează fluxul.
@@ -558,6 +586,7 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 | „… is paid with a company card: it has no advance …" | Mod Card de firmă cu avans diferit de zero | Lăsați avansul 0; retragerea de numerar cu cardul este un decont separat în modul Virament |
 | „The journal … is in <monedă>, but the expenses deduction … is in <monedă>." | Jurnalul de plată sau al cardului este în altă monedă decât decontul (jurnalul în valută primește doar note în moneda lui) | Alegeți un jurnal în moneda decontului; moneda decontului urmează jurnalul ales, deci nu o schimbați manual după aceea |
 | „The expenses deduction … is paid with a company card in <monedă>: the per diem is paid from the payment journal …, which is in <monedă>." | Mod Card de firmă cu jurnal de plată (cel din care se plătește diurna) într-o altă valută decât cardul | Alegeți un jurnal de plată în moneda cardului sau în moneda companiei |
+| „Select an expense account for the per diem line ...” („Alegeți un cont de cheltuieli pentru linia de diurnă ...”) | Linie de tip „Diurnă” al cărei cont a fost golit manual | Completați contul liniei (625) |
 | Plata furnizor rămâne cu sold debitor pe 401 | Planul de conturi nu are un cont 4092 | Creați contul 4092 sau reclasificați manual |
 | „Factura ... este alocată pe mai multe linii pentru ..., mai mult decât restul ei de plată ...” | Aceeași factură e aleasă pe mai multe linii „Plată furnizor” ale decontului, cu sume care împreună depășesc restul ei de plată | Micșorați sumele alocate pe linii |
 | „Factura ... trebuie să fie postată și să aibă o sumă alocată pozitivă.” | Factura aleasă a fost trecută în ciornă sau anulată, ori suma alocată e zero | Scoateți factura sau completați o sumă alocată pozitivă; repostați factura dacă e cazul |

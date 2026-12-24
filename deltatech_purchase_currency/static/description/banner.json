@@ -6,5 +6,6 @@
     "Invoicing journal on the purchase order",
     "Prices converted at the bill date rate",
     "Price matching in the bill currency"
-  ]
+  ],
+  "screenshot": "abstract"
 }

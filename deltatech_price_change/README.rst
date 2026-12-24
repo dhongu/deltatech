@@ -19,9 +19,9 @@ Price Change
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_price_change/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2071%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2070%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_price_change
-    :alt: 8 automated tests · 71% code coverage
+    :alt: 8 automated tests · 70% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -51,7 +51,9 @@ minutes).
 - Type *In product*: the new prices are written in the products at
   confirmation.
 - Type *In pricelist*: the new prices are written as fixed prices in the
-  pricelists at confirmation.
+  pricelists at confirmation. Only the ordinary price rule of the
+  product (minimum quantity at most 1, same validity dates) is replaced;
+  the quantity tiers and the rules of the variants are kept.
 - At confirmation, a document without a location is split into one
   document for each internal location with stock of its products.
 - The report shows the prices with and without taxes, the amounts and
@@ -72,6 +74,14 @@ only the lines related to that pricelist will be printed.
 
 Changelog
 =========
+
+20.0.1.2.4 (2026-12-16)
+-----------------------
+
+- Type *In pricelist*: confirming the document replaces only the
+  ordinary fixed price of the product (minimum quantity at most 1, same
+  validity dates); the quantity tiers and, for a product, the rules of
+  its variants are kept (#4107).
 
 20.0.1.2.3 (2026-11-08)
 -----------------------

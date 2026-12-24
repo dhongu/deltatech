@@ -91,6 +91,13 @@ Usage
 Changelog
 =========
 
+20.0.1.0.8 (2026-12-14)
+-----------------------
+
+- Fix: the *List Price* column shows the variant sales price, including
+  the attribute extra price, the same base the reseller price is
+  computed from (RESELLER-006).
+
 20.0.1.0.7 (2026-11-04)
 -----------------------
 

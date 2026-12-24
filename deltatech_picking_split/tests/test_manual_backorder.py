@@ -132,3 +132,42 @@ class TestManualBackorder(TransactionCase):
         self.assertEqual(self.move.quantity, 3.0)
         self.assertEqual(self.picking.state, "assigned")
         self.assertEqual(self._backorders().move_ids.product_uom_qty, 2.0)
+
+    def _pick(self, quantity):
+        warehouse = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1)
+        self.env["stock.quant"]._update_available_quantity(self.product, warehouse.lot_stock_id, 10.0)
+        self.picking.action_assign()
+        self.move.quantity = quantity
+        self.move.picked = True
+
+    def test_picked_above_kept_refused(self):
+        """#4208: the picked quantity above the kept one would ship the surplus twice"""
+        self._pick(5.0)
+        wizard = self._wizard(2.0)
+        with self.assertRaises(UserError):
+            wizard.do_create_backorder()
+        self.assertEqual(self.move.product_uom_qty, 5.0)
+        self.assertEqual(self.move.quantity, 5.0)
+        self.assertFalse(self._backorders())
+
+    def test_picked_within_kept_split(self):
+        """A picked quantity up to the kept one is split and shipped once"""
+        self._pick(2.0)
+        self._wizard(3.0).do_create_backorder()
+        self.assertEqual(self.move.product_uom_qty, 3.0)
+        self.assertEqual(self.move.quantity, 2.0)
+        self.assertEqual(self._backorders().move_ids.product_uom_qty, 2.0)
+
+    def test_picked_moved_whole_to_backorder(self):
+        """Keeping nothing of a picked move moves it, with its picked lines, to the backorder"""
+        other_product = self.env["product.product"].create({"name": "Split Other Product", "is_storable": True})
+        other = self.move.copy({"picking_id": self.picking.id, "product_id": other_product.id, "product_uom_qty": 1.0})
+        other._action_confirm()
+        self._pick(5.0)
+        wizard = self._wizard(0.0)
+        wizard.line_ids.filtered(lambda line: line.move_id == other).kept_qty = 1.0
+        wizard.do_create_backorder()
+        backorder = self._backorders()
+        self.assertEqual(self.move.picking_id, backorder)
+        self.assertEqual(self.move.quantity, 5.0)
+        self.assertEqual(backorder.move_ids.move_line_ids.picking_id, backorder)

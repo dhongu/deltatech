@@ -7,5 +7,6 @@
     "Prepare Batch wizard from orders",
     "Add to Batch button on transfers"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/07_avize_lot_pdf.png", "crop": [0, 0, 1000]}
 }

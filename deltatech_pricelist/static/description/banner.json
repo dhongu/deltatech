@@ -6,5 +6,6 @@
     "Price list currency per company",
     "Sales price kept in that currency",
     "Converted at the rate of the day"
-  ]
+  ],
+  "screenshot": "abstract"
 }

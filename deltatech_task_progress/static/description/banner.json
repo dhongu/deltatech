@@ -6,5 +6,6 @@
     "Progress bar with time left estimate",
     "Several steps run in parallel",
     "Retry failed steps or stop anytime"
-  ]
+  ],
+  "screenshot": "abstract"
 }

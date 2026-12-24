@@ -196,6 +196,29 @@ Overview tab of the Apps Store page, so do not reference it from
 Changelog
 =========
 
+20.0.1.3.2 (2026-12-17)
+-----------------------
+
+- ``activate_lang``: the language install runs with ``sudo()``. In Odoo
+  20 tests run as a regular user, and loading the terms writes
+  translations on every installed model (e.g. ``hr.salary.rule`` with
+  payroll), which raised ``AccessError``. The error was swallowed at
+  DEBUG level and all captures came out in English. The language is now
+  activated and set on the user even when loading the terms fails, and
+  the failure is logged at INFO level (#4180).
+
+20.0.1.3.1 (2026-12-06)
+-----------------------
+
+- ``highlight``: the outline and the numbered badge are now drawn in a
+  layer attached to ``body`` (maximum ``z-index``), positioned from
+  ``getBoundingClientRect`` and followed on every frame, instead of
+  inside the highlighted element. They are no longer clipped by
+  containers with ``overflow`` (status bar, lists, scrollable content),
+  covered by neighbouring rows or lost on an OWL re-render, and they
+  also work on ``<input>`` elements. The badge stays in the top-left
+  corner.
+
 20.0.1.3.0 (2026-11-22)
 -----------------------
 

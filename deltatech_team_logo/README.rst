@@ -52,7 +52,7 @@ slips issued for that team show it in the header automatically.
 Configuration
 =============
 
-1. Go to *Sales > Configuration > Sales Teams* and open a team.
+1. Go to *Sales > Configuration > Teams* and open a team.
 2. Upload the brand's image in the **Logo** field, at the top of the
    form.
 3. Repeat for each team that sells under its own brand.
@@ -68,8 +68,48 @@ from.
 If the team has no logo, or the document has no sales team, the company
 logo is used.
 
+Upload the logo on the sales team, in the top-right corner of the form:
+
+|Sales team Casa Verde with its green logo uploaded in the Logo field|
+
+Choose the team on the sales order, in the Other Info tab (by default,
+the salesperson's team):
+
+|Sales order, Other Info tab: the Sales Team field set to Casa Verde|
+
+The printed order shows the team logo instead of the company logo:
+
+|Printed sales order with the Casa Verde logo in the header|
+
+The delivery slip takes the team of its sales order:
+
+|Delivery slip of the order with the Casa Verde logo in the header|
+
+The invoice created from the order keeps the team and its logo:
+
+|Invoice created from the order with the Casa Verde logo in the header|
+
+A team without a logo prints the company logo:
+
+|Quotation of a sales team without a logo, printed with the RO Company
+logo|
+
+.. |Sales team Casa Verde with its green logo uploaded in the Logo field| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_team_logo/static/description/en/01_echipa_sigla.png
+.. |Sales order, Other Info tab: the Sales Team field set to Casa Verde| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_team_logo/static/description/en/02_comanda_echipa.png
+.. |Printed sales order with the Casa Verde logo in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_team_logo/static/description/en/03_comanda_pdf.png
+.. |Delivery slip of the order with the Casa Verde logo in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_team_logo/static/description/en/04_aviz_pdf.png
+.. |Invoice created from the order with the Casa Verde logo in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_team_logo/static/description/en/05_factura_pdf.png
+.. |Quotation of a sales team without a logo, printed with the RO Company logo| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_team_logo/static/description/en/06_oferta_fara_sigla_pdf.png
+
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-10)
+-----------------------
+
+- Field help texts (Logo on the sales team, Sales Team on the transfer)
+  are now written in English in the source and translated into Romanian
+  through ``i18n/ro.po``, so they follow the user's language.
 
 20.0.1.0.3 (2026-10-22)
 -----------------------

@@ -19,7 +19,7 @@ Modulul este baza comună a tuturor funcțiilor Terrabit Connect:
 
 - **registrul stațiilor**: câte o înregistrare pentru fiecare calculator pe care rulează Terrabit
   Connect, cu o cheie API proprie, data ultimei legături și datele raportate de stație (versiunea,
-  sistemul de operare, funcționalitățile, driverul casei de marcat);
+  sistemul de operare, funcționalitățile, driverul casei de marcat, imprimantele);
 - **coada de joburi**: Odoo pune în coadă lucrările, stația le preia, le execută local și trimite
   rezultatul înapoi;
 - **descărcarea configurației**: fișierul `station.conf`, gata completat cu adresa Odoo și cheia
@@ -144,7 +144,17 @@ pentru profilurile care acceptă SQL trimis din Odoo.
 
 ![Formularul stației Server ERP: Versiune TC 0.1.0, Sistem de operare windows, câmpul Agent tc-postgresql evidențiat 1, Funcționalități postgresql,pg:erp și câmpul Interogări PostgreSQL erp: articles, offers_since, orders_since evidențiat 2](../static/description/07_statie_postgresql.png) Butonul **Joburi** de deasupra formularului deschide joburile stației.
 
-![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat](../static/description/02_formular_statie.png)
+![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat; dedesubt, tabul Imprimante cu HP LaserJet M404, ZDesigner GK420t și Zebra Depozit](../static/description/02_formular_statie.png)
+
+**Imprimantele stației.** Cu funcția **Etichete** activă, Terrabit Connect (versiunile de după 1.6.26)
+trimite la heartbeat și imprimantele pe care le poate folosi. Ele apar în tabul **Imprimante** al
+stației: numele, conexiunea (*Imprimantă instalată pe stație* sau *Rețea*), identificatorul folosit
+în lucrările de tipărire și ce acceptă fiecare (**Etichete (ZPL)**, **Documente (PDF)**). Lista este
+doar pentru citire și se schimbă la heartbeat, odată cu imprimantele stației. Dacă opriți funcția
+**Etichete**, rămâne ultima listă primită. Tabul nu apare cât timp stația nu a raportat nicio imprimantă.
+Modulul `deltatech_print_queue` propune aceste imprimante la definirea unei imprimante în Odoo.
+
+![Formularul stației PC Contabilitate, tabul Imprimante: Zebra Depozit în rețea, pentru etichete ZPL, și imprimantele instalate pe stație HP LaserJet M404 și ZDesigner GK420t](../static/description/08_imprimante_statie.png)
 
 ### Pasul 3 — Stația simulată
 
@@ -246,10 +256,11 @@ este `station.conf`, prezentat la pasul 2.
 |---|---|
 | `bus` | Notificarea managerilor la heartbeat-ul manual trimis din Terrabit Connect |
 | Modulele Terrabit Connect specializate (mesaje ANAF, casa de marcat, etichete Zebra, DUKIntegrator) | Adaugă tipuri de joburi proprii și transformă rezultatul stației în documente Odoo |
+| `deltatech_print_queue` | Propune imprimantele raportate de stație la definirea unei imprimante |
 | `deltatech_ecr_fiscal` | Câmpurile de pe documente cu rezultatul casei de marcat, inclusiv câmpul **Simulated receipt** (bon simulat) |
 
 **Ce e automat:** generarea cheii API, actualizarea datelor stației la fiecare heartbeat (inclusiv
-marcajul de simulare și interogările PostgreSQL instalate), preluarea joburilor de către stație,
+marcajul de simulare, interogările PostgreSQL instalate și lista de imprimante), preluarea joburilor de către stație,
 reluarea joburilor care se pot repeta, înlănțuirea paginilor unei interogări PostgreSQL,
 curățarea orară a joburilor vechi (acțiunea planificată „Terrabit Connect: queue cleanup”).
 
@@ -267,6 +278,8 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
   `TERRABIT_POLL_JOBS=1` pe stație).
 - [ ] O stație cu Terrabit Connect în mod simulat are panglica **Simulare**, avertismentul galben cu
   aparatele simulate, **Driver fiscal** = `simulated` și textul rândului colorat în listă.
+- [ ] Cu funcția **Etichete** activă pe stație, după un heartbeat, tabul **Imprimante** arată imprimantele
+  calculatorului; o imprimantă scoasă de pe stație dispare la un heartbeat următor.
 - [ ] După scoaterea stației din simulare și un heartbeat nou, panglica și avertismentul dispar.
 - [ ] Un utilizator cu rolul **Operator** nu vede meniul **Setări → Terrabit Connect**.
 - [ ] După **Regenerează cheia**, stația nu se mai conectează până la importul noului `station.conf`.
@@ -305,6 +318,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 | „Un job PostgreSQL are nevoie fie de numele unei interogări, fie de SQL, nu de amândouă.” | Modulul de integrare a cerut ambele sau niciuna | Corectați modulul de integrare |
 | Jobul PostgreSQL în **Eroare** cu `unknown_query` / `undefined_table` / `timeout` | Interogarea nu e instalată pe server, tabela anului nu există, sau interogarea a durat prea mult | Copiați fișierul `.sql` pe server; verificați anul cerut; măriți `statement_timeout_sec` în `config.toml` |
 | Pagină negăsită la **Descarcă config** | Utilizatorul nu este Manager Terrabit Connect sau stația este a altei companii | Dați rolul de Manager sau lucrați în compania stației |
+| Tabul **Imprimante** nu apare pe stație | Funcția **Etichete** nu e activă, versiunea Terrabit Connect nu raportează imprimantele (1.6.26 sau mai veche) sau stația nu are imprimante | Activați **Etichete** și actualizați Terrabit Connect, apoi așteptați următorul heartbeat |
 | Panglica **Simulare** pe o stație de producție | Terrabit Connect a rămas în mod simulat pe calculator | Opriți simularea în Terrabit Connect; marcajul dispare la următorul heartbeat |
 | Panglica **Simulare** nu dispare după ieșirea din simulare | Versiunea Terrabit Connect nu raportează aparatele simulate la heartbeat, deci marcajul vechi rămâne | Actualizați Terrabit Connect la o versiune care raportează aparatele simulate |
 
@@ -325,6 +339,7 @@ engleză, pentru `readme/USAGE.md`, sunt în `static/description/en/`.
 | `05_job_eroare.png` | Un job în Eroare, cu mesajul stației și butonul Reîncearcă |
 | `06_pg_query_pagina.png` | O pagină de interogare PostgreSQL finalizată, cu rândurile în tab-ul Rezultat |
 | `07_statie_postgresql.png` | Stația agentului PostgreSQL: Agent `tc-postgresql` și interogările instalate |
+| `08_imprimante_statie.png` | Tabul Imprimante al stației, cu imprimantele raportate la heartbeat |
 
 Regenerare:
 

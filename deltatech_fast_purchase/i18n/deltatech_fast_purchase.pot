@@ -74,3 +74,25 @@ msgstr ""
 #: model:ir.model,name:deltatech_fast_purchase.model_stock_picking
 msgid "Transfer"
 msgstr ""
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid ""
+"The purchase order %(name)s could not be confirmed (status: %(state)s). It "
+"may need approval by a manager before it can be received and billed."
+msgstr ""
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid ""
+"The receipts %(pickings)s of the purchase order %(name)s could not be "
+"validated."
+msgstr ""
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid "There is nothing to bill on the purchase order %s."
+msgstr ""

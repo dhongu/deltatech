@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Specifications table of the product page: without the values hidden from the shop -->
+    <template id="specifications_table" inherit_id="website_sale.specifications_table">
+        <xpath expr="//tr[@t-as='ptal']" position="attributes">
+            <attribute
+                name="t-foreach"
+            >attrib_categories[category].filtered(lambda l: len(l.value_ids) &gt; 1 and l.value_ids.filtered(lambda v: v.visibility != 'hidden'))</attribute>
+        </xpath>
+        <xpath expr="//t[@t-foreach='ptal.value_ids']" position="attributes">
+            <attribute name="t-foreach">ptal.value_ids.filtered(lambda v: v.visibility != 'hidden')</attribute>
+        </xpath>
+    </template>
+</odoo>

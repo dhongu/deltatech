@@ -142,7 +142,12 @@ Fereastra nu face nicio modificare și afișează un mesaj atunci când:
 - fiecare linie are **Păstrat = 0** (pentru a muta tot transferul nu e nevoie de o restanță);
 - o cantitate păstrată e sub 0 sau peste necesarul actual al liniei (de exemplu, necesarul s-a
   schimbat între timp);
-- o linie nu mai aparține transferului sau transferul a devenit **Efectuat** sau **Anulat**.
+- o linie nu mai aparține transferului sau transferul a devenit **Efectuat** sau **Anulat**;
+- pe o linie împărțită (**Păstrat** între 0 și **Necesar**), cantitatea deja marcată ca pregătită
+  (bifa **Pregătit** de pe linie, nu starea transferului) e mai mare decât **Păstrat**. Altfel,
+  transferul original ar livra toată cantitatea pregătită, iar restanța încă o dată diferența.
+  Reduceți întâi cantitatea pregătită cel mult la **Păstrat**, apoi împărțiți. O linie pregătită
+  cu **Păstrat = 0** se mută întreagă în restanță, cu tot cu cantitatea pregătită.
 
 În exemplu, livrarea către Construct Expert SRL are tot stocul rezervat: propunerea păstrează tot,
 iar la **Aplică** apare mesajul de mai jos. Închideți mesajul, corectați cantitățile sau renunțați
@@ -190,6 +195,9 @@ efectuat**) și rezervarea părților noi din restanță, validarea fiecărui tr
 - [ ] Dacă toate liniile păstrează tot necesarul, sau toate au 0, apare un mesaj și nu se creează
       nicio restanță.
 - [ ] Pe un transfer **Efectuat** sau **Anulat**, fereastra nu se deschide (mesaj de stare).
+- [ ] Pe o linie cu necesarul 10, cantitatea 10 și bifa **Pregătit**, **Păstrat = 4** este refuzat
+      cu mesajul despre cantitatea pregătită; necesarul rămâne 10 și nu se creează nicio restanță.
+      Cu cantitatea pregătită redusă la 4, împărțirea trece (4 în original, 6 în restanță).
 
 ## 9. Mesaje de eroare frecvente
 
@@ -199,6 +207,7 @@ efectuat**) și rezervarea părților noi din restanță, validarea fiecărui tr
 | Păstrați o cantitate pe cel puțin o linie. | Toate liniile au **Păstrat = 0** | Păstrați cel puțin o cantitate; pentru a amâna tot transferul, schimbați-i data planificată |
 | Cantitatea păstrată pentru … trebuie să fie între 0 și necesarul …. | Valoarea depășește necesarul actual (de ex. necesarul s-a schimbat după deschiderea ferestrei) | Închideți fereastra și deschideți-o din nou |
 | Mișcarea pentru … nu aparține acestui transfer. | Linia a fost mutată în alt transfer după deschiderea ferestrei | Închideți fereastra și deschideți-o din nou |
+| … are deja … pregătit, peste cantitatea păstrată …. Reduceți cantitatea pregătită cel mult la cantitatea păstrată, apoi împărțiți transferul. | Pe linie s-a bifat **Pregătit** o cantitate mai mare decât **Păstrat** | Reduceți **Cantitate** pe linie cel mult la **Păstrat** (sau debifați **Pregătit**), apoi deschideți din nou fereastra |
 | Starea transferului nu permite modificarea | Transferul este **Efectuat** sau **Anulat** | Împărțiți doar transferuri încă nevalidate |
 
 ## 10. Capturi de ecran

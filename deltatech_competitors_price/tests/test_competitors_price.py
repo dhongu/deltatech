@@ -232,3 +232,151 @@ class TestDeltatechCompetitorsPrice(TransactionCase):
         ron = self.env["res.currency"].search([("name", "=", "RON")], limit=1)
         if ron:
             self.assertEqual(line.currency_id.id, ron.id)
+
+    # --- currency stated by HTML metadata (issue #3989) ---
+
+    def _currency(self, code):
+        currency = self.env["res.currency"].with_context(active_test=False).search([("name", "=", code)], limit=1)
+        self.assertTrue(currency, f"{code} currency missing from base data")
+        return currency
+
+    def _fetch_html(self, line, html):
+        with patch(
+            "odoo.addons.deltatech_competitors_price.models.competitor_price.requests.get",
+            lambda url, headers=None, timeout=None, **kw: _fake_response(html),
+        ):
+            return line.action_fetch_price()
+
+    def _og_page(self, amount, currency):
+        return (
+            "<html><head>"
+            f'<meta property="product:price:amount" content="{amount}">'
+            f'<meta property="product:price:currency" content="{currency}">'
+            "</head><body></body></html>"
+        )
+
+    def test_html_meta_currency_ron_line_eur_page(self):
+        ron, eur = self._currency("RON"), self._currency("EUR")
+        line = self._create_line()
+        line.currency_id = ron
+        self.assertTrue(self._fetch_html(line, self._og_page("19.99", "EUR")))
+        self.assertEqual(line.fetch_status, "OK")
+        self.assertAlmostEqual(line.last_price, 19.99, places=2)
+        self.assertEqual(line.currency_id, eur)
+
+    def test_html_meta_currency_eur_line_ron_page(self):
+        ron, eur = self._currency("RON"), self._currency("EUR")
+        line = self._create_line()
+        line.currency_id = eur
+        self.assertTrue(self._fetch_html(line, self._og_page("99.90", "RON")))
+        self.assertEqual(line.fetch_status, "OK")
+        self.assertAlmostEqual(line.last_price, 99.90, places=2)
+        self.assertEqual(line.currency_id, ron)
+
+    def test_html_itemprop_currency(self):
+        ron, eur = self._currency("RON"), self._currency("EUR")
+        line = self._create_line()
+        line.currency_id = ron
+        html = (
+            '<html><body><div><span itemprop="price" content="45.50">45,50</span>'
+            '<meta itemprop="priceCurrency" content="eur"></div></body></html>'
+        )
+        self.assertTrue(self._fetch_html(line, html))
+        self.assertAlmostEqual(line.last_price, 45.50, places=2)
+        self.assertEqual(line.currency_id, eur)
+
+    def test_html_unknown_currency_is_rejected(self):
+        ron = self._currency("RON")
+        line = self._create_line()
+        line.write({"currency_id": ron.id, "last_price": 10.0})
+        self.assertFalse(self._fetch_html(line, self._og_page("19.99", "XXQ")))
+        self.assertNotEqual(line.fetch_status, "OK")
+        self.assertIn("XXQ", line.fetch_status)
+        # the previous observation is kept untouched
+        self.assertAlmostEqual(line.last_price, 10.0, places=2)
+        self.assertEqual(line.currency_id, ron)
+
+    def test_html_meta_without_currency_keeps_line_currency(self):
+        ron = self._currency("RON")
+        line = self._create_line()
+        line.currency_id = ron
+        html = '<html><head><meta property="product:price:amount" content="12.00"></head></html>'
+        self.assertTrue(self._fetch_html(line, html))
+        self.assertAlmostEqual(line.last_price, 12.0, places=2)
+        self.assertEqual(line.currency_id, ron)
+
+    # --- schema.org type forms in JSON-LD (issue #3991) ---
+
+    def _extract_jsonld(self, *nodes):
+        fake_extruct = types.SimpleNamespace(
+            extract=lambda html_text, syntaxes=None, base_url="": {"json-ld": list(nodes), "microdata": []}
+        )
+        with patch(
+            "odoo.addons.deltatech_competitors_price.models.competitor_price.extruct",
+            fake_extruct,
+        ):
+            return self.Model._extract_price_from_structured_data("<html></html>")
+
+    def _product(self, product_type, offer):
+        return {"@context": "https://schema.org", "@type": product_type, "name": "Audit", "offers": offer}
+
+    def test_jsonld_compact_product_type(self):
+        offer = {"@type": "Offer", "price": "19.99", "priceCurrency": "EUR"}
+        self.assertEqual(self._extract_jsonld(self._product("Product", offer)), (19.99, "EUR"))
+
+    def test_jsonld_full_iri_product_type(self):
+        offer = {"@type": "https://schema.org/Offer", "price": "19.99", "priceCurrency": "EUR"}
+        for product_type in ("https://schema.org/Product", "http://schema.org/Product", "schema:Product"):
+            with self.subTest(product_type=product_type):
+                self.assertEqual(self._extract_jsonld(self._product(product_type, offer)), (19.99, "EUR"))
+
+    def test_jsonld_product_type_list(self):
+        offer = {"@type": "Offer", "price": "19.99", "priceCurrency": "EUR"}
+        node = self._product(["https://schema.org/Thing", "https://schema.org/Product"], offer)
+        self.assertEqual(self._extract_jsonld(node), (19.99, "EUR"))
+
+    def test_jsonld_full_iri_aggregate_offer(self):
+        offer = {
+            "@type": "https://schema.org/AggregateOffer",
+            "lowPrice": "15.50",
+            "highPrice": "25.00",
+            "priceCurrency": "RON",
+        }
+        node = self._product("https://schema.org/Product", offer)
+        self.assertEqual(self._extract_jsonld(node), (15.50, "RON"))
+
+    def test_jsonld_full_iri_product_in_graph(self):
+        offer = {"@type": "https://schema.org/Offer", "price": "42", "priceCurrency": "EUR"}
+        graph = {"@context": "https://schema.org", "@graph": [self._product("https://schema.org/Product", offer)]}
+        self.assertEqual(self._extract_jsonld(graph), (42.0, "EUR"))
+
+    def test_jsonld_unrelated_namespace_is_not_product(self):
+        offer = {"@type": "Offer", "price": "19.99", "priceCurrency": "EUR"}
+        for product_type in ("https://example.org/Product", "ex:Product", "https://schema.org.evil/Product"):
+            with self.subTest(product_type=product_type):
+                self.assertEqual(self._extract_jsonld(self._product(product_type, offer)), (None, None))
+
+    def test_full_iri_product_fetch_end_to_end(self):
+        # Reproduction from the issue: full-IRI Product must not end in "Price not found on page"
+        line = self._create_line()
+        offer = {"@type": "https://schema.org/Offer", "price": "19.99", "priceCurrency": "EUR"}
+        fake_extruct = types.SimpleNamespace(
+            extract=lambda html_text, syntaxes=None, base_url="": {
+                "json-ld": [self._product("https://schema.org/Product", offer)],
+                "microdata": [],
+            }
+        )
+        with (
+            patch(
+                "odoo.addons.deltatech_competitors_price.models.competitor_price.requests.get",
+                lambda url, headers=None, timeout=None, **kw: _fake_response("<html><body></body></html>"),
+            ),
+            patch(
+                "odoo.addons.deltatech_competitors_price.models.competitor_price.extruct",
+                fake_extruct,
+            ),
+        ):
+            ok = line._do_fetch()
+        self.assertTrue(ok)
+        self.assertEqual(line.fetch_status, "OK")
+        self.assertAlmostEqual(line.last_price, 19.99, places=2)

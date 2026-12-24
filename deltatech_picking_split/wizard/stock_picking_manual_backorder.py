@@ -58,6 +58,29 @@ class ManualBackOrder(models.TransientModel):
                         demand=move.product_uom_qty,
                     )
                 )
+            # lowering the demand does not unreserve picked lines (native _do_unreserve skips
+            # them): a kept part below the picked quantity would ship the surplus twice,
+            # once with the original and once with the backorder
+            kept_in_part = not move.uom_id.is_zero(line.kept_qty) and (
+                move.uom_id.compare(line.kept_qty, move.product_uom_qty) < 0
+            )
+            if kept_in_part:
+                picked_qty = sum(
+                    ml.uom_id._compute_quantity(ml.quantity, move.uom_id, rounding_method="HALF-UP")
+                    for ml in move.move_line_ids
+                    if ml.picked
+                )
+                if move.uom_id.compare(picked_qty, line.kept_qty) > 0:
+                    raise UserError(
+                        self.env._(
+                            "%(product)s already has %(picked)s picked, more than the kept quantity "
+                            "%(kept)s. Reduce the picked quantity to at most the kept quantity, "
+                            "then split the transfer.",
+                            product=line.product_id.display_name,
+                            picked=picked_qty,
+                            kept=line.kept_qty,
+                        )
+                    )
 
     def do_create_backorder(self):
         active_id = self.env.context.get("active_id")

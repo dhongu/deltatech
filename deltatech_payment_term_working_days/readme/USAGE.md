@@ -59,3 +59,12 @@ late payment interest, are still counted in calendar days from the day after
 the (moved) due date.
 
 ![Payment term of 45 working days with the yellow warning that a line counted in working days may exceed 60 calendar days after the invoice date](static/description/en/03_avertisment_plafon_legal.png)
+
+## Working schedule without working days
+
+If the working schedule of the company has no working time, or the public
+holidays cover a whole year, the due date cannot be computed. An invoice with
+such a payment term is not confirmed and a configuration error is shown. Correct
+the working schedule or the public holidays, then confirm the invoice again.
+
+![Error shown when the invoice is confirmed: no working day could be found in a year for the company, check its working schedule and its public holidays](static/description/en/06_program_fara_zile_lucratoare.png)
