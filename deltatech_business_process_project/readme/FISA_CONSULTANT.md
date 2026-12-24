@@ -44,7 +44,8 @@ Modulul nu postează note contabile. Datele preluate sunt:
 | Procesul, cu descrierea lui | Sarcină |
 | Durata totală a procesului | Timpul alocat al sarcinii |
 | Pasul, cu descrierea și detaliile lui | Subsarcină |
-| Responsabilul pasului; dacă pasul nu are un responsabil cu utilizator, responsabilul procesului | Persoana alocată |
+| Responsabilul procesului, dacă are utilizator intern | Persoana alocată pe sarcina procesului |
+| Responsabilul pasului; dacă pasul nu are un responsabil cu utilizator, responsabilul procesului | Persoana alocată pe subsarcină |
 
 Date minime pentru demo: un proiect cu un client, două arii, patru procese cu câte 2–3 pași și doi responsabili
 cu utilizatori interni.
@@ -103,6 +104,8 @@ Mai târziu, reveniți la sarcini din proiectul de implementare: butonul **Sarci
 Deschideți procesul. Butonul **Sarcini închise** arată procentul pașilor cu sarcina închisă. Apăsați butonul ca
 să deschideți sarcinile procesului. Starea procesului se schimbă în continuare manual.
 
+Dacă procesul nu are pași, contează sarcina procesului: 100% dacă sarcina este închisă, altfel 0%.
+
 ![Formularul procesului Ofertare și comandă în starea Ciornă, cu butonul Sarcini închise 67% evidențiat](../static/description/05_progres_proces.png)
 
 ### Pasul 6 — Urmăriți progresul în lista de procese
@@ -142,11 +145,13 @@ procesului.
 - [ ] Fiecare proces ales are o sarcină, iar fiecare pas are o subsarcină, în ordinea pașilor.
 - [ ] Procesele abandonate nu sunt propuse.
 - [ ] Timpul alocat al sarcinii este egal cu durata totală a procesului.
+- [ ] Sarcina procesului este alocată responsabilului procesului, iar subsarcina, responsabilului pasului.
 - [ ] Un responsabil fără utilizator intern nu este alocat.
 - [ ] Proiectul are etapele De făcut, În lucru și Finalizat.
 - [ ] După adăugarea unui pas, a doua generare creează o singură subsarcină.
 - [ ] O sarcină redenumită de echipă își păstrează numele după a doua generare.
 - [ ] După închiderea unei subsarcini, procentul de pe proces crește, iar starea procesului rămâne aceeași.
+- [ ] La un proces fără pași, progresul este 0% cât timp sarcina procesului este deschisă și 100% după închiderea ei.
 - [ ] După arhivarea unei subsarcini, pasul ei nu mai intră în procentul procesului.
 - [ ] Butonul **Sarcini** de pe proiectul de implementare deschide sarcinile proiectului Odoo.
 - [ ] Un utilizator fără drept de administrator în **Proiect** nu vede butonul de generare.
@@ -156,6 +161,7 @@ procesului.
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | „Selectați cel puțin un proces.” | Lista din fereastră este goală | Adăugați un proces care nu este abandonat |
+| „Doar un utilizator din grupul Admin procese care este și administrator de Proiect poate genera sarcinile proiectului.” | Generarea a fost pornită de un utilizator care nu are ambele drepturi | Dați ambele drepturi sau generați cu un utilizator care le are |
 | Butonul de generare nu apare | Utilizatorul nu are ambele drepturi de administrare | Dați grupul **Admin procese** și dreptul de administrator în **Proiect** |
 | Mesaj despre data de început și data de sfârșit a proiectului | Data trecerii în producție este înaintea datei de început | Corectați datele pe proiectul de implementare |
 | Sarcina nu are persoană alocată | Responsabilul nu are utilizator intern activ sau acces la companie | Creați utilizatorul sau alocați manual sarcina |
