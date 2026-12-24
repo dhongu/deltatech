@@ -89,8 +89,8 @@ Changelog
 - A partially delivered kit combines the cost of the delivery with the
   current cost of the components still to deliver; an entirely delivered
   kit keeps the cost of the delivery.
-- ``sale_stock_margin`` is a declared dependency; it was already
-  installed automatically with this module.
+- ``sale_stock_margin`` and ``sale_mrp`` are declared dependencies; they
+  were already installed automatically with this module.
 
 19.0.0.0.6 (2026-12-22)
 -----------------------

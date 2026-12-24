@@ -103,6 +103,7 @@ poate diferi de costul contabil al ieșirii dacă evaluarea componentelor este F
 |---|---|
 | `sale_margin` | Coloanele de cost și marjă pe comandă |
 | `sale_stock_margin` | Costul din livrare pe linia de comandă; se instalează automat |
+| `sale_mrp` | Cantitatea livrată și costul din livrare ale kitului; se instalează automat |
 | `mrp` | Listele de materiale de tip Kit |
 | `mrp_account` | Calculul costului din lista de materiale |
 

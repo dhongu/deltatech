@@ -13,7 +13,8 @@
     # când era în bază și alt modul care îl cere explicit.
     # `sale_stock_margin` (auto_install, prezent oricum cu modulele de mai jos) pune costul la
     # confirmare și la livrare; fără dependență, ordinea celor două override-uri e întâmplătoare.
-    "depends": ["sale_margin", "sale_stock_margin", "mrp", "mrp_account"],
+    # `sale_mrp` (tot auto_install) calculează cantitatea livrată și costul din livrare ale kitului.
+    "depends": ["sale_margin", "sale_stock_margin", "sale_mrp", "mrp", "mrp_account"],
     "license": "OPL-1",
     "consultant_sheet": "simple",
     "data": [],
