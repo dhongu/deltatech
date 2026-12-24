@@ -1,3 +1,10 @@
+## 19.0.1.1.0 (2026-12-24)
+
+- [IMP] a refund started from a receipt brings the extra line together with its product: when the cashier sets the quantity to return, the quantity of the extra line is filled in, also for a partial return, for a second return of the same receipt and for several products with the same extra product. The cashier can still change it. Taking a product out of the return order takes its extra line out too. Fixes #4881
+- [FIX] POSEXTRA-004: a line of the extra product added by the cashier (for example empty bottles brought back, with a negative quantity) keeps its quantity. It was taken for the generated line and overwritten at the next change of a product, or merged with it. Fixes #4882
+- New technical field `is_extra_line` on the POS order line, set on the generated line. A migration flags the extra lines of the existing receipts, based on the current configuration of the products.
+- Reload the open POS sessions after the update.
+
 ## 19.0.1.0.6 (2026-12-10)
 
 - Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.

@@ -17,16 +17,28 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_sale_add_extra_line_pos
+#: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_pos_order_line__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_pos_session__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_product_template__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: deltatech_sale_add_extra_line_pos
+#: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_pos_order_line__id
 #: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_pos_session__id
 #: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_product_template__id
 msgid "ID"
 msgstr "ID"
+
+#. module: deltatech_sale_add_extra_line_pos
+#: model:ir.model.fields,field_description:deltatech_sale_add_extra_line_pos.field_pos_order_line__is_extra_line
+msgid "Is Extra Line"
+msgstr "Este linie suplimentară"
+
+#. module: deltatech_sale_add_extra_line_pos
+#: model:ir.model,name:deltatech_sale_add_extra_line_pos.model_pos_order_line
+msgid "Point of Sale Order Lines"
+msgstr "Liniile Punctului de vânzare"
 
 #. module: deltatech_sale_add_extra_line_pos
 #: model:ir.model,name:deltatech_sale_add_extra_line_pos.model_pos_session
@@ -37,3 +49,13 @@ msgstr "Sesiune Punct de vânzare"
 #: model:ir.model,name:deltatech_sale_add_extra_line_pos.model_product_template
 msgid "Product"
 msgstr "Produs"
+
+#. module: deltatech_sale_add_extra_line_pos
+#: model:ir.model.fields,help:deltatech_sale_add_extra_line_pos.field_pos_order_line__is_extra_line
+msgid ""
+"Technical field: the line was generated in the POS as the extra line of the "
+"products of the order. A line of the same product added by the cashier is not "
+"flagged."
+msgstr ""
+"Câmp tehnic: linia a fost generată în POS ca linie suplimentară a produselor de "
+"pe comandă. O linie a aceluiași produs adăugată de casier nu este marcată."

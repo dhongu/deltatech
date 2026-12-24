@@ -85,7 +85,15 @@ POS Workflow
    products in the cart, the module consolidates them into a single line
    with the aggregated quantity
 
-4. **Session Processing**: When the POS session is closed, the extra
+4. **Refunds**: When a receipt is refunded, the quantity to return of
+   the extra product is filled in from the quantity of the returned
+   products, also for partial returns
+
+5. **Manual Lines**: A line of the extra product added by the cashier,
+   for example empty bottles brought back by the customer, stays
+   separate from the generated line and keeps its quantity
+
+6. **Session Processing**: When the POS session is closed, the extra
    product information is properly transferred to the backend for order
    processing
 
@@ -153,6 +161,12 @@ Integration
 The module works seamlessly with Odoo's standard POS features and can be
 combined with other POS extensions for enhanced functionality.
 
+**About the "In-App Purchases" label on the Odoo Apps Store.** This
+module does not use any IAP service and does not consume credits. On
+Odoo 19 the label comes from the standard Point of Sale module, which
+depends on ``partner_autocomplete`` (Odoo's partner autocomplete
+service).
+
 **Table of contents**
 
 .. contents::
@@ -188,6 +202,33 @@ overlap:
 
 Changelog
 =========
+
+19.0.1.1.0 (2026-12-24)
+-----------------------
+
+- [IMP] a refund started from a receipt brings the extra line together
+  with its product: when the cashier sets the quantity to return, the
+  quantity of the extra line is filled in, also for a partial return,
+  for a second return of the same receipt and for several products with
+  the same extra product. The cashier can still change it. Taking a
+  product out of the return order takes its extra line out too. Fixes
+  #4881
+- [FIX] POSEXTRA-004: a line of the extra product added by the cashier
+  (for example empty bottles brought back, with a negative quantity)
+  keeps its quantity. It was taken for the generated line and
+  overwritten at the next change of a product, or merged with it. Fixes
+  #4882
+- New technical field ``is_extra_line`` on the POS order line, set on
+  the generated line. A migration flags the extra lines of the existing
+  receipts, based on the current configuration of the products.
+- Reload the open POS sessions after the update.
+
+19.0.1.0.6 (2026-12-10)
+-----------------------
+
+- Description: a note explains that the "In-App Purchases" label on the
+  Apps Store comes from the standard Point of Sale module, not from this
+  module.
 
 19.0.1.0.5 (2026-10-22)
 -----------------------
