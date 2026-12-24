@@ -16,7 +16,7 @@ class StockWarehouseOrderpoint(models.Model):
         "quantity: down when a maximum quantity is set (so the order stays within "
         "it), up otherwise. It is never rounded down to zero - a rule that needs "
         "less than one multiple orders one full multiple instead of nothing. If it "
-        "is 0, the native 'Replenishment UoM' mechanism applies instead (if set), "
+        "is 0, the native 'Multiple' mechanism applies instead (if set), "
         "or no rounding is applied.",
     )
 
