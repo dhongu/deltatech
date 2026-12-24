@@ -60,7 +60,6 @@ class TestPaymentTermRestrictScreenshots(AccountTestInvoicingCommon, ScreenshotC
         cls.client = env["res.partner"].create(
             {
                 "name": "Alfa Distribuție SRL",
-                "is_company": True,
                 "lang": "ro_RO",
                 "property_payment_term_id": cls.term.id,
             }

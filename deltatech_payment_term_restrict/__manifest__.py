@@ -4,7 +4,7 @@
 {
     "name": "Deltatech Payment Term Restrict",
     "summary": "Restricts payment terms change for certain users",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",
