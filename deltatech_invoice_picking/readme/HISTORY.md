@@ -1,3 +1,10 @@
+## 20.0.1.0.23 (2026-12-24)
+
+- Fixed: a down payment invoice created from a delivery closed it; the transfer now stays *To invoice*.
+  The invoice created with the transfer context links the transfer and derives the *To invoice* flag
+  from the cumulative invoiced quantities, so a partial invoice does not close the delivery (#3390).
+  Port of 19.0.1.0.24.
+
 ## 20.0.1.0.22 (2026-12-21)
 
 - Fixed: invoicing a sale order from a return already credited, while a replacement delivery was still

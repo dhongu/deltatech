@@ -115,9 +115,11 @@ Usage
 
 2. A draft vendor bill is created with the received quantities. The
    supplier invoice number is copied to the purchase order as **Vendor
-   Reference** and shown on the **Purchases** button of the bill; fill
-   in **Bill Reference** and **Bill Date** before **Confirm**. A receipt
-   that is already fully billed cannot be billed again.
+   Reference** and shown on the **Purchases** button of the bill; **Bill
+   Reference** is filled with the Supplier Invoice No of the billed
+   receipts (several numbers separated by commas). Fill in **Bill Date**
+   before **Confirm**. A receipt that is already fully billed cannot be
+   billed again.
 
    |Draft vendor bill created from the receipt: the Purchases button
    shows P00101 (BM-2026-0457) and the line has 5 Birou reglabil Flex|
@@ -152,7 +154,11 @@ A validated return of an invoiced delivery is **To invoice**, with no
 invoice linked. Click **Invoice** on the return and **Create Draft**:
 Odoo creates the customer credit note with the returned quantity and
 links it to the return. A credit note made from the invoice with
-**Credit Note** does not update the return.
+**Credit Note** does not update the return. A return already credited is
+not invoiced again: if the order has a replacement delivery to invoice,
+invoicing the old return is refused with "The selected transfers have
+nothing left to invoice", and the replacement delivery is invoiced
+normally.
 
 |Return of delivery DC/OUT/00001, done: no invoice, To invoice set and
 the Invoice button|
@@ -185,6 +191,42 @@ transfer, the quantities are still those of the transfer.
 
 Changelog
 =========
+
+20.0.1.0.23 (2026-12-24)
+------------------------
+
+- Fixed: a down payment invoice created from a delivery closed it; the
+  transfer now stays *To invoice*. The invoice created with the transfer
+  context links the transfer and derives the *To invoice* flag from the
+  cumulative invoiced quantities, so a partial invoice does not close
+  the delivery (#3390). Port of 19.0.1.0.24.
+
+20.0.1.0.22 (2026-12-21)
+------------------------
+
+- Fixed: invoicing a sale order from a return already credited, while a
+  replacement delivery was still to invoice, prepared a second credit
+  note instead of nothing. A transfer is now never invoiced in the
+  opposite direction of the quantity still to invoice; when the selected
+  transfers have nothing left to invoice, the invoice is refused with a
+  message (#4200).
+- Consultant sheet and usage page: step 11 describes a return already
+  credited with a replacement delivery to invoice; new check and error
+  message entry.
+
+20.0.1.0.21 (2026-12-21)
+------------------------
+
+- Fixed: validating again a done transfer set the To invoice flag back,
+  even when its invoice already covered it; the flag is now set only on
+  the transfers that the validation completes (#4202).
+
+20.0.1.0.20 (2026-12-11)
+------------------------
+
+- Fixed: the Bill Reference of the vendor bill created from a receipt
+  stayed empty; it is now filled with the Supplier Invoice No of the
+  billed receipts, several numbers separated by commas (#3916).
 
 20.0.1.0.19 (2026-12-03)
 ------------------------
