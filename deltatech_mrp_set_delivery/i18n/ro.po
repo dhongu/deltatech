@@ -39,16 +39,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_mrp_set_delivery/models/stock_picking.py:0
 msgid ""
-"Set delivery restriction: quantities do not match in picking %(picking)s for"
-" set %(set)s"
-msgstr ""
-"Restricție la livrare: cantitățile nu corespund în transferul %(picking)s "
-"pentru setul %(set)s"
-
-#. module: deltatech_mrp_set_delivery
-#. odoo-python
-#: code:addons/deltatech_mrp_set_delivery/models/stock_picking.py:0
-msgid ""
 "Set delivery restriction: quantity mismatch for product %(product)s in "
 "picking %(picking)s for set %(set)s"
 msgstr ""

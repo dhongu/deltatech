@@ -19,9 +19,9 @@ Delivery and Payment
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_delivery_and_payment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-13%20automated%20tests%20%C2%B7%2086%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-17%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_delivery_and_payment
-    :alt: 13 automated tests · 86% code coverage
+    :alt: 17 automated tests · 88% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -48,6 +48,10 @@ Features
   company (commercial partner). For payment providers the restriction
   applies at checkout and also when paying an invoice from the portal or
   through a payment link.
+- **Enforced on the server**: the restrictions of a payment provider are
+  checked again when the eCommerce checkout creates the payment
+  transaction, so a provider that the rules exclude cannot be used by
+  sending its id directly.
 
 Configuration
 -------------
@@ -160,6 +164,12 @@ a company, a tag set only on the company is enough to hide both.
 
     |Checkout Payment step above the value limit: only Card|
 
+    The rules are also enforced when the payment is submitted: if the
+    customer's tags or the provider's value limit change after the page
+    was loaded, or the provider id is sent directly, the request is
+    refused with "This payment method is not available for your order."
+    and no transaction is created.
+
 10. **Resellers without card payment** — put a tag (here *Revânzător
     B2B*) in **Restrict Label** of the card provider and set it on the
     reseller **company** only (1). Its contact persons no longer see
@@ -201,6 +211,23 @@ contact are not used in the checkout.
 
 Changelog
 =========
+
+19.0.2.1.13 (2026-12-03)
+------------------------
+
+- Consultant sheet and USAGE: the refusal at transaction creation ("This
+  payment method is not available for your order."), the server-side
+  check in the automatic behaviour, a verification step and the new
+  error message; Romanian translation of the refusal message.
+
+19.0.2.1.12 (2026-12-03)
+------------------------
+
+- Fix: the provider restrictions (value limit, restricted partner tags,
+  providers allowed by the carrier) are now enforced when the
+  transaction is created (``/shop/payment/transaction/<order_id>``), not
+  only when the list of providers is displayed. A request with the id of
+  an excluded provider is refused.
 
 19.0.2.1.11 (2026-11-24)
 ------------------------

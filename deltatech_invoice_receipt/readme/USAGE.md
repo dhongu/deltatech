@@ -13,6 +13,16 @@ bill.
 
 ![Draft bill after the first confirmation: the Purchases smart button with the generated order is highlighted and the Disc.% column shows the discount of the toner line](static/description/en/02_factura_dupa_confirmare.png)
 
+### Partially Matched Bill
+
+If a storable product on an unmatched bill line is already on a purchase order linked to the bill, with a line not
+matched to this bill or with a quantity left to bill, **Confirm** stops, lists the products and changes nothing.
+Match the bill lines with **Purchase Matching**, then click **Confirm** again. For a real additional quantity,
+update the purchase order first.
+
+When the order line is already fully billed through this bill, a further line with the same product, such as free
+goods, is added to the order as a new line.
+
 ## Confirm the Order and Post the Bill
 
 1. Click the **Purchases** smart button. The order is a request for quotation with the vendor, the bill

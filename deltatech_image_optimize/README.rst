@@ -19,9 +19,9 @@ Image Optimizer
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_image_optimize/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-88%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-92%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_image_optimize
-    :alt: 88 automated tests · 94% code coverage
+    :alt: 92 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -518,7 +518,10 @@ products: the main image plus every gallery image of each product.
   nothing is left around it and that white areas inside the product (the
   label) stayed opaque.
 - Untick the rows whose result is not good and press **Apply**. Only
-  ticked rows are written.
+  ticked rows are written. If a product picture was replaced after the
+  preview, **Apply** skips it (the new picture is kept, the state does
+  not become *Removed*) and the notification lists the skipped images;
+  run the action again or press **Refresh Preview**, then **Apply**.
 
 The wizard also sets how the result is framed: **Frame in a Square**
 with a **Margin (%)**, and a **Background Color** (empty = transparent,
@@ -678,6 +681,28 @@ transparency becomes black permanently.
 
 Changelog
 =========
+
+19.0.1.15.0 (2026-12-02)
+------------------------
+
+- Replacing an optimized image with a new one clears the *Image
+  Optimized On* flag of the attachment, so the next batch optimizes the
+  new content (originals and variants). Refs #3677.
+- Recompressing a transparent original to WebP now refreshes the gallery
+  image checksum, so the duplicates report keeps recognizing identical
+  content. Refs #3678.
+- *Duplicated Images*: searching by *Product* works (searchable field
+  over all images of the group, not only the 10 shown in the label).
+  Refs #3679.
+
+19.0.1.14.2 (2026-11-28)
+------------------------
+
+- Background removal wizard: *Apply* no longer overwrites an image that
+  was replaced after the preview was computed. The source image
+  fingerprint is stored with the preview and checked on apply; changed
+  images are skipped and listed in the notification (run the action
+  again, or use *Refresh*, to preview the current image).
 
 19.0.1.14.1 (2026-10-22)
 ------------------------

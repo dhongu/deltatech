@@ -5,9 +5,9 @@
             <p class="text-muted small">Offline: the figures are the ones loaded with the session.</p>
             <table class="table table-sm mb-0">
                 <tbody>
-                    <tr t-foreach="rows" t-as="row" t-key="row.id" t-att-class="row.isCurrent ? 'fw-bold' : ''">
-                        <td t-esc="row.name" />
-                        <td class="text-end">
+                    <tr t-foreach="rows" t-as="row" t-key="row.id">
+                        <td t-att-class="row.isCurrent ? 'fw-bolder' : ''" t-esc="row.name" />
+                        <td t-att-class="row.isCurrent ? 'text-end fw-bolder' : 'text-end'">
                             <span t-att-class="row.quantity &lt;= 0 ? 'text-danger' : ''" t-esc="row.quantity" />
                             <t t-esc="' ' + uomName" />
                         </td>

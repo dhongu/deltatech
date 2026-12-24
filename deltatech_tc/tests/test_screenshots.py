@@ -49,6 +49,29 @@ class TestTcScreenshots(ScreenshotCase or object):
                 "features": ["anaf", "fiscal", "zebra"],
                 "fiscal_driver": "fiscalwire",
                 "simulated": [],
+                "printers": [
+                    {
+                        "uid": "net:192.168.1.50:9100",
+                        "name": "Zebra Depozit",
+                        "type": "network",
+                        "zpl": True,
+                        "pdf": False,
+                    },
+                    {
+                        "uid": "sys:HP LaserJet M404",
+                        "name": "HP LaserJet M404",
+                        "type": "system",
+                        "zpl": False,
+                        "pdf": True,
+                    },
+                    {
+                        "uid": "sys:ZDesigner GK420t",
+                        "name": "ZDesigner GK420t",
+                        "type": "system",
+                        "zpl": True,
+                        "pdf": True,
+                    },
+                ],
             }
         )
         cls.station.note = "Birou contabilitate, etaj 1. Responsabil: Ana Popescu."
@@ -146,6 +169,14 @@ class TestTcScreenshots(ScreenshotCase or object):
                 "wait": ".o_form_view",
                 "click_tab": {"ro_RO": "Eroare", "en_US": "Error"},
                 "highlight": ["button[name='action_retry']"],
+                "settle": 1500,
+            },
+            # 6. imprimantele raportate de stație
+            {
+                "url": f"action={act_station}&id={self.station.id}&model=deltatech.tc.station&view_type=form",
+                "name": "06_imprimante_statie.png",
+                "wait": ".o_form_view",
+                "click_tab": {"ro_RO": "Imprimante", "en_US": "Printers"},
                 "settle": 1500,
             },
         ]

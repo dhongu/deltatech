@@ -17,3 +17,5 @@ This fix is applied both in the POS interface (JavaScript) and when generating i
 1. Copy the module into the addons folder.
 2. Update the module list in Odoo.
 3. Install the `deltatech_pos_fix` module.
+
+**About the "In-App Purchases" label on the Odoo Apps Store.** This module does not use any IAP service and does not consume credits. On Odoo 19 the label comes from the standard Point of Sale module, which depends on `partner_autocomplete` (Odoo's partner autocomplete service).

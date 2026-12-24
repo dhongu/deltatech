@@ -1,3 +1,7 @@
+## 19.0.0.0.14 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # 19.0.0.0.13 (2026-12-03)
 
 - Neutralizing the database now needs the *Confirm Neutralization* checkbox; without it the settings are not saved and the neutralization scripts are not run.

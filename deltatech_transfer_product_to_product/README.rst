@@ -16,27 +16,161 @@ Transfer Product to Product
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_transfer_product_to_product
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_transfer_product_to_product/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_transfer_product_to_product
-    :alt: 6 automated tests · 72% code coverage
+    :alt: 9 automated tests · 72% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
-Features:
+Moves a quantity of stock from one product to another in the same stock
+location, in one step: for example a product recoded (old code → new
+code), goods regraded or relabelled, or a receipt booked on the wrong
+product.
 
-   - Adds the menu item "Transfer Product to Product" this button opens
-     a wizard where you can select 2 products a location and a quantity
-     and makes 2 internal moves between the location and inventory
-     adjustment location so it removes X quantity of the source product
-     (A) from stock and adds X quantity of the destination product (B).
+The **Transfer Product to Product** wizard (Inventory ▸ Operations ▸
+Adjustments) asks for the product that leaves the stock, the stock
+location, the product that replaces it and the quantity, then creates
+and validates two internal transfers through the inventory adjustment
+location:
+
+- the first takes the quantity of the source product out of the stock
+  location;
+- the second adds the same quantity of the destination product to that
+  location, for the quantity actually taken out.
+
+Before confirming, the wizard warns when the two products have a
+different cost. When the source product is only partly available, the
+standard backorder confirmation applies to both transfers.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+**Open the wizard**
+
+Go to **Inventory → Operations → Adjustments → Transfer Product to
+Product**.
+
+|Inventory Operations menu open, with Transfer Product to Product
+highlighted under Adjustments|
+
+**Fill in and confirm**
+
+- **From Product**: the product whose quantity leaves the stock;
+- **Adjustment Location**: the stock location where the swap happens; it
+  fills in **Operation Type** with the warehouse's **Internal
+  Transfers** type (also when **Storage Locations** is off);
+- **To Product**: the product that receives the quantity;
+- **Quantity**: the same figure is removed from the first product and
+  added to the second, each in its own unit of measure.
+
+**Adjusting Location** is filled in with the inventory adjustment
+location of the source product. A red banner warns when the two products
+have a different cost (green when it is the same); it does not block.
+Click **Confirm**.
+
+|Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To
+Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm
+button|
+
+**Check the two transfers**
+
+Two internal transfers are created and validated: the source product
+goes from the stock location to *Inventory adjustment*, the destination
+product from *Inventory adjustment* to the stock location, for the
+quantity actually taken out.
+
+|Transfers list with the two done internal transfers, in opposite
+directions|
+
+The outgoing transfer shows the incoming one in **Replacement
+Transfer**, under **Source Document**.
+
+|Outgoing transfer: WH/Stock to Inventory adjustment, Replacement
+Transfer set to the incoming transfer, GV-OLD 4.00|
+
+|Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00|
+
+**Accounting**
+
+The journal entries are those of the stock valuation for moves to and
+from the inventory adjustment location. With the Romanian stock
+accounting (``l10n_ro_stock_account``), the outgoing transfer books 607
+/ 371 at the cost of the source product and the incoming one reverses
+607 / 371 (negative amounts) at the cost of the destination product, in
+the **Inventory Valuation** journal. A cost difference therefore changes
+the stock value. Confirm only with aligned costs: when the destination
+product has no stock yet, set its cost to the cost of the source product
+first; when it already has stock, changing its cost revalues that stock,
+so agree the treatment with your accountant. A real impairment is booked
+separately.
+
+|Journal entry of the outgoing transfer: 607000 debit 200.00, 371000
+credit 200.00|
+
+|Journal entry of the incoming transfer: 607000 debit -220.00, 371000
+credit -220.00|
+
+**Source product only partly available**
+
+The standard **Create Backorder?** dialog opens. **Create Backorder**
+validates both transfers for the available quantity and keeps the rest
+in a backorder on each side; **No Backorder** validates both for the
+available quantity only; **Discard** leaves both transfers open and
+linked: validating the outgoing transfer later, from its form, also
+validates the incoming one for the same quantity, and cancelling it also
+cancels the incoming one.
+
+|Create Backorder? dialog with the Create Backorder and No Backorder
+buttons highlighted|
+
+**Limitations**
+
+- The destination product cannot be tracked by lots or serial numbers.
+- The quantity is not converted between units of measure.
+
+.. |Inventory Operations menu open, with Transfer Product to Product highlighted under Adjustments| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/01_meniu_transfer.png
+.. |Wizard filled in: From Product GV-OLD, Adjustment Location WH/Stock, To Product GV-NEW, Quantity 4.00, with the red cost warning and the Confirm button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/02_asistent_completat.png
+.. |Transfers list with the two done internal transfers, in opposite directions| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/03_transferuri_efectuate.png
+.. |Outgoing transfer: WH/Stock to Inventory adjustment, Replacement Transfer set to the incoming transfer, GV-OLD 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/04_transfer_iesire.png
+.. |Incoming transfer: Inventory adjustment to WH/Stock, GV-NEW 4.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/05_transfer_intrare.png
+.. |Journal entry of the outgoing transfer: 607000 debit 200.00, 371000 credit 200.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/06_nota_iesire.png
+.. |Journal entry of the incoming transfer: 607000 debit -220.00, 371000 credit -220.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/07_nota_intrare.png
+.. |Create Backorder? dialog with the Create Backorder and No Backorder buttons highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_transfer_product_to_product/static/description/en/08_confirmare_backorder.png
+
 Changelog
 =========
+
+19.0.0.0.7 (2026-12-22)
+-----------------------
+
+- Fix #4572: the outgoing transfer keeps a stored link to the incoming
+  one (**Replacement Transfer**), instead of a context key. After
+  **Discard** in the backorder dialog, validating the outgoing transfer
+  later from its form also validates the incoming one; the link moves to
+  the backorders, and cancelling the outgoing transfer cancels the
+  incoming one.
+- The wizard refuses the same product on both sides and a quantity of
+  zero.
+- The cost warning shows the amounts formatted in the company currency.
+- The operation type is the warehouse's **Internal Transfers** type
+  (also when archived, without Storage Locations), not the first
+  internal type by sequence.
+
+19.0.0.0.6 (2026-12-06)
+-----------------------
+
+- Romanian translation of the wizard (the module had none).
+- Description corrected after the code where it differed.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the
+  Apps Store.
 
 19.0.0.0.5 (2026-10-17)
 -----------------------

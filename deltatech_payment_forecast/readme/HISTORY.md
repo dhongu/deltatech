@@ -1,3 +1,13 @@
+## 19.0.0.0.7 (2026-12-16)
+
+- A scheduled action *Payment forecast: 60 days* is installed and runs daily for every company,
+  also those OdooBot is not a member of.
+- The report has its own form, pivot and graph views; *Compute forecast* opens the report on the
+  manual run, and the list shows the *Days* column.
+- The payment history uses the receivable and payable accounts by type, so it works with any chart
+  of accounts (it matched codes containing 4111 or 401). A partner's delay is weighted by the
+  invoice amounts.
+
 ## 19.0.0.0.6 (2026-12-01)
 
 - Forecast lines show their invoice number as title, instead of a technical record name.

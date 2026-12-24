@@ -4,3 +4,4 @@
 
 
 from . import test_product_price
+from . import test_screenshots

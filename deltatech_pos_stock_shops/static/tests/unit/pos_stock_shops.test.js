@@ -22,6 +22,7 @@ async function setupShops() {
         display_stock: true,
         display_shop_stock: true,
         stock_badge_quantity: "on_hand",
+        stock_shop_own_warehouse_id: 1,
         stock_shop_list: [
             {id: SHOP_B, name: "Shop B"},
             {id: SHOP_C, name: "Shop C"},
@@ -103,6 +104,28 @@ describe("deltatech_pos_stock_shops", () => {
         expect(info.productInfo.warehouses.map((w) => w.id)).toEqual([1, SHOP_B]);
     });
 
+    test("the product info puts this shop first even when the server does not", async () => {
+        // The server lists the shop of the register first only when the operation type has a
+        // warehouse; otherwise it may come anywhere in the list.
+        const {store, elsewhere} = await setupShops();
+        store.addNewOrder();
+        onRpc("product.template", "get_product_info_pos", () => ({
+            all_prices: {tax_details: []},
+            pricelists: [],
+            warehouses: [
+                {id: 9, name: "Central warehouse"},
+                {id: SHOP_B, name: "Shop B"},
+                {id: 1, name: "Shop A"},
+            ],
+            suppliers: [],
+            variants: [],
+            optional_products: [],
+        }));
+
+        const info = await store.getProductInfo(elsewhere, 1);
+        expect(info.productInfo.warehouses.map((w) => w.id)).toEqual([1, SHOP_B]);
+    });
+
     test("offline, the product info falls back on the stock loaded with the session", async () => {
         const {store, elsewhere} = await setupShops();
         store.addNewOrder();
@@ -134,5 +157,10 @@ describe("deltatech_pos_stock_shops", () => {
         ]);
         expect(popup.rows[0].isCurrent).toBe(true);
         expect(".o_pos_shop_stock_popup tbody tr").toHaveCount(3);
+        // The current shop is bold on its cells: on the row, the table styles of the cells win.
+        // fw-bolder, as in the POS order lines: fw-bold is only 500 in Odoo, barely visible.
+        const weight = (selector) => Number(getComputedStyle(document.querySelector(selector)).fontWeight);
+        expect(weight(".o_pos_shop_stock_popup tbody tr:first-child td")).toBeGreaterThan(500);
+        expect(weight(".o_pos_shop_stock_popup tbody tr:nth-child(2) td")).toBeLessThan(500);
     });
 });

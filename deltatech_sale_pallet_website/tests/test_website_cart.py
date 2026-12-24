@@ -66,3 +66,21 @@ class TestWebsiteCartPallet(WebsiteSaleCommon):
         cart = self.empty_cart
         cart._cart_add(product_id=self.pallet.id, quantity=3)
         self.assertEqual(self._pallet_line(cart).product_uom_qty, 3)
+
+    def test_pallets_on_summed_cart_quantity(self):
+        # #4523: 6 + 6 units of two products sharing a pallet (10 per pallet) -> 1 pallet
+        other = self._create_product(
+            name="Test Bricks B",
+            type="consu",
+            list_price=5.0,
+            pallet_product_id=self.pallet.id,
+            pallet_qty_min=10,
+        )
+        cart = self.empty_cart
+        cart._cart_add(product_id=self.bricks.id, quantity=6)
+        self.assertFalse(self._pallet_line(cart))
+        values = cart._cart_add(product_id=other.id, quantity=6)
+        self.assertEqual(self._pallet_line(cart).product_uom_qty, 1)
+
+        cart._cart_update_line_quantity(line_id=values["line_id"], quantity=3)
+        self.assertFalse(self._pallet_line(cart))

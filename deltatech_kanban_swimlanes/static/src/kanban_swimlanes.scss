@@ -1,0 +1,106 @@
+.o_kanban_swimlanes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 100%;
+    width: max-content;
+    min-height: 100%;
+    padding: 14px;
+    background: var(--Kanban-background, #{$o-kanban-background});
+
+    .o_swimlane {
+        position: relative;
+        min-width: calc(100vw - 48px);
+        border: 1px solid $border-color;
+        border-left: 5px solid var(--Swimlane-color);
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--Swimlane-color) 4%, $o-view-background-color);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    .o_swimlane_header {
+        position: sticky;
+        left: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        cursor: pointer;
+        user-select: none;
+        font-weight: 600;
+
+        .o_swimlane_caret {
+            color: var(--Swimlane-color);
+        }
+        .o_swimlane_avatar,
+        .o_swimlane_initial {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--Swimlane-color);
+        }
+        .o_swimlane_initial {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: var(--Swimlane-color);
+            font-size: 0.85rem;
+        }
+        .o_swimlane_title {
+            font-size: 1.05rem;
+        }
+        .o_swimlane_count {
+            color: var(--Swimlane-color);
+            background: color-mix(in srgb, var(--Swimlane-color) 14%, transparent);
+        }
+        .o_swimlane_total {
+            font-weight: 500;
+            color: $text-muted;
+        }
+        .o_swimlane_hint {
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+    }
+
+    .o_swimlane_body {
+        padding: 0 6px 8px;
+        animation: o_swimlane_open 0.25s ease-out;
+    }
+
+    // the standard renderer fills the whole view: inside a lane it takes its content height
+    .o_swimlane_body > .o_kanban_renderer {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        --Kanban-background: transparent;
+        --KanbanGroup-background: transparent;
+    }
+
+    .o_swimlane_folded {
+        opacity: 0.85;
+    }
+}
+
+@keyframes o_swimlane_open {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_kanban_swimlanes .o_swimlane_body {
+        animation: none;
+    }
+}

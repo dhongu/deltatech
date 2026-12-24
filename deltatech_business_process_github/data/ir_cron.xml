@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="ir_cron_github_sync" model="ir.cron">
+        <field name="name">Business process: GitHub sync</field>
+        <field name="model_id" ref="deltatech_business_process.model_business_project" />
+        <field name="state">code</field>
+        <field name="code">model._cron_github_sync()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

@@ -19,9 +19,9 @@ Fleet Map Sheets & Fuel
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_fleet/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-45%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-48%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_fleet
-    :alt: 45 automated tests · 97% code coverage
+    :alt: 48 automated tests · 96% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -62,12 +62,12 @@ consumption of the routes), the **Reservoir capacity**, the vehicle
 category and the fuel cards, and create the locations and the routes
 between them (**Fleet → Fleet → Master data**).
 
-1. **Record the fuel logs** — **Fleet → Fleet → Vehicles Fuel Logs**,
-   **New**. Fill in the vehicle, the **Date Time**, the card, the
-   liters, the price per liter and the amount (any two compute the
-   third), **To full**, the fuel and the odometer. Optionally link the
-   map sheet; only the sheets of the vehicle that include the date are
-   proposed. The odometer becomes an odometer reading of the vehicle.
+1. **Record the fuel logs** — **Fleet → Fleet → Fuel Logs**, **New**.
+   Fill in the vehicle, the **Date Time**, the card, the liters, the
+   price per liter and the amount (any two compute the third), **To
+   full**, the fuel and the odometer. Optionally link the map sheet;
+   only the sheets of the vehicle that include the date are proposed.
+   The odometer becomes an odometer reading of the vehicle.
 
    |Fuel log of vehicle Dacia/Logan/B-101-TRB: Date Time (1), Liter 40
    (2), Map Sheet MS/00010 (3) and the odometer 45,000 (4)|
@@ -111,11 +111,15 @@ between them (**Fleet → Fleet → Master data**).
    Consumption 15.60 (3), Level Reservoir Start 9 (4) and Level
    Reservoir End 33.40 (5)|
 
-   Print the sheet from **Print → Map Sheet**: the PDF contains the
-   header, the route logs and the fuel logs.
+   Print the sheet from **Print → Map Sheet**: the PDF header has two
+   columns, the start (**Start date**, **Odometer start**, **Reservoir
+   level start**) on the left and the end (**End date**, **Odometer
+   end**, **Reservoir level end**) on the right, followed by the route
+   logs and the fuel logs.
 
-   |Map Sheet PDF with the header, the Route log table (240 km, 15.6 l)
-   and the Fuel log table (40 l, 288 lei)|
+   |Map Sheet PDF with the two-column header (start on the left, End
+   date, Odometer end and Reservoir level end on the right), the Route
+   log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)|
 
 6. **Confirm and close the sheet** — **Confirm** moves the sheet to **In
    Progress**; **Done** closes it and marks its fuel logs as done. A
@@ -145,13 +149,60 @@ between them (**Fleet → Fleet → Master data**).
 .. |Route Log tab: the Get route log button (1), the route (2) and the distance (3) of the first line, total 240 km| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/03_traseu_parcurs.png
 .. |Fuel Logs tab: the Get fuel log button (1), the liters (2) and the amount (3) of the fuel log| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/04_alimentari_foaie.png
 .. |Map sheet header: Total distance 240 (1), Total Liter 40 (2), Normal Consumption 15.60 (3), Level Reservoir Start 9 (4) and Level Reservoir End 33.40 (5)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/05_verificare_foaie.png
-.. |Map Sheet PDF with the header, the Route log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/06_foaie_parcurs_pdf.png
+.. |Map Sheet PDF with the two-column header (start on the left, End date, Odometer end and Reservoir level end on the right), the Route log table (240 km, 15.6 l) and the Fuel log table (40 l, 288 lei)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/06_foaie_parcurs_pdf.png
 .. |Map sheet In Progress (2) with the Done button (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/07_confirmare_foaie.png
 .. |Distance Report window: Start Date (1), End Date (2) and Show Report (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/08_raport_cost_km_perioada.png
 .. |Distance Report list for October 2026: Dacia/Logan/B-101-TRB with Cost 288 (1), Distance 240 (2) and Price 1.20 (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_fleet/static/description/en/09_raport_cost_km.png
 
 Changelog
 =========
+
+19.0.1.0.11 (2026-12-08)
+------------------------
+
+- Redrawn module icon: a van instead of the old car, for map sheets and
+  routes; colour unchanged.
+
+19.0.1.0.10 (2026-12-08)
+------------------------
+
+- The fuel log menu is named "Fuel Logs" ("Alimentări combustibil"),
+  without "Vehicles": the menu is already in the Fleet app.
+
+19.0.1.0.9 (2026-12-08)
+-----------------------
+
+- Map sheet form: the number is shown as the title, like on the sale and
+  purchase orders, without the "Map Sheet" label in front of it.
+
+19.0.1.0.8 (2026-12-08)
+-----------------------
+
+- Map sheet printout: the end column shows "End date", "Odometer end"
+  and "Reservoir level end" (it repeated the start labels next to the
+  end values), "Date" instead of "Data", and the two header columns sit
+  side by side again (Bootstrap 5 classes instead of the Bootstrap 3
+  ones).
+- The tests of #3680-#3682 are now run.
+
+19.0.1.0.7 (2026-12-08)
+-----------------------
+
+- Complete Romanian translation: map sheets, fuel logs, fuel cards,
+  routes, locations, vehicle fields and the map sheet report.
+
+19.0.1.0.6 (2026-12-02)
+-----------------------
+
+- The totals of a map sheet (distance, norm consumption, liters, amount)
+  are recomputed when an existing route or fuel log is edited, not only
+  when lines are added or removed (#3680).
+- ``fleet.reservoir.level.get_level`` and ``get_level_to`` check read
+  access to the vehicle before running SQL, so a user cannot read the
+  fuel level of a vehicle from a company they cannot access (#3681).
+- The cost report gives every row its own id (``row_number()`` over the
+  combined result), so a vehicle with several months and cost types no
+  longer shares one id (#3682).
 
 19.0.1.0.5 (2026-11-01)
 -----------------------

@@ -17,10 +17,7 @@ class TestKitPrice(TransactionCase):
         )
         self.kit_product = self.env["product.product"].create({"name": "Kit Product", "type": "consu"})
 
-        # Delete any reordering rules that might have been created automatically
-        self.env["stock.warehouse.orderpoint"].search(
-            [("product_id", "in", [self.component_a.id, self.component_b.id, self.kit_product.id])]
-        ).unlink()
+        self._delete_orderpoints(self.component_a | self.component_b | self.kit_product)
 
         self.bom = self.env["mrp.bom"].create(
             {
@@ -33,6 +30,13 @@ class TestKitPrice(TransactionCase):
                 ],
             }
         )
+
+    def _delete_orderpoints(self, products):
+        """Delete the reordering rules created automatically (deltatech_auto_reorder_rule).
+
+        Odoo refuses a kit bill of materials on a product that has a reordering rule.
+        """
+        self.env["stock.warehouse.orderpoint"].search([("product_id", "in", products.ids)]).unlink()
 
     def test_kit_purchase_price(self):
         sale_order = self.env["sale.order"].create({"partner_id": self.partner.id})
@@ -101,6 +105,7 @@ class TestKitPrice(TransactionCase):
                 "attribute_line_ids": [(0, 0, {"attribute_id": color.id, "value_ids": [(6, 0, color.value_ids.ids)]})],
             }
         )
+        self._delete_orderpoints(tmpl.product_variant_ids)
         var_s, var_l = tmpl.product_variant_ids
         self.env["mrp.bom"].create(
             {

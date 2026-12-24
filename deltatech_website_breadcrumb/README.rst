@@ -16,25 +16,82 @@ eCommerce Category Breadcrumb
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_breadcrumb
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_breadcrumb/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_breadcrumb
-    :alt: 4 automated tests · 75% code coverage
+    :alt: 7 automated tests · 75% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features:
 
-- adds breadcrumbs to the top of the page on website
+- replaces the breadcrumb of the product page in the online shop with
+  one built from the eCommerce category of the product: *Products*,
+  every parent category down to the product category (each one a link),
+  then the product name; the trail is the same whatever page the visitor
+  came from
 - the product name at the end of the breadcrumb can be switched off in
   the website settings (*Product Name in Breadcrumb*), when the page
   title already shows it
 - a product without a category still shows *Products*; when the product
-  has several categories, one shown in the category menu is used
+  has several categories, the first one available on the current website
+  is used, preferring one shown in the category menu
+  (``deltatech_website_shop_snippets``)
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Go to *Website > Configuration > Settings*, section **eCommerce**.
+   **Product Name in Breadcrumb** is checked by default: the breadcrumb
+   of the product page ends with the product name. Uncheck it when the
+   page title, right under the breadcrumb, already shows the name, and
+   save.
+
+   |Website settings, section eCommerce: Product Name in Breadcrumb (1),
+   checked|
+
+2. On the product (*Website > eCommerce > Products*, tab **Sales**,
+   group **eCommerce Shop**), the **Categories** field gives the
+   breadcrumb. When the product has several categories, the first one
+   available on the current website is used (with
+   ``deltatech_website_shop_snippets``, one shown in the category menu
+   is preferred).
+
+   |Product form, tab Sales, group eCommerce Shop: Categories (1) with
+   the category Electronics / TV accessories / Cables|
+
+3. On the product page in the shop, the breadcrumb shows **Products**,
+   every parent category down to the category of the product, each one a
+   link, then the product name. It is the same whatever page the visitor
+   came from.
+
+   |Product page: breadcrumb Products / Electronics / TV accessories /
+   Cables / HDMI cable 2 m (1)|
+
+4. A product without an eCommerce category still shows **Products**,
+   then its name.
+
+   |Product page of a product without category: breadcrumb Products /
+   Gift card 100 lei (1)|
+
+5. With **Product Name in Breadcrumb** unchecked, the breadcrumb ends
+   with the category and the name is shown only by the page title.
+
+   |Product page with the setting unchecked: breadcrumb ending with
+   Cables (1), the name in the page title (2)|
+
+.. |Website settings, section eCommerce: Product Name in Breadcrumb (1), checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/01_setari_fir_navigare.png
+.. |Product form, tab Sales, group eCommerce Shop: Categories (1) with the category Electronics / TV accessories / Cables| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/02_produs_categorii_magazin.png
+.. |Product page: breadcrumb Products / Electronics / TV accessories / Cables / HDMI cable 2 m (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/03_pagina_produs_fir_complet.png
+.. |Product page of a product without category: breadcrumb Products / Gift card 100 lei (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/04_produs_fara_categorie.png
+.. |Product page with the setting unchecked: breadcrumb ending with Cables (1), the name in the page title (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_breadcrumb/static/description/en/05_fir_fara_nume_produs.png
 
 Changelog
 =========

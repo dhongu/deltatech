@@ -7,5 +7,6 @@
     "Postpone deliveries by payment provider",
     "Auto release once payment is confirmed"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/10_livrare_stare_livrare.png", "crop": [0, 0, 520]}
 }

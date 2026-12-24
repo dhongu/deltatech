@@ -16,8 +16,11 @@ eCommerce Display Fixed Price As Discount
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_fixed_price
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_fixed_price
+    :alt: 3 automated tests · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 Shops often give a product a special price through a fixed-price
 pricelist rule and want customers to see the old price crossed out. This
@@ -46,6 +49,15 @@ rights of its own.
 
 Changelog
 =========
+
+19.0.0.0.3 (2026-12-05)
+-----------------------
+
+- Fixed WEBFIXPRICE-001: a fixed price rule based on the cost showed the
+  product cost to the customer as the struck-through price. The original
+  price is now shown only when the rule is based on the sales price or
+  on another pricelist (#4550).
+- Tests for the fixed price rule on the shop and product pages.
 
 19.0.0.0.2 (2026-11-11)
 -----------------------

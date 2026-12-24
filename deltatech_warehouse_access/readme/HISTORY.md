@@ -1,3 +1,16 @@
+## 19.0.1.0.4 (2026-12-08)
+
+- Fix: the **Users** list moved from a tab of the warehouse notebook to a field under
+  **Short Name**. The standard notebook is hidden on databases with one warehouse and one-step
+  routes, so the list could not be filled there; the field is now shown to inventory
+  administrators on any database, without developer mode.
+- Fix: grammar of the English access error message.
+
+## 19.0.1.0.3 (2026-12-04)
+
+- Description: only the Validate button is restricted; the Users tab needs developer mode.
+- Consultant sheet (RO), usage with screenshots and demo GIF for the Apps Store.
+
 # 19.0.1.0.2
 
 - Own module icon, instead of the generic gears it had.

@@ -3,7 +3,7 @@
 {
     "name": "Picking Validation Restrict Entry Exit",
     "summary": "Block the validation of receipts and deliveries with lines not linked to an order or above the demand",
-    "version": "19.0.0.0.15",
+    "version": "19.0.0.0.16",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",

@@ -22,8 +22,8 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="website_search.exact_phrase",
         help="Match the search term as a single string instead of splitting it on spaces. "
         "Enable it when product codes contain spaces, so that searching '352 030 15 97' returns "
-        "the product having that code instead of every product containing '352', '030', '15' or "
-        "'97'. When no product matches the whole term, the regular search is used.",
+        "the product having that code, without the products that only hold its groups in other "
+        "places. When no product matches the whole term, the regular search is used.",
     )
     # The integers below deliberately avoid `config_parameter`: that mechanism
     # stores a zero as False, which deletes the parameter and therefore restores

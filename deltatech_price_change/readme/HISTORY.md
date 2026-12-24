@@ -1,3 +1,7 @@
+## 19.0.1.2.4 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.2.3 (2026-10-26)
 
 - **Price History button on the product variant form**: the stat button inherited from the product

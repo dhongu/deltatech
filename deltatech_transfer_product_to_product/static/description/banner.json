@@ -6,5 +6,6 @@
     "Replace product A with product B",
     "Two automatic internal transfers",
     "Warns when product costs differ"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/06_nota_iesire.png", "crop": [0, 0, 520]}
 }

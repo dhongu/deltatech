@@ -210,6 +210,7 @@ class TestInvoiceReportScreenshots(ScreenshotCase or object):
                 "highlight": [
                     "button[name='action_view_invoice']",
                     "button[name='refresh_invoice_history']",
+                    ".o_invoice_history_computed",
                 ],
             },
             {

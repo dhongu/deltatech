@@ -1,3 +1,7 @@
+## 19.0.1.0.3 (2026-12-10)
+
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 ## 19.0.1.0.2 (2026-10-09)
 
 - Apps Store banner (banner.json).

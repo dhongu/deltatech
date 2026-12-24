@@ -6,6 +6,7 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
 
@@ -360,3 +361,21 @@ class TestReplenishmentExplanationLogic(TransactionCase):
         self.assertEqual(action["res_model"], "stock.replenishment.explanation")
         wizard = self.env["stock.replenishment.explanation"].browse(action["res_id"])
         self.assertEqual(wizard.orderpoint_id, orderpoint)
+
+    def test_server_action_several_rules(self):
+        orderpoint = self._orderpoint()
+        other_product = self.env["product.product"].create(
+            {"name": "RX Product 2", "type": "consu", "is_storable": True}
+        )
+        other = self._orderpoint(product_id=other_product.id)
+        orderpoints = orderpoint | other
+        server_action = self.env.ref("deltatech_replenishment_explain.action_explain_replenishment_server")
+        with self.assertRaises(UserError):
+            server_action.with_context(
+                active_model="stock.warehouse.orderpoint", active_id=orderpoint.id, active_ids=orderpoints.ids
+            ).run()
+
+    def test_risks_horizon_shown_in_whole_days(self):
+        orderpoint = self._orderpoint()
+        risks = orderpoint._get_replenishment_risks(**self._risk_kw(below_min=True, beyond_qty=3.0, horizon_days=14.0))
+        self.assertIn("(currently 14 days)", risks[0]["detail"])

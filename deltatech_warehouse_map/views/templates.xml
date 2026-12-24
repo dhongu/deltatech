@@ -18,7 +18,7 @@
 
                 <div class="dw-box-content">
                     <span class="dw-node-stats">
-                        <a t-attf-href="/web#action=stock.location_open_quants&amp;active_id={{ node.id }}">
+                        <a t-attf-href="/deltatech/warehouse_map/location_open_quants/{{ node.id }}">
                             <t t-esc="'%.0f' % ratio" />%
                         </a>
                     </span>
@@ -30,7 +30,7 @@
                     </span>
 
                     <span class="dw-node-qty">
-                        <a t-attf-href="/web#action=stock.location_open_quants&amp;active_id={{ node.id }}">
+                        <a t-attf-href="/deltatech/warehouse_map/location_open_quants/{{ node.id }}">
                             <t t-esc="node.current_products" />
                         </a>
                     </span>

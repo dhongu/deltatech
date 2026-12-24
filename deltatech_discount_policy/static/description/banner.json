@@ -6,5 +6,6 @@
     "Show public price & discount separately",
     "Fixed price rule discount support",
     "Pricelist rule chain traversal"
-  ]
+  ],
+  "screenshot": "abstract"
 }

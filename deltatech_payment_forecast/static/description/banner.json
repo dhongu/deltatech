@@ -6,5 +6,6 @@
     "Forecast payments up to a target date",
     "Uses avg. payment history per partner",
     "Scheduled auto-refresh via cron job"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/05_grafic_prognoza.png", "crop": [0, 0, 846]}
 }

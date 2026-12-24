@@ -1,3 +1,24 @@
+## 19.0.1.1.5 (2026-12-22)
+
+- Importing an HR expense into a deduction in a foreign currency no longer reads the amount in the
+  company currency as if it were foreign currency (100 EUR was imported as 500 EUR). The line amount is
+  now in the deduction currency: the document amount when the currencies match, the company-currency
+  value for a deduction in the company currency, otherwise converted at the rate of the expense date.
+
+## 19.0.1.1.4 (2026-12-07)
+
+- Only expenses paid by the employee (**Paid By** = Employee) can be taken into an expenses
+  deduction. Expenses paid by the company (**Paid By** = Company) are no longer offered by the
+  wizard and are refused on import: they stay on the standard Expenses flow, which records the
+  company payment, instead of being settled from the employee's cash advance (EXPHR-002).
+
+## 19.0.1.1.3 (2026-11-24)
+
+- Interface texts (button, wizard, server action, error messages, field helps and the
+  banner on the expense form) are written in English in the source, with the Romanian
+  texts moved to `i18n/ro.po`; users in other languages no longer see Romanian.
+  The `.pot` template is added so the module can be translated.
+
 ## 19.0.1.1.2 (2026-10-09)
 
 - Apps Store banner (banner.json).

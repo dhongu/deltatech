@@ -12,19 +12,9 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - "19.0*"
-    # PR-urile care ating doar documentație, prezentare Apps Store sau traduceri
-    # nu pot schimba rezultatul testelor: sărim peste rulare.
-    paths-ignore:
-      - "**/*.md"
-      - "**/*.rst"
-      - "**/readme/**"
-      - "**/screenshots/**"
-      - "**/static/description/**"
-      # Apps Store image the manifest `images` key may point to (addon root only).
-      - "*/images/**"
-      - "**/i18n/**"
-      - "**/index.html"
-      - "scripts/**"
+    # No `paths-ignore` here: "tests passed" is a required check on 19.0, and a workflow
+    # skipped by a path filter never reports it, so a PR with only banners or documentation
+    # stayed blocked (#4756). plan_tests.py drops those files: no shard runs, the check passes.
   # No run on push to 19.0: the PR already ran these tests. The nightly run tests the
   # whole repo (plan_tests.py: any event other than push/PR is a full run) and
   # uploads a complete report. Schedules only fire on the default branch (19.0).
@@ -116,6 +106,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      # The OCA wheelhouse (the index of the image) is the only source of Odoo addons.
+      # When it does not answer, pip takes the usual packages from PyPI through this local index,
+      # which never serves an `odoo-addon-*`. See pypi_filter_index.py.
+      - name: Start the PyPI fallback index
+        shell: bash
+        run: |
+          nohup python3 .github/scripts/pypi_filter_index.py 8765 > /tmp/pypi_filter_index.log 2>&1 &
+          for _ in $(seq 20); do
+            if python3 -c "import socket; socket.create_connection(('127.0.0.1', 8765), 1)" 2> /dev/null; then
+              echo "PIP_EXTRA_INDEX_URL=http://127.0.0.1:8765/simple" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "::warning::The PyPI fallback index did not start: pip uses only the OCA wheelhouse"
+          cat /tmp/pypi_filter_index.log
 
       # Data-only addons (no Python) ship without a root `__init__.py`, so they can
       # be imported on Odoo Online (Apps > Import Module). Odoo loads them fine, but

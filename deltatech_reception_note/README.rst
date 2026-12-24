@@ -19,11 +19,14 @@ Batch Reception Note
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_reception_note
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2080%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_reception_note/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-20%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_reception_note
-    :alt: 12 automated tests · 80% code coverage
+    :alt: 20 automated tests · 90% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Receives goods from a vendor on reception notes that draw on the open
 quantities of several purchase orders at once, instead of validating the
@@ -65,12 +68,14 @@ quantities are listed in the chatter.
 - *To invoice*: incoming transfers in the *Done* state.
 
 The purchase lists show the *Type* and *Date sent* as optional columns,
-and the search has the *Not empty* and *Empty* filters for *RFQ Only*
-orders.
+and the search of *Requests for Quotation* has the *Not empty* and
+*Empty* filters for *RFQ Only* orders.
 
 Limitations
 -----------
 
+- *Create reception note* is available on the purchase order form only,
+  not on the list, and it does not open the new *RFQ Only* order.
 - The module adds no printed document of its own: a reception note is
   printed with the standard purchase order reports.
 - *To invoice* lists every done incoming transfer, whether it was
@@ -81,8 +86,154 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+1.  Open a confirmed purchase order of *Type* *Normal* in *Purchase >
+    Orders > Purchase Orders*. The *Received* column shows what has
+    already arrived.
+
+    |Purchase order P00101 of type Normal: 4 of the 10 chairs received,
+    no desk received yet|
+
+2.  From the *Actions* menu (gear icon next to the order number), choose
+    *Create reception note* and click *Apply*. The action is available
+    on the order form only.
+
+    |The Create reception note wizard opened over order P00101, with the
+    Apply button|
+
+3.  The wizard creates an order of *Type* *RFQ Only* in the *RFQ Sent*
+    state, with the quantities not received yet and the prices and taxes
+    of the source order, and cancels the *Ready* receipts of the source
+    order. Find it in *Purchase > Orders > Requests for Quotation*. An
+    *RFQ Only* order cannot be confirmed.
+
+    |RFQ-only order P00102 in the RFQ Sent state, with the Date sent
+    filled in, 6 chairs and 4 desks still expected|
+
+4.  An *RFQ Only* order can also be entered by hand: choose *Type* *RFQ
+    Only*, add the products and click *Set as sent*. Only sent RFQ-only
+    orders are consumed by reception notes.
+
+    |A draft RFQ-only order P00105 with the Set as sent button|
+
+5.  When goods arrive, go to *Purchase > Reception notes > Prepare
+    reception note* and click *New*. The new order gets *Type*
+    *Reception Note*.
+
+    |The Prepare reception note list with the draft reception note
+    P00103|
+
+6.  Fill in the vendor, the *Delivery Note No* of the vendor and the
+    products and quantities actually delivered, then click *Confirm
+    Order*.
+
+    |Reception note P00103 with Delivery Note No AV-2026-118, Ignore
+    quantities unticked and the Confirm Order button|
+
+7.  On confirmation, the quantities of the note are taken from the sent
+    *RFQ Only* orders of the same vendor and company, oldest first, in
+    the unit of measure of the product, and the receipt is created as
+    usual.
+
+    |RFQ-only order P00102 after the reception note: 2 chairs and 0
+    desks left|
+
+8.  *Purchase > Reception notes > To arrive* lists the incoming
+    transfers in the *Ready* state. Open the receipt of the note and
+    validate it.
+
+    |The To arrive list with the receipt of reception note P00103 in the
+    Ready state|
+
+9.  If a product or a quantity of the note is not found on a sent *RFQ
+    Only* order, the confirmation stops with a message and nothing is
+    consumed.
+
+    |The Invalid Operation message: the Birou reglabil Flex product is
+    not found in a sent RFQ|
+
+10. To receive the goods anyway, tick *Ignore quantities* and click
+    *Confirm Order* again. Only what is found on the RFQ-only orders is
+    consumed, and the forced quantities are listed in the chatter.
+
+    |Reception note P00104 confirmed with Ignore quantities ticked and
+    the forced quantity in the chatter|
+
+11. In *Purchase > Orders > Requests for Quotation*, the *Empty* filter
+    shows the RFQ-only orders that were fully consumed, and *Not empty*
+    the ones still waiting for goods.
+
+    |Requests for Quotation filtered on Empty: the consumed RFQ-only
+    order P00102|
+
+12. *Purchase > Reception notes > To invoice* lists the incoming
+    transfers in the *Done* state, invoiced or not.
+
+    |The To invoice list with the done receipts of P00101 and P00103|
+
+.. |Purchase order P00101 of type Normal: 4 of the 10 chairs received, no desk received yet| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/01_comanda_normala.png
+.. |The Create reception note wizard opened over order P00101, with the Apply button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/02_asistent_creare_nota.png
+.. |RFQ-only order P00102 in the RFQ Sent state, with the Date sent filled in, 6 chairs and 4 desks still expected| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/03_rfq_doar_cereri.png
+.. |A draft RFQ-only order P00105 with the Set as sent button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/04_rfq_manual_setare_trimis.png
+.. |The Prepare reception note list with the draft reception note P00103| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/05_lista_note_receptie.png
+.. |Reception note P00103 with Delivery Note No AV-2026-118, Ignore quantities unticked and the Confirm Order button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/06_nota_receptie.png
+.. |RFQ-only order P00102 after the reception note: 2 chairs and 0 desks left| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/07_rfq_consumat.png
+.. |The To arrive list with the receipt of reception note P00103 in the Ready state| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/08_receptii_pe_drum.png
+.. |The Invalid Operation message: the Birou reglabil Flex product is not found in a sent RFQ| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/09_eroare_cantitate.png
+.. |Reception note P00104 confirmed with Ignore quantities ticked and the forced quantity in the chatter| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/10_cantitati_fortate.png
+.. |Requests for Quotation filtered on Empty: the consumed RFQ-only order P00102| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/11_rfq_goale.png
+.. |The To invoice list with the done receipts of P00101 and P00103| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_reception_note/static/description/en/12_receptii_de_facturat.png
+
 Changelog
 =========
+
+19.0.0.1.12 (2026-12-08)
+------------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
+19.0.0.1.11 (2026-12-02)
+------------------------
+
+- Screenshot ``03_rfq_doar_cereri.png`` (RO and EN) regenerated: the
+  *Date sent* of the RFQ created by the *Create reception note* wizard
+  is now filled and highlighted, as the consultant sheet says.
+
+19.0.0.1.10 (2026-12-02)
+------------------------
+
+- Fixed: the *RFQ Only* order created by *Create reception note* now has
+  *Date sent* filled (RECEPTION-008).
+- Fixed: *Create reception note* without selected orders raises a
+  message instead of a traceback (RECEPTION-005).
+- Fixed: cancelling a confirmed reception note gives the quantities it
+  consumed back to the RFQ lines and clears *Is empty*, so a new
+  confirmation consumes them once (RECEPTION-006). Notes confirmed
+  before this version have no consumption record, so their cancellation
+  does not give anything back. A note whose receipt is already validated
+  can no longer be cancelled, otherwise the goods would be expected
+  again on the RFQ.
+
+19.0.0.1.9 (2026-12-02)
+-----------------------
+
+- Fixed: the chatter message of the quantities forced on a reception
+  note showed the line breaks as literal ``<br />`` text; the message is
+  now HTML, with one product per line (RECEPTION-007).
+- Romanian translation corrected: *Create reception note* and its wizard
+  no longer speak of an RFQ, *Delivery Note No* is *Nr. aviz*, *Prepare
+  reception note* no longer repeats the name of its parent menu,
+  *Apply*, *Cancel*, *Normal*, *Empty* and *Not empty* are translated,
+  and the help of *Ignore quantities* is rewritten.
+- Consultant sheet (``readme/FISA_CONSULTANT.md``) with screenshots
+  generated by ``tests/test_screenshots.py``, a usage section with
+  English screenshots and an animated demo for the Apps page.
+- Description: the *Empty* and *Not empty* filters are in the search of
+  *Requests for Quotation*; *Create reception note* works from the order
+  form only.
 
 19.0.0.1.8 (2026-11-03)
 -----------------------

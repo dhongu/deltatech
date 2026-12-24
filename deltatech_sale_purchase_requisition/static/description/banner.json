@@ -3,5 +3,6 @@
   "summary": "Create purchase RFQs straight from a quotation",
   "icon": "clipboard",
   "features": ["Prefilled RFQ from quotation lines", "Smart button to linked RFQs", "No purchase agreements needed"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/05_oferta_fara_drepturi_achizitii.png", "crop": [0, 0, 749]}
 }

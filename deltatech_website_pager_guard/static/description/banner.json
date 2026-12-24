@@ -6,5 +6,6 @@
     "Stops endless crawling of fake pages",
     "No duplicate content on /shop/page/N",
     "No hardcoded page limit"
-  ]
+  ],
+  "screenshot": "abstract"
 }

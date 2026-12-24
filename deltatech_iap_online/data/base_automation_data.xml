@@ -23,6 +23,13 @@ result = answer.get('result') or {}
 service = record.x_service_id
 if 'balance' in answer:
     service.write({'x_balance': answer.get('balance') or 0})
+    # The services of a shared wallet have one balance: written on all of them, from the same server
+    codes = answer.get('wallet_services') or []
+    if codes and service.x_server:
+        server = service.x_server.rstrip('/')
+        for sibling in env['x_iap_online_service'].search([('x_code', 'in', codes), ('id', '!=', service.id)]):
+            if sibling.x_token and (sibling.x_server or '').rstrip('/') == server:
+                sibling.write({'x_balance': answer.get('balance') or 0})
 # Credit usage: an older server sends no cost; the history then starts with its update
 usage = {}
 if 'cost' in answer:
@@ -93,7 +100,7 @@ elif not service.x_send_action_id or (record.x_kind != 'register' and not servic
     values.update({'x_state': 'error', 'x_error': 'The service is not active yet: Settings > Terrabit Credits > Services and Credits'})
     record.write(values)
 else:
-    values['x_state'] = 'sent'
+    values.update({'x_state': 'sent', 'x_prepared': True})
     record.write(values)
     service.x_send_action_id.sudo().with_context(
         active_id=record.id, active_ids=record.ids, active_model='x_iap_online_request',
@@ -108,7 +115,8 @@ else:
         <field name="trigger">on_time_created</field>
         <field name="trg_date_range">10</field>
         <field name="trg_date_range_type">minutes</field>
-        <field name="filter_domain">[('x_state', '=', 'sent')]</field>
+        <!-- Only requests prepared above: their token, callback URL and company come from the database -->
+        <field name="filter_domain">[('x_state', '=', 'sent'), ('x_prepared', '=', True)]</field>
     </record>
     <record id="action_iap_online_retry" model="ir.actions.server">
         <field name="name">Terrabit: send the request again</field>

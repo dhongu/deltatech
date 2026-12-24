@@ -1,3 +1,4 @@
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -115,6 +116,78 @@ class TestAccountInvoice(TransactionCase):
         )
         purchase_order.button_confirm()
         return purchase_order
+
+    def _partial_bill(self, order, extra_products):
+        return self.AccountMove.create(
+            {
+                "partner_id": self.partner.id,
+                "move_type": "in_invoice",
+                "invoice_date": "2024-07-31",
+                "invoice_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "purchase_line_id": order.order_line.id,
+                            "product_id": self.product.id,
+                            "quantity": 5,
+                            "price_unit": 100,
+                        },
+                    ),
+                    *[
+                        (0, 0, {"product_id": product.id, "quantity": 2, "price_unit": 50})
+                        for product in extra_products
+                    ],
+                ],
+            }
+        )
+
+    def test_partial_bill_does_not_duplicate_order_or_receipt(self):
+        order = self._create_confirmed_purchase()
+        original = order.order_line
+        other = self.Product.create({"name": "Already ordered", "is_storable": True})
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self._partial_bill(order, [new, other])
+        existing = original.copy({"order_id": order.id, "product_id": other.id, "product_qty": 2})
+        moves = order.picking_ids.move_ids
+        with self.assertRaisesRegex(UserError, "Already ordered"):
+            invoice.action_post()
+        self.assertEqual(invoice.state, "draft")
+        self.assertEqual(order.order_line, original | existing)
+        self.assertEqual(order.picking_ids.move_ids, moves)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, original)
+        self.assertFalse(any(order.order_line.mapped("qty_received")))
+
+    def test_partial_bill_adds_new_product_once(self):
+        order = self._create_confirmed_purchase()
+        new = self.Product.create({"name": "Additional product", "is_storable": True})
+        invoice = self._partial_bill(order, [new])
+        invoice.add_to_purchase()
+        invoice.add_to_purchase()
+        self.assertEqual(len(order.order_line), 2)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, order.order_line)
+
+    def test_partial_bill_adds_extra_line_of_fully_billed_product(self):
+        """The order line is fully billed here: free goods of the same product are an addition."""
+        order = self._create_confirmed_purchase()
+        original = order.order_line
+        invoice = self._partial_bill(order, [self.product])
+        invoice.add_to_purchase()
+        extra = order.order_line - original
+        self.assertEqual(len(extra), 1)
+        self.assertEqual(extra.product_qty, 2)
+        self.assertEqual(original.product_qty, 5)
+        self.assertEqual(invoice.invoice_line_ids.purchase_line_id, original | extra)
+
+    def test_partial_bill_blocks_product_with_quantity_left_to_bill(self):
+        """10 ordered, 5 matched: the other bill line belongs to the quantity already ordered."""
+        order = self._create_confirmed_purchase(qty=10)
+        original = order.order_line
+        invoice = self._partial_bill(order, [self.product])
+        with self.assertRaisesRegex(UserError, "Test Product"):
+            invoice.action_post()
+        self.assertEqual(order.order_line, original)
+        self.assertEqual(original.product_qty, 10)
 
     def _assert_received(self, purchase_order, qty, location=None):
         receipts = purchase_order.picking_ids.filtered(lambda p: p.picking_type_id.code == "incoming")

@@ -104,8 +104,9 @@ class TestProductInvoiceHistory(TransactionCase):
         self.invoice_out.action_post()
 
     def test_compute_invoice_history(self):
-        # Compute invoice history
-        self.product_template._compute_invoice_history()
+        self.assertFalse(self.product_template.last_invoice_history_computed)
+        self.product_template.refresh_invoice_history()
+        self.assertTrue(self.product_template.last_invoice_history_computed)
         history_records = self.env["product.invoice.history"].search([("template_id", "=", self.product_template.id)])
 
         self.assertEqual(len(history_records), 1)
@@ -235,19 +236,6 @@ class TestProductInvoiceHistorySql(AccountTestInvoicingCommon):
             {str(today.year): (0.0, 10.0), str(today.year - 1): (0.0, 3.0)},
         )
 
-    def test_sql_matches_orm_computation(self):
-        self._move("out_invoice", 10)
-        self._move("out_refund", 2)
-        self._move("in_invoice", 7)
-        self._move("in_refund", 1)
-        year = str(fields.Date.today().year)
-        sql_history = self._history()
-        self.template.invoice_history.unlink()
-        self.template._compute_invoice_history()
-        orm_history = {rec.year: (rec.qty_in, rec.qty_out) for rec in self.template.invoice_history}
-        self.assertEqual(sql_history[year], (6.0, 8.0))
-        self.assertEqual(orm_history[year], sql_history[year])
-
     def test_cron_refresh_for_all_products_matches_per_product_refresh(self):
         self._move("out_invoice", 10)
         self._move("out_refund", 2)
@@ -255,3 +243,4 @@ class TestProductInvoiceHistorySql(AccountTestInvoicingCommon):
         year = str(fields.Date.today().year)
         history = self.env["product.invoice.history"].search([("template_id", "=", self.template.id)])
         self.assertEqual([(rec.year, rec.qty_in, rec.qty_out) for rec in history], [(year, 0.0, 8.0)])
+        self.assertTrue(self.template.last_invoice_history_computed)

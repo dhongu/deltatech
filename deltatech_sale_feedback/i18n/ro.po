@@ -16,11 +16,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_sale_feedback
-#: model:mail.template,subject:deltatech_sale_feedback.mail_template_sale_feedback
-msgid "${object.company_id.name} (Ref ${object.name or 'n/a' })"
-msgstr ""
-
-#. module: deltatech_sale_feedback
 #: model:mail.template,body_html:deltatech_sale_feedback.mail_template_sale_feedback
 msgid ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
@@ -218,13 +213,6 @@ msgstr "E-mail feedback după vânzare"
 #: model:ir.model.fields,help:deltatech_sale_feedback.field_res_config_settings__sale_feedback_template_id
 msgid "Email sent to the customer after invoice for feedback."
 msgstr "E-mail trimis clientului după factură pentru feedback."
-
-#. module: deltatech_sale_feedback
-#: model:mail.template,report_name:deltatech_sale_feedback.mail_template_sale_feedback
-msgid ""
-"Feedback_invoice_${(object.name or '').replace('/','_')}${object.state == 'draft' and '_draft' or ''}\n"
-"        "
-msgstr ""
 
 #. module: deltatech_sale_feedback
 #: model:mail.template,name:deltatech_sale_feedback.mail_template_sale_feedback

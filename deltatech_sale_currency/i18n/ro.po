@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:24+0000\n"
+"POT-Creation-Date: 2026-12-22 08:11+0000\n"
 "PO-Revision-Date: 2026-07-31 10:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,14 +17,75 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid ""
+"Base adjustment - part covered by the down payment %(invoice)s at the rate %(rate)s (HG 1/2016, point 35 para. (2))"
+msgstr "Ajustare bază - partea acoperită de avansul %(invoice)s la cursul %(rate)s (HG 1/2016, pct. 35 alin. (2))"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
+msgid "Convert again at the current rate"
+msgstr "Convertește din nou la cursul curent"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_bank_statement_line__sale_source_currency_id
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move__sale_source_currency_id
+msgid "Currency of the sales orders invoiced here, when it is a single one and differs from the invoice currency."
+msgstr "Moneda comenzilor de vânzare facturate aici, când este una singură și diferă de moneda facturii."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_customer_rate
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_customer_rate
+msgid "Customer Rate"
+msgstr "Curs client"
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "Customer rate %(typed)s replaced with the Odoo rate."
+msgstr "Cursul clientului %(typed)s a fost înlocuit cu cursul Odoo."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "Customer rate replaced"
+msgstr "Cursul clientului a fost înlocuit"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_bank_statement_line__sale_currency_date
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move__sale_currency_date
+msgid "Date of the rate used for the last conversion of the order prices (the date the tax becomes due)."
+msgstr "Data cursului folosit la ultima conversie a prețurilor din comandă (data la care devine exigibilă taxa)."
+
+#. module: deltatech_sale_currency
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__display_name
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order_line__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move_line__sale_currency_adjustment
+msgid "Down Payment Rate Adjustment"
+msgstr "Ajustare curs avans"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_bank_statement_line__sale_customer_rate
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move__sale_customer_rate
+msgid ""
+"Exchange rate used for the order prices: invoice currency for 1 unit of the order currency (e.g. 5.1 RON for 1 EUR). "
+"Filled in with the Odoo rate of the invoice date; type another rate (e.g. the one agreed with the customer) after "
+"setting the invoice date."
+msgstr ""
+"Cursul folosit pentru prețurile din comandă: moneda facturii pentru 1 unitate din moneda comenzii (de ex. 5,1 RON "
+"pentru 1 EUR). Se completează cu cursul Odoo al datei facturii; scrieți alt curs (de ex. cel convenit cu clientul) "
+"după ce ați stabilit data facturii."
+
+#. module: deltatech_sale_currency
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__id
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move_line__id
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order__id
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order_line__id
 msgid "ID"
@@ -34,6 +95,64 @@ msgstr "ID"
 #: model:ir.model,name:deltatech_sale_currency.model_account_move
 msgid "Journal Entry"
 msgstr "Notă contabilă"
+
+#. module: deltatech_sale_currency
+#: model:ir.model,name:deltatech_sale_currency.model_account_move_line
+msgid "Journal Item"
+msgstr "Linie de jurnal"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_bank_statement_line__sale_odoo_rate
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move__sale_odoo_rate
+msgid "Last rate filled in automatically in Customer Rate; a different Customer Rate was typed by hand."
+msgstr "Ultimul curs completat automat în Curs client; un Curs client diferit a fost scris de mână."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move_line__sale_currency_adjustment
+msgid ""
+"Line added to bring the part of the delivery covered by a down payment to the rate of the down payment invoice. It is "
+"recomputed when the rate changes."
+msgstr ""
+"Linie adăugată pentru a aduce partea livrării acoperită de avans la cursul facturii de avans. Se recalculează când se "
+"schimbă cursul."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_odoo_rate
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_odoo_rate
+msgid "Odoo Sale Rate"
+msgstr "Curs Odoo vânzare"
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "Prices converted again at posting: rate %(old)s of %(old_date)s replaced by %(new)s of %(date)s."
+msgstr ""
+"Prețurile au fost convertite din nou la validare: cursul %(old)s din %(old_date)s a fost înlocuit cu %(new)s din "
+"%(date)s."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "Prices typed by hand were kept: %(lines)s."
+msgstr "Prețurile scrise de mână au fost păstrate: %(lines)s."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_currency_date
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_currency_date
+msgid "Rate Date"
+msgstr "Data cursului"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_currency_stale
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_currency_stale
+msgid "Sale Currency Stale"
+msgstr "Curs de reconvertit"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_source_currency_id
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_source_currency_id
+msgid "Sale Order Currency"
+msgstr "Moneda comenzii de vânzare"
 
 #. module: deltatech_sale_currency
 #: model:ir.model,name:deltatech_sale_currency.model_sale_order
@@ -48,5 +167,72 @@ msgstr "Linie comandă vânzare"
 #. module: deltatech_sale_currency
 #. odoo-python
 #: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid ""
+"The customer rate %(typed)s was replaced with the rate of %(date)s: %(rate)s %(currency)s for 1 %(order_currency)s. If"
+" another rate applies, type it again."
+msgstr ""
+"Cursul clientului %(typed)s a fost înlocuit cu cursul din %(date)s: %(rate)s %(currency)s pentru 1 %(order_currency)s."
+" Dacă se aplică alt curs, scrieți-l din nou."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "The customer rate cannot be negative."
+msgstr "Cursul clientului nu poate fi negativ."
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
+msgid "The date the tax becomes due changed since the prices were converted."
+msgstr "Data la care devine exigibilă taxa s-a schimbat de la conversia prețurilor."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/sale.py:0
+msgid ""
+"The down payment invoice %(invoice)s is in %(currency)s, but the final invoice is in %(final)s. Issue both in the same"
+" currency."
+msgstr ""
+"Factura de avans %(invoice)s este în %(currency)s, iar factura finală în %(final)s. Emiteți-le în aceeași monedă."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid ""
+"The down payment invoice %(invoice)s is in %(currency)s, but this invoice is in %(final)s. Issue both in the same "
+"currency."
+msgstr ""
+"Factura de avans %(invoice)s este în %(currency)s, iar această factură în %(final)s. Emiteți-le în aceeași monedă."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid ""
+"The goods were delivered on different days; the rate of the invoice date was used. Check the rate for each delivery."
+msgstr ""
+"Bunurile au fost livrate în zile diferite; s-a folosit cursul datei facturii. Verificați cursul fiecărei livrări."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid ""
+"There is no %(currency)s exchange rate for %(date)s (the latest one is %(last)s). Load the rate, then post the invoice"
+" again."
+msgstr ""
+"Nu există curs %(currency)s pentru %(date)s (ultimul este %(last)s). Încărcați cursul, apoi validați din nou factura."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
 msgid "You cannot have multiple currencies in the same invoice line."
 msgstr "Nu puteți avea mai multe monede pe aceeași linie de factură."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "none"
+msgstr "niciunul"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
+msgid "per 1"
+msgstr "pentru 1"

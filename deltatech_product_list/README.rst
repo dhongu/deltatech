@@ -22,9 +22,9 @@ Product Lists
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_product_list/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_product_list
-    :alt: 1 automated test · 100% code coverage
+    :alt: 3 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -57,6 +57,14 @@ the filter and the limit.
 
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-03)
+-----------------------
+
+- Fix: the product domain is now validated on save. A domain that
+  ``safe_eval`` cannot read (for example JSON ``true`` instead of
+  ``True``) is refused instead of silently making the list, or a feed
+  built on it, use all products (#4088).
 
 19.0.1.0.4 (2026-11-11)
 -----------------------

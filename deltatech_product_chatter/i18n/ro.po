@@ -27,7 +27,7 @@ msgstr ""
 #. module: deltatech_product_chatter
 #: model:res.groups,name:deltatech_product_chatter.group_delete_product_chatter
 msgid "Delete Product Chatter Messages"
-msgstr "Sterge mesaje Chatter produs"
+msgstr "Șterge mesajele din Chatter ale produsului"
 
 #. module: deltatech_product_chatter
 #: model:ir.model,name:deltatech_product_chatter.model_product_template

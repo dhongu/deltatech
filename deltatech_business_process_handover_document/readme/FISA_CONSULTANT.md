@@ -19,7 +19,8 @@ ca **PDF** direct din **Proiectul** de implementare (`deltatech_business_process
 - părțile (companiile, reprezentanții și testerii fiecăreia);
 - textul procesului-verbal (starea sistemului, documentație, conturi și acces, teste, responsabilități);
 - **Anexa 1** — procesele pe arii, cu numărul de pași de test interni și de acceptanță finalizați;
-- lista **dezvoltărilor personalizate** intrate în producție, cu cod, arie și durată.
+- lista **dezvoltărilor personalizate** intrate în producție, cu cod, arie și durată (durata se poate
+  omite din document).
 
 Documentul poate fi limitat la o singură **etapă de implementare**, ca predarea să acopere exact
 etapa recepționată.
@@ -50,6 +51,7 @@ Modulul nu postează note contabile. Date folosite, din proiectul de implementar
 - **Informații Furnizor**: **Companie Furnizor**, **Reprezentant Furnizor**, **Testeri Furnizor**;
 - **Informații Beneficiar**: **Companie Beneficiar**, **Reprezentant Beneficiar**, **Testeri Beneficiar**;
 - **Handover Stage Filter** — etapa de implementare predată (opțională);
+- **Ascunde durata dezvoltărilor** — scoate coloana **Durată** din lista de dezvoltări a documentului;
 - **procesele** proiectului, grupate pe **arii**, și **testele** lor, cu domeniul (**Internal**,
   **User Acceptance**), starea (**Done**) și pașii;
 - **dezvoltările** proiectului, cu cod, nume, arie, durată și stare (**Production**);
@@ -68,6 +70,8 @@ pe arie, un test intern și unul de acceptanță cu pași, finalizate (**Done**)
 3. Creați contactele reprezentanților și testerilor (persoane), la ambele părți.
 4. Verificați că testele care trebuie să apară în anexă sunt în starea **Done** și au pași.
 5. Verificați că dezvoltările livrate sunt în starea **Production** și au completate codul și durata.
+6. Dacă beneficiarul nu trebuie să vadă durata dezvoltărilor (ex. contract cu preț fix), bifați pe
+   proiect **Ascunde durata dezvoltărilor**, în **Handover Options**.
 
 ## 6. Flux de utilizare
 
@@ -78,7 +82,8 @@ formularului, completați:
 
 - în **Informații Furnizor**: **Companie Furnizor**, **Reprezentant Furnizor**, **Testeri Furnizor**;
 - în **Informații Beneficiar**: **Companie Beneficiar**, **Reprezentant Beneficiar**, **Testeri Beneficiar**;
-- în **Handover Options**: **Handover Stage Filter** — etapa predată, sau gol pentru tot proiectul.
+- în **Handover Options**: **Handover Stage Filter** — etapa predată, sau gol pentru tot proiectul;
+  **Ascunde durata dezvoltărilor** — bifat, documentul nu mai afișează durata dezvoltărilor.
 
 Cu o etapă aleasă, documentul conține doar procesele din acea etapă (cu testele lor) și doar
 dezvoltările legate de pașii acestor procese. Fără etapă, conține toate procesele și toate dezvoltările
@@ -111,7 +116,9 @@ descarcă un PDF A4 cu:
   Acces**, **Teste și Verificări**, **Responsabilități ulterioare** și locul pentru semnături;
 - **Anexa 1** — pe fiecare arie (rând evidențiat, cu totaluri) și pe fiecare proces: numărul de pași de
   test **Internal** și **User Acceptance** finalizați;
-- **Dezvoltări personalizate** — pe arii: **Cod**, **Nume**, **Aria**, **Durată**.
+- **Dezvoltări personalizate** — pe arii: **Cod**, **Nume**, **Aria**, **Durată**. Cu bifa
+  **Ascunde durata dezvoltărilor** pe proiect, coloana **Durată** lipsește, iar rândul ariei se întinde
+  pe celelalte trei coloane.
 
 Limba documentului este limba utilizatorului care îl tipărește.
 
@@ -148,6 +155,8 @@ documentului tipărit.
 - [ ] Doar dezvoltările în starea **Production** apar în lista de dezvoltări.
 - [ ] Cu **Handover Stage Filter** setat, apar doar procesele etapei și dezvoltările legate de pașii lor.
 - [ ] Fără etapă, apar toate procesele și dezvoltările proiectului.
+- [ ] Cu **Ascunde durata dezvoltărilor** bifat, lista de dezvoltări nu are coloana **Durată**, iar
+      dezvoltările rămân listate; debifat, coloana apare din nou.
 - [ ] Documentul tipărit de un utilizator cu limba română are textul în română.
 - [ ] Tipărit din listă pentru două proiecte, PDF-ul are pentru fiecare proiect procesul-verbal, Anexa 1 și
       Dezvoltările lui, iar al doilea proiect începe pe pagină nouă.
@@ -173,7 +182,7 @@ Fișa este **doar text**, fără capturi. Dacă se vor adăuga, capturile planif
 | 2 | `02_arie_handover_checked.png` | Aria cu bifa **Handover Checked** |
 | 3 | `03_pv_pagina1.png` | PDF: prima pagină a procesului-verbal |
 | 4 | `04_pv_anexa1.png` | PDF: Anexa 1 cu pașii de test pe arii și procese |
-| 5 | `05_pv_dezvoltari.png` | PDF: lista dezvoltărilor personalizate |
+| 5 | `05_pv_dezvoltari.png` | PDF: lista dezvoltărilor personalizate (cu coloana **Durată**) |
 
 Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
 `ScreenshotCase` din `l10n_ro_doc_screenshots`, cu helperul `report_shot` pentru PDF), în română.

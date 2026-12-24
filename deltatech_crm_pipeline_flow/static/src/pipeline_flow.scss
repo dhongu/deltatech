@@ -1,0 +1,234 @@
+.o_pipeline_flow_view {
+    height: 100%;
+}
+
+.o_pipeline_flow_renderer {
+    --pf-surface: var(--body-bg, #fff);
+    --pf-text: var(--body-color, #1f2433);
+    --pf-muted: var(--text-muted, #6b7280);
+    --pf-border: var(--border-color, #e5e7eb);
+    padding: 16px 20px 24px;
+    overflow: auto;
+}
+
+.o_pipeline_flow_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.o_pipeline_flow_kpi {
+    --pf-accent: #5b6cff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--pf-border);
+    border-radius: 12px;
+    background:
+        linear-gradient(135deg, color-mix(in srgb, var(--pf-accent) 12%, transparent), transparent 60%),
+        var(--pf-surface);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+
+    &.o_pipeline_flow_kpi_won {
+        --pf-accent: #22b07d;
+    }
+    &.o_pipeline_flow_kpi_lost {
+        --pf-accent: #e5534b;
+    }
+    &.o_pipeline_flow_kpi_open {
+        --pf-accent: #f4a259;
+    }
+}
+
+.o_pipeline_flow_kpi_icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.05rem;
+    background: var(--pf-accent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--pf-accent) 40%, transparent);
+}
+
+.o_pipeline_flow_kpi_label {
+    color: var(--pf-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.o_pipeline_flow_kpi_main {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.o_pipeline_flow_kpi_number {
+    color: var(--pf-text);
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_pipeline_flow_kpi_share {
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pf-accent);
+    background: color-mix(in srgb, var(--pf-accent) 14%, transparent);
+}
+
+.o_pipeline_flow_kpi_sub {
+    color: var(--pf-muted);
+    font-size: 0.8rem;
+}
+
+.o_pipeline_flow_canvas {
+    position: relative;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 0;
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--pf-muted) 18%, transparent) 1px, transparent 0) 0
+            0 / 22px 22px,
+        var(--pf-surface);
+}
+
+.o_pipeline_flow_svg {
+    display: block;
+    margin: 0 12px;
+    overflow: visible;
+}
+
+.o_pipeline_flow_link {
+    opacity: 0.42;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    animation: o_pipeline_flow_reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &:hover {
+        opacity: 0.85;
+    }
+    &.o_pipeline_flow_link_lost {
+        opacity: 0.3;
+    }
+}
+
+.o_pipeline_flow_backlink {
+    fill: none;
+    opacity: 0.75;
+    stroke-linecap: butt;
+    cursor: pointer;
+    animation: o_pipeline_flow_dash 1.2s linear infinite;
+}
+
+.o_pipeline_flow_arrow {
+    fill: var(--pf-muted);
+}
+
+.o_pipeline_flow_backlabel {
+    fill: var(--pf-muted);
+    font-size: 11px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.o_pipeline_flow_node {
+    cursor: pointer;
+
+    rect {
+        transition: filter 0.2s ease;
+    }
+    &:hover rect {
+        filter: drop-shadow(0 0 6px currentColor) brightness(1.08);
+    }
+}
+
+.o_pipeline_flow_label {
+    fill: var(--pf-text);
+    font-size: 12px;
+    paint-order: stroke;
+    stroke: var(--pf-surface);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.o_pipeline_flow_label_name {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.o_pipeline_flow_label_value {
+    fill: var(--pf-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.o_pipeline_flow_hovering {
+    .o_dimmed {
+        opacity: 0.08;
+    }
+    .o_pipeline_flow_link:not(.o_dimmed) {
+        opacity: 0.85;
+    }
+}
+
+.o_pipeline_flow_tooltip {
+    position: absolute;
+    z-index: 2;
+    min-width: 180px;
+    padding: 10px 12px;
+    border-left: 4px solid var(--pf-accent);
+    border-radius: 10px;
+    color: var(--pf-text);
+    font-size: 0.85rem;
+    background: color-mix(in srgb, var(--pf-surface) 92%, transparent);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    pointer-events: none;
+}
+
+.o_pipeline_flow_tooltip_title {
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.o_pipeline_flow_hint {
+    margin-top: 10px;
+    font-size: 0.8rem;
+}
+
+.o_pipeline_flow_measures .btn.active {
+    color: #fff;
+    background: var(--primary, #714b67);
+    border-color: var(--primary, #714b67);
+}
+
+@keyframes o_pipeline_flow_reveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes o_pipeline_flow_dash {
+    to {
+        stroke-dashoffset: -22;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_pipeline_flow_link,
+    .o_pipeline_flow_backlink {
+        animation: none;
+    }
+}

@@ -43,7 +43,9 @@
                     <span t-field="o.picking_type_id.warehouse_id.partner_id.city" />,
                     <span t-field="o.picking_type_id.warehouse_id.partner_id.state_id.name" />
                     county, VAT:&#160;<span t-field="o.picking_type_id.warehouse_id.partner_id.vat" />, NRC:&#160;
+                    <!-- `nrc` vine din l10n_ro, care nu e dependență a modulului -->
                     <span
+                        t-if="'nrc' in o.picking_type_id.warehouse_id.partner_id._fields"
                         t-field="o.picking_type_id.warehouse_id.partner_id.nrc"
                     />; we declare, ensure and guarantee on our
                     own

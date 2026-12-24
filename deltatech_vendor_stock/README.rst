@@ -80,6 +80,15 @@ Limitations
 Changelog
 =========
 
+19.0.1.2.3 (2026-12-21)
+-----------------------
+
+- The availability popover of the sale order line opens again after the
+  Odoo update of 2026-12-14 (odoo/odoo@1330c20007), which shows the unit
+  of measure of the line itself: the inheritance now finds the
+  quantities on both the old and the new Odoo popover, instead of
+  failing with "cannot be located in element tree".
+
 19.0.1.2.2 (2026-11-03)
 -----------------------
 

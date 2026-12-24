@@ -1,3 +1,14 @@
+## 19.0.1.1.4 (2026-12-19)
+
+- Fix: the names of the pages in `/llms.txt` are now written in the language of the site. The name of a page is
+  the name of its view, which is not translated, so a Romanian site listed "Contact Us"; the name of the menu
+  item that points to the page (translated) is used now, and the file is generated in the default language
+  of the website.
+
+## 19.0.1.1.3 (2026-12-11)
+
+- Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+
 # History
 
 ## 19.0.1.1.2 (2026-12-03)

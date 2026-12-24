@@ -725,7 +725,7 @@ msgstr "Cosmetică"
 #. module: deltatech_business_process
 #: model:ir.model.fields,field_description:deltatech_business_process.field_business_process__count_acceptance_tests
 msgid "Count Acceptance Tests"
-msgstr "Numar teste acceptanta"
+msgstr "Număr teste acceptanta"
 
 #. module: deltatech_business_process
 #: model:ir.model.fields,field_description:deltatech_business_process.field_business_process__count_developments
@@ -1241,7 +1241,7 @@ msgstr "Stadiu feedback"
 #: model:ir.model.fields,field_description:deltatech_business_process.field_business_process_export__data_file
 #: model:ir.model.fields,field_description:deltatech_business_process.field_business_process_import__data_file
 msgid "File"
-msgstr "Fişier"
+msgstr "Fișier"
 
 #. module: deltatech_business_process
 #: model:ir.model.fields,field_description:deltatech_business_process.field_business_process_export__name
@@ -1975,7 +1975,8 @@ msgstr "Doar proiectele locale pot instala module!"
 #. odoo-python
 #: code:addons/deltatech_business_process/models/business_process.py:0
 msgid "Only process responsibles can change the state of a business process."
-msgstr "Doar responsabilii de proces pot schimba starea unui proces de business."
+msgstr ""
+"Doar responsabilii de proces pot schimba starea unui proces de business."
 
 #. module: deltatech_business_process
 #: model:ir.model.fields.selection,name:deltatech_business_process.selection__business_issue__state__open
@@ -2490,7 +2491,7 @@ msgstr "Standard"
 #. module: deltatech_business_process
 #: model:business.process.implementation.stage,name:deltatech_business_process.implementation_stage_start
 msgid "Start"
-msgstr "Start"
+msgstr "Început"
 
 #. module: deltatech_business_process
 #: model:ir.model.fields,field_description:deltatech_business_process.field_business_process__date_start_bbp
@@ -2732,8 +2733,8 @@ msgid ""
 "The field Closed Date is required, please complete it to change status to "
 "Closed"
 msgstr ""
-"Data închiderii este obligatorie, vă rugăm să o completați pentru a schimba "
-"in închis"
+"Câmpul „Data închiderii” este obligatoriu. Completați-l pentru a schimba "
+"starea în „Închis”."
 
 #. module: deltatech_business_process
 #. odoo-python
@@ -2968,3 +2969,9 @@ msgstr "stare"
 #: model_terms:ir.ui.view,arch_db:deltatech_business_process.res_config_settings_view_form
 msgid "x-access-token (GitHub) / oauth2 (GitLab)"
 msgstr "x-access-token (GitHub) / oauth2 (GitLab)"
+
+#. module: deltatech_business_process
+#. odoo-python
+#: code:addons/deltatech_business_process/models/business_process_step.py:0
+msgid "Process %(process)s has %(count)s steps named '%(step)s', and the evaluation in test '%(test)s' does not say which one it belongs to (missing step code). Re-export the process with the current module version, or rename the steps so that their names are unique, then import again."
+msgstr "Procesul %(process)s are %(count)s pași numiți „%(step)s”, iar evaluarea din testul „%(test)s” nu spune căruia îi aparține (lipsește codul pasului). Re-exportați procesul cu versiunea curentă a modulului sau redenumiți pașii cu nume unice, apoi importați din nou."

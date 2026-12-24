@@ -34,20 +34,20 @@ msgstr "Produs"
 #. module: deltatech_website_short_description
 #: model:ir.actions.server,name:deltatech_website_short_description.action_website_publish_product_template
 msgid "Publish on Website"
-msgstr "Publică pe website"
+msgstr "Publică pe site-ul web"
 
 #. module: deltatech_website_short_description
 #: model:ir.model.fields,field_description:deltatech_website_short_description.field_product_product__website_short_description
 #: model:ir.model.fields,field_description:deltatech_website_short_description.field_product_template__website_short_description
 msgid "Short description for the website"
-msgstr "Descriere scurtă pentru website"
+msgstr "Descriere scurtă pentru site-ul web"
 
 #. module: deltatech_website_short_description
 #: model_terms:ir.ui.view,arch_db:deltatech_website_short_description.product_template_form_view
 msgid "Website description"
-msgstr "Descriere website"
+msgstr "Descrierea site-ului web"
 
 #. module: deltatech_website_short_description
 #: model_terms:ir.ui.view,arch_db:deltatech_website_short_description.product_template_form_view
 msgid "Website short description"
-msgstr "Descriere scurtă website"
+msgstr "Descriere scurtă pentru site-ul web"

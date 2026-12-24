@@ -19,9 +19,9 @@ Auto Reorder Rules
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_auto_reorder_rule/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_auto_reorder_rule
-    :alt: 9 automated tests · 95% code coverage
+    :alt: 12 automated tests · 95% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -66,6 +66,9 @@ this module in the replenishment section). Enable it on every warehouse
 for which rules should be created automatically. It is enabled by
 default on new warehouses.
 
+|Warehouse form, Resupply section: under Buy to Resupply, the Generate
+Reorder Rules checkbox is ticked and highlighted (1)|
+
 Route configuration
 -------------------
 
@@ -73,6 +76,10 @@ Go to **Inventory > Configuration > Routes**, open the route you want to
 use for auto-created rules, and enable the **Use This for Auto Rules**
 flag. Only one route should have this flag active at a time; if none is
 set, rules are created without a route.
+
+|Route Buy: under Applicable On, Warehouses and Use This for Auto Rules
+(highlighted, 1) are ticked; below, the Buy rules to WH/Stock and
+CJ/Stock|
 
 Disabling automatic creation on product save
 --------------------------------------------
@@ -88,6 +95,25 @@ When this parameter is set, rules are no longer created on product
 creation but can still be generated manually via the server actions on
 the Products list or form.
 
+Automatic trigger for the generated rules
+-----------------------------------------
+
+The generated rules have the trigger **Manual**: the products appear in
+**Inventory > Operations > Replenishment**, where they are ordered by
+hand. To let the scheduler order them by itself, go to **Settings >
+Technical > System Parameters** and set:
+
+- **Key**:
+  ``deltatech_auto_reorder_rule.use_auto_instead_of_manual_rules``
+- **Value**: ``True``
+
+From then on the rules created on product save and by the *Create rule*
+action have the trigger **Automatic**. Rules that already exist keep
+their trigger; the Rules Wizard uses the trigger chosen in it.
+
+.. |Warehouse form, Resupply section: under Buy to Resupply, the Generate Reorder Rules checkbox is ticked and highlighted (1)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/01_depozit_generare_reguli.png
+.. |Route Buy: under Applicable On, Warehouses and Use This for Auto Rules (highlighted, 1) are ticked; below, the Buy rules to WH/Stock and CJ/Stock| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/02_ruta_reguli_automate.png
+
 Usage
 =====
 
@@ -95,9 +121,19 @@ Automatic rule creation
 -----------------------
 
 After the module is installed and configured (see CONFIGURE), every new
-storable product saved in the system will have a reorder rule created
+product saved in the system will have a reorder rule created
 automatically for each warehouse that has **Generate Reorder Rules**
 enabled. No manual action is required.
+
+|Saved product Bandă de mascare 48 mm, type Goods, with Track Inventory
+ticked (1); the Reorder Rules smart button shows 2 (2)|
+
+Click the **Reorder Rules** smart button to see one rule on the stock
+location of each enabled warehouse.
+
+|Reordering Rules of product BM-48: two rows, on CJ/Stock and WH/Stock,
+both with trigger Manual, Min 0 and Max 0; the Location, Trigger, Min
+and Max columns are highlighted|
 
 Bulk creation for existing products
 -----------------------------------
@@ -108,6 +144,9 @@ Bulk creation for existing products
 3. Open the **Action** menu and click **Create rule**.
 4. The system creates a reorder rule for each selected product that does
    not already have one, using the configured warehouse(s) and route.
+
+|Products list with Trafalet 25 cm and Vopsea lavabilă albă 15 L
+selected; the Actions menu is open and Create rule is highlighted|
 
 Creating rules with custom quantities (wizard)
 ----------------------------------------------
@@ -129,14 +168,59 @@ Creating rules with custom quantities (wizard)
    record is created for each product variant and each selected
    location.
 
+|Order Rules Details dialog over the product form: Minimum Quantity
+20.00 (1), Maximum Quantity 60.00 (2), Trigger Manual, Stock Locations
+WH/Stock/Raft A (3) and the Create Rules button (4)|
+
 Reviewing created rules
 -----------------------
 
 Go to **Inventory > Operations > Replenishment** to view and manage all
 reorder rules, including the ones created automatically by this module.
+The screen opens with the **To Reorder** filter, which hides rules with
+nothing to order, such as the automatic ones (Min/Max 0): remove it from
+the search bar. The **Route** and **Trigger** columns can be shown from
+the icon at the right of the list header. Then fill in the real minimum
+and maximum quantities directly in the list.
+
+|Replenishment without filters: nine rules, one on CJ/Stock and one on
+WH/Stock for each product, all with Min 0 and Max 0, plus the wizard
+rule on WH/Stock/Raft A with Min 20.00 and Max 60.00; the Location, Min
+and Max columns are highlighted|
+
+.. |Saved product Bandă de mascare 48 mm, type Goods, with Track Inventory ticked (1); the Reorder Rules smart button shows 2 (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/03_produs_nou_stocabil.png
+.. |Reordering Rules of product BM-48: two rows, on CJ/Stock and WH/Stock, both with trigger Manual, Min 0 and Max 0; the Location, Trigger, Min and Max columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/04_reguli_produs_nou.png
+.. |Products list with Trafalet 25 cm and Vopsea lavabilă albă 15 L selected; the Actions menu is open and Create rule is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/05_lista_produse_creeaza_regula.png
+.. |Order Rules Details dialog over the product form: Minimum Quantity 20.00 (1), Maximum Quantity 60.00 (2), Trigger Manual, Stock Locations WH/Stock/Raft A (3) and the Create Rules button (4)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/06_asistent_reguli.png
+.. |Replenishment without filters: nine rules, one on CJ/Stock and one on WH/Stock for each product, all with Min 0 and Max 0, plus the wizard rule on WH/Stock/Raft A with Min 20.00 and Max 60.00; the Location, Min and Max columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_auto_reorder_rule/static/description/en/07_reaprovizionare.png
 
 Changelog
 =========
+
+19.0.0.1.14 (2026-12-18)
+------------------------
+
+- **Fix: the system parameter ``use_auto_instead_of_manual_rules`` works
+  again.** The 19.0 port dropped it, so every generated rule was
+  *Manual* even when the parameter was enabled; the scheduler skipped
+  them and the products sold without stock never reached a request for
+  quotation. With the parameter set to ``True``, the rules created on
+  product save and by *Create rule* are *Automatic* again. Existing
+  rules are not changed and the Rules Wizard keeps the trigger chosen in
+  it.
+
+19.0.0.1.13 (2026-12-11)
+------------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
+
+19.0.0.1.12 (2026-12-04)
+------------------------
+
+- Screenshots for every step of the usage guide and an animated demo.
+  The guide now says that Replenishment hides the automatic rules
+  (Min/Max 0) behind its default *To Reorder* filter.
 
 19.0.0.1.11 (2026-10-22)
 ------------------------

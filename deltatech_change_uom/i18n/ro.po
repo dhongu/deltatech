@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2024-05-17 10:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -53,14 +54,20 @@ msgstr "Unitate implicită de achiziție"
 #. module: deltatech_change_uom
 #. odoo-python
 #: code:addons/deltatech_change_uom/wizard/product_change_uom.py:0
-msgid "The purchase unit %(purchase_uom)s cannot be converted to the unit %(uom)s."
-msgstr "Unitatea de achiziție %(purchase_uom)s nu se poate converti în unitatea %(uom)s."
+msgid ""
+"The purchase unit %(purchase_uom)s cannot be converted to the unit %(uom)s."
+msgstr ""
+"Unitatea de achiziție %(purchase_uom)s nu se poate converti în unitatea "
+"%(uom)s."
 
 #. module: deltatech_change_uom
 #. odoo-python
 #: code:addons/deltatech_change_uom/wizard/product_change_uom.py:0
-msgid "Only users allowed to change the unit of measure can apply this change."
-msgstr "Doar utilizatorii care au voie să schimbe unitatea de măsură pot aplica această modificare."
+msgid ""
+"Only users allowed to change the unit of measure can apply this change."
+msgstr ""
+"Doar utilizatorii care au voie să schimbe unitatea de măsură pot aplica "
+"această modificare."
 
 #. module: deltatech_change_uom
 #: model:ir.model.fields,field_description:deltatech_change_uom.field_product_change_uom__display_name
@@ -70,7 +77,7 @@ msgstr "Nume afișat"
 #. module: deltatech_change_uom
 #: model:ir.model.fields,field_description:deltatech_change_uom.field_product_change_uom__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_change_uom
 #: model:ir.model.fields,field_description:deltatech_change_uom.field_product_change_uom____last_update

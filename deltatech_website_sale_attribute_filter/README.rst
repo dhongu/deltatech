@@ -16,18 +16,28 @@ Shop Attribute Filters
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_sale_attribute_filter
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attribute_filter/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attribute_filter
-    :alt: 2 automated tests · 87% code coverage
+    :alt: 5 automated tests · 87% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Features:
 
 - Dynamically filters product attribute values on the website shop page
-  based on the products currently displayed.
-- Ensures that only relevant attribute values (those belonging to the
-  visible products) are shown in the filter sidebar and off-canvas menu.
+  based on the products currently found (the current category, search
+  and selected filters, across all result pages).
+- Ensures that only relevant attribute values (those used by the
+  products found) are shown in the filter sidebar and off-canvas menu;
+  values that no product found uses, including values no product uses at
+  all, are hidden.
+- Faceted filtering: for an attribute with a selected value, its values
+  are computed without that attribute's own selection, so several values
+  of the same attribute (e.g. two colours) can be combined; a selected
+  value always stays listed so it can be unticked.
 - Supports all standard Odoo attribute display types:
 
   - Select dropdowns
@@ -35,6 +45,7 @@ Features:
   - Pills
   - Multi-select (Checkboxes)
   - Color attributes
+  - Image attributes
 
 - Automatically updates filters when searching or navigating categories.
 - Preserves the filter UI state (expanded attribute accordions, open
@@ -51,8 +62,84 @@ Features:
 .. contents::
    :local:
 
+Usage
+=====
+
+The module needs no configuration: once installed, the attribute filters
+of the shop show only the values used by the products found.
+
+1. An attribute can carry values that no published product uses, such as
+   *Green* here (*Website > eCommerce > Products > Attributes*).
+
+   |Attribute form of Colour: Display Type Color (1) and five values
+   (2), Red, Blue, Black, White and Green; Green still has the Add to
+   products button|
+
+2. On *All products*, the filters list only the values used by the
+   products: four colours and the sizes S, M, L, XL. Green and XXL are
+   hidden.
+
+   |Shop, All products: the filters (1) show four colours and the sizes
+   S, M, L, XL|
+
+3. In a category, the filters follow its products: *T-shirts* shows only
+   red and blue, sizes S and M.
+
+   |Category T-shirts: the active category (1) and the filters (2) with
+   only red and blue, sizes S and M|
+
+4. After a search, the filters show only the values of the products
+   found. When a value is selected, the page reloads and the expanded
+   filter sections, the mobile filters panel and the scroll position are
+   kept.
+
+   |Search results for hooded: the search box (1) and the filters (2)
+   with only black and white, sizes L and XL|
+
+5. Several values of the same attribute can be combined. After ticking
+   *Red*, the *Colour* filter still lists all four colours, so a second
+   one can be ticked, while *Size* narrows to the sizes of the red
+   products. The shop then lists the products of any ticked colour.
+
+   |All products with Red ticked: the filters (1) with all four colours,
+   red ticked, and sizes S and M only|
+
+The values are computed from all the products found (every result page),
+after the filters already selected. For an attribute that has a selected
+value, its own values are computed without that selection, and a ticked
+value always stays listed so it can be unticked.
+
+.. |Attribute form of Colour: Display Type Color (1) and five values (2), Red, Blue, Black, White and Green; Green still has the Add to products button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/01_atribut_valori.png
+.. |Shop, All products: the filters (1) show four colours and the sizes S, M, L, XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/02_magazin_toate_produsele.png
+.. |Category T-shirts: the active category (1) and the filters (2) with only red and blue, sizes S and M| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/03_categorie_valori_filtrate.png
+.. |Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/04_cautare_valori_filtrate.png
+.. |All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/05_doua_valori_acelasi_atribut.png
+
 Changelog
 =========
+
+19.0.0.1.4 (2026-12-09)
+-----------------------
+
+- Several values of the same attribute can be selected again (#4536).
+  The values of an attribute that has a selection are computed from the
+  result without that attribute's own selection (faceted filtering);
+  before, ticking *Red* hid *Blue* and the other colours.
+- A ticked value always stays in the filter, so it can be unticked even
+  when a selection on another attribute leaves no product with it.
+- The faceted values are computed also when the selection finds no
+  product, so the filter of a ticked attribute lists only the relevant
+  values instead of all of them.
+
+19.0.0.1.3 (2026-12-04)
+-----------------------
+
+- Upgrade from 18.0: the old 18.0 views (``products_attributes``,
+  ``o_wsale_offcanvas``, ``o_wsale_offcanvas_color_attribute``) are
+  removed before the 19.0 templates are loaded. The old color view still
+  inherited ``website_sale.filter_color_attributes`` and rewrote its
+  ``t-foreach``, so the upgrade stopped with *Element
+  ``//t[@t-foreach='a.value_ids']`` cannot be located in parent view*.
 
 19.0.0.1.2 (2026-10-22)
 -----------------------

@@ -3,5 +3,6 @@
   "summary": "Breadcrumbs at the top of website pages",
   "icon": "globe",
   "lang": "en",
-  "features": ["Breadcrumbs on website pages", "Easier category navigation"]
+  "features": ["Breadcrumbs on website pages", "Easier category navigation"],
+  "screenshot": "abstract"
 }
