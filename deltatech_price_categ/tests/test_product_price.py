@@ -238,3 +238,26 @@ class TestPriceCategCompanyCost(TransactionCase):
         prod_b = self.product.with_company(self.company_b)
         self.assertAlmostEqual(prod_a.list_price_bronze, 110.0)
         self.assertAlmostEqual(prod_b.list_price_bronze, 220.0 * 1.21)
+
+    def test_public_user_gets_category_price(self):
+        # the website visitor cannot read the cost, but the tier price list needs the price computed from it
+        pricelist = self.env["product.pricelist"].create(
+            {
+                "name": "Test bronze",
+                "item_ids": [
+                    (0, 0, {"applied_on": "3_global", "compute_price": "formula", "base": "list_price_bronze"})
+                ],
+            }
+        )
+        public_user = self.env.ref("base.public_user")
+        self.product.is_published = True
+        for base in ("standard_price", "last_purchase_price"):
+            with self.subTest(base=base):
+                self.product.list_price_base = base
+                self.env.flush_all()
+                self.env.invalidate_all()
+                template = self.product.with_user(public_user).with_company(self.company_a)
+                self.assertAlmostEqual(template.list_price_bronze, 110.0)
+                self.env.invalidate_all()
+                price = pricelist.with_user(public_user).sudo()._get_product_price(template.product_variant_id, 1.0)
+                self.assertAlmostEqual(price, 110.0)

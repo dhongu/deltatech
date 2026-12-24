@@ -54,23 +54,27 @@ class ProductTemplate(models.Model):
         string="Bronze Price",
         compute="_compute_price_list",
         readonly=True,
+        compute_sudo=True,
     )
 
     list_price_copper = fields.Float(
         string="Copper Price",
         compute="_compute_price_list",
         readonly=True,
+        compute_sudo=True,
     )
 
     list_price_silver = fields.Float(
         string="Silver Price",
         compute="_compute_price_list",
         readonly=True,
+        compute_sudo=True,
     )
     list_price_gold = fields.Float(
         string="Gold Price",
         compute="_compute_price_list",
         readonly=True,
+        compute_sudo=True,
     )
     # list_price_platinum = fields.Float(string="Platinum Price", compute="_compute_price_list",
     #                                    tracking=True, store=True, readonly=True, compute_sudo=True)
