@@ -42,6 +42,8 @@ customer and sets mode to *Sale*.
    - Pickings where no move line has a done quantity > 0 are treated according to the
      `deltatech_batch_keep_pickings` parameter (see CONFIGURE).
    - Non-empty pickings proceed to validation as usual.
+   - If at least one picking is processed, the pickings that have only reserved, not
+     picked quantities are removed from the batch and stay open.
 
 ![Outgoing batch with reference Tura dimineață, In progress, with the lines of DC/OUT/00001 and DC/OUT/00002 filled in and the Validate button highlighted](static/description/en/06_lot_livrare_validare.png)
 
