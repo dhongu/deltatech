@@ -6,5 +6,6 @@
     "Block or warn below cost or margin",
     "Cost price on every invoice line",
     "Profit report by salesperson & product"
-  ]
+  ],
+  "screenshot": "abstract"
 }

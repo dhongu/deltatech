@@ -57,6 +57,15 @@ msgstr ""
 #. module: deltatech_picking_split
 #. odoo-python
 #: code:addons/deltatech_picking_split/wizard/stock_picking_manual_backorder.py:0
+msgid ""
+"%(product)s already has %(picked)s picked, more than the kept quantity "
+"%(kept)s. Reduce the picked quantity to at most the kept quantity, then "
+"split the transfer."
+msgstr ""
+
+#. module: deltatech_picking_split
+#. odoo-python
+#: code:addons/deltatech_picking_split/wizard/stock_picking_manual_backorder.py:0
 msgid "Keep a quantity on at least one line."
 msgstr ""
 

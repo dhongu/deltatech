@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_process_step_form_mining" model="ir.ui.view">
+        <field name="name">Business process step: mining</field>
+        <field name="model">business.process.step</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_step_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='transaction_type']" position="after">
+                <field name="mining_optional" />
+                <field name="mining_parallel_group" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -318,9 +318,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_purchase_ubl/models/purchase_invoice_import_mixin.py:0
 msgid ""
-"Purchase order already has lines. Import will update only the existing order"
-" lines; new lines from the source document will not be added to the purchase"
-" order."
+"Purchase order already has lines. Import will update the existing order lines"
+" that match the source document; source lines for products not on the order"
+" will be added as new order lines."
 msgstr ""
 
 #. module: deltatech_purchase_ubl

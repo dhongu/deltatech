@@ -2,5 +2,6 @@
   "title": "Sales Team Logo",
   "summary": "Per-team logo in PDF reports",
   "icon": "file",
-  "features": ["Logo per sales team (crm.team)", "Auto on invoice / order / delivery", "Works with all report layouts"]
+  "features": ["Logo per sales team (crm.team)", "Auto on invoice / order / delivery", "Works with all report layouts"],
+  "screenshot": {"file": "static/description/en/05_factura_pdf.png", "crop": [0, 0, 1000]}
 }

@@ -17,9 +17,9 @@ views of this module; they are meant for reports or for a warehouse map.
 **Capacity-aware putaway**: a shelf that is full, or would be full with the quantity
 already planned for it, is not proposed by the putaway. When a reserved line exceeds
 the free room of its shelf, the line is split: the shelf gets what fits and the rest
-goes to another shelf chosen by the putaway. Quantities in another unit (for example a
-dozen) are converted to the product unit. At validation, a transfer that would
-overfill a shelf is blocked with an explicit error. The standard storage category
+goes to another shelf chosen by the putaway; for the split, quantities in another unit
+(for example a dozen) are converted to the product unit. At validation, a transfer
+that would overfill a shelf is blocked with an explicit error. The standard storage category
 checks (weight, product and package capacities, mixing of products) still apply.
 
 **Search in sublocations**: with the system parameter
@@ -39,7 +39,7 @@ internal transfer is never proposed as its destination. Off by default.
 System parameters are set in **Settings > Technical > System Parameters** (developer
 mode).
 
-**Operation type options** (**Inventory > Configuration > Operation Types**):
+**Operation type options** (**Inventory > Configuration > Operations Types**):
 
 - **Avoid Putaway Rules**: the transfers of this operation type keep their destination
   location; no putaway rule is applied.

@@ -53,10 +53,14 @@ Valorile **Stării livrării** (calculate de Odoo din livrări):
 
 | Valoare | Semnificație | Culoare în listă |
 |---|---|---|
-| *Not Delivered* | nicio cantitate livrată | albastru |
-| *Started* | livrare începută | albastru |
+| **Nu a fost livrat** (*Not Delivered*) | nicio cantitate livrată | albastru |
+| **Început** (*Started*) | livrare începută | albastru |
 | **Livrat parțial** (*Partially Delivered*) | o parte din cantitate livrată | portocaliu |
 | **Livrat în întregime** (*Fully Delivered*) | toată cantitatea livrată | verde |
+| *Cancelled* (stare nouă, afișată în engleză până o traduce Odoo) | toate livrările comenzii sunt anulate | roșu |
+
+Modulul cere o versiune Odoo 20 din 15 decembrie 2026 sau mai nouă: de atunci există starea
+*Cancelled*, iar lista de oferte are coloana standard **Stare livrare**.
 
 ## 5. Configurare inițială
 
@@ -74,15 +78,35 @@ Agentul confirmă comenzile în **Vânzări → Comenzi → Oferte**. Depozitul 
 **Inventar → Operațiuni → Livrări**: una parțial (cu restanță), una integral, una rămâne nevalidată.
 **Starea livrării** a fiecărei comenzi se recalculează automat la validarea livrării.
 
+1. Deschideți oferta și apăsați **Confirmă**. Livrarea se creează automat, iar comanda are starea **Nu a fost livrat**.
+
+![Oferta S00301 pentru Alfa Construct SRL, cu butonul Confirmă evidențiat](../static/description/01_confirmare_comanda.png)
+
+2. În livrarea comenzii, completați **Cantitate** cu ce pleacă efectiv (6 din 10) și apăsați **Validează**.
+
+![Livrarea DC/OUT/00001 pentru comanda S00302: necesar 10, cantitate 6, cu butonul Validează evidențiat](../static/description/02_validare_livrare.png)
+
+3. La o cantitate mai mică decât cea comandată, Odoo întreabă ce faceți cu restul. Cu **Creați restanță**,
+   comanda devine **Livrat parțial** și restul rămâne de livrat.
+
+![Dialogul Creați restanță?, cu butonul Creați restanță evidențiat](../static/description/03_livrare_restanta.png)
+
 ### Pasul 2 — Lista de comenzi cu starea livrării
 
 Agentul deschide **Vânzări → Comenzi → Comenzi** (sau **Oferte**).
 
-1. **Găsește pe ecran** — coloana **Stare livrare**, cu eticheta colorată (în lista de oferte apare
-   înaintea coloanei **Stare facturare**); coloana se poate ascunde din selectorul de coloane.
-2. **Verifică** — comanda livrată integral are eticheta verde *Fully Delivered*, cea livrată parțial
-   portocaliu *Partially Delivered*, cea nelivrată albastru *Not Delivered*.
+1. **Găsește pe ecran** — coloana **Stare livrare**, cu eticheta colorată (este coloana
+   standard Odoo, pe care modulul o afișează implicit); coloana se poate ascunde din selectorul de coloane.
+2. **Verifică** — comanda livrată integral are eticheta verde **Livrat în întregime**, cea livrată parțial
+   portocaliu **Livrat parțial**, cea nelivrată albastru **Nu a fost livrat**. O comandă confirmată cu toate
+   livrările anulate are eticheta roșie *Cancelled*.
 3. **Treci mai departe** — aplicați filtrele din Pasul 3.
+
+![Lista de comenzi de vânzare cu coloana Stare livrare: Livrat în întregime, Cancelled, Livrat parțial și Nu a fost livrat](../static/description/04_lista_comenzi.png)
+
+În lista de oferte, o ofertă neconfirmată (S00301) nu are încă o stare a livrării.
+
+![Lista de oferte cu coloana Stare livrare; oferta S00301, neconfirmată, nu are stare](../static/description/05_lista_oferte.png)
 
 ### Pasul 3 — Filtre și grupare
 
@@ -92,14 +116,22 @@ Agentul deschide **Vânzări → Comenzi → Comenzi** (sau **Oferte**).
 - **Livrat parțial** — doar comenzile livrate parțial;
 - **Livrat în întregime** — comenzile livrate complet.
 
+Comenzile cu starea *Cancelled* nu apar în niciunul dintre aceste filtre; le găsiți prin gruparea de mai jos.
+
+![Lista de comenzi cu filtrul Livrare în curs: o comandă livrată parțial și una nelivrată](../static/description/06_filtru_livrare_in_curs.png)
+
 În **Grupare după** apare **Stare livrare**. Verificați că numărul de comenzi din fiecare grup
 corespunde situației livrărilor din Pasul 1. Lista filtrată se poate exporta cu **Acțiuni → Export**.
+
+![Lista de comenzi grupată după Stare livrare, cu câte o comandă în fiecare stare](../static/description/07_grupare_stare_livrare.png)
 
 ### Pasul 4 — Istoricul în discuția comenzii
 
 Deschideți o comandă livrată parțial și apoi integral. În discuția comenzii apare, la fiecare
-schimbare, o urmărire de tipul *Not Delivered → Partially Delivered → Fully Delivered*, cu data și
-utilizatorul care a validat livrarea.
+schimbare, o urmărire de tipul *Nu a fost livrat → Livrat parțial → Livrat în întregime*, cu data și
+utilizatorul care a validat livrarea. Textul rămâne în limba utilizatorului care a făcut schimbarea.
+
+![Comanda S00304, cu schimbările stării livrării în discuție: Nu a fost livrat, Livrat parțial, Livrat în întregime](../static/description/08_istoric_stare_livrare.png)
 
 ### Note de monografie și raportare
 
@@ -126,6 +158,7 @@ vechiul câmp (semnalate în jurnalul serverului).
   livrate integral.
 - [ ] Filtrul **Livrat parțial** arată doar comenzile cu restanță.
 - [ ] Filtrul **Livrat în întregime** arată doar comenzile livrate complet.
+- [ ] O comandă confirmată cu toate livrările anulate are starea *Cancelled*, cu roșu, în ambele liste.
 - [ ] Gruparea **Stare livrare** împarte corect comenzile.
 - [ ] Validarea unei livrări adaugă în discuția comenzii schimbarea stării.
 - [ ] După actualizarea de pe 19.0, un filtru favorit pe „Picking Status” funcționează pe noua stare.
@@ -137,14 +170,22 @@ vechiul câmp (semnalate în jurnalul serverului).
 | `View … uses the removed field picking_status, replace it with delivery_status` (jurnal server) | O vizualizare modificată în baza de date folosește vechiul câmp | Înlocuiți `picking_status` cu `delivery_status` în acea vizualizare |
 | `Filter … on sale.order still uses picking_status …` (jurnal server) | Un filtru salvat are o condiție care nu a putut fi convertită automat | Refaceți filtrul pe **Stare livrare** |
 | Coloana lipsește | A fost ascunsă din selectorul de coloane | Reafișați **Stare livrare** |
-| Starea rămâne *Not Delivered* deși marfa a plecat | Livrarea nu a fost validată în Inventar | Validați livrarea |
+| Starea rămâne **Nu a fost livrat** deși marfa a plecat | Livrarea nu a fost validată în Inventar | Validați livrarea |
 
 ## 10. Capturi de ecran
 
-Fișa este doar text: modulul nu are capturi ale fluxului și nici test `tests/test_screenshots.py`.
-În `static/description/` sunt doar iconița, bannerul și imaginea principală pentru Odoo Apps. Capturile
-pentru lista colorată, filtre și istoricul din discuție (pașii 2–4) se pot genera ulterior cu skill-ul
-`fisa-screenshots`.
+Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
+`deltatech_doc_screenshots`), în `static/description/`; varianta în engleză, pentru `readme/USAGE.md`,
+este în `static/description/en/`, împreună cu demonstrația animată `demo.gif`.
+
+1. `01_confirmare_comanda.png` — oferta, cu butonul **Confirmă**
+2. `02_validare_livrare.png` — livrarea parțială, cu butonul **Validează**
+3. `03_livrare_restanta.png` — dialogul pentru restanță
+4. `04_lista_comenzi.png` — lista de comenzi cu **Stare livrare**
+5. `05_lista_oferte.png` — lista de oferte cu **Stare livrare**
+6. `06_filtru_livrare_in_curs.png` — filtrul **Livrare în curs**
+7. `07_grupare_stare_livrare.png` — gruparea după **Stare livrare**
+8. `08_istoric_stare_livrare.png` — istoricul din discuția comenzii
 
 ## 11. Observații pentru manual
 

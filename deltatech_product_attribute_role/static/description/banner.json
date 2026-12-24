@@ -6,5 +6,6 @@
     "Rename or translate attributes safely",
     "One attribute per role, enforced",
     "Roles added by the modules that use them"
-  ]
+  ],
+  "screenshot": "abstract"
 }

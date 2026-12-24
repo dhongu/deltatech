@@ -4,7 +4,7 @@
     "images": ["static/description/main_screenshot.png"],
     "name": "Stock Close",
     "summary": "Closed stock moves left out of the storage sheet",
-    "version": "20.0.1.1.4",
+    "version": "20.0.1.1.5",
     "author": "Terrabit, Dorin Hongu, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",
@@ -21,5 +21,6 @@
     "license": "AGPL-3",
     # "images": ["static/description/main_screenshot.png"],
     "development_status": "Beta",
+    "installable": False,
     "maintainers": ["dhongu", "danila12"],
 }

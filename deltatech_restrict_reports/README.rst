@@ -40,9 +40,11 @@ Two new groups control visibility:
 - **Rapoarte Vânzări/Facturi: toate înregistrările** - sees every
   record.
 
-A user assigned to neither group sees these two reports empty (no access
-error). Nobody is granted either group automatically - assignment is
-manual, from Settings > Users.
+A user assigned to neither group does not see the menus of these two
+reports. If the user still reaches them (a dashboard, an export, a
+direct link), the reports are empty, with no access error. Nobody is
+granted either group automatically - assignment is manual, from Settings
+> Users.
 
 **Table of contents**
 
@@ -111,8 +113,11 @@ records: Marc Demo 84,750.00, Mitchell Admin 1,275.00 and None
 User without a group
 --------------------
 
-A user in neither group still sees the menus, but both reports open
-empty, without an access error.
+A user in neither group does not see the Sales Analysis and Invoice
+Analysis menus. When all four entries under Sales → Reporting are
+hidden, the Reporting menu disappears too. If the user reaches a report
+another way (for example, a direct link), it opens empty, without an
+access error.
 
 |Invoices Analysis for a user without any report group: no data, Odoo's
 faded sample chart in the background and its help text for an empty
@@ -122,7 +127,8 @@ Notes
 -----
 
 - The Sales → Reporting menu requires the **Sales: Administrator** right
-  in standard Odoo; the module does not change menu access.
+  in standard Odoo. The module adds one more condition to the report
+  menus: one of the two report groups.
 - These two analysis reports, and the **Sold** button on products
   (computed from Sales Analysis), are filtered; orders, invoices, the
   **Invoiced** button on customers and accounting reports are not.
@@ -136,6 +142,16 @@ Notes
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-21)
+-----------------------
+
+- The Sales Analysis menus (Sales > Reporting > Sales / Salespersons /
+  Products / Customers) and Invoicing > Reporting > Invoice Analysis are
+  now hidden for a user in neither report group. The groups were set
+  only on the report actions, which Odoo does not use to hide menus
+  (dhongu/deltatech#4220).
+- Test for the menu visibility of the three tiers.
 
 20.0.1.0.0 (2026-11-17)
 -----------------------

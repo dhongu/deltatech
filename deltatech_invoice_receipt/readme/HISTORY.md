@@ -1,3 +1,28 @@
+## 20.0.2.0.10 (2026-12-21)
+
+- [FIX] The purchase order lines generated from a vendor bill keep the analytic distribution of the bill lines. With a
+  mandatory analytic plan, the order confirmation (and so the bill posting) no longer fails with *One or more lines
+  require a 100% analytic distribution* (#4206). Consultant sheet, description and usage guide updated.
+
+## 20.0.2.0.9 (2026-12-17)
+
+- [FIX] When a vendor bill adds its unmatched products to an existing purchase order in another currency, the unit
+  price is converted from the bill currency to the order currency at the bill date (EUR 100 becomes USD 50 at a 2:1
+  rate, not USD 100) (#4130). Consultant sheet (steps 2-3, checks), description and usage guide updated.
+
+## 20.0.2.0.8 (2026-12-17)
+
+- [FIX] The purchase order generated from a vendor bill takes the tax mode of the bill (prices tax included or tax
+  excluded). A tax-included bill of 121 (100 + 21 VAT) no longer becomes an order of 146.41. Adding lines to an
+  existing linked order with a different tax mode is blocked (#4129). Consultant sheet updated (steps 2-3,
+  checks and error messages).
+
+## 20.0.2.0.7 (2026-12-16)
+
+- [FIX] Port of 19.0.2.0.9: confirming a partially matched vendor bill no longer adds again, on the linked purchase
+  order, a product that is already ordered. The bill stays in draft and the message lists the products to match. A
+  product whose order line is already fully billed through the same bill (e.g. free goods) is still added as a new line.
+
 ## 20.0.2.0.6 (2026-12-03)
 
 - Port of 19.0.2.0.6: the purchase order generated from a vendor bill takes the company of the bill, not the active company (#3539).

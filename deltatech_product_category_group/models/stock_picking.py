@@ -28,7 +28,6 @@ class StockPicking(models.Model):
             categ_ids |= categ_ids.mapped("parent_id")
             categ_ids |= categ_ids.mapped("parent_id")
             user_group_ids = categ_ids.mapped("user_group_id")
-            user_group_id = user_group_ids and user_group_ids[0] or False
             # only internal warehouse users that can work in the company of the transfer
             users = user_group_ids.mapped("user_ids").filtered(
                 lambda user, picking=picking: user.active
@@ -67,6 +66,10 @@ class StockPicking(models.Model):
                 else:
                     user_id = users[0].id
                 if user_id:
+                    # record the group the chosen user belongs to: with products from
+                    # categories of different groups the first group may not contain them
+                    user = self.env["res.users"].browse(user_id)
+                    user_group = user_group_ids.filtered(lambda group, user=user: user in group.user_ids)[:1]
                     # ORM write (not a raw UPDATE): keeps the cache consistent,
                     # otherwise user_group_id stays empty in the same transaction
-                    picking.write({"user_id": user_id, "user_group_id": user_group_id.id})
+                    picking.write({"user_id": user_id, "user_group_id": user_group.id})

@@ -6,5 +6,6 @@
     "Auto-confirm on the confirmation page",
     "Wire transfer and COD included",
     "Checks paid amount and signature"
-  ]
+  ],
+  "screenshot": "abstract"
 }

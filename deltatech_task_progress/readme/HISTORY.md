@@ -1,3 +1,7 @@
+## 20.0.1.1.3 (2026-12-10)
+
+- Polish translation (i18n/pl.po), forward-ported from 19.0. No functional change.
+
 ## 20.0.1.1.2 (2026-11-24)
 
 - The props of the progress dialog are declared in `static propsSchema`, read by

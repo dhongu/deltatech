@@ -192,8 +192,9 @@ opționale din dreapta tabelului. Debifarea opțiunii nu readuce liniile iniția
 redeschideți asistentul.
 
 Opțiunea are efect doar din produs: din comenzi și transferuri nu schimbă liniile. Deschisă din
-**varianta** de produs (**Inventar → Produse → Variante produs**), propune câte o etichetă pe lot,
-din toate depozitele.
+**varianta** de produs (**Inventar → Produse → Variante produs**), propune aceleași loturi, tot din
+depozitul ales, dar cu câte o etichetă pe lot. Loturile epuizate (stoc 0) și cele din alte depozite nu
+apar; un lot aflat în mai multe locații ale depozitului apare o singură dată, cu stocul total.
 
 ![Asistentul cu „Doar pentru loturi” bifat: o linie pe fiecare lot din stoc](screenshots/09_asistent_doar_loturi.png)
 
@@ -298,6 +299,9 @@ hârtie al machetei, crearea machetelor ZPL de client și validarea recepției.
 - [ ] Din recepție, cu **Generează loturile automat** bifat, lotul generat apare pe etichetă și pe
       linia recepției, iar după **Validare** lotul există cu același nume.
 - [ ] **Doar pentru loturi** din produs propune lotul UL-2609-01 cu 12 etichete și UL-2610-02 cu 8.
+- [ ] **Doar pentru loturi** nu propune loturile epuizate (stoc 0) și nici pe cele din alt depozit decât
+      cel ales; un lot aflat în mai multe locații ale depozitului apare o singură dată, cu stocul total.
+      Din varianta de produs se propun aceleași loturi, cu câte o etichetă pe lot.
 - [ ] Din lot, **Nr. etich.** = stocul lotului.
 - [ ] **Previzualizare** apare doar la machetele ZPL (Text) și deschide un PDF cu eticheta la
       dimensiunea de pe raport.

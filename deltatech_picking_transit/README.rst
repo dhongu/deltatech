@@ -19,11 +19,14 @@ Stock Auto Transfer
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_picking_transit
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_picking_transit/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_picking_transit
-    :alt: 7 automated tests · 75% code coverage
+    :alt: 10 automated tests · 75% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Moves goods between two warehouses in two steps, through a transit
 location: the sending warehouse ships the goods to transit, and the
@@ -54,15 +57,18 @@ internal operation type marked *Reception* is used. Transfers with a
 their receiving transfer already exists.
 
 **Checks on reception.** The second transfer can be validated only with
-products that come from the first transfer or its backorders. A
-backorder of the first transfer does not create another second transfer:
-a chatter message tells which transfer will receive its products.
+products that come from the first transfer or its backorders. Once the
+second transfer exists, a backorder of the first transfer does not
+create another one: a chatter message tells which transfer will receive
+its products. Create the second transfer before validating the first
+one, so that it gets the demanded quantities.
 
 **Reassign Location (optional).** When the system parameter
-``deltatech_picking_transit.use_sub_locations`` is set, internal
+``deltatech_picking_transit.use_sub_locations`` is ``True``, internal
 transfers show a **Reassign Location** button that sets, on each
-detailed operation, the first sublocation of the source location that
-has the product in stock.
+detailed operation, the first location within the source location (the
+source location itself or one of its sublocations) that has the product
+in stock.
 
 Configuration
 -------------
@@ -89,8 +95,129 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+Two-step transfer with the Create Transfer button
+-------------------------------------------------
+
+1. In *Inventory > Configuration > Operations Types*, create an internal
+   operation type in the sending warehouse, with the transit location as
+   **Destination Location**, and set **Two Step Transfer Use** to
+   *Delivery*.
+
+   |Delivery operation type with Two Step Transfer Use set to Delivery
+   and the transit location as destination|
+
+2. In the receiving warehouse, create an internal operation type with
+   the transit location as **Source Location** and set **Two Step
+   Transfer Use** to *Reception*.
+
+   |Reception operation type with Two Step Transfer Use set to Reception
+   and the transit location as source|
+
+3. Create an internal transfer (*Inventory > Operations > Transfers >
+   Internal*) with the delivery operation type. While it has no **Source
+   Document**, the **Create Transfer** button is shown.
+
+   |Ready transfer from stock to the transit location, with the Create
+   Transfer button|
+
+4. Click **Create Transfer**, choose the reception **Operation Type** of
+   the receiving warehouse and click **Confirm**. Only operation types
+   marked *Reception* can be chosen. Create the receiving transfer while
+   the delivery is still *Ready*, before validating it: it then gets the
+   demanded quantities.
+
+   |Create Transfer wizard with the reception operation type of the
+   receiving warehouse selected|
+
+5. The receiving transfer is created and confirmed, from the transit
+   location to the default destination of the chosen operation type,
+   with the same products and quantities. Its **Contact** is the address
+   of the sending warehouse and the chatter names the delivery. Once the
+   delivery is validated, the receiving warehouse validates it when the
+   goods arrive.
+
+   |Receiving transfer from the transit location to the stock of the
+   receiving warehouse, with the chatter message naming the delivery|
+
+6. Validate the delivery when the goods leave. On the delivery,
+   **Contact** is now the address of the receiving warehouse, the
+   chatter names the receiving transfer and the **Create Transfer**
+   button is gone. Later changes on the delivery are not copied to the
+   receiving transfer.
+
+   |Done delivery without the Create Transfer button, with the chatter
+   message naming the receiving transfer|
+
+Automatic second transfer
+-------------------------
+
+7. Check **Auto Second Transfer** on the delivery operation type. The
+   **Create Transfer** button is no longer shown for it.
+
+   |Delivery operation type with Auto Second Transfer checked|
+
+8. Set the address of the receiving warehouse as **Contact** of the
+   delivery and click **Validate**: the receiving transfer is created
+   with the internal operation type marked *Reception* of the warehouse
+   with that address. Deliveries with a **Source Document** are
+   validated without a second transfer.
+
+   |Delivery validated in automatic mode, with the chatter message
+   naming the receiving transfer|
+
+9. On a partial delivery whose receiving transfer already exists, the
+   backorder does not create another one: the existing receiving
+   transfer holds all the demanded quantities, and the backorder chatter
+   names it. The receiving transfer can be validated only with products
+   that come from the delivery or its backorders.
+
+   |Backorder of the delivery, with the chatter message naming the
+   receiving transfer of its products|
+
+Reassign Location (optional)
+----------------------------
+
+10. When the system parameter
+    ``deltatech_picking_transit.use_sub_locations`` is ``True``,
+    internal transfers show the **Reassign Location** button: on each
+    detailed operation, the source location becomes the first location
+    within the source location (the source location itself or one of its
+    sublocations) that has the product in stock.
+
+    |Internal transfer with the Reassign Location button|
+
+.. |Delivery operation type with Two Step Transfer Use set to Delivery and the transit location as destination| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/01_tip_operatie_livrare_tranzit.png
+.. |Reception operation type with Two Step Transfer Use set to Reception and the transit location as source| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/02_tip_operatie_receptie_tranzit.png
+.. |Ready transfer from stock to the transit location, with the Create Transfer button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/03_transfer_livrare_buton_creare.png
+.. |Create Transfer wizard with the reception operation type of the receiving warehouse selected| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/04_asistent_creare_transfer.png
+.. |Receiving transfer from the transit location to the stock of the receiving warehouse, with the chatter message naming the delivery| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/05_transfer_receptie_creat.png
+.. |Done delivery without the Create Transfer button, with the chatter message naming the receiving transfer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/06_transfer_livrare_dupa_creare.png
+.. |Delivery operation type with Auto Second Transfer checked| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/07_tip_operatie_automat.png
+.. |Delivery validated in automatic mode, with the chatter message naming the receiving transfer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/08_transfer_automat_validat.png
+.. |Backorder of the delivery, with the chatter message naming the receiving transfer of its products| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/09_restanta_mesaj_receptie.png
+.. |Internal transfer with the Reassign Location button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_picking_transit/static/description/en/10_buton_reatribuire_locatie.png
+
 Changelog
 =========
+
+20.0.0.0.18 (2026-12-02)
+------------------------
+
+- Port of 19.0.0.0.18: the title of the Create Transfer wizard is
+  translated (it stayed in English in the Romanian interface).
+
+20.0.0.0.17 (2026-12-02)
+------------------------
+
+- Port of 19.0.0.0.17: consultant sheet (readme/FISA_CONSULTANT.md,
+  Romanian) and usage steps (readme/USAGE.md), with screenshots
+  generated by tests/test_screenshots.py and the Apps demo GIF.
+- Romanian translations corrected: Two Step Transfer Use is "Transfer în
+  două etape", Reception is "Recepție", diacritics in the error
+  messages.
 
 20.0.0.0.16 (2026-11-06)
 ------------------------

@@ -6,5 +6,6 @@
     "Removes RFQ lines on sale cancel",
     "Reduces lines shared by several sales",
     "Confirmed POs left untouched"
-  ]
+  ],
+  "screenshot": "abstract"
 }

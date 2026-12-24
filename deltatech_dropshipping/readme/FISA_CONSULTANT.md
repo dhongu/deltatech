@@ -64,6 +64,8 @@ Accesați **Vânzări → Comenzi → Comenzi**, creați o comandă pentru clien
 livrare** adresa de livrare a clientului și adăugați produsul cu ruta de livrare directă. Apăsați
 **Confirmă**. Odoo generează automat comanda de achiziție către furnizor (cerere de ofertă).
 
+![Comanda de vânzare confirmată pentru Client Retail SRL, cu Adresă livrare Client Retail SRL, Punct de lucru Sibiu și linia Aspirator robot R5, 2,00 la 100,00 lei; sunt evidențiate câmpul Adresă livrare și butonul inteligent Achiziții 1](../static/description/01_comanda_vanzare_adresa_livrare.png)
+
 ### Pasul 2 — Avertismentul de preț pe comanda de achiziție
 
 Deschideți comanda de achiziție generată (**Achiziții → Comenzi → Cereri de ofertă** sau din butonul
@@ -73,6 +75,8 @@ butoane apare un chenar galben: „The following products have a purchase price 
 price:”, urmat de câte un rând pe produs, de forma
 **Produs**: Purchase *preț achiziție* > Sale *preț vânzare* (Diff: *diferență*).
 
+![Comanda de achiziție FE-2026-0412 către Furnizor Electrocasnice SRL, deja confirmată, cu chenarul galben sub antet: Aspirator robot R5: Purchase 120.0 > Sale 100.0 (Diff: 20.0); sunt evidențiate chenarul și prețul unitar 120,00 al liniei](../static/description/02_avertisment_pret_achizitie.png)
+
 1. **Găsiți** chenarul galben imediat sub antetul comenzii și rândul fiecărui produs afectat.
 2. **Verificați** pentru fiecare rând dacă diferența este reală (preț de furnizor actualizat, preț de
    vânzare greșit) sau o consecință a unei unități de măsură / monede / reduceri diferite între cele
@@ -81,21 +85,30 @@ price:”, urmat de câte un rând pe produs, de forma
    vânzare (cu acordul vânzărilor), apoi confirmați comanda. Avertismentul dispare automat când
    prețurile nu mai sunt în pierdere. Avertismentul nu blochează confirmarea.
 
+Avertismentul apare în orice stare a comenzii, inclusiv după confirmare; captura de mai jos arată o
+comandă deja confirmată. Pe comanda de achiziție, câmpul standard **Livrare la** este tipul de
+operațiune (aici „Dropship”). Nu îl confundați cu câmpul **Livrare la** adăugat de modul pe
+transfer (pasul 3).
+
 ### Pasul 3 — Adresa de livrare pe transfer
 
 Confirmați comanda de achiziție. Deschideți transferul de livrare directă (din butonul inteligent al
 comenzii sau din **Inventar → Operații → Transferuri**). Lângă **Contact** apare câmpul
 **Livrare la**:
-- pe transferurile de livrare directă și de recepție legate de o comandă de vânzare — **adresa de
-  livrare** a comenzii de vânzare (adresa clientului unde ajunge marfa);
 - pe transferurile de ieșire (livrări) — chiar contactul transferului;
+- pe orice alt transfer legat de o comandă de vânzare (livrare directă, recepție, transfer intern de
+  pregătire) — **adresa de livrare** a comenzii de vânzare (adresa clientului unde ajunge marfa);
 - pe celelalte transferuri, fără comandă de vânzare — adresa depozitului.
+
+![Transferul de livrare directă în starea Pregătit, cu Contact Furnizor Electrocasnice SRL și Livrare la Client Retail SRL, Punct de lucru Sibiu; sunt evidențiate câmpurile Livrare la și Contact](../static/description/03_transfer_livrare_la.png)
 
 ### Pasul 4 — Adresa de livrare în lista de transferuri
 
 În **Inventar → Operații → Transferuri**, coloana **Livrare la** apare lângă **Contact** (coloană
 opțională, afișată implicit). Folosiți-o pentru a verifica dintr-o privire destinația fiecărei
 livrări directe.
+
+![Lista Transferuri cu coloana Livrare la evidențiată: livrarea directă are Client Retail SRL, Punct de lucru Sibiu, iar recepția obișnuită, fără comandă de vânzare, are adresa companiei Demo Distribuție SRL](../static/description/04_lista_transferuri_livrare_la.png)
 
 ### Note de monografie și raportare
 
@@ -137,10 +150,22 @@ pierderii).
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text** — nu are capturi de ecran. Pașii din secțiunea 6 descriu ecranele prin
-etichetele lor reale din interfață. Dacă se decide ulterior completarea cu capturi, se rulează
-skill-ul `fisa-screenshots`, care generează imaginile din `tests/test_screenshots.py` (mixinul
-`ScreenshotCase`), în română, iar secțiunile 6 și 10 se actualizează în consecință.
+Capturile (`static/description/`) sunt **generate automat** din `tests/test_screenshots.py` (mixinul
+`ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania
+„Demo Distribuție SRL” cu planul de conturi RO, în RON:
+
+1. `01_comanda_vanzare_adresa_livrare.png` — comanda de vânzare confirmată, cu adresa de livrare și butonul inteligent al achiziției.
+2. `02_avertisment_pret_achizitie.png` — comanda de achiziție generată, cu chenarul galben al avertismentului de preț.
+3. `03_transfer_livrare_la.png` — transferul de livrare directă, cu câmpul „Livrare la” lângă „Contact”.
+4. `04_lista_transferuri_livrare_la.png` — lista de transferuri, cu coloana „Livrare la” pe o livrare directă și pe o recepție obișnuită.
+
+Regenerare:
+
+```bash
+<python> /opt/odoo20/odoo/odoo-bin -c /etc/odoo20.conf -d <db> \
+    -i deltatech_dropshipping,l10n_ro,deltatech_doc_screenshots \
+    --test-tags=/deltatech_dropshipping:TestDropshippingScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 

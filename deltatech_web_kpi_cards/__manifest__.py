@@ -3,10 +3,10 @@
 {
     "name": "KPI Cards",
     "summary": "A reusable band of KPI cards for backend views, each card toggling a search filter",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.2.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
-    "category": "Hidden/Tools",
+    "category": "Extra Tools",
     "license": "LGPL-3",
     "depends": ["web"],
     "assets": {
@@ -18,6 +18,7 @@
         ],
     },
     "images": ["static/description/main_screenshot.png"],
+    "consultant_sheet": "none",
     "development_status": "Beta",
     "maintainers": ["dhongu"],
 }

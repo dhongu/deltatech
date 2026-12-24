@@ -41,6 +41,11 @@ msgid "A PostgreSQL job needs either a query name or SQL, not both."
 msgstr "Un job PostgreSQL are nevoie fie de numele unei interogări, fie de SQL, nu de amândouă."
 
 #. module: deltatech_tc
+#: model:ir.model.constraint,message:deltatech_tc.constraint_deltatech_tc_station_printer_station_uid_uniq
+msgid "A station reports each printer only once."
+msgstr "O stație raportează fiecare imprimantă o singură dată."
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__api_key
 msgid "API Key"
 msgstr "Cheie API"
@@ -54,6 +59,11 @@ msgstr "Activ"
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__agent_name
 msgid "Agent"
 msgstr "Agent"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__uid
+msgid "Agent identifier"
+msgstr "Identificator în agent"
 
 #. module: deltatech_tc
 #. odoo-python
@@ -136,14 +146,21 @@ msgid "Company"
 msgstr "Companie"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__connection
+msgid "Connection"
+msgstr "Conexiune"
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__create_uid
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__create_uid
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__create_uid
 msgid "Created by"
 msgstr "Creat de"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__create_date
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__create_date
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__create_date
 msgid "Created on"
 msgstr "Creat în"
 
@@ -158,8 +175,14 @@ msgstr "Aparatele simulate de Terrabit Connect pe această stație (raportate la
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__display_name
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__display_name
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__pdf
+msgid "Documents (PDF)"
+msgstr "Documente (PDF)"
 
 #. module: deltatech_tc
 #: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_job__state__done
@@ -201,6 +224,15 @@ msgid "HTTP request (LAN)"
 msgstr "Cerere HTTP (rețea locală)"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station_printer__uid
+msgid ""
+"How Terrabit Connect addresses the printer (sys:<name> or "
+"net:<host>:<port>)."
+msgstr ""
+"Cum adresează Terrabit Connect imprimanta (sys:<nume> sau "
+"net:<gazdă>:<port>)."
+
+#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_job__attempt_count
 msgid ""
 "How many times the job was handed to the station. A retry-safe job whose "
@@ -213,6 +245,7 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__id
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__id
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__id
 msgid "ID"
 msgstr "ID"
 
@@ -243,6 +276,11 @@ msgid "Jobs"
 msgstr "Joburi"
 
 #. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__zpl
+msgid "Labels (ZPL)"
+msgstr "Etichete (ZPL)"
+
+#. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__last_seen
 msgid "Last Seen"
 msgstr "Văzut ultima dată"
@@ -250,12 +288,14 @@ msgstr "Văzut ultima dată"
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__write_uid
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__write_uid
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__write_uid
 msgid "Last Updated by"
 msgstr "Ultima actualizare făcută de"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__write_date
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__write_date
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__write_date
 msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
 
@@ -278,8 +318,14 @@ msgstr ""
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__name
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__name
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__name
 msgid "Name"
 msgstr "Nume"
+
+#. module: deltatech_tc
+#: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_station_printer__connection__network
+msgid "Network"
+msgstr "Rețea"
 
 #. module: deltatech_tc
 #. odoo-python
@@ -358,6 +404,22 @@ msgid "PostgreSQL query (LAN)"
 msgstr "Interogare PostgreSQL (LAN)"
 
 #. module: deltatech_tc
+#: model:ir.model.fields.selection,name:deltatech_tc.selection__deltatech_tc_station_printer__connection__system
+msgid "Printer installed on the station"
+msgstr "Imprimantă instalată pe stație"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station__printer_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_station_form
+msgid "Printers"
+msgstr "Imprimante"
+
+#. module: deltatech_tc
+#: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__printer_ids
+msgid "Printers the station can print on (reported at heartbeat)."
+msgstr "Imprimantele pe care poate tipări stația (raportate la heartbeat)."
+
+#. module: deltatech_tc
 #: model:ir.model.fields,help:deltatech_tc.field_deltatech_tc_station__agent_name
 msgid "Program running on the station, as reported at heartbeat (e.g. tc-postgresql). Empty for the Terrabit Connect desktop app."
 msgstr "Programul care rulează pe stație, raportat la heartbeat (ex. tc-postgresql). Gol pentru aplicația de birou Terrabit Connect."
@@ -431,6 +493,7 @@ msgstr "Stare"
 
 #. module: deltatech_tc
 #: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_job__station_id
+#: model:ir.model.fields,field_description:deltatech_tc.field_deltatech_tc_station_printer__station_id
 #: model_terms:ir.ui.view,arch_db:deltatech_tc.view_deltatech_tc_job_search
 msgid "Station"
 msgstr "Stație"
@@ -467,6 +530,11 @@ msgstr "Joburi Terrabit Connect"
 #: model:ir.model,name:deltatech_tc.model_deltatech_tc_station
 msgid "Terrabit Connect Station"
 msgstr "Stație Terrabit Connect"
+
+#. module: deltatech_tc
+#: model:ir.model,name:deltatech_tc.model_deltatech_tc_station_printer
+msgid "Terrabit Connect Station Printer"
+msgstr "Imprimantă stație Terrabit Connect"
 
 #. module: deltatech_tc
 #: model:ir.actions.act_window,name:deltatech_tc.action_deltatech_tc_station

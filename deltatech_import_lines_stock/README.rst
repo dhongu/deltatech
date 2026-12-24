@@ -19,9 +19,9 @@ Import Lines in Transfers and Inventory
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_import_lines_stock/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_import_lines_stock/tests
-    :alt: 6 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_import_lines_stock
+    :alt: 7 automated tests · 90% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -75,6 +75,14 @@ Inventory count:
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-03)
+-----------------------
+
+- Fix: a row with a lot in a unit other than the product unit (e.g. 12
+  dozen) no longer prepares the detailed line with 12 units instead of
+  144: the quantity is converted to the product unit before the native
+  helper is called. Refs #3990.
 
 19.0.1.0.0 (2026-10-26)
 -----------------------

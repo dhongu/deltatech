@@ -151,8 +151,9 @@ numărul facturii furnizorului apare și ca coloană în lista recepțiilor.
 
 Se creează factura furnizorului, în ciornă, cu cantitățile recepționate (5 birouri). Numărul facturii
 furnizorului se copiază pe comanda de achiziție, ca **Referință furnizor**, și apare pe butonul
-**Achiziții** al facturii (**P00101 (BM-2026-0457)**). **Referință factură** nu se completează singură
-în Odoo 20: introduceți-o, împreună cu **Data facturii**, înainte de **Confirmă**. O recepție deja
+**Achiziții** al facturii (**P00101 (BM-2026-0457)**). **Referință factură** se completează singură
+cu **Nr. factură furnizor** al recepțiilor facturate (mai multe numere se separă prin virgulă); dacă
+recepțiile nu au număr, rămâne goală și o introduceți de mână. Completați **Data facturii** înainte de **Confirmă**. O recepție deja
 facturată integral nu se mai poate factura a doua oară: Odoo refuză cu mesaj și nu creează o factură
 goală.
 
@@ -194,6 +195,17 @@ facturat**. O notă de credit făcută direct din factură, cu **Notă credit**,
 folosiți butonul de pe retur.
 
 ![Nota de credit RINV/2026/00001 (S00101) a clientului Alfa Construct SRL, în starea Postat: 2 bucăți Scaun ergonomic Nova la 450 lei, total 1.089,00 lei](../static/description/12_nota_credit_retur.png)
+
+**Retur deja creditat și livrare de înlocuire.** Clientul primește apoi 2 scaune noi în locul celor
+returnate. Pe returul DC/IN/00002, apăsați **Retur**: Odoo creează livrarea de înlocuire (DC/OUT/...).
+Validați livrarea de înlocuire. Livrarea de înlocuire devine
+**De facturat**; o facturați cu **Facturează**, ca la Pasul 2. Factura are 2 scaune: 900 lei + TVA
+189 lei = 1.089 lei. Returul deja creditat nu mai are **De facturat** și nici butonul **Facturează**.
+Dacă îl selectați totuși în listă, cu **Acțiuni → Creează factură vânzare** și **Creează ciornă**,
+Odoo refuză facturarea cu mesajul „Transferurile selectate nu mai au nimic de facturat: ...”. Odoo nu
+facturează un transfer în sens opus cantității rămase de facturat, deci returul nu creează a doua notă
+de credit. Nu selectați returul împreună cu livrarea de înlocuire: cantitățile lor se anulează
+(-2 + 2 = 0), iar Odoo refuză facturarea cu același mesaj. Facturați doar livrarea de înlocuire.
 
 ### Pasul 12 — Livrare parțială cu comandă restantă (backorder)
 
@@ -256,10 +268,10 @@ perioadei, din raportul de evaluare, și nu ține de acest modul:
 
 **Ce e automat:** cantitățile de pe factură din transferurile alese (convertite în unitatea liniei de
 comandă), legătura transfer → factură, starea **De facturat** după facturare, anulare, ștergere sau
-readucere în ciornă, numărul facturii furnizorului copiat pe comandă.
+readucere în ciornă, numărul facturii furnizorului copiat pe comandă și pe factură, ca **Referință factură**.
 
 **Ce rămâne manual:** alegerea transferurilor de facturat, completarea **Nr. factură furnizor**, a
-câmpurilor **Referință factură** și **Data facturii** pe factura furnizorului, validarea facturii, corecțiile pe factură (care nu se mai propagă pe transfer).
+**Datei facturii** pe factura furnizorului (și a **Referinței factură**, doar când recepțiile n-au număr), validarea facturii, corecțiile pe factură (care nu se mai propagă pe transfer).
 
 ## 8. Verificări pentru consultant
 
@@ -271,6 +283,8 @@ câmpurilor **Referință factură** și **Data facturii** pe factura furnizorul
 - [ ] O livrare facturată doar în parte rămâne **De facturat**, cu legătura către factură.
 - [ ] Pe o recepție fără **Nr. factură furnizor**, **Factură** se oprește cu mesaj; cu numărul completat,
   comanda de achiziție are **Referință furnizor** egală cu el (butonul **Achiziții** al facturii).
+- [ ] Pe factura furnizorului creată din recepție, **Referință factură** este completată cu **Nr. factură
+  furnizor** al recepției (la mai multe recepții, numerele separate prin virgulă).
 - [ ] A doua încercare de facturare a aceleiași recepții e refuzată cu „Recepțiile selectate sunt deja
   facturate".
 - [ ] Lotul efectuat se facturează cu **Facturează**; un lot cu o livrare facturată parțial nu apare ca
@@ -284,6 +298,9 @@ câmpurilor **Referință factură** și **Data facturii** pe factura furnizorul
   cu cantitatea ei.
 - [ ] Returul unei livrări facturate apare **De facturat**, fără factură legată; **Facturează** pe retur
   creează nota de credit cu cantitatea returnată, iar returul iese din filtrul **De facturat**.
+- [ ] După un retur deja creditat și o livrare de înlocuire de 2 scaune, facturarea returului din
+  **Acțiuni → Creează factură vânzare**, la **Creează ciornă**, este refuzată cu „Transferurile selectate nu mai au nimic de
+  facturat”, fără a doua notă de credit; livrarea de înlocuire se facturează normal, cu 2 scaune.
 - [ ] Un retur făcut înainte de facturare se scade din cantitatea facturată a livrării (livrat 10,
   returnat 4, factură de 6), iar livrarea nu mai rămâne **De facturat**.
 - [ ] Facturarea unui lot cu transferuri facturate integral și unul facturat parțial pune pe factură
@@ -296,6 +313,7 @@ câmpurilor **Referință factură** și **Data facturii** pe factura furnizorul
 | `Nu puteți factura transferuri neconfirmate (...)` | Transferul nu e în starea **Efectuat** | Validați transferul, apoi facturați |
 | `Completați nr. factură furnizor` | **Nr. factură furnizor** gol pe recepție | Completați numărul facturii furnizorului |
 | `Recepțiile selectate sunt deja facturate: ...` | Recepțiile alese sunt deja facturate integral | Verificați factura existentă a recepției |
+| `Transferurile selectate nu mai au nimic de facturat: ...` | Transferurile alese au cantitatea de facturat zero sau de semn opus cantității rămase pe comandă (de exemplu, un retur deja creditat, când comanda are de facturat o livrare de înlocuire) | Verificați facturile existente ale comenzii. Deselectați returul și facturați doar livrarea de înlocuire |
 | `Nu puteți factura loturi neconfirmate (...)` | Lotul nu e în starea **Efectuat** | Validați lotul |
 | `Nu puteți factura împreună loturi de livrare și de recepție.` | Lot de livrare facturat împreună cu un lot de recepție | Facturați separat loturile de livrare și cele de recepție |
 | `Nu puteți factura acest tip de transfer: ...` / `... acest tip de loturi: (...)` | Transfer sau lot intern (nici livrare, nici recepție) | Facturați doar livrări și recepții |
@@ -341,11 +359,14 @@ Regenerare:
   **De facturat**. La fel, după **Redeschide** și o corectură de cantitate pe un transfer deja facturat,
   starea nu se reevaluează: factura se corectează separat.
 - Retururile se stornează din retur (Pasul 11), nu cu **Notă credit** din factură. Un retur făcut
-  înainte de facturare se scade din cantitatea de facturat a livrării.
+  înainte de facturare se scade din cantitatea de facturat a livrării. Un transfer nu se facturează
+  niciodată în sens opus cantității rămase de facturat: un retur deja creditat nu creează a doua notă
+  de credit când comanda are de facturat o livrare de înlocuire.
 - Starea **De facturat** a unui transfer facturat parțial ține cont de toate facturile și facturile
   storno ale liniilor de comandă; cantitatea încă nefacturată se atribuie celor mai recente transferuri.
 - Pe facturile furnizorilor, numărul facturii furnizorului se completează pe recepție și ajunge pe
-  comanda de achiziție; pe factură, **Referință factură** se completează încă de mână (issue dhongu/deltatech#3916).
+  comanda de achiziție, iar pe factură, ca **Referință factură** (mai multe numere, separate prin virgulă);
+  dacă recepțiile nu au număr, **Referință factură** rămâne de completat de mână.
 
 ---
 

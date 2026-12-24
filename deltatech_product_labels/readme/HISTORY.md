@@ -1,3 +1,10 @@
+## 20.0.1.3.3 (2026-12-16)
+
+- **Print lots only** proposes only the lots with stock in the selected warehouse, from both the
+  product and the product template. From the product variant it also proposed the lots of other
+  warehouses and the lots with zero stock, each with a label to print. A lot found in several
+  locations of the warehouse gives a single label line.
+
 ## 20.0.1.3.2 (2026-11-27)
 
 - A barcode that is not a valid EAN-13 is printed on the label as it is, in Code128. It was

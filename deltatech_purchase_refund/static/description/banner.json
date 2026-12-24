@@ -6,5 +6,6 @@
     "Detect negative quantities to invoice",
     "Open the bill as a vendor credit note",
     "Post positive quantities on the refund line"
-  ]
+  ],
+  "screenshot": "abstract"
 }
