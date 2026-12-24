@@ -75,6 +75,15 @@ Coloana **Unit Cost** a liniei se completează automat cu **50 lei** — suma co
    (simptomul fără modul).
 3. **Treceți mai departe** — confirmați comanda; marja rămâne disponibilă în **Raportare → Vânzări**.
 
+După confirmare, dacă kitul e într-o categorie cu metoda de cost **FIFO** sau **cost mediu (AVCO)**:
+
+- până la livrare, linia are costul componentelor;
+- la livrare parțială, partea livrată are costul din livrare, iar restul are costul curent al componentelor;
+- după livrarea completă, linia are costul din livrare.
+
+La **cost standard**, linia păstrează costul de pe ofertă. Un kit aflat în alt kit se calculează tot din
+componentele lui.
+
 ### Pasul 3 — Unitate de măsură și monedă diferite
 
 Dacă linia e vândută într-o altă unitate (ex. **Duzină** în loc de **Bucăți**), costul se convertește
@@ -93,6 +102,7 @@ poate diferi de costul contabil al ieșirii dacă evaluarea componentelor este F
 | Modul | Rol |
 |---|---|
 | `sale_margin` | Coloanele de cost și marjă pe comandă |
+| `sale_stock_margin` | Costul din livrare pe linia de comandă; se instalează automat |
 | `mrp` | Listele de materiale de tip Kit |
 | `mrp_account` | Calculul costului din lista de materiale |
 
