@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_recent_records.Menu">
+        <Dropdown state="dropdown"
+                  position="'bottom-end'"
+                  beforeOpen="() => this.recentRecords.load()"
+                  menuClass="'o_recent_records p-0'">
+            <button class="o_recent_records_toggler" title="Recent records">
+                <i class="fa fa-lg fa-history" role="img" aria-label="Recent records"/>
+            </button>
+            <t t-set-slot="content">
+                <div class="o_recent_records_header border-bottom d-flex align-items-center justify-content-between px-3 py-2">
+                    <span class="fw-bold">Recent records</span>
+                    <button t-if="canClear"
+                            class="o_recent_records_clear btn btn-link btn-sm p-0"
+                            t-on-click.stop="() => this.recentRecords.clear()">
+                        Clear history
+                    </button>
+                </div>
+                <div t-if="!sections.length" class="o_recent_records_empty text-center text-muted px-4 py-5">
+                    <i class="fa fa-history fa-2x mb-2 opacity-50" role="img" aria-hidden="true"/>
+                    <div>The records you open will appear here.</div>
+                </div>
+                <section t-foreach="sections" t-as="section" t-key="section.id"
+                         t-attf-class="o_recent_section o_recent_section_{{ section.id }} {{ section.id === 'pinned' ? 'border-bottom' : '' }}">
+                    <h6 class="o_recent_section_title text-muted px-3 pt-2 pb-1 mb-0" t-esc="section.title"/>
+                    <div t-foreach="section.records" t-as="record" t-key="record.id"
+                         class="o_recent_record o-navigable d-flex align-items-center gap-2 px-3 py-2"
+                         t-att-class="{ 'o_recent_record_current': record.key === state.current }"
+                         role="menuitem" tabindex="0"
+                         t-custom-click="(ev, isMiddleClick) => this.openRecord(record, isMiddleClick)">
+                        <img class="o_recent_record_image" t-att-class="{ 'rounded-circle': record.is_avatar }"
+                             t-att-src="record.image" alt="" loading="lazy"/>
+                        <div class="flex-grow-1 overflow-hidden">
+                            <div class="o_recent_record_name text-truncate" t-att-title="record.name" t-esc="record.name"/>
+                            <div class="o_recent_record_info d-flex gap-1 text-muted small">
+                                <span class="text-truncate" t-esc="record.model_name"/>
+                                <span aria-hidden="true">·</span>
+                                <span t-if="record.key === state.current" class="o_recent_record_now text-nowrap">Open now</span>
+                                <span t-else="" class="text-nowrap" t-esc="timeAgo(record)"/>
+                            </div>
+                        </div>
+                        <button class="o_recent_record_pin btn btn-link p-1"
+                                t-att-class="record.pin_date ? 'o_recent_record_pinned' : 'text-muted'"
+                                t-att-title="pinTitle(record)"
+                                t-att-aria-pressed="record.pin_date ? 'true' : 'false'"
+                                t-on-click.stop="() => this.recentRecords.togglePin(record)">
+                            <i class="fa fa-thumb-tack" role="img" aria-hidden="true"/>
+                        </button>
+                    </div>
+                </section>
+            </t>
+        </Dropdown>
+    </t>
+
+    <t t-name="deltatech_recent_records.CommandItem">
+        <div class="o_command_default o_recent_command d-flex align-items-center gap-2 px-4 py-2 cursor-pointer">
+            <img class="o_recent_record_image" t-att-class="{ 'rounded-circle': props.isAvatar }" t-att-src="props.image" alt=""/>
+            <span class="text-truncate"><t t-slot="name"/></span>
+            <span class="ms-auto flex-shrink-0 text-muted small">
+                <t t-esc="props.info"/>
+                <t t-slot="focusMessage"/>
+            </span>
+        </div>
+    </t>
+
+</templates>
