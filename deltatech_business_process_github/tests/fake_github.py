@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 from ..models.github_client import (
@@ -28,6 +29,8 @@ class FakeGithub:
         self.calls = []  # (method, path, conditional, answered 304)
         self.down = False
         self.not_found = False  # repository missing or not visible to the token
+        # from the present: the module asks GitHub only for what changed since a recent date
+        self.started = datetime.now(timezone.utc)
         self.clock = 0
 
     # ------------------------------------------------------------------ helpers for tests
@@ -36,7 +39,7 @@ class FakeGithub:
 
     def _now(self):
         self.clock += 1
-        return f"2026-12-22T10:{self.clock // 60:02d}:{self.clock % 60:02d}Z"
+        return (self.started + timedelta(seconds=self.clock)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     def add_issue(self, title, body="", labels=(), state="open", login="terrabit-dev"):
         number = len(self.issues) + 1
