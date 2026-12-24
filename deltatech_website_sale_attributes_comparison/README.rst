@@ -27,8 +27,9 @@ eCommerce Attribute Values - Comparison
 
 Bridge between *eCommerce Attribute Values*
 (``deltatech_website_sale_attributes``) and the standard product
-comparison (``website_sale_comparison``), installed automatically when
-both are present.
+comparison (``website_sale_comparison``), installed automatically
+together with them. On a database where both were already installed,
+update the apps list and install it from *Apps*.
 
 **Specifications table.** The attribute values set to *Hidden* are left
 out of the *Specifications* table of the product page (section or
@@ -64,7 +65,7 @@ Usage
    |Specifications table: Color with Black, White and Finish with Matte|
 
 3. Add two products to the comparison with the button next to **Add to
-   cart**.
+   cart**, then press **Compare** in the bar at the bottom of the page.
 
    |Product page with the comparison button highlighted|
 

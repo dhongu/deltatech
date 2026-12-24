@@ -14,7 +14,8 @@ variante al magazinului. Compararea standard din eCommerce afișează însă val
 locuri: tabelul **Specificații** de pe pagina produsului și pagina **Compară produse**. Modulul de față scoate
 valorile ascunse și de acolo, ca un client să nu vadă în descriere o culoare pe care nu o poate comanda.
 
-Este un modul punte: se instalează singur când ambele module de bază sunt instalate.
+Este un modul punte între cele două. Se instalează singur la o instalare nouă; pe o bază unde ambele module
+erau deja instalate, se instalează manual (vezi secțiunea 5).
 
 ## 2. Bază legală și context
 
@@ -43,9 +44,11 @@ Modulul nu lucrează cu conturi contabile. Date minime pentru demonstrație:
 
 ## 5. Configurare inițială
 
-1. Verificați în **Aplicații** că modulul este instalat. Se instalează automat împreună cu
-   `deltatech_website_sale_attributes` și `website_sale_comparison`.
-2. Activați **Variante** în setări, ca meniul **Atribute** să fie disponibil.
+1. **Instalare nouă:** modulul se instalează automat odată cu `deltatech_website_sale_attributes` sau
+   `website_sale_comparison`, când celălalt este prezent.
+2. **Bază existentă, cu ambele module deja instalate:** actualizarea modulelor nu îl aduce. În **Aplicații**,
+   actualizați lista aplicațiilor, căutați modulul și instalați-l manual.
+3. Activați **Variante** în *Vânzări → Configurare → Setări*, secțiunea **Catalog produse**, ca meniul **Atribute** să fie disponibil.
 
 Modulul nu are setări proprii.
 
@@ -72,8 +75,8 @@ pentru **Lucios**, pe atributul **Finisaj**.
 ### Pasul 3 — Adăugarea la comparare
 
 Pe pagina produsului, apăsați butonul de comparare (iconița cu două săgeți, lângă **Adaugă în coș**). Repetați
-pentru **Husă piele**, apoi deschideți pagina de comparare din bara de comparare afișată în josul magazinului.
-Se pot compara cel mult 4 produse.
+pentru **Husă piele**, apoi apăsați **Compară** în bara din josul paginii. Butonul este activ de la două
+produse; se pot compara cel mult 4.
 
 ![Pagina produsului Husă silicon, 49,00 lei, cu selectorul Culoare fără Roșu; lângă Adaugă în coș, butonul de comparare cu două săgeți este evidențiat](../static/description/03_buton_compara.png)
 
@@ -105,7 +108,7 @@ Modulul **nu generează note contabile** și nu apare în rapoarte sau declaraț
 
 ## 8. Verificări pentru consultant
 
-- [ ] Modulul s-a instalat singur, după instalarea celor două module de bază.
+- [ ] Modulul apare instalat în **Aplicații** (pe o bază existentă, după instalarea manuală).
 - [ ] **Specificații** arată la **Culoare** doar **Negru, Alb** și la **Finisaj** doar **Mat**.
 - [ ] Pagina de comparare nu arată **Lucios** la niciun produs.
 - [ ] După trecerea valorii **Roșu** pe **Vizibil**, ea apare din nou în **Specificații**.
@@ -118,7 +121,7 @@ Modulul nu afișează mesaje proprii.
 
 | Ce vede operatorul | Cauză | Remediere |
 |---|---|---|
-| Valoarea ascunsă apare încă în **Specificații** | Modulul nu este instalat sau **Vizibilitate** nu a fost salvată | Verificați modulul în **Aplicații** și câmpul de pe valoare |
+| Valoarea ascunsă apare încă în **Specificații** | Modulul nu este instalat sau **Vizibilitate** nu a fost salvată | Instalați modulul din **Aplicații** (secțiunea 5) și verificați câmpul de pe valoare |
 | „Acest produs nu are nici o combinație de atribute validă.” și produsul nu se poate cumpăra | Un atribut al produsului are toate valorile **Ascuns**; mesajul vine din modulul de bază al ascunderii | Lăsați cel puțin o valoare **Vizibil** sau scoateți atributul de pe produs |
 | Valoarea ascunsă apare în filtrele listei magazinului | Filtrele nu sunt acoperite | Limitare cunoscută, descrisă în fișa modulului de bază |
 
@@ -142,6 +145,8 @@ odoo-bin -c odoo.conf -d <baza> --without-demo=all --stop-after-init --test-enab
 
 ## 11. Observații pentru manual
 
+- Capturile din magazin sunt făcute ca administrator; un vizitator vede aceleași valori. Unele butoane ale paginii
+  de comparare (de exemplu **Add to Cart**) nu sunt traduse în Odoo standard.
 - Prezentați modulul împreună cu `deltatech_website_sale_attributes`; clientul vede o singură funcție.
 - Păstrați avertismentul despre atributul cu toate valorile ascunse: blochează cumpărarea produsului.
 

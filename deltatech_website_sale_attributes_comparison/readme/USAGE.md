@@ -7,7 +7,8 @@
 
    ![Specifications table: Color with Black, White and Finish with Matte](static/description/en/02_specificatii.png)
 
-3. Add two products to the comparison with the button next to **Add to cart**.
+3. Add two products to the comparison with the button next to **Add to cart**, then press **Compare** in the
+   bar at the bottom of the page.
 
    ![Product page with the comparison button highlighted](static/description/en/03_buton_compara.png)
 

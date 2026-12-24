@@ -115,7 +115,7 @@ eCommerce).
 **Meniu:** în magazinul online, categoria **Huse telefon**.
 
 1. **Găsiți pe ecran** filtrele de atribute din lista de produse.
-2. **Rețineți** că filtrul **Culoare** arată încă valoarea **Roșu**: nici filtrele listei nu sunt
+2. **Rețineți** că filtrul **Culoare** arată încă valoarea **Roșu**: filtrele listei nu sunt
    acoperite de modul.
 
 ![Categoria Huse telefon din magazin: în filtrul Culoare din stânga apar Negru, Alb și Roșu (1), valoarea ascunsă](../static/description/05_filtre_magazin_limitare.png)
@@ -164,7 +164,7 @@ Modulul nu afișează mesaje proprii.
 | Coloana **Vizibilitate** nu apare | Lista valorilor este deschisă în alt ecran decât formularul atributului | Deschideți atributul din meniul **Atribute** |
 | Meniul **Atribute** lipsește | Opțiunea **Variante** nu este activată | Activați-o în *Vânzări → Configurare → Setări* |
 | Valoarea ascunsă apare în filtrele listei | Filtrele listei nu sunt acoperite de modul | Limitare cunoscută; ascundeți tot atributul din filtre (**Filtru pentru magazinul online** = **Ascuns**), dacă e cazul |
-| Valoarea ascunsă apare în tabelul **Specificații** sau la comparare | Modulul punte `deltatech_website_sale_attributes_comparison` nu este instalat | Instalați-l din *Aplicații* (se instalează automat la o actualizare a listei de module) |
+| Valoarea ascunsă apare în tabelul **Specificații** sau la comparare | Modulul punte `deltatech_website_sale_attributes_comparison` nu este instalat | Apăsați **Actualizează lista aplicațiilor** în *Aplicații* și instalați-l manual: pe o bază unde modulul de bază era deja instalat, nu se instalează singur |
 | Coloana **Vizibilitate** nu se poate modifica | Utilizatorului îi lipsește dreptul **Produse: Creează** | Acordați dreptul în fișa utilizatorului |
 | Atributul nu mai are nicio valoare de ales pe pagina produsului | Toate valorile lui de pe produs sunt **Ascuns** | Lăsați cel puțin o valoare **Vizibil** pe fiecare atribut |
 | Valoarea ascunsă a dispărut și din comenzile din backend | Valoarea a fost scoasă de pe produs, nu ascunsă | Puneți-o înapoi pe linia de atribut și setați-i **Ascuns** |
