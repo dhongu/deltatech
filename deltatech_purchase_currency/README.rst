@@ -53,9 +53,12 @@ but issues the vendor bill in RON at the exchange rate of the bill date.
 - **Price matching flag** on the bill lines compares the bill price with
   the order price converted to the bill currency, so converted lines are
   not reported as price differences.
-- **One extension point**,
-  ``purchase.order.line._get_invoice_price_unit()``, for another rate
-  (for example the BNR rate plus a percentage agreed with the supplier).
+- **Extension points**: ``account.move._get_purchase_odoo_rate()`` gives
+  the rate filled in *Vendor Rate* (override it for another default
+  rate, for example the BNR rate plus a percentage agreed with the
+  supplier); ``purchase.order.line._get_invoice_price_unit()`` converts
+  the order price (unit of measure and rate) and always applies the rate
+  it receives.
 
 **Table of contents**
 
@@ -166,6 +169,16 @@ EUR, and the price is converted again to 63.64|
 
 Changelog
 =========
+
+20.0.1.2.1 (2026-12-21)
+-----------------------
+
+- The extension point for another rate (for example the BNR rate plus a
+  percentage) is ``account.move._get_purchase_odoo_rate()``, the rate
+  filled in *Vendor Rate*. Overriding only
+  ``purchase.order.line._get_invoice_price_unit()`` was overwritten by
+  the rate filled in since 1.2.0; its docstring and the module
+  description now say so. A test covers an extension.
 
 20.0.1.2.0 (2026-11-19)
 -----------------------

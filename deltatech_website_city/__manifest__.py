@@ -5,10 +5,11 @@
     "name": "Website City",
     "category": "Website/Website",
     "summary": "Choose the city from a list in eCommerce and portal addresses",
-    "version": "20.0.1.2.5",
+    "version": "20.0.1.2.8",
     "author": "Terrabit, Dorin Hongu",
-    "support": "odoo@terrabit.ro",
+    "support": "support@terrabit.ro",
     "license": "OPL-1",
+    "consultant_sheet": "full",
     "website": "https://www.terrabit.ro",
     "depends": ["portal", "website_sale", "base_address_extended"],
     "data": [

@@ -1,3 +1,7 @@
+## 20.0.1.3.2 (2026-12-14)
+
+- Category *Extra Tools* instead of *Hidden/Tools*, so the module is listed on the Odoo Apps Store.
+
 ## 20.0.1.3.1 (2026-11-16)
 
 - Empty `__init__.py` restored: the OCA tools (manifestoo, oca-checks-odoo-module) do not

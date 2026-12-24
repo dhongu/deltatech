@@ -212,6 +212,36 @@ Usage
 Changelog
 =========
 
+20.0.2.4.2 (2026-12-10)
+-----------------------
+
+- Packaging: ``pyproject.toml`` declares ``deltatech_picking_postponed``
+  through ``depends_override`` (installed from git), so the module can
+  be installed with pip while the dependency is not on the wheelhouse.
+  No functional change.
+
+20.0.2.4.1 (2026-12-10)
+-----------------------
+
+- Polish translation (i18n/pl.po), forward-ported from 19.0. No
+  functional change.
+
+20.0.2.4.0 (2026-12-10)
+-----------------------
+
+- The postponed transfers (the *Postponed* checkbox on the transfer and
+  on the operation type, the *Waiting Another Operation* state, the
+  blocked validation and the ``backorders.postponed`` parameter) moved
+  to the new technical module *Postponed Transfers*
+  (``deltatech_picking_postponed``), installed with this one. Nothing
+  changes for the user; the transfers already postponed stay postponed.
+
+20.0.2.3.6 (2026-12-08)
+-----------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
 20.0.2.3.5 (2026-11-19)
 -----------------------
 

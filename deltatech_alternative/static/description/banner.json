@@ -6,5 +6,6 @@
     "Multiple alternative codes per product",
     "Search products by any alt. code",
     "'Used For' field on products"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/06_comanda_vanzare_coloana_cod.png", "crop": [0, 0, 726]}
 }

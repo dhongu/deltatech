@@ -1,3 +1,7 @@
+## 20.0.1.1.2 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 20.0.1.1.1 (2026-11-17)
 
 - Migration to 20.0 (Owl 3). The component props and the default minimum height are declared

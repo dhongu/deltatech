@@ -58,6 +58,13 @@ Usage:
 Changelog
 =========
 
+20.0.1.0.3 (2026-12-10)
+-----------------------
+
+- Test that the Delivery button shows on customer invoices and credit
+  notes, and the Reception button on vendor bills and refunds (ported
+  from 19.0.1.0.3).
+
 19.0.1.0.2 (2026-10-01)
 -----------------------
 

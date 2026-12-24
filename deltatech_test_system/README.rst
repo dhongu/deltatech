@@ -16,11 +16,14 @@ Test System Indicator
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_test_system
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_test_system/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_test_system
-    :alt: 6 automated tests · 92% code coverage
+    :alt: 9 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 A test copy of a database is easy to mistake for production. This module
 marks a database as test or production, shows a banner on test ones, and
@@ -31,10 +34,12 @@ ones.
   company section of the general settings, marks a test database. The
   text below it reads *It is a test system* or *It is a productive
   system*.
-- **Neutralization on save**: Saving with the box newly ticked runs the
-  ``data/neutralize.sql`` script of every installed module that has one.
-  Saving again does not repeat it, and clearing the box does not undo
-  what the scripts changed.
+- **Neutralization on save**: Ticking the box also shows a *Confirm
+  Neutralization* box, which must be ticked too; otherwise the settings
+  are not saved and nothing is run. Saving with both boxes newly ticked
+  runs the ``data/neutralize.sql`` script of every installed module that
+  has one. Saving again does not repeat it, and clearing the box does
+  not undo what the scripts changed.
 - **Test banner**: Each time the settings are saved, the web client's
   neutralization banner (``web.neutralize_banner``) is switched on or
   off to match the box.
@@ -57,6 +62,15 @@ set them as system parameters.
 
 Changelog
 =========
+
+20.0.0.0.13 (2026-12-03)
+========================
+
+- Neutralizing the database now needs the *Confirm Neutralization*
+  checkbox; without it the settings are not saved and the neutralization
+  scripts are not run.
+- The *Uninstall* link of the module kanban card is shown only for
+  installed modules, as on the form (#4090).
 
 20.0.0.0.12 (2026-11-11)
 ========================

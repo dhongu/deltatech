@@ -7,5 +7,6 @@
     "Restrictions shown on product and cart",
     "Cart quantities auto-adjusted"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/02_restrictii_pagina_produs.png", "crop": [0, 0, 983]}
 }

@@ -16,11 +16,14 @@ Sale Return Cause
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sale_return_cause
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_return_cause/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_return_cause
-    :alt: 7 automated tests · 95% code coverage
+    :alt: 11 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 The **Sale Order Return Cause** module enhances Odoo's sales management
 by providing a systematic way to track and analyze the reasons behind
@@ -36,7 +39,9 @@ Features
   shipping errors, client mistakes, and more.
 - **Automatic Return Amount Calculation**: The module can automatically
   calculate the total returned value by summing up the posted credit
-  notes related to the Sale Order invoices.
+  notes related to the Sale Order invoices, shown as a positive amount.
+  When a credit note covers several orders (grouped invoice), each order
+  gets only the part of its own lines.
 - **Return Date Logging**: Automatically records the date when a return
   cause is first assigned to an order.
 - **Daily Automated Updates**: A scheduled action (cron) runs daily to
@@ -57,8 +62,100 @@ Features
 .. contents::
    :local:
 
+Usage
+=====
+
+Return Causes
+-------------
+
+Go to **Sales > Configuration > Return Causes**. The module installs 12
+causes (quality, wrong shipment, ordered incorrectly by the customer,
+package not picked up, lost package...). Rename, reorder (drag the
+handle), add or archive them (**Active** toggle) to match your process.
+
+|Return Causes list with the 12 default causes, each one active; the
+Cause and Active columns are highlighted|
+
+Setting the Return Cause on an Order
+------------------------------------
+
+1. Open the returned sales order (**Sales > Orders > Orders**) and go to
+   the **Other Info** tab.
+2. In the **Sales** group, pick the **Return Cause** and save.
+
+The first time a cause is set, the order records the **Return Cause
+Date** (today). The date is not shown on the form; you find it in
+**Sales Analysis**. Changing the cause later keeps the first date.
+
+|Sales order, Other Info tab: the Return Cause field (highlighted) has
+its list of active causes open; Return Amount is 0.00|
+
+Return Amount
+-------------
+
+The return itself follows the standard flow: return transfer, then a
+credit note from the order invoice, posted. A daily scheduled action,
+**Check and Update Return Amount**, then sets the **Return Amount** of
+the orders from the last 365 days that have a return cause and at least
+two documents under **Invoices**: the total of their posted credit
+notes, taxes included, in company currency, shown as a positive amount.
+
+|Returned sales order, Other Info tab: Return Cause Does not fit, Return
+Amount 2,286.90, read-only, and the Invoices smart button (highlighted)
+with the invoice and the credit note|
+
+To enter the amount by hand instead, set the system parameter
+``deltatech_sale_return_cause.auto_calculate`` to ``False`` (**Settings
+> Technical > System Parameters**, developer mode): the field becomes
+editable and the scheduled action stops updating it.
+
+If one credit note covers several orders (grouped invoice), each order
+gets only the part of its own lines, taxes included.
+
+Following and Analyzing Returns
+-------------------------------
+
+The sales order list has a **Return Cause** column (optional, shown by
+default).
+
+|Sales order list with the Return Cause column highlighted; three of the
+four orders have a cause|
+
+In **Sales > Reporting > Sales** (**Sales Analysis**), group by **Return
+Cause**, **Return Cause Date** or **Return Cause (Legacy)**, in the
+pivot or graph view. The measures are those of the orders (for example
+**Total**, taxes included), not the return amount.
+
+|Sales Analysis pivot grouped by Return Cause, with the total and count
+of the orders for each cause|
+
+.. |Return Causes list with the 12 default causes, each one active; the Cause and Active columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_return_cause/static/description/en/01_lista_motive_retur.png
+.. |Sales order, Other Info tab: the Return Cause field (highlighted) has its list of active causes open; Return Amount is 0.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_return_cause/static/description/en/02_comanda_alegere_motiv.png
+.. |Returned sales order, Other Info tab: Return Cause Does not fit, Return Amount 2,286.90, read-only, and the Invoices smart button (highlighted) with the invoice and the credit note| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_return_cause/static/description/en/03_comanda_valoare_retur.png
+.. |Sales order list with the Return Cause column highlighted; three of the four orders have a cause| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_return_cause/static/description/en/04_lista_comenzi_motiv.png
+.. |Sales Analysis pivot grouped by Return Cause, with the total and count of the orders for each cause| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_return_cause/static/description/en/05_analiza_vanzari_motive.png
+
 Changelog
 =========
+
+20.0.0.0.13 (2026-12-02)
+------------------------
+
+- Fixed: the computed *Return Amount* was negative (the signed total of
+  the credit notes). It is now positive; on update, the negative amounts
+  already stored are flipped when the automatic calculation is on.
+- Fixed (#3532): a credit note grouping several orders (grouped invoice)
+  was counted whole on each of them. Each order now gets only the part
+  of its own lines, taxes included.
+- Romanian translation: diacritics on the return causes and labels,
+  *Active* translated, and the old *Return Cause (Legacy)* field
+  labelled apart from the new *Return Cause*. On databases where the
+  causes already have a Romanian name, it is kept unless the
+  translations are overwritten.
+- Consultant sheet (in Romanian) with screenshots, generated by a
+  screenshot test in Romanian and English, the demo GIF for the Apps
+  Store page and the usage instructions (USAGE).
+- Forward-port of 19.0.0.0.13.
 
 20.0.0.0.12 (2026-10-16)
 ------------------------

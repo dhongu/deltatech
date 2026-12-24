@@ -18,4 +18,6 @@ Rules are expressed in the product's default unit of measure and are converted a
 
 The quantity is corrected as soon as the product or the quantity changes, and also on import or when a line is created or edited by an integration: first raised to the minimum, then rounded up to the first valid multiple. With a minimum of 10 and a multiple of 5, a request for 7 becomes 10, 12 becomes 15 and 20 stays 20. Zero or negative quantities are left unchanged.
 
+Changing only the unit of measure of a line keeps the quantity entered (12 Units changed to Pack of 6 becomes 12 packs); the rules are then checked in the new unit.
+
 ![Quotation for Ferma Verde SRL with two Cutie șuruburi M8 lines: quantities automatically corrected to 10.00 (7 requested, raised to the minimum) and 15.00 (12 requested, rounded up to the multiple of 5)](static/description/en/02_comanda_cantitati_corectate.png)

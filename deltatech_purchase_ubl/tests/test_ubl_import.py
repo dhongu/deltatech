@@ -1135,6 +1135,10 @@ class TestPurchaseUblImport(TransactionCase):
                 self.assertEqual(Wiz.new({"data_file": value}).data_file.content, xml)
                 wiz = Wiz.create({"data_file": value, "filename": "invoice.xml"})
                 self.assertEqual(wiz.data_file.content, xml)
+                # the attachment must hold the file, not the base64 text (issue #4348)
+                self.env.flush_all()
+                self.env.invalidate_all()
+                self.assertEqual(wiz.data_file.content, xml)
 
     def test_default_get_picks_xml_attachment_of_order(self):
         xml = _xml_invoice(order_ref=self.po.name)

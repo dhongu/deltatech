@@ -1,3 +1,7 @@
+## 20.0.0.1.9 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 20.0.0.1.8 (2026-12-02)
 
 - Fixed: the chatter message of the quantities forced on a reception note showed the line breaks

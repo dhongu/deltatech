@@ -940,7 +940,7 @@ msgstr ""
 #. module: deltatech_stock_inventory
 #. odoo-python
 #: code:addons/deltatech_stock_inventory/wizard/product_replenish.py:0
-msgid "Reaprovizionare %(warehouse)s %(date)s"
+msgid "Reaprovizionare %(company)s %(warehouse)s %(date)s"
 msgstr ""
 
 #. module: deltatech_stock_inventory

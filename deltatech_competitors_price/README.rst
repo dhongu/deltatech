@@ -81,6 +81,26 @@ Limitations
 Changelog
 =========
 
+20.0.1.0.6 (2026-12-14)
+-----------------------
+
+- JSON-LD prices are now found when the product type is written as the
+  full schema.org IRI (``https://schema.org/Product``,
+  ``schema:Product``) or as a list of types; the same applies to
+  ``AggregateOffer``. Types from other namespaces are still ignored.
+
+20.0.1.0.5 (2026-12-14)
+-----------------------
+
+- Fix: a page that states its price only in HTML metadata (Open Graph
+  ``product:price:currency``, schema.org ``itemprop="priceCurrency"``)
+  was saved in the line's previous currency (e.g. 19.99 EUR stored as
+  19.99 RON) and reported OK. The currency is now read together with the
+  amount.
+- A currency stated by the page that does not exist in Odoo (not even
+  archived) now fails the fetch with "Unknown currency on page: …"; the
+  previous price and currency are kept.
+
 20.0.1.0.4 (2026-11-03)
 -----------------------
 

@@ -42,20 +42,23 @@ class StockPickingReport(models.Model):
     product_weight = fields.Float(string="Weight", digits="Product UoM", readonly=True)
 
     def _select(self):
-        # In 20.0 stock.move.value is signed (negative for outgoing moves, is_out); in 19.0 it was
-        # always positive. The value is brought back to the 19.0 convention so the reported amounts
-        # stay the same.
-        select_str = """
+        # processed quantity of the move, converted into the product unit
+        qty = "(CASE WHEN sm.uom_id = pt.uom_id THEN sm.quantity ELSE sm.quantity * mu.factor / pu.factor END)"
+        # incoming (into an internal location) is positive, everything else negative
+        sign = "(CASE WHEN sl.usage='internal' THEN 1 ELSE -1 END)"
+        # stock.move.value is negative for outgoing moves (is_out): bring it back to a positive value,
+        # the sign is then given by the destination, the same as for the quantity
+        value = "(CASE WHEN sm.is_out THEN -sm.value ELSE sm.value END)"
+        amount = f"COALESCE(SUM({value}), SUM({qty} * sm.price_unit), 0)"
+        select_str = f"""
             SELECT min(sm.id) as id, sp.id as picking_id,
             sp.partner_id, rp.commercial_partner_id, sp.picking_type_id,   sp.state, sp.date_done as date,  sp.company_id,
             pt.categ_id, sm.product_id,  pt.uom_id as product_uom,
-            sm.location_id,sm.location_dest_id,sl.usage as dest_usage, sum(pt.weight*sm.product_qty) as product_weight,
-            CASE WHEN sl.usage='internal' THEN sum(sm.product_qty) ELSE -1*sum(sm.product_qty) END as product_qty,
+            sm.location_id,sm.location_dest_id,sl.usage as dest_usage, sum(pt.weight*{qty}) as product_weight,
+            {sign} * sum({qty}) as product_qty,
 
-            COALESCE(abs(SUM(CASE WHEN sm.is_out THEN -sm.value ELSE sm.value END)
-                /COALESCE(sum(sm.product_qty),1)), avg(sm.price_unit)) as price,
-            COALESCE((SUM(CASE WHEN sm.is_out THEN -sm.value ELSE sm.value END)),
-                sum(sm.product_qty*sm.price_unit)) as amount
+            COALESCE(abs(SUM({value}) / NULLIF(sum({qty}), 0)), avg(sm.price_unit)) as price,
+            {sign} * {amount} as amount
         """
         return select_str
 
@@ -68,6 +71,8 @@ class StockPickingReport(models.Model):
             LEFT JOIN product_product as pp ON  sm.product_id = pp.id
             LEFT JOIN product_template as pt ON  pp.product_tmpl_id = pt.id
             LEFT JOIN stock_location sl on sm.location_dest_id = sl.id
+            LEFT JOIN uom_uom mu ON mu.id = sm.uom_id
+            LEFT JOIN uom_uom pu ON pu.id = pt.uom_id
         """
         return from_str
 

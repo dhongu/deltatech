@@ -21,13 +21,13 @@
 </div>
 
 
-<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
-  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
-     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -35,6 +35,11 @@
     <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
        data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
   <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
@@ -81,16 +86,118 @@ own name, without the name of their company.</p>
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">show_category</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">address_inline</code> add the phone number or the tags to the
 contact name in relational fields, or put the name and address on one line.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Because the birthdate is filled from the CNP, and the CNP is then rebuilt from
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Because the birthdate is filled from the CNP, and the CNP is then rebuilt from
   the birthdate, a CNP typed in the form with a wrong check digit gets the
   correct check digit without any message. A CNP of 12 digits is completed
   with a check digit the same way. Compare the CNP with the identity
-  card.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>First digits 1 and 2 give a birth year in the 1900s, any other digit the
-  2000s; the gender is male only for the first digits 1 and 5.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>A CNP of 8 to 11 characters, or one whose digits 2 to 7 are not a valid date,
+  card.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div>First digits 1 and 2 give a birth year in the 1900s, any other digit the
+  2000s; the gender is male only for the first digits 1 and 5.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>A CNP of 8 to 11 characters, or one whose digits 2 to 7 are not a valid date,
   makes the form fail with a technical error instead of a validation message.</div></div></li></ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>You can keep the personal data of an individual on the contact: the CNP (Romanian Personal Numeric
+Code), the identity card, the birthdate and the gender. Odoo sets the birthdate and the gender from
+the CNP.</p>
+<p>In Odoo 20, <strong>Contacts</strong> opens a new contact as a company, and there is no person / company switch.
+Odoo shows a contact as a company when it has no parent company and has a <strong>Tax ID</strong>. The tab
+<strong>Personal Data</strong> is on each contact of the type <em>Contact</em>, except a company with a <strong>Tax ID</strong>.</p>
+<p><strong>Step 1 &#8212; Create an individual without a company</strong></p>
+<ol>
+<li>Open <strong>Contacts &#8594; Contacts</strong> and click <strong>New</strong>.</li>
+<li>Enter the name of the person. Keep the field <strong>Company Employer</strong> empty.</li>
+<li>Open the tab <strong>Personal Data</strong> and enter the CNP.</li>
+<li>In <strong>Card ID Number</strong>, enter the series and the number of the identity card.</li>
+<li>In <strong>Card ID Issued</strong>, enter the issuing authority and the date.</li>
+<li>Save the contact.</li>
+</ol>
+<p>When you leave the field <strong>CNP</strong>, Odoo sets <strong>Birthdate</strong> and <strong>Gender</strong> from the CNP. When you save
+the contact, Odoo checks the control digit of the CNP.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The contact Maria Ionescu, without a company and without a Tax ID: the tab Personal Data shows Card ID Number PH 123456, Card ID Issued SPCLEP Ploie&#537;ti on Jun 1, 2020, and the marked fields CNP 2900315400018, Birthdate Mar 15, 1990 and Gender Female" src="en/01_persoana_date_personale.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The contact Maria Ionescu, without a company and without a Tax ID: the tab Personal Data shows Card ID Number PH 123456, Card ID Issued SPCLEP Ploie&#537;ti on Jun 1, 2020, and the marked fields CNP 2900315400018, Birthdate Mar 15, 1990 and Gender Female</span>
+  </div>
+</div>
+<p><strong>Step 2 &#8212; Make sure that a company has no personal data</strong></p>
+<ol>
+<li>Open a company that has a <strong>Tax ID</strong>, for example Agro Prod SRL.</li>
+</ol>
+<p>The form does not show the tab <strong>Personal Data</strong>, because the identity data is only for persons.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The company Agro Prod SRL with the Tax ID RO14399840: the marked row of tabs shows only Contacts, Sales &amp; Purchase and Notes, without Personal Data" src="en/02_firma_fara_date_personale.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The company Agro Prod SRL with the Tax ID RO14399840: the marked row of tabs shows only Contacts, Sales &amp; Purchase and Notes, without Personal Data</span>
+  </div>
+</div>
+<p><strong>Step 3 &#8212; Enter the means of transport</strong></p>
+<ol>
+<li>Open the person from step 1.</li>
+<li>Open the tab <strong>Sales &amp; Purchase</strong>.</li>
+<li>In <strong>Mean Transport</strong>, enter the plate number of the car, for example B 123 ABC.</li>
+</ol>
+<p>The field is under <strong>Reference</strong>. It is not on a company with a <strong>Tax ID</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The tab Sales &amp; Purchase of the contact Maria Ionescu: under Reference, the marked field Mean Transport has the value B 123 ABC" src="en/03_mijloc_transport.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The tab Sales &amp; Purchase of the contact Maria Ionescu: under Reference, the marked field Mean Transport has the value B 123 ABC</span>
+  </div>
+</div>
+<p><strong>Step 4 &#8212; Show only the persons</strong></p>
+<ol>
+<li>Open <strong>Contacts &#8594; Contacts</strong> and change to the list view.</li>
+<li>In the search, select the filter <strong>Persons</strong>.</li>
+</ol>
+<p>The list shows only the contacts without a parent company that are not companies. The users of Odoo
+are persons too. The filter <strong>Companies</strong> shows the opposite list. The filters <strong>Delivery</strong> and
+<strong>Invoice</strong> show the addresses of these types.</p>
+<p><strong>Warning:</strong> a company without a <strong>Tax ID</strong> is in the filter <strong>Persons</strong> and has the tab <strong>Personal
+Data</strong>. Enter the <strong>Tax ID</strong> on all companies.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The list of contacts with the marked filter Persons: three rows, Administrator, Maria Ionescu and Test User; the company Agro Prod SRL is not in the list" src="en/04_filtru_persoane.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The list of contacts with the marked filter Persons: three rows, Administrator, Maria Ionescu and Test User; the company Agro Prod SRL is not in the list</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Special <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">cases</span></h2>
+<p><strong>A contact of a company.</strong> A person linked to a company in <strong>Company Employer</strong> also has the tab
+<strong>Personal Data</strong>. The addresses of the types <em>Delivery</em> and <em>Invoice</em> do not have it.</p>
+<p><strong>An invalid CNP.</strong> If you save an existing contact with an invalid CNP, Odoo stops and shows the
+message <em>CNP invalid</em>. If you save a new contact with an invalid CNP, Odoo clears the CNP and shows
+no message.</p>
+<p><strong>A change of the birthdate.</strong> If you change <strong>Birthdate</strong>, Odoo changes the date digits of the CNP
+and calculates its control digit again. Make sure that the CNP is the same as on the identity card.</p>
+<p><strong>The quick-create form.</strong> The form that opens when you create a contact from another document has
+the same identity fields.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.4.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>The Personal Data tab is shown again for an individual created from Contacts
+  without an employer (#4314): Contacts opens new partners as companies and the
+  person/company toggle is gone in 20.0, so the tab is now hidden only for a
+  company without parent and with a VAT number. Same rule on the quick-create form.</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) and usage page (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code>) with
+  screenshots in Romanian and English; Romanian translation completed; the demo GIF no
+  longer needs an employer to show the Personal Data tab.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.4.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-24)</span></h2>
 <ul>
 <li>Animated demo for the Apps Store page (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">static/description/en/demo.gif</code>), recorded by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">test_capture_gif</code> and shown under the hero of the page.</li>
@@ -132,8 +239,8 @@ contact name in relational fields, or put the name and address on one line.</p>
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
@@ -151,7 +258,7 @@ contact name in relational fields, or put the name and address on one line.</p>
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 

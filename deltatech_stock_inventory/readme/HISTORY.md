@@ -1,3 +1,52 @@
+## 20.0.2.10.15 (2026-12-22)
+
+- Tests: aligned with the standard move reference, which names the user assigned to the count; the
+  multi-company tests use products shared by all companies.
+
+## 20.0.2.10.14 (2026-12-17)
+
+- The *Merge inventories* wizard now refuses inventories from different companies, a merge company
+  that differs from the company of the selected inventories, and a location of another company. It
+  merged them into one document of the wizard company, so lines of another company took the wizard
+  company while their locations stayed in the other company, and the original documents were
+  deleted. The wizard now proposes the company of the selected inventories (#4134).
+
+## 20.0.2.10.13 (2026-12-17)
+
+- The daily replenishment grouping (*Grupare*) of *Product Replenish* now includes the company in
+  its name. Warehouse codes are unique only within a company, so two companies with a warehouse
+  coded the same shared one daily reference, and a done replenishment in one company blocked the
+  first replenishment of the same product in the other. The "already replenished today" check now
+  looks only at moves of the wizard's company and warehouse (#4119).
+
+## 20.0.2.10.12 (2026-12-17)
+
+- The inventory line *Price* is read from the product cost of the inventory company, not of the
+  active company. Generated lines, manually added lines and the price onchange read the cost of the
+  company selected in the user's switcher, so an inventory for another company started at that
+  company's cost and, on validation, a standard-cost product with no stock in the inventory company
+  got its cost overwritten and the adjustment valued at the wrong cost (#4117).
+
+## 20.0.2.10.11 (2026-12-17)
+
+- *Cancel Inventory* on an in-progress inventory now also discards its pending count on the stock
+  quants (counted quantity, *counted* flag, assigned user and the link to the document). Before,
+  the canceled quantity stayed on the quant and a later *Apply* from the standard adjustment screen
+  posted it into a new validated inventory. Quants also counted by another inventory in progress
+  are left untouched (#4115).
+
+## 20.0.2.10.10 (2026-12-16)
+
+- *Cancel Inventory* / *Set to Draft* (`action_cancel_draft`) now refuses a validated inventory
+  adjustment. Called through RPC on a done document, it deleted the count lines and set the
+  document to draft, which then allowed deleting it while its done stock moves stayed in place,
+  without any link to the inventory document. Correct a validated inventory with a new one (#4114).
+
+## 20.0.2.10.9 (2026-12-11)
+
+- The *Production Lot* and *Package* columns of the inventory reports (*Inventory Diff* and
+  *Inventory Position*) are hidden, per location table, when none of its lines has a value.
+
 ## 20.0.2.10.8 (2026-11-19)
 
 - Button icons use Odoo 20 Material Symbols names instead of Font Awesome classes, which Odoo 20 no longer styles: the buttons showed fragments of the icon name instead of the icon.

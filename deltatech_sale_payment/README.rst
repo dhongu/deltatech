@@ -22,9 +22,9 @@ Sale Payment
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_payment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-43%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-44%20automated%20tests%20%C2%B7%2094%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_payment
-    :alt: 43 automated tests · 94% code coverage
+    :alt: 44 automated tests · 94% code coverage
 
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
@@ -60,6 +60,15 @@ records it.
 
 Changelog
 =========
+
+20.0.1.3.6 (2026-12-05)
+-----------------------
+
+- Fixed SALEPAY-009: *Confirm* or *Add* with the amount 0 closed the
+  wizard without any message and without recording anything; on a
+  transaction waiting for the payment it also replaced its amount with
+  0. The wizard now asks for the amount (#4553).
+- Corrected message: "The amount must be positive".
 
 20.0.1.3.5 (2026-11-11)
 -----------------------
