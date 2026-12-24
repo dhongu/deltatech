@@ -1,3 +1,13 @@
+## 20.0.1.0.5 (2026-12-24)
+
+- Fix CUSTOMRATE-002: the custom currency rate is accepted only on invoices. On a journal
+  entry it was saved (through import/RPC) without being applied to the company-currency
+  amounts; it is now rejected, and journal entry lines always use the official rate.
+  A reversal copies the custom rate only from invoices.
+  The field is hidden on journal entries in the form.
+- Consultant sheet with screenshots (RO) and `readme/USAGE.md` with screenshots (EN).
+- The tests no longer need `l10n_ro`: without it they were skipped.
+
 ## 20.0.1.0.4 (2026-12-16)
 
 - Description: the module is not intended for Romanian companies, where invoices are recorded at the BNR rate (OMFP 1802/2014, point 319).
