@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_project_generate_tasks_form" model="ir.ui.view">
+        <field name="name">business.project.generate.tasks.form</field>
+        <field name="model">business.project.generate.tasks</field>
+        <field name="arch" type="xml">
+            <form string="Generate Project Tasks">
+                <p class="text-muted">
+                    Each process becomes a task and each step becomes a sub-task. Tasks generated earlier are not changed.
+                </p>
+                <field name="project_id" invisible="1" />
+                <field name="process_ids" nolabel="1">
+                    <list create="0">
+                        <field name="code" />
+                        <field name="name" />
+                        <field name="area_id" />
+                        <field name="count_steps" string="Steps" />
+                        <field name="count_odoo_tasks" string="Existing Tasks" width="130px" />
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

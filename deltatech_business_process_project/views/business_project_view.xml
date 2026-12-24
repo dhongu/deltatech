@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_project_form" model="ir.ui.view">
+        <field name="name">business.project.form.project.tasks</field>
+        <field name="model">business.project</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_project_form" />
+        <field name="arch" type="xml">
+            <button name="calculate_total_project_duration" position="after">
+                <field name="can_generate_tasks" invisible="1" />
+                <button
+                    name="action_generate_tasks"
+                    string="Generate Project Tasks"
+                    type="object"
+                    invisible="not can_generate_tasks"
+                />
+            </button>
+            <div name="button_box" position="inside">
+                <button
+                    class="oe_stat_button"
+                    type="object"
+                    name="action_view_odoo_tasks"
+                    icon="fa-tasks"
+                    invisible="not odoo_project_id"
+                    groups="project.group_project_user"
+                >
+                    <field name="count_odoo_tasks" widget="statinfo" string="Tasks" />
+                </button>
+            </div>
+            <field name="project_manager_id" position="after">
+                <field name="odoo_project_id" invisible="not odoo_project_id" groups="project.group_project_user" />
+            </field>
+        </field>
+    </record>
+</odoo>
