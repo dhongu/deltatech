@@ -78,8 +78,10 @@ choosing the policy is a commercial decision, not a technical detail.
 
 Go to **Settings → Sales → Pricing → Selling below cost**. Pick one of:
 
-- **Block the sale** (default): the price cannot be saved and the order
-  cannot be confirmed below cost.
+- **Block the sale** (default): a price below cost cannot be saved.
+  Confirming the order does not check the cost again, so an order can be
+  confirmed below cost if the cost went up after the line was entered.
+  To check at that moment, use Step 3.
 - **Warn only**: the line is flagged and the order can still be
   confirmed.
 - **No check**: nothing is flagged or blocked.
@@ -107,9 +109,12 @@ The policy is stored per company. A newly created company starts on
 **Step 5 — Check user groups**
 
 - *Show purchase price on sale order lines and customer invoice*: users
-  without it do not see cost and margin, nor the **Profit Analysis**
-  report. Keep regular salespeople out of this group. The Sales
-  administrators also see the report and can recompute the cost.
+  without it do not see cost and margin on the order and invoice forms,
+  nor the **Profit Analysis** report. The columns are hidden on the
+  screen only: these users can still read the figures through an export,
+  the API or the margin measure in Sales Analysis. Keep regular
+  salespeople out of this group. The Sales administrators also see the
+  report and can recompute the cost.
 - *Sell below the purchase price* and *Sell below margin limit*: members
   can go past the block (a note remains in the chatter).
 - *No change price on sale order*: price and discount become read-only.
@@ -244,6 +249,30 @@ wizard.
 
 Changelog
 =========
+
+19.0.1.3.8 (2026-12-24)
+-----------------------
+
+- **Fix: the below-cost check no longer corrupts the net unit price of
+  the line.** The check runs on every ``write`` of a line, including the
+  one made by the price computation in the middle of a recomputation.
+  There it read ``price_reduce_taxexcl`` and stored it as old subtotal /
+  new quantity (221.11 instead of 331.66), which could then block a sale
+  above cost. It happened when a flow wrote the quantity with
+  ``ignore_price_check`` and the subtotal was read later without it.
+  Prices already stored wrong are not corrected by the update.
+- Fix: a seller without access to the cost field (``groups`` added on
+  ``purchase_price`` by another module) can open, change and confirm an
+  order; the check reads the cost as superuser and still applies the
+  rights of the seller.
+- Documentation: *Block the sale* does not check the cost again on
+  confirmation, and the cost group hides the cost on the screen only.
+
+19.0.1.3.7 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 Changelog
 =========

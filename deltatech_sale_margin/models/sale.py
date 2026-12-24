@@ -90,7 +90,7 @@ class SaleOrder(models.Model):
                 product=line.product_id.display_name,
                 price=round(line.price_reduce_taxexcl, 2),
                 currency=line.currency_id.name or "",
-                margin=round(line.margin_percent * 100, 2),
+                margin=round(line.sudo().margin_percent * 100, 2),
             )
             details += f"<li>{detail}</li>"
         self.message_post(
@@ -161,7 +161,8 @@ class SaleOrderLine(models.Model):
             return None
         if self.product_type == "service" or self.is_delivery:
             return None
-        cost = self.purchase_price
+        # sudo: the seller may have no access to the cost, only the result of the check is shown
+        cost = self.sudo().purchase_price
         price = self.price_reduce_taxexcl
         if cost <= 0 or price <= 0:
             return None
@@ -227,7 +228,8 @@ class SaleOrderLine(models.Model):
             if not self._margin_uom_comparable():
                 return res
             price_unit = self.price_reduce_taxexcl
-            if price_unit and price_unit < self.purchase_price and self.purchase_price > 0:
+            purchase_price = self.sudo().purchase_price
+            if price_unit and price_unit < purchase_price and purchase_price > 0:
                 warning = {
                     "title": self.env._("Price Error!"),
                     "message": self.env._("Do not sell below the purchase price."),
@@ -353,6 +355,17 @@ class SaleOrderLine(models.Model):
                 line.check_sale_price()
         return res
 
+    def _price_check_lines(self):
+        """The lines whose price can be checked now.
+
+        `write` also runs inside the recomputation of the amounts: the price computation writes
+        the technical price of the line. The subtotal is then still the old one, and reading
+        `price_reduce_taxexcl` there would store it as old subtotal / new quantity, for good. The
+        write that started the recomputation does the check, on the final amounts.
+        """
+        amounts = [self._fields[name] for name in ("price_subtotal", "price_reduce_taxexcl")]
+        return self.filtered(lambda line: not any(self.env.is_protected(field, line) for field in amounts))
+
     def check_sale_price(self):
         res = {}
         # daca in context este ignore_price_check atunci nu se verifica pretul
@@ -386,7 +399,7 @@ class SaleOrderLine(models.Model):
                 if self.order_id.website_id:
                     return res
 
-        for line in self.filtered(lambda li: li.qty_to_deliver):
+        for line in self._price_check_lines().filtered(lambda li: li.qty_to_deliver):
             if (
                 line.display_type in ("line_section", "line_note")
                 or line.product_type == "service"
@@ -412,8 +425,10 @@ class SaleOrderLine(models.Model):
             if not line._margin_uom_comparable():
                 continue
             price_unit = line.price_reduce_taxexcl
+            # sudo only for the cost: the groups below are those of the current user
+            purchase_price = line.sudo().purchase_price
             if price_unit:
-                if price_unit < line.purchase_price:
+                if price_unit < purchase_price:
                     if not self.env.user.has_group("deltatech_sale_margin.group_sale_below_purchase_price"):
                         raise UserError(
                             self.env._("You can not sell below the purchase price: %s.", line.product_id.name)
@@ -422,7 +437,7 @@ class SaleOrderLine(models.Model):
                         message = self.env._("Sale %s under the purchase price.") % line.product_id.name
                         line.order_id.message_post(body=message)
 
-                margin = (price_unit - line.purchase_price) / price_unit * 100
+                margin = (price_unit - purchase_price) / price_unit * 100
                 if margin < margin_limit:
                     if not self.env.user.has_group("deltatech_sale_margin.group_sale_below_margin"):
                         raise UserError(self.env._("You can not sell below margin: %s") % line.product_id.name)
