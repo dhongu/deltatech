@@ -19,11 +19,14 @@ Stock Orderpoint Qty Multiple
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_stock_orderpoint_multiple
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_stock_orderpoint_multiple/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_stock_orderpoint_multiple
     :alt: 8 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Odoo a eliminat câmpul ``qty_multiple`` de pe
 ``stock.warehouse.orderpoint`` la trecerea la versiunea 19.0 (commit
@@ -53,8 +56,70 @@ tăcere. În acest caz se comandă un multiplu întreg.
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open **Inventory > Operations > Procurement > Replenishment**. Click
+   the column selector at the right of the list header and tick
+   **Multiple Quantity**.
+
+   |Replenishment list with the column selector open and the Multiple
+   Quantity option highlighted|
+
+2. Type the multiple on the rule, for example 100 for boxes of 100
+   pieces. **To Order** shows 0.00 while the line is being edited. Click
+   **Save**.
+
+   |Rule being edited, with 100.00 in the Multiple Quantity column|
+
+3. **To Order** is recomputed as soon as the line is saved:
+
+   - with a maximum quantity, it is rounded down (1,138 becomes 1,100);
+   - without a maximum quantity, it is rounded up (38 becomes 100);
+   - when less than one multiple is needed, one full multiple is ordered
+     (6 becomes 10);
+   - with a multiple of 0, the standard Odoo quantity is kept.
+
+   |Replenishment list with the rounded quantities in the To Order
+   column|
+
+4. A negative multiple is refused when the line is saved.
+
+   |Validation error: Multiple Quantity must be greater than or equal to
+   zero|
+
+5. Click **Order**. For a purchased product, the request for quotation
+   gets the rounded quantity. Rules with the automatic trigger use the
+   same quantity when the scheduler runs.
+
+   |Request for quotation with a quantity of 1,100.00|
+
+A quantity typed directly in **To Order** is kept as typed, without
+rounding.
+
+.. |Replenishment list with the column selector open and the Multiple Quantity option highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/01_coloana_multiplu.png
+.. |Rule being edited, with 100.00 in the Multiple Quantity column| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/02_multiplu_completat.png
+.. |Replenishment list with the rounded quantities in the To Order column| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/03_cantitati_rotunjite.png
+.. |Validation error: Multiple Quantity must be greater than or equal to zero| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/04_valoare_negativa.png
+.. |Request for quotation with a quantity of 1,100.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_orderpoint_multiple/static/description/en/05_cerere_oferta.png
+
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-24)
+-----------------------
+
+- Fix (#3855): changing only *Multiple Quantity* on a reordering rule
+  did not update *To Order* until min/max, the product or the scheduler
+  recomputed it. *To Order* now follows the multiple as soon as the rule
+  is saved.
+- Consultant sheet and illustrated usage instructions.
+
+19.0.1.0.5 (2026-12-10)
+-----------------------
+
+- Added the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.4 (2026-10-16)
 -----------------------
