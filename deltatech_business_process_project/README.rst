@@ -14,16 +14,13 @@ Business Process to Project Tasks
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_project
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_business_process_project
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_business_process_project/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_business_process_project/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_project/tests
-    :alt: 21 automated tests
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Generate an Odoo project from the business processes documented in
 ``deltatech_business_process``.
@@ -159,15 +156,20 @@ If you delete a task, the next run creates the task again. To exclude a
 step, archive its task. The progress of the process does not include the
 step. A canceled task counts as a closed task.
 
-.. |Business project form with the Generate Project Tasks button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_project/static/description/en/01_proiect_generare.png
-.. |Generate Project Tasks window with the list of processes, the number of steps and the number of existing tasks| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_project/static/description/en/02_alegere_procese.png
-.. |Kanban view of the generated project with one card for each open process, its assignee and its closed sub-tasks| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_project/static/description/en/03_sarcini_proiect.png
-.. |Task of a process with the link to the business process and the Sub-tasks tab with its steps| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_project/static/description/en/04_sarcina_proces.png
-.. |Business process form with the Tasks Closed button that shows 67%| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_project/static/description/en/05_progres_proces.png
-.. |List of business processes with a progress bar for each process| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_business_process_project/static/description/en/06_progres_lista.png
+.. |Business project form with the Generate Project Tasks button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_project/static/description/en/01_proiect_generare.png
+.. |Generate Project Tasks window with the list of processes, the number of steps and the number of existing tasks| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_project/static/description/en/02_alegere_procese.png
+.. |Kanban view of the generated project with one card for each open process, its assignee and its closed sub-tasks| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_project/static/description/en/03_sarcini_proiect.png
+.. |Task of a process with the link to the business process and the Sub-tasks tab with its steps| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_project/static/description/en/04_sarcina_proces.png
+.. |Business process form with the Tasks Closed button that shows 67%| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_project/static/description/en/05_progres_proces.png
+.. |List of business processes with a progress bar for each process| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_business_process_project/static/description/en/06_progres_lista.png
 
 Changelog
 =========
+
+20.0.1.0.0 (2026-12-24)
+-----------------------
+
+- Migration to 20.0.
 
 19.0.1.0.0 (2026-12-24)
 -----------------------
@@ -204,6 +206,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_business_process_project>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_business_process_project>`_ project on GitHub.
 
 You are welcome to contribute.
