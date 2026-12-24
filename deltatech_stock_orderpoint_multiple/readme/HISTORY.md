@@ -1,3 +1,11 @@
+## 20.0.1.0.5 (2026-12-03)
+
+- Fix (#3855): changing only *Multiple Quantity* on a reordering rule did not update *To Order* until min/max, the
+  product or the scheduler recomputed it. *To Order* now follows the multiple as soon as the rule is saved.
+- Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.
+- The *Multiple Quantity* column of the replenishment list is wide enough to show its title.
+- Consultant sheet and illustrated usage instructions.
+
 ## 20.0.1.0.4 (2026-10-28)
 
 - Migrated to Odoo 20.0. Quantities are compared with the *Product Unit* decimal precision

@@ -19,18 +19,21 @@ Stock Orderpoint Qty Multiple
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_stock_orderpoint_multiple
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_stock_orderpoint_multiple/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_stock_orderpoint_multiple
     :alt: 8 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Odoo a eliminat câmpul ``qty_multiple`` de pe
 ``stock.warehouse.orderpoint`` la trecerea la versiunea 19.0 (commit
 ``09d6c79f0e4``, "replace ``qty_multiple`` by replenishment unit in
 orderpoints"), înlocuindu-l cu ``replenishment_uom_id`` - o unitate de
-măsură alternativă legată explicit de produs sau de furnizor. Matematic
-mecanismul e echivalent, dar necesită UoM-uri configurate per
+măsură alternativă legată explicit de produs sau de furnizor. Mecanismul
+nou rotunjește mereu în sus și necesită UoM-uri configurate per
 produs/furnizor - infrastructură care de regulă nu există deja pentru
 clienții care doar aveau un multiplu simplu (ex. "100 buc/cutie")
 completat pe regula de aprovizionare.
@@ -53,8 +56,71 @@ tăcere. În acest caz se comandă un multiplu întreg.
 .. contents::
    :local:
 
+Usage
+=====
+
+1. Open **Inventory > Operations > Procurement > Replenishment**. Click
+   the column selector at the right of the list header and tick
+   **Multiple Quantity**. The list opens filtered on manual rules that
+   need an order; clear the filters and pick **All** on the left to see
+   every rule.
+
+   |Replenishment list with the column selector open and the Multiple
+   Quantity option highlighted|
+
+2. Type the multiple on the rule, for example 100 for boxes of 100
+   pieces. **To Order** shows 0.00 while the line is being edited. Click
+   **Save**.
+
+   |Rule being edited, with 100.00 in the Multiple Quantity column|
+
+3. **To Order** is recomputed as soon as the line is saved:
+
+   - with a maximum quantity, it is rounded down (1,138 becomes 1,100);
+   - without a maximum quantity (Min and Max both 0), it is rounded up
+     (38 becomes 100);
+   - when less than one multiple is needed, one full multiple is ordered
+     (6 becomes 10);
+   - with a multiple of 0, the standard Odoo quantity is kept.
+
+   |Replenishment list with the rounded quantities in the To Order
+   column|
+
+4. A negative multiple is refused when the line is saved.
+
+   |Validation error: The operation cannot be completed: Multiple
+   Quantity must be greater than or equal to zero|
+
+5. Click **Order**. For a purchased product, the request for quotation
+   gets the rounded quantity. Rules with the automatic trigger use the
+   same quantity when the scheduler runs.
+
+   |Request for quotation with a quantity of 1,100.00|
+
+On manual rules, a quantity typed directly in **To Order** is kept as
+typed, without rounding.
+
+.. |Replenishment list with the column selector open and the Multiple Quantity option highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_orderpoint_multiple/static/description/en/01_coloana_multiplu.png
+.. |Rule being edited, with 100.00 in the Multiple Quantity column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_orderpoint_multiple/static/description/en/02_multiplu_completat.png
+.. |Replenishment list with the rounded quantities in the To Order column| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_orderpoint_multiple/static/description/en/03_cantitati_rotunjite.png
+.. |Validation error: The operation cannot be completed: Multiple Quantity must be greater than or equal to zero| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_orderpoint_multiple/static/description/en/04_valoare_negativa.png
+.. |Request for quotation with a quantity of 1,100.00| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_orderpoint_multiple/static/description/en/05_cerere_oferta.png
+
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-03)
+-----------------------
+
+- Fix (#3855): changing only *Multiple Quantity* on a reordering rule
+  did not update *To Order* until min/max, the product or the scheduler
+  recomputed it. *To Order* now follows the multiple as soon as the rule
+  is saved.
+- Added the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
+- The *Multiple Quantity* column of the replenishment list is wide
+  enough to show its title.
+- Consultant sheet and illustrated usage instructions.
 
 20.0.1.0.4 (2026-10-28)
 -----------------------
