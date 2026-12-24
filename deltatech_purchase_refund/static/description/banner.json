@@ -4,8 +4,8 @@
   "icon": "bag",
   "features": [
     "Detect negative quantities to invoice",
-    "Open the bill as a vendor credit note",
-    "Post positive quantities on the refund line"
+    "Propose a vendor credit note",
+    "Fill the refund line with positive quantities"
   ],
   "screenshot": "abstract"
 }
