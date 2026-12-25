@@ -103,6 +103,13 @@ Usage
 Changelog
 =========
 
+20.0.0.1.1 (2026-12-25)
+-----------------------
+
+- When the invoice holds more than was delivered and the delivery date
+  gives the rate, a chatter note asks to check the rate for the quantity
+  not delivered.
+
 20.0.0.1.0 (2026-12-25)
 -----------------------
 

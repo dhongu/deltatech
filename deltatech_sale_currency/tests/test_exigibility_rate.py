@@ -131,6 +131,32 @@ class TestExigibilityRate(TransactionCase):
         self.assertAlmostEqual(line.price_unit, 500.0)
         self.assertIn("different days", "".join(invoice.message_ids.mapped("body")))
 
+    def _deliver_yesterday(self, order, qty):
+        picking = order.picking_ids
+        picking.move_ids.quantity = qty
+        picking.with_context(skip_backorder=True).button_validate()
+        picking.move_ids.date = fields.Datetime.now() - timedelta(days=1)
+
+    def test_partial_delivery_warns_about_the_quantity_not_delivered(self):
+        if "move_ids" not in self.env["sale.order.line"]._fields:
+            self.skipTest("sale_stock is not installed")
+        order = self._order(qty=10.0)
+        self._deliver_yesterday(order, 4.0)
+        invoice = order._create_invoices()
+        invoice.action_post()
+        self.assertEqual(invoice.sale_currency_date, self.yesterday)
+        self.assertIn("more than was delivered", "".join(invoice.message_ids.mapped("body")))
+
+    def test_invoice_of_the_delivered_quantity_does_not_warn(self):
+        if "move_ids" not in self.env["sale.order.line"]._fields:
+            self.skipTest("sale_stock is not installed")
+        order = self._order(qty=10.0)
+        self._deliver_yesterday(order, 4.0)
+        invoice = order._create_invoices()
+        invoice.invoice_line_ids.filtered("product_id").quantity = 4.0
+        invoice.action_post()
+        self.assertNotIn("more than was delivered", "".join(invoice.message_ids.mapped("body")))
+
     def test_missing_rate_refuses_posting(self):
         invoice, line = self._invoice()
         invoice.invoice_date = self.today - timedelta(days=60)

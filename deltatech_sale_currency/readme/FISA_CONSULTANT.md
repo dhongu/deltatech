@@ -35,9 +35,9 @@ noii date. La validare, prețurile se reconvertesc din nou dacă data cursului s
 Data cursului este data facturii sau, cu modulul `sale_stock`, data livrării, când toate livrările
 finalizate ale bunurilor facturate sunt într-o singură zi, anterioară facturii.
 
-**Limitare:** modulul nu compară cantitatea livrată cu cea facturată. Dacă facturați 10 bucăți și ați
-livrat ieri doar 4, toate cele 10 iau cursul de ieri. La livrări parțiale, facturați separat cantitatea
-livrată sau verificați **Curs client**.
+**Limitare:** modulul nu calculează un curs separat pentru cantitatea nelivrată. Dacă facturați 10 bucăți și
+ați livrat ieri doar 4, toate cele 10 iau cursul de ieri, iar la confirmare chatterul avertizează. La livrări
+parțiale, facturați separat cantitatea livrată sau verificați **Curs client**.
 
 Modulul folosește cursul pe care Odoo îl aplică la
 acea dată. **În Odoo 20 un curs se aplică din ziua de după data lui**: cursul comunicat de BNR pe 21 și
@@ -295,6 +295,7 @@ clientul, dacă este altul decât cel din Odoo; verificarea prețurilor înainte
 - [ ] O notă de credit pe o factură postată păstrează prețurile facturii stornate.
 - [ ] Cu `sale_stock`: bunurile livrate într-o singură zi anterioară facturii folosesc cursul zilei livrării
       (și la o livrare parțială, vezi limitarea din secțiunea 2).
+- [ ] La o factură cu mai mult decât s-a livrat, chatterul avertizează să verificați cursul pentru cantitatea nelivrată.
 - [ ] La livrări în zile diferite se folosește cursul datei facturii, iar chatterul avertizează.
 - [ ] La factura finală, avansul se stornează cu suma în lei din factura de avans, nu reconvertit.
 - [ ] **Cont plată în avans** este 419; factura de avans are linia pe 419, nu pe 707.

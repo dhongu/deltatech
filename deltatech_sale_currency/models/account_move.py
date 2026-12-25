@@ -105,6 +105,27 @@ class AccountMove(models.Model):
             dates.update(fields.Date.context_today(self, move.date) for move in moves)
         return dates
 
+    def _sale_invoiced_more_than_delivered(self):
+        """True when, with this invoice, a goods line of the order is invoiced for more than was delivered."""
+        self.ensure_one()
+        sale_lines = self.invoice_line_ids.sale_line_ids.filtered(
+            lambda l: not l.display_type and not l.is_downpayment and l.product_id.type == "consu"
+        )
+        for sale_line in sale_lines:
+            lines = sale_line.invoice_lines.filtered(
+                lambda l: l.move_id == self
+                or (l.parent_state == "posted" and l.move_id.move_type in ("out_invoice", "out_refund"))
+            )
+            invoiced = sum(
+                line.move_id.direction_sign
+                * -1
+                * line.product_uom_id._compute_quantity(line.quantity, sale_line.product_uom_id)
+                for line in lines
+            )
+            if sale_line.product_uom_id.compare(invoiced, sale_line.qty_delivered) > 0:
+                return True
+        return False
+
     def _get_sale_currency_date(self):
         """Date of the exchange rate: the date the tax becomes due (Fiscal Code, art. 282 and 290).
 
@@ -376,6 +397,17 @@ class AccountMove(models.Model):
                 body=self.env._(
                     "The goods were delivered on different days; the rate of the invoice date was used. "
                     "Check the rate for each delivery."
+                )
+            )
+        elif (
+            delivery_dates
+            and date < self._get_sale_invoice_reference_date()
+            and self._sale_invoiced_more_than_delivered()
+        ):
+            self.message_post(
+                body=self.env._(
+                    "The invoice holds more than was delivered; the rate of the delivery date was used for the whole "
+                    "quantity. Check the rate for the quantity not delivered."
                 )
             )
         self._sale_currency_update_adjustments()

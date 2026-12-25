@@ -206,6 +206,12 @@ msgstr ""
 #. module: deltatech_sale_currency
 #. odoo-python
 #: code:addons/deltatech_sale_currency/models/account_move.py:0
+msgid "The invoice holds more than was delivered; the rate of the delivery date was used for the whole quantity. Check the rate for the quantity not delivered."
+msgstr "Factura cuprinde mai mult decât s-a livrat; cursul datei livrării s-a folosit pentru toată cantitatea. Verificați cursul pentru cantitatea nelivrată."
+
+#. module: deltatech_sale_currency
+#. odoo-python
+#: code:addons/deltatech_sale_currency/models/account_move.py:0
 msgid ""
 "The goods were delivered on different days; the rate of the invoice date was used. Check the rate for each delivery."
 msgstr ""
