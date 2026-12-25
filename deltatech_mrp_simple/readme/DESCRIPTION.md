@@ -21,11 +21,12 @@ none has a cost price. **Recompute prices** redoes the split; the *Unit Price*
 of a product obtained can also be changed by hand. The receipt enters the stock
 valuation at this price, not at the current cost of the product. This applies to
 products with the *Average Cost (AVCO)* or *First In First Out (FIFO)* costing
-method: with *Standard Price*, the stock stays valued at the standard cost.
+method: with *Standard Price*, the stock stays valued at the standard cost, while the
+valuation entry of the receipt uses the price of the document.
 
 **Zero cost check.** A product obtained with a unit price of 0 blocks the
 confirmation, unless the system parameter `deltatech_mrp_simple.allow_zero_cost`
-is set to `1` (**Settings > Technical > System Parameters**, developer mode).
+is set to `1` (**Settings > Technical > Parameters > System Parameters**, developer mode).
 
 **Product and sale order for the result.** Users in the group *Sale simple
 production* see the option *Create product & sale*. When it is ticked,
@@ -33,7 +34,8 @@ production* see the option *Create product & sale*. When it is ticked,
 
 - creates the final product (storable, unpublished) from *Final product name*,
   *Category for final product* and *Unit of Measure*, or updates the selected
-  *Final Product*. Its cost is the cost of the components and its sales price
+  *Final Product* (its cost and sales price are replaced, and its existing stock is
+  revalued). Its cost is the cost of the components and its sales price
   the sum of their sales prices, both per unit of the final quantity;
 - adds it as a product obtained;
 - creates a quotation for the *Client*, with the client's payment terms and
@@ -44,7 +46,8 @@ created by it, the order shows the **MRP Simple** smart button, which opens the
 simple production.
 
 On installation, the administrator is the only member of the group *Sale simple
-production*; add other users in **Settings > Users & Companies > Groups**.
+production*; add other users in **Settings > Users & Companies > Groups**
+(developer mode).
 
 ## Limitations
 
