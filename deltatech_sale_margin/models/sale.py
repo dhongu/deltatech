@@ -478,6 +478,9 @@ class SaleOrderLine(models.Model):
                 )
 
     def write(self, vals):
+        if "price_check_pending" in vals and not self.env.su:
+            # `readonly` holds in the form only: through RPC the seller could skip the check
+            raise AccessError(self.env._("The price check mark of a sale order line cannot be changed by hand."))
         self._check_price_change(vals)
         res = super().write(vals)
         if "purchase_price" in vals and "purchase_price_manual" not in vals:

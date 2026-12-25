@@ -587,6 +587,12 @@ msgid "The order can still be confirmed."
 msgstr "Comanda poate fi confirmată."
 
 #. module: deltatech_sale_margin
+#. odoo-python
+#: code:addons/deltatech_sale_margin/models/sale.py:0
+msgid "The price check mark of a sale order line cannot be changed by hand."
+msgstr "Marcajul de verificare a prețului de pe linia comenzii nu poate fi modificat manual."
+
+#. module: deltatech_sale_margin
 #: model:ir.model.fields,help:deltatech_sale_margin.field_sale_order_line__price_check_pending
 msgid ""
 "The price was entered by a user who may not sell below cost and was not "

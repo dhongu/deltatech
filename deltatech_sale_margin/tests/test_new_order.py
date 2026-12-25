@@ -1,7 +1,7 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import Form, TransactionCase, tagged
 
 
@@ -133,6 +133,15 @@ class TestNewOrderBelowCost(TransactionCase):
             with self.subTest(mode=mode):
                 self.company.sale_margin_check_mode = mode
                 self.assertConfirmed(self._order(50.0))
+
+    def test_seller_cannot_remove_the_mark(self):
+        order = self._order(50.0, price_check_pending=False)
+        self.assertTrue(order.order_line.price_check_pending)
+        with self.assertRaises(AccessError):
+            order.order_line.write({"price_check_pending": False})
+        with self.assertRaises(AccessError):
+            order.write({"order_line": [(1, order.order_line.id, {"price_check_pending": False})]})
+        self.assertRefused(order)
 
     # ------------------------------------------------------------- the manager
 
