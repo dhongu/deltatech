@@ -98,6 +98,12 @@ Deschideți factura creată (din tabul **Facturi** al comenzii sau din **Contabi
 Facturi**). Câmpurile **Referință** și **Referință plată** sunt precompletate automat cu valoarea
 „Referință furnizor" de pe comanda de achiziție.
 
+La facturarea grupată (din listă, mai multe comenzi ale aceluiași furnizor pe o singură factură):
+- dacă toate comenzile au aceeași „Referință furnizor", ambele câmpuri o preiau;
+- dacă referințele sunt diferite, **Referință** le conține pe toate, separate prin virgulă, iar
+  **Referință plată** rămâne goală. Completați-o manual, dacă plata cere o referință;
+- dacă doar unele comenzi au referință, verificați ambele câmpuri pe factură.
+
 ![Factura generată cu Referință și Referință plată preluate din comandă](screenshots/03_factura_generata.png)
 
 ### Note de monografie și raportare
@@ -107,7 +113,8 @@ Facturi**). Câmpurile **Referință** și **Referință plată** sunt precomple
   configurării jurnalului și taxelor de pe linii).
 - Singura modificare de date este la nivel de valori implicite ale facturii: `ref` și
   `payment_reference` preiau `partner_ref` de pe comanda de achiziție (dacă acesta lipsește,
-  câmpurile rămân goale, nu se completează cu o valoare implicită).
+  câmpurile rămân goale, nu se completează cu o valoare implicită). La facturarea grupată a mai
+  multor comenzi cu referințe diferite, `ref` le conține pe toate, iar `payment_reference` rămâne gol.
 
 ## 7. Legături cu alte module / declarații
 
@@ -134,6 +141,9 @@ orice factură generată din achiziții.
       comandă.
 - [ ] Dacă „Referință furnizor" lipsește pe comandă, câmpurile facturii rămân goale (nu apare o
       valoare implicită eronată).
+- [ ] Din listă, două comenzi ale aceluiași furnizor cu „Referință furnizor" diferite: se creează o
+      singură factură, „Referință" conține ambele valori, separate prin virgulă, iar „Referință
+      plată" este goală. Cu aceeași referință pe ambele, câmpurile preiau acea valoare.
 - [ ] Widget-ul original de încărcare a facturii ("Upload Bill") rămâne funcțional, neschimbat.
 - [ ] Comandă cu două produse (facturare la recepție), recepție parțială doar pentru un produs,
       restul în restanță: după „Creare factură", factura are o singură linie, cea recepționată,
@@ -154,6 +164,7 @@ orice factură generată din achiziții.
 |-----------------|-----------------|-----------|
 | Butonul „Creare factură" nu apare deloc | Comanda nu este confirmată sau nu mai are nimic de facturat | Confirmați comanda și verificați câmpul „Stare facturare" (`invoice_status`) |
 | Referința furnizorului nu apare pe factură | Câmpul „Referință furnizor" nu era completat pe comanda de achiziție înainte de creare | Completați „Referință furnizor" pe comandă înainte de a apăsa „Creare factură" |
+| „Referință plată" este goală, iar „Referință" conține mai multe valori | Factură grupată din comenzi cu referințe diferite: nu există o singură referință de plată | Comportament voit; completați manual „Referință plată", dacă plata o cere |
 | „Nu există nimic de facturat: nicio cantitate rămasă de facturat pe comenzile selectate." (la butonul „Creați facturi" din listă) | La produsele facturate la recepție, nu s-a recepționat încă nimic (sau tot ce s-a recepționat a fost deja facturat) | Recepționați marfa, apoi apăsați din nou „Creați facturi" |
 | Un produs al comenzii lipsește de pe factură | Produsul este în restanță, nerecepționat încă: nu are cantitate de facturat | Se va factura la recepția restanței; verificați starea recepției de pe comandă |
 | Butonul rămâne vizibil deși factura a fost deja creată integral | Mai există linii nefacturate pe comandă (livrări/cantități suplimentare) | Verificați liniile comenzii și cantitățile facturate față de comandate |
