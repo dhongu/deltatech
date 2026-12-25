@@ -60,6 +60,11 @@ Features
   and invoiced together with its main line, whatever its own invoicing
   policy. A partial delivery invoices only the extra quantity of the
   delivered products, and a return takes it back on the credit note
+- **Product Catalog Support**: A product added, updated or removed from
+  the product catalog of the order keeps its extra line in step
+- **Confirmed Orders Keep Their Terms**: A confirmed order keeps the
+  extra product and the multiplier it was confirmed with, even if the
+  product settings change later; only new lines use the current settings
 - **eCommerce Cart Support**: Orders placed from the online shop get the
   extra line as well — it is created when the main product is added to
   the cart, follows every quantity change and is removed together with
@@ -112,7 +117,7 @@ The module extends the standard Odoo sale order functionality by:
 
 - Adding fields to product templates for extra product configuration
 - Synchronizing the extra line from the order form (onchange on the
-  order lines) and from the eCommerce cart
+  order lines), from the product catalog and from the eCommerce cart
 - Implementing quantity and price calculation logic
 - Following the delivered and invoiced quantities of the main line on a
   service extra line
@@ -128,6 +133,34 @@ services to customer orders.
 
 Changelog
 =========
+
+20.0.1.8.0 (2026-12-25)
+-----------------------
+
+- [FIX] a product added from the product catalog of the order gets its
+  extra line (SALEEXTRA-003, #4883): the catalog does not run the
+  onchange of the form, so the extra line only appeared on the next
+  change made in the form. The extra line now appears, changes its
+  quantity and is removed together with the product, and stays in the
+  same section of the order.
+- [FIX] a confirmed order keeps the extra product and the quantity
+  multiplier it was confirmed with (SALEEXTRA-004, #4884): after a
+  change of these settings on the product, any change of the order lines
+  failed, as Odoo refuses to delete a confirmed line, or recomputed the
+  extra quantity with the new multiplier - the delivered and invoiced
+  quantities of the extra line included. The lines added after the
+  confirmation use the current settings; a line confirmed without an
+  extra line does not get one later.
+- [FIX] on a confirmed order, changing the product of the main line sets
+  the quantity of the old extra line to 0, instead of trying to delete
+  it.
+- [FIX] an extra line generated outside the form on a confirmed order
+  takes the state of the order. It was created as a draft line, so it
+  was neither delivered nor invoiced.
+- New technical fields on the order line: ``extra_qty_multiplier`` and
+  ``extra_source_product_id``. The migration fills them in on the
+  existing extra lines from the quantities on the order, which do not
+  change.
 
 20.0.1.7.0 (2026-11-28)
 -----------------------
