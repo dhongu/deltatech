@@ -16,11 +16,14 @@ SMS Custom Gateway
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sms
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sms/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sms
     :alt: 8 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Send the SMS messages that Odoo generates through your own SMS provider
 account instead of Odoo IAP credits. Two providers are supported:
@@ -43,10 +46,11 @@ sending (for example "ă" becomes "a"), so the text fits the GSM
 character set.
 
 **Sending status.** A message the provider accepts goes to the standard
-Odoo *Pending* state and is deleted from the queue like any sent SMS. A
-message the provider rejects goes to *Error* (server error) with the
-reason returned by the provider, shown on the failed SMS notification of
-the message, and stays in the queue, so it can be resent.
+Odoo *Sent* state and is removed from the queue like any sent SMS. A
+message the provider rejects goes to *Error* and stays in the queue, so
+it can be resent. The chatter shows *Server Error*; the reason returned
+by the provider is in the *Failure reason* field of the notification
+(*Settings > Technical > Discuss > Notifications*, developer mode).
 
 Configuration
 -------------
@@ -65,8 +69,8 @@ Limitations
 
 - The provider endpoints are fixed in the code; other gateways or custom
   URLs cannot be configured.
-- Delivery reports are not received from the provider: a sent SMS stays
-  *Pending* and never reaches *Delivered*.
+- Delivery reports are not received from the provider: an accepted SMS
+  stays *Sent* and never reaches *Delivered*.
 - The SMS account registration and sender-name verification flows of
   Odoo IAP do not work while this module is installed.
 

@@ -17,10 +17,11 @@ the Android devices linked to your Wapi account (SIM 1).
 (for example "ă" becomes "a"), so the text fits the GSM character set.
 
 **Sending status.** A message the provider accepts goes to the standard Odoo
-*Pending* state and is deleted from the queue like any sent SMS. A message the
-provider rejects goes to *Error* (server error) with the reason returned by the
-provider, shown on the failed SMS notification of the message, and stays in the
-queue, so it can be resent.
+*Sent* state and is removed from the queue like any sent SMS. A message the
+provider rejects goes to *Error* and stays in the queue, so it can be resent.
+The chatter shows *Server Error*; the reason returned by the provider is in the
+*Failure reason* field of the notification (*Settings > Technical > Discuss >
+Notifications*, developer mode).
 
 ## Configuration
 
@@ -37,7 +38,7 @@ and open the account of the **SMS** service (create it if it is missing). In the
 
 - The provider endpoints are fixed in the code; other gateways or custom URLs
   cannot be configured.
-- Delivery reports are not received from the provider: a sent SMS stays
-  *Pending* and never reaches *Delivered*.
+- Delivery reports are not received from the provider: an accepted SMS
+  stays *Sent* and never reaches *Delivered*.
 - The SMS account registration and sender-name verification flows of Odoo IAP
   do not work while this module is installed.
