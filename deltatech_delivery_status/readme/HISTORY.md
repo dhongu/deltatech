@@ -1,3 +1,8 @@
+## 19.0.2.4.4 (2026-12-25)
+
+- The **Postpone Delivery** and **Release Delivery** actions now process all the selected sales orders, not only the first one.
+- The two actions are available only to the users with the **Inventory / User** role, like the **Postpone** and **Release** buttons. Sales users without this role no longer see them in the **Actions** menu.
+
 ## 19.0.2.4.3 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

@@ -47,7 +47,8 @@ reconcilierea plății rămân în fluxul standard de plăți și facturare.
 | Gestionar / operator depozit (**Inventar / Utilizator**) | Vede livrările amânate, disponibilitatea și starea livrării |
 
 Butoanele **Amână** / **Eliberează** de pe comandă apar doar utilizatorilor cu rolul **Inventar /
-Utilizator** și doar pe comenzile care au cel puțin o livrare. La testare, folosiți un utilizator
+Utilizator** și doar pe comenzile care au cel puțin o livrare. Acțiunile **Amână livrarea** /
+**Eliberează livrarea** din meniul **Acțiuni** cer același rol. La testare, folosiți un utilizator
 cu **Vânzări** și **Inventar / Utilizator**.
 
 ## 4. Conturi și date implicate
@@ -117,7 +118,9 @@ După **Amână**, în locul butonului apare **Eliberează**. Livrarea, deschis�
 **Eliberează**: toate livrările comenzii pierd bifa **Amânată** și pot fi validate.
 
 Pentru mai multe comenzi deodată, selectați-le în listă și folosiți meniul **Acțiuni → Amână
-livrarea** sau **Acțiuni → Eliberează livrarea**.
+livrarea** sau **Acțiuni → Eliberează livrarea** (rol **Inventar / Utilizator**). Acțiunea
+prelucrează toate comenzile selectate: **Amână livrarea** sare peste livrările **Efectuat** sau
+**Anulat** și peste comenzile fără livrare.
 
 ![Aceeași comandă după Amână: în antet apare butonul Eliberează, evidențiat (1), iar smart button-ul Livrare, evidențiat (2), duce la livrarea amânată](../static/description/04_comanda_livrare_amanata.png)
 
@@ -230,7 +233,8 @@ când nu există integrare cu curierul.
       confirmarea plății rămâne amânată până la **Eliberează**, dacă furnizorul nu are **Livrare
       amânată**.
 - [ ] **Amână** / **Eliberează** apar doar pe comenzile cu livrare și doar pentru utilizatorii
-      **Inventar / Utilizator**; acțiunile în masă sunt în meniul **Acțiuni** al listei.
+      **Inventar / Utilizator**; acțiunile în masă din meniul **Acțiuni** apar doar aceluiași rol și
+      prelucrează toate comenzile selectate.
 - [ ] Filtrul **Livrare amânată** din lista de comenzi găsește exact comenzile cu o livrare amânată.
 - [ ] Pe o livrare în lucru, **Stare disponibilitate** corespunde rezervării (Disponibil /
       Disponibil parțial / Indisponibil).
@@ -243,6 +247,7 @@ când nu există integrare cu curierul.
 |---|---|---|
 | Transferul … este amânat | S-a apăsat **Validează** pe o livrare amânată | Verificați plata sau motivul amânării, apoi **Eliberează** pe comandă |
 | Butonul **Amână** nu apare pe comandă | Comanda nu are livrări sau utilizatorul nu are rolul **Inventar / Utilizator** | Confirmați comanda; acordați rolul de inventar |
+| Acțiunile **Amână livrarea** / **Eliberează livrarea** nu apar în meniul **Acțiuni** | Utilizatorul nu are rolul **Inventar / Utilizator** | Acordați rolul de inventar |
 | Livrarea rămâne amânată după confirmarea plății | A fost amânată prin opțiunea echipei sau manual, iar furnizorul nu are **Livrare amânată** | Apăsați **Eliberează** pe comandă |
 | Livrarea nu s-a amânat la confirmare | Plata era deja finalizată sau comanda nu avea nicio tranzacție | Comportament corect; pentru amânare, folosiți **Amână** |
 

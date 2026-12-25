@@ -20,7 +20,7 @@ has **Postponed Delivery**.
 On a confirmed order with a delivery (**Sales → Orders → Orders**), **Postpone** marks all its open
 deliveries as postponed; **Release** takes the mark off. The buttons are shown to the users with the
 **Inventory / User** role. From the list, the **Actions → Postpone Delivery** and **Actions →
-Release Delivery** menu entries do the same for several orders at once.
+Release Delivery** menu entries do the same for several orders at once; they need the same role.
 
 ![Confirmed order with the Postpone button highlighted](static/description/en/03_comanda_buton_amana.png)
 

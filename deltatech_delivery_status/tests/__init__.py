@@ -4,3 +4,4 @@
 
 from . import test_sale
 from . import test_screenshots
+from . import test_server_actions
