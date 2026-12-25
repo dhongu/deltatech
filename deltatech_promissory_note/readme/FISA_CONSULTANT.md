@@ -53,7 +53,7 @@ care nu trebuie să primească notificarea.
 
 Drepturi: orice utilizator intern poate citi, crea, modifica și șterge bilete la ordin (drept pe model
 acordat grupului *Utilizator intern*), dar doar pe biletele companiilor la care are acces (regulă
-multi-companie, vezi pasul 2); meniul **Bilete la ordin** stă însă sub meniul **Contabilitate**,
+multi-companie, vezi secțiunea 4); meniul **Bilete la ordin** stă însă sub meniul **Contabilitate**,
 vizibil doar utilizatorilor cu rolul **Contabilitate** cel puțin *Doar citire*. Un utilizator care are
 doar drept de facturare nu vede meniul.
 
@@ -118,7 +118,7 @@ Contabilitate → Bilete la ordin*).
    disponibile: **Neîncasat**, **Încasat**, **Anulat**, **Client**, **Furnizor**; grupări:
    **Stare**, **Tip**, **Emitent**, **Beneficiar**, **Data scadenței** (pe lună).
 
-![Lista Bilete la ordin cu cinci bilete ordonate după Data scadenței (1), între 15 oct. și 15 dec.: patru emise de clienți către RO Company și unul emis de RO Company către Gama Materiale SRL; coloana Stare (2) arată Încasat, Neîncasat și Anulat, iar ultimul bilet al contractului 125/2026 are bifa Ultimul BO; jos, totalurile 57.550,00 la Suma și 15.000,00 la Suma încasată RON](../static/description/01_lista_bilete.png)
+![Lista Bilete la ordin deschisă din meniu, cu filtrul implicit Neîncasat: trei bilete ordonate după Data scadenței (1), 15 nov., 30 nov. și 15 dec., două emise de Alfa Distribuție SRL către RO Company și unul emis de RO Company către Gama Materiale SRL; coloana Stare (2) arată Neîncasat, iar ultimul bilet al contractului 125/2026 are bifa Ultimul BO; jos, totalurile 38.250,00 la Suma și 0,00 la Suma încasată](../static/description/01_lista_bilete.png)
 
 ### Pasul 2 — Înregistrați un bilet primit de la client
 
@@ -170,14 +170,14 @@ Completați apoi contractul, scadența, suma și moneda, ca la pasul 2, și salv
    „Ultimul bilet la ordin încasat”, adresată tuturor utilizatorilor din grupul **Primește
    atenționări BO** (în Inbox sau pe e-mail, după preferința fiecăruia). Mesajul conține seria,
    data scadenței (în formatul limbii utilizatorului), emitentul, suma încasată cu moneda (ex.
-   15.000,00 RON) și contractul.
+   15.000,00 lei) și contractul.
 4. O încasare marcată din greșeală se întoarce cu **Setează neîncasat**. Butonul apare pe biletele
    **Încasat** și **Anulat** și șterge **Suma încasată** și **Data încasării**; astfel un bilet
    **Anulat** poate fi readus în **Neîncasat**. Un bilet care nu mai e valabil (returnat emitentului,
    refuzat) se marchează cu **Anulează**, doar din starea *Neîncasat*. După încasare sau anulare,
    **Tip** și **Contract** nu mai pot fi modificate.
 
-![Biletul BTRL3AA 0012346 după Setează încasat: Suma încasată RON = 15.000,00 (1), bifa Ultimul BO (2) și bara de stare pe Încasat (3); în chatter apare notificarea (4) Ultimul bilet la ordin încasat: BTRL3AA 0012346, data: 2026-12-15, Emitent: Alfa Distribuție SRL, suma: 15000.0, contract: Contract 125/2026, iar sus schimbarea de stare Neîncasat → Încasat; sub notificare, mesajul de creare Promissory Note creat](../static/description/04_ultimul_bilet_incasat.png)
+![Biletul BTRL3AA 0012346 după Setează încasat: Suma încasată = 15.000,00 (1), bifa Ultimul BO (2) și bara de stare pe Încasat (3); în chatter apare notificarea (4) Ultimul bilet la ordin încasat: BTRL3AA 0012346, scadența: 15.12.2026, Emitent: Alfa Distribuție SRL, suma: 15.000,00 lei, contract: Contract 125/2026, iar deasupra schimbarea de stare, înregistrată în engleză, Not Cashed → Cashed](../static/description/04_ultimul_bilet_incasat.png)
 
 ### Note de monografie și raportare
 
@@ -270,18 +270,16 @@ engleză, cu aceleași nume, sunt în `static/description/en/` și sunt folosite
 
 | Fișier | Ce arată |
 |---|---|
-| `01_lista_bilete.png` | Lista biletelor la ordin, ordonată după scadență, cu stări și totaluri |
+| `01_lista_bilete.png` | Lista biletelor la ordin, ordonată după scadență, cu filtrul implicit Neîncasat și totaluri |
 | `02_bilet_client.png` | Bilet primit de la client, în starea Neîncasat |
 | `03_bilet_furnizor.png` | Bilet emis către furnizor |
 | `04_ultimul_bilet_incasat.png` | Ultimul bilet al contractului, încasat, cu notificarea în chatter |
 
-Capturile `01` și `04` au fost realizate înainte de modificările din versiunea 20.0.1.0.10 (lista
-filtrată implicit pe **Neîncasat**, formatul notificării): trebuie regenerate cu comanda de mai jos.
-
-Regenerare:
+Regenerare, pe o bază nouă:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_promissory_note,deltatech_doc_screenshots \
+./odoo/odoo-bin -c odoo.conf -d <db> --without-demo \
+    -i deltatech_promissory_note,deltatech_doc_screenshots \
     --test-tags=/deltatech_promissory_note:TestPromissoryNoteScreenshots --stop-after-init
 ```
 
@@ -298,7 +296,7 @@ Regenerare:
 - **Setează încasat** completează singur **Suma încasată** (suma biletului) și **Data încasării**
   (azi) când sunt goale. Suma încasată se scrie în moneda biletului (câmpul nu are monedă proprie).
 - Mesajul de notificare arată data **scadenței** (nu data încasării), în formatul limbii
-  utilizatorului, și suma încasată cu moneda (ex. 15.000,00 RON). Eticheta din mesaj este
+  utilizatorului, și suma încasată cu moneda (ex. 15.000,00 lei). Eticheta din mesaj este
   „scadența:”.
 - Notificarea se postează o singură dată pe bilet, indiferent de câți utilizatori sunt în grupul
   **Primește atenționări BO**; ei sunt notificați ca destinatari ai aceluiași mesaj.

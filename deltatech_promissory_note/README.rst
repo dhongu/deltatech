@@ -64,9 +64,9 @@ Usage
    **Vendor**) and groupings (Status, Type, Issuer, Beneficiary, Due
    Date) are available.
 
-   |The list of promissory notes sorted by Due Date (1), with the Status
-   column (2) showing Cashed, Not Cashed and Cancelled notes, and the
-   totals at the bottom|
+   |The list of promissory notes with the default Not Cashed filter,
+   sorted by Due Date (1), with the Status column (2) and the totals at
+   the bottom|
 
 2. For a note received from a customer, press **New**, fill in **Series
    and number** and keep **Type** = **Customer**: the company becomes
@@ -111,7 +111,7 @@ selected notes with totals per currency (*Promissory Notes Inventory*).
 In a multi-company database the notes are visible only to the users with
 access to their **Company**.
 
-.. |The list of promissory notes sorted by Due Date (1), with the Status column (2) showing Cashed, Not Cashed and Cancelled notes, and the totals at the bottom| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_promissory_note/static/description/en/01_lista_bilete.png
+.. |The list of promissory notes with the default Not Cashed filter, sorted by Due Date (1), with the Status column (2) and the totals at the bottom| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_promissory_note/static/description/en/01_lista_bilete.png
 .. |A customer note in the Not Cashed state: Type Customer (1), Issuer the customer (2), Beneficiary the company (3), Bank Issuer (4) and the Set Cashed button (5)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_promissory_note/static/description/en/02_bilet_client.png
 .. |A vendor note: Type Vendor (1), Issuer the company (2) and Beneficiary the vendor (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_promissory_note/static/description/en/03_bilet_furnizor.png
 .. |The last note of an agreement after Set Cashed: Cashed Amount (1), Last note ticked (2), the status bar on Cashed (3) and the notification in the chatter (4)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_promissory_note/static/description/en/04_ultimul_bilet_incasat.png

@@ -5,7 +5,7 @@
    (**Customer**, **Vendor**) and groupings (Status, Type, Issuer, Beneficiary, Due Date) are
    available.
 
-   ![The list of promissory notes sorted by Due Date (1), with the Status column (2) showing Cashed, Not Cashed and Cancelled notes, and the totals at the bottom](static/description/en/01_lista_bilete.png)
+   ![The list of promissory notes with the default Not Cashed filter, sorted by Due Date (1), with the Status column (2) and the totals at the bottom](static/description/en/01_lista_bilete.png)
 
 2. For a note received from a customer, press **New**, fill in **Series and number** and keep
    **Type** = **Customer**: the company becomes the **Beneficiary**. Choose the customer as
