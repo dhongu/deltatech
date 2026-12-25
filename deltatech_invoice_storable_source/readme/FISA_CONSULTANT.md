@@ -23,7 +23,7 @@ produs stocabil nu se poate confirma dacă linia nu provine dintr-o comandă de 
 respectiv dintr-o comandă de achiziție (la furnizor). Cele două controale se activează separat, pe
 fiecare companie.
 
-*Produs stocabil* înseamnă, în Odoo 19, un produs de tip **Bunuri** cu bifa **Urmărește stocul**.
+*Produs stocabil* înseamnă, în Odoo 20, un produs de tip **Bunuri** cu bifa **Urmărește stocul**.
 Serviciile (transport, manoperă etc.) și bunurile fără această bifă nu sunt verificate.
 
 Fluxul care rămâne este cel standard: **Comandă → Livrare / Recepție → Factură**. Livrarea descarcă
@@ -61,8 +61,8 @@ localizarea de stoc instalată:
 
 | Configurație | Factură de furnizor | Factură de client | Livrare / recepție |
 |---|---|---|---|
-| **Periodic (la închidere)** — implicit în Odoo 19 | `607` + `4426` = `401` | `4111` = `707` + `4427` | fără note; la închiderea de inventar, diferența de stoc pe contul de stoc al categoriei (implicit `301`, cu variație pe `603`; pentru mărfuri setați `371`, cu diferența `371` = `607` sau `607` = `371`) |
-| **Perpetuă (la facturare)** — Odoo 19 standard | cont de stoc al categoriei (implicit `301` în planul RO; pentru mărfuri setați `371`) + `4426` = `401` | `4111` = `707` + `4427` și, pe aceeași notă, `607` = cont de stoc | fără note |
+| **Periodic (la închidere)** — implicit în Odoo 20 | `607` + `4426` = `401` | `4111` = `707` + `4427` | fără note; la închiderea de inventar, diferența de stoc pe contul de stoc al categoriei (implicit `301`, cu variație pe `603`; pentru mărfuri setați `371`, cu diferența `371` = `607` sau `607` = `371`) |
+| **Perpetuă (la facturare)** — Odoo 20 standard | cont de stoc al categoriei (implicit `301` în planul RO; pentru mărfuri setați `371`) + `4426` = `401` | `4111` = `707` + `4427` și, pe aceeași notă, `607` = cont de stoc | fără note |
 | Cu localizarea de stoc RO (`l10n_ro_stock_account`) | `408` + `4426` = `401` | `4111` = `707` + `4427` | recepție `371` = `408`; livrare `607` = `371` |
 
 Pentru detaliile fiecărei variante, consultați fișa localizării de stoc folosite.
@@ -120,7 +120,7 @@ livrați marfa și facturați din comandă, sau ștergeți linia dacă a fost ad
 
 Controlul privește și **notele de credit** și **bonurile** către clienți, precum și confirmarea
 din listă (**Acțiuni → Confirmă înregistrările**) și postarea automată programată. Nota de credit făcută dintr-o factură
-emisă din comandă (butonul **Notă de credit** de pe factură) păstrează legătura cu comanda și se
+emisă din comandă (butonul **Notă credit** de pe factură) păstrează legătura cu comanda și se
 confirmă normal. Liniile cu servicii nu sunt verificate.
 
 ![Factură de client în ciornă pentru Client Demo SRL, cu linia Marfă depozit pe contul 707000, și fereastra Operație invalidă cu mesajul: Factură ciornă, produsele stocabile se pot factura doar dintr-o comandă de vânzare, linii fără comandă de vânzare Marfă depozit](../static/description/03_factura_client_fara_comanda.png)
