@@ -1,3 +1,19 @@
+## 20.0.1.0.9 (2026-12-25)
+
+Port of 19.0.1.0.9 (#3541, #4093).
+
+- Fix: a plain-text message body that matches no *Body Substitution* rule is no
+  longer declared HTML; it keeps the native escaping. Only a body that was really
+  changed becomes HTML.
+- Fix: the settings model was not loaded by the module, so the option had no
+  field. **Use Company Email** is now a checkbox in **Settings → General
+  Settings → Emails** (before, only the system parameter existed).
+- The posted messages use the same company as the queued emails (the author's
+  company), not the current user's.
+- *Body Substitution* has a form view; the documentation states that an explicit
+  sender is kept only on posted messages, while queued emails are always sent
+  from the company address when the option is on.
+
 ## 20.0.1.0.8 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.

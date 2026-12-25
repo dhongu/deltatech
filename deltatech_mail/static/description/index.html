@@ -127,10 +127,12 @@ They apply to every user and every company of the database.</p>
   </div>
 </div>
 <ol start="5">
-<li><strong>Company email as sender</strong>: set the system parameter <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">mail.use_company_email</code> to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">True</code>
-   (<strong>Settings &#8594; Technical &#8594; Parameters &#8594; System Parameters</strong>). Posted messages and queued emails are
-   then sent from the email address of the author's company; an explicit sender (incoming email,
-   template) is kept. The company must have an email address, otherwise posting a message is refused.</li>
+<li><strong>Company email as sender</strong>: tick <strong>Use Company Email</strong> in <strong>Settings &#8594; General Settings</strong> (it sets the system
+   parameter <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">mail.use_company_email</code>, also visible under <strong>Settings &#8594; Technical &#8594; Parameters &#8594; System
+   Parameters</strong>). Posted messages are then created with the email address of the author's company as
+   sender; an explicit sender (incoming email, template) is kept on the message. Queued emails are
+   always sent from the author's company address when the option is on, whatever sender they had. The
+   company must have an email address, otherwise posting a message is refused.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -147,6 +149,21 @@ only read them.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<p>Port of 19.0.1.0.9 (#3541, #4093).</p>
+<ul>
+<li>Fix: a plain-text message body that matches no <em>Body Substitution</em> rule is no
+  longer declared HTML; it keeps the native escaping. Only a body that was really
+  changed becomes HTML.</li>
+<li>Fix: the settings model was not loaded by the module, so the option had no
+  field. <strong>Use Company Email</strong> is now a checkbox in <strong>Settings &#8594; General
+  Settings &#8594; Emails</strong> (before, only the system parameter existed).</li>
+<li>The posted messages use the same company as the queued emails (the author's
+  company), not the current user's.</li>
+<li><em>Body Substitution</em> has a form view; the documentation states that an explicit
+  sender is kept only on posted messages, while queued emails are always sent
+  from the company address when the option is on.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-11)</span></h2>
 <ul>
 <li>Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.</li>
