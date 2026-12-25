@@ -1,3 +1,7 @@
+# 20.0.1.0.16 (2026-12-25)
+
+- Documentation: screenshots refreshed; the demo company has an obviously fictitious tax ID on the printed documents.
+
 # 20.0.1.0.15 (2026-12-09)
 
 - Fix: printing the Declaration of Conformity from a lot or an invoice no
