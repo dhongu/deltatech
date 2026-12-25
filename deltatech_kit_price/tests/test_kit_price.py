@@ -204,6 +204,13 @@ class TestKitPrice(TransactionCase):
         # 1 kit at the delivered cost (60), 3 kits at the cost of today (180)
         self.assertAlmostEqual(line.purchase_price, 150.0)
 
+        # the second kit leaves at the new cost, without a recomputation asked by hand
+        backorder = line.order_id.picking_ids.filtered(lambda picking: picking.state != "done")
+        self._deliver(backorder, ratio=1 / 3)
+        self.assertEqual(line.qty_delivered, 2)
+        # 1 kit delivered at 60, 1 delivered at 180, 2 at the cost of today (180)
+        self.assertAlmostEqual(line.purchase_price, 150.0)
+
     def test_kit_at_standard_cost_keeps_the_cost_of_the_quotation(self):
         """At standard cost the confirmation does not touch the cost, not even one typed by hand."""
         self._nested_kit()
