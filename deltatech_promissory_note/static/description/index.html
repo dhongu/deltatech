@@ -59,7 +59,7 @@ accounts and banks, the amount and currency, the due date, the agreement and, op
 invoice it belongs to. The type of the note fills in the company on the right side: the company is
 the beneficiary of a customer note and the issuer of a vendor note.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>the notes are listed by due date, with totals for the amount and the cashed amount;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>the state changes with a button: <em>Not Cashed</em> &#8594; <em>Cashed</em>, or <em>Cancelled</em>; the state history is
-  kept in the chatter;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>when the last note of an agreement is cashed, the users of the <em>Primeste atentionari BO</em> group
+  kept in the chatter;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-credit-card" style="" aria-hidden="true"></span></span><div>when the last note of an agreement is cashed, the users of the <em>Receives BO notifications</em> group
   are notified in the chatter.</div></div></li></ul>
 <p>The module keeps the register only: it does not create journal entries and does not reconcile the
 linked invoice.</p>
@@ -69,16 +69,19 @@ linked invoice.</p>
 <ol>
 <li>Open <em>Invoicing &gt; Accounting &gt; Promissory Notes</em> (with Odoo Enterprise: <em>Accounting &gt; Accounting &gt;
    Promissory Notes</em>). The notes are listed by <strong>Due Date</strong>, with their <strong>Status</strong> and the totals of
-   <strong>Amount</strong> and <strong>Cashed Amount</strong>.</li>
+   <strong>Amount</strong> and <strong>Cashed Amount</strong>. The menu opens the list with the <strong>Not Cashed</strong> filter on;
+   remove it, or pick <strong>Cashed</strong> / <strong>Cancelled</strong>, to see the other notes. Further filters
+   (<strong>Customer</strong>, <strong>Vendor</strong>) and groupings (Status, Type, Issuer, Beneficiary, Due Date) are
+   available.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
-    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The list of promissory notes sorted by Due Date (1), with the Status column (2) showing Cashed, Not Cashed and Cancelled notes, and the totals at the bottom" src="en/01_lista_bilete.png"/>
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The list of promissory notes with the default Not Cashed filter, sorted by Due Date (1), with the Status column (2) and the totals at the bottom" src="en/01_lista_bilete.png"/>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
           style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
-    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The list of promissory notes sorted by Due Date (1), with the Status column (2) showing Cashed, Not Cashed and Cancelled notes, and the totals at the bottom</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The list of promissory notes with the default Not Cashed filter, sorted by Due Date (1), with the Status column (2) and the totals at the bottom</span>
   </div>
 </div>
 <ol start="2">
@@ -115,9 +118,13 @@ linked invoice.</p>
   </div>
 </div>
 <ol start="4">
-<li>When the note is cashed, fill in <strong>Cashed Amount</strong> and <strong>Cashed Date</strong> and press <strong>Set Cashed</strong>.
-   If <strong>Last note</strong> is ticked, the users of the <em>Primeste atentionari BO</em> group receive a message in
-   the chatter. <strong>Set Not Cashed</strong> reverts a cashed note; <strong>Cancel</strong> cancels a note that is not cashed.</li>
+<li>When the note is cashed, press <strong>Set Cashed</strong>. <strong>Cashed Amount</strong> and <strong>Cashed Date</strong> are filled in
+   with the note amount and today's date when empty; values you entered are kept. If <strong>Last note</strong>
+   is ticked, a single message is posted in the chatter for the users of the <em>Receives BO notifications</em> group who have access to the
+   company of the note, except the user who marks it as cashed, with the due date and the amount formatted in the user's language and
+   currency. <strong>Set Not Cashed</strong> reverts a cashed or cancelled note and clears the cashed amount and
+   date; <strong>Cancel</strong> cancels a note that is not cashed. Once a note is cashed or cancelled, most
+   fields (including <strong>Type</strong> and <strong>Agreement</strong>) are read-only.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -130,11 +137,33 @@ linked invoice.</p>
   </div>
 </div>
 <p>The module does not create journal entries: the accounting of the notes is done separately. The
-two reports in the <strong>Print</strong> menu (<em>Promissory Note Bill</em>, <em>Promissory Note Content</em>) print an
-empty page in this version.</p>
+two reports in the <strong>Print</strong> menu print the data of each selected note (<em>Promissory Note Bill</em>)
+and the list of the selected notes with totals per currency (<em>Promissory Note Content</em>). In a
+multi-company database the notes are visible only to the users with access to their <strong>Company</strong>.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<p>Port of 19.0.1.0.10 and 19.0.1.0.11 (dhongu/deltatech#4384):</p>
+<ul>
+<li>New field <em>Company</em> and multi-company restriction: a user sees only the notes of the allowed companies. The
+  upgrade fills the company of the existing notes from the linked invoice, else from the company that is the
+  beneficiary (customer note) or the issuer (vendor note), else with the main company. Check the notes
+  without an invoice if you have several companies.</li>
+<li>The <em>Promissory Note Bill</em> and <em>Promissory Notes Inventory</em> reports no longer print an empty
+  page: the bill shows the data of each selected note, the inventory lists the selected notes
+  with totals per currency.</li>
+<li>The search view has the <em>Not Cashed</em> filter set by default by the menu action, plus <em>Cashed</em>,
+  <em>Cancelled</em>, type filters and grouping.</li>
+<li><em>Set Cashed</em> fills <em>Cashed Amount</em> (the note amount) and <em>Cashed Date</em> (today) when they are empty.
+  In the notification, the due date and the amount are formatted with the user's language and the
+  currency; only the group users with access to the company of the note receive it.</li>
+<li>A cancelled note can be set back to <em>Not Cashed</em> (the cashed amount and date are cleared).
+  <em>Type</em> and <em>Agreement</em> are read-only once the note is no longer <em>Not Cashed</em>.</li>
+<li>The check on the amount (greater than 0) raises a validation error instead of a user error.</li>
+<li>The group is now named <em>Receives BO notifications</em> (translatable); Romanian translation for the <em>BO
+  Cashed</em> subtype; <em>Cashed Amount</em> is no longer labelled "RON" in Romanian.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-04)</span></h2>
 <ul>
 <li>Migration to Odoo 20.0: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">res.bank</code> is gone, so the issuer and beneficiary banks become text fields
