@@ -4,7 +4,7 @@
     "name": "EUDR - Deforestation Regulation (Wood)",
     "summary": "EU Deforestation Regulation 2023/1115: DDS references, origin and "
     "geolocation by lot, printed downstream, 5-year register, TRACES verification",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
