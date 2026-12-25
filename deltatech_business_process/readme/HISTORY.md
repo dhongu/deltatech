@@ -1,3 +1,28 @@
+## 20.0.1.9.17 (2026-12-25)
+
+Port of the 19.0 changes (19.0.1.9.17 – 19.0.1.9.22) that were missing on 20.0.
+
+- The "Start Internal Test" and "Start Integration Test" actions run with the
+  user's own access rights, no longer with `sudo`.
+- Importing test steps matches the process steps by step code, so steps with the
+  same name are no longer mixed up.
+- Approving several developments at once no longer fails; each approved
+  development of a project with a project manager gets its own approval note and
+  notification mail.
+- Git sources of the process library with the same repository name (other owner
+  or host) keep separate checkouts and both appear in the library. Existing
+  checkouts are cloned again once, in a folder named after the full URL.
+- Re-importing a process exported with durations updates the durations of the
+  existing process; the total duration is recomputed when its components change.
+- The "Rejected" filter on developments shows the developments whose approval is
+  rejected.
+- Open Issues get their own code (prefix OI); existing ones without a code
+  receive one on update.
+- "Abandon" is refused for non-administrators and for processes in production or
+  already abandoned, also when called directly.
+- The Open Issue submission mail and the title of the "Import from library"
+  dialog are translated into Romanian.
+
 ## 20.0.1.9.16 (2026-10-22)
 
 - Listed on Odoo Apps as *Business Process Management* (was *Business process*). The technical name `deltatech_business_process` does not change.
