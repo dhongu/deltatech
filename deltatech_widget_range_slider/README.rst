@@ -145,8 +145,12 @@ by inheriting one, and name the "to" field with ``end_field``:
   used. A limit field at 0 is a limit (Odoo numeric fields are never
   empty).
 - When the limits conflict (minimum ≥ maximum) the track is disabled.
-- ``readonly`` on the widget's field shows the interval as text; a
-  read-only "to" field keeps its handle still.
+- ``readonly`` on the widget's field shows the interval as text. A "to"
+  field that is read-only on the model or in the view (also by an
+  expression, e.g. ``readonly="state != 'draft'"``) keeps its handle
+  still.
+- A hidden "to" field does not reliably lock the handle: to lock it,
+  keep the field visible or set ``readonly`` on the widget's field.
 - Typed values (``editable_tooltip``) follow the same rules as the
   handles: they snap to the step, stay within the limits, and "from"
   cannot pass "to". A text that is not a number is dropped and the
@@ -259,6 +263,17 @@ itself changes no view: use the fields of your own project (see
    20.0 and 9.0 – 17.0, the score 70 and the discount 10.0% on the
    right|
 
+8. A "to" field that is read-only in the view keeps its handle still,
+   while the "from" handle still moves. The same happens when
+   ``readonly`` is a fixed value or an expression, or when the field is
+   read-only on the model. Here *Deliver until* is read-only for this
+   contact (``readonly="ref == 'CONTRACT'"``): the right handle cannot
+   take the focus with Tab and does not move with the keyboard or by
+   dragging.
+
+   |Deliver until is read-only with 17.0; in Delivery window the left
+   handle has moved to 10.0 and the right one stayed at 17.0|
+
 .. |Contact form: Opening hours has handles at 7.0 and 20.0 and a scale from 0.0 to 24.0 under its track, Delivery window has handles at 9.0 and 17.0, Customer score a single handle at 70, and Maximum discount a single handle at 10.0% with a scale from 0.0 to 30.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/01_formular_interval.png
 .. |Delivery window after three presses on ArrowRight with a step of 0.5: the left handle is at 10.5 and the text reads 10.5 – 17.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/02_maner_tastatura.png
 .. |Opening hours shortened to 7.0 – 15.0 and Delivery window 9.0 – 15.0, its right handle at the end of the track, at the closing hour| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/03_limite_din_program.png
@@ -266,9 +281,17 @@ itself changes no view: use the fields of your own project (see
 .. |Editable contact list: the edited row has the track with handles at 8.0 and 14.0, the other rows show only their interval, such as 9.0 – 17.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/05_lista_editabila.png
 .. |Maximum discount: 12.3 typed in the tooltip above the handle and confirmed with Enter, snapped to the step of 0.5; the tooltip shows 12.5% and the text on the right 12.5%| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/06_tooltip_editabil.png
 .. |Contact form on a phone: Opening hours, Delivery window, Customer score and Maximum discount with large handles, the Opening hours scale with fewer labels (0.0, 6.0, ..., 24.0), the intervals 7.0 – 20.0 and 9.0 – 17.0, the score 70 and the discount 10.0% on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/07_mobil_formular.png
+.. |Deliver until is read-only with 17.0; in Delivery window the left handle has moved to 10.0 and the right one stayed at 17.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_widget_range_slider/static/description/en/08_pana_la_doar_citire.png
 
 Changelog
 =========
+
+19.0.1.1.1 (2026-12-25)
+-----------------------
+
+- Fixed: ``readonly`` set in the view on the "to" field, as a fixed
+  value or an expression, now keeps its handle still. The "to" value is
+  still saved when the field is not in the view.
 
 19.0.1.1.0 (2026-12-12)
 -----------------------
