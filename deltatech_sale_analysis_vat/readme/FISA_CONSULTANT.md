@@ -24,7 +24,8 @@ emisă pentru un bon fiscal existent e marcată (**Factură la bon fiscal**), ia
 filtra după existența facturii (**Bonuri fără factură** / **Bonuri cu factură**). Astfel, cifra de
 afaceri a perioadei, fără dublare, este:
 
-> **Analiză comenzi (POS)** filtrată pe *Bonuri fără factură* + **Analize facturi** pentru clienți.
+> **Analiză comenzi (POS)**, toate bonurile neanulate + **Analize facturi** pentru clienți, cu filtrul
+> **Facturi fără bon fiscal**.
 
 Pe bonuri, cota de TVA este cea **aplicată efectiv** vânzării, după poziția fiscală a bonului: un
 bon cu poziția fiscală *Regimul extracomunitar* apare la *TVA Scutit*, nu la cota de 21% a
@@ -42,14 +43,18 @@ produsului.
   de TVA (D300); pentru declarații se folosesc rapoartele fiscale ale localizării.
 - Factura emisă pentru un bon fiscal nu este o vânzare nouă: valoarea ei e deja în bonul fiscal.
   De aceea modulul o marchează, ca să poată fi exclusă la însumarea cu vânzările de la casă.
+- În Odoo 20, la închiderea sesiunii de casă, Odoo creează un document de vânzare pentru toate
+  bonurile nefacturate (seria POSC în jurnalul casei). Documentul apare în **Analize facturi**, iar
+  bonurile lui trec la **Facturat** = *Da* în **Analiză comenzi**. Modulul îl marchează și pe el ca
+  **Factură la bon fiscal**.
 
 ## 3. Utilizatori și roluri
 
 | Rol | Ce face | Drepturi recomandate la testare |
 |---|---|---|
-| Contabil / manager | Citește **Analize facturi** pe cote de TVA | **Facturare: Facturare** sau **Contabilitate: Contabil** |
+| Contabil / manager | Citește **Analize facturi** pe cote de TVA | **Contabilitate: Facturare** (în Enterprise și **Contabilitate: Contabil**) |
 | Responsabil magazin | Citește **Analiză comenzi** (Punct de vânzare) pe cote de TVA | **Punct de vânzare: Administrator** |
-| Consultant | Configurează pozițiile fiscale și taxele | **Contabilitate: Administrator** |
+| Consultant | Configurează pozițiile fiscale, taxele și punctul de vânzare | **Contabilitate: Administrator** și rolul **Administrator** (pentru setările casei) |
 
 ## 4. Conturi și date implicate
 
@@ -68,6 +73,8 @@ Date minime pentru demo (cele din capturi), pe compania **Demo Magazin SRL**, î
 | Bon 2, fără factură, poziția fiscală *Regimul extracomunitar* | Alpen Kaffee GmbH (Elveția) | 1 × Espressor automat la 1.200 lei | 0% EX G (produsul are 21% G) |
 | Bon 3, facturat | Cafeneaua Veche SRL | 2 × Cafea boabe 1 kg | 21% G |
 | Factură client | Cafeneaua Veche SRL | 2 × Espressor automat la 1.200 lei | 21% G |
+
+În capturi, sesiunea de casă este **deschisă**: bonurile nefacturate apar încă la **Facturat** = *Nu*.
 
 ## 5. Configurare inițială
 
@@ -109,8 +116,8 @@ clientului *Alpen Kaffee GmbH*):
 ### Pasul 3 — Analiza vânzărilor de la casă pe cote de TVA
 
 Deschideți **Punct de vânzare → Raportare → Comenzi** (*Analiză comenzi*), vizualizarea **Pivot**,
-și grupați rândurile după **Cotă TVA** (meniul **Grupare după**). În captură, coloanele sunt
-grupate după **Facturat**.
+și grupați rândurile după **Cotă TVA** (meniul **Grupează după**). Lăsați filtrul implicit **Nu este anulat**. În captură, coloanele sunt
+grupate după **Facturat**, iar sesiunea de casă este deschisă.
 
 1. **Găsiți pe ecran** — câte un rând pentru fiecare cotă de TVA (*TVA 21%*, *TVA Scutit*) și, pe
    coloane, bonurile nefacturate (*Nu*) și cele facturate (*Da*), cu **Subtotal fără Taxe** și
@@ -120,10 +127,15 @@ grupate după **Facturat**.
      nu pe *TVA 21%*;
    - pe *TVA 21%*, bonurile nefacturate au 207,00 lei fără TVA (250,47 lei cu TVA), iar bonul
      facturat 138,00 lei fără TVA;
-   - filtrul **Bonuri fără factură** (meniul **Filtre**) lasă doar coloana bonurilor nefacturate:
-     acestea sunt vânzările de la casă care **nu** apar în analiza facturilor.
-3. **Mergeți mai departe** — cu filtrul **Bonuri fără factură**, notați totalul pe fiecare cotă;
-   el se adună cu totalul din analiza facturilor (pasul 4).
+   - după închiderea sesiunii, toate bonurile ei trec în coloana *Da*, fiindcă Odoo le leagă de
+     documentul de închidere. Totalul pe fiecare cotă nu se schimbă;
+   - filtrul **Bonuri fără factură** (meniul **Filtre**) arată doar bonurile care nu sunt încă în
+     analiza facturilor. După închiderea sesiunii, el nu mai arată bonurile ei;
+   - comenzile neplătite (starea *Nou(ă)*) intră și ele în raport. Finalizați-le sau anulați-le
+     înainte de a citi totalul.
+3. **Mergeți mai departe** — notați totalul tuturor bonurilor pe fiecare cotă (coloana **Total**:
+   345,00 lei la *TVA 21%* și 1.200,00 lei la *TVA Scutit*, fără TVA). El se adună cu facturile fără
+   bon fiscal (pasul 4).
 
 ![Analiză comenzi în pivot, cu filtrul Nu este anulat: rândurile TVA 21% și TVA Scutit, coloanele Nu și Da după Facturat, cu Subtotal fără Taxe și Preț total; TVA 21% are 207,00 și 250,47 la Nu, 138,00 și 166,98 la Da; TVA Scutit are 1.200,00 și 1.200,00 la Nu](../static/description/03_analiza_pos_pe_cota_tva.png)
 
@@ -139,19 +151,24 @@ fiscal**.
 2. **Verificați** —
    - factura emisă pentru bonul 3 (138,00 lei fără TVA) este în coloana facturilor la bon fiscal:
      valoarea ei e deja în bonul fiscal, deci în pasul 3 apare la bonurile facturate;
-   - factura obișnuită (2.400,00 lei fără TVA) este în coloana facturilor care nu țin de un bon.
-3. **Mergeți mai departe** — cifra de afaceri a perioadei pe fiecare cotă = totalul din pasul 3 cu
-   filtrul **Bonuri fără factură** + totalul tuturor facturilor clienți din acest raport. În
-   exemplu, fără TVA: la *TVA 21%*, 207,00 + 2.400,00 + 138,00 = 2.745,00 lei; la *TVA Scutit*,
-   1.200,00 lei. Pentru a vedea doar facturile care nu dublează un bon, folosiți filtrul
-   **Facturi fără bon fiscal**.
+   - factura obișnuită (2.400,00 lei fără TVA) este în coloana facturilor care nu țin de un bon;
+   - după închiderea sesiunii, în coloana *Da* apare și documentul de închidere, cu bonurile
+     nefacturate pe cotele lor.
+3. **Mergeți mai departe** — aplicați filtrul **Facturi fără bon fiscal**. Cifra de afaceri a perioadei pe
+   fiecare cotă = totalul bonurilor din pasul 3 + totalul facturilor rămase aici. În exemplu, fără
+   TVA: la *TVA 21%*, 345,00 + 2.400,00 = 2.745,00 lei; la *TVA Scutit*, 1.200,00 lei. Rezultatul
+   este același înainte și după închiderea sesiunii.
+
+**Atenție:** nu adunați **Bonuri fără factură** cu toate facturile clienți. Dacă un bon se facturează
+după închiderea sesiunii, el apare și în factura lui, și în documentul de închidere, deci s-ar număra
+de două ori.
 
 ![Analiza Facturilor în pivot, cu filtrele Facturat și Clienți: rândul TVA 21%, coloanele Nu și Da după Factură la bon fiscal, cu Valoare fără taxe și Total; la Nu 2.400,00 și 2.904,00, la Da 138,00 și 166,98](../static/description/04_analiza_facturi_pe_cota_tva.png)
 
 ### Note de monografie și raportare
 
-Modulul nu generează note contabile. Rapoartele citesc taxele de pe liniile facturilor (cele
-contabilizate) și, pe bonuri, taxa aplicată după poziția fiscală a bonului. Cota unui bon se
+Modulul nu generează note contabile. Rapoartele citesc taxele de pe liniile facturilor
+(filtrul implicit **Facturat** exclude ciornele) și, pe bonuri, taxa aplicată după poziția fiscală a bonului. Cota unui bon se
 reține la crearea bonului: o modificare ulterioară a configurației pozițiilor fiscale nu schimbă
 cota bonurilor deja emise. Cota se recalculează doar dacă se modifică taxele liniei sau poziția
 fiscală a bonului însuși.
@@ -170,7 +187,7 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
 
 - cota de TVA a fiecărei linii de factură și de bon, inclusiv înlocuirea făcută de poziția fiscală
   a bonului;
-- marcarea facturilor emise pentru un bon fiscal.
+- marcarea facturilor emise pentru un bon fiscal și a documentelor de închidere a sesiunii.
 
 **Ce rămâne manual:**
 
@@ -179,7 +196,7 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
 
 ## 8. Verificări pentru consultant
 
-- [ ] În **Analiză comenzi** și în **Analize facturi**, meniul **Grupare după** are **Cotă TVA** și
+- [ ] În **Analiză comenzi** și în **Analize facturi**, meniul **Grupează după** are **Cotă TVA** și
       **TVA**.
 - [ ] Un bon cu poziția fiscală *Regimul extracomunitar* apare la *TVA Scutit*, nu la cota
       produsului.
@@ -187,8 +204,10 @@ Declarațiile fiscale (D300, D394, SAF-T) nu sunt influențate.
       la cota produsului.
 - [ ] Un produs cu taxă fixă (ex. taxa verde) și TVA 21% apare o singură dată, la *TVA 21%*.
 - [ ] Factura emisă din bon e marcată **Factură la bon fiscal**; o factură obișnuită nu.
-- [ ] Filtrul **Bonuri fără factură** exclude bonurile facturate și pe cele anulate.
-- [ ] Suma *Bonuri fără factură* + *toate facturile clienți* dă cifra de afaceri fără dublare.
+- [ ] Cu sesiunea deschisă, filtrul **Bonuri fără factură** exclude bonurile facturate și pe cele
+      anulate. După închidere, nu mai arată bonurile sesiunii.
+- [ ] Suma *toate bonurile neanulate* + *Facturi fără bon fiscal* dă cifra de afaceri fără dublare,
+      aceeași înainte și după închiderea sesiunii.
 - [ ] Schimbarea ulterioară a taxelor unei poziții fiscale nu mută bonurile deja emise pe altă
       cotă.
 
@@ -200,7 +219,8 @@ Modulul nu ridică mesaje de eroare proprii. Situațiile care derutează:
 |---|---|---|
 | Un bon apare la cota produsului, deși clientul e scutit | Bonul nu are poziție fiscală: poziția fiscală a clientului se aplică la casă doar dacă e permisă în punctul de vânzare | Adăugați poziția fiscală în **Taxe flexibile → Permis**, în setările punctului de vânzare; bonurile deja emise rămân pe cota cu care au fost vândute |
 | Un rând fără cotă de TVA în raport | Linia nu are nicio taxă procentuală (produs fără taxe sau taxă eliminată de poziția fiscală) | Verificați taxele produsului și ale poziției fiscale |
-| Cifra de afaceri iese mai mare decât în contabilitate | Au fost adunate toate bonurile cu toate facturile, iar facturile la bon fiscal sunt numărate de două ori | Folosiți filtrul **Bonuri fără factură** în **Analiză comenzi** |
+| Cifra de afaceri iese mai mare decât în contabilitate | Au fost adunate toate bonurile cu toate facturile, iar facturile la bon fiscal sunt numărate de două ori | Folosiți filtrul **Facturi fără bon fiscal** în **Analize facturi** |
+| **Bonuri fără factură** nu arată nimic | Sesiunile de casă sunt închise: Odoo leagă bonurile de documentul de închidere | Citiți toate bonurile, fără acest filtru, și adunați **Facturi fără bon fiscal** |
 
 ## 10. Capturi de ecran
 
@@ -227,14 +247,19 @@ Regenerare:
 
 ## 11. Observații pentru manual
 
-Păstrați regula de citire a cifrei de afaceri: **bonurile fără factură** din *Analiză comenzi* plus
-**toate facturile clienți** din *Analize facturi*. Fără filtrul pe bonuri, vânzările facturate din
-bon apar de două ori.
+Păstrați regula de citire a cifrei de afaceri: **toate bonurile neanulate** din *Analiză comenzi* plus
+**facturile fără bon fiscal** din *Analize facturi*. Fără filtrul pe facturi, vânzările de la casă apar
+de două ori.
 
 Insistați pe faptul că, la bonuri, cota de TVA este cea **aplicată**, după poziția fiscală a
 bonului, și că ea rămâne cea din momentul vânzării.
 
 ### Limitări cunoscute
+
+- După închiderea sesiunii, rapoartele nu mai deosebesc un bon facturat clientului de un bon cuprins
+  doar în documentul de închidere: ambele au **Facturat** = *Da*.
+- Dacă toate bonurile unei sesiuni se facturează după închidere, documentul de închidere nu mai are
+  bonuri legate și apare la **Facturi fără bon fiscal**. Scădeți-l manual din total.
 
 - Dacă poziția fiscală înlocuiește o taxă cu mai multe taxe procentuale, linia apare la prima
   dintre ele (după secvența taxelor).

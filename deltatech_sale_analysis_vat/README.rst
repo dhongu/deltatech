@@ -53,9 +53,17 @@ deposit return scheme) are ignored, so every line keeps at most one VAT
 rate (none when the line has no percentage tax, e.g. when the fiscal
 position removes it) and no line is duplicated in the reports.
 
-Turnover of a period, without duplication, is the Point of Sale Analysis
-filtered on "Receipts without Invoice" plus the whole Invoice Analysis
-for customer invoices.
+Turnover of a period, without duplication, is the whole Point of Sale
+Analysis (receipts not cancelled) plus the Invoice Analysis for customer
+invoices filtered on "Invoices without Fiscal Receipt".
+
+When a Point of Sale session is closed, Odoo 20 creates one sales
+document for its receipts without an invoice. That document is flagged
+as **Invoice for Fiscal Receipt** too, and its receipts become invoiced,
+so **Receipts without Invoice** only shows the receipts of the sessions
+still open. If all the receipts of a session are invoiced after it was
+closed, its closing document is no longer linked to a receipt and has to
+be left out by hand.
 
 **Table of contents**
 
@@ -112,9 +120,14 @@ columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and
 Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for
 a receipt|
 
-**Turnover of a period, without duplication:** the Orders Analysis
-filtered on *Receipts without Invoice*, plus the whole Invoices Analysis
-for customer invoices.
+**Turnover of a period, without duplication:** the whole Orders Analysis
+(receipts not cancelled), plus the Invoices Analysis for customer
+invoices filtered on *Invoices without Fiscal Receipt*.
+
+The screenshots show an open session. When the session is closed, Odoo
+creates one sales document for its receipts without an invoice: they
+move to *Invoiced* = Yes, and the document is flagged as a fiscal
+receipt invoice. The turnover above does not change.
 
 .. |Tax 0% EX G, type Sales, 0%: Fiscal Position Extra-Community Regime and Replaces 19% G, 21% G, 9% G, 11% G, 5% G and 0% G, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_analysis_vat/static/description/en/01_taxa_export_inlocuieste_21.png
 .. |Paid Point of Sale order of customer Alpen Kaffee GmbH: Fiscal Position Extra-Community Regime highlighted; the Espressor automat line at 1,200.00 lei with tax 0% EX G highlighted; Taxes 0.00 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_sale_analysis_vat/static/description/en/02_bon_pos_regim_extracomunitar.png

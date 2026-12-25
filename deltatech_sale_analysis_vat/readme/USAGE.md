@@ -32,5 +32,9 @@ invoice issued for a fiscal receipt is flagged: its value is already in the rece
 
 ![Invoices Analysis pivot, filters Invoiced and Customers: row VAT 21%, columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for a receipt](static/description/en/04_analiza_facturi_pe_cota_tva.png)
 
-**Turnover of a period, without duplication:** the Orders Analysis filtered on *Receipts
-without Invoice*, plus the whole Invoices Analysis for customer invoices.
+**Turnover of a period, without duplication:** the whole Orders Analysis (receipts not cancelled),
+plus the Invoices Analysis for customer invoices filtered on *Invoices without Fiscal Receipt*.
+
+The screenshots show an open session. When the session is closed, Odoo creates one sales document
+for its receipts without an invoice: they move to *Invoiced* = Yes, and the document is flagged as a
+fiscal receipt invoice. The turnover above does not change.

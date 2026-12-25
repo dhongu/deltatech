@@ -75,8 +75,14 @@ tax is reported under the exempt rate, not under the product's 21%.</p>
 scheme) are ignored, so every line keeps at most one VAT rate (none when the line
 has no percentage tax, e.g. when the fiscal position removes it) and no line is
 duplicated in the reports.</p>
-<p>Turnover of a period, without duplication, is the Point of Sale Analysis filtered on
-"Receipts without Invoice" plus the whole Invoice Analysis for customer invoices.</p>
+<p>Turnover of a period, without duplication, is the whole Point of Sale Analysis (receipts not
+cancelled) plus the Invoice Analysis for customer invoices filtered on "Invoices without Fiscal
+Receipt".</p>
+<p>When a Point of Sale session is closed, Odoo 20 creates one sales document for its receipts without
+an invoice. That document is flagged as <strong>Invoice for Fiscal Receipt</strong> too, and its receipts become
+invoiced, so <strong>Receipts without Invoice</strong> only shows the receipts of the sessions still open. If
+all the receipts of a session are invoiced after it was closed, its closing document is no longer
+linked to a receipt and has to be left out by hand.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
@@ -138,8 +144,11 @@ invoice issued for a fiscal receipt is flagged: its value is already in the rece
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Invoices Analysis pivot, filters Invoiced and Customers: row VAT 21%, columns No and Yes by Fiscal Receipt Invoice, with Untaxed Amount and Total; 2,400.00 on the regular invoice, 138.00 on the invoice issued for a receipt</span>
   </div>
 </div>
-<p><strong>Turnover of a period, without duplication:</strong> the Orders Analysis filtered on <em>Receipts
-without Invoice</em>, plus the whole Invoices Analysis for customer invoices.</p>
+<p><strong>Turnover of a period, without duplication:</strong> the whole Orders Analysis (receipts not cancelled),
+plus the Invoices Analysis for customer invoices filtered on <em>Invoices without Fiscal Receipt</em>.</p>
+<p>The screenshots show an open session. When the session is closed, Odoo creates one sales document
+for its receipts without an invoice: they move to <em>Invoiced</em> = Yes, and the document is flagged as a
+fiscal receipt invoice. The turnover above does not change.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>

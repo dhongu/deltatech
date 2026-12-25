@@ -23,5 +23,12 @@ scheme) are ignored, so every line keeps at most one VAT rate (none when the lin
 has no percentage tax, e.g. when the fiscal position removes it) and no line is
 duplicated in the reports.
 
-Turnover of a period, without duplication, is the Point of Sale Analysis filtered on
-"Receipts without Invoice" plus the whole Invoice Analysis for customer invoices.
+Turnover of a period, without duplication, is the whole Point of Sale Analysis (receipts not
+cancelled) plus the Invoice Analysis for customer invoices filtered on "Invoices without Fiscal
+Receipt".
+
+When a Point of Sale session is closed, Odoo 20 creates one sales document for its receipts without
+an invoice. That document is flagged as **Invoice for Fiscal Receipt** too, and its receipts become
+invoiced, so **Receipts without Invoice** only shows the receipts of the sessions still open. If
+all the receipts of a session are invoiced after it was closed, its closing document is no longer
+linked to a receipt and has to be left out by hand.
