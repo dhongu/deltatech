@@ -2,13 +2,24 @@
 # See README.rst file on addons root folder for license details
 
 
+import logging
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
-from odoo.tools import float_compare
+from odoo.tools import SQL, float_compare
 from odoo.tools.safe_eval import safe_eval
+from odoo.tools.sql import column_exists, create_column
+
+_logger = logging.getLogger(__name__)
+
+COST_REFRESH_BATCH = 500
 
 # Line values that only the users allowed to change the price may set
 PRICE_FIELDS = ("price_unit", "discount")
+
+# What the below-cost check compares
+MARGIN_FIELDS = ("price_unit", "technical_price_unit", "price_reduce_taxexcl", "purchase_price", "product_uom_qty")
 
 
 class SaleOrder(models.Model):
@@ -17,6 +28,8 @@ class SaleOrder(models.Model):
     price_warning_message = fields.Char(compute="_compute_price_warning_message")
 
     can_change_price = fields.Boolean(compute="_compute_can_change_price")
+
+    sale_margin_current_cost = fields.Boolean(related="company_id.sale_margin_current_cost")
 
     @api.depends("user_id")
     def _compute_can_change_price(self):
@@ -56,6 +69,8 @@ class SaleOrder(models.Model):
 
     # la validare se verifica pretul de vanzare
     def action_confirm(self):
+        # before the confirmation: the margin check that follows has to see the cost of today
+        self.filtered(lambda order: order.state in ("draft", "sent")).order_line._refresh_current_cost()
         res = super().action_confirm()
         if self.env.context.get("ignore_price_check", False):
             return res
@@ -66,11 +81,22 @@ class SaleOrder(models.Model):
             order._post_margin_warning()
         get_param = self.env["ir.config_parameter"].sudo().get_param
         check_on_validate = safe_eval(get_param("sale.margin_limit_check_validate", "0"))
-        if check_on_validate:
-            for order in self:
+        for order in self:
+            # with the cost of today, the cost may have changed since the price was accepted
+            if check_on_validate or order.company_id.sale_margin_current_cost:
                 for line in order.order_line:
                     line.with_context(call_from_action_confirm=True).check_sale_price()
         return res
+
+    def action_refresh_current_cost(self):
+        """Bring the undelivered lines to the cost of today, the costs typed by hand included."""
+        if not self.env.user.has_group("deltatech_sale_margin.group_sale_margin"):
+            raise AccessError(self.env._("You are not allowed to update the cost of the sale order lines."))
+        self.check_access("write")
+        lines = self.order_line.sudo()
+        lines.filtered("purchase_price_manual").purchase_price_manual = False
+        lines._refresh_current_cost()
+        return True
 
     def _post_margin_warning(self):
         """Log the below-cost decision once, when the order is confirmed.
@@ -111,6 +137,35 @@ class SaleOrderLine(models.Model):
         compute="_compute_margin_below_limit",
         help="The margin of this line is under the configured margin limit.",
     )
+
+    purchase_price_manual = fields.Boolean(
+        string="Manual cost",
+        compute="_compute_purchase_price_manual",
+        store=True,
+        readonly=False,
+        precompute=True,
+        copy=False,
+        help="The cost of this line was typed by hand: it is not replaced by the cost of today.",
+    )
+
+    def _auto_init(self):
+        # the column is empty for the existing lines; without it the update would compute them all
+        if not column_exists(self.env.cr, "sale_order_line", "purchase_price_manual"):
+            create_column(self.env.cr, "sale_order_line", "purchase_price_manual", "boolean")
+        return super()._auto_init()
+
+    @api.depends("product_id", "product_uom_id", "currency_id", "company_id")
+    def _compute_purchase_price_manual(self):
+        """The same triggers as the native cost: a cost typed for another product, unit or
+        currency says nothing about this one."""
+        self.purchase_price_manual = False
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        lines = super().create(vals_list)
+        typed = [line.id for line, vals in zip(lines, vals_list, strict=True) if "purchase_price" in vals]
+        self.browse(typed)._mark_manual_cost()
+        return lines
 
     # Not stored: it depends on a company setting and on a system parameter, and
     # storing it would mean recomputing every historical line whenever either of
@@ -348,12 +403,31 @@ class SaleOrderLine(models.Model):
     def write(self, vals):
         self._check_price_change(vals)
         res = super().write(vals)
+        if "purchase_price" in vals and "purchase_price_manual" not in vals:
+            self._mark_manual_cost()
         get_param = self.env["ir.config_parameter"].sudo().get_param
         check_on_validate = safe_eval(get_param("sale.margin_limit_check_validate", "0"))
-        if not check_on_validate:
+        if not check_on_validate and self._margin_check_needed(vals):
             for line in self.filtered(lambda li: li._margin_check_mode() == "block"):
                 line.check_sale_price()
         return res
+
+    def _margin_check_needed(self, vals):
+        """Can the written fields change the price or the cost of the line?
+
+        The cost may have gone over the price after the sale; the description or the analytic
+        distribution of such a line can still be edited.
+        """
+        for name in vals:
+            field = self._fields.get(name)
+            if not field:
+                continue
+            if name in MARGIN_FIELDS or any(
+                dependent.model_name == self._name and dependent.name in MARGIN_FIELDS
+                for dependent in self.pool.get_dependent_fields(field)
+            ):
+                return True
+        return False
 
     def _price_check_lines(self):
         """The lines whose price can be checked now.
@@ -444,3 +518,178 @@ class SaleOrderLine(models.Model):
                     else:
                         message = self.env._("Sale %s below margin.") % line.product_id.name
                         line.order_id.message_post(body=message)
+
+    def _mark_manual_cost(self):
+        """Mark the lines whose written cost is not the one the system gives.
+
+        The form sends the cost of a new line, or of a line with another product, even when
+        nobody typed it, so the presence of the value is not enough.
+        """
+        digits = self.env["decimal.precision"].precision_get("Product Price")
+        for line in self.sudo().filtered(lambda li: li.product_id and li._uses_current_cost()):
+            computed = line.new(
+                {
+                    "order_id": line.order_id.id,
+                    "product_id": line.product_id.id,
+                    "product_uom_id": line.product_uom_id.id,
+                    "product_uom_qty": line.product_uom_qty,
+                }
+            ).purchase_price
+            manual = bool(float_compare(line.purchase_price, computed, precision_digits=digits))
+            if line.purchase_price_manual != manual:
+                line.purchase_price_manual = manual
+
+    def _compute_field_value(self, field):
+        # Here and not in `_compute_purchase_price`, which other modules override too: whatever the
+        # order of the overrides, the confirmation must not replace a cost typed by hand.
+        lines = self
+        if field.name == "purchase_price":
+            lines = self.filtered(lambda line: not line._keeps_manual_cost())
+        return super(SaleOrderLine, lines)._compute_field_value(field)
+
+    def _keeps_manual_cost(self):
+        """The cost typed by hand holds from the confirmation until the first delivery, which
+        brings the real cost."""
+        self.ensure_one()
+        return bool(
+            self.id
+            and self.purchase_price_manual
+            and self._uses_current_cost()
+            and self.move_ids
+            and self.product_uom_id.compare(self.qty_delivered, 0.0) <= 0
+        )
+
+    def _uses_current_cost(self):
+        self.ensure_one()
+        return (self.company_id or self.order_id.company_id).sale_margin_current_cost
+
+    def _cost_refresh_allowed(self):
+        """Hook: return False to keep the cost of the line, e.g. while a price approval is pending."""
+        self.ensure_one()
+        return True
+
+    def _is_current_cost_line(self):
+        """Something is still to be delivered and to be invoiced on the line."""
+        self.ensure_one()
+        if (
+            self.display_type
+            or not self.product_id
+            or self.is_downpayment
+            or self.is_expense
+            or self.purchase_price_manual
+            or self.state not in ("draft", "sent", "sale")
+            or not self._uses_current_cost()
+        ):
+            return False
+        uom = self.product_uom_id
+        return (
+            uom.compare(self.qty_delivered, self.product_uom_qty) < 0
+            and uom.compare(self.qty_invoiced, self.product_uom_qty) < 0
+            and self._cost_refresh_allowed()
+        )
+
+    def _refresh_current_cost(self):
+        """Recompute the cost of the undelivered lines with the cost of today.
+
+        Through the computation of the field, not through `write`: the rules of the other modules
+        (kits, last purchase price) apply, and neither the below-cost check nor the lock of the
+        order stands in the way.
+        """
+        lines = self.sudo().filtered(lambda line: line._is_current_cost_line())
+        if not lines:
+            return lines
+        field = self._fields["purchase_price"]
+        field.compute_value(lines)
+        with self.env.protecting([field], lines):
+            for line in lines:
+                line._refresh_standard_cost()
+        lines.modified(["purchase_price"])
+        return lines
+
+    def _refresh_standard_cost(self):
+        """`sale_stock_margin` leaves alone a confirmed line at standard cost; take the cost of
+        today for what is still to be delivered."""
+        self.ensure_one()
+        line = self.with_company(self.company_id)
+        product = line.product_id
+        if product.categ_id and product.categ_id.property_cost_method != "standard":
+            return
+        # the moves of a kit are those of its components: its product card has no usable cost
+        if not line.has_valued_move_ids() or line.move_ids.product_id != product:
+            return
+        cost = product.standard_price
+        delivered = max(line.qty_delivered, 0.0)
+        done_moves = line.move_ids.filtered(lambda move: move.state == "done")
+        if delivered and done_moves:
+            remaining = max(line.product_uom_qty - delivered, 0.0)
+            cost = (delivered * done_moves._get_price_unit_delivery() + remaining * cost) / (delivered + remaining)
+        cost = product.uom_id._compute_price(cost, line.product_uom_id)
+        self.purchase_price = line._convert_to_sol_currency(cost, product.cost_currency_id)
+
+    @api.model
+    def _current_cost_line_ids(self, company):
+        """The open lines of the company, inside the age limits, the newest first."""
+        now = fields.Datetime.now()
+        domains = []
+        for states, days in (
+            (("draft", "sent"), company.sale_margin_quotation_days),
+            (("sale",), company.sale_margin_order_days),
+        ):
+            if days > 0:
+                domains.append(
+                    fields.Domain("state", "in", states)
+                    & fields.Domain("order_id.date_order", ">=", now - timedelta(days=days))
+                )
+        if not domains:
+            return []
+        domain = fields.Domain.OR(domains) & fields.Domain(
+            [
+                ("company_id", "=", company.id),
+                ("display_type", "=", False),
+                ("product_id", "!=", False),
+                ("purchase_price_manual", "=", False),
+            ]
+        )
+        query = self.sudo()._search(domain, order="id desc")
+        for name in ("qty_delivered", "qty_invoiced"):
+            query.add_where(
+                SQL(
+                    "COALESCE(%s, 0) < %s",
+                    SQL.identifier(self._table, name),
+                    SQL.identifier(self._table, "product_uom_qty"),
+                )
+            )
+        return list(query)
+
+    @api.model
+    def _cron_refresh_current_cost(self):
+        """Nightly refresh, in batches. A line that fails is logged and skipped."""
+        cron = self.env["ir.cron"]
+        batches = []
+        for company in self.env["res.company"].sudo().search([("sale_margin_current_cost", "=", True)]):
+            line_ids = self._current_cost_line_ids(company)
+            batches += [line_ids[i : i + COST_REFRESH_BATCH] for i in range(0, len(line_ids), COST_REFRESH_BATCH)]
+        for index, batch in enumerate(batches, start=1):
+            lines = self.sudo().browse(batch)
+            if not lines._refresh_current_cost_safe():
+                for line in lines:
+                    line._refresh_current_cost_safe(log=True)
+            self.env.invalidate_all()
+            if not cron._commit_progress(len(batch)) and index < len(batches):
+                _logger.warning(
+                    "Sale cost refresh: out of time, %s of %s batches done; lower the age limits.",
+                    index,
+                    len(batches),
+                )
+                break
+
+    def _refresh_current_cost_safe(self, log=False):
+        try:
+            with self.env.cr.savepoint():
+                self._refresh_current_cost()
+                self.env.flush_all()
+        except Exception:
+            if log:
+                _logger.exception("Sale cost refresh: line %s skipped", self.id)
+            return False
+        return True

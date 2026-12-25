@@ -71,6 +71,8 @@ unit families - Odoo 19 converts any pair of units by their absolute factors,
 so a wrong <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">uom_id</code> would otherwise report every line as below cost.</li>
 <li>Cost price on the customer invoice lines, from the delivery (or the product cost), and a
 warning/error on the invoice when the price is below it</li>
+<li>Optional, per company: the cost of the undelivered lines follows the cost of the product, on
+confirmation, with a button and every night. A cost typed by hand is kept</li>
 <li>Profit report on the posted customer invoices (Sales &gt; Reporting), with the cost, the profit,
 the markup and the margin; other sources can be added (POS orders, with
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_margin_pos</code>)</li>
@@ -91,7 +93,7 @@ no rights to sell below margin/purchase price can still create draft sale orders
 <p><strong>Step 1 &#8212; Choose the policy</strong></p>
 <p>Go to <strong>Settings &#8594; Sales &#8594; Pricing &#8594; Selling below cost</strong>. Pick one of:</p>
 <ul>
-<li><strong>Block the sale</strong> (default): a price below cost cannot be saved. Confirming the order does not check the cost again, so an order can be confirmed below cost if the cost went up after the line was entered. To check at that moment, use Step 3.</li>
+<li><strong>Block the sale</strong> (default): a price below cost cannot be saved. Confirming the order does not check the cost again, so an order can be confirmed below cost if the cost went up after the line was entered. To check at that moment, use Step 3 or Step 4.</li>
 <li><strong>Warn only</strong>: the line is flagged and the order can still be confirmed.</li>
 <li><strong>No check</strong>: nothing is flagged or blocked.</li>
 </ul>
@@ -109,15 +111,24 @@ no rights to sell below margin/purchase price can still create draft sale orders
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Selling below cost policy and margin limit in Settings &#8594; Sales &#8594; Pricing</span>
   </div>
 </div>
-<p><strong>Step 4 &#8212; Repeat for every company</strong></p>
-<p>The policy is stored per company. A newly created company starts on <strong>Block the sale</strong>.</p>
-<p><strong>Step 5 &#8212; Check user groups</strong></p>
+<p><strong>Step 4 &#8212; Optional: today's cost on undelivered lines</strong></p>
+<p>By default the cost of a quotation stays the one of the day the line was added. Tick <strong>Today's cost on undelivered lines</strong>, in <strong>Settings &#8594; Sales &#8594; Pricing</strong>, to make it follow the cost of the product:</p>
+<ul>
+<li>when the order is confirmed; on the <strong>Block the sale</strong> policy the price is then checked against the new cost;</li>
+<li>with the <strong>Update Cost</strong> button on the order, for the users who can see the cost;</li>
+<li>every day, through the scheduled action <em>Sale: update the cost of the undelivered lines</em>. It is installed inactive: activate it in <strong>Settings &#8594; Technical &#8594; Scheduled Actions</strong>.</li>
+</ul>
+<p>The scheduled action updates the quotations of the last 90 days and the confirmed orders of the last 365 days. Change the limits under the same setting; 0 leaves out that kind of document.</p>
+<p>Lines entirely delivered or entirely invoiced are not touched. A cost typed by hand, after the setting is on, is kept until the delivery; the <strong>Update Cost</strong> button or a change of product, unit or currency replaces it.</p>
+<p><strong>Step 5 &#8212; Repeat for every company</strong></p>
+<p>The policy and the cost setting are stored per company. A newly created company starts on <strong>Block the sale</strong>.</p>
+<p><strong>Step 6 &#8212; Check user groups</strong></p>
 <ul>
 <li><em>Show purchase price on sale order lines and customer invoice</em>: users without it do not see cost and margin on the order and invoice forms, nor the <strong>Profit Analysis</strong> report. The columns are hidden on the screen only: these users can still read the figures through an export, the API or the margin measure in Sales Analysis. Keep regular salespeople out of this group. The Sales administrators also see the report and can recompute the cost.</li>
 <li><em>Sell below the purchase price</em> and <em>Sell below margin limit</em>: members can go past the block (a note remains in the chatter).</li>
 <li><em>No change price on sale order</em>: price and discount become read-only.</li>
 </ul>
-<p><strong>Step 6 &#8212; Fill in the purchase cost on products</strong></p>
+<p><strong>Step 7 &#8212; Fill in the purchase cost on products</strong></p>
 <p>Without a cost (or with cost 0) there is nothing to compare and no warning is shown.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -167,6 +178,7 @@ no rights to sell below margin/purchase price can still create draft sale orders
 </div>
 <p><strong>Step 3 &#8212; Confirm the order</strong></p>
 <p>Click <strong>Confirm</strong>. On the <strong>Warn only</strong> policy, the order chatter receives one note listing the lines sold below cost and the margin of each. The note is written once, at confirmation, not on every price correction.</p>
+<p>If <strong>Today's cost on undelivered lines</strong> is on, the lines take the cost of today before the check, so the margin and the note show the current cost. To update the cost earlier or later, click <strong>Update Cost</strong> on the order. This button also replaces the costs typed by hand; the optional column <strong>Manual cost</strong> shows which lines have one.</p>
 <p><strong>Step 4 &#8212; Invoice</strong></p>
 <p>The same policy applies on the customer invoice line, so an invoice for an order sold below cost is created without error on <strong>Warn only</strong>.</p>
 <p>Delivery lines, services, loyalty rewards and website orders are not checked.</p>

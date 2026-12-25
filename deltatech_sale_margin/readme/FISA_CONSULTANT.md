@@ -126,7 +126,13 @@ Date minime pentru demo:
 5. Opțional, **„Verifică marja doar la confirmare"** (vizibil doar pe politica „Blochează"): mută
    verificarea din momentul salvării liniei în momentul confirmării, ca operatorul să poată pregăti
    oferta în ciornă fără fricțiune.
-6. Completați **costul de achiziție** pe produsele vizate. Fără cost, modulul tace — corect, dar
+6. Opțional, **„Costul de azi pe liniile nelivrate"**, în același loc, **per companie**. Este oprit
+   implicit: costul unei oferte rămâne cel din ziua în care s-a adăugat linia. Pentru actualizarea
+   zilnică, activați și acțiunea programată **„Vânzări: actualizează costul liniilor nelivrate"**
+   (**Setări → Tehnic → Acțiuni programate**); se instalează inactivă. Ea actualizează ofertele din
+   ultimele **90 de zile** și comenzile din ultimele **365 de zile**. Limitele se modifică sub setare;
+   **0** exclude tipul acela de document.
+7. Completați **costul de achiziție** pe produsele vizate. Fără cost, modulul tace — corect, dar
    deconcertant dacă nu știți de ce.
 
 ![Politica „Vânzare sub cost" și pragul de marjă, în Setări → Vânzări → Prețuri](screenshots/01_setari_politica.png)
@@ -263,6 +269,26 @@ ultimele 7 zile.
 
 ![Asistentul de recalculare a costului](screenshots/05_actualizare_pret_achizitie.png)
 
+### Pasul 6 — Costul de azi pe comenzile nelivrate (opțional)
+
+Cu setarea **„Costul de azi pe liniile nelivrate"** pornită, costul liniei urmează costul produsului:
+
+| Momentul | Ce se întâmplă |
+|---|---|
+| Confirmarea comenzii | Costul se actualizează, apoi se verifică prețul. Pe politica „Blochează", comanda sub costul de azi nu se confirmă |
+| Butonul **Actualizare cost** de pe comandă | Costul se actualizează pe loc, inclusiv pe liniile cu cost scris de mână. Butonul apare doar grupului de cost |
+| Acțiunea programată zilnică | Costul se actualizează pe ofertele și comenzile din limitele de vechime |
+
+Liniile livrate complet sau facturate complet nu se modifică. La livrare parțială, partea livrată are
+costul din livrare, iar restul are costul de azi.
+
+Costul scris de mână pe linie se păstrează până la livrare, dacă a fost scris după pornirea setării. Coloana
+opțională **Cost manual** arată aceste linii. Marcajul dispare la schimbarea produsului, a unității de
+măsură sau a monedei.
+
+**Exemplu:** ofertă cu 4 bucăți la 100 lei, cost 60 lei. Marja este 160 lei. Costul produsului crește la
+80 lei. După **Actualizare cost**, costul liniei este 80 lei, iar marja este 80 lei.
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile. **Semnalul de pe comandă, costul de pe factură și raportul de
@@ -335,6 +361,18 @@ cost.
 - [ ] Produs cu unitatea de bază din **altă familie** decât unitatea liniei: **niciun** semnal (garda
       de unități), în loc de marcaj fals pe fiecare linie.
 - [ ] Produs cu cost **0**: niciun semnal.
+- [ ] După actualizarea modulului, **„Costul de azi pe liniile nelivrate"** este oprit, iar costurile
+      existente nu s-au schimbat.
+- [ ] Cu setarea pornită: ofertă cu 4 bucăți la 100 lei, cost 60 lei; costul produsului devine 80 lei;
+      după **Actualizare cost**, costul liniei este **80 lei**, iar marja **80 lei**.
+- [ ] Cu setarea pornită și politica **„Blochează vânzarea"**: ofertă la 70 lei, costul devine 90 lei;
+      un operator din afara grupului de excepție **nu** poate confirma comanda.
+- [ ] Aceeași comandă de 4 bucăți, 1 livrată la cost 60 lei, apoi costul devine 80 lei: după
+      actualizare, costul liniei este (1 × 60 + 3 × 80) / 4 = **75 lei**.
+- [ ] Un cost scris de mână nu este schimbat de acțiunea programată și nici de confirmare; butonul
+      **Actualizare cost** îl înlocuiește.
+- [ ] Pe o linie confirmată al cărei cost a depășit prețul, descrierea **se poate** modifica; un preț
+      mai mic, tot sub cost, **nu** se poate salva.
 - [ ] Politica **„Fără verificare"**: nici marcaj, nici banner, nici blocaj.
 
 ## 9. Mesaje de eroare frecvente
@@ -346,6 +384,8 @@ cost.
 | „Nu puteți vinde X fără preț." | Linie cu preț 0 pe politica „Blochează" | Completați prețul; recompensele de fidelitate sunt exceptate automat |
 | „…Marja este negativă. Comanda poate fi confirmată." | **Avertisment**, nu eroare — politica e „Doar avertisment" | Nimic de remediat; decizia e comercială |
 | Ne-a blocat brusc comenzile pe o companie nouă | Politica e **per companie**; una nouă pornește pe „Blochează vânzarea" | Setați politica pe compania respectivă |
+| „Nu puteți vinde sub prețul de achiziție: X." la confirmare, deși oferta s-a salvat | „Costul de azi pe liniile nelivrate" e pornit, iar costul a crescut după ofertă | Renegociați prețul sau cereți confirmarea unui utilizator din grupul de excepție |
+| Costul liniei nu se actualizează noaptea | Acțiunea programată e inactivă, documentul depășește limita de vechime sau costul liniei e scris de mână | Activați acțiunea, măriți limita sau folosiți **Actualizare cost** |
 | Vânzare vizibil sub cost, dar **niciun** semnal | Costul produsului este **0** | Completați costul de achiziție pe produs |
 | Un anume produs nu se marchează niciodată | Unitatea liniei și unitatea de bază a produsului sunt din **familii diferite** — garda tace ca să nu marcheze fals fiecare linie | Corectați unitatea de măsură pe fișa produsului |
 | Coloanele **Cost**, **Marja** și **Marjă (%)** nu apar pe liniile comenzii (nici în meniul de coloane opționale) | Utilizatorul nu e în grupul de cost | Comportament corect; marcajul și bannerul rămân vizibile |
@@ -393,6 +433,8 @@ că pe totaluri ambele se recalculează din sume.
 
 ### Limitări cunoscute
 
+- **Costul de azi la kituri cu cost standard**: după confirmare, costul liniei rămâne cel de la confirmare.
+  Costul din componente, la oferte și la kiturile FIFO sau AVCO nelivrate, cere modulul `deltatech_kit_price`.
 - **Notele de credit fără retur legat de comandă** au costul facturii doar dacă sunt stornarea ei
   (același preț și discount); altfel au cost 0, până la validarea returului și **Actualizare preț
   achiziție**.
