@@ -81,6 +81,7 @@ msgstr "Bonuri fără factură"
 
 #. module: deltatech_sale_analysis_vat
 #: model:ir.model.fields,field_description:deltatech_sale_analysis_vat.field_account_invoice_report__vat_tax_id
+#: model:ir.model.fields,field_description:deltatech_sale_analysis_vat.field_pos_order_line__vat_tax_id
 #: model:ir.model.fields,field_description:deltatech_sale_analysis_vat.field_report_pos_order__vat_tax_id
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_analysis_vat.view_account_invoice_report_search
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_analysis_vat.view_report_pos_order_search
