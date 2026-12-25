@@ -29,8 +29,13 @@ eCommerce Qty Multiple
 |badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Extends sale quantity multiples to eCommerce. Product minimum and
-multiple quantities can be enforced only for website carts or globally,
-and the active restrictions are displayed on product and cart pages.
+multiple quantities are enforced on all sales orders, backend and
+website, and the active restrictions are displayed on product and cart
+pages.
+
+**Website Check Quantity** (unticked by default) limits the rules of a
+product to website orders: quotations entered in the backend then keep
+the typed quantity.
 
 Cart quantities are normalized before Odoo checks stock. If stock
 availability caps a request, the cart falls back to the greatest
@@ -47,9 +52,9 @@ Usage
 
 1. Open the product (*Website > eCommerce > Products > Products*), tab
    **Sales**. In the **Quantity** group, set **Qty Multiple** (for
-   example 50) and **Qty Minim** (for example 100). Keep **Website Check
-   Quantity** ticked to apply the rules only to website orders, or
-   untick it to apply them to backend quotations too. Save the product.
+   example 50) and **Qty Minim** (for example 100). Leave **Website
+   Check Quantity** unticked to apply the rules to all orders, or tick
+   it to apply them only to website orders. Save the product.
 
    |Product form, Sales tab: Qty Multiple 50.00 (1), Qty Minim 100.00
    (2) and Website Check Quantity (3)|
@@ -74,16 +79,18 @@ Usage
    below the minimum, the product is not added.
 
 4. With **Website Check Quantity** ticked, a quotation entered in the
-   backend keeps the typed quantity (130 stays 130). Untick it to round
-   backend quotations as well. Orders coming from the website keep the
-   rules when edited in the backend.
+   backend keeps the typed quantity (130 stays 130). Unticked, backend
+   quotations are rounded as well. Orders coming from the website keep
+   the rules when edited in the backend.
 
    |A backend quotation: the line keeps Quantity 130.00, because the
    rule applies only to the website|
 
-**Website Check Quantity** is ticked by default, so after installation
-every product applies its rules only on the website. For products with
-several variants, set the rules on each variant.
+**Website Check Quantity** is unticked by default, so installing the
+module does not change the backend behaviour. Databases that installed
+an earlier version keep the box ticked on existing products; untick it
+through an export and import of the product list. For products with
+several variants, set the quantities on each variant.
 
 .. |Product form, Sales tab: Qty Multiple 50.00 (1), Qty Minim 100.00 (2) and Website Check Quantity (3)| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_multiple_website/static/description/en/01_reguli_cantitate_produs.png
 .. |The product page in the shop: the restrictions Min: 100 and Multiple of: 50 (1), with the explanation of the multiple open| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_sale_multiple_website/static/description/en/02_restrictii_pagina_produs.png
@@ -92,6 +99,26 @@ several variants, set the rules on each variant.
 
 Changelog
 =========
+
+19.0.1.1.5 (2026-12-25)
+-----------------------
+
+- **Website Check Quantity** is now unticked by default: installing the
+  module no longer disables the minimum and multiple quantity rules on
+  backend orders.
+- Existing databases are not changed: the box stays ticked on the
+  products where it already is, because a user choice cannot be told
+  apart from the old default. To untick it in bulk: open the product
+  list, select the products, *Actions > Export*, tick **I want to update
+  data (import-compatible export)**, add the field **Website Check
+  Quantity**, export, set the column to ``False`` in the file, then
+  import the file back.
+
+19.0.1.1.4 (2026-12-11)
+-----------------------
+
+- Refreshed the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.1.3 (2026-10-18)
 -----------------------
