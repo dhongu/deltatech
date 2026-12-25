@@ -22,7 +22,7 @@ Cele trei politici acoperă trei tipuri de afaceri diferite, iar alegerea greși
 
 | Politică | Pentru cine | Ce se întâmplă |
 |---|---|---|
-| **Blochează vânzarea** (implicit) | distribuție cu preț de listă, unde vânzarea sub cost e o greșeală | prețul sub cost nu se salvează; la confirmare costul nu se verifică din nou (vezi *„Verifică marja doar la confirmare”*) |
+| **Blochează vânzarea** (implicit) | distribuție cu preț de listă, unde vânzarea sub cost e o greșeală | prețul sub cost nu se salvează; la confirmare costul nu se verifică din nou decât cu *„Verifică marja doar la confirmare”* sau cu *„Costul de azi pe liniile nelivrate”* (pasul 6) |
 | **Doar avertisment** | marfă perisabilă, lichidări de stoc, gesturi comerciale — unde vânzarea sub cost e o operațiune curentă | linia se marchează, comanda merge înainte |
 | **Fără verificare** | unde marja se urmărește exclusiv în rapoarte | nimic nu se semnalează |
 
@@ -130,8 +130,9 @@ Date minime pentru demo:
    implicit: costul unei oferte rămâne cel din ziua în care s-a adăugat linia. Pentru actualizarea
    zilnică, activați și acțiunea programată **„Vânzări: actualizează costul liniilor nelivrate"**
    (**Setări → Tehnic → Acțiuni programate**); se instalează inactivă. Ea actualizează ofertele din
-   ultimele **90 de zile** și comenzile din ultimele **365 de zile**. Limitele se modifică sub setare;
-   **0** exclude tipul acela de document.
+   ultimele **90 de zile** și comenzile din ultimele **365 de zile**. Limitele se modifică în câmpurile
+   **„Oferte mai noi de (zile)"** și **„Comenzi mai noi de (zile)"**, afișate sub setare; **0** exclude
+   tipul acela de document.
 7. Completați **costul de achiziție** pe produsele vizate. Fără cost, modulul tace — corect, dar
    deconcertant dacă nu știți de ce.
 
@@ -178,7 +179,8 @@ mare și **fiecare** linie ar apărea sub cost. Tăcerea arată că trebuie core
 
 **La confirmare**, pe politica „Doar avertisment", comanda primește în **chatter** o notă cu liniile
 vândute sub cost și marja fiecăreia — urma deciziei, pentru discuția de mai târziu. Nota se scrie **o
-singură dată**, la confirmare, nu la fiecare corectare de preț.
+singură dată**, la confirmare, nu la fiecare corectare de preț. Cu **„Costul de azi pe liniile
+nelivrate"** pornită, costul se actualizează înainte de verificare, deci nota arată marja la costul de azi.
 
 ![Comandă sub cost: bannerul, rândul marcat și marja negativă, cu butonul Confirmă activ](screenshots/02_comanda_sub_cost.png)
 
@@ -287,6 +289,10 @@ opțională **Cost manual** arată aceste linii. Butonul **Actualizare cost** nu
 marcajul și costul liniilor livrate sau facturate complet. Marcajul dispare la schimbarea produsului, a unității de
 măsură sau a monedei.
 
+**Editarea unei linii ajunse sub cost.** Dacă, după vânzare, costul depășește prețul, linia se poate edita
+în continuare pe politica „Blochează", cât timp nu modificați prețul sau costul: de exemplu descrierea
+sau distribuția analitică. Un preț sub cost este refuzat. Regula se aplică și cu setarea oprită.
+
 **Exemplu:** ofertă cu 4 bucăți la 100 lei, cost 60 lei. Marja este 160 lei. Costul produsului crește la
 80 lei. După **Actualizare cost**, costul liniei este 80 lei, iar marja este 80 lei.
 
@@ -312,13 +318,15 @@ note. Raportul este o analiză de gestiune: profitul lui nu se înregistrează �
 | `deltatech_sale_commission` | comisioanele agenților, calculate din profitul raportului; adaugă coloanele de comision | consumator (aval) |
 | `deltatech_sale_margin_pos` | bonurile POS nefacturate în raportul de profit | consumator (aval) |
 | `deltatech_sale_commission_manufacturer` | producătorul produsului în raportul de profit (căutare, grupare) | consumator (aval), prin `deltatech_sale_commission` |
+| `deltatech_kit_price` | costul kitului din componente, pe oferte și pe comenzile nelivrate | opțional |
 | `mrp` (dacă e instalat) | costul produselor kit, din componentele livrate | opțional |
 | `website_sale` | comenzile din website sunt **excluse** din verificare (parametrul `sale.check_price_website`), ca promoțiile să fie posibile | interacțiune tratată explicit |
 
 **Ce este automat:** marcajul liniei, bannerul comenzii, nota din chatter la confirmare, respectarea
 politicii de către constrângerea de pe linia de factură, excluderea liniilor de transport, a
 serviciilor și a recompenselor de fidelitate; costul pe linia facturii, din livrare; recalcularea
-zilnică a costului pe ultimele 7 zile; profitul, adaosul și marja din raport.
+zilnică a costului pe facturile din ultimele 7 zile; cu „Costul de azi pe liniile nelivrate" pornită,
+actualizarea costului la confirmarea comenzii și, după activarea acțiunii programate, zilnic; profitul, adaosul și marja din raport.
 **Ce rămâne manual:** alegerea politicii și a pragului, apartenența la grupuri, completarea costului pe
 produse, recalcularea costului pe perioade mai vechi și — evident — decizia comercială de a vinde sub
 cost.
@@ -388,6 +396,7 @@ cost.
 | „…Marja este negativă. Comanda poate fi confirmată." | **Avertisment**, nu eroare — politica e „Doar avertisment" | Nimic de remediat; decizia e comercială |
 | Ne-a blocat brusc comenzile pe o companie nouă | Politica e **per companie**; una nouă pornește pe „Blochează vânzarea" | Setați politica pe compania respectivă |
 | „Nu puteți vinde sub prețul de achiziție: X." la confirmare, deși oferta s-a salvat | „Costul de azi pe liniile nelivrate" e pornit, iar costul a crescut după ofertă | Renegociați prețul sau cereți confirmarea unui utilizator din grupul de excepție |
+| Descrierea unei linii sub cost se salvează, dar un preț nou nu | Costul a depășit prețul după vânzare. Se verifică doar modificările care ating prețul sau costul | Comportament corect. Pentru preț, folosiți o valoare peste cost sau cereți unui utilizator din grupul de excepție |
 | Costul liniei nu se actualizează noaptea | Acțiunea programată e inactivă, documentul depășește limita de vechime sau costul liniei e scris de mână | Activați acțiunea, măriți limita sau folosiți **Actualizare cost** |
 | Vânzare vizibil sub cost, dar **niciun** semnal | Costul produsului este **0** | Completați costul de achiziție pe produs |
 | Un anume produs nu se marchează niciodată | Unitatea liniei și unitatea de bază a produsului sunt din **familii diferite** — garda tace ca să nu marcheze fals fiecare linie | Corectați unitatea de măsură pe fișa produsului |
