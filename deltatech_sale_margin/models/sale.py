@@ -600,6 +600,8 @@ class SaleOrderLine(models.Model):
             return lines
         field = self._fields["purchase_price"]
         field.compute_value(lines)
+        # protected: the assignment goes to the cache, not through `write`, which would take the
+        # value for a cost typed by hand
         with self.env.protecting([field], lines):
             for line in lines:
                 line._refresh_standard_cost()

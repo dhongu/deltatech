@@ -130,12 +130,18 @@ class TestCurrentCost(TransactionCase):
                 self.assertAlmostEqual(line.purchase_price, 75.0)
                 self._run_cron()
                 self.assertAlmostEqual(line.purchase_price, 75.0)
+                # the refresh is not a cost typed by hand: the line keeps following the product
+                self.assertFalse(line.purchase_price_manual)
+                line.product_id.standard_price = 100.0
+                self._run_cron()
+                self.assertAlmostEqual(line.purchase_price, 90.0)
+                self.assertFalse(line.purchase_price_manual)
 
                 self._deliver(line, 3)
                 self.assertEqual(line.qty_delivered, 4)
                 line.product_id.standard_price = 500.0
                 self._run_cron()
-                self.assertAlmostEqual(line.purchase_price, 75.0)
+                self.assertAlmostEqual(line.purchase_price, 90.0)
 
     def test_invoiced_line_is_kept(self):
         product = self._create_product("standard", invoice_policy="order")
