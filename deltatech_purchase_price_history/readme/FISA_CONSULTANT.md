@@ -25,7 +25,7 @@ Modulul nu implementează o prevedere legală. Este un instrument de analiză pe
 Context operațional:
 - prețul se calculează din liniile facturilor de furnizor postate (nu din comenzile de achiziție), deci
   reflectă prețul efectiv facturat, după discount, fără TVA;
-- valorile sunt în moneda companiei: o factură în valută intră cu valoarea convertită la cursul de pe
+- valorile sunt pe companie, în moneda companiei: o factură în valută intră cu valoarea convertită la cursul de pe
   factură;
 - perioada de 12 luni se socotește după **data contabilă** a facturii, înapoi de la ziua calculului.
 
@@ -67,7 +67,7 @@ Rezultat: minim 28,00, maxim 32,00, mediu 30,00 lei.
    **Calculează istoric prețuri achiziție** se creează activă, cu rulare zilnică.
 2. Verificați că utilizatorii care trebuie să vadă valorile au drept pe aplicația **Achiziții**.
 3. Acțiunea rulează prima dată la scurt timp după instalare, apoi o dată la 24 de ore (ora se vede în
-   câmpul **Data următoarei execuții**). Pentru valori imediate, rulați-o manual (Pasul 3). Până la prima
+   câmpul **Ora Urmatoarei Executii**). Pentru valori imediate, rulați-o manual (Pasul 3). Până la prima
    rulare, câmpurile arată 0,00.
 
 ## 6. Flux de utilizare
@@ -77,14 +77,15 @@ Rezultat: minim 28,00, maxim 32,00, mediu 30,00 lei.
 **Facturare → Furnizori → Facturi**. Valorile se calculează doar din facturile în starea **Postat**;
 ciornele, facturile anulate și notele de credit de furnizor nu intră în calcul.
 
-![Lista Facturi: patru facturi de furnizor de la Beta Materiale SRL în starea Postat, cu data facturii 24 nov., 4 nov., 4 oct. și 4 oct. 2025; ultima este mai veche de 12 luni](../static/description/01_facturi_furnizor.png)
+![Lista Facturi: patru facturi de furnizor de la Beta Materiale SRL în starea Postat, cu data facturii 15 dec., 25 nov., 25 oct. și 25 oct. 2025; ultima este mai veche de 12 luni](../static/description/01_facturi_furnizor.png)
 
 ### Pasul 2 — Prețul de pe linia facturii
 
 Deschideți o factură. Pentru fiecare linie de produs, modulul ia valoarea liniei în moneda companiei
-(după discount, fără TVA) împărțită la cantitate. În exemplu, ultima factură are 5 bucăți la 32,00 lei.
+(după discount, fără TVA) împărțită la cantitatea convertită în unitatea de măsură a produsului.
+Liniile cu valoare 0 sau negativă nu intră în calcul. În exemplu, ultima factură are 5 bucăți la 32,00 lei.
 
-![Factura de furnizor BILL/2026/11/0002 de la Beta Materiale SRL în starea Postat, cu linia Ciment Portland 40 kg pe contul 607000; celulele Cantitate 5,00 și Preț 32,00 sunt evidențiate, iar valoarea fără taxe este 160,00 lei](../static/description/02_factura_furnizor.png)
+![Factura de furnizor BILL/2026/12/0001 de la Beta Materiale SRL în starea Postat, cu linia Ciment Portland 40 kg pe contul 607000; celulele Cantitate 5,00 și Preț 32,00 sunt evidențiate, iar valoarea fără taxe este 160,00 lei](../static/description/02_factura_furnizor.png)
 
 ### Pasul 3 — Acțiunea planificată
 
@@ -100,6 +101,11 @@ Acțiuni planificate** → deschideți acțiunea → **Rulează manual**.
 **Preț achiziție minim**, **Preț achiziție maxim** și **Preț achiziție mediu**. Captura e făcută cu rol de
 Administrator Achiziții; pentru un simplu utilizator, câmpurile apar direct sub lista de furnizori, fără
 titlul **Facturi furnizor** și fără **Politică control**.
+
+Câmpurile sunt **doar de citire**: le completează numai acțiunea planificată.
+
+Valorile sunt **pe companie**: ecranul arată prețurile companiei active, în moneda ei. Când schimbați
+compania din selectorul de sus, se schimbă și prețurile afișate.
 
 Pe ecran verificați:
 1. **Minimul și maximul** corespund celui mai mic și celui mai mare preț unitar de pe facturile din
@@ -121,7 +127,7 @@ din stoc și evaluarea rămân cele date de metoda de cost a categoriei produsul
 | `purchase` | tabul **Achiziții** al produsului, în care apar valorile (dependență) |
 | `account` | facturile de furnizor postate, sursa datelor |
 
-**Automat:** recalcularea zilnică, pentru toate produsele cu facturi de furnizor în ultimele 12 luni.
+**Automat:** recalcularea zilnică, pe fiecare companie; produsele fără facturi în ultimele 12 luni sunt golite.
 **Manual:** rularea imediată a acțiunii planificate, interpretarea valorilor.
 
 ## 8. Verificări pentru consultant
@@ -134,8 +140,11 @@ din stoc și evaluarea rămân cele date de metoda de cost a categoriei produsul
 - [ ] O factură în valută intră cu prețul convertit în moneda companiei.
 - [ ] Un utilizator fără drept pe Achiziții nu vede tabul **Achiziții** al produsului.
 - [ ] La un produs cu variante, valorile sunt comune tuturor variantelor (vezi secțiunea 11).
-- [ ] Pentru un produs cumpărat într-o unitate de măsură diferită de cea a produsului (de exemplu, la
-      bax), verificați că valorile au sens (vezi secțiunea 11).
+- [ ] Pentru un produs cumpărat într-o unitate de măsură diferită de cea a produsului (de exemplu, o
+      duzină la 120 lei pentru un produs în bucăți), prețul apare pe unitatea produsului (10 lei).
+- [ ] O linie cu preț 0 sau negativ nu coboară minimul.
+- [ ] Un produs fără facturi în ultimele 12 luni are valorile golite după rulare.
+- [ ] Într-o bază cu mai multe companii, fiecare companie vede doar prețurile din facturile ei.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -144,17 +153,20 @@ Modulul nu afișează mesaje de eroare proprii.
 | Situație | Cauză | Remediere |
 |---|---|---|
 | Câmpurile arată 0,00 | acțiunea planificată nu a rulat încă sau produsul nu are facturi postate | rulați acțiunea manual (Pasul 3); verificați că facturile sunt postate |
+| Valorile sunt 0,00, deși produsul a fost cumpărat și acțiunea a rulat | facturile sunt în altă companie decât cea activă | selectați compania în care sunt postate facturile |
+| Valorile sunt 0,00, deși produsul are facturi postate în compania activă | facturile sunt mai vechi de 12 luni sau au doar linii cu valoare 0 ori negativă, care nu intră în calcul | verificați data contabilă și valoarea liniilor de pe facturi |
 | Tabul **Achiziții** lipsește de pe produs | utilizatorul nu are drept pe Achiziții, produsul nu are bifa **Achiziții** sau este de tip combo | acordați dreptul sau bifați **Achiziții** pe produs |
 | Valorile nu se schimbă după o factură nouă | recalcularea se face o dată pe zi | rulați acțiunea manual |
 
 ## 10. Capturi de ecran
 
 Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
-`l10n_ro_doc_screenshots`, import defensiv), în RO, pe planul RO. Comandă de regenerare:
+`deltatech_doc_screenshots`, import defensiv), în RO, pe planul RO. Comandă de regenerare:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_purchase_price_history,l10n_ro_doc_screenshots \
-    --test-tags=fise_screenshots --stop-after-init
+./odoo/odoo-bin -c odoo.conf -d <db> --without-demo \
+    -i l10n_ro,deltatech_purchase_price_history,deltatech_doc_screenshots \
+    --test-tags=/deltatech_purchase_price_history:TestPurchasePriceHistoryScreenshots --stop-after-init
 ```
 
 - `01_facturi_furnizor.png` — lista facturilor de furnizor postate
@@ -165,21 +177,18 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
 ## 11. Observații pentru manual
 
 - Valorile sunt informative și nu se folosesc în calcule; costul produsului rămâne cel din stoc.
-- Câmpurile se pot modifica de mână pe fișa produsului, dar următoarea rulare a acțiunii le suprascrie
-  pentru produsele cu facturi în ultimele 12 luni.
+- Câmpurile sunt doar de citire: le completează numai acțiunea planificată.
 - Media este simplă, pe linii de factură: o linie mică la un preț neobișnuit trage media la fel de mult
   ca una mare.
-- Un produs care nu mai are facturi în ultimele 12 luni păstrează ultimele valori calculate; ele nu se
-  golesc singure.
-- Prețul este pe unitatea de măsură a liniei de factură. Dacă același produs se facturează în unități
-  diferite (bucată și bax), valorile amestecă prețuri pe unități diferite.
+- Un produs care nu mai are facturi în ultimele 12 luni are valorile golite (0,00) la următoarea rulare.
+- Prețul este convertit în unitatea de măsură a produsului: o linie facturată la bax intră cu prețul pe
+  bucată, dacă produsul e în bucăți.
 - Valorile sunt la nivel de produs, nu de variantă: la un produs cu variante (mărimi, culori), prețurile
   tuturor variantelor intră în același calcul.
-- O linie gratuită (preț 0) sau o reducere pusă ca linie separată pe același produs, cu cantitate
-  pozitivă, intră în calcul și coboară minimul și media.
+- Liniile cu valoare 0 sau negativă (produs gratuit, reducere pusă ca linie separată pe același produs)
+  nu intră în calcul.
 - Notele de credit de furnizor nu se scad: un preț redus ulterior prin notă de credit nu se vede în valori.
-- Modulul nu este recomandat în baze cu mai multe companii: facturile tuturor companiilor intră în același
-  calcul, iar valorile sunt comune pentru produs.
+- Valorile sunt pe companie: fiecare companie vede doar prețurile din facturile ei, în moneda ei.
 
 ---
 
