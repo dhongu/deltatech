@@ -67,7 +67,7 @@ Rezultat: minim 28,00, maxim 32,00, mediu 30,00 lei.
    **Calculează istoric prețuri achiziție** se creează activă, cu rulare zilnică.
 2. Verificați că utilizatorii care trebuie să vadă valorile au drept pe aplicația **Achiziții**.
 3. Acțiunea rulează prima dată la scurt timp după instalare, apoi o dată la 24 de ore (ora se vede în
-   câmpul **Data următoarei execuții**). Pentru valori imediate, rulați-o manual (Pasul 3). Până la prima
+   câmpul **Ora Urmatoarei Executii**). Pentru valori imediate, rulați-o manual (Pasul 3). Până la prima
    rulare, câmpurile arată 0,00.
 
 ## 6. Flux de utilizare
@@ -77,7 +77,7 @@ Rezultat: minim 28,00, maxim 32,00, mediu 30,00 lei.
 **Facturare → Furnizori → Facturi**. Valorile se calculează doar din facturile în starea **Postat**;
 ciornele, facturile anulate și notele de credit de furnizor nu intră în calcul.
 
-![Lista Facturi: patru facturi de furnizor de la Beta Materiale SRL în starea Postat, cu data facturii 24 nov., 4 nov., 4 oct. și 4 oct. 2025; ultima este mai veche de 12 luni](../static/description/01_facturi_furnizor.png)
+![Lista Facturi: patru facturi de furnizor de la Beta Materiale SRL în starea Postat, cu data facturii 15 dec., 25 nov., 25 oct. și 25 oct. 2025; ultima este mai veche de 12 luni](../static/description/01_facturi_furnizor.png)
 
 ### Pasul 2 — Prețul de pe linia facturii
 
@@ -85,7 +85,7 @@ Deschideți o factură. Pentru fiecare linie de produs, modulul ia valoarea lini
 (după discount, fără TVA) împărțită la cantitatea convertită în unitatea de măsură a produsului.
 Liniile cu valoare 0 sau negativă nu intră în calcul. În exemplu, ultima factură are 5 bucăți la 32,00 lei.
 
-![Factura de furnizor BILL/2026/11/0002 de la Beta Materiale SRL în starea Postat, cu linia Ciment Portland 40 kg pe contul 607000; celulele Cantitate 5,00 și Preț 32,00 sunt evidențiate, iar valoarea fără taxe este 160,00 lei](../static/description/02_factura_furnizor.png)
+![Factura de furnizor BILL/2026/12/0001 de la Beta Materiale SRL în starea Postat, cu linia Ciment Portland 40 kg pe contul 607000; celulele Cantitate 5,00 și Preț 32,00 sunt evidențiate, iar valoarea fără taxe este 160,00 lei](../static/description/02_factura_furnizor.png)
 
 ### Pasul 3 — Acțiunea planificată
 
@@ -101,6 +101,11 @@ Acțiuni planificate** → deschideți acțiunea → **Rulează manual**.
 **Preț achiziție minim**, **Preț achiziție maxim** și **Preț achiziție mediu**. Captura e făcută cu rol de
 Administrator Achiziții; pentru un simplu utilizator, câmpurile apar direct sub lista de furnizori, fără
 titlul **Facturi furnizor** și fără **Politică control**.
+
+Câmpurile sunt **doar de citire**: le completează numai acțiunea planificată.
+
+Valorile sunt **pe companie**: ecranul arată prețurile companiei active, în moneda ei. Când schimbați
+compania din selectorul de sus, se schimbă și prețurile afișate.
 
 Pe ecran verificați:
 1. **Minimul și maximul** corespund celui mai mic și celui mai mare preț unitar de pe facturile din
@@ -148,17 +153,20 @@ Modulul nu afișează mesaje de eroare proprii.
 | Situație | Cauză | Remediere |
 |---|---|---|
 | Câmpurile arată 0,00 | acțiunea planificată nu a rulat încă sau produsul nu are facturi postate | rulați acțiunea manual (Pasul 3); verificați că facturile sunt postate |
+| Valorile sunt 0,00, deși produsul a fost cumpărat și acțiunea a rulat | facturile sunt în altă companie decât cea activă | selectați compania în care sunt postate facturile |
+| Valorile sunt 0,00, deși produsul are facturi postate în compania activă | facturile sunt mai vechi de 12 luni sau au doar linii cu valoare 0 ori negativă, care nu intră în calcul | verificați data contabilă și valoarea liniilor de pe facturi |
 | Tabul **Achiziții** lipsește de pe produs | utilizatorul nu are drept pe Achiziții, produsul nu are bifa **Achiziții** sau este de tip combo | acordați dreptul sau bifați **Achiziții** pe produs |
 | Valorile nu se schimbă după o factură nouă | recalcularea se face o dată pe zi | rulați acțiunea manual |
 
 ## 10. Capturi de ecran
 
 Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
-`l10n_ro_doc_screenshots`, import defensiv), în RO, pe planul RO. Comandă de regenerare:
+`deltatech_doc_screenshots`, import defensiv), în RO, pe planul RO. Comandă de regenerare:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_purchase_price_history,l10n_ro_doc_screenshots \
-    --test-tags=fise_screenshots --stop-after-init
+./odoo/odoo-bin -c odoo.conf -d <db> --without-demo \
+    -i l10n_ro,deltatech_purchase_price_history,deltatech_doc_screenshots \
+    --test-tags=/deltatech_purchase_price_history:TestPurchasePriceHistoryScreenshots --stop-after-init
 ```
 
 - `01_facturi_furnizor.png` — lista facturilor de furnizor postate
