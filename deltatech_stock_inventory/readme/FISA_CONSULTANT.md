@@ -132,7 +132,7 @@ Date minime pentru demo (folosite și în capturi):
    - *Detaliat* — total, plus rezervat (R), blocat (B), în tranzit (T), așteptat de la furnizor (E)
      și un rând final **STOC LIBER**.
 6. **Locații blocate** (opțional): pe o locație internă, bifați **Gestiune restricționată**. În
-   afișarea *Detailed*, cantitățile din această locație apar ca blocate (B) și nu intră în stocul
+   afișarea *Detaliat*, cantitățile din această locație apar ca blocate (B) și nu intră în stocul
    liber.
 7. **Prețul de inventar**: parametrul de sistem `stock.use_inventory_price` decide dacă **Prețul**
    de pe linie valorizează plusurile de inventar. E considerat **adevărat** și atunci când lipsește.
@@ -170,7 +170,7 @@ Apăsați **Nou** și completați:
 - **Include produsele epuizate** — adaugă și produsele fără stoc, cu stoc scriptic 0: produsele din
   câmpul **Produse** sau, dacă e gol, toate produsele stocabile ale companiei, pe fiecare locație
   aleasă (fără locații: pe locația principală de stoc a fiecărui depozit).
-- **Data inventarului** — data la care se face numărarea. Ea datează documentul și mișcările de stoc.
+- **Data inventar** — data la care se face numărarea. Ea datează documentul și mișcările de stoc.
 - **Cantitate Fizică** — alegeți:
   - *Implicit stocul disponibil*: numărătorul corectează doar ce diferă;
   - *Implicit zero*: numărătorul trebuie să completeze tot, iar ce nu e numărat rămâne 0.
@@ -309,7 +309,7 @@ Din meniul **Tipăriți** al documentului, alegeți **Diferențe inventar**.
 ### Pasul 9 — Nota contabilă a diferențelor
 
 Deschideți **Contabilitate → Contabilitate → Note contabile** (în Community aplicația se numește
-**Facturare**), filtrați jurnalul **Evaluarea stocurilor** și
+**Facturare**), filtrați jurnalul **Evaluare stocuri** și
 data validării. Referința notei este numele documentului de inventar (pe demo, „Inventar anual depozit
 central"), deci nota se regăsește direct după document. Liniile notei poartă și numele produsului. Nota există doar dacă sunt
 îndeplinite condițiile din secțiunea 4.
@@ -374,6 +374,8 @@ Accesați **Inventar → Produse → Produse din depozit**, deschideți produsul
 **Confirmă** creează și validează un inventar fără diferențe, adică o confirmare că stocul faptic e
 egal cu cel scriptic. Pentru cantitățile deja inventariate în ziua curentă nu se mai creează linii.
 
+![Asistentul de confirmare a stocului](screenshots/13_confirmare_stoc.png)
+
 Tot pe formularul din **Produse din depozit**:
 - butonul **Disponibil** (*On Hand*) arată stocul și deschide cantitățile pe locații. Apare la orice
   produs cu **Urmărește stocul** bifat;
@@ -384,14 +386,12 @@ Tot pe formularul din **Produse din depozit**:
 
 ![Formularul Produse din depozit pentru Vopsea albă 5L: butonul Disponibil cu 22,00 Unități și tabelul Stoc cu Raft R2, Rând 3, Poliță B, Cutie 12 marcate; Urmărește stocul bifat](screenshots/17_produs_din_depozit.png)
 
-![Asistentul de confirmare a stocului](screenshots/13_confirmare_stoc.png)
-
 ### Pasul 13 — Stocul pe depozite în kanban-ul de produse
 
 În **Inventar → Produse → Produse** (vizualizare kanban), fiecare card afișează stocul pe coduri de
-depozit (de exemplu `WH: 95.0`, `WH2: 30.0`). Pe depozitele setate *Detailed*, cardul detaliază R / B /
-T / E și rândul **STOC LIBER**. **STOC LIBER** însumează **numai** depozitele setate *Detailed*.
-În captură, la Șurub M8, `WH2: 30.0` nu intră în stocul liber de 95.0, pentru că WH2 e pe *All*. Cu
+depozit (de exemplu `WH: 95.0`, `WH2: 30.0`). Pe depozitele setate *Detaliat*, cardul detaliază R / B /
+T / E și rândul **STOC LIBER**. **STOC LIBER** însumează **numai** depozitele setate *Detaliat*.
+În captură, la Șurub M8, `WH2: 30.0` nu intră în stocul liber de 95.0, pentru că WH2 e pe *Toate*. Cu
 un singur depozit în companie, defalcarea nu se afișează.
 
 ![Kanban de produse cu stocul pe depozite](screenshots/14_kanban_stoc_depozite.png)
@@ -428,7 +428,7 @@ cantitatea numărată, indicatorul „numărat”, utilizatorul alocat și legă
 nu se modifică.
 
 Efectul pe **Inventar → Operații → Ajustări → Inventariere fizică**: produsele din documentul anulat
-nu mai apar în filtrul **Pentru Aplicare** și nu mai au **Cantitate faptică**, deci cantitatea abandonată nu
+nu mai apar în filtrul **Pentru Aplicare** și nu mai au valoare în coloana **Faptic**, deci cantitatea abandonată nu
 mai poate fi aplicată din greșeală de acolo. Pentru o numărare nouă, porniți din nou documentul sau
 completați cantitatea direct în **Inventariere fizică**.
 
@@ -523,7 +523,7 @@ referă.
       corectează cu un inventar nou.
 - [ ] După **Anulează inventar** pe un document În desfășurare cu o cantitate numărată (de exemplu
       12 față de stocul de 10), produsul nu mai apare în filtrul **Pentru Aplicare** din **Inventariere
-      fizică**, **Cantitate faptică** e goală și stocul rămâne 10. Pe un produs numărat și pe alt
+      fizică**, coloana **Faptic** e goală și stocul rămâne 10. Pe un produs numărat și pe alt
       document În desfășurare, numărarea celuilalt document rămâne.
 - [ ] Un utilizator fără grupul „Poate actualiza cantitățile" primește eroare la **Aplică** pe
       **Inventariere fizică**, dacă ajustarea are diferență.
@@ -542,14 +542,15 @@ referă.
 - [ ] Referința notei contabile și a mișcărilor este numele documentului de inventar.
 - [ ] Pe un inventar cu mai multe locații, raportul **Diferențe inventar** arată fiecare minus o
       singură dată, sub locația lui.
-- [ ] Într-un filtru care transmite documentul de inventar, **Diferență** diferită de 0 dă doar liniile cu
+- [ ] Verificare tehnică (din cod sau integrare; modulul nu are un filtru gata făcut): într-o căutare care
+      transmite documentul de inventar, **Diferență** diferită de 0 dă doar liniile cu
       plus sau minus (pe demo: Șurub M8 și Vopsea albă 5L), iar **Diferență** = 0 doar Diblu 8 mm.
 - [ ] Butonul **Disponibil** apare pe formularul din **Produse din depozit** la un produs cu **Urmărește
       stocul** bifat și lipsește la un serviciu. Un produs nou creat de acolo are **Tip produs** =
       **Bunuri** și **Urmărește stocul** bifat.
 - [ ] Cu **Afișează câmpurile de amplasare manuală** bifată, produsul arată **Raft / Rând / Poliță /
       Cutie**; cu setarea debifată, câmpurile dispar. După actualizarea de la o versiune mai veche de
-      20.0.2.10.16, setarea este bifată.
+      20.0.2.10.16, setarea este bifată; o bază venită de la 19.0.2.10.8 sau mai nou își păstrează setarea.
 - [ ] Kanban-ul de produse arată stocul pe depozite doar cu cel puțin două depozite în companie.
 - [ ] **Reaprovizionare**: **Grupare** conține numele companiei, codul depozitului și data. Două
       reaprovizionări din aceeași zi și din același depozit ajung pe același transfer. După ce
