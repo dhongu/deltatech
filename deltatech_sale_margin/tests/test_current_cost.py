@@ -194,6 +194,15 @@ class TestCurrentCost(TransactionCase):
         self.assertFalse(line.purchase_price_manual)
         self.assertEqual(line.purchase_price, 60.0)
 
+    def test_button_keeps_the_mark_of_the_lines_not_updated(self):
+        line = self._line()
+        line.purchase_price = 50.0
+        model = self.env.registry["sale.order.line"]
+        with patch.object(model, "_cost_refresh_allowed", lambda line: False):
+            line.order_id.action_refresh_current_cost()
+        self.assertTrue(line.purchase_price_manual)
+        self.assertEqual(line.purchase_price, 50.0)
+
     def test_form_does_not_mark_the_computed_cost(self):
         self.env.user.group_ids += self.env.ref("deltatech_sale_margin.group_sale_margin")
         with Form(self.env["sale.order"]) as form:

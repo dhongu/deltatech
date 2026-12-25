@@ -56,6 +56,25 @@ async () => {
 }
 """
 
+# Afișează coloanele opționale de cost pe liniile comenzii (ascunse implicit).
+JS_SHOW_COST_COLUMNS = """
+async () => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const list = document.querySelector("div[name='order_line']");
+    list.querySelector('.o_optional_columns_dropdown button, .o_optional_columns_dropdown_toggle').click();
+    await sleep(800);
+    for (const name of ['purchase_price', 'purchase_price_manual', 'margin']) {
+        const input = document.querySelector(`.o-dropdown--menu input[name='${name}']`);
+        if (input && !input.checked) {
+            input.click();
+            await sleep(400);
+        }
+    }
+    document.querySelector('.o_control_panel').click();
+    await sleep(800);
+}
+"""
+
 
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestSaleMarginScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
@@ -136,6 +155,34 @@ class TestSaleMarginScreenshots(AccountTestInvoicingCommon, ScreenshotCase or ob
         cls.order_confirmed.action_confirm()
         cls.settings_action = env.ref("sale.action_sale_config_settings")
         cls._seed_invoices()
+        cls._seed_current_cost()
+
+    @classmethod
+    def _seed_current_cost(cls):
+        """Exemplul din pasul 6: costul crește de la 60 la 80 lei după ofertă; a doua linie are
+        costul scris de mână, deci rămâne neschimbată."""
+        env = cls.env
+        env.company.sale_margin_current_cost = True
+        chair, desk = env["product.product"].create(
+            [
+                {"name": "Scaun birou", "type": "consu", "is_storable": True, "standard_price": 60.0},
+                {"name": "Birou reglabil", "type": "consu", "is_storable": True, "standard_price": 900.0},
+            ]
+        )
+        cls.order_current_cost = env["sale.order"].create(
+            {
+                "partner_id": cls.partner.id,
+                "order_line": [
+                    Command.create({"product_id": chair.id, "product_uom_qty": 4, "price_unit": 100.0}),
+                    Command.create({"product_id": desk.id, "product_uom_qty": 1, "price_unit": 1200.0}),
+                ],
+            }
+        )
+        env.flush_all()
+        cls.order_current_cost.order_line[1].purchase_price = 850.0
+        chair.standard_price = 80.0
+        cls.order_current_cost.order_line._refresh_current_cost()
+        env.flush_all()
 
     @classmethod
     def _seed_invoices(cls):
@@ -240,9 +287,14 @@ class TestSaleMarginScreenshots(AccountTestInvoicingCommon, ScreenshotCase or ob
                     "url": f"action={self.settings_action.id}",
                     "name": "01_setari_politica.png",
                     "wait": ".o_form_view",
+                    # prima pagină compilează resursele web
+                    "timeout": 90000,
                     "settle": 3000,
-                    "full": True,
-                    "highlight": ["div[name='sale_margin_check_mode']"],
+                    # până la limitele de vechime de sub „Costul de azi", ultima setare din bloc
+                    "eval": """() => document.querySelector('#sale_margin_current_cost_setting')
+                        .scrollIntoView({block: 'end'})""",
+                    "eval_wait": 800,
+                    "highlight": ["div[name='sale_margin_check_mode']", "#sale_margin_current_cost_setting"],
                 },
                 # 2. Semnalul pe comandă: bannerul + rândul marcat, cu Confirmă activ
                 {
@@ -281,6 +333,20 @@ class TestSaleMarginScreenshots(AccountTestInvoicingCommon, ScreenshotCase or ob
                         "match": "/Actualizare preț achiziție|Update Purchase Price/",
                     },
                     "eval_wait": 1500,
+                },
+                # 6. Costul de azi: butonul de pe comandă și coloanele Cost, Cost manual și Marja
+                {
+                    "url": f"id={self.order_current_cost.id}&model=sale.order&view_type=form",
+                    "name": "06_cost_de_azi.png",
+                    "wait": ".o_form_view",
+                    "settle": 2500,
+                    "full": True,
+                    "eval": JS_SHOW_COST_COLUMNS,
+                    "eval_wait": 1000,
+                    "highlight": [
+                        "button[name='action_refresh_current_cost']",
+                        "th[data-name='purchase_price_manual']",
+                    ],
                 },
             ]
         )

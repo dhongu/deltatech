@@ -93,7 +93,8 @@ class SaleOrder(models.Model):
         if not self.env.user.has_group("deltatech_sale_margin.group_sale_margin"):
             raise AccessError(self.env._("You are not allowed to update the cost of the sale order lines."))
         self.check_access("write")
-        lines = self.order_line.sudo()
+        # only on the lines that are updated: elsewhere the cost typed by hand stays, with its mark
+        lines = self.order_line.sudo().filtered(lambda line: line._is_current_cost_line())
         lines.filtered("purchase_price_manual").purchase_price_manual = False
         lines._refresh_current_cost()
         return True
@@ -576,7 +577,6 @@ class SaleOrderLine(models.Model):
             or not self.product_id
             or self.is_downpayment
             or self.is_expense
-            or self.purchase_price_manual
             or self.state not in ("draft", "sent", "sale")
             or not self._uses_current_cost()
         ):
@@ -595,7 +595,7 @@ class SaleOrderLine(models.Model):
         (kits, last purchase price) apply, and neither the below-cost check nor the lock of the
         order stands in the way.
         """
-        lines = self.sudo().filtered(lambda line: line._is_current_cost_line())
+        lines = self.sudo().filtered(lambda line: not line.purchase_price_manual and line._is_current_cost_line())
         if not lines:
             return lines
         field = self._fields["purchase_price"]

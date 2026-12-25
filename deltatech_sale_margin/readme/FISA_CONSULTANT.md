@@ -283,11 +283,14 @@ Liniile livrate complet sau facturate complet nu se modifică. La livrare parți
 costul din livrare, iar restul are costul de azi.
 
 Costul scris de mână pe linie se păstrează până la livrare, dacă a fost scris după pornirea setării. Coloana
-opțională **Cost manual** arată aceste linii. Marcajul dispare la schimbarea produsului, a unității de
+opțională **Cost manual** arată aceste linii. Butonul **Actualizare cost** nu atinge
+marcajul și costul liniilor livrate sau facturate complet. Marcajul dispare la schimbarea produsului, a unității de
 măsură sau a monedei.
 
 **Exemplu:** ofertă cu 4 bucăți la 100 lei, cost 60 lei. Marja este 160 lei. Costul produsului crește la
 80 lei. După **Actualizare cost**, costul liniei este 80 lei, iar marja este 80 lei.
+
+![Butonul „Actualizare cost" (1) și coloana „Cost manual" (2): scaunul are costul de azi, 80 lei, iar biroul păstrează costul scris de mână, 850 lei](screenshots/06_cost_de_azi.png)
 
 ### Note de monografie și raportare
 
@@ -402,11 +405,12 @@ conturi RO:
 
 | # | Fișier | Conținut |
 |---|--------|----------|
-| 1 | `screenshots/01_setari_politica.png` | **Setări → Vânzări → Prețuri**: politica „Vânzare sub cost" pe „Doar avertisment" și „Limită de marjă (%)" |
+| 1 | `screenshots/01_setari_politica.png` | **Setări → Vânzări → Prețuri**: politica „Vânzare sub cost" pe „Doar avertisment" și „Limită de marjă (%)" (1); „Costul de azi pe liniile nelivrate" cu limitele de vechime (2) |
 | 2 | `screenshots/02_comanda_sub_cost.png` | Comandă cu 10 Cutii 12 kg la 30 lei/cutie peste un cost de 36 lei/cutie: bannerul, rândul marcat, marja −60,00 lei (−20%), butonul **Confirmă** activ |
 | 3 | `screenshots/03_factura_pret_cost.png` | Factura client, cu **Preț cost** 2.800,00 pe linia de Laptop |
 | 4 | `screenshots/04_raport_profit.png` | **Raport analiză profit** (pivot, cu filtrul **Produse stocabile**): vânzare, cost, profit, adaos și marjă pe produs |
 | 5 | `screenshots/05_actualizare_pret_achizitie.png` | Asistentul **Actualizare preț achiziție**, deschis din lista raportului |
+| 6 | `screenshots/06_cost_de_azi.png` | Ofertă după **Actualizare cost**: butonul, costul de azi pe prima linie și costul scris de mână pe a doua |
 
 Nota din chatter de la confirmare **nu** are captură proprie: chatterul cade în afara cadrului capturat,
 iar nota este un efect al confirmării, nu un ecran separat — este descrisă în pasul 2.
