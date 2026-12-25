@@ -18,7 +18,7 @@ recepționate de acel transfer. Modulul adaugă facturarea direct din transferur
 
 - butoanele **Facturează** (pe livrare) și **Factură** (pe recepție), plus acțiunile din listă
   **Creează factură vânzare** și **Creează factură furnizor**, pentru mai multe transferuri odată;
-- butonul **Facturează** pe lotul de transferuri (**Batch Transfers**);
+- butonul **Facturează** pe lotul de transferuri (**Transferuri în lot**);
 - pe factură intră doar produsele transferurilor alese, cu cantitățile efectiv livrate sau recepționate;
 - pe transfer, câmpul **De facturat** (și filtrul cu același nume) și legătura către factură, ca
   operatorul să vadă ce transferuri au rămas nefacturate.
@@ -167,7 +167,7 @@ goală.
 
 ### Pasul 9 — Facturarea unui lot
 
-**Inventar → Operații → Jobs → Batch Transfers** (meniul apare netradus în Odoo 20), deschideți lotul
+**Inventar → Operații → Locuri de munca → Transferuri în lot**, deschideți lotul
 **BATCH/00101**.
 Butonul **Facturează** apare când lotul este **Efectuat** și nu e încă facturat. Lotul se facturează
 împreună: transferurile nefacturate sau facturate parțial ale lotului intră pe factură, cele facturate
