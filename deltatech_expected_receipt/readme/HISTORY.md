@@ -1,3 +1,8 @@
+## 19.0.1.0.7 (2026-12-25)
+
+- New Odoo Apps banner, with a 3D scene on a dark background: the card payments
+  taken on the terminal and the grouped bank transfer that settles them. Nothing changes in the module itself.
+
 ## 19.0.1.0.6 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
