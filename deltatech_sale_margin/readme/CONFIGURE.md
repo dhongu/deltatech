@@ -4,7 +4,7 @@ Set this up once per company, ideally together with the customer: choosing the p
 
 Go to **Settings → Sales → Pricing → Selling below cost**. Pick one of:
 
-- **Block the sale** (default): the price cannot be saved and the order cannot be confirmed below cost.
+- **Block the sale** (default): a price below cost cannot be saved. Confirming the order does not check the cost again, so an order can be confirmed below cost if the cost went up after the line was entered. To check at that moment, use Step 3.
 - **Warn only**: the line is flagged and the order can still be confirmed.
 - **No check**: nothing is flagged or blocked.
 
@@ -24,7 +24,7 @@ The policy is stored per company. A newly created company starts on **Block the 
 
 **Step 5 — Check user groups**
 
-- *Show purchase price on sale order lines and customer invoice*: users without it do not see cost and margin, nor the **Profit Analysis** report. Keep regular salespeople out of this group. The Sales administrators also see the report and can recompute the cost.
+- *Show purchase price on sale order lines and customer invoice*: users without it do not see cost and margin on the order and invoice forms, nor the **Profit Analysis** report. The columns are hidden on the screen only: these users can still read the figures through an export, the API or the margin measure in Sales Analysis. Keep regular salespeople out of this group. The Sales administrators also see the report and can recompute the cost.
 - *Sell below the purchase price* and *Sell below margin limit*: members can go past the block (a note remains in the chatter).
 - *No change price on sale order*: price and discount become read-only.
 
