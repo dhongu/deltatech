@@ -61,7 +61,14 @@
 </li>
 <li>
 <p><strong>Automatic Price Conversion</strong>:</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Uses the exchange rate valid on the date of the conversion.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Ensures that financial records in the accounting journal reflect the correct values in the desired currency.</div></div></li></ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div>Converts unit prices from the sales order's currency to the invoice's currency during the invoicing process.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Uses the rate of the date the VAT becomes due: the invoice date, or the delivery date when all the goods were delivered on one earlier day (with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>). The prices are converted again when the invoice is posted if that date changed, and posting is refused when the rate is missing or too old.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-book" style="" aria-hidden="true"></span></span><div>Ensures that financial records in the accounting journal reflect the correct values in the desired currency.</div></div></li></ul>
+</li>
+<li>
+<p><strong>Customer Rate on the Invoice</strong>:</p>
+<ul>
+<li>When the invoice lines come from orders in another currency, the invoice shows a <strong>Customer Rate</strong> row (e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">5.3491 RON per 1 EUR</code>), filled in with the Odoo rate of the invoice date.</li>
+<li>Type another rate (e.g. the one agreed with the customer) and the prices are recomputed at once; changing the invoice date brings back the Odoo rate, with a warning when a typed rate is replaced.</li>
+</ul>
 </li>
 <li>
 <p><strong>Cross-Module Integration</strong>:</p>
@@ -73,13 +80,33 @@
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <ol>
 <li>Create a <strong>Sales Order</strong> using a pricelist in a specific currency (e.g., USD).</li>
-<li>Ensure a <strong>Sales Journal</strong> with a different currency (e.g., EUR) is associated with the sales order or configured as the default.</li>
+<li>Ensure a <strong>Sales Journal</strong> with a different currency (e.g., EUR) is selected in the <strong>Invoicing Journal</strong> field of the sales order (developer mode). When the field is empty, the invoice is in the company currency.</li>
 <li>Confirm the sales order and click <strong>Create Invoice</strong>.</li>
 <li>The system will automatically convert the product prices from USD to EUR based on the current exchange rate and set the invoice's currency to EUR.</li>
 </ol>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<ul>
+<li>Port from 19.0 (19.0.0.1.0 and 19.0.0.2.0). <strong>Customer Rate</strong> on the customer invoices created from orders in
+  another currency: filled in with the Odoo rate, editable while the invoice is a draft; a typed rate reprices the
+  lines from the order.</li>
+<li>Posting converts the order prices again when the date of the rate changed since the draft; the old and new rate are
+  written in the chatter. A draft shows a warning and a button <em>Convert again at the current rate</em>.</li>
+<li>The rate date is the date the tax becomes due: the invoice date, or the delivery date when all the goods were
+  delivered on one day before the invoice date (needs <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_stock</code>).</li>
+<li>Posting is refused when no rate applies at that date, or when the latest one is too old (system parameter
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_currency.max_rate_age_days</code>, 4 days by default, 0 to disable). In Odoo 20 a rate applies from the day
+  after its date, so the age counts from that day.</li>
+<li>Final invoice with down payments: the down payment is reversed with the amount of the down payment invoices, not
+  converted again, and a <em>Base adjustment</em> line brings the part covered by the down payment to its rate (HG 1/2016,
+  Title VII, point 35 para. (2)), so the down payment account ends at zero. Down payments in another currency than the
+  final invoice are refused. A down payment invoice still in draft is deducted with its current amount.</li>
+<li>When only a part of the down payment is deducted on an invoice, only that part is adjusted.</li>
+<li>Drafts made before this version get their prices and down payment line computed again at posting.</li>
+<li>Prices typed by hand are kept at posting; credit notes keep the prices of the invoice they reverse.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>Sale Invoice Currency</em> (was <em>Sale Currency</em>), with the same title on the Apps banner.
