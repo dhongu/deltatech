@@ -115,7 +115,7 @@ has <strong>Postponed Delivery</strong>.</p>
 <p>On a confirmed order with a delivery (<strong>Sales &#8594; Orders &#8594; Orders</strong>), <strong>Postpone</strong> marks all its open
 deliveries as postponed; <strong>Release</strong> takes the mark off. The buttons are shown to the users with the
 <strong>Inventory / User</strong> role. From the list, the <strong>Actions &#8594; Postpone Delivery</strong> and <strong>Actions &#8594;
-Release Delivery</strong> menu entries do the same for several orders at once.</p>
+Release Delivery</strong> menu entries do the same for several orders at once; they need the same role.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmed order with the Postpone button highlighted" src="en/03_comanda_buton_amana.png"/>
@@ -215,6 +215,11 @@ delivery does not set it to Delivered.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.4.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<ul>
+<li>The <strong>Postpone Delivery</strong> and <strong>Release Delivery</strong> actions now process all the selected sales orders, not only the first one.</li>
+<li>The two actions are available only to the users with the <strong>Inventory / User</strong> role, like the <strong>Postpone</strong> and <strong>Release</strong> buttons. Sales users without this role no longer see them in the <strong>Actions</strong> menu.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.4.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
 <ul>
 <li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
@@ -282,28 +287,6 @@ delivery does not set it to Delivered.</p>
   <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">binding_model_id</code>, so they appear in the <em>Actions</em> menu and allow <strong>mass</strong> operation
   from the order list, not only one by one.</li>
 <li>New test for the search on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">postponed_delivery</code> (including the negation).</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.2.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-08-04)</span></h2>
-<ul>
-<li>Validating a transfer no longer marks it as <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">delivered</code> when no carrier is
-  found. That test read an unfinished transfer as a finished delivery: with a
-  shipping integration at <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">rate</code> level the operator validates first and sends to
-  the shipper afterwards, so <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">carrier_id</code> is empty on both the picking and the
-  order for as long as the shipping wizard takes. Parcels reached <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">delivered</code>
-  within the same second as the validation, which pushed the order to its
-  delivered phase &#8212; and, with a carrier already on the order, mailed the
-  customer &#8212; while the label was still being printed. Verified on Sanodor
-  production, where three transfers went <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">draft -&gt; delivered -&gt; pre_advice</code> in
-  about a minute, and the orders stayed on the delivered phase (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">set_phase</code>
-  never demotes). A wrong <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">delivered</code> is also excluded from the delivery status
-  cron, so nothing brought those back on its own.</li>
-<li>The two cases &#8212; a transfer that will never have a carrier and one that does
-  not have it <em>yet</em> &#8212; are indistinguishable at validation time, on the same
-  operation type and with the same field values; what separates them is whether
-  an AWB shows up afterwards. The carrier-less transfers are therefore marked
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">delivered</code> by the delivery status cron in <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_delivery</code> (18.0.5.7.0)
-  once a grace period has passed without one, instead of at validation time.
-  Installations without <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_delivery</code> keep the transfers on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">draft</code>. Ported from 18.0.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
