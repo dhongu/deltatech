@@ -124,7 +124,7 @@
                             </td>
                             <td>
                                 <t t-foreach="move.lot_ids" t-as="lot">
-                                    <strong t-esc="lot.use_date" t-options='{"widget": "date"}' />
+                                    <strong t-esc="lot.expiration_date" t-options='{"widget": "date"}' />
                                     <br />
                                 </t>
                             </td>
@@ -150,7 +150,7 @@
                         The document belongs to the
                         <span t-field="o.company_id.partner_id.name" />
                         and cannot be made
-                        public without the council's approval.
+                        public without the board's approval.
                     </span>
                 </div>
             </t>

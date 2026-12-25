@@ -2,11 +2,12 @@
    *Technical Specification* and *Standards*. The declaration prints only the references that are filled in.
 2. For lot-tracked products, set the *Production Date* on the lot. It dates the
    declaration of that lot; when it is empty, the declaration takes today's date.
-3. Print the declaration from the lot, the delivery or the posted invoice: **⚙ → Print → Declaration of
+3. Print the declaration from the lot, the delivery to the customer or the posted customer invoice: **⚙ → Print → Declaration of
    Conformity**. The first print creates the declaration, numbered from the `DC/` sequence, in the company
-   of that document. Later prints reuse it, so a lot keeps one number on every document.
+   of that document. Later prints reuse it, so a lot keeps one number on every document. Receipts, returns,
+   internal transfers, vendor bills, credit notes and draft invoices show a message and create nothing.
 4. On a delivery, **Declaration of Conformity 2** prints one document for all its lines, with the lot,
-   the best-before date and the storage conditions, and creates no records.
+   the expiration date and the storage conditions, and creates no records.
 5. All declarations are listed in **Sales → Products → Declaration of Conformity**.
 
 ![Quality Control tab of the product with the four references highlighted](static/description/en/01_produs_control_calitate.png)
@@ -21,8 +22,7 @@
 
 Limits:
 
-- Declarations are created when they are printed, not when the delivery or the invoice is validated. A draft
-  or cancelled invoice prints no declaration.
+- Declarations are created when they are printed, not when the delivery or the invoice is validated.
 - The quality references are not copied into the declaration: every print shows the current values of the
   product.
 - The wording is fixed in the templates. It does not replace the EU declaration of conformity required for

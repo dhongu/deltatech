@@ -100,8 +100,8 @@ class TestDCScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
                 "list_price": 180,
                 "standard_price": 110,
                 "company_standard": "SF 02/2025",
-                "data_sheet": 14,
-                "technical_specification": 3,
+                "data_sheet": "14",
+                "technical_specification": "3",
                 "standards": "SR EN 13300:2002. A se păstra la +5…+30 °C, ferit de îngheț și de soare.",
             }
         )
@@ -113,7 +113,7 @@ class TestDCScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
                 "list_price": 65,
                 "standard_price": 38,
                 "company_standard": "SF 05/2025",
-                "data_sheet": 21,
+                "data_sheet": "21",
                 "standards": "SR EN 1062-1:2004. A se păstra în ambalajul original, închis.",
             }
         )

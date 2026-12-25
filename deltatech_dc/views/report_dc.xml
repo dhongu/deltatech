@@ -18,7 +18,7 @@
                             <div>
                                 <span>We,</span>
                                 <strong t-field="o.company_id.partner_id.name" />
-                                <span>, with dates the tax identification</span>
+                                <span>, with the tax identification</span>
                                 <span t-field="o.company_id.partner_id.vat" />
                                 ,
                                 <span t-if="'nrc' in o.company_id.partner_id._fields" t-field="o.company_id.partner_id.nrc" />
@@ -64,7 +64,7 @@
                                 </ul>
                             </div>
                             <div>
-                                <span>and controlled according to Quality Control Plan dated in</span>
+                                <span>and controlled according to Quality Control Plan dated</span>
 
                                 <t t-if="o.lot_id.use_expiration_date and o.lot_id.production_date">
                                     <strong t-field="o.lot_id.production_date" t-options='{"widget": "date"}' />
@@ -76,10 +76,10 @@
                             </div>
                             <br />
                             <div>
-                                We hereby certify that the above mentioned materials has been inspected by ourselves and
-                                meets our manufacturing specification and the
+                                We hereby certify that the above mentioned materials have been inspected by ourselves and
+                                meet our manufacturing specification and the
                                 requirements of your order. Final physical properties and compliance with any finished
-                                product specification depends on satisfactory
+                                product specification depend on satisfactory
                                 processing by yourselves.
                             </div>
                             <br />

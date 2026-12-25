@@ -4,6 +4,7 @@
 import time
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 def _get_or_create_dc(env, product, date, company, lot=None):
@@ -25,6 +26,27 @@ def _get_or_create_dc(env, product, date, company, lot=None):
 
 def _lot_dc_date(env, lot):
     return lot.production_date or fields.Date.context_today(env["deltatech.dc"])
+
+
+def _is_customer_delivery(picking):
+    """A declaration is issued only for goods leaving the company towards a customer."""
+    destination = picking.location_dest_id
+    if destination.usage == "customer":
+        return True
+    # inter-company deliveries go through the transit location shared by all companies
+    return picking.picking_type_code == "outgoing" and destination.usage == "transit" and not destination.company_id
+
+
+def _customer_deliveries(env, docids):
+    pickings = env["stock.picking"].browse(docids).filtered(_is_customer_delivery)
+    if not pickings:
+        raise UserError(
+            env._(
+                "A declaration of conformity is issued only for deliveries to customers. "
+                "Receipts, returns and internal transfers do not get one."
+            )
+        )
+    return pickings
 
 
 class ReportDCPrint(models.AbstractModel):
@@ -78,11 +100,19 @@ class ReportDCInvoicePrint(models.AbstractModel):
         report = self.env["ir.actions.report"]._get_report_from_name(self._template)
 
         invoices = self.env[report.model].browse(docids)
+        invoices = invoices.filtered(lambda x: x.state == "posted" and x.move_type in ("out_invoice", "out_receipt"))
+        if not invoices:
+            raise UserError(
+                self.env._(
+                    "A declaration of conformity is issued only for posted customer invoices. "
+                    "Vendor bills, credit notes and draft or cancelled invoices do not get one."
+                )
+            )
 
         declarations = self.env["deltatech.dc"]
 
         product_with_lots = self.env["product.product"]
-        for invoice in invoices.filtered(lambda x: x.state not in ["draft", "cancel"]):
+        for invoice in invoices:
             company = invoice.company_id
             lots = invoice._get_invoiced_lot_values()
             for line in lots:
@@ -116,9 +146,7 @@ class ReportDCPickingPrint(models.AbstractModel):
 
     @api.model
     def _get_report_values(self, docids, data=None):
-        report = self.env["ir.actions.report"]._get_report_from_name(self._template)
-
-        pickings = self.env[report.model].browse(docids)
+        pickings = _customer_deliveries(self.env, docids)
 
         declarations = self.env["deltatech.dc"]
 
@@ -149,4 +177,20 @@ class ReportDCPickingPrint(models.AbstractModel):
             "time": time,
             "docs": declarations,
             "lot": False,
+        }
+
+
+class ReportDCForm2Print(models.AbstractModel):
+    _name = "report.deltatech_dc.report_dc_form_2"
+    _description = "ReportDCPrint"
+    _template = "deltatech_dc.report_dc_form_2"
+
+    @api.model
+    def _get_report_values(self, docids, data=None):
+        pickings = _customer_deliveries(self.env, docids)
+        return {
+            "doc_ids": pickings.ids,
+            "doc_model": "stock.picking",
+            "data": data,
+            "docs": pickings,
         }

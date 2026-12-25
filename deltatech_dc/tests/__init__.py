@@ -4,5 +4,6 @@
 
 
 from . import test_dc
+from . import test_dc_documents
 from . import test_dc_report_issues
 from . import test_screenshots
