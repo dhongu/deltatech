@@ -1,3 +1,11 @@
+## 19.0.1.8.0 (2026-12-25)
+
+- [FIX] a product added from the product catalog of the order gets its extra line (SALEEXTRA-003, #4883): the catalog does not run the onchange of the form, so the extra line only appeared on the next change made in the form. The extra line now appears, changes its quantity and is removed together with the product, and stays in the same section of the order.
+- [FIX] a confirmed order keeps the extra product and the quantity multiplier it was confirmed with (SALEEXTRA-004, #4884): after a change of these settings on the product, any change of the order lines failed, as Odoo refuses to delete a confirmed line, or recomputed the extra quantity with the new multiplier - the delivered and invoiced quantities of the extra line included. The lines added after the confirmation use the current settings; a line confirmed without an extra line does not get one later.
+- [FIX] on a confirmed order, changing the product of the main line sets the quantity of the old extra line to 0, instead of trying to delete it.
+- [FIX] an extra line generated outside the form on a confirmed order takes the state of the order. It was created as a draft line, so it was neither delivered nor invoiced.
+- New technical fields on the order line: `extra_qty_multiplier` and `extra_source_product_id`. The migration fills them in on the existing extra lines from the quantities on the order, which do not change.
+
 ## 19.0.1.7.0 (2026-11-28)
 
 - [IMP] a service extra line (deposit, fee, stamp) is delivered and invoiced together with its main line: its delivered quantity follows the delivered quantity of the main line (new method *Main Line*), and its quantity to invoice follows what the main line has invoiced and has still to invoice, whatever the invoicing policy of the extra product. Before, an extra service invoiced on ordered quantities went entirely on the first invoice of a partially delivered order, and a return did not take it back. An extra line with goods keeps its own deliveries. The lines created before the update keep their previous behavior.

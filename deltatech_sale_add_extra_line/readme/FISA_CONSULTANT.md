@@ -122,6 +122,11 @@ Ce găsiți pe ecran și ce trebuie să verificați:
 > generată de mecanismul de recalculare al formularului. Nu o considerați pierdută dacă părăsiți
 > comanda fără să salvați.
 
+> **Din catalogul de produse** (butonul **Catalog** de sub liniile comenzii), linia extra urmează la fel
+> produsul principal: apare când adăugați produsul, își recalculează cantitatea când o modificați și
+> dispare când readuceți produsul la 0. În catalog, linia extra este deja salvată, fără alt pas.
+> Prețul afișat pe cardul produsului rămâne prețul produsului principal.
+
 ### Pasul 3 — Multiplicatorul de cantitate
 
 Cantitatea liniei extra urmează întotdeauna linia principală (convertită în unitatea de măsură a
@@ -146,7 +151,7 @@ Verificați pe ecran:
 Sunt situații în care prețul calculat nu se potrivește și operatorul trebuie să impună un preț
 negociat. Modificați **prețul unitar direct pe linia extra** și salvați.
 
-De la versiunea **19.0.1.1.0** (modul livrat: 19.0.1.7.0), prețul introdus manual **rămâne**: nu mai este rescris de recalculul
+De la versiunea **19.0.1.1.0** (modul livrat: 19.0.1.8.0), prețul introdus manual **rămâne**: nu mai este rescris de recalculul
 automat. În captură, montajul a fost negociat la **300,00 lei** în loc de 450,00 lei, iar cantitatea
 centralelor a fost apoi urcată la **3**.
 
@@ -207,6 +212,17 @@ Ce verificați pe factura ciornă, înainte de postare:
   din baza TVA, în timp ce produsul principal poartă TVA 21%.
 
 ![Factură ciornă: 2 centrale × 4.500,00 lei pe 707000 și 2 montaje × 450,00 lei (900,00 lei) pe 704000, cu TVA 21%](screenshots/06_factura_linie_extra.png)
+
+> **După confirmare, comanda păstrează ce s-a convenit.** Dacă schimbați sau goliți ulterior **Produs
+> suplimentar** ori **Cantitate suplimentară** pe fișa produsului, liniile deja confirmate își păstrează
+> produsul extra și multiplicatorul; doar liniile adăugate după aceea folosesc setarea curentă.
+> Exemplu: comanda este confirmată cu 10 baxuri și 60 de ambalaje (× 6), apoi multiplicatorul de pe
+> produs devine 8. Dacă urcați comanda la 12 baxuri, linia extra devine 72, nu 96. O linie confirmată
+> fără linie extra nu primește una ulterior.
+>
+> Pe o comandă confirmată Odoo nu permite ștergerea liniilor. Dacă schimbați **produsul** liniei
+> principale (posibil cât timp nu s-a livrat și nu s-a facturat nimic), linia extra veche rămâne pe
+> comandă cu cantitatea **0**, iar noul produs primește propria linie extra.
 
 ### Pasul 7 — Produs vândut la bax: conversia cantității și livrarea parțială
 
@@ -306,9 +322,10 @@ alegerea prețului atunci când procentul nu se potrivește.
 
 **Limitări cunoscute în Odoo 19 — de comunicat clientului:**
 
-1. **Automatismul are două declanșatoare: formularul comenzii și coșul din magazinul online.** În
-   backend, linia extra apare la recalcularea formularului (`onchange` pe liniile comenzii); pe site,
-   la fiecare actualizare a coșului. Comenzile create **pe alte căi** — import de fișier, XML-RPC/API,
+1. **Automatismul are trei declanșatoare: formularul comenzii, catalogul de produse și coșul din
+   magazinul online.** În formular, linia extra apare la recalcularea lui (`onchange` pe liniile
+   comenzii); din catalog, la fiecare modificare a cantității produsului; pe site, la fiecare
+   actualizare a coșului. Comenzile create **pe alte căi** — import de fișier, XML-RPC/API,
    șabloane de ofertă, alte module care creează comenzi programatic — **nu primesc linia extra**.
    Acolo, linia trebuie generată explicit de modulul apelant (metoda `check_extra_product()` pe
    liniile comenzii). De verificat la fiecare integrare care creează comenzi automat.
@@ -330,6 +347,13 @@ alegerea prețului atunci când procentul nu se potrivește.
    inclusiv cele din ofertele încă neconfirmate atunci. Ele nu trec pe metoda „Main Line": dacă au
    politica „cantități comandate", se facturează în continuare integral, indiferent de livrări.
    Comportamentul nou se aplică liniilor extra create după actualizare.
+7. **Comenzile existente la actualizarea la 19.0.1.8.0 își păstrează cantitățile.** Multiplicatorul
+   convenit este dedus din comandă: cel de pe produs, dacă explică cantitatea liniei extra, altfel
+   raportul dintre cele două cantități. Dacă nu poate fi dedus (doar una dintre cantități este 0),
+   cantitatea liniei extra de pe comanda confirmată rămâne neschimbată și se corectează manual.
+8. **Comanda confirmată reține produsul extra și multiplicatorul, nu și procentul.** Dacă schimbați
+   **Procent suplimentar** pe produs și modificați apoi o comandă confirmată cu același produs extra,
+   prețul calculat al liniei extra se actualizează după procentul nou. Un preț introdus manual rămâne.
 
 ## 8. Verificări pentru consultant
 
@@ -339,6 +363,12 @@ alegerea prețului atunci când procentul nu se potrivește.
 - [ ] Cantitatea liniei extra = cantitatea liniei principale × **Cantitate suplimentară**.
 - [ ] Cu produsul principal vândut în altă unitate (bax), cantitatea extra este convertită în
       unitatea produsului: 20 baxuri de 12 × 1 → 240.
+- [ ] Din **Catalog**, linia extra apare odată cu produsul principal, își schimbă cantitatea și dispare
+      când produsul revine la 0 pe o ofertă.
+- [ ] Pe o comandă confirmată, după schimbarea sau golirea produsului extra și a multiplicatorului pe
+      fișa produsului, modificarea cantității principale se salvează fără eroare, cu produsul extra și
+      multiplicatorul inițiale.
+- [ ] Pe o comandă confirmată, schimbarea produsului principal aduce linia extra veche la cantitatea 0.
 - [ ] Prețul liniei extra = prețul liniei principale × **Procent suplimentar** / 100; la o linie în
       baxuri, procentul se aplică pe prețul unei bucăți, iar totalul extra rămâne procentul din valoarea liniei.
 - [ ] Cu **Procent suplimentar = 0**, prețul liniei extra respectă lista de prețuri și valuta comenzii.
@@ -356,8 +386,8 @@ alegerea prețului atunci când procentul nu se potrivește.
       `l10n_ro_sgr`), nu 21%.
 - [ ] Adăugarea produsului principal în coșul din magazinul online generează linia extra, iar
       modificarea cantității din coș o sincronizează.
-- [ ] S-a comunicat clientului că linia extra se generează la editarea comenzii în interfață și în
-      coșul din magazin — comenzile importate sau create prin API/alte module nu o primesc.
+- [ ] S-a comunicat clientului că linia extra se generează la editarea comenzii în interfață, din
+      catalogul de produse și în coșul din magazin — comenzile importate sau create prin API/alte module nu o primesc.
 - [ ] S-a comunicat clientului că, în coș, linia extra reapare dacă cumpărătorul o șterge.
 
 ## 9. Mesaje de eroare frecvente
@@ -371,7 +401,11 @@ Modulul nu ridică mesaje de eroare proprii; problemele se manifestă ca **compo
 | Prețul liniei extra nu se mai actualizează | Prețul a fost modificat manual pe linia extra — comportament dorit de la 19.0.1.1.0 | Ștergeți linia extra; se regenerează cu prețul calculat |
 | Prețul introdus manual este rescris | Modul la o versiune anterioară lui 19.0.1.1.0 | Actualizați modulul; scriptul de migrare preia prețurile liniilor existente |
 | Cantitatea liniei extra nu urmează linia principală | **Cantitate suplimentară** este 0 sau necompletat | Setați **Cantitate suplimentară** (implicit 1); valoarea 0 este tratată ca 1 |
-| În coșul din site nu apare linia extra | Modul la o versiune anterioară lui 19.0.1.2.0 (se lega de `_cart_update`, metodă inexistentă din Odoo 19); sau produsul principal nu are **Produs suplimentar** completat | Actualizați modulul la versiunea curentă (19.0.1.7.0) și verificați configurarea produsului |
+| În coșul din site nu apare linia extra | Modul la o versiune anterioară lui 19.0.1.2.0 (se lega de `_cart_update`, metodă inexistentă din Odoo 19); sau produsul principal nu are **Produs suplimentar** completat | Actualizați modulul la versiunea curentă (19.0.1.8.0) și verificați configurarea produsului |
+| Produsul adăugat din **Catalog** nu primește linia extra | Modul la o versiune anterioară lui 19.0.1.8.0 | Actualizați modulul; pe ofertele deja create, modificați orice linie în formular |
+| La salvarea unei comenzi confirmate, Odoo refuză ștergerea unei linii („Once a sales order is confirmed, you can't remove one of its lines”) | Modul la o versiune anterioară lui 19.0.1.8.0: produsul extra a fost schimbat pe fișa produsului după confirmare | Actualizați modulul |
+| Pe o comandă confirmată, linia extra nu urmează setarea nouă de pe produs | Comportament dorit de la 19.0.1.8.0 — comanda păstrează produsul extra și multiplicatorul convenite | Adăugați o linie nouă pentru setarea curentă sau corectați manual cantitatea liniei extra |
+| Pe o comandă confirmată a rămas o linie extra cu cantitatea 0 | Produsul liniei principale a fost schimbat după confirmare; Odoo nu permite ștergerea liniei | Nu este o eroare; linia cu cantitatea 0 nu se livrează și nu se facturează |
 | Linia extra ștearsă din coș reapare imediat | Comportament dorit — coșul resincronizează liniile la fiecare actualizare (limitarea 2 din secțiunea 7) | Nu este o eroare; dacă produsul extra nu trebuie vândut online, scoateți-l din configurarea produsului principal |
 | Factura are altă cantitate extra decât cea livrată (de ex. toate garanțiile comenzii pe prima factură parțială) | Linia extra a fost creată înainte de actualizarea la 19.0.1.7.0, sau produsul extra este bun (nu serviciu) și se facturează după propria politică | La comenzile vechi, corectați cantitatea pe factura ciornă; pentru comenzile noi, configurați produsul extra ca **serviciu**. Verificați și unitatea de măsură: cantitatea extra se calculează în unitatea produsului principal (bax de 12 → 12 bucăți) |
 | În POS prețul liniei extra nu respectă procentul | Extensia POS sincronizează doar cantitatea | Configurați produsul extra la prețul final dorit, cu procentul pe 0 |
