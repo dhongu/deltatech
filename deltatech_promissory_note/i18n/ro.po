@@ -102,7 +102,7 @@ msgstr "Încasat"
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__cashed_amount
 msgid "Cashed Amount"
-msgstr "Suma încasată RON"
+msgstr "Suma încasată"
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__cashed_date
@@ -281,8 +281,8 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:res.groups,name:deltatech_promissory_note.bo_notifications
-msgid "Primeste atentionari BO"
-msgstr ""
+msgid "Receives BO notifications"
+msgstr "Primește atenționări BO"
 
 #. module: deltatech_promissory_note
 #: model:ir.model,name:deltatech_promissory_note.model_promissory_note
@@ -408,5 +408,21 @@ msgstr "BO – ultimul – %(name)s pentru %(issuer_name)s a fost încasat"
 #. module: deltatech_promissory_note
 #. odoo-python
 #: code:addons/deltatech_promissory_note/models/promissory_note.py:0
-msgid "The last promissory note cashed: %(name)s, date: %(date)s. Issuer: %(issuer_name)s, amount: %(cashed_amount)s, agreement: %(agreement)s"
-msgstr "Ultimul bilet la ordin încasat: %(name)s, data: %(date)s. Emitent: %(issuer_name)s, suma: %(cashed_amount)s, contract: %(agreement)s"
+msgid "The last promissory note cashed: %(name)s, due date: %(date)s. Issuer: %(issuer_name)s, amount: %(cashed_amount)s, agreement: %(agreement)s"
+msgstr "Ultimul bilet la ordin încasat: %(name)s, scadența: %(date)s. Emitent: %(issuer_name)s, suma: %(cashed_amount)s, contract: %(agreement)s"
+
+#. module: deltatech_promissory_note
+msgid "BO Cashed"
+msgstr "BO încasat"
+
+#. module: deltatech_promissory_note
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_promissory_note
+msgid "Promissory Notes Inventory"
+msgstr "Opis bilete la ordin"
+
+#. module: deltatech_promissory_note
+msgid "Total"
+msgstr "Total"
