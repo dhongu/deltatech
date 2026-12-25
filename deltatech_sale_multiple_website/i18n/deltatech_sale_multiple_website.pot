@@ -18,7 +18,7 @@ msgstr ""
 #. module: deltatech_sale_multiple_website
 #: model:ir.model.fields,help:deltatech_sale_multiple_website.field_product_product__check_min_website
 #: model:ir.model.fields,help:deltatech_sale_multiple_website.field_product_template__check_min_website
-msgid "Apply minimum and multiple quantity rules only on the website."
+msgid "If ticked, the minimum and multiple quantity rules apply only to website orders; orders entered in the backend keep the typed quantity. If unticked (default), the rules apply to all sales orders."
 msgstr ""
 
 #. module: deltatech_sale_multiple_website

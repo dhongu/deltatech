@@ -31,6 +31,34 @@ class TestSaleMultipleWebsite(WebsiteSaleStockCommon):
         self.assertEqual(result["quantity"], 10.0)
         self.assertEqual(result["added_qty"], 5.0)
 
+    def _create_backend_line(self, product, quantity):
+        order = self.env["sale.order"].create({"partner_id": self.partner.id})
+        return self.env["sale.order.line"].create(
+            {"order_id": order.id, "product_id": product.id, "product_uom_qty": quantity}
+        )
+
+    def test_rules_apply_everywhere_by_default(self):
+        """Installing the extension must not change the backend behaviour."""
+        product = self._create_product(qty_multiple=5.0, qty_minim=10.0)
+
+        self.assertFalse(product.check_min_website)
+        line = self._create_backend_line(product, 3.0)
+        self.assertEqual(line.product_uom_qty, 10.0)
+        line.write({"product_uom_qty": 12.0})
+        self.assertEqual(line.product_uom_qty, 15.0)
+        line.product_uom_qty = 17.0
+        line._onchange_product_uom_qty()
+        self.assertEqual(line.product_uom_qty, 20.0)
+
+    def test_website_cart_applies_rule_by_default(self):
+        product = self._create_product(qty_multiple=5.0, qty_minim=10.0)
+        self._add_product_qty_to_wh(product.id, 100.0, self.warehouse.lot_stock_id.id)
+        cart = self.empty_cart.with_context(website_id=self.website.id)
+
+        result = cart._cart_add(product.id, 12.0)
+
+        self.assertEqual(result["quantity"], 15.0)
+
     def test_website_only_rule_is_not_applied_to_backend_order(self):
         backend_order = self.env["sale.order"].create({"partner_id": self.partner.id})
         line = self.env["sale.order.line"].create(

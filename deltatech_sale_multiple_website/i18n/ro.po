@@ -59,8 +59,8 @@ msgstr "Verifică cantitatea pe site-ul web"
 #. module: deltatech_sale_multiple_website
 #: model:ir.model.fields,help:deltatech_sale_multiple_website.field_product_product__check_min_website
 #: model:ir.model.fields,help:deltatech_sale_multiple_website.field_product_template__check_min_website
-msgid "Apply minimum and multiple quantity rules only on the website."
-msgstr "Aplică regulile de cantitate minimă și multiplă numai pe site-ul web."
+msgid "If ticked, the minimum and multiple quantity rules apply only to website orders; orders entered in the backend keep the typed quantity. If unticked (default), the rules apply to all sales orders."
+msgstr "Dacă este bifat, regulile de cantitate minimă și multiplă se aplică doar comenzilor de pe site; comenzile introduse în backend păstrează cantitatea scrisă. Dacă este debifat (implicit), regulile se aplică tuturor comenzilor de vânzare."
 
 #. module: deltatech_sale_multiple_website
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_multiple_website.cart_line_description_following_lines
