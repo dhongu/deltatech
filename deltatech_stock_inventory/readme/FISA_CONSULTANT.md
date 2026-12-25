@@ -122,6 +122,9 @@ Date minime pentru demo (folosite și în capturi):
    amplasare manuală**. Pe produs apar câmpurile **Raft / Rând / Poliță / Cutie**, pe fiecare depozit
    (captura de la pasul 12). Cu setarea debifată, câmpurile nu apar pe niciun formular de produs.
    - Tabelul pe depozite apare doar cu cel puțin două depozite în companie.
+   - **Pe ce depozit se citește și se salvează poziția:** pe depozitul din care ați deschis produsul;
+     dintr-o locație sau sublocație, pe depozitul acelei locații. Altfel, pe depozitul principal, dacă
+     aparține companiei active, sau pe primul depozit al companiei active.
    - **La actualizare** de la o versiune mai veche (înainte de 20.0.2.10.16), setarea se bifează
      automat: câmpurile erau vizibile mereu și rămân vizibile. O bază care vine de la 19.0.2.10.8 sau
      mai nou își păstrează setarea. La o instalare nouă, setarea este debifată.
@@ -131,6 +134,11 @@ Date minime pentru demo (folosite și în capturi):
    - *Locație principală* — doar locația principală de stoc;
    - *Detaliat* — total, plus rezervat (R), blocat (B), în tranzit (T), așteptat de la furnizor (E)
      și un rând final **STOC LIBER**.
+
+   Implicit, depozitele apar pe card în ordinea alfabetică a **numelui** (nu a codului afișat).
+   Pentru altă ordine, bifați în **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**,
+   **Stoc în kanban după secvența depozitelor** și ordonați depozitele prin tragere în
+   **Inventar → Configurare → Depozite**.
 6. **Locații blocate** (opțional): pe o locație internă, bifați **Gestiune restricționată**. În
    afișarea *Detaliat*, cantitățile din această locație apar ca blocate (B) și nu intră în stocul
    liber.
@@ -373,6 +381,8 @@ Accesați **Inventar → Produse → Produse din depozit**, deschideți produsul
 
 **Confirmă** creează și validează un inventar fără diferențe, adică o confirmare că stocul faptic e
 egal cu cel scriptic. Pentru cantitățile deja inventariate în ziua curentă nu se mai creează linii.
+Liniile păstrează **lotul**, **proprietarul** și **pachetul** cantității din stoc: două loturi din
+aceeași locație dau două linii distincte.
 
 ![Asistentul de confirmare a stocului](screenshots/13_confirmare_stoc.png)
 
@@ -382,7 +392,7 @@ Tot pe formularul din **Produse din depozit**:
 - un produs creat de aici sau din câmpurile de produs ale inventarului este un bun cu stoc urmărit:
   **Tip produs** = **Bunuri**, cu **Urmărește stocul** bifat;
 - tabelul **Stoc** arată amplasamentul manual pe depozite, dacă setarea de la secțiunea 5, punctul 4
-  este bifată.
+  este bifată. Depozitul pe care se salvează poziția este descris la secțiunea 5, punctul 4.
 
 ![Formularul Produse din depozit pentru Vopsea albă 5L: butonul Disponibil cu 22,00 Unități și tabelul Stoc cu Raft R2, Rând 3, Poliță B, Cutie 12 marcate; Urmărește stocul bifat](screenshots/17_produs_din_depozit.png)
 
@@ -393,6 +403,9 @@ depozit (de exemplu `WH: 95.0`, `WH2: 30.0`). Pe depozitele setate *Detaliat*, c
 T / E și rândul **STOC LIBER**. **STOC LIBER** însumează **numai** depozitele setate *Detaliat*.
 În captură, la Șurub M8, `WH2: 30.0` nu intră în stocul liber de 95.0, pentru că WH2 e pe *Toate*. Cu
 un singur depozit în companie, defalcarea nu se afișează.
+
+Rândurile urmează ordinea alfabetică a numelor depozitelor; cu **Stoc în kanban după secvența
+depozitelor** bifată, urmează ordinea din lista **Depozite**. **STOC LIBER** rămâne mereu ultimul.
 
 ![Kanban de produse cu stocul pe depozite](screenshots/14_kanban_stoc_depozite.png)
 
@@ -507,6 +520,8 @@ referă.
 - [ ] Modulul se instalează fără erori; meniul **Documente inventariere** apare sub **Inventar →
       Operații → Ajustări**.
 - [ ] **Pornire inventar** generează linii doar pentru locațiile și produsele filtrate.
+- [ ] **Confirmă stoc** pe un produs cu două loturi în aceeași locație creează un document validat cu
+      două linii, câte una pe lot, fără diferențe.
 - [ ] **Include produsele epuizate** adaugă produsele fără stoc, și cu **Produse** gol (toate
       produsele stocabile ale companiei).
 - [ ] *Implicit zero* pune cantitatea numărată pe 0 pe toate liniile. *Implicit stocul disponibil* o
@@ -569,6 +584,8 @@ referă.
       mutarea e executată, o nouă reaprovizionare a aceluiași produs în același depozit e respinsă.
       Într-o a doua companie cu un depozit cu același cod, prima reaprovizionare a produsului trece
       și primește altă **Grupare**.
+- [ ] Cu **Stoc în kanban după secvența depozitelor** bifată, mutarea unui depozit pe primul loc în
+      lista **Depozite** îl aduce primul pe cardul de produs.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -589,6 +606,7 @@ referă.
 | „The selected location belongs to a different company." | **Locație** din asistentul de unire aparține altei companii | Alegeți o locație a companiei documentelor sau goliți câmpul |
 | „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | Pe referința din **Grupare** există deja o mutare executată pentru același produs, în același depozit și aceeași companie. Mutările altor depozite sau companii nu declanșează mesajul | Schimbați **Grupare** sau așteptați ziua următoare |
 | „Operator neacceptat pe Diferență 'Linie Inventar'…" la **Filtru personalizat...** | Odoo verifică regula fără să transmită documentul de inventar, iar **Diferență** se poate căuta doar într-un document | Folosiți raportul **Diferențe inventar** sau culoarea roșie a liniilor. Filtrul se poate adăuga printr-un modul |
+| „Depozitul pentru poziția Raft / Rând / Poliță / Cutie nu poate fi determinat." | Se salvează o poziție într-o companie care nu are niciun depozit | Creați un depozit pentru companie sau alegeți în selector compania corectă |
 | Câmpurile Raft / Rând / Poliță / Cutie nu apar pe produs | Setarea **Afișează câmpurile de amplasare manuală** este debifată sau firma are un singur depozit | Bifați setarea în **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**. Cu un singur depozit, tabelul pe depozite nu se afișează |
 | Validarea nu produce notă contabilă | Evaluare manuală pe categorie sau lipsa contului de pierderi pe locația de ajustare | Setați evaluarea automatizată și **Cont pierderi** pe **Inventory adjustment** |
 
