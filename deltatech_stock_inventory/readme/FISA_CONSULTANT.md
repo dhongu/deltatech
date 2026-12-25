@@ -131,6 +131,11 @@ Date minime pentru demo (folosite și în capturi):
    - *Locație principală* — doar locația principală de stoc;
    - *Detaliat* — total, plus rezervat (R), blocat (B), în tranzit (T), așteptat de la furnizor (E)
      și un rând final **STOC LIBER**.
+
+   Implicit, depozitele apar pe card în ordinea alfabetică a **numelui** (nu a codului afișat).
+   Pentru altă ordine, bifați în **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**,
+   **Stoc în kanban după secvența depozitelor** și ordonați depozitele prin tragere în
+   **Inventar → Configurare → Depozite**.
 6. **Locații blocate** (opțional): pe o locație internă, bifați **Gestiune restricționată**. În
    afișarea *Detaliat*, cantitățile din această locație apar ca blocate (B) și nu intră în stocul
    liber.
@@ -394,6 +399,9 @@ T / E și rândul **STOC LIBER**. **STOC LIBER** însumează **numai** depozitel
 În captură, la Șurub M8, `WH2: 30.0` nu intră în stocul liber de 95.0, pentru că WH2 e pe *Toate*. Cu
 un singur depozit în companie, defalcarea nu se afișează.
 
+Rândurile urmează ordinea alfabetică a numelor depozitelor; cu **Stoc în kanban după secvența
+depozitelor** bifată, urmează ordinea din lista **Depozite**. **STOC LIBER** rămâne mereu ultimul.
+
 ![Kanban de produse cu stocul pe depozite](screenshots/14_kanban_stoc_depozite.png)
 
 #### Transferurile care rezervă produsul
@@ -569,6 +577,8 @@ referă.
       mutarea e executată, o nouă reaprovizionare a aceluiași produs în același depozit e respinsă.
       Într-o a doua companie cu un depozit cu același cod, prima reaprovizionare a produsului trece
       și primește altă **Grupare**.
+- [ ] Cu **Stoc în kanban după secvența depozitelor** bifată, mutarea unui depozit pe primul loc în
+      lista **Depozite** îl aduce primul pe cardul de produs.
 
 ## 9. Mesaje de eroare frecvente
 

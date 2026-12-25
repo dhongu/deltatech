@@ -10,7 +10,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, models
 from odoo.tools import SQL
 
-from .cleanup_summary import autovacuum_run, check_cleanup_access, log_prefix, rows_summary, unlink_attachments
+from .cleanup_summary import autovacuum_run, check_cleanup_access, log_prefix, rows_summary
 
 PREFIX = "deltatech_actions."
 
@@ -92,7 +92,6 @@ class AccountMove(models.Model):
         counter = 1
         att_count = len(res)
         total_attachments = 0
-        failed_attachments = 0
         for invoice_res_id, attachment_name, _count in res:
             domain = [
                 ("res_model", "=", "account.move"),
@@ -111,24 +110,19 @@ class AccountMove(models.Model):
                 if attachments:
                     if len(attachments) > max_attachments_to_delete:
                         attachments = attachments[:max_attachments_to_delete]
+                    total_attachments += len(attachments)
                     _logger.info(
                         f"{log_prefix(dry_run)} attachments: {attachment_name} on invoice {invoice_res_id} "
                         f"({counter}/{att_count} - {len(attachments)} attachments)"
                     )
                     if not dry_run:
-                        # ACTIONS-005: one invoice whose attachments cannot be deleted must
-                        # neither stop the others nor be counted as deleted
                         try:
-                            with self.env.cr.savepoint():
-                                attachments.sudo().unlink()
+                            attachments.sudo().unlink()
                         except Exception as e:
-                            _logger.warning(f"Cannot delete attachments: {e}")
-                            failed_attachments += len(attachments)
-                            continue
-                    total_attachments += len(attachments)
+                            _logger.info(f"Cannot delete attachments: {e}")
 
         _logger.info(f"{log_prefix(dry_run)} {total_attachments} attachments.")
-        return {"count": total_attachments, "size": None, "dry_run": dry_run, "failed": failed_attachments}
+        return {"count": total_attachments, "size": None, "dry_run": dry_run}
 
     def _get_xml_attachments_in_use(self, invoice):
         """Attachments an invoice still points to: its EDI documents and any attachment field
@@ -178,14 +172,18 @@ class AccountMove(models.Model):
         params = {"limit": limit, "create_date": max_date, "pattern": pattern}
         self.env.cr.execute(query, params=params)
         res = self.env.cr.fetchall()
-        # deleted chunk by chunk: a cron run that stops early reports only what it removed
-        res = unlink_attachments(self.env, res, dry_run)
         attachment_ids = [item[0] for item in res]
         # `or 0`: ir_attachment.file_size is nullable, and a single NULL row used to
         # raise TypeError here. Inside the autovacuum job that failure is invisible --
         # _run_vacuum_cleaner logs the exception, rolls the transaction back and moves
         # on, so a crashing cleanup looks exactly like one with nothing to delete.
         sum_sizes = sum((item[1] or 0) for item in res)
+        if not dry_run:
+            attachments = self.env["ir.attachment"].browse(attachment_ids)
+            try:
+                attachments.sudo().unlink()
+            except Exception as e:
+                _logger.info(e)
         _logger.info(
             f"{log_prefix(dry_run)} {len(attachment_ids)} attachments, "
             f"total size: {round(sum_sizes / (1024 * 1024), 3)} MB"

@@ -17,12 +17,7 @@ class TestProductLocNewRecord(TransactionCase):
                 form.name = "Unsaved product location"
                 self.assertFalse(form.loc_rack)
         template = form.save()
-        self.env["product.warehouse.location"].create(
-            {
-                "product_id": template.id,
-                "warehouse_id": self.env.ref("stock.warehouse0").id,
-                "loc_rack": "R1",
-            }
-        )
+        # saving the form may already have created an empty position, so write through the field
+        template.loc_rack = "R1"
         template.invalidate_recordset(["loc_rack"])
         self.assertEqual(template.loc_rack, "R1")

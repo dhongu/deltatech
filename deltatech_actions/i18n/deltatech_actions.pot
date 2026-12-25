@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 16:30+0000\n"
-"PO-Revision-Date: 2026-12-25 16:30+0000\n"
+"POT-Creation-Date: 2026-08-27 07:41+0000\n"
+"PO-Revision-Date: 2026-08-27 07:41+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -34,24 +34,8 @@ msgid "%(count)s records%(size)s would be deleted. Nothing was deleted."
 msgstr ""
 
 #. module: deltatech_actions
-#. odoo-python
-#: code:addons/deltatech_actions/models/res_config_settings.py:0
-msgid "%(failed)s records could not be deleted (see the server log)."
-msgstr ""
-
-#. module: deltatech_actions
 #: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
 msgid "AWB label cleanup"
-msgstr ""
-
-#. module: deltatech_actions
-#: model:ir.model.fields,field_description:deltatech_actions.field_res_config_settings__dt_actions_autovacuum
-msgid "Also run the PDF cleanups from the auto-vacuum job"
-msgstr ""
-
-#. module: deltatech_actions
-#: model:ir.model.fields,field_description:deltatech_actions.field_account_edi_document__attachment_id
-msgid "Attachment"
 msgstr ""
 
 #. module: deltatech_actions
@@ -78,18 +62,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_actions/models/res_config_settings.py:0
 msgid "Cleanup done"
-msgstr ""
-
-#. module: deltatech_actions
-#. odoo-python
-#: code:addons/deltatech_actions/models/res_config_settings.py:0
-msgid "Cleanup failed"
-msgstr ""
-
-#. module: deltatech_actions
-#. odoo-python
-#: code:addons/deltatech_actions/models/res_config_settings.py:0
-msgid "Cleanup partly done"
 msgstr ""
 
 #. module: deltatech_actions
@@ -201,7 +173,6 @@ msgid ""
 msgstr ""
 
 #. module: deltatech_actions
-#: model:ir.model.fields,field_description:deltatech_actions.field_account_edi_document__display_name
 #: model:ir.model.fields,field_description:deltatech_actions.field_account_move__display_name
 #: model:ir.model.fields,field_description:deltatech_actions.field_mail_message__display_name
 #: model:ir.model.fields,field_description:deltatech_actions.field_product_product__display_name
@@ -280,11 +251,6 @@ msgid "EROARE - Normalizare companii - Cron Job"
 msgstr ""
 
 #. module: deltatech_actions
-#: model:ir.model,name:deltatech_actions.model_account_edi_document
-msgid "Electronic Document for an account.move"
-msgstr ""
-
-#. module: deltatech_actions
 #: model:ir.model.fields,field_description:deltatech_actions.field_res_config_settings__dt_actions_picking_pdf_active
 msgid "Enable AWB label cleanup"
 msgstr ""
@@ -346,17 +312,6 @@ msgid "Excluded models (messages, comma-separated SQL LIKE patterns)"
 msgstr ""
 
 #. module: deltatech_actions
-#: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
-msgid ""
-"For restored copies (staging). Neutralization switches every scheduled "
-"action off except Odoo's auto-vacuum job, so a copy cannot tidy itself up "
-"through the crons below. Ticking this makes the invoice, sale order and AWB "
-"label cleanups run from the auto-vacuum job as well, honouring the same "
-"thresholds and dry run settings. Leave it off on a production database."
-msgstr ""
-
-#. module: deltatech_actions
-#: model:ir.model.fields,field_description:deltatech_actions.field_account_edi_document__id
 #: model:ir.model.fields,field_description:deltatech_actions.field_account_move__id
 #: model:ir.model.fields,field_description:deltatech_actions.field_mail_message__id
 #: model:ir.model.fields,field_description:deltatech_actions.field_product_product__id
@@ -534,12 +489,6 @@ msgid "Normalize company names"
 msgstr ""
 
 #. module: deltatech_actions
-#. odoo-python
-#: code:addons/deltatech_actions/models/res_config_settings.py:0
-msgid "Nothing was deleted: %(error)s"
-msgstr ""
-
-#. module: deltatech_actions
 #: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
 msgid "Old messages cleanup"
 msgstr ""
@@ -575,12 +524,6 @@ msgid "Older than (days, sale order PDF)"
 msgstr ""
 
 #. module: deltatech_actions
-#. odoo-python
-#: code:addons/deltatech_actions/models/cleanup_summary.py:0
-msgid "Only administrators can run the database cleanup."
-msgstr ""
-
-#. module: deltatech_actions
 #: model:ir.model.fields,field_description:deltatech_actions.field_res_config_settings__dt_actions_picking_pdf_only_cancel
 #: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
 msgid "Only cancelled deliveries"
@@ -599,22 +542,7 @@ msgstr ""
 
 #. module: deltatech_actions
 #: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
-msgid "Run cleanups from the auto-vacuum job"
-msgstr ""
-
-#. module: deltatech_actions
-#: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
 msgid "Run now"
-msgstr ""
-
-#. module: deltatech_actions
-#: model:ir.model.fields,help:deltatech_actions.field_res_config_settings__dt_actions_autovacuum
-msgid ""
-"Runs the invoice, sale order and AWB label cleanups from Odoo's daily auto-"
-"vacuum job, on top of their own crons. Meant for restored copies (staging): "
-"neutralization switches every cron off except the auto-vacuum one, so this "
-"is the only way a copy can tidy itself up. Each cleanup still obeys its own "
-"thresholds and dry run setting."
 msgstr ""
 
 #. module: deltatech_actions
@@ -655,13 +583,6 @@ msgstr ""
 msgid ""
 "Test mode: the scheduled action only logs what it would delete, without "
 "deleting anything. Untick it to actually delete."
-msgstr ""
-
-#. module: deltatech_actions
-#: model:ir.model.fields,help:deltatech_actions.field_account_edi_document__attachment_id
-msgid ""
-"The file generated by edi_format_id when the invoice is posted (and this "
-"document is processed)."
 msgstr ""
 
 #. module: deltatech_actions

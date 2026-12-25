@@ -221,30 +221,6 @@ To activate it, create a **Server Action** manually:
 Changelog
 =========
 
-20.0.0.9.12 (2026-12-25)
-------------------------
-
-Port of 19.0.0.9.10 and 19.0.0.9.12, which were missing on 20.0.
-
-- Fixed ACTIONS-002: the old messages cleanup failed when no excluded
-  models were set (empty *Excluded models* setting, or a direct call
-  without exclusions).
-- Fixed ACTIONS-005: when a deletion was refused, the cleanups logged
-  the error and still reported the records as deleted, and *Run now*
-  showed *Cleanup done*. The error is now raised: *Run now* shows
-  *Cleanup failed* and deletes nothing, and the scheduled action and the
-  auto-vacuum job report the failure instead of progress. The XML
-  cleanup skips the invoices it cannot clean, counts only what it
-  deleted and reports the rest.
-- The duplicate contact and company merges take the members of a group
-  in creation order, so the pair merged first is always the two oldest
-  records.
-- The PDF and label cleanups delete in chunks of 200 attachments. Inside
-  a cron, each chunk is committed and reported on the cron's progress,
-  and the cleanup stops when no time is left for another chunk.
-- Indexed ``account_edi_document.attachment_id``, checked by the foreign
-  key on every deleted attachment.
-
 20.0.0.9.11 (2026-11-02)
 ------------------------
 
