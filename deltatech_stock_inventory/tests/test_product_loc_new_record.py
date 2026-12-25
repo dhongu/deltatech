@@ -10,6 +10,8 @@ class TestProductLocNewRecord(TransactionCase):
     def test_compute_loc_on_unsaved_product(self):
         # the rack / row / shelf / case are computed in the form, before the product is saved:
         # the search must not receive the NewId of the record
+        # the fields are in the form only with "Show manual location fields"
+        self.env.user.group_ids |= self.env.ref("deltatech_stock_inventory.group_show_manual_location_fields")
         with self.assertNoLogs("odoo.domains", level="WARNING"):
             with Form(self.env["product.template"]) as form:
                 form.name = "Unsaved product location"

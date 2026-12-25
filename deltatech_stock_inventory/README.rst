@@ -163,6 +163,20 @@ Usage
 Changelog
 =========
 
+20.0.2.10.16 (2026-12-25)
+-------------------------
+
+- Port of 19.0.2.10.8: searching inventory lines by *Difference* now
+  compares with the requested value (``=``, ``!=``, ``in``, ``not in``,
+  ``<``, ``<=``, ``>``, ``>=``).
+- Creating a product from *Warehouse Products* or from the product
+  fields of an inventory no longer sends the removed product type
+  ``product``: the new product is storable goods. The *On Hand* button
+  of the *Warehouse Products* form is shown again for storable products.
+- The *Show manual location fields* setting now controls the
+  Rack/Row/Shelf/Case fields on the product forms. On upgrade the
+  setting is turned on, so the fields stay visible until it is disabled.
+
 20.0.2.10.15 (2026-12-22)
 -------------------------
 
