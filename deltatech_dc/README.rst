@@ -37,21 +37,23 @@ lots, invoices and deliveries.
   product catalog menu) shows *Number*, *Date of Declaration*, *Product*
   and *Lot*. Printing numbers them from the ``DC/`` sequence; by hand,
   you type the number.
-- **Print and create**: The print action on a lot, a posted invoice or a
-  delivery creates the missing declarations in the company of that
-  document and prints them: one per lot, or per product and date without
-  a lot. Services are skipped.
+- **Print and create**: The print action on a lot, a posted customer
+  invoice or a delivery to a customer creates the missing declarations
+  in the company of that document and prints them: one per lot, or per
+  product and date without a lot. Services are skipped. Receipts,
+  returns, internal transfers, vendor bills and credit notes get no
+  declaration.
 - **Production date**: The lot gets a *Production Date* field. It dates
   the lot's declaration and, for lots with an expiration date, prints as
   the quality plan date. When it is empty, the declaration takes today's
   date.
 - **Second delivery form**: *Declaration of Conformity 2* on a delivery
   prints one declaration for all its lines, with product, quantity, lot,
-  use date and storage conditions, and creates no records.
+  expiration date and storage conditions, and creates no records.
 
-The module depends on Sales, Manufacturing, ``product_expiry`` and
-``stock_account``. Internal users can edit declarations of their
-companies. The wording is fixed in the templates.
+The module depends on Sales, ``product_expiry`` and ``stock_account``.
+Internal users can edit declarations of their companies. The wording is
+fixed in the templates.
 
 **Table of contents**
 
@@ -68,13 +70,15 @@ Usage
 2. For lot-tracked products, set the *Production Date* on the lot. It
    dates the declaration of that lot; when it is empty, the declaration
    takes today's date.
-3. Print the declaration from the lot, the delivery or the posted
-   invoice: **⚙ → Print → Declaration of Conformity**. The first print
-   creates the declaration, numbered from the ``DC/`` sequence, in the
-   company of that document. Later prints reuse it, so a lot keeps one
-   number on every document.
+3. Print the declaration from the lot, the delivery to the customer or
+   the posted customer invoice: **⚙ → Print → Declaration of
+   Conformity**. The first print creates the declaration, numbered from
+   the ``DC/`` sequence, in the company of that document. Later prints
+   reuse it, so a lot keeps one number on every document. Receipts,
+   returns, internal transfers, vendor bills, credit notes and draft
+   invoices show a message and create nothing.
 4. On a delivery, **Declaration of Conformity 2** prints one document
-   for all its lines, with the lot, the best-before date and the storage
+   for all its lines, with the lot, the expiration date and the storage
    conditions, and creates no records.
 5. All declarations are listed in **Sales → Products → Declaration of
    Conformity**.
@@ -91,8 +95,7 @@ date, product and lot| |Form of a declaration|
 Limits:
 
 - Declarations are created when they are printed, not when the delivery
-  or the invoice is validated. A draft or cancelled invoice prints no
-  declaration.
+  or the invoice is validated.
 - The quality references are not copied into the declaration: every
   print shows the current values of the product.
 - The wording is fixed in the templates. It does not replace the EU
@@ -110,6 +113,23 @@ Limits:
 
 Changelog
 =========
+
+19.0.1.1.0 (2026-12-25)
+-----------------------
+
+- Fix (#4928): declarations are issued only for deliveries to customers
+  and for posted customer invoices and sales receipts. Receipts,
+  returns, internal transfers, vendor bills and credit notes show a
+  message and create nothing. This applies to *Declaration of Conformity
+  2* too. Declarations already created from such documents are kept.
+- Change (#4092): *Data Sheet* and *Technical Specification* are text
+  fields, so they accept references like "TDS-14/2025". A migration
+  keeps the values.
+- Fix (#4092): the *Expiration Date* column of *Declaration of
+  Conformity 2* prints the expiration date of the lot, not the
+  best-before date.
+- Fix (#4092): English wording of the printed declarations.
+- The unused dependency on Manufacturing (``mrp``) was removed.
 
 19.0.1.0.17 (2026-12-17)
 ------------------------

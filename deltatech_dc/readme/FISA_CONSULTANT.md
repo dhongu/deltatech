@@ -16,7 +16,7 @@ standardele și specificațiile tehnice ale producătorului. Întocmită de mân
 copiază de la o livrare la alta și ajunge ușor cu lotul, data sau standardul greșit. Modulul
 păstrează referințele de calitate pe fișa produsului (standard de firmă, fișă tehnică,
 specificație tehnică, standarde) și tipărește declarația numerotată direct din lot, din livrare
-sau din factura postată. La prima tipărire, declarația se creează și se numerotează din
+sau din factura de client postată. La prima tipărire, declarația se creează și se numerotează din
 secvența `DC/`. La tipăririle următoare se refolosește aceeași declarație, așa că un lot are o
 singură declarație, cu același număr pe toate documentele.
 
@@ -59,7 +59,7 @@ Date minime pentru demo:
 
 ## 5. Configurare inițială
 
-1. Instalați modulul `deltatech_dc`. El instalează și Vânzări, Producție, `product_expiry` și
+1. Instalați modulul `deltatech_dc`. El instalează și Vânzări, `product_expiry` și
    `stock_account`.
 2. În **Inventar → Configurare → Setări**, activați **Loturi și numere de serie** și **Data
    expirării**, dacă lucrați cu loturi.
@@ -74,9 +74,9 @@ Date minime pentru demo:
 ### Pasul 1 — Referințele de calitate pe produs
 
 **Vânzări → Produse → Produse** → deschideți produsul → tab **Control calitate**. Completați
-**Standardul de firmă** (text), **Fișa tehnică** și **Specificație tehnică** (numere) și
+**Standardul de firmă**, **Fișa tehnică**, **Specificație tehnică** (text, de exemplu „FT-14/2025”) și
 **Standarde** (text liber: standardele aplicabile și, la nevoie, condițiile de păstrare).
-Declarația tipărește doar referințele completate. Un număr lăsat 0 nu apare.
+Declarația tipărește doar referințele completate.
 
 ![Fișa produsului Vopsea lavabilă interior 15 L, tab Control calitate: Standardul de firmă SF 02/2025, Fișa tehnică 14, Specificație tehnică 3 și Standarde SR EN 13300:2002 cu condițiile de păstrare, toate patru evidențiate cu bulinele 1–4](../static/description/01_produs_control_calitate.png)
 
@@ -88,7 +88,7 @@ lotului. La loturile cu dată de expirare, ea se tipărește și ca dată a plan
 calității. Dacă ștergeți data, ea revine la data creării lotului. Completați-o înainte de prima
 tipărire: declarația păstrează data de la crearea ei.
 
-![Formularul lotului L2026-0412 al produsului Vopsea lavabilă interior 15 L: câmpul Data producere 5 dec. evidențiat cu bulina 1; dedesubt, secțiunea Date cu Expirare 16 dec. 2028](../static/description/02_lot_data_producere.png)
+![Formularul lotului L2026-0412 al produsului Vopsea lavabilă interior 15 L: câmpul Data producere 13 dec. evidențiat cu bulina 1; dedesubt, secțiunea Date cu Expirare 24 dec. 2028](../static/description/02_lot_data_producere.png)
 
 ### Pasul 3 — Declarația tipărită din lot
 
@@ -108,13 +108,17 @@ lotului. Pentru un lot comun tuturor companiilor, se folosește compania curent�
 
 Abia apoi salvați PDF-ul sau trimiteți-l.
 
-![Declarația de conformitate DC/00001 din 05.12.2026 emisă de Demo Vopsele SRL pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, data expirării 16.12.2028, cu standardul de firmă SF 02/2025, fișa tehnică 14, specificația tehnică 3, standardele și planul de control din 05.12.2026](../static/description/03_declaratie_din_lot.png)
+![Declarația de conformitate DC/00001 din 13.12.2026 emisă de Demo Vopsele SRL pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, data expirării 24.12.2028, cu standardul de firmă SF 02/2025, fișa tehnică 14, specificația tehnică 3, standardele și planul de control din 13.12.2026](../static/description/03_declaratie_din_lot.png)
 
 ### Pasul 4 — Tipărirea din livrare
 
 **Inventar → Operații → Transferuri → Livrări** → deschideți livrarea → **⚙ (Acțiuni) → Tipăriți**. În listă
 apar două rapoarte ale modulului: **Declarație de conformitate** (o declarație pe lot sau pe produs) și
 **Declarație de conformitate 2** (un singur document pentru toată livrarea).
+
+Ambele rapoarte funcționează doar pentru o livrare către client, inclusiv o livrare directă de la furnizor
+sau o livrare către altă companie din grup. Pe o recepție, pe un retur sau pe un transfer intern apare un
+mesaj și nu se creează nicio declarație. Dacă selectați mai multe transferuri, se tipăresc doar livrările.
 
 ![Livrarea DEP/OUT/00001 în starea Efectuat cu meniul Acțiuni deschis pe Tipăriți: Declarație de conformitate evidențiată cu bulina 1 și Declarație de conformitate 2 cu bulina 2](../static/description/04_livrare_meniu_tiparire.png)
 
@@ -129,35 +133,36 @@ Pasul 3.
 Verificați că apare câte o declarație pentru fiecare lot și pentru fiecare produs fără lot de pe
 livrare, cu datele corecte, apoi tipăriți.
 
-![Două declarații pe aceeași pagină, emise de Demo Vopsele SRL: prima pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, din 05.12.2026; a doua pentru Grund acrilic 5 L, fără lot, din 17.12.2026, cu standardul de firmă SF 05/2025, fișa tehnică 21 și standardele SR EN 1062-1:2004](../static/description/05_declaratie_din_livrare.png)
+![Două declarații pe aceeași pagină, emise de Demo Vopsele SRL: prima pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, din 13.12.2026; a doua pentru Grund acrilic 5 L, fără lot, din 25.12.2026, cu standardul de firmă SF 05/2025, fișa tehnică 21 și standardele SR EN 1062-1:2004](../static/description/05_declaratie_din_livrare.png)
 
 ### Pasul 6 — Declarația de conformitate 2 (formularul pe livrare)
 
 **Declarație de conformitate 2** tipărește un singur document pentru livrare: compania, punctul de
 lucru al depozitului, comanda clientului și un tabel cu produsele livrate. Tabelul are cantitatea,
-numărul lotului, data „A se consuma de preferință înainte de" a lotului (coloana **Data expirării**)
+numărul lotului, data de expirare a lotului (coloana **Data expirării**)
 și condițiile de păstrare, luate din câmpul **Standarde** al produsului. Acest formular **nu** creează
 declarații în listă și nu are număr din secvență.
 
 Verificați că tabelul are toate liniile livrării, cu lotul și data corecte, și că în coloana de
 condiții de păstrare apare textul din **Standarde**.
 
-![Declarația de conformitate 2 a Demo Vopsele SRL pentru livrarea DEP/OUT/00001, comanda CMD 118 a clientului Beta Construct SRL: Vopsea lavabilă interior 15 L, cantitate 10, lot L2026-0412, data 16.01.2027, și Grund acrilic 5 L, cantitate 4, fiecare cu condițiile de păstrare](../static/description/06_declaratie_formular_2.png)
+![Declarația de conformitate 2 a Demo Vopsele SRL pentru livrarea DEP/OUT/00001, comanda CMD 118 a clientului Beta Construct SRL: Vopsea lavabilă interior 15 L, cantitate 10, lot L2026-0412, data 24.12.2028, și Grund acrilic 5 L, cantitate 4, fiecare cu condițiile de păstrare](../static/description/06_declaratie_formular_2.png)
 
 ### Pasul 7 — Declarațiile din factură
 
 **Facturare → Clienți → Facturi** → factura **postată** → **⚙ (Acțiuni) → Tipăriți → Declarație de
-conformitate**. Loturile facturate, adică cele livrate pe comanda facturii, primesc declarația lor.
+conformitate**. Raportul funcționează pentru facturile de client și chitanțele de vânzare postate. Loturile facturate, adică cele livrate pe comanda facturii, primesc declarația lor.
 Celelalte produse primesc câte o declarație pe produs, cu data facturii. Serviciile, secțiunile,
-subsecțiunile, notele și liniile fără produs (text liber, de exemplu „Transport”) sunt ignorate. O factură în ciornă sau anulată nu produce nicio declarație. Declarațiile se
-creează în compania facturii.
+subsecțiunile, notele și liniile fără produs (text liber, de exemplu „Transport”) sunt ignorate. Pe o
+factură de furnizor, pe o notă de credit sau pe o factură în ciornă ori anulată apare un mesaj și nu se
+creează nicio declarație. Declarațiile se creează în compania facturii.
 
 În exemplu, factura reia cele două declarații ale livrării (DC/00001 pentru lot și DC/00002 pentru
 grund). Lotul își reia mereu declarația. Un produs fără lot o reia doar dacă data facturii coincide
 cu data livrării; altfel primește o declarație nouă, cu alt număr. Verificați numerele față de
 livrare.
 
-![Declarațiile tipărite din factura postată: Vopsea lavabilă interior 15 L, lotul L2026-0412, din 05.12.2026, și Grund acrilic 5 L din 17.12.2026, emise de Demo Vopsele SRL](../static/description/07_declaratie_din_factura.png)
+![Declarațiile tipărite din factura postată: Vopsea lavabilă interior 15 L, lotul L2026-0412, din 13.12.2026, și Grund acrilic 5 L din 25.12.2026, emise de Demo Vopsele SRL](../static/description/07_declaratie_din_factura.png)
 
 ### Pasul 8 — Lista declarațiilor
 
@@ -166,7 +171,7 @@ sau manual: **Număr**, **Data Declarație**, **Produs**, **Lot** și referințe
 produsului. Pentru o declarație fără tipărire, apăsați **Nou(ă)** și introduceți numărul de mână.
 Numerotarea automată se aplică doar declarațiilor create la tipărire.
 
-![Lista Declarație de conformitate cu două înregistrări: DC/00002 din 17 dec. pentru Grund acrilic 5 L, fără lot, și DC/00001 din 5 dec. pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, cu standardele de firmă și numerele fișelor tehnice](../static/description/08_lista_declaratii.png)
+![Lista Declarație de conformitate cu două înregistrări: DC/00002 din 25 dec. pentru Grund acrilic 5 L, fără lot, și DC/00001 din 13 dec. pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, cu standardele de firmă și numerele fișelor tehnice](../static/description/08_lista_declaratii.png)
 
 ### Pasul 9 — Formularul declarației
 
@@ -175,7 +180,7 @@ Referințele de calitate din dreapta și **Standardele** sunt doar afișate: se 
 produsului și se tipăresc la valoarea curentă. Pentru a retipări declarația:
 **⚙ (Acțiuni) → Tipăriți → Declarație de conformitate**.
 
-![Formularul declarației DC/00001: Produs Vopsea lavabilă interior 15 L, Lot L2026-0412, Data Declarație 5 dec., Standardul de firmă SF 02/2025, Fișa tehnică 14, Specificație tehnică 3 și Standarde](../static/description/09_declaratie_formular.png)
+![Formularul declarației DC/00001: Produs Vopsea lavabilă interior 15 L, Lot L2026-0412, Data Declarație 13 dec., Standardul de firmă SF 02/2025, Fișa tehnică 14, Specificație tehnică 3 și Standarde](../static/description/09_declaratie_formular.png)
 
 #### Note de monografie și raportare
 
@@ -209,7 +214,10 @@ create direct din listă (cu număr introdus de mână), semnătura.
       același număr de declarație.
 - [ ] Tipărirea din livrare dă o declarație pe lot și una pe produs pentru produsele fără lot; serviciile nu apar.
 - [ ] **Declarație de conformitate 2** are toate liniile livrării și nu adaugă înregistrări în listă.
-- [ ] Tipărirea dintr-o factură în ciornă nu creează declarații.
+- [ ] Tipărirea dintr-o factură în ciornă, o notă de credit sau o factură de furnizor afișează mesajul și nu
+      creează declarații.
+- [ ] Tipărirea (ambele formulare) dintr-o recepție, un retur sau un transfer intern afișează mesajul și nu
+      creează declarații.
 - [ ] Într-o bază cu mai multe companii, documentul companiei B tipărește compania B ca emitent, chiar dacă
       utilizatorul lucrează în compania A, iar declarația primește număr `DC/…`, nu „New”.
 - [ ] Declarația tipărește doar referințele de calitate completate.
@@ -220,8 +228,9 @@ create direct din listă (cu număr introdus de mână), semnătura.
 |---|---|---|
 | Declarația are numărul „New” | baza rulează o versiune anterioară 19.0.1.0.17, în care secvența `DC/` era legată de compania de la instalare | actualizați modulul; numerele declarațiilor deja create se corectează de mână în formular |
 | Declarația are o dată veche după ce s-a schimbat **Data producere** a lotului | data se fixează la prima tipărire | corectați **Data Declarație** în formularul declarației (Pasul 9) |
-| PDF-ul din factură e gol | factura este în ciornă sau anulată | postați factura, apoi tipăriți |
-| O referință de calitate nu apare în declarație | câmpul e gol pe produs sau numărul este 0 | completați tab-ul **Control calitate** al produsului |
+| „Declarația de conformitate se emite doar pentru facturile de client postate…” | factură de furnizor, notă de credit, factură în ciornă sau anulată | tipăriți din factura de client postată |
+| „Declarația de conformitate se emite doar pentru livrările către clienți…” | recepție, retur sau transfer intern | tipăriți din livrarea către client |
+| O referință de calitate nu apare în declarație | câmpul e gol pe produs | completați tab-ul **Control calitate** al produsului |
 | Câmpul **Număr** este marcat cu roșu și declarația nu se salvează | declarație creată manual fără număr | introduceți numărul; numerotarea automată se aplică doar la tipărire |
 
 ## 10. Capturi de ecran
@@ -254,8 +263,9 @@ Comandă de regenerare:
   aceea, corectați data în formularul declarației.
 - Referințele de calitate nu sunt copiate în declarație: se tipăresc mereu cu valoarea curentă de pe
   produs. O schimbare a standardului apare și pe retipărirea unei declarații mai vechi.
-- În **Declarație de conformitate 2**, coloana **Data expirării** arată data „A se consuma de
-  preferință înainte de” a lotului, nu data expirării. Eticheta **Registration Nr.** rămâne în engleză
+- Declarațiile create de versiunile anterioare din recepții sau din facturi de furnizor rămân în listă.
+  Verificați-le și decideți cu clientul ce faceți cu ele.
+- În **Declarație de conformitate 2**, eticheta **Registration Nr.** rămâne în engleză
   pe documentul în română, iar cantitățile se tipăresc cu punct zecimal (de exemplu 10.0).
 - Paragraful de angajament al declarației diferă între limbi: în română, declarația spune că produsul
   nu pune în pericol viața și sănătatea utilizatorilor și nu este toxic pentru mediu; în engleză,

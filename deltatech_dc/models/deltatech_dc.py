@@ -22,12 +22,12 @@ class DeltatechDC(models.Model):
         "Product",
         required=True,
         index=True,
-        domain=[("sale_ok", "=", "True")],
+        domain=[("sale_ok", "=", True)],
     )
     lot_id = fields.Many2one("stock.lot", index=True, domain="[('product_id', '=', product_id)]")
     company_standard = fields.Char(related="product_id.company_standard", string="Standard of Company", store=False)
-    data_sheet = fields.Integer(related="product_id.data_sheet", string="Data Sheet", store=False)
-    technical_specification = fields.Integer(
+    data_sheet = fields.Char(related="product_id.data_sheet", string="Data Sheet", store=False)
+    technical_specification = fields.Char(
         related="product_id.technical_specification",
         string="Technical Specification",
         store=False,
