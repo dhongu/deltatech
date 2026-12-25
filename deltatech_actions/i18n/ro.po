@@ -620,3 +620,63 @@ msgstr ""
 #: model:ir.model,name:deltatech_actions.model_stock_picking
 msgid "Transfer"
 msgstr "Transfer"
+
+#. module: deltatech_actions
+#. odoo-python
+#: code:addons/deltatech_actions/models/res_config_settings.py:0
+msgid "%(failed)s records could not be deleted (see the server log)."
+msgstr "%(failed)s înregistrări nu au putut fi șterse (vezi jurnalul serverului)."
+
+#. module: deltatech_actions
+#. odoo-python
+#: code:addons/deltatech_actions/models/res_config_settings.py:0
+msgid "Cleanup failed"
+msgstr "Curățare eșuată"
+
+#. module: deltatech_actions
+#. odoo-python
+#: code:addons/deltatech_actions/models/res_config_settings.py:0
+msgid "Cleanup partly done"
+msgstr "Curățare efectuată parțial"
+
+#. module: deltatech_actions
+#. odoo-python
+#: code:addons/deltatech_actions/models/res_config_settings.py:0
+msgid "Nothing was deleted: %(error)s"
+msgstr "Nu s-a șters nimic: %(error)s"
+
+#. module: deltatech_actions
+#. odoo-python
+#: code:addons/deltatech_actions/models/cleanup_summary.py:0
+msgid "Only administrators can run the database cleanup."
+msgstr "Doar administratorii pot rula curățarea bazei de date."
+
+#. module: deltatech_actions
+#: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
+msgid "Run cleanups from the auto-vacuum job"
+msgstr "Rulează curățările din acțiunea de auto-vacuum"
+
+#. module: deltatech_actions
+#: model:ir.model.fields,field_description:deltatech_actions.field_res_config_settings__dt_actions_autovacuum
+msgid "Also run the PDF cleanups from the auto-vacuum job"
+msgstr "Rulează curățările PDF și din acțiunea de auto-vacuum"
+
+#. module: deltatech_actions
+#: model_terms:ir.ui.view,arch_db:deltatech_actions.res_config_settings_view_form
+msgid ""
+"For restored copies (staging). Neutralization switches every scheduled "
+"action off except Odoo's auto-vacuum job, so a copy cannot tidy itself up "
+"through the crons below. Ticking this makes the invoice, sale order and AWB "
+"label cleanups run from the auto-vacuum job as well, honouring the same "
+"thresholds and dry run settings. Leave it off on a production database."
+msgstr "Pentru copii restaurate (staging). Neutralizarea oprește toate acțiunile programate, în afară de auto-vacuum, deci o copie nu se poate curăța prin acțiunile de mai jos. Cu această bifă, curățările PDF-urilor de factură, de comandă și ale etichetelor AWB rulează și din auto-vacuum, cu aceleași praguri și aceeași rulare de test. Pe baza de producție lăsați debifat."
+
+#. module: deltatech_actions
+#: model:ir.model.fields,help:deltatech_actions.field_res_config_settings__dt_actions_autovacuum
+msgid ""
+"Runs the invoice, sale order and AWB label cleanups from Odoo's daily auto-"
+"vacuum job, on top of their own crons. Meant for restored copies (staging): "
+"neutralization switches every cron off except the auto-vacuum one, so this "
+"is the only way a copy can tidy itself up. Each cleanup still obeys its own "
+"thresholds and dry run setting."
+msgstr "Rulează curățările PDF-urilor de factură, de comandă și ale etichetelor AWB și din acțiunea zilnică de auto-vacuum, pe lângă acțiunile lor programate. Este pentru copii restaurate (staging): neutralizarea oprește toate acțiunile programate în afară de auto-vacuum. Fiecare curățare respectă propriile praguri și rularea de test."
