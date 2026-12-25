@@ -36,14 +36,17 @@ are not reported. The quantities are computed again when the invoice is posted.
 ![Packaging materials tab of a vendor bill, computed with the purchase quantities](static/description/en/04_factura_furnizor.png)
 
 To correct a quantity, edit it — or delete the line — directly in the tab. The
-**Auto-update packaging materials** switch, on the right of the tab, is unset automatically, and the
+**Auto-update packaging materials** switch (shown without a label, on the right of the tab) is unset automatically, and the
 validation of the invoice no longer overwrites what you entered. Press **Refresh** to
 discard the corrections, compute the quantities from the invoice lines again and put
-the invoice back under automatic update.
+the invoice back under automatic update. Press it also on a duplicate or a credit note
+created from a corrected invoice: its tab is empty and its automatic update is off.
 
 To obtain the aggregate report, select several invoices in the list view, choose
 **Actions > Packaging materials report** and click **Apply**. The report adds up all the
 selected documents: credit notes are added, not subtracted, and draft invoices are
-included. Run it separately for sales, purchases and credit notes.
+included. Run it separately for sales, purchases and credit notes. It also
+computes and saves the quantities of the invoices under automatic update whose tab is
+empty, so the user needs write access on them.
 
 ![Packaging materials report with the totals of the two selected invoices](static/description/en/05_raport.png)

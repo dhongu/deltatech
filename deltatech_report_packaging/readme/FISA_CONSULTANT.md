@@ -24,16 +24,18 @@ factură și le însumează într-un raport, pentru facturile selectate.
 - Modulul face doar **evidența operativă** a cantităților. Nu întocmește și nu transmite declarația
   către Administrația Fondului pentru Mediu, nu calculează contribuții și nu separă ambalajele primare,
   secundare sau de transport.
-- Responsabilul de mediu al firmei stabilește ce ambalaje se raportează și cu ce cantități.
+- Raportul arată ambalajele de pe facturile selectate, nu cantitatea introdusă pe piață. Marfa revândută,
+  cumpărată deja ambalată de la un furnizor din țară, apare și ea.
+- Responsabilul de mediu al firmei alege facturile și produsele care intră în obligația firmei.
 - Modulul **nu creează note contabile** și nu schimbă valorile facturii.
 
 ## 3. Utilizatori și roluri
 
 | Rol | Ce face |
 |---|---|
-| Responsabil de nomenclator | completează materialele pe produse și categorii; are nevoie de dreptul de a modifica produsele |
+| Responsabil de nomenclator | completează materialele pe produse și categorii; are nevoie de dreptul de a modifica produsele și de rolul *Administrator* la Facturare, pentru meniul **Configurare** |
 | Operator facturare | verifică și corectează cantitățile de pe factură; are nevoie de dreptul de a modifica factura |
-| Responsabil de mediu | rulează raportul pe facturile perioadei; are nevoie de acces la facturi |
+| Responsabil de mediu | rulează raportul pe facturile perioadei; are nevoie de dreptul de a modifica facturile, pentru că raportul poate completa cantitățile lipsă |
 
 Modulul nu adaugă grupuri proprii. Cantitățile unei facturi se văd doar în companiile la care
 utilizatorul are acces.
@@ -49,8 +51,8 @@ Modulul nu folosește conturi contabile. Datele lui sunt:
 | *Cantitate vânzare* | material pentru o unitate de produs, la facturile către clienți |
 | *Fără material de ambalare* | bifă pe produs; oprește preluarea materialelor de pe categorie |
 
-**Atenție:** câmpurile de cantitate nu au unitate de măsură. Alegeți o singură unitate pentru toată
-firma, de exemplu kilogramul, și folosiți-o la toate produsele. Raportul însumează cifrele așa cum sunt.
+**Atenție:** câmpurile de cantitate nu au unitate de măsură. Folosiți kilogramul la toate produsele: contribuția la
+Fondul pentru mediu se calculează pe kilogram. Raportul însumează cifrele așa cum sunt.
 
 Date minime pentru demo: o categorie cu două materiale, un produs din acea categorie, un produs cu
 materiale proprii, o factură de client și una de furnizor.
@@ -58,12 +60,12 @@ materiale proprii, o factură de client și una de furnizor.
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_report_packaging` (depinde de `account` și `product`).
-2. Stabiliți unitatea în care se introduc cantitățile (vedeți secțiunea 4).
+2. Stabiliți cu responsabilul de mediu cantitățile, în kilograme (vedeți secțiunea 4).
 3. Completați materialele pe categorii, apoi pe produsele care se ambalează diferit (pașii 1 și 2 din
    secțiunea 6).
 
-Cantitățile se afișează cu două zecimale. Dacă lucrați în kilograme, un ambalaj sub 5 grame pe bucată
-apare ca 0,00.
+Cantitățile se afișează cu două zecimale. Un ambalaj sub 5 grame pe bucată apare ca 0,00, dar calculul
+folosește valoarea introdusă.
 
 ## 6. Flux de utilizare
 
@@ -71,7 +73,7 @@ apare ca 0,00.
 
 ### Pasul 1 — Materialele pe categoria de produs
 
-1. Deschideți **Facturare → Configurare → Categorii de produse** și alegeți categoria.
+1. Deschideți **Facturare → Configurare → Facturare → Categorii de produse** și alegeți categoria.
 2. În rubrica **Materiale de ambalaj**, apăsați **Adăugă o linie**.
 3. Alegeți *Tip material* și completați *Cantitate achiziție* și *Cantitate vânzare* pentru o unitate de
    produs.
@@ -115,10 +117,10 @@ Pentru fiecare linie, calculul este: cantitatea facturată, convertită în unit
 
 ### Pasul 4 — Materialele de pe factura de furnizor
 
-La facturile de furnizor, la notele de credit și la chitanțele de la furnizor se folosește *Cantitate
+La facturile, notele de credit și chitanțele **de la furnizor** se folosește *Cantitate
 achiziție*. În exemplu, 50 de vaze cumpărate înseamnă 50 × 0,10 = 5,00 plastic și 50 × 0,20 = 10,00 hârtie.
 
-![Factura de furnizor BILL/2026/11/0001, tabul Materiale de ambalaj: lista (2) cu Plastic 5,00 și Hârtie 10,00](../static/description/04_factura_furnizor.png)
+![Factura de furnizor BILL/2026/11/0001, tabul Materiale de ambalaj: butonul Reîmprospătează (1) și lista (2) cu Plastic 5,00 și Hârtie 10,00](../static/description/04_factura_furnizor.png)
 
 **Dacă o cantitate trebuie corectată:**
 
@@ -130,12 +132,18 @@ achiziție*. În exemplu, 50 de vaze cumpărate înseamnă 50 × 0,10 = 5,00 pla
 Comutatorul nu are o etichetă vizibilă pe ecran.
 
 **Dacă schimbați materialele pe un produs sau pe o categorie**, facturile confirmate își păstrează
-cantitățile. Pentru a le recalcula, deschideți fiecare factură și apăsați **Reîmprospătează**.
+cantitățile. Pentru a le recalcula, deschideți fiecare factură și apăsați **Reîmprospătează**. Excepție: facturile cu
+tabul gol și actualizarea automată activă se calculează la rularea raportului, cu materialele de acum.
+
+**Atenție:** o factură duplicată sau o notă de credit creată dintr-o factură corectată manual are tabul gol
+și actualizarea automată oprită. Nu se calculează nici la confirmare, nici în raport. Deschideți documentul
+și apăsați **Reîmprospătează**.
 
 ### Pasul 5 — Raportul pe mai multe facturi
 
 1. Deschideți lista **Facturare → Clienți → Facturi** (pentru achiziții, **Furnizori → Facturi**).
-2. Filtrați perioada și starea **Postat**, apoi selectați facturile.
+2. Filtrați perioada și starea **Postat**, apoi selectați facturile. Dacă lista are mai multe pagini,
+   selectați toate înregistrările, nu doar pagina curentă, și verificați numărul selectat.
 3. Din meniul **Acțiuni**, alegeți **Raport materiale de ambalaj**.
 4. În fereastra deschisă, apăsați **Aplică**.
 
@@ -147,12 +155,14 @@ cantitățile. Pentru a le recalcula, deschideți fiecare factură și apăsați
 1,20 hârtie. Totalul este 4,00 + 2,40 = 6,40 PET și 7,00 + 1,20 = 8,20 hârtie.
 
 **Mergeți mai departe:** notați totalurile, apoi apăsați **Închide**. Raportul nu se salvează și nu are
-buton de export.
+buton de export. Pe facturile cu tabul gol și actualizarea automată activă, raportul calculează și
+salvează cantitățile.
 
 **Atenție:**
 
 - Raportul include toate facturile selectate, și pe cele în ciornă sau anulate. Filtrați înainte.
-- Notele de credit se **adună**, nu se scad. Rulați raportul separat pentru facturi și pentru notele de
+- Notele de credit se **adună**, nu se scad. Ele au meniul lor: **Clienți → Note credit**, respectiv
+  **Furnizori → Returnări**. Rulați raportul separat pentru facturi și pentru notele de
   credit, apoi faceți diferența.
 - Nu selectați împreună facturi de client și de furnizor: cantitățile s-ar aduna.
 
@@ -188,9 +198,9 @@ Nu alimentează nicio declarație ANAF sau AFM. Totalurile se preiau manual în 
 
 | Situație | Cauză | Remediere |
 |---|---|---|
-| Tabul **Materiale de ambalaj** este gol | factura e în ciornă, produsele nu au materiale configurate sau cantitatea pe direcția facturii este 0 | verificați produsul și categoria, apoi apăsați **Reîmprospătează** |
+| Tabul **Materiale de ambalaj** este gol | factura e în ciornă, produsele nu au materiale configurate, cantitatea pe direcția facturii este 0 ori documentul e o copie sau o notă de credit | verificați produsul și categoria, apoi apăsați **Reîmprospătează** |
 | Cantitățile nu se schimbă la confirmare | actualizarea automată este dezactivată, după o corecție manuală | apăsați **Reîmprospătează** |
-| Eroare de acces la modificarea unei cantități | utilizatorul nu are drept de modificare pe factură | acordați drepturile de facturare potrivite |
+| Eroare de acces la modificarea unei cantități sau la rularea raportului | utilizatorul nu are drept de modificare pe facturi | acordați drepturile de facturare potrivite |
 | Totaluri prea mari sau prea mici în raport | cantități introduse în unități diferite (grame și kilograme) | aduceți toate produsele la aceeași unitate, apoi recalculați facturile |
 | *Un material de ambalare aparține fie unui produs, fie unei categorii de produse.* | import de date cu produs și categorie pe aceeași linie | completați doar una dintre coloane |
 
@@ -214,7 +224,7 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
 
 ## 11. Observații pentru manual
 
-- Stabiliți unitatea de măsură a cantităților înainte de configurare. Modulul nu o verifică.
+- Introduceți toate cantitățile în kilograme. Modulul nu verifică unitatea de măsură.
 - Începeți cu categoriile. Completați pe produs doar excepțiile.
 - Materialul „Sticlă” apare în interfața în română cu eticheta **Pahar**.
 - Calculul folosește doar liniile cu produs. O linie de factură fără produs nu aduce materiale.
