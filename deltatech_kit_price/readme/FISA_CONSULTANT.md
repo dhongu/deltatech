@@ -54,6 +54,9 @@ de materiale de tip Kit = 1 × A + 2 × B. Costul kitului pe comandă: 1 × 10 +
 2. Completați **Cost** pe fiecare componentă (fila **Informații generale** a produsului).
 3. **Producție → Produse → Liste de materiale → Nou**: alegeți kitul la **Produs**, setați **Tip LdM** pe
    **Set** și adăugați componentele cu cantitățile lor.
+
+   ![Lista de materiale de tip Set, cu componentele kitului](../static/description/01_lista_materiale_kit.png)
+
 4. Pentru kituri cu variante: lista de materiale poate fi definită pe o variantă anume sau pe șablonul
    produsului (valabilă pentru toate variantele). Modulul o caută întâi pe cea a variantei, apoi pe cea a
    șablonului. Pe șablon sunt luate în seamă doar listele de materiale **fără variantă anume**: o
@@ -65,17 +68,21 @@ de materiale de tip Kit = 1 × A + 2 × B. Costul kitului pe comandă: 1 × 10 +
 ### Pasul 1 — Adăugarea kitului pe comandă
 
 **Vânzări → Comenzi → Oferte → Nou**, alegeți clientul și adăugați pe o linie kitul „Set”, cantitate 1.
-Afișați din selectorul de coloane al liniilor coloanele **Unit Cost**, **Marja** și **Marjă (%)**.
-Coloana **Unit Cost** a liniei se completează automat cu **50 lei** — suma costurilor componentelor.
+Bifați în selectorul de coloane al liniilor **Costul unității**, **Marja** și **Marjă (%)**.
+Coloana **Costul unității** se completează automat cu **50 lei** — suma costurilor componentelor.
+
+![Oferta cu linia de kit: costul unității este 50 lei](../static/description/02_comanda_cost_kit.png)
 
 ### Pasul 2 — Verificarea marjei
 
-1. **Găsiți pe ecran** — pe linia kitului, coloanele **Unit Cost**, **Marja** și **Marjă (%)**; sub
-   linii, totalul marjei comenzii.
-2. **Verificați** — **Unit Cost** = suma (cantitate componentă × cost componentă) din lista de materiale;
+1. **Găsiți pe ecran** — pe linia kitului, coloana **Costul unității**, iar sub **Preț unitar** marja (**M:**)
+   și marja procentuală (**M%:**); sub totalul comenzii, marja întregii comenzi.
+2. **Verificați** — **Costul unității** = suma (cantitate componentă × cost componentă) din lista de materiale;
    marja liniei = subtotal fără TVA − cost × cantitate; marja nu este egală cu toată valoarea vânzării
    (simptomul fără modul).
 3. **Treceți mai departe** — confirmați comanda; marja rămâne disponibilă în **Raportare → Vânzări**.
+
+![Comanda confirmată: costul liniei, marja liniei și marja comenzii](../static/description/03_marja_kit.png)
 
 După confirmare, dacă kitul e într-o categorie cu metoda de cost **FIFO** sau **cost mediu (AVCO)**:
 
@@ -88,9 +95,15 @@ componentele lui.
 
 ### Pasul 3 — Unitate de măsură și monedă diferite
 
-Dacă linia e vândută într-o altă unitate (ex. **Duzină** în loc de **Bucăți**), costul se convertește
-în unitatea liniei: 12 × 50 = 600 lei. Dacă comanda este în altă monedă (listă de prețuri în EUR),
-costul se convertește la cursul zilei în moneda comenzii.
+Dacă linia e vândută într-o altă unitate (ex. **Duzină** în loc de **Unități**), costul se convertește
+în unitatea liniei: 12 × 50 = 600 lei.
+
+![Kit vândut la duzină: costul unității este 600 lei](../static/description/04_kit_duzina.png)
+
+Dacă comanda este în altă monedă (listă de prețuri în EUR),
+costul se convertește la cursul zilei în moneda comenzii: la un curs de 5 lei, 50 lei devin **10 EUR**.
+
+![Kit pe o ofertă în EUR: costul unității este 10 EUR](../static/description/05_kit_eur.png)
 
 ### Note de monografie și raportare
 
@@ -142,19 +155,22 @@ unității de măsură; conversia în unitatea și moneda liniei.
 | Costul nu se schimbă după modificarea costului unei componente | Costul liniei se calculează la adăugarea sau modificarea liniei | Reintroduceți cantitatea pe linie sau creați o linie nouă |
 | Costul unei linii livrate complet nu se schimbă când se modifică costul componentelor | Este corect: la FIFO și AVCO linia are costul din livrare, iar la cost standard costul de pe ofertă | Nu e nevoie de nicio corectură |
 | Costul kitului este cel de pe produs, nu suma componentelor | Lista de materiale nu e de tip **Set**, ori este definită doar pentru **altă variantă** a produsului (nu se folosește ca rezervă pentru varianta din linie) | Setați **Tip LdM** = **Set** pe varianta din linie sau pe șablon, fără variantă anume |
-| Coloana **Unit Cost** nu apare | Coloana este ascunsă implicit | Afișați-o din selectorul de coloane al liniilor |
+| Coloana **Costul unității** nu apare | Coloana este ascunsă implicit | Afișați-o din selectorul de coloane al liniilor |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text**, fără capturi. Dacă se vor adăuga, capturile planificate, în ordinea pașilor:
+Capturile urmează ordinea pașilor și folosesc un exemplu unic: „Set lavoar" = 1 × „Baterie lavoar" (10 lei) +
+2 × „Sifon lavoar" (20 lei), cu prețul de vânzare de 80 lei.
 
-| # | Fișier planificat | Conținut |
+| # | Fișier | Conținut |
 |---|---|---|
 | 1 | `01_lista_materiale_kit.png` | Lista de materiale de tip **Set** cu componentele |
-| 2 | `02_comanda_cost_kit.png` | Comanda cu linia de kit, **Unit Cost** 50 lei și marja |
+| 2 | `02_comanda_cost_kit.png` | Oferta cu linia de kit, **Costul unității** 50 lei |
+| 3 | `03_marja_kit.png` | Comanda confirmată: costul liniei, marja liniei și marja comenzii |
+| 4 | `04_kit_duzina.png` | Linia vândută la **Duzină**, cost 600 lei |
+| 5 | `05_kit_eur.png` | Oferta în EUR, cost 10 EUR la cursul de 5 lei |
 
-Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screenshots.py`, mixinul
-`ScreenshotCase` din `l10n_ro_doc_screenshots`), în română.
+Capturile se regenerează cu testul `tests/test_screenshots.py`.
 
 ## 11. Observații pentru manual
 

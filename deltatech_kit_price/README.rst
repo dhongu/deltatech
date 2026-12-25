@@ -91,6 +91,8 @@ Changelog
   kit keeps the cost of the delivery.
 - ``sale_stock_margin`` and ``sale_mrp`` are declared dependencies; they
   were already installed automatically with this module.
+- Documentation: screenshots of the kit bill of materials and of the
+  order lines in the consultant sheet.
 
 20.0.0.0.6 (2026-12-22)
 -----------------------
