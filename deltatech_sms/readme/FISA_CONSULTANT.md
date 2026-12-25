@@ -25,7 +25,7 @@ generale privind acordul de comunicare și protecția datelor, la fel ca înaint
 
 | Rol | Ce face |
 |---|---|
-| Administrator cu dreptul **Administrare / Setări** (mod dezvoltator) | Configurează contul IAP de tip SMS și furnizorul; doar el vede câmpul **Secret SMS** |
+| Utilizator cu rolul **Administrator** (mod dezvoltator) | Configurează contul IAP de tip SMS și furnizorul; doar el vede câmpul **Secret SMS** |
 | Utilizator obișnuit | Trimite SMS-uri ca de obicei; nu vede diferența, în afară de tipul erorii la un SMS refuzat |
 
 ## 4. Conturi și date implicate
@@ -34,6 +34,9 @@ Nu sunt implicate conturi contabile. Date necesare: contul de la furnizor (4Pay:
 parolă; Wapi: secretul API și ID-ul dispozitivului Android asociat contului).
 
 ## 5. Configurare inițială
+
+Atenție: imediat după instalare, toate SMS-urile din coadă se îndreaptă către furnizor (implicit 4Pay).
+Până când completați contul, ele ies în **Eroare**.
 
 1. Activați modul dezvoltator.
 2. Deschideți **Setări → Tehnic → IAP → Conturi pentru achiziții în aplicație**. Apoi deschideți contul
@@ -51,6 +54,9 @@ parolă; Wapi: secretul API și ID-ul dispozitivului Android asociat contului).
 
 Câmpurile apar pe formularul oricărui cont IAP, dar modulul le folosește doar pe contul serviciului SMS.
 
+În baze cu mai multe companii, folosiți un singur cont SMS, cu câmpul **Companie** gol. Modulul nu alege
+contul după compania mesajului, deci cu mai multe conturi coada poate folosi contul altei companii.
+
 ## 6. Flux de utilizare
 
 Modulul nu adaugă meniuri sau ecrane noi. Adaugă trei câmpuri pe contul IAP, iar restul fluxului
@@ -64,11 +70,10 @@ Pe contul SMS, completați **Furnizor SMS**, **Secret SMS** și **Gateway SMS**,
 
 Banda roșie „Nu puteți trimite SMS-uri cât timp contul dvs. nu este înregistrat.” și eticheta
 **0.0 Credite** sunt din Odoo standard și privesc contul Odoo IAP. Ignorați-le: SMS-urile pleacă prin
-furnizorul ales. Nu apăsați **Înregistrează**, deoarece înregistrarea la Odoo IAP nu funcționează cu acest
-modul.
+furnizorul ales. Nu este nevoie să înregistrați contul la Odoo IAP.
 
-**Secret SMS** este vizibil doar pentru utilizatorii cu dreptul **Administrare: Setări** și apare mascat
-pe formular. Un utilizator fără acest drept nu vede câmpul, dar poate trimite SMS-uri ca de obicei.
+**Secret SMS** este vizibil doar pentru utilizatorii cu rolul **Administrator** și apare mascat
+pe formular. Un utilizator fără acest rol nu vede câmpul, dar poate trimite SMS-uri ca de obicei.
 
 ### Pasul 2 — Trimiterea unui SMS
 
@@ -82,7 +87,7 @@ pe formular. Un utilizator fără acest drept nu vede câmpul, dar poate trimite
 Contorul din fereastră este cel standard și numără textul cu diacritice. Modulul elimină diacriticele la
 trimitere, deci mesajul ajunge fără ele.
 
-SMS-ul pleacă imediat sau, la trimiterile în masă, la următoarea rulare a cozii, ca în Odoo standard. La
+SMS-ul pleacă imediat sau, la trimiterile în masă puse în coadă, la următoarea rulare a cozii. La
 4Pay, Odoo face un apel HTTP GET. La Wapi, Odoo face un apel HTTP POST, iar mesajul pleacă de pe
 dispozitivul Android, SIM 1.
 
@@ -93,7 +98,7 @@ destinatarul și pictograma de trimitere.
 
 ![Contactul Ferma Verde SRL: în chatter, mesajul trimis ca SMS, iar deasupra lui fereastra mică evidențiată cu 1 arată destinatarul Ferma Verde SRL și pictograma de trimis](../static/description/03_sms_acceptat.png)
 
-SMS-ul trece în starea standard **Trimis** și dispare din coadă. **Trimis** înseamnă că furnizorul a
+Notificarea trece în starea standard **Trimis**, iar SMS-ul dispare din coadă. **Trimis** înseamnă că furnizorul a
 acceptat mesajul: starea nu ajunge la „Livrat”, deoarece modulul nu primește rapoarte de livrare.
 
 ### Pasul 4 — SMS refuzat de furnizor
@@ -129,8 +134,9 @@ celelalte își păstrează rezultatul.
 
 ![Lista SMS din meniul tehnic: un singur rând, numărul +40722000222, clientul Agro Prod SRL, tipul de eroare Eroare server, starea Eroare și butonul Reîncearcă evidențiat cu 1](../static/description/06_coada_sms.png)
 
-Se retrimit doar SMS-urile în **Eroare**, deci destinatarii care au primit deja mesajul nu îl primesc a
-doua oară.
+Se retrimit doar SMS-urile în **Eroare**, deci destinatarii cu SMS acceptat nu îl primesc a doua oară.
+Excepție: dacă furnizorul a primit mesajul, dar conexiunea a expirat înainte de răspuns, SMS-ul apare în
+**Eroare** și retrimiterea îl poate dubla. Verificați întâi în contul de la furnizor.
 
 ### Note de monografie și raportare
 
@@ -151,11 +157,12 @@ refuz. **Manual:** configurarea contului și urmărirea creditului la furnizor.
 
 - [ ] Pe contul IAP de tip SMS sunt completate **Furnizor SMS**, **Secret SMS** și **Gateway SMS**.
 - [ ] Un SMS de test către un număr propriu ajunge, iar textul nu are diacritice.
-- [ ] SMS-ul acceptat are starea **Trimis** în chatter și nu mai apare în lista SMS.
+- [ ] SMS-ul acceptat are pictograma de trimitere în chatter și nu mai apare în lista SMS.
 - [ ] Cu o parolă greșită, SMS-ul trece în **Eroare**, chatter-ul arată **Eroare server**, iar
       **Motivul Eșecului** din notificare arată textul furnizorului.
-- [ ] Un utilizator fără dreptul **Administrare: Setări** nu vede **Secret SMS**, dar SMS-ul lui pleacă.
-- [ ] La o trimitere în masă cu un număr greșit, doar acel SMS trece în **Eroare**; celelalte ajung.
+- [ ] Un utilizator fără rolul **Administrator** nu vede **Secret SMS**, dar SMS-ul lui pleacă.
+- [ ] La o trimitere în masă, un număr cu format greșit este anulat de Odoo înainte de trimitere. Un număr
+      cu format corect, refuzat de furnizor, trece în **Eroare**. Celelalte SMS-uri pleacă.
 - [ ] La o eroare de conectare, jurnalul serverului conține doar gazda și tipul erorii, nu și parola.
 - [ ] Pe o bază neutralizată (copie de test), **Secret SMS** este golit: SMS-urile ies în **Eroare** până îl
       completați din nou.
@@ -203,7 +210,9 @@ Limitări:
 
 - adresele furnizorilor sunt fixe în modul, deci nu se poate configura alt gateway;
 - rapoartele de livrare nu se primesc;
-- înregistrarea contului și alegerea numelui de expeditor din Odoo IAP nu funcționează cu acest modul.
+- numele de expeditor ales în Odoo IAP nu se aplică SMS-urilor trimise prin furnizor;
+- butonul **Test** al unei campanii de SMS marketing nu trece prin modul: folosește în continuare Odoo IAP
+  sau Twilio, deci rezultatul lui nu spune nimic despre contul 4Pay sau Wapi.
 
 ---
 

@@ -5,7 +5,8 @@ and **Wapi** (smswapi.com).
 **Provider replaces Odoo IAP for SMS.** Every SMS queued by Odoo (from the chatter,
 SMS marketing, SMS templates, automated actions) is sent one by one through the
 provider set on the SMS IAP account. No IAP credits are used, and the Twilio
-provider of Odoo 20, if configured, is bypassed as well.
+provider of Odoo 20, if configured, is bypassed as well. The *Test* button of an SMS
+marketing campaign is the exception: it still calls Odoo IAP or Twilio.
 
 **4Pay.** The message is sent with an HTTP GET to the 4Pay customer API, using the
 service ID and the password of your 4Pay account.
@@ -40,5 +41,7 @@ and open the account of the **SMS** service (create it if it is missing). In the
   cannot be configured.
 - Delivery reports are not received from the provider: an accepted SMS
   stays *Sent* and never reaches *Delivered*.
-- The SMS account registration and sender-name verification flows of Odoo IAP
-  do not work while this module is installed.
+- The Odoo IAP account does not have to be registered: the registration and the sender
+  name set there have no effect on the SMS sent through the provider.
+- Use one SMS account for all companies: the account is not chosen by the company of
+  the message.
