@@ -75,6 +75,15 @@ Coloana **Unit Cost** a liniei se completează automat cu **50 lei** — suma co
    (simptomul fără modul).
 3. **Treceți mai departe** — confirmați comanda; marja rămâne disponibilă în **Raportare → Vânzări**.
 
+După confirmare, dacă kitul e într-o categorie cu metoda de cost **FIFO** sau **cost mediu (AVCO)**:
+
+- până la livrare, linia are costul componentelor;
+- la livrare parțială, partea livrată are costul din livrare, iar restul are costul curent al componentelor;
+- după livrarea completă, linia are costul din livrare.
+
+La **cost standard**, linia păstrează costul de pe ofertă. Un kit aflat în alt kit se calculează tot din
+componentele lui.
+
 ### Pasul 3 — Unitate de măsură și monedă diferite
 
 Dacă linia e vândută într-o altă unitate (ex. **Duzină** în loc de **Bucăți**), costul se convertește
@@ -93,6 +102,8 @@ poate diferi de costul contabil al ieșirii dacă evaluarea componentelor este F
 | Modul | Rol |
 |---|---|
 | `sale_margin` | Coloanele de cost și marjă pe comandă |
+| `sale_stock_margin` | Costul din livrare pe linia de comandă; se instalează automat |
+| `sale_mrp` | Cantitatea livrată și costul din livrare ale kitului; se instalează automat |
 | `mrp` | Listele de materiale de tip Kit |
 | `mrp_account` | Calculul costului din lista de materiale |
 
@@ -110,6 +121,15 @@ unității de măsură; conversia în unitatea și moneda liniei.
 - [ ] Comanda în EUR are costul convertit la cursul monedei.
 - [ ] Marja comenzii nu mai este egală cu toată valoarea vânzării.
 - [ ] Un produs cu listă de materiale de tip **Fabrică acest produs** (nu Set) nu este recalculat de modul.
+- [ ] Kit care conține alt kit: 1 × A (10 lei) + 2 × B (20 lei) + un sub-kit din 2 × C (5 lei) are costul
+      **60 lei**, chiar dacă sub-kitul are alt **Cost** pe fișa produsului.
+- [ ] Kit și componente în categorii **FIFO** sau **AVCO**, comandă confirmată și nelivrată: costul liniei rămâne
+      **50 lei**, nu devine costul de pe fișa kitului.
+- [ ] Aceeași comandă, livrată complet: costul liniei este costul din livrare. Dacă schimbați apoi costul
+      componentelor, costul liniei nu se modifică.
+- [ ] Kituri cu cost mediu, 4 bucăți, livrate parțial: livrați 1 kit la 50 lei, triplați costul componentelor,
+      apoi livrați încă 1. Costul liniei este (1 × 50 + 1 × 150 + 2 × 150) / 4 = **125 lei**.
+- [ ] Kit într-o categorie cu **cost standard**: după confirmare și livrare, linia păstrează costul de pe ofertă.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -117,6 +137,7 @@ unității de măsură; conversia în unitatea și moneda liniei.
 |---|---|---|
 | Costul kitului este 0 | Componentele nu au **Cost** completat | Completați costul componentelor |
 | Costul nu se schimbă după modificarea costului unei componente | Costul liniei se calculează la adăugarea sau modificarea liniei | Reintroduceți cantitatea pe linie sau creați o linie nouă |
+| Costul unei linii livrate complet nu se schimbă când se modifică costul componentelor | Este corect: la FIFO și AVCO linia are costul din livrare, iar la cost standard costul de pe ofertă | Nu e nevoie de nicio corectură |
 | Costul kitului este cel de pe produs, nu suma componentelor | Lista de materiale nu e de tip **Set** sau este pe altă variantă | Setați **Tip LdM** = **Set** pe variantă sau pe șablon |
 | Coloana **Unit Cost** nu apare | Coloana este ascunsă implicit | Afișați-o din selectorul de coloane al liniilor |
 

@@ -77,6 +77,21 @@ Usage
 Changelog
 =========
 
+19.0.0.0.7 (2026-12-24)
+-----------------------
+
+- Fix: a kit inside a kit is priced from its own components, not from
+  the cost on its product card.
+- Fix (FIFO and average cost): a confirmed kit keeps the cost of its
+  components until it is delivered. Odoo 19 took the cost on the product
+  card of the kit as soon as the order was confirmed. At standard cost
+  the cost of the quotation is kept, as before.
+- A partially delivered kit combines the cost of the delivery with the
+  current cost of the components still to deliver; an entirely delivered
+  kit keeps the cost of the delivery.
+- ``sale_stock_margin`` and ``sale_mrp`` are declared dependencies; they
+  were already installed automatically with this module.
+
 19.0.0.0.6 (2026-12-22)
 -----------------------
 
