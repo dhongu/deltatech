@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_deltatech_mail" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.deltatech.mail</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='emails']" position="inside">
+                <setting
+                    id="use_company_email"
+                    string="Use Company Email"
+                    help="Send the messages and the queued emails from the email address of the author's company."
+                >
+                    <field name="use_company_email" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
