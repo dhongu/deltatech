@@ -22,7 +22,7 @@ Cele trei politici acoperă trei tipuri de afaceri diferite, iar alegerea greși
 
 | Politică | Pentru cine | Ce se întâmplă |
 |---|---|---|
-| **Blochează vânzarea** (implicit) | distribuție cu preț de listă, unde vânzarea sub cost e o greșeală | prețul nu se salvează, comanda nu se confirmă |
+| **Blochează vânzarea** (implicit) | distribuție cu preț de listă, unde vânzarea sub cost e o greșeală | prețul sub cost nu se salvează; la confirmare costul nu se verifică din nou (vezi *„Verifică marja doar la confirmare”*) |
 | **Doar avertisment** | marfă perisabilă, lichidări de stoc, gesturi comerciale — unde vânzarea sub cost e o operațiune curentă | linia se marchează, comanda merge înainte |
 | **Fără verificare** | unde marja se urmărește exclusiv în rapoarte | nimic nu se semnalează |
 

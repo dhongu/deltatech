@@ -1,5 +1,11 @@
 # Changelog
 
+## 20.0.1.3.7 (2026-12-25)
+
+- The below-cost check skips a line whose amounts are being recomputed. If a module writes the discount or the cost of the line from the price computation, the check read `price_reduce_taxexcl` too early and stored it as old subtotal / new quantity, which could then block a sale above cost. The standard flow of 20.0 was not affected, because only a change of price, discount, product, unit, taxes or cost starts the check.
+- Fix: a seller without access to the cost field (`groups` added on `purchase_price` by another module) can open, change and confirm an order; the check reads the cost as superuser and still applies the rights of the seller.
+- Documentation: *Block the sale* does not check the cost again on confirmation, and the cost group hides the cost on the screen only.
+
 ## 20.0.1.3.6 (2026-12-25)
 
 - The daily cost refresh and *Update Purchase Price* with *Price from delivery* no longer overwrite the cost of an invoice line that has no delivery with the current product cost: a cost corrected by hand is kept (dhongu/deltatech#3743).
