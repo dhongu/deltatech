@@ -4,7 +4,7 @@
 {
     "name": "Kit Price on Sale Orders",
     "summary": "Compute product cost price in sale order line based on kit",
-    "version": "20.0.0.0.7",
+    "version": "20.0.0.0.8",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Manufacturing/Manufacturing",
