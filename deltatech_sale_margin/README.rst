@@ -47,6 +47,9 @@ Sale Margin & Profit
   - Cost price on the customer invoice lines, from the delivery (or the
     product cost), and a warning/error on the invoice when the price is
     below it
+  - Optional, per company: the cost of the undelivered lines follows the
+    cost of the product, on confirmation, with a button and every night.
+    A cost typed by hand is kept
   - Profit report on the posted customer invoices (Sales > Reporting),
     with the cost, the profit, the markup and the margin; other sources
     can be added (POS orders, with ``deltatech_sale_margin_pos``)
@@ -81,7 +84,9 @@ Go to **Settings → Sales → Pricing → Selling below cost**. Pick one of:
 - **Block the sale** (default): a price below cost cannot be saved.
   Confirming the order does not check the cost again, so an order can be
   confirmed below cost if the cost went up after the line was entered.
-  To check at that moment, use Step 3.
+  To check at that moment against the cost of today, use Step 4; Step 3
+  alone does it only for products at FIFO or average cost, because at
+  standard cost the line keeps the cost of the quotation.
 - **Warn only**: the line is flagged and the order can still be
   confirmed.
 - **No check**: nothing is flagged or blocked.
@@ -101,12 +106,36 @@ and the check runs when the order is confirmed.
 |Selling below cost policy and margin limit in Settings → Sales →
 Pricing|
 
-**Step 4 — Repeat for every company**
+**Step 4 — Optional: today's cost on undelivered lines**
 
-The policy is stored per company. A newly created company starts on
-**Block the sale**.
+By default the cost of a quotation stays the one of the day the line was
+added. Tick **Today's cost on undelivered lines**, in **Settings → Sales
+→ Pricing**, to make it follow the cost of the product:
 
-**Step 5 — Check user groups**
+- when the order is confirmed; on the **Block the sale** policy the
+  price is then checked against the new cost;
+- with the **Update Cost** button on the order, for the users who can
+  see the cost;
+- every day, through the scheduled action *Sale: update the cost of the
+  undelivered lines*. It is installed inactive: activate it in
+  **Settings → Technical → Automation → Scheduled Actions** (developer
+  mode).
+
+The scheduled action updates the quotations of the last 90 days and the
+confirmed orders of the last 365 days. Change the limits under the same
+setting; 0 leaves out that kind of document.
+
+Lines entirely delivered or entirely invoiced are not touched. A cost
+typed by hand, after the setting is on, is kept until the delivery; the
+**Update Cost** button or a change of product, unit or currency replaces
+it.
+
+**Step 5 — Repeat for every company**
+
+The policy and the cost setting are stored per company. A newly created
+company starts on **Block the sale**.
+
+**Step 6 — Check user groups**
 
 - *Show purchase price on sale order lines and customer invoice*: users
   without it do not see cost and margin on the order and invoice forms,
@@ -119,7 +148,7 @@ The policy is stored per company. A newly created company starts on
   can go past the block (a note remains in the chatter).
 - *No change price on sale order*: price and discount become read-only.
 
-**Step 6 — Fill in the purchase cost on products**
+**Step 7 — Fill in the purchase cost on products**
 
 Without a cost (or with cost 0) there is nothing to compare and no
 warning is shown.
@@ -178,6 +207,12 @@ Click **Confirm**. On the **Warn only** policy, the order chatter
 receives one note listing the lines sold below cost and the margin of
 each. The note is written once, at confirmation, not on every price
 correction.
+
+If **Today's cost on undelivered lines** is on, the lines take the cost
+of today before the check, so the margin and the note show the current
+cost. To update the cost earlier or later, click **Update Cost** on the
+order. This button also replaces the costs typed by hand; the optional
+column **Manual cost** shows which lines have one.
 
 **Step 4 — Invoice**
 
@@ -252,6 +287,18 @@ Changelog
 
 Changelog
 =========
+
+20.0.1.4.0 (2026-12-25)
+-----------------------
+
+- New setting per company, off by default: **Today's cost on undelivered
+  lines**. The cost of the lines not entirely delivered or invoiced is
+  updated when the order is confirmed, with the **Update Cost** button
+  and by a scheduled action (installed inactive, with age limits for
+  quotations and orders). A cost typed by hand is kept until the
+  delivery.
+- With the setting on and the policy *Block the sale*, the price is
+  checked against the cost of today when the order is confirmed.
 
 20.0.1.3.7 (2026-12-25)
 -----------------------

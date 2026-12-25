@@ -63,6 +63,26 @@
             <xpath expr="//field[@name='order_line']//list//field[@name='purchase_price']" position="attributes">
                 <attribute name="groups">deltatech_sale_margin.group_sale_margin</attribute>
             </xpath>
+            <xpath expr="//field[@name='order_line']//list//field[@name='purchase_price']" position="after">
+                <field
+                    name="purchase_price_manual"
+                    readonly="1"
+                    optional="hide"
+                    column_invisible="not parent.sale_margin_current_cost"
+                    groups="deltatech_sale_margin.group_sale_margin"
+                />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="sale_margin_current_cost" invisible="1" />
+                <button
+                    name="action_refresh_current_cost"
+                    type="object"
+                    string="Update Cost"
+                    help="Bring the undelivered lines to the cost of today. The costs typed by hand are replaced too."
+                    invisible="not sale_margin_current_cost or state not in ('draft', 'sent', 'sale')"
+                    groups="deltatech_sale_margin.group_sale_margin"
+                />
+            </xpath>
         </field>
     </record>
 
