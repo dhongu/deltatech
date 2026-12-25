@@ -374,6 +374,16 @@ un singur depozit în companie, defalcarea nu se afișează.
 
 ![Kanban de produse cu stocul pe depozite](screenshots/14_kanban_stoc_depozite.png)
 
+#### Transferurile care rezervă produsul
+
+1. Deschideți **Inventar → Produse → Produse** și alegeți produsul.
+2. Apăsați butonul **Transferuri rezervate** din bara de sus a formularului.
+
+Butonul arată câte transferuri țin acum o rezervare pe produs. Pe formularul de produs numără
+transferurile tuturor variantelor. Lista deschisă conține numai aceste transferuri. Nu se numără
+transferurile executate, cele anulate și cele fără rezervare. Butonul apare numai la produsele urmărite în stoc și numai pentru
+utilizatorii de stoc.
+
 ### Pasul 14 — Reaprovizionare grupată pe zi
 
 Pe formularul produsului, **⚙ Acțiuni → Reaprovizionare** deschide asistentul standard, completat
@@ -521,6 +531,8 @@ referă.
 - [ ] Pe un inventar cu mai multe locații, raportul **Diferențe inventar** arată fiecare minus o
       singură dată, sub locația lui.
 - [ ] Kanban-ul de produse arată stocul pe depozite doar cu cel puțin două depozite în companie.
+- [ ] Pe un produs cu stoc, **Transferuri rezervate** crește cu 1 când o livrare rezervă produsul și
+      scade după validarea livrării sau după anularea rezervării. La un serviciu, butonul nu apare.
 - [ ] **Reaprovizionare**: **Grupare** conține numele companiei, codul depozitului și data. Două
       reaprovizionări din aceeași zi și din același depozit ajung pe același transfer. După ce
       mutarea e executată, o nouă reaprovizionare a aceluiași produs în același depozit e respinsă.
