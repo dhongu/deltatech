@@ -16,11 +16,14 @@ Simple MRP
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_simple
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_mrp_simple/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2090%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_mrp_simple
     :alt: 12 automated tests · 90% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Records a simple production without a bill of materials: you list the
 components consumed and the products obtained, and the module moves the
@@ -45,7 +48,9 @@ in proportion to their standard value (cost price times quantity), or to
 their quantity when none has a cost price. **Recompute prices** redoes
 the split; the *Unit Price* of a product obtained can also be changed by
 hand. The receipt enters the stock valuation at this price, not at the
-current cost of the product.
+current cost of the product. This applies to products with the *Average
+Cost (AVCO)* or *First In First Out (FIFO)* costing method: with
+*Standard Price*, the stock stays valued at the standard cost.
 
 **Zero cost check.** A product obtained with a unit price of 0 blocks
 the confirmation, unless the system parameter
@@ -78,14 +83,91 @@ Limitations
 
 - **Add lines** stays available after confirmation, although the lines
   of a confirmed document no longer change the transfers.
+- When the quantity of a consumed line changes, its unit goes back to
+  the unit of the product. Set the quantity first, then the unit.
+- The receipt keeps the full cost of the document when the consumption
+  is done only in part (with or without a backorder).
+- With **Create product & sale**, leave the *Receipt* list empty: the
+  final product is added at the full cost of the components, whatever
+  lines are already there.
+- The transfers take the date of the confirmation, not the *Date* of the
+  document.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Open **Inventory > Operations > Simple Production** and click **New**.
+
+1. Choose the *Picking type consume* and the *Picking type receipt*.
+   Tick *Validation Consume* and/or *Validation Receipt* to have each
+   transfer validated automatically (the receipt is ticked by default).
+
+   |Simple Production form in Draft with the two picking types and the
+   validation options|
+
+2. In **Consume**, add the components with their quantity, then their
+   unit of measure (**Add lines** adds several at once). The value of a
+   line is the quantity, converted to the product unit, times the cost:
+   2 dozens at 1.20 per unit are worth 28.80.
+
+   |Consume list with 2 dozens of a component valued at 28.80|
+
+3. In **Receipt**, add the products obtained and click **Recompute
+   prices**: the consumed cost is split over them, and the unit price
+   can still be changed by hand.
+
+   |Receipt list with the cost allocated to the product obtained and the
+   Recompute prices button highlighted|
+
+4. Click **Confirm**. The consumption and receipt transfers are created,
+   validated when their option is ticked, and open from the **Consume**
+   and **Receipt** smart buttons.
+
+   |Confirmed document with the Consume and Receipt buttons highlighted|
+
+   If the consumption cannot be completed in full and the picking type
+   asks for the backorder decision, Odoo shows its dialog and the
+   document stays in Draft. Choose, then click **Confirm** again to
+   continue with the receipt.
+
+   |Create Backorder dialog shown over the document|
+
+5. With **Create product & sale** ticked, leave the **Receipt** list
+   empty. **Confirm** also creates the final product and a quotation for
+   the client, which has the **MRP Simple** smart button.
+
+   |Quotation with the MRP Simple smart button highlighted|
+
+.. |Simple Production form in Draft with the two picking types and the validation options| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_simple/static/description/en/01_document_nou.png
+.. |Consume list with 2 dozens of a component valued at 28.80| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_simple/static/description/en/02_linii_consum.png
+.. |Receipt list with the cost allocated to the product obtained and the Recompute prices button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_simple/static/description/en/03_linii_receptie.png
+.. |Confirmed document with the Consume and Receipt buttons highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_simple/static/description/en/04_confirmat.png
+.. |Create Backorder dialog shown over the document| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_simple/static/description/en/05_dialog_backorder.png
+.. |Quotation with the MRP Simple smart button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_simple/static/description/en/06_oferta_mrp_simple.png
+
 Changelog
 =========
+
+20.0.1.1.6 (2026-12-25)
+-----------------------
+
+- Port of 19.0.1.1.6 (SIMPLE-004): for lines in a unit other than the
+  product unit, the quantity prepared for validation was converted
+  twice. The done quantity is now expressed in the unit of the move
+  line.
+- SIMPLE-005: the result of the automatic validation of the consumption
+  was ignored, so a backorder dialog left the components unconsumed
+  while the production was marked Done. The confirmation now stops and
+  shows the dialog; after the decision, Confirm resumes with the
+  receipt, without creating the pickings again.
+- SIMPLE-006: costs and prices ignored the unit of the line. The
+  quantity is converted to the product unit, and the consume moves are
+  valued at the cost per unit of the line.
 
 20.0.1.1.5 (2026-11-06)
 -----------------------

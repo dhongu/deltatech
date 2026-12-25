@@ -66,12 +66,14 @@ class SaleOrder(models.Model):
         res = super().write(vals)
         if "phase_id" in vals:
             for order in self:
-                if order.phase_id.action_id:
-                    order.phase_id.action_id.with_context(
-                        active_id=order.id, active_ids=order.ids, active_model="sale.order"
-                    ).run()
-                if order.phase_id.confirmed and order.state == "draft":
+                # the phases are configuration: the user (e.g. a stock user validating a delivery) may have no
+                # access to them; only the phase is read with sudo, the effects run in the caller's environment
+                phase = order.phase_id.sudo()
+                if phase.action_id:
+                    action = order.env["ir.actions.server"].browse(phase.action_id.id)
+                    action.with_context(active_id=order.id, active_ids=order.ids, active_model="sale.order").run()
+                if phase.confirmed and order.state == "draft":
                     order.with_context(skip_phase_update=True).action_confirm()
-                if order.phase_id.canceled and order.state != "cancel":
+                if phase.canceled and order.state != "cancel":
                     order.with_context(skip_phase_update=True)._action_cancel()
         return res

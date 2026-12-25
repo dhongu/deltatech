@@ -36,6 +36,11 @@ msgid "Confirm Order"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__consumption_ids
+msgid "Consumed RFQ quantities"
+msgstr ""
+
+#. module: deltatech_reception_note
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.prepare_reception_note_action
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.view_reception_assigned_action
 #: model_terms:ir.actions.act_window,help:deltatech_reception_note.view_receptions
@@ -49,11 +54,13 @@ msgid "Create reception note"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__create_uid
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__create_date
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__create_date
 msgid "Created on"
 msgstr ""
@@ -70,6 +77,7 @@ msgstr ""
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__display_name
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__display_name
 msgid "Display Name"
 msgstr ""
@@ -81,6 +89,7 @@ msgstr ""
 
 #. module: deltatech_reception_note
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_purchase_order__id
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__id
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__id
 msgid "ID"
 msgstr ""
@@ -103,11 +112,13 @@ msgid "Is empty"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__write_uid
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__write_date
 #: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_create__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -123,8 +134,18 @@ msgid "Not empty"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__note_id
+msgid "Note"
+msgstr ""
+
+#. module: deltatech_reception_note
 #: model:ir.ui.menu,name:deltatech_reception_note.menu_action_reception_note_prepare
 msgid "Prepare reception note"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__product_qty
+msgid "Product Qty"
 msgstr ""
 
 #. module: deltatech_reception_note
@@ -143,6 +164,17 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_reception_note/models/purchase.py:0
 msgid "Quantities forced on this reception note:<br />"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: model:ir.model.fields,help:deltatech_reception_note.field_purchase_order__consumption_ids
+msgid ""
+"Quantities taken from the sent RFQs when this reception note was confirmed"
+msgstr ""
+
+#. module: deltatech_reception_note
+#: model:ir.model,name:deltatech_reception_note.model_reception_note_consumption
+msgid "Quantity taken from an RFQ line by a reception note"
 msgstr ""
 
 #. module: deltatech_reception_note
@@ -180,6 +212,17 @@ msgid "Receptions"
 msgstr ""
 
 #. module: deltatech_reception_note
+#: model:ir.model.fields,field_description:deltatech_reception_note.field_reception_note_consumption__rfq_line_id
+msgid "Rfq Line"
+msgstr ""
+
+#. module: deltatech_reception_note
+#. odoo-python
+#: code:addons/deltatech_reception_note/wizard/reception_note.py:0
+msgid "Select at least one purchase order."
+msgstr ""
+
+#. module: deltatech_reception_note
 #: model_terms:ir.ui.view,arch_db:deltatech_reception_note.purchase_order_form_sent
 msgid "Set as sent"
 msgstr ""
@@ -198,6 +241,14 @@ msgstr ""
 msgid ""
 "The quantity %(quantity)s of the [%(default_code)s] %(name)s product is not "
 "found in a sent RFQ. Tick 'Ignore quantities' to receive it anyway."
+msgstr ""
+
+#. module: deltatech_reception_note
+#. odoo-python
+#: code:addons/deltatech_reception_note/models/purchase.py:0
+msgid ""
+"The receipt of the reception note %s is already validated, so the note "
+"cannot be cancelled."
 msgstr ""
 
 #. module: deltatech_reception_note

@@ -5,7 +5,7 @@
 
 {
     "name": "Sale Order Phases",
-    "version": "20.0.1.2.11",
+    "version": "20.0.1.2.12",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "consultant_sheet": "simple",

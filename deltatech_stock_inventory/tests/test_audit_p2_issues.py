@@ -112,6 +112,8 @@ class TestAuditP2Issues(TransactionCase):
                 "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id])],
             }
         )
+        # an upgraded database has the setting turned on
+        self.env.ref("base.group_user").write({"implied_ids": [(3, group.id)]})
         user.group_ids -= group
         self.assertFalse(user.has_group("deltatech_stock_inventory.group_show_manual_location_fields"))
         self.assertNotIn("loc_rack", self._form_fields(user))

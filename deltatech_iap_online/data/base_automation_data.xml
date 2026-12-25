@@ -100,7 +100,7 @@ elif not service.x_send_action_id or (record.x_kind != 'register' and not servic
     values.update({'x_state': 'error', 'x_error': 'The service is not active yet: Settings > Terrabit Credits > Services and Credits'})
     record.write(values)
 else:
-    values['x_state'] = 'sent'
+    values.update({'x_state': 'sent', 'x_prepared': True})
     record.write(values)
     service.x_send_action_id.sudo().with_context(
         active_id=record.id, active_ids=record.ids, active_model='x_iap_online_request',
@@ -115,7 +115,8 @@ else:
         <field name="trigger">on_time_created</field>
         <field name="trg_date_range">10</field>
         <field name="trg_date_range_type">minutes</field>
-        <field name="filter_domain">[('x_state', '=', 'sent')]</field>
+        <!-- Only requests prepared above: their token, callback URL and company come from the database -->
+        <field name="filter_domain">[('x_state', '=', 'sent'), ('x_prepared', '=', True)]</field>
     </record>
     <record id="action_iap_online_retry" model="ir.actions.server">
         <field name="name">Terrabit: send the request again</field>

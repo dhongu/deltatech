@@ -1,3 +1,9 @@
+## 20.0.1.0.14 (2026-12-25)
+
+- Fix the upgrade from 19.0 of a database with a template of the module changed on a website: the update stopped,
+  because the product page of 20.0 has another structure. The templates and their copies per website are now moved to
+  the new place on the page.
+
 ## 20.0.1.0.13 (2026-10-22)
 
 - Listed on Odoo Apps as *Website Alternative Codes* (was *Website alternative code*). The technical name `deltatech_alternative_website` does not change.

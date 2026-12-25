@@ -259,7 +259,7 @@ Modulul nu are legătură cu declarațiile ANAF.
   (verificarea tipului se aplică doar utilizatorilor interni — vezi §6 Pasul 3).
 - [ ] Tipul nu se poate modifica după confirmare (vânzare) sau după ce comanda iese din ciornă (achiziție).
 - [ ] Meniurile **Configurare → Tipuri comandă / Tipuri factură** se văd doar pentru managerii aplicațiilor;
-  rețineți că modelul tipurilor rămâne editabil pentru orice utilizator intern (vezi §11).
+  ceilalți utilizatori interni pot doar citi tipurile și valorile lor implicite (vezi §11).
 - [ ] Tipurile cu **Companie** completată nu se văd din altă companie, când aceasta nu e activă în selectorul de companii.
 
 ## 9. Mesaje de eroare frecvente
@@ -320,9 +320,9 @@ instalat testul se sare („0 tests").
   rămâne opțional**: postarea facturii nu verifică tipul.
 - Menționați excepția pentru portal (§6 Pasul 3): ofertele acceptate sau plătite de client din portal
   se confirmă și fără tip, dar rămân fără tip în rapoarte.
-- Meniurile de configurare sunt restrânse la managerii aplicațiilor, dar drepturile de acces ale
-  modelului dau citire, scriere, creare și ștergere oricărui utilizator intern: nu prezentați
-  definirea tipurilor ca pe o operațiune sigură pentru oricine.
+- Tipurile și valorile lor implicite sunt create, modificate și șterse doar de administratorii
+  aplicațiilor Vânzări, Achiziții și Contabilitate. Ceilalți utilizatori interni au doar drept de citire,
+  suficient pentru alegerea tipului pe documente.
 
 ---
 

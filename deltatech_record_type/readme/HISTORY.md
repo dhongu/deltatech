@@ -1,3 +1,10 @@
+## 20.0.1.1.19 (2026-12-25)
+
+- TYPE-002 (security): record types and their default values, which are applied on the sales orders, purchase
+  orders and invoices of all users, are read-only for internal users. The Sales, Purchase and Accounting
+  administrators maintain them.
+- Port of 19.0.1.1.21 (dhongu/deltatech#3448).
+
 ## 20.0.1.1.18 (2026-12-09)
 
 - On a quotation with an order type, the values set by the type (e.g. salesperson, sales team, warehouse) are

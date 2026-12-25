@@ -1,3 +1,14 @@
+## 20.0.1.1.5 (2026-12-25)
+
+- Only expenses paid by the employee (**Paid By** = Employee) can be taken into an expenses
+  deduction. Expenses paid by the company (**Paid By** = Company Card) are no longer offered by the
+  wizard and are refused on import: they stay on the standard Expenses flow, which records the
+  company payment, instead of being settled from the employee's cash advance (EXPHR-002).
+- Importing an HR expense into a deduction in a foreign currency no longer reads the amount in the
+  company currency as if it were foreign currency (100 EUR was imported as 500 EUR). The line amount is
+  now in the deduction currency: the document amount when the currencies match, the company-currency
+  value for a deduction in the company currency, otherwise converted at the rate of the expense date.
+
 ## 20.0.1.1.4 (2026-12-08)
 
 Forward-port of 19.0.1.1.3.

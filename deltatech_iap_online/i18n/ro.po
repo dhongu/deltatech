@@ -308,3 +308,13 @@ msgid ""
 "register: activation; balance: credits left; request: a request of the "
 "service"
 msgstr "register: activare; balance: credite rămase; request: o cerere a serviciului"
+
+#. module: deltatech_iap_online
+#: model:ir.model.fields,field_description:deltatech_iap_online.field_x_iap_online_request_x_prepared
+msgid "Prepared"
+msgstr "Pregătită"
+
+#. module: deltatech_iap_online
+#: model:ir.model.fields,help:deltatech_iap_online.field_x_iap_online_request_x_prepared
+msgid "Set when the request is prepared to be sent; only such a request is sent again."
+msgstr "Bifat când cererea este pregătită pentru trimitere; doar o astfel de cerere se trimite din nou."

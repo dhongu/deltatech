@@ -57,8 +57,10 @@ adds only its own fields, buttons and the way it writes the answer.
 - **Secrets kept for administrators**: the account token and the
   callback URL are read by administrators only; other users can create
   requests of the services, not read them, and only administrators can
-  activate a service. A service module gives its users read access to
-  the service when its buttons need the token.
+  activate a service. A user who creates a request cannot set its
+  status, token, callback URL, company data or credits: the module fills
+  them in. A service module gives its users read access to the service
+  when its buttons need the token.
 - **What leaves your database**: the input of the request, its token,
   the address and the UUID of your database (for the answer) and, at
   activation, the name and the Tax ID of the company.
@@ -70,7 +72,8 @@ key ``iap_answer``; its documents create ``x_iap_online_request``
 records with ``x_kind = 'request'``. A record created with
 ``x_state = 'done'`` is not sent: it records a charge the server
 reported otherwise (``x_cost``, ``x_balance_after``), shown in **Credit
-Usage**.
+Usage**. Only server code with superuser rights (an automation,
+``sudo()``) or an administrator can create it.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -225,6 +228,19 @@ them.
 
 Changelog
 =========
+
+20.0.1.3.1 (2026-12-25)
+-----------------------
+
+- Users who are not administrators can no longer set the status, the
+  control fields (request token, callback URL, database, company,
+  credits) or an activation when they create a request.
+- Only a request prepared by the module is sent again after 10 minutes.
+  A request still waiting at the moment of the upgrade is not sent
+  again: start it once more.
+- A usage entry (*Done*) is created by server code with superuser rights
+  or by an administrator.
+- Port of 19.0.1.3.2.
 
 20.0.1.3.0 (2026-12-03)
 -----------------------

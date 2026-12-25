@@ -163,7 +163,7 @@ Usage
 Changelog
 =========
 
-20.0.2.10.16 (2026-12-25)
+20.0.2.10.17 (2026-12-25)
 -------------------------
 
 - Port of 19.0.2.10.8: searching inventory lines by *Difference* now
@@ -176,6 +176,17 @@ Changelog
 - The *Show manual location fields* setting now controls the
   Rack/Row/Shelf/Case fields on the product forms. On upgrade the
   setting is turned on, so the fields stay visible until it is disabled.
+
+20.0.2.10.16 (2026-12-25)
+-------------------------
+
+- Port from 19.0: the product form has the *Reserved Transfers* smart
+  button. It counts the transfers that currently hold a reservation on
+  the product (on the template, all its variants) and opens their list.
+  The button is shown for the products tracked in stock and to inventory
+  users.
+- Fix the upgrade from 19.0, which stopped at the product form: the view
+  of the button was in the database, but its method was missing on 20.0.
 
 20.0.2.10.15 (2026-12-22)
 -------------------------
