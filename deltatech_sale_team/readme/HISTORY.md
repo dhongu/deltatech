@@ -1,3 +1,8 @@
+## 20.0.1.0.6 (2026-12-25)
+
+- Fix: the *User: All Documents* group no longer replaces its implied groups with *Team Manager*; it only adds *Team Manager* to them. On existing databases, the update restores the standard implied group *User: Own Documents Only*.
+- Fix: the *Personal Partners* access now lets a salesperson see the contacts they follow. It used to compare follower subscription ids with the partner id of the user. The update also corrects the customized copies of this access.
+
 ## 20.0.1.0.5 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
