@@ -42,6 +42,8 @@ What it does
   lacks the group.
 - Blocks direct edits of the body or attachments of ``mail.message``
   linked to products (ORM/RPC) when the user lacks the group.
+- Code that runs with superuser rights (``sudo``), such as the standard
+  flows of Odoo, is not restricted.
 
 How it works
 ------------
@@ -65,7 +67,10 @@ Usage
 
 1. Install the module.
 2. Assign the group to authorized users: Settings → Users & Companies →
-   Users → Access Rights → "Delete Product Chatter Messages".
+   Users → Access Rights → "Delete Product Chatter Messages". The
+   Products row is a single choice: selecting the group there replaces
+   *Create*. To keep both rights, add the user to the group from
+   Settings → Users & Companies → Groups (developer mode).
 3. Test on a product form’s chatter:
 
    - Without the group: deletion/edit of messages is blocked with an
@@ -81,6 +86,8 @@ Compatibility
 Notes
 -----
 
+- Deleting an attachment from its own icon in the chatter is not
+  restricted; the text of the message stays protected.
 - Restriction applies only to messages on ``product.template`` and
   ``product.product``. Other models are unaffected.
 - No data is modified beyond preventing unauthorized deletions/edits of

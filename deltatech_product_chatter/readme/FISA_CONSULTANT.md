@@ -33,12 +33,16 @@ de încredere.
 
 | Rol | Ce poate face |
 |---|---|
-| Utilizator fără grupul **Sterge mesaje Chatter produs** | scrie mesaje și note pe produse, dar nu le poate edita și nu le poate șterge, nici pe ale lui |
+| Utilizator fără grupul **Sterge mesaje Chatter produs** | scrie mesaje și note pe produse, dacă are dreptul de a modifica produsele; nu le poate edita și nu le poate șterge, nici pe ale lui |
 | Utilizator cu grupul **Sterge mesaje Chatter produs** | editează și șterge mesajele de pe produse, după regulile Odoo standard (de regulă, mesajele proprii; administratorul, pe toate) |
 | **Administrare: Setări** | acordă sau retrage grupul utilizatorilor |
 
 La instalare, grupul este acordat utilizatorului **Administrator** (și utilizatorului intern de
 sistem).
+
+În Odoo standard, un utilizator scrie în chatter-ul unui produs doar dacă poate modifica produsul, adică
+are **Creează** la rubrica **Produse** din drepturile de acces. Dacă este instalată aplicația eCommerce,
+este suficient dreptul de citire.
 
 Roluri recomandate pentru testare:
 - un **agent de vânzări** fără grup, care încearcă să-și șteargă propria notă de pe un produs;
@@ -50,7 +54,8 @@ Modulul **nu generează note contabile** și nu atinge conturi. Date minime pent
 
 - produsul **Cană ceramică 350 ml**, cu o notă internă scrisă de agentul de vânzări: „Client Casa
   Verde SRL a reclamat ciobituri la lotul din septembrie”;
-- utilizatorul **Agent Vânzări** (fără grup) și utilizatorul **Responsabil Nomenclator** (cu grup).
+- utilizatorul **Agent Vânzări** (fără grup) și utilizatorul **Responsabil Nomenclator** (cu grup), ambii
+  cu opțiunea **Creează** la **Produse**, ca să poată scrie note pe produs.
 
 ## 5. Configurare inițială
 
@@ -71,7 +76,9 @@ la rubrica **Produse**, selectați **Sterge mesaje Chatter produs**. Salvați.
 ![Fișa utilizatorului Responsabil Nomenclator, fila Drepturi de acces: în categoria Date de bază, rubrica Produse, evidențiată cu bulina 1, are selectat grupul Sterge mesaje Chatter produs](../static/description/01_utilizator_grup_chatter.png)
 
 **Atenție:** rubrica **Produse** acceptă o singură opțiune. Dacă utilizatorul avea acolo **Creează**,
-selectarea grupului **Sterge mesaje Chatter produs** îi retrage dreptul de a crea și modifica produse.
+selectarea grupului **Sterge mesaje Chatter produs** îi retrage dreptul de a crea și modifica produse. Fără
+aplicația eCommerce, utilizatorul nu mai poate nici scrie note noi pe produse.
+
 Dacă utilizatorul are nevoie de ambele drepturi, nu folosiți rubrica **Produse**. Activați modul dezvoltator
 și deschideți **Setări → Utilizatori & Companii → Grupuri**. Apoi adăugați utilizatorul în grupul **Sterge
 mesaje Chatter produs**. O modificare ulterioară făcută în fila **Drepturi de acces** păstrează doar opțiunea
@@ -127,6 +134,10 @@ fără grup:
 Celelalte câmpuri ale mesajului nu sunt blocate. Operațiile interne ale Odoo, care rulează cu drepturi
 de sistem, funcționează în continuare: de exemplu, finalizarea unei activități cu atașament pe produs.
 
+**Limitare:** ștergerea unui atașament direct din chatter, cu pictograma de pe atașament, nu este acoperită
+de restricție. Autorul mesajului poate șterge astfel fișierul, chiar dacă nu are grupul. Textul mesajului
+rămâne protejat. Păstrați documentele importante și în afara chatter-ului.
+
 ## 7. Legături cu alte module / declarații
 
 | Modul / proces | Rol în flux |
@@ -146,12 +157,12 @@ Ce rămâne manual: alegerea și acordarea grupului utilizatorilor de încredere
 - [ ] Un utilizator fără grup nu poate șterge propria notă de pe un produs; primește mesajul de
       permisiune, iar nota rămâne.
 - [ ] Un utilizator fără grup nu poate edita textul propriei note de pe un produs.
-- [ ] Același lucru este valabil pe o variantă de produs (**Inventar → Produse → Variante produs**,
+- [ ] Același lucru este valabil pe o variantă de produs (butonul **Variante** de pe produs,
       dacă variantele sunt activate).
 - [ ] O integrare sau un script care rulează cu un utilizator fără grup nu poate modifica textul sau
       atașamentele unui mesaj de pe un produs: primește eroare de acces, iar mesajul rămâne neschimbat.
-- [ ] Utilizatorii care au primit grupul din fila **Drepturi de acces** pot în continuare să creeze
-      produse, dacă rolul lor o cere (vezi atenționarea de la pasul 1).
+- [ ] Utilizatorii care au nevoie de ambele drepturi au și grupul modulului, și **Creează**: pot scrie note
+      noi și pot modifica produse (vezi atenționarea de la pasul 1).
 - [ ] Un utilizator cu grup șterge și editează mesajele proprii de pe produs.
 - [ ] Chatter-ul comenzilor, facturilor și contactelor funcționează ca înainte pentru utilizatorul
       fără grup.
@@ -191,8 +202,8 @@ Regenerare:
 
 ## 11. Observații pentru manual
 
-Prezentați modulul ca o **protecție a istoricului produselor**: oricine scrie, dar doar câțiva pot
-corecta. Avertizați clientul că, imediat după instalare, nici autorii nu își mai pot corecta notele
+Prezentați modulul ca o **protecție a istoricului produselor**: scriu toți cei care au dreptul de a
+modifica produsele, dar doar câțiva pot corecta. Menționați limitarea despre atașamente (secțiunea 6). Avertizați clientul că, imediat după instalare, nici autorii nu își mai pot corecta notele
 de pe produse, așa că grupul trebuie acordat de la început persoanei care face corecturile. Numele
 grupului apare în română fără diacritice („Sterge”), iar în mesajul de eroare cu diacritice
 („Șterge”): este același grup.
