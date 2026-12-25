@@ -29,7 +29,8 @@ and open the account of the **SMS** service (create it if it is missing). In the
 *Account Information* group of the form, fill in:
 
 - **SMS Provider**: *SMS 4Pay* or *SMS Wapi*.
-- **SMS Secret**: the 4Pay password, or the Wapi API secret.
+- **SMS Secret**: the 4Pay password, or the Wapi API secret. Only administrators
+  (Settings) can read it.
 - **SMS Gateway**: the 4Pay service ID (servID), or the Wapi device ID.
 
 ## Limitations

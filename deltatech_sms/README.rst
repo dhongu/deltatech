@@ -56,7 +56,8 @@ mode) and open the account of the **SMS** service (create it if it is
 missing). In the *Account Information* group of the form, fill in:
 
 - **SMS Provider**: *SMS 4Pay* or *SMS Wapi*.
-- **SMS Secret**: the 4Pay password, or the Wapi API secret.
+- **SMS Secret**: the 4Pay password, or the Wapi API secret. Only
+  administrators (Settings) can read it.
 - **SMS Gateway**: the 4Pay service ID (servID), or the Wapi device ID.
 
 Limitations
@@ -76,6 +77,19 @@ Limitations
 
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-25)
+-----------------------
+
+- **SMS Secret** is readable only by administrators (Settings) and
+  masked on the form; users can still send SMS.
+- A connection error to the provider no longer writes the request URL
+  (with the 4Pay password) to the log.
+- An error for one recipient no longer marks the whole batch as failed,
+  so a retry does not send duplicates.
+- An answer of Wapi that is not JSON is reported as a refusal of the
+  provider, with its text.
+- Port of 19.0.1.0.5.
 
 20.0.1.0.4 (2026-11-06)
 -----------------------
