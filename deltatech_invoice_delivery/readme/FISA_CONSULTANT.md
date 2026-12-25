@@ -143,7 +143,7 @@ serviciul de transport), TVA, clientul și, pe produsele cu evaluare automată, 
 
 #### Note de monografie și raportare
 
-Factura din exemplu, la postare (Odoo 19 standard, produse cu evaluare automată a stocului, fără `l10n_ro_stock_account`):
+Factura din exemplu, la postare (Odoo 20 standard, produse cu evaluare automată a stocului, fără `l10n_ro_stock_account`):
 
 | Debit | Credit | Sumă |
 |---|---|---|
@@ -175,8 +175,8 @@ Din butonul de comenzi de pe factură se vede comanda: linia cu cantitate negati
 
 ### Pasul 9 — Nota contabilă a facturii cu retur
 
-La tabul **Elemente jurnal** al facturii confirmate, reducerea venitului pentru linia negativă apare în roșu, ca
-sumă negativă pe creditul contului 707 (−20,00 lei), pe aceeași factură, fără document de stornare separat.
+La tabul **Elemente jurnal** al facturii confirmate, reducerea venitului pentru linia negativă este o
+stornare în roșu, adică o sumă negativă pe creditul contului 707 (−20,00 lei), pe aceeași factură, fără document de stornare separat.
 
 ![Factura postată pentru Beta Construct SRL, tab Elemente jurnal: 707000 cu credit 360 și −20 lei, 371000 cu credit 240 lei și debit 12 lei, 607000 cu debit 240 lei și credit 12 lei, 442700 cu credit 71,40 lei și 411100 Clienți cu debit 411,40 lei](../static/description/09_nota_retur.png)
 
@@ -268,7 +268,7 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
   stornarea exactă a costului, returnați din livrarea inițială și emiteți o notă de credit.
 - Butonul **Confirmă** postează imediat și o factură cu data în viitor, iar livrarea iese atunci. Doar
   facturile programate (postare automată sau validare în lot fără forțare) rămân nelivrate până la data lor.
-- După postare, corecțiile se fac prin retur din livrare și notă de credit: „Readuceți în ciornă” nu șterge
+- După postare, corecțiile se fac prin retur din livrare și notă de credit: „Resetare la Ciornă” nu șterge
   comanda și livrarea, iar la o nouă postare livrarea nu se reface.
 - Modulul acoperă toate căile de postare (buton, validare în lot, fereastra de confirmare); facturile
   programate se livrează la postarea efectivă.
