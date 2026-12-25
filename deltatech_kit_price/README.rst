@@ -77,6 +77,12 @@ Usage
 Changelog
 =========
 
+20.0.0.0.8 (2026-12-25)
+-----------------------
+
+- Documentation: the screenshot of the confirmed order explains the *M:*
+  and *M%:* labels with a hint.
+
 20.0.0.0.7 (2026-12-25)
 -----------------------
 
