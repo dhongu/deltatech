@@ -77,9 +77,6 @@ părăsiți câmpul, Odoo completează **Dată naștere** și **Gen** din CNP:
 CNP-ul tastat nu este niciodată rescris. Dacă modificați manual data nașterii pe un CNP valid, cifrele
 2–7 și cifra de control se recalculează.
 
-Aceleași câmpuri apar și în fereastra care se deschide la clic pe o persoană din pagina **Contacte**
-a unei firme, doar pentru tipul de adresă **Contact**.
-
 În grupul **Carte de identitate**, completați:
 
 - la **CI**: seria și numărul buletinului;
@@ -121,6 +118,29 @@ Atenție: o firmă fără cod fiscal apare la **Persoane**, deoarece Odoo 20 con
 contact cu cod fiscal. Completați **CIF** la toate firmele.
 
 ![Lista de contacte cu filtrul marcat Persoane în bara de căutare: trei rânduri, Administrator, Maria Ionescu și Test User; firma Agro Prod SRL lipsește](../static/description/04_filtru_persoane.png)
+
+### Pasul 5 — Completați identitatea unei persoane de contact a firmei
+
+1. Deschideți **Contacte → Contacte**, apoi firma **Agro Prod SRL**.
+2. În pagina **Contacte** a firmei, faceți clic pe persoană, de exemplu **Andrei Popa**.
+3. În fereastra deschisă, completați CI, **CNP**, **Dată naștere**, **Gen** și **Mijloc transport**.
+4. Salvați.
+
+Câmpurile de identitate apar doar pentru tipul de adresă **Contact**.
+
+![Fereastra persoanei de contact Andrei Popa, deschisă din pagina Contacte a firmei Agro Prod SRL, cu câmpul CNP marcat](../static/description/05_fereastra_persoana_firma.png)
+
+### Pasul 6 — Afișați contactul fără numele firmei (opțional)
+
+1. Activați modul dezvoltator.
+2. Deschideți **Setări → Tehnic → Parametri → Parametri sistem**.
+3. Creați parametrul cu cheia `contact.get_name_only` și o valoare nevidă, de exemplu `1`.
+4. Deschideți persoana de contact din pasul 5.
+
+Numele afișat este **Andrei Popa**, fără numele firmei. Adresele de livrare și de facturare păstrează
+numele firmei.
+
+![Formularul persoanei de contact: în calea de navigare apare doar Andrei Popa, fără numele firmei](../static/description/06_contact_fara_firma_in_nume.png)
 
 ### Note de monografie și raportare
 
@@ -184,6 +204,8 @@ sunt fictive. Aceleași ecrane, în engleză, sunt în `static/description/en/` 
 | `02_firma_fara_date_personale.png` | Firmă cu cod fiscal, fără pagina **Date personale** |
 | `03_mijloc_transport.png` | Câmpul **Mijloc transport** pe pagina **Vânzări & Achiziții** |
 | `04_filtru_persoane.png` | Lista de contacte filtrată cu **Persoane** |
+| `05_fereastra_persoana_firma.png` | Fereastra unei persoane de contact, din pagina **Contacte** a firmei |
+| `06_contact_fara_firma_in_nume.png` | Persoană de contact afișată fără numele firmei (`contact.get_name_only`) |
 
 Regenerare:
 
