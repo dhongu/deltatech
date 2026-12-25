@@ -174,6 +174,17 @@ Pe ecranul îngust, scala **Programului** păstrează mai puține etichete (0,0,
 
 ![Formularul contactului Cafeneaua Boema pe telefon: Program, Fereastră de livrare, Scor client și Discount maxim au mânere mari; sub Program scala are doar etichetele 0,0, 6,0, 12,0, 18,0 și 24,0; în dreapta apar 7,0 – 20,0, 9,0 – 17,0, 70 și 10,0%](../static/description/07_mobil_formular.png)
 
+### Pasul 8 — „Până la” doar în citire
+
+Deschideți contactul **Patiseria Nor**, al cărui capăt de livrare este fixat prin contract: view-ul
+din exemplu pune **Livrare până la** doar în citire (`readonly="ref == 'CONTRACT'"`). Apăsați Tab
+până la mânerul din stânga al **Ferestrei de livrare**, apoi săgeata dreapta de două ori: intervalul
+devine **10,0 – 17,0**. Mânerul din dreapta nu primește focus cu Tab și nu se mișcă nici cu
+tastatura, nici trăgând. La fel se poartă când `readonly` este fix (`readonly="1"`) sau când câmpul
+este doar în citire pe model.
+
+![Contactul Patiseria Nor: Livrare până la apare doar în citire cu 17,0, iar în Fereastră de livrare mânerul din stânga a ajuns la 10,0 și cel din dreapta a rămas la 17,0](../static/description/08_pana_la_doar_citire.png)
+
 ### Note de monografie și raportare
 
 Nu se aplică: widget-ul doar scrie valorile în câmpurile din view; nu generează note contabile și
@@ -240,6 +251,7 @@ view-urile moștenite și contactele se creează doar în tranzacția testului.
 | `05_lista_editabila.png` | Lista editabilă, șina pe rândul în editare, textul pe celelalte |
 | `06_tooltip_editabil.png` | 12,3 tastat în tooltip-ul Discountului maxim, aliniat la 12,5% |
 | `07_mobil_formular.png` | Formularul pe telefon, mânere cu zonă de atingere de 44 px, scala cu mai puține etichete |
+| `08_pana_la_doar_citire.png` | „Livrare până la” doar în citire: mânerul din dreapta rămâne pe loc, cel din stânga se mișcă |
 
 Regenerare:
 
