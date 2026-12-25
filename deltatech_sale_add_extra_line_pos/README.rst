@@ -85,7 +85,15 @@ POS Workflow
    products in the cart, the module consolidates them into a single line
    with the aggregated quantity
 
-4. **Session Processing**: When the POS session is closed, the extra
+4. **Refunds**: When a receipt is refunded, the quantity to return of
+   the extra product is filled in from the quantity of the returned
+   products, also for partial returns
+
+5. **Manual Lines**: A line of the extra product added by the cashier,
+   for example empty bottles brought back by the customer, stays
+   separate from the generated line and keeps its quantity
+
+6. **Session Processing**: When the POS session is closed, the extra
    product information is properly transferred to the backend for order
    processing
 
@@ -188,6 +196,21 @@ overlap:
 
 Changelog
 =========
+
+20.0.1.1.0 (2026-12-25)
+-----------------------
+
+- Port of 19.0.1.1.0: a refund started from a receipt brings the extra
+  line together with its product, also for a partial return, for a
+  second return of the same receipt and for several products with the
+  same extra product. The cashier can still change it (#4881).
+- A line of the extra product added by the cashier (for example empty
+  bottles brought back) keeps its quantity and is not merged with the
+  generated line (#4882).
+- New technical field ``is_extra_line`` on the POS order line. A
+  migration flags the extra lines of the existing receipts, based on the
+  current configuration of the products.
+- Reload the open POS sessions after the update.
 
 20.0.1.0.5 (2026-10-22)
 -----------------------

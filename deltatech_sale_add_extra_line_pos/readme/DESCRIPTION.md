@@ -31,7 +31,11 @@ In the product template, you can configure:
 
 3. **Line Consolidation**: If an extra product is referenced by multiple products in the cart, the module consolidates them into a single line with the aggregated quantity
 
-4. **Session Processing**: When the POS session is closed, the extra product information is properly transferred to the backend for order processing
+4. **Refunds**: When a receipt is refunded, the quantity to return of the extra product is filled in from the quantity of the returned products, also for partial returns
+
+5. **Manual Lines**: A line of the extra product added by the cashier, for example empty bottles brought back by the customer, stays separate from the generated line and keeps its quantity
+
+6. **Session Processing**: When the POS session is closed, the extra product information is properly transferred to the backend for order processing
 
 ## Use Cases
 

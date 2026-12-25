@@ -1,3 +1,14 @@
+## 20.0.1.1.0 (2026-12-25)
+
+- Port of 19.0.1.1.0: a refund started from a receipt brings the extra line together with its
+  product, also for a partial return, for a second return of the same receipt and for several
+  products with the same extra product. The cashier can still change it (#4881).
+- A line of the extra product added by the cashier (for example empty bottles brought back)
+  keeps its quantity and is not merged with the generated line (#4882).
+- New technical field `is_extra_line` on the POS order line. A migration flags the extra lines
+  of the existing receipts, based on the current configuration of the products.
+- Reload the open POS sessions after the update.
+
 ## 20.0.1.0.5 (2026-10-22)
 
 - Listed on Odoo Apps as *POS Auto Extra Lines* (was *POS Add Extra Line*). The technical name `deltatech_sale_add_extra_line_pos` does not change.

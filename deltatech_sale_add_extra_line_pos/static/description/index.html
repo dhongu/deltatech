@@ -72,6 +72,12 @@
 <p><strong>Line Consolidation</strong>: If an extra product is referenced by multiple products in the cart, the module consolidates them into a single line with the aggregated quantity</p>
 </li>
 <li>
+<p><strong>Refunds</strong>: When a receipt is refunded, the quantity to return of the extra product is filled in from the quantity of the returned products, also for partial returns</p>
+</li>
+<li>
+<p><strong>Manual Lines</strong>: A line of the extra product added by the cashier, for example empty bottles brought back by the customer, stays separate from the generated line and keeps its quantity</p>
+</li>
+<li>
 <p><strong>Session Processing</strong>: When the POS session is closed, the extra product information is properly transferred to the backend for order processing</p>
 </li>
 </ol>
@@ -99,6 +105,17 @@ without any overlap:</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<ul>
+<li>Port of 19.0.1.1.0: a refund started from a receipt brings the extra line together with its
+  product, also for a partial return, for a second return of the same receipt and for several
+  products with the same extra product. The cashier can still change it (#4881).</li>
+<li>A line of the extra product added by the cashier (for example empty bottles brought back)
+  keeps its quantity and is not merged with the generated line (#4882).</li>
+<li>New technical field <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">is_extra_line</code> on the POS order line. A migration flags the extra lines
+  of the existing receipts, based on the current configuration of the products.</li>
+<li>Reload the open POS sessions after the update.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>POS Auto Extra Lines</em> (was <em>POS Add Extra Line</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_add_extra_line_pos</code> does not change.</li>
