@@ -74,7 +74,7 @@ Din **Setări → Tehnic → Email → Substituire** se deschide lista regulilor
 expeditorul. Fiecare regulă are tipul de document (gol înseamnă toate documentele), adresa folosită și
 tipul regulii.
 
-![Lista Substituire cu coloanele Document model aferent, Substituire și Type: o regulă Receiver pentru res.partner către test.mesaje@demo-mesaje.ro și o regulă Sender fără model, cu adresa noreply@demo-mesaje.ro](../static/description/01_lista_substitutii.png)
+![Lista Substituire cu coloanele Document model aferent, Substituire și Tip: o regulă Destinatar pentru res.partner către test.mesaje@demo-mesaje.ro și o regulă Expeditor fără model, cu adresa noreply@demo-mesaje.ro](../static/description/01_lista_substitutii.png)
 
 ### Pasul 2 — Regula de redirecționare a destinatarilor
 
@@ -84,13 +84,14 @@ Apăsați **Nou(ă)** sau deschideți o regulă existentă și completați:
   exemplu `res.partner` pentru Contacte, `account.move` pentru facturi). Lăsați câmpul gol pentru ca
   regula să se aplice **tuturor** e-mailurilor;
 - **Substituire**: adresa la care ajung e-mailurile;
-- **Type**: `Receiver` înlocuiește destinatarii; `Sender` înlocuiește expeditorul.
+- **Tip** (*Type*): **Destinatar** (*Receiver*) înlocuiește destinatarii; **Expeditor** (*Sender*) înlocuiește
+  expeditorul.
 
-La trimitere, o regulă `Receiver` înlocuiește toți destinatarii e-mailului cu adresa din regulă și
-elimină copiile (CC), astfel încât destinatarii inițiali nu mai primesc mesajul. O regulă `Sender`
+La trimitere, o regulă **Destinatar** înlocuiește toți destinatarii e-mailului cu adresa din regulă și
+elimină copiile (CC), astfel încât destinatarii inițiali nu mai primesc mesajul. O regulă **Expeditor**
 schimbă expeditorul și, odată cu el, serverul de ieșire ales de Odoo.
 
-![Formularul unei reguli: Document model aferent res.partner, Substituire test.mesaje@demo-mesaje.ro și Type Receiver, cu cele trei câmpuri evidențiate 1, 2 și 3](../static/description/02_formular_substitutie.png)
+![Formularul unei reguli: Document model aferent res.partner, Substituire test.mesaje@demo-mesaje.ro și Tip Destinatar, cu cele trei câmpuri evidențiate 1, 2 și 3](../static/description/02_formular_substitutie.png)
 
 ### Pasul 3 — Lista regulilor de înlocuire în corpul mesajelor
 
@@ -115,7 +116,7 @@ salvarea și trimiterea mesajului. Mesajele deja postate nu se modifică.
 
 ### Pasul 5 — Adresa companiei ca expeditor
 
-Opțiunea se activează bifând **Use Company Email** în **Setări → Setări generale**, secțiunea *Emails*;
+Opțiunea se activează bifând **Folosește e-mailul companiei** (*Use Company Email*) în **Setări → Setări generale**, secțiunea *Emails*;
 bifa setează parametrul de sistem `mail.use_company_email` (vizibil și în
 **Setări → Tehnic → Parametri → Parametri sistem**).
 
@@ -141,33 +142,33 @@ Modulul nu generează note contabile (Dr/Cr) și nu are rapoarte tipăribile.
 **Ce e automat:** alegerea regulilor potrivite la fiecare e-mail, înlocuirea destinatarilor și a
 expeditorului, înlocuirea textului la postare.
 
-**Ce rămâne manual:** crearea regulilor, bifarea opțiunii **Use Company Email** în **Setări → Setări generale**, ștergerea regulilor de
+**Ce rămâne manual:** crearea regulilor, bifarea opțiunii **Folosește e-mailul companiei** în **Setări → Setări generale**, ștergerea regulilor de
 redirecționare când baza de test devine bază de producție.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Cu o regulă `Receiver` fără model, un mesaj trimis unui contact ajunge doar la adresa din
+- [ ] Cu o regulă **Destinatar** fără model, un mesaj trimis unui contact ajunge doar la adresa din
   regulă (verificați în **Setări → Tehnic → Email → Email-uri**, câmpul destinatar).
-- [ ] Cu o regulă `Receiver` pe `res.partner`, e-mailurile altor documente (de exemplu o factură)
+- [ ] Cu o regulă **Destinatar** pe `res.partner`, e-mailurile altor documente (de exemplu o factură)
   ajung în continuare la destinatarii reali.
-- [ ] O regulă `Sender` schimbă expeditorul e-mailurilor trimise.
+- [ ] O regulă **Expeditor** schimbă expeditorul e-mailurilor trimise.
 - [ ] Un mesaj postat care conține textul din **Corpul mesajului** apare în chatter cu textul din
   **Substituire**.
-- [ ] Bifa **Use Company Email** din **Setări → Setări generale**, salvată, setează parametrul `mail.use_company_email` pe `True` (verificați în **Parametri sistem**).
+- [ ] Bifa **Folosește e-mailul companiei** din **Setări → Setări generale**, salvată, setează parametrul `mail.use_company_email` pe `True` (verificați în **Parametri sistem**).
 - [ ] Un mesaj postat cu textul `<b>literal</b>`, care nu se potrivește nicio regulă din **Substituire corp**, afișează etichetele ca text, nu ca formatare.
 - [ ] Cu `mail.use_company_email` = `True`, mesajul postat are ca expeditor adresa companiei.
 - [ ] Un utilizator cu grupul *Drepturi de acces*, dar fără rolul *Administrator*, în modul dezvoltator,
   vede lista regulilor, dar la salvarea unei reguli primește o eroare de acces.
-- [ ] Înainte de trecerea în producție, lista **Substituire** nu mai conține reguli `Receiver`.
+- [ ] Înainte de trecerea în producție, lista **Substituire** nu mai conține reguli **Destinatar**.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| „Unable to post message, please configure the company's email address.” (mesajul nu este tradus în română) | Parametrul `mail.use_company_email` este activ, dar compania nu are adresă de e-mail | Completați adresa în **Setări → Utilizatori și companii → Companii** sau dezactivați parametrul |
+| „Nu se poate posta mesajul, vă rugăm să configurați adresa de e-mail a companiei.” (*Unable to post message, please configure the company's email address.*) | Parametrul `mail.use_company_email` este activ, dar compania nu are adresă de e-mail | Completați adresa în **Setări → Utilizatori și companii → Companii** sau dezactivați parametrul |
 | Eroare de acces la salvarea unei reguli | Utilizatorul nu este administrator | Regulile le creează un administrator |
 | Meniul **Substituire** nu apare | Modul dezvoltator nu este activ sau utilizatorul nu este administrator | Activați modul dezvoltator, cu un utilizator administrator |
-| Clienții nu mai primesc e-mailuri | A rămas o regulă `Receiver` fără model (de exemplu după copierea unei baze de test în producție) | Ștergeți regula din **Substituire** |
+| Clienții nu mai primesc e-mailuri | A rămas o regulă **Destinatar** fără model (de exemplu după copierea unei baze de test în producție) | Ștergeți regula din **Substituire** |
 | Textul nu se înlocuiește | Fragmentul din **Corpul mesajului** nu apare identic în mesaj (formatare, spații) | Copiați fragmentul exact cum apare în mesaj |
 
 ## 10. Capturi de ecran
@@ -193,11 +194,12 @@ Regenerare:
 
 ## 11. Observații pentru manual
 
-- O regulă `Receiver` fără model redirecționează **toate** e-mailurile bazei de date: este utilă pe
+- O regulă **Destinatar** fără model redirecționează **toate** e-mailurile bazei de date: este utilă pe
   bazele de test, dar trebuie ștearsă înainte de folosirea în producție.
 - Regulile sunt comune tuturor companiilor din baza de date.
-- Coloana și câmpul **Type**, cu valorile `Receiver` și `Sender`, nu sunt traduse în română.
-- Opțiunea de adresă a companiei se activează din bifa **Use Company Email** (**Setări → Setări generale**), care setează parametrul de sistem `mail.use_company_email`.
+- În interfața în română, coloana și câmpul se numesc **Tip**, cu valorile **Destinatar** și **Expeditor**
+  (*Type*: *Receiver*, *Sender*).
+- Opțiunea de adresă a companiei se activează din bifa **Folosește e-mailul companiei** (**Setări → Setări generale**), care setează parametrul de sistem `mail.use_company_email`.
 
 ---
 
