@@ -230,7 +230,18 @@ class ProductTemplate(models.Model):
                 warehouse_stock_lines.append(self.env._("FREE STOCK") + f": {free_stock}")
             product.warehouse_stock = "\n".join(warehouse_stock_lines)
 
-    @api.depends_context("warehouse", "location")
+    def _get_default_loc_warehouse_id(self):
+        """Warehouse of the shelf position when the context gives none: the same for reading and saving.
+
+        The main warehouse is kept while it belongs to the current company, so that reordering the
+        warehouses does not hide the positions already saved.
+        """
+        main = self.env.ref("stock.warehouse0", raise_if_not_found=False)
+        if main and main.active and main.company_id == self.env.company:
+            return main.id
+        return self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1).id
+
+    @api.depends_context("warehouse", "location", "company")
     def _compute_loc(self):
         warehouse_id = self.env.context.get("warehouse", False)
         location_id = self.env.context.get("location", False)
@@ -239,7 +250,7 @@ class ProductTemplate(models.Model):
                 # the warehouse of any sublocation (B02/Stoc/1A/1), not only of the stock location itself
                 warehouse_id = self.env["stock.location"].browse(location_id).warehouse_id.id
         if not warehouse_id:
-            warehouse_id = self.env.ref("stock.warehouse0").id
+            warehouse_id = self._get_default_loc_warehouse_id()
 
         Location = self.env["product.warehouse.location"].sudo()
         for product in self:
@@ -262,7 +273,7 @@ class ProductTemplate(models.Model):
         if not warehouse_id and location_id and isinstance(location_id, int):
             warehouse_id = self.env["stock.location"].browse(location_id).warehouse_id.id
         if not warehouse_id:
-            warehouse_id = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1).id
+            warehouse_id = self._get_default_loc_warehouse_id()
         if not warehouse_id:
             raise UserError(self.env._("The warehouse for the Rack/Row/Shelf/Case position cannot be determined."))
         for product in self:

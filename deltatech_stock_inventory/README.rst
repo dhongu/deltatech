@@ -174,7 +174,8 @@ Port of 19.0 changes that were missing on 20.0 (#3673, #3581).
   package, so two lots in the same location no longer become duplicate
   lines.
 - The shelf position is saved without a warehouse in the context, and a
-  sublocation gives the position of its own warehouse.
+  sublocation gives the position of its own warehouse. Without either,
+  reading and saving use the same warehouse of the current company.
 - New setting *Kanban stock by warehouse sequence*: the stock per
   warehouse on the product card follows the order of the Warehouses
   list.

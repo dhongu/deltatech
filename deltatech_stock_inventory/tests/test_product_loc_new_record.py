@@ -21,3 +21,18 @@ class TestProductLocNewRecord(TransactionCase):
         template.loc_rack = "R1"
         template.invalidate_recordset(["loc_rack"])
         self.assertEqual(template.loc_rack, "R1")
+
+    def test_loc_without_context_in_another_company(self):
+        # without warehouse / location in the context, the position is read where it was saved
+        company = self.env["res.company"].create({"name": "Loc Company"})
+        self.env.user.company_ids |= company
+        env = self.env(context=dict(self.env.context, allowed_company_ids=company.ids))
+        warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
+        if not warehouse:
+            warehouse = env["stock.warehouse"].create({"name": "Loc WH", "code": "LOCW", "company_id": company.id})
+        template = env["product.template"].create({"name": "Other company location"})
+        template.loc_rack = "R9"
+        template.invalidate_recordset(["loc_rack"])
+        self.assertEqual(template.loc_rack, "R9")
+        position = env["product.warehouse.location"].search([("product_id", "=", template.id)])
+        self.assertEqual(position.warehouse_id, warehouse)
