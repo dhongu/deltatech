@@ -93,7 +93,7 @@ no rights to sell below margin/purchase price can still create draft sale orders
 <p><strong>Step 1 &#8212; Choose the policy</strong></p>
 <p>Go to <strong>Settings &#8594; Sales &#8594; Pricing &#8594; Selling below cost</strong>. Pick one of:</p>
 <ul>
-<li><strong>Block the sale</strong> (default): a price below cost cannot be saved. Confirming the order does not check the cost again, so an order can be confirmed below cost if the cost went up after the line was entered. To check at that moment against the cost of today, use Step 4; Step 3 alone does it only for products at FIFO or average cost, because at standard cost the line keeps the cost of the quotation.</li>
+<li><strong>Block the sale</strong> (default): an existing line cannot be changed to a price below cost. A new order below cost is saved as a quotation, but a user outside the exception groups cannot confirm it. The check uses the cost of the quotation, so an order can be confirmed below cost if the cost went up after the line was entered. To check against the cost of today, use Step 4; Step 3 alone does it only for products at FIFO or average cost, because at standard cost the line keeps the cost of the quotation.</li>
 <li><strong>Warn only</strong>: the line is flagged and the order can still be confirmed.</li>
 <li><strong>No check</strong>: nothing is flagged or blocked.</li>
 </ul>
@@ -138,7 +138,7 @@ no rights to sell below margin/purchase price can still create draft sale orders
 <p>Go to <strong>Sales &#8594; Orders</strong> and create a quotation. Add a product that has a purchase cost, and enter the <strong>Unit Price</strong>.</p>
 <p><strong>Step 2 &#8212; See the signal</strong></p>
 <p>As soon as you leave the price field, if the margin falls below the configured limit, the line is highlighted and a banner appears at the top of the order. The signal comes when the price is decided, not at confirmation, when it is too late.</p>
-<p>On the <strong>Warn only</strong> policy the banner states that the order can be confirmed, so nobody waits for an approval that does not exist. On the <strong>Block the sale</strong> policy, a user outside the exception group gets an error and cannot save the price.</p>
+<p>On the <strong>Warn only</strong> policy the banner states that the order can be confirmed, so nobody waits for an approval that does not exist. On the <strong>Block the sale</strong> policy, a user outside the exception groups gets an error when changing an existing line to a price below cost. A new order can be saved as a quotation, but not confirmed.</p>
 <p>The comparison is made in the unit of the line. Example: at a cost of 3 per kg, a 12 kg box costs 36, so a price of 30 per box is below cost.</p>
 <table class="table table-bordered" style="font-size:14px;">
 <thead>
@@ -177,11 +177,12 @@ no rights to sell below margin/purchase price can still create draft sale orders
   </div>
 </div>
 <p><strong>Step 3 &#8212; Confirm the order</strong></p>
-<p>Click <strong>Confirm</strong>. On the <strong>Warn only</strong> policy, the order chatter receives one note listing the lines sold below cost and the margin of each. The note is written once, at confirmation, not on every price correction.</p>
+<p>Click <strong>Confirm</strong>. On the <strong>Block the sale</strong> policy, a new order with a line below cost is refused with the message <em>You can not sell below the purchase price</em>. Correct the price, or ask a user from the exception groups to confirm the order. A line below cost added to a confirmed order is refused when you save it.</p>
+<p>On the <strong>Warn only</strong> policy, the order chatter receives one note listing the lines sold below cost and the margin of each. The note is written once, at confirmation, not on every price correction.</p>
 <p>If <strong>Today's cost on undelivered lines</strong> is on, the lines take the cost of today before the check, so the margin and the note show the current cost. To update the cost earlier or later, click <strong>Update Cost</strong> on the order. This button also replaces the costs typed by hand; the optional column <strong>Manual cost</strong> shows which lines have one.</p>
 <p><strong>Step 4 &#8212; Invoice</strong></p>
 <p>The same policy applies on the customer invoice line, so an invoice for an order sold below cost is created without error on <strong>Warn only</strong>.</p>
-<p>Delivery lines, services, loyalty rewards and website orders are not checked.</p>
+<p>Delivery lines, services, and loyalty rewards are not checked. New website and marketplace orders are not checked either, even when a salesperson confirms them: their price comes from the shop. Orders confirmed by the customer, by signature or online payment, are not stopped.</p>
 <p><strong>Step 5 &#8212; Check the cost on the customer invoice</strong></p>
 <p>On the customer invoice, the <strong>Cost Price</strong> column shows the unit cost of the goods next to the <strong>Price</strong>. It is computed automatically:
 - from the <strong>delivery</strong> of the invoiced order (value of the stock move to the customer divided by quantity, in the unit of the line);
