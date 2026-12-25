@@ -1,3 +1,16 @@
+## 20.0.1.4.16 (2026-12-25)
+
+Port of 19.0.1.4.16 – 19.0.1.4.18 (#4360, #4428).
+
+- The system parameter `contact.get_name_only` had no effect (it overrode a method
+  that no longer exists). With the parameter set, a contact of type *Contact* is
+  shown with the person's name only.
+- CNP: the century and gender follow the first digit (1–8); a typed CNP is never
+  rewritten; non-digit or partial values no longer raise server errors.
+- An invalid CNP is refused on new contacts too; it is cleared silently only on
+  file import.
+- The identity fields are visible in the popup of a company's contact person.
+
 ## 20.0.1.4.15 (2026-12-22)
 
 - The Personal Data tab is shown again for an individual created from Contacts

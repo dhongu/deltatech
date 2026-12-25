@@ -67,14 +67,27 @@ fiscal.
 
 Deschideți **Contacte → Contacte** și apăsați **Nou(ă)**. Completați numele persoanei. Lăsați
 gol câmpul **Company Employer**, de sub nume. Eticheta lui apare în engleză și în interfața română. Deschideți pagina **Date personale** și introduceți CNP-ul. Când
-părăsiți câmpul, Odoo completează **Dată naștere** și **Gen** din CNP.
+părăsiți câmpul, Odoo completează **Dată naștere** și **Gen** din CNP:
+
+- **Dată naștere** vine din cifrele 2–7, cu secolul dat de prima cifră: 1 sau 2 → anii 1900, 3 sau
+  4 → anii 1800, 5 sau 6 → anii 2000. La prima cifră 7, 8 sau 9 (rezidenți străini) data rămâne cea
+  introdusă manual;
+- **Gen** devine **Masculin** la prima cifră 1, 3, 5 sau 7 și **Feminin** la 2, 4, 6 sau 8.
+
+CNP-ul tastat nu este niciodată rescris. Dacă modificați manual data nașterii pe un CNP valid, cifrele
+2–7 și cifra de control se recalculează.
+
+Aceleași câmpuri apar și în fereastra care se deschide la clic pe o persoană din pagina **Contacte**
+a unei firme, doar pentru tipul de adresă **Contact**.
 
 În grupul **Carte de identitate**, completați:
 
 - la **CI**: seria și numărul buletinului;
 - la **CI Eliberat**: emitentul și data eliberării.
 
-Salvați contactul. Odoo verifică cifra de control a CNP-ului la salvare.
+Salvați contactul. La salvarea unui contact, existent sau nou, cu un CNP invalid, Odoo afișează
+mesajul **CNP invalid** și nu salvează. Un CNP gol este acceptat. La importul de fișiere, un CNP
+invalid pe un contact nou este golit fără mesaj.
 
 ![Formularul contactului Maria Ionescu, salvat fără firmă și fără CIF: pagina Date personale este deschisă; în grupul Carte de identitate, CI are seria PH și numărul 123456, CI Eliberat are SPCLEP Ploiești și 1 iun. 2020; în grupul Alte informații sunt marcate CNP 2900315400018, Dată naștere 15 mar. 1990 și Gen Feminin](../static/description/01_persoana_date_personale.png)
 
@@ -127,7 +140,7 @@ control a CNP-ului când modificați data nașterii; verificarea CNP-ului la sal
 paginii **Date personale** la firmele cu cod fiscal.
 
 **Ce rămâne manual:** introducerea CNP-ului și a datelor din buletin; compararea CNP-ului cu
-buletinul, deoarece Odoo corectează singur cifra de control (vezi secțiunea 9).
+buletinul.
 
 ## 8. Verificări pentru consultant
 
@@ -138,8 +151,13 @@ buletinul, deoarece Odoo corectează singur cifra de control (vezi secțiunea 9)
 - [ ] Adresele de tip **Livrare** sau **Factură** nu au pagina **Date personale**.
 - [ ] După CNP-ul `2900315400018`, **Dată naștere** este 15.03.1990 și **Gen** este **Feminin**.
 - [ ] Modificarea datei nașterii rescrie cifrele 2–7 și cifra de control ale CNP-ului.
-- [ ] Salvarea unui contact existent cu un CNP de 13 cifre și cifră de control greșită afișează
-  mesajul *CNP invalid*.
+- [ ] Salvarea unui contact, existent sau nou, cu un CNP invalid (cifră de control greșită, litere,
+  alt număr de cifre) afișează mesajul *CNP invalid*, fără eroare de server.
+- [ ] CNP `1850101123459` rămâne neschimbat în câmp după ieșirea din el.
+- [ ] CNP care începe cu `3850101` dă anul 1885; CNP care începe cu `7` nu schimbă data nașterii.
+- [ ] Fereastra unei persoane din pagina **Contacte** a firmei arată CI și CNP.
+- [ ] Cu parametrul `contact.get_name_only` setat, contactul de tip **Contact** apare doar cu numele
+  persoanei; adresele de livrare și de facturare păstrează numele firmei.
 - [ ] Formularul rapid de creare a contactului are aceleași câmpuri de identitate.
 - [ ] Filtrul **Persoane** arată doar contacte fără firmă-mamă care nu sunt firme.
 - [ ] O firmă fără **CIF** apare la **Persoane** și are pagina **Date personale**.
@@ -148,10 +166,8 @@ buletinul, deoarece Odoo corectează singur cifra de control (vezi secțiunea 9)
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| *CNP invalid* | La salvarea unui contact existent, CNP-ul nu are 13 cifre sau cifra de control este greșită | Copiați CNP-ul exact din buletin |
-| CNP-ul dispare după salvare, fără mesaj | Contact nou (din formular sau din import) cu CNP invalid: Odoo golește CNP-ul | Corectați CNP-ul și salvați din nou |
-| Cifra de control se schimbă singură | Odoo rescrie CNP-ul din data nașterii și recalculează cifra de control | Comparați CNP-ul cu buletinul |
-| Eroare tehnică la introducerea CNP-ului | CNP de 8–11 caractere sau cifrele 2–7 nu formează o dată validă | Introduceți CNP-ul complet, de 13 cifre |
+| *CNP invalid* | La salvare, CNP-ul nu are 13 cifre, are caractere care nu sunt cifre sau are cifra de control greșită | Copiați CNP-ul exact din buletin |
+| CNP-ul dispare după salvare, fără mesaj | Doar la importul de fișiere: CNP invalid pe un contact nou | Corectați CNP-ul din fișier și reimportați |
 | Pagina **Date personale** lipsește | Contactul este o firmă fără firmă-mamă și cu cod fiscal, sau adresa nu este de tip **Contact** | Verificați codul fiscal și tipul adresei |
 | O firmă apare la **Persoane** | Firma nu are **CIF** | Completați **CIF** pe firmă |
 
@@ -184,9 +200,9 @@ Regenerare:
   pagina **Date personale**. Recomandați ca CNP-ul să stea doar în câmpul **CNP**.
 - O firmă fără **CIF** este considerată persoană: are pagina **Date personale** și apare la
   filtrul **Persoane**.
-- Atrageți atenția asupra corectării automate a cifrei de control: CNP-ul se compară cu buletinul.
-- Modulul nu verifică dacă CNP-ul conține doar cifre; un caracter nenumeric produce o eroare
-  tehnică, nu mesajul *CNP invalid*.
+- CNP-ul nu este corectat automat. El ajunge drept cod fiscal al persoanei fizice în unele exporturi
+  contabile, deci se verifică pe actul de identitate.
+- Datele personale sunt vizibile oricui vede contactul.
 
 ---
 

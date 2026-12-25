@@ -39,15 +39,19 @@ Issued**: issuing authority and date) and the **CNP**, **Birthdate** and
 company and on the quick-create form.
 
 **Birthdate and gender from the CNP.** When a CNP is entered, the
-birthdate is taken from digits 2 to 7 and the gender from the first
-digit. Changing the birthdate rewrites the date digits of the CNP and
-recomputes its check digit.
+birthdate is taken from digits 2 to 7 (century from the first digit: 1-2
+= 1900s, 3-4 = 1800s, 5-6 = 2000s) and the gender from the first digit
+(odd = male, even = female). For foreign residents (first digit 7, 8, 9)
+the century is not known, so only the gender is filled (7, 8) and the
+birthdate stays as entered. A typed CNP is never rewritten. Changing the
+birthdate by hand on a valid CNP rewrites the date digits and recomputes
+the check digit.
 
 **CNP validation.** The CNP must have 13 digits and a valid check digit.
 Saving an existing contact with an invalid CNP stops with the message
-*CNP invalid*. On a new contact, created from the form or by import, an
-invalid CNP is cleared on save, without a message. An empty CNP is
-accepted.
+*CNP invalid*. On a new contact an invalid CNP is also refused; only on
+file import (install mode) is an invalid CNP cleared on save, without a
+message. An empty CNP is accepted.
 
 **Means of transport.** The field **Mean Transport** (for example the
 plate number of a delegate's car) is shown under *Reference* in the
@@ -189,6 +193,22 @@ from another document has the same identity fields.
 
 Changelog
 =========
+
+20.0.1.4.16 (2026-12-25)
+------------------------
+
+Port of 19.0.1.4.16 – 19.0.1.4.18 (#4360, #4428).
+
+- The system parameter ``contact.get_name_only`` had no effect (it
+  overrode a method that no longer exists). With the parameter set, a
+  contact of type *Contact* is shown with the person's name only.
+- CNP: the century and gender follow the first digit (1–8); a typed CNP
+  is never rewritten; non-digit or partial values no longer raise server
+  errors.
+- An invalid CNP is refused on new contacts too; it is cleared silently
+  only on file import.
+- The identity fields are visible in the popup of a company's contact
+  person.
 
 20.0.1.4.15 (2026-12-22)
 ------------------------
