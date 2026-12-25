@@ -3,9 +3,11 @@
   "summary": "Card payments registered on receipt, settled against the bank transfer",
   "icon": "file",
   "features": [
-    "Card Payment button on orders and invoices",
-    "Exact settlement of grouped bank transfers",
-    "Expected Receipts register with Late filter"
+    "Card payment from order or invoice",
+    "Grouped bank transfers settled exactly",
+    "Late card payments easy to spot"
   ],
-  "screenshot": "abstract"
+  "screenshot": "abstract",
+  "scene": "terminal-card",
+  "edition": "community"
 }
