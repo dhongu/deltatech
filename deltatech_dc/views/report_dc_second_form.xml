@@ -59,11 +59,14 @@
 
                 <br />
                 <br />
-                <strong>Sale Order:
-                    <span t-field="o.sale_id.client_order_ref" />
-                    from<span t-field="o.sale_id.date_order" t-options='{"widget": "date"}' />,
-                    <span t-field="o.sale_id.partner_id.display_name" />
-                </strong>
+                <!-- `sale_id` vine din sale_stock, care nu e dependență a modulului -->
+                <t t-if="'sale_id' in o._fields">
+                    <strong>Sale Order:
+                        <span t-field="o.sale_id.client_order_ref" />
+                        from<span t-field="o.sale_id.date_order" t-options='{"widget": "date"}' />,
+                        <span t-field="o.sale_id.partner_id.display_name" />
+                    </strong>
+                </t>
                 <table class="table-bordered" style="width: 100%;">
                     <thead>
                         <tr>

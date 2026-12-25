@@ -10,6 +10,8 @@
 - Fix (#4092): the *Expiration Date* column of *Declaration of Conformity 2*
   prints the expiration date of the lot, not the best-before date.
 - Fix (#4092): English wording of the printed declarations.
+- Fix: *Declaration of Conformity 2* no longer fails when `sale_stock` is not
+  installed; the sale order line is left out.
 - The unused dependency on Manufacturing (`mrp`) was removed.
 
 ## 19.0.1.0.17 (2026-12-17)
