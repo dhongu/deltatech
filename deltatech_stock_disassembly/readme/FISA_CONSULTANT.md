@@ -178,6 +178,9 @@ Pe un proces-verbal cu data în trecut, mișcările de stoc primesc data procesu
 
 ![Procesul-verbal PVD/2026/00001 în starea Validat: butoanele Mișcări de stoc (5) și Notă contabilă marcate în partea de sus, butonul Tipărește în antet și rândurile cu valorile repartizate 500,00, 300,00, 200,00 și 0,00 lei](../static/description/04_proces_verbal_validat.png)
 
+Dacă renunțați la un proces-verbal în ciornă, apăsați **Anulează**. Documentul anulat este blocat. Ca să îl
+modificați din nou, apăsați **Readu în ciornă**. Un proces-verbal validat nu se poate anula.
+
 ### Pasul 5 — Verificați mișcările de stoc
 
 Apăsați butonul **Mișcări de stoc**. Odoo deschide mișcările procesului-verbal, toate cu **Document sursă** egal cu
@@ -283,6 +286,9 @@ peste normă, comisia și motivul, tipărirea și semnarea, ajustarea TVA pentru
 - [ ] O pierdere **Peste normă** fără valoare blochează validarea; cu valoare, apare la **Pierdere peste normă** și în
   istoric, după validare.
 - [ ] După validare, numărul are forma **PVD/<an>/<număr>**, iar starea este **Validat**.
+- [ ] Costul real diferit de estimare: cu FIFO, 5 buc. intrate la 10 lei, 5 buc. la 20 lei și costul articolului de
+  1 leu, dezmembrarea a 7 buc. dă după validare 90,00 lei la **Valoare**, la **Repartizat**, pe mișcările de intrare
+  și în nota contabilă.
 - [ ] Butonul **Mișcări de stoc** arată ieșirea și toate intrările, cu **Document sursă** egal cu numărul procesului-verbal.
 - [ ] Nota contabilă are 371 → 371 pentru piese și 607 / 346 / 711 pentru deșeuri, fără rânduri compensate.
 - [ ] O dezmembrare 371 → 301 este refuzată fără setarea de reclasificare și acceptată cu ea.
