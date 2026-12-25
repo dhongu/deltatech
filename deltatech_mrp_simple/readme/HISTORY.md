@@ -1,3 +1,10 @@
+## 20.0.1.1.7 (2026-12-25)
+
+- Port of 19.0.1.1.7 (SIMPLE-007): the production button on the sale order raised an
+  UnboundLocalError when the simple production linked to the order had been
+  deleted but its transfers were still linked. A clear error message is shown
+  instead.
+
 ## 20.0.1.1.6 (2026-12-25)
 
 - Port of 19.0.1.1.6 (SIMPLE-004): for lines in a unit other than the product unit,
