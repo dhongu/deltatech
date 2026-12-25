@@ -67,6 +67,8 @@ adaugă în coș produsul principal (clic pe produs sau scanare cod de bare).
 
 - Imediat după linia principală apare linia produsului suplimentar, cu cantitatea
   `cantitatea produsului principal × Cantitate suplimentară`.
+- Linia produsului principal rămâne selectată. Cantitatea tastată imediat după aceea se aplică
+  produsului principal, iar linia suplimentară se recalculează.
 - Pentru un produs cântărit, configurat cu variante sau cu lot, cantitatea se ia din linia acceptată
   (greutatea citită, cantitatea confirmată), nu din cantitatea cerută.
 - Dacă casierul anulează fereastra de configurare, lot sau cântărire, nu se adaugă nici produsul
@@ -148,6 +150,8 @@ POS); prețul și taxele produsului suplimentar.
 
 - [ ] Adăugarea produsului principal adaugă automat linia suplimentară, cu cantitatea
   `cantitate × Cantitate suplimentară`.
+- [ ] După adăugarea unui produs, tastarea cifrei 3 face cantitatea produsului 3, iar linia
+  suplimentară `3 × Cantitate suplimentară`.
 - [ ] Mărirea cantității produsului principal mărește cantitatea liniei suplimentare.
 - [ ] Două produse diferite cu același produs suplimentar dau o singură linie suplimentară, cu suma
   cantităților.
@@ -166,6 +170,7 @@ POS); prețul și taxele produsului suplimentar.
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | Linia suplimentară nu apare | Produsul suplimentar nu este disponibil în POS | Bifați disponibilitatea în POS și reîncărcați sesiunea |
+| Cantitatea tastată schimbă linia suplimentară, nu produsul | POS-ul rulează o versiune mai veche de 19.0.1.1.1 | Actualizați modulul și reîncărcați POS-ul |
 | Linia suplimentară nu apare după o configurare nouă | POS-ul a fost deschis înainte de modificare | Reîncărcați pagina POS |
 | Linia suplimentară are alt preț decât procentul configurat | **Procent suplimentar** nu se aplică în POS | Setați prețul dorit pe produsul suplimentar |
 | Cantitate 1 deși **Cantitate suplimentară** e 0 | Valoarea 0 este tratată ca 1 | Dacă linia nu se dorește, goliți **Produs suplimentar** pe produsul principal |
