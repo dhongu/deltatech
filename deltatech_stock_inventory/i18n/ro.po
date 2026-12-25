@@ -1394,3 +1394,10 @@ msgid ""
 "warehouses (drag to reorder them in the Warehouses list), not "
 "alphabetically."
 msgstr "Stocul pe depozite din kanban-ul de produse se afișează în ordinea depozitelor (ordonați-le prin tragere în lista Depozite), nu alfabetic."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/product.py:0
+msgid ""
+"The warehouse for the Rack/Row/Shelf/Case position cannot be determined."
+msgstr "Depozitul pentru poziția Raft / Rând / Poliță / Cutie nu poate fi determinat."
