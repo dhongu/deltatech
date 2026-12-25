@@ -81,6 +81,14 @@ Limitations
 Changelog
 =========
 
+20.0.1.0.7 (2026-12-25)
+-----------------------
+
+- Fix: the price fetch now connects to the exact IP address that passed
+  the public-address check; the host name is not resolved a second time.
+  Each redirect is checked in the same way. The proxy settings of the
+  server environment are not used for these requests.
+
 20.0.1.0.6 (2026-12-14)
 -----------------------
 
