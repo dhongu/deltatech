@@ -178,6 +178,9 @@ Pe un proces-verbal cu data în trecut, mișcările de stoc primesc data procesu
 
 ![Procesul-verbal PVD/2026/00001 în starea Validat: butoanele Mișcări de stoc (5) și Notă contabilă marcate în partea de sus, butonul Tipărește în antet și rândurile cu valorile repartizate 500,00, 300,00, 200,00 și 0,00 lei](../static/description/04_proces_verbal_validat.png)
 
+Dacă renunțați la un proces-verbal în ciornă, apăsați **Anulează**. Documentul anulat este blocat. Ca să îl
+modificați din nou, apăsați **Readu în ciornă**. Un proces-verbal validat nu se poate anula.
+
 ### Pasul 5 — Verificați mișcările de stoc
 
 Apăsați butonul **Mișcări de stoc**. Odoo deschide mișcările procesului-verbal, toate cu **Document sursă** egal cu
@@ -283,10 +286,18 @@ peste normă, comisia și motivul, tipărirea și semnarea, ajustarea TVA pentru
 - [ ] O pierdere **Peste normă** fără valoare blochează validarea; cu valoare, apare la **Pierdere peste normă** și în
   istoric, după validare.
 - [ ] După validare, numărul are forma **PVD/<an>/<număr>**, iar starea este **Validat**.
+- [ ] Costul real diferit de estimare: cu FIFO, 5 buc. intrate la 10 lei, 5 buc. la 20 lei și costul articolului de
+  1 leu, dezmembrarea a 7 buc. dă după validare 90,00 lei la **Valoare**, la **Repartizat**, pe mișcările de intrare
+  și în nota contabilă.
 - [ ] Butonul **Mișcări de stoc** arată ieșirea și toate intrările, cu **Document sursă** egal cu numărul procesului-verbal.
 - [ ] Nota contabilă are 371 → 371 pentru piese și 607 / 346 / 711 pentru deșeuri, fără rânduri compensate.
 - [ ] O dezmembrare 371 → 301 este refuzată fără setarea de reclasificare și acceptată cu ea.
 - [ ] Un proces-verbal validat nu se poate șterge și nu se poate valida a doua oară.
+- [ ] Pe un proces-verbal validat sau anulat, articolul, lotul, cantitatea, data, locațiile, metoda de repartizare și
+  rândurile din **Rezultate** nu se mai pot modifica. În formular sunt blocate și **Motiv** și **Comisia**.
+- [ ] Starea și costul real se schimbă doar prin butoanele **Validează**, **Anulează** și **Readu în ciornă**; o
+  modificare directă (import, integrare prin API) este refuzată.
+- [ ] Un proces-verbal anulat devine din nou editabil după **Readu în ciornă**.
 - [ ] Cu stoc în consignație mai vechi și stoc propriu suficient în aceeași locație, procesul-verbal se validează, iar stocul în consignație rămâne neatins.
 - [ ] Procesul-verbal tipărit are tabelele, totalurile și semnăturile comisiei.
 
@@ -309,6 +320,13 @@ peste normă, comisia și motivul, tipărirea și semnarea, ajustarea TVA pentru
 | Completați jurnalul de stoc al companiei .... | Firma nu are jurnal de stoc | Completați jurnalul de stoc în setările contabile |
 | Data procesului-verbal de dezmembrare nu poate fi în viitor. | Data este după ziua curentă | Corectați data |
 | Un proces-verbal de dezmembrare validat nu poate fi șters. | Ștergere după validare | Procesul-verbal validat rămâne; corectați printr-o operațiune nouă |
+| Un proces-verbal de dezmembrare care nu este în ciornă nu poate fi modificat: .... | Modificarea articolului, cantității, datei, locațiilor, metodei sau rândurilor pe un proces-verbal validat sau anulat. În formular câmpurile sunt blocate; mesajul apare la import sau la o integrare prin API | Pe un proces-verbal anulat, apăsați întâi **Readu în ciornă**. Unul validat nu se modifică; corectați printr-o operațiune nouă |
+| Nu se pot adăuga linii la un proces-verbal de dezmembrare care nu este în ciornă. / Nu se pot muta linii pe un proces-verbal de dezmembrare care nu este în ciornă. | Rând nou sau mutat pe un proces-verbal validat sau anulat | La fel ca mai sus |
+| Liniile unui proces-verbal de dezmembrare care nu este în ciornă nu pot fi modificate. / ... nu pot fi șterse. | Rând modificat sau șters pe un proces-verbal validat sau anulat | La fel ca mai sus |
+| Procesul-verbal de dezmembrare ... nu este în ciornă. | **Validează** apăsat a doua oară, de exemplu dintr-o fereastră deschisă înainte de validare | Reîncărcați pagina; procesul-verbal este deja validat sau anulat |
+| Doar procesele-verbale de dezmembrare în ciornă pot fi anulate. / Doar procesele-verbale de dezmembrare anulate pot fi readuse în ciornă. | Buton apăsat pe un document a cărui stare s-a schimbat între timp | Reîncărcați pagina și verificați starea |
+| Această schimbare de stare nu este permisă pentru procesul-verbal de dezmembrare. | Trecere între stări care nu urmează fluxul ciornă → validat sau ciornă → anulat → ciornă | Folosiți butoanele **Validează**, **Anulează** și **Readu în ciornă** |
+| Câmpurile ... sunt completate de fluxul de validare și nu pot fi modificate direct. / Un proces-verbal de dezmembrare se creează în ciornă: se validează cu butonul Validează. | Import sau integrare care scrie direct starea, costul real ori nota contabilă | Scoateți aceste câmpuri din import; creați documentul în ciornă și validați-l cu butonul |
 
 ## 10. Capturi de ecran
 
@@ -339,6 +357,11 @@ Capturile EN pentru `readme/USAGE.md` au aceleași nume, în `static/description
   costul mediu modificat între timp.
 - Prețul de referință se exprimă în unitatea de măsură a rândului (de la versiunea 20.0.1.0.1).
 - Un proces-verbal validat nu se mai poate modifica, anula sau șterge. Butonul **Anulează** există doar în ciornă.
+- Și un proces-verbal anulat este blocat la modificare (de la versiunea 20.0.1.0.3). Butonul **Readu în ciornă**
+  îl deblochează; butonul apare doar pe un document anulat.
+- În formular, după validare sau anulare toate câmpurile sunt doar pentru citire. Regula se aplică și în afara
+  formularului (import, API), pentru câmpurile și rândurile care schimbă stocul sau contabilitatea. **Motiv** și
+  **Comisia** nu intră în această regulă.
 - Pierderea peste normă este cheltuială nedeductibilă; ajustarea TVA deduse se face separat, de contabil.
 - Setarea de reclasificare ține de politica contabilă a firmei; nu o activați fără acordul contabilului.
 - Modulul conține cod Python, deci nu poate fi instalat pe Odoo Online; necesită Odoo.sh sau on-premise.
