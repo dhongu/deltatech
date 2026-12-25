@@ -197,3 +197,36 @@ class TestConfirmedOrder(TransactionCase):
         self.assertEqual(extra_line.extra_qty_multiplier, 0.0)
         order.order_line.check_extra_product()
         self.assertEqual(extra_line.product_uom_qty, 0)
+
+    def test_migration_converts_unit_of_measure(self):
+        """The main line in boxes of 12, its product in units, as `uom.uom._compute_quantity` does."""
+        unit = self.main.uom_id
+        box = self.env["uom.uom"].create({"name": "Box 12", "relative_factor": 12.0, "relative_uom_id": unit.id})
+        self.assertEqual(box._compute_quantity(20, unit), 240)
+        # current multiplier, quantity of the main line in boxes, extra quantity -> multiplier recorded
+        cases = [
+            (1.0, 20, 240, 1.0),
+            # the setting changed after the order: ratio of the quantities, in units
+            (3.0, 20, 240, 1.0),
+            (3.0, 20, 480, 2.0),
+            # 12 x 0.333 = 3.996, rounded to 4 on the order: still the multiplier of the product
+            (0.333, 1, 4, 0.333),
+            # quantities 0: nothing to explain, or unknown
+            (3.0, 0, 0, 3.0),
+            (3.0, 0, 5, 0.0),
+            (3.0, 20, 0, 0.0),
+        ]
+        for current, main_qty, extra_qty, expected in cases:
+            with self.subTest(current=current, main_qty=main_qty, extra_qty=extra_qty):
+                order = self._order(confirm=False)
+                main_line = self._line(order, self.main)
+                extra_line = self._line(order, self.extra)
+                main_line.write({"product_uom_id": box.id, "product_uom_qty": main_qty})
+                extra_line.product_uom_qty = extra_qty
+                self.main.extra_qty = current
+                order.action_confirm()
+                self._forget_and_migrate(order)
+                self.assertAlmostEqual(extra_line.extra_qty_multiplier, expected)
+                # the next change of the order does not change the extra quantity
+                order.order_line.check_extra_product()
+                self.assertEqual(extra_line.product_uom_qty, extra_qty)

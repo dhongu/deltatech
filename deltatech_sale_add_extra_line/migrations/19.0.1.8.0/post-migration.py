@@ -18,6 +18,7 @@ def migrate(cr, version):
                 SELECT extra.id,
                        main.product_id,
                        extra.product_uom_qty::numeric AS extra_qty,
+                       -- as `uom.uom._compute_quantity`: a box of 12 has the factor 12
                        main.product_uom_qty::numeric
                            * COALESCE(line_uom.factor / NULLIF(product_uom.factor, 0), 1)::numeric AS main_qty,
                        COALESCE(NULLIF(template.extra_qty, 0), 1)::numeric AS multiplier,
