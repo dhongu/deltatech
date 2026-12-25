@@ -23,6 +23,8 @@ except ImportError:
 
 # CNP-ul persoanei din capturi și din GIF: 2 = femeie născută în 1900–1999, 900315 = 15 martie 1990
 NEW_CNP = "2900315400018"
+# persoana de contact: 1 = bărbat, 850101 = 1 ianuarie 1985
+CHILD_CNP = "1850101123451"
 
 # fila adăugată de modul nu are atributul name, deci o căutăm după etichetă
 PERSONAL_TAB = {
@@ -72,7 +74,22 @@ class TestContactScreenshots(ScreenshotCase or object):
                 "mean_transp": "B 123 ABC",
             }
         )
-        (cls.company_partner | cls.person).lang = "ro_RO"
+        # persoana de contact a firmei, pentru fereastra din pagina „Contacts” și afișarea fără firmă
+        cls.env["ir.config_parameter"].sudo().set_str("contact.get_name_only", "1")
+        cls.child = cls.env["res.partner"].create(
+            {
+                "name": "Andrei Popa",
+                "parent_id": cls.company_partner.id,
+                "type": "contact",
+                "cnp": CHILD_CNP,
+                "birthdate": "1985-01-01",
+                "gender": "male",
+                "id_series": "PH",
+                "id_nr": "654321",
+                "mean_transp": "PH 10 AGR",
+            }
+        )
+        (cls.company_partner | cls.person | cls.child).lang = "ro_RO"
         # în Odoo 20 o firmă fără cod fiscal e numărată la „Persons”; companiile bazei primesc un cod
         # fiscal fictiv, ca lista filtrată să arate doar persoanele, ca într-o bază reală
         for index, partner in enumerate(
@@ -119,6 +136,18 @@ class TestContactScreenshots(ScreenshotCase or object):
                 "name": "04_filtru_persoane.png",
                 "wait": ".o_list_view .o_data_row",
                 "highlight": [".o_searchview_facet"],
+            },
+            {
+                "url": self._form(self.company_partner),
+                "name": "05_fereastra_persoana_firma.png",
+                "click_btn": ".o_field_x2many .o_kanban_record:has-text('Andrei Popa')",
+                "wait_after": ".modal .o_form_view",
+                "highlight": [".modal div[name='cnp']"],
+            },
+            {
+                "url": self._form(self.child),
+                "name": "06_contact_fara_firma_in_nume.png",
+                "highlight": [".o_breadcrumb"],
             },
         ]
 

@@ -45,7 +45,7 @@
                 <field name="mean_transp" invisible="is_company and has_vat and not parent_id" />
             </xpath>
 
-            <xpath expr="//field[@name='child_ids']/form/sheet/group" position="inside">
+            <xpath expr="//field[@name='child_ids']/form/sheet/group[@name='other_info']" position="after">
                 <group name="person_id" invisible="type!='contact'">
                     <label for="id_nr" string="Card ID Number" invisible="(is_company and not parent_id) or type!='contact'" />
                     <div class="o_row" invisible="(is_company and not parent_id) or type!='contact'">
