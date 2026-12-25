@@ -49,13 +49,16 @@ unui contract** utilizatorii desemnați primesc automat o notificare.
 
 **Roluri recomandate la testare:** un utilizator cu rolul **Contabilitate** (cel puțin *Doar citire*), membru și
 al grupului **Primește atenționări BO** (pentru notificare); un al doilea utilizator fără acest grup,
-care nu trebuie să primească notificarea.
+care nu trebuie să primească notificarea. **Atenție:** cel care apasă **Setează încasat** nu primește
+notificarea, chiar dacă este în grup. La testare, încasați biletul cu un alt utilizator decât cel notificat.
 
 Drepturi: orice utilizator intern poate citi, crea, modifica și șterge bilete la ordin (drept pe model
 acordat grupului *Utilizator intern*), dar doar pe biletele companiilor la care are acces (regulă
 multi-companie, vezi secțiunea 4); meniul **Bilete la ordin** stă însă sub meniul **Contabilitate**,
 vizibil doar utilizatorilor cu rolul **Contabilitate** cel puțin *Doar citire*. Un utilizator care are
-doar drept de facturare nu vede meniul.
+doar drept de facturare nu vede meniul. În Odoo Community, unde acest rol nu apare pe utilizator,
+adăugați utilizatorul în grupul de afișare a funcțiilor contabile complete (**Setări → Utilizatori &
+Companii → Grupuri**, mod dezvoltator).
 
 ## 4. Conturi și date implicate
 
@@ -87,7 +90,7 @@ formular doar în configurațiile cu mai multe companii și se poate schimba doa
    un cont bancar cu IBAN-ul și **numele băncii** completate. Modulul preia contul și numele băncii
    de pe **primul** cont bancar al partenerului; nu trebuie definite bănci separat.
 3. Pentru notificarea la încasarea ultimului bilet: activați modul dezvoltator, deschideți **Setări →
-   Utilizatori și companii → Grupuri**, grupul **Primește atenționări BO**, și adăugați utilizatorii
+   Utilizatori & Companii → Grupuri**, grupul **Primește atenționări BO**, și adăugați utilizatorii
    care trebuie anunțați (tabul **Utilizatori**).
 4. **După upgrade-ul de la Odoo 19:** scriptul de migrare copiază numele băncii pe biletele existente
    (din băncile definite în versiunea veche). Deschideți câteva bilete vechi, mai ales cele
@@ -122,7 +125,7 @@ Contabilitate → Bilete la ordin*).
 
 ### Pasul 2 — Înregistrați un bilet primit de la client
 
-**Meniu:** *Facturare → Contabilitate → Bilete la ordin*, butonul **Nou**.
+**Meniu:** *Facturare → Contabilitate → Bilete la ordin*, butonul **Nou(ă)**.
 
 1. Completați **Serie și număr** exact ca pe bilet (ex. `BTRL3AA 0012345`).
 2. Lăsați **Tip** = **Client** (valoarea implicită): **Beneficiar** devine automat compania.
@@ -146,7 +149,7 @@ anulare acestea devin needitabile. Rămân editabile **Factura**, **Suma încasa
 
 ### Pasul 3 — Înregistrați un bilet emis către furnizor
 
-**Meniu:** *Facturare → Contabilitate → Bilete la ordin*, butonul **Nou**.
+**Meniu:** *Facturare → Contabilitate → Bilete la ordin*, butonul **Nou(ă)**.
 
 Alegeți **Tip** = **Furnizor**: **Emitent** devine automat compania, iar **Cont emitent** și **Banca
 emitent** se completează din primul cont bancar al companiei; dacă era ales un partener ca emitent,
@@ -164,12 +167,12 @@ Completați apoi contractul, scadența, suma și moneda, ca la pasul 2, și salv
    încasată** și **Data încasării**; dacă le lăsați goale, **Setează încasat** le completează
    singur cu suma biletului și cu data de azi, iar o valoare introdusă de dvs. se păstrează. Pentru
    ultimul bilet al unui contract bifați **Ultimul BO**.
-2. Apăsați **Setează încasat**: starea devine **Încasat**, iar chatter-ul consemnează schimbarea. Din
-   listă, acțiunea se poate aplica și pe mai multe bilete selectate deodată.
+2. Apăsați **Setează încasat**: starea devine **Încasat**, iar chatter-ul consemnează schimbarea.
+   Biletele se marchează unul câte unul; lista nu are buton pentru mai multe bilete.
 3. Dacă biletul era marcat **Ultimul BO**, se postează în chatter-ul biletului o singură notificare,
-   „Ultimul bilet la ordin încasat”, adresată tuturor utilizatorilor din grupul **Primește
-   atenționări BO** (în Inbox sau pe e-mail, după preferința fiecăruia). Mesajul conține seria,
-   data scadenței (în formatul limbii utilizatorului), emitentul, suma încasată cu moneda (ex.
+   „Ultimul bilet la ordin încasat”, adresată utilizatorilor din grupul **Primește
+   atenționări BO** care au acces la compania biletului, în afară de cel care a marcat încasarea (în Inbox sau pe e-mail, după preferința fiecăruia). Mesajul conține seria,
+   data scadenței (în formatul limbii celui care marchează încasarea), emitentul, suma încasată cu moneda (ex.
    15.000,00 lei) și contractul.
 4. O încasare marcată din greșeală se întoarce cu **Setează neîncasat**. Butonul apare pe biletele
    **Încasat** și **Anulat** și șterge **Suma încasată** și **Data încasării**; astfel un bilet
@@ -186,7 +189,7 @@ biletului nu creează nicio înregistrare în jurnale și nu reconciliază factu
 contabilă a biletului (primire, depunere la bancă, încasare, respectiv emitere și plată) se face
 separat, din extrasul de cont sau prin note contabile manuale.
 
-În meniul **Tipărire** apar două rapoarte, care produc conținut:
+În meniul **Tipăriți** apar două rapoarte, care produc conținut:
 
 - **Borderou bilet la ordin**: câte o pagină pentru fiecare bilet selectat, cu starea, tipul,
   emitentul și beneficiarul, conturile și băncile, suma, scadența, contractul, factura, iar la
@@ -238,11 +241,11 @@ stării; înregistrarea contabilă a biletului.
       șterge suma și data încasării.
 - [ ] Cu **Suma încasată** și **Data încasării** goale, **Setează încasat** le completează cu suma
       biletului și cu data de azi; cu valori introduse, le păstrează.
-- [ ] Selectând mai multe bilete din listă, **Setează încasat** le trece pe toate în **Încasat**.
+- [ ] Notificarea ajunge la un membru al grupului, altul decât cel care a apăsat **Setează încasat**.
 - [ ] **Setează neîncasat** apare și pe un bilet **Anulat** și îl readuce în **Neîncasat**.
 - [ ] La deschiderea meniului lista arată doar biletele **Neîncasat**; filtrele **Încasat**,
       **Anulat**, **Client**, **Furnizor** și gruparea după **Stare** funcționează.
-- [ ] Rapoartele **Borderou bilet la ordin** și **Opis bilete la ordin** din meniul **Tipărire** nu
+- [ ] Rapoartele **Borderou bilet la ordin** și **Opis bilete la ordin** din meniul **Tipăriți** nu
       mai sunt goale; opisul arată totalul pe fiecare monedă.
 - [ ] Multi-companie: un utilizator care nu are acces la compania biletului nu îl vede; câmpul
       **Companie** e editabil doar la **Neîncasat**.
@@ -260,7 +263,7 @@ stării; înregistrarea contabilă a biletului.
 | Câmpuri obligatorii lipsă (câmpul **Banca emitent** sau **Banca beneficiar** marcat cu roșu) | Banca nu s-a completat: partenerul nu are cont bancar sau contul lui nu are numele băncii | Scrieți numele băncii în câmp sau completați numele băncii pe contul bancar al partenerului (fișa de contact, tabul **Facturare**) și alegeți din nou partenerul |
 | Câmpuri obligatorii lipsă (**Serie și număr**, **Data scadenței**, **Suma**, **Moneda**, **Emitent** sau **Beneficiar** marcat cu roșu) | Câmp obligatoriu necompletat | Completați câmpul marcat cu roșu |
 | **Cont beneficiar** gol pe un bilet de client | Compania nu are cont bancar pe fișa ei de contact | Adăugați contul bancar al companiei sau completați manual IBAN-ul și numele băncii |
-| Notificarea nu ajunge | **Ultimul BO** nu era bifat la încasare sau nimeni nu e în grupul **Primește atenționări BO** | Bifați **Ultimul BO** înainte de **Setează încasat**; adăugați utilizatorii în grup |
+| Notificarea nu ajunge | **Ultimul BO** nu era bifat la încasare sau nimeni nu e în grupul **Primește atenționări BO**, ori singurul membru este chiar cel care a marcat încasarea | Bifați **Ultimul BO** înainte de **Setează încasat**; adăugați în grup și alți utilizatori |
 
 ## 10. Capturi de ecran
 
@@ -288,7 +291,7 @@ Regenerare, pe o bază nouă:
 - Insistați că modulul este un **registru**, nu o evidență contabilă: starea *Încasat* nu înseamnă că
   încasarea e înregistrată în contabilitate.
 - Rapoartele **Borderou bilet la ordin** (câte o pagină pe bilet) și **Opis bilete la ordin** (lista
-  cu totaluri pe monedă) din meniul **Tipărire** produc conținut; sunt rapoarte de evidență internă,
+  cu totaluri pe monedă) din meniul **Tipăriți** produc conținut; sunt rapoarte de evidență internă,
   nu formularul bancar al biletului.
 - Lista se deschide implicit cu filtrul **Neîncasat**; biletele încasate și anulate se văd scoțând
   filtrul sau alegând **Încasat** / **Anulat**. Există și filtre pe tip (**Client**, **Furnizor**) și

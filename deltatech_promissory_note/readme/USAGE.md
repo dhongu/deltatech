@@ -24,8 +24,8 @@
 
 4. When the note is cashed, press **Set Cashed**. **Cashed Amount** and **Cashed Date** are filled in
    with the note amount and today's date when empty; values you entered are kept. If **Last note**
-   is ticked, a single message is posted in the chatter for all the users of the *Receives BO
-   notifications* group, with the due date and the amount formatted in the user's language and
+   is ticked, a single message is posted in the chatter for the users of the *Receives BO notifications* group who have access to the
+   company of the note, except the user who marks it as cashed, with the due date and the amount formatted in the user's language and
    currency. **Set Not Cashed** reverts a cashed or cancelled note and clears the cashed amount and
    date; **Cancel** cancels a note that is not cashed. Once a note is cashed or cancelled, most
    fields (including **Type** and **Agreement**) are read-only.
@@ -34,5 +34,5 @@
 
 The module does not create journal entries: the accounting of the notes is done separately. The
 two reports in the **Print** menu print the data of each selected note (*Promissory Note Bill*)
-and the list of the selected notes with totals per currency (*Promissory Notes Inventory*). In a
+and the list of the selected notes with totals per currency (*Promissory Note Content*). In a
 multi-company database the notes are visible only to the users with access to their **Company**.
