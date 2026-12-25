@@ -1,3 +1,9 @@
+## 20.0.1.3.5 (2026-12-25)
+
+- Port of 19.0.1.3.5: the invoiced quantities are converted to the unit of the product
+  before the packaging materials are computed.
+- The report no longer computes again the quantities of an invoice emptied by hand.
+
 ## 19.0.1.3.4 (2026-10-09)
 
 - Apps Store banner (banner.json).
