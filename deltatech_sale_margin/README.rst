@@ -248,6 +248,18 @@ Changelog
 Changelog
 =========
 
+20.0.1.3.6 (2026-12-25)
+-----------------------
+
+- The daily cost refresh and *Update Purchase Price* with *Price from
+  delivery* no longer overwrite the cost of an invoice line that has no
+  delivery with the current product cost: a cost corrected by hand is
+  kept (dhongu/deltatech#3743).
+- *Update Purchase Price* without *Price from delivery* no longer writes
+  the product cost on credit notes: they take the credit note rule
+  (reversal: cost of the invoice line, price reduction: 0)
+  (dhongu/deltatech#3742).
+
 20.0.1.3.5 (2026-11-19)
 -----------------------
 
