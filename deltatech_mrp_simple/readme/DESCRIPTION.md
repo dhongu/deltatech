@@ -19,7 +19,9 @@ cost price times quantity) is split over the products obtained, in proportion
 to their standard value (cost price times quantity), or to their quantity when
 none has a cost price. **Recompute prices** redoes the split; the *Unit Price*
 of a product obtained can also be changed by hand. The receipt enters the stock
-valuation at this price, not at the current cost of the product.
+valuation at this price, not at the current cost of the product. This applies to
+products with the *Average Cost (AVCO)* or *First In First Out (FIFO)* costing
+method: with *Standard Price*, the stock stays valued at the standard cost.
 
 **Zero cost check.** A product obtained with a unit price of 0 blocks the
 confirmation, unless the system parameter `deltatech_mrp_simple.allow_zero_cost`
@@ -48,3 +50,10 @@ production*; add other users in **Settings > Users & Companies > Groups**.
 
 - **Add lines** stays available after confirmation, although the lines of a
   confirmed document no longer change the transfers.
+- When the quantity of a consumed line changes, its unit goes back to the unit of
+  the product. Set the quantity first, then the unit.
+- The receipt keeps the full cost of the document when the consumption is done only
+  in part (with or without a backorder).
+- With **Create product & sale**, leave the *Receipt* list empty: the final product
+  is added at the full cost of the components, whatever lines are already there.
+- The transfers take the date of the confirmation, not the *Date* of the document.
