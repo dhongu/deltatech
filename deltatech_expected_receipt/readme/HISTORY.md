@@ -1,3 +1,8 @@
+## 20.0.1.0.5 (2026-12-25)
+
+- New Odoo Apps banner, with a 3D scene on a dark background: the card payments
+  taken on the terminal and the grouped bank transfer that settles them. Nothing changes in the module itself.
+
 ## 20.0.1.0.4 (2026-10-22)
 
 - Listed on Odoo Apps as *Expected Card Receipts* (was *Expected Receipts*). The technical name `deltatech_expected_receipt` does not change.
