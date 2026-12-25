@@ -19,6 +19,7 @@ class PromissoryNote(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
     _order = "date_due"
+    _check_company_auto = True
 
     state = fields.Selection(
         [("not_cashed", "Not Cashed"), ("cashed", "Cashed"), ("cancel", "Cancelled")],
@@ -46,10 +47,12 @@ class PromissoryNote(models.Model):
 
     date_due = fields.Date(string="Due Date", required=True, index=True)
 
-    issuer_id = fields.Many2one("res.partner", string="Issuer", required=True)
-    beneficiary_id = fields.Many2one("res.partner", string="Beneficiary", required=True)
+    issuer_id = fields.Many2one("res.partner", string="Issuer", required=True, check_company=True)
+    beneficiary_id = fields.Many2one("res.partner", string="Beneficiary", required=True, check_company=True)
 
-    invoice_id = fields.Many2one("account.move", string="Invoice", domain=[("move_type", "!=", "entry")])
+    invoice_id = fields.Many2one(
+        "account.move", string="Invoice", domain=[("move_type", "!=", "entry")], check_company=True
+    )
 
     amount = fields.Float(string="Amount", digits="Account", required=True)
 

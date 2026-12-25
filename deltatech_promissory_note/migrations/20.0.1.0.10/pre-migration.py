@@ -10,8 +10,8 @@ def migrate(cr, version):
     """Fill the new company of the existing notes, before the multi-company rule applies.
 
     The company comes from the linked invoice, else from the company whose partner is the
-    beneficiary (customer note) or the issuer (vendor note). The other notes get the default
-    company from the ORM. A company already set (19.0.1.0.11) is kept.
+    beneficiary (customer note) or the issuer (vendor note). The other notes get the first
+    company. A company already set (19.0.1.0.11) is kept.
     """
     if not column_exists(cr, TABLE, "company_id"):
         create_column(cr, TABLE, "company_id", "int4")
@@ -36,4 +36,7 @@ def migrate(cr, version):
                AND note.company_id IS NULL
             """
         )
+    )
+    cr.execute(
+        SQL("UPDATE promissory_note SET company_id = (SELECT MIN(id) FROM res_company) WHERE company_id IS NULL")
     )
