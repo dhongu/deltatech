@@ -121,10 +121,10 @@ class TestPurchasePriceHistoryScreenshots(AccountTestInvoicingCommon, Screenshot
         ]
 
     def test_capture_fise(self):  # RO -> static/description/, pentru fișă
-        self.capture_screenshots(self._shots())
+        self.capture_screenshots(self._shots(), hide_systray=True)
 
     def test_capture_usage(self):  # EN -> static/description/en/, pentru readme/USAGE.md
-        self.capture_screenshots(self._shots(), lang="en_US")
+        self.capture_screenshots(self._shots(), hide_systray=True, lang="en_US")
 
     def _gif_steps(self):
         menu = self.env.ref("purchase.menu_purchase_root")

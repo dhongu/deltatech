@@ -36,8 +36,8 @@ Context operațional:
 - **Contabil** — postează facturile de furnizor, din care se calculează valorile.
 - **Administrator Odoo** — poate rula manual acțiunea planificată, în modul dezvoltator.
 
-Roluri recomandate pentru testare: un utilizator cu Achiziții: Administrator și modul dezvoltator activ
-(pentru Pasul 3).
+Roluri recomandate pentru testare: un utilizator cu Achiziții: Administrator (pentru Pasul 4) și unul
+cu rolul **Administrator** și modul dezvoltator activ (pentru Pasul 3).
 
 ## 4. Conturi și date implicate
 
@@ -99,8 +99,8 @@ Acțiuni planificate** → deschideți acțiunea → **Rulează manual**.
 
 **Achiziții → Produse → Produse** → deschideți produsul → tab **Achiziții**. Sub lista de furnizori apar
 **Preț achiziție minim**, **Preț achiziție maxim** și **Preț achiziție mediu**. Captura e făcută cu rol de
-Administrator Achiziții; pentru un simplu utilizator, câmpurile apar direct sub lista de furnizori, fără
-titlul **Facturi furnizor** și fără **Politică control**.
+Administrator Achiziții; pentru un simplu utilizator lipsesc titlul
+**Facturi furnizor** și **Politică control**, iar câmpurile apar sub **Descriere achiziție**.
 
 Câmpurile sunt **doar de citire**: le completează numai acțiunea planificată.
 
@@ -113,7 +113,7 @@ Pe ecran verificați:
 2. **Media** este media simplă a prețurilor de pe linii, nu media ponderată cu cantitățile: în exemplu
    (28 + 30 + 32) / 3 = 30,00, deși media ponderată ar fi 29,71.
 
-![Fișa produsului Ciment Portland 40 kg, tab Achiziții, secțiunea Facturi furnizor: Preț achiziție minim 28,00, Preț achiziție maxim 32,00 și Preț achiziție mediu 30,00, evidențiate cu bulinele 1, 2 și 3](../static/description/04_produs_preturi_achizitie.png)
+![Fișa produsului Ciment Portland 40 kg, tab Achiziții, sub setările Facturi furnizor: Preț achiziție minim 28,00, Preț achiziție maxim 32,00 și Preț achiziție mediu 30,00, evidențiate cu bulinele 1, 2 și 3](../static/description/04_produs_preturi_achizitie.png)
 
 #### Note de monografie și raportare
 
