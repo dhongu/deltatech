@@ -15,7 +15,7 @@ Firmele mici care produc fără rețetă (BoM) și fără ordine de fabricație 
 componentele folosite și să intre în stoc produsul obținut, la un cost corect. Modulul oferă un singur
 document, **Producție simplă**: lista componentelor consumate și a produselor obținute. La confirmare
 generează două transferuri (consum și recepție), iar produsul obținut intră în stoc la costul
-componentelor consumate, nu la costul lui curent de pe fișa de produs.
+componentelor consumate, nu la costul lui curent de pe fișa de produs (la metodele de cost AVCO și FIFO).
 
 ## 2. Bază legală și context
 
@@ -30,6 +30,7 @@ fiecărei firme, împreună cu contabilul.
 - **Contabil de gestiune** — verifică costul repartizat și valoarea recepției.
 - **Vânzări** — dacă este bifat *Crează produs și comanda vânzare*, primește oferta pentru produsul obținut.
   Opțiunea o văd doar membrii grupului *Comandă de vânzare in Simple Production*; la instalare, doar administratorul.
+  Utilizatorul care confirmă are nevoie și de drepturi de creare a produselor și a ofertelor.
 
 Roluri recomandate la testare: un utilizator cu drepturi de inventar și unul din grupul
 *Comandă de vânzare in Simple Production*.
@@ -49,19 +50,27 @@ alternativă (de exemplu duzină).
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_mrp_simple` (depinde de `stock_account` și `sale`).
-2. Creați cele două tipuri de operație, pentru consum și pentru recepție, cu locațiile de mai sus.
-3. Dacă produsele obținute pot avea preț 0, setați parametrul de sistem
+2. În **Inventar → Configurare → Gestiunea depozitului → Tipuri operații**, creați cele două tipuri de
+   operație, pentru consum și pentru recepție, cu locațiile de mai sus.
+3. Pe categoria produselor obținute, setați *Metodă de cost* la **Costul mediu (AVCO)** sau FIFO. La
+   **Preț standard**, stocul rămâne evaluat la costul de pe fișa produsului, nu la prețul de pe document.
+4. Dacă firma vrea note contabile pentru aceste transferuri, setați conturile pe locațiile de producție
+   (câmpul *Costul producției* de pe locație). Vedeți „Note de monografie și raportare”.
+5. Dacă produsele obținute pot avea preț 0, setați parametrul de sistem
    `deltatech_mrp_simple.allow_zero_cost` la `1` (**Setări → Tehnic → Parametri → Parametri sistem**, mod
    dezvoltator). Implicit este `0`: un produs obținut cu preț 0 blochează confirmarea.
-4. Pentru *Crează produs și comanda vânzare*, adăugați utilizatorul în grupul *Comandă de vânzare in Simple Production*
-   (**Setări → Utilizatori & Companii → Grupuri**).
+6. Pentru *Crează produs și comanda vânzare*, adăugați utilizatorul în grupul *Comandă de vânzare in Simple Production*
+   (**Setări → Utilizatori & Companii → Grupuri**, mod dezvoltator).
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Documentul nou
-**Inventar → Operații → Producție simplă → Nou.** Alegeți *Tip operație consum* și *Tip operație
+**Inventar → Operații → Producție simplă → Nou(ă).** Alegeți *Tip operație consum* și *Tip operație
 recepție*, data, și bifați *Validează consumul* și/sau *Validează recepția* (recepția este bifată
 implicit; când opțiunea nu e bifată, transferul rămâne de validat manual).
+
+**Atenție:** transferurile și notele lor primesc data confirmării, nu *Data* din document. Confirmați
+documentul în ziua producției.
 
 ![Formularul Producție simplă în Ciornă: tipurile de operație pentru consum și recepție, data și bifele Validează consumul și Validează recepția, ambele active](../static/description/01_document_nou.png)
 
@@ -72,6 +81,9 @@ adaugă mai multe componente deodată, cu aceeași cantitate
 unitatea lui de măsură de bază, iar *Valoare* = cantitatea convertită în unitatea de bază × cost. O
 cantitate în altă unitate (de exemplu 2 duzini) se convertește corect: 2 duzini la 10 lei/bucată
 înseamnă 240 lei.
+
+**Atenție:** când schimbați cantitatea unei linii de consum, unitatea revine la unitatea de bază a
+produsului. Completați întâi cantitatea, apoi alegeți unitatea. Verificați unitatea înainte de confirmare.
 
 ![Lista Consum a documentului: produsul Ouă, cantitatea 2 în unitatea Duzina, prețul unitar 1,20 și valoarea 28,80, calculată pe 24 de bucăți](../static/description/02_linii_consum.png)
 
@@ -96,12 +108,28 @@ disponibilă nu acoperă consumul, **Confirmă** afișează dialogul Odoo și se
 cu recepția, fără să se creeze transferuri noi.
 
 **Atenție:** recepția păstrează cantitatea și prețul de pe document, calculate pentru consumul întreg.
-Dacă alegeți **Fără restanță**, valoarea recepției rămâne mai mare decât a consumului real. În acest caz,
-apăsați **Abandonează**, aduceți componentele lipsă în stoc, apoi apăsați din nou **Confirmă**.
+Dacă alegeți **Fără restanță**, valoarea recepției rămâne mai mare decât a consumului real. Dacă alegeți
+**Creați restanță**, diferența rămâne până când validați transferul restant. Când tipul de operație nu
+întreabă (*Întotdeauna* sau *Niciodată*), dialogul nu apare, dar diferența există.
+
+Ca să consumați cantitatea întreagă:
+
+1. Apăsați **Abandonează** în dialog.
+2. Aduceți componentele lipsă în stoc.
+3. Deschideți transferul de consum din **Inventar → Operații → Transferuri**.
+4. Completați cantitatea întreagă pe linii și validați transferul.
+5. Reveniți la document și apăsați **Confirmă**. Se validează doar recepția.
+
+Nu este suficient să apăsați din nou **Confirmă** după ce ați adus stocul: transferul păstrează cantitatea
+rezervată la început, iar dialogul apare din nou.
 
 ![Dialogul Creați restanță? afișat peste document, cu butoanele Creați restanță, Fără restanță și Abandonează; documentul rămâne în Ciornă](../static/description/05_dialog_backorder.png)
 
 ### Pasul 5 — Produs final și ofertă (opțional)
+**Atenție:** când folosiți această opțiune, lăsați lista **Recepție** goală. Modulul adaugă singur linia
+produsului final, la costul întreg al componentelor. Dacă lista are deja linii cu preț, costul se
+înregistrează de două ori.
+
 Cu *Crează produs și comanda vânzare* bifat, **Confirmă** creează (sau actualizează) produsul final din
 *Nume produs final*, *Categorie produs* și *Unitate măsură*, îl adaugă ca produs obținut și creează o
 ofertă pentru *Client*, cu termenul de plată și lista de prețuri ale clientului. Costul produsului final
@@ -111,26 +139,34 @@ cantității finale. Oferta afișează butonul **MRP Simple**, care deschide doc
 ![Oferta pentru produsul final: clientul Cofetăria Dulce SRL, linia Tort aniversar premium și butonul MRP Simple evidențiat în partea de sus](../static/description/06_oferta_mrp_simple.png)
 
 ### Note de monografie și raportare
-Notele sunt generate de `stock_account`, doar dacă sunt îndeplinite ambele condiții:
+Notele sunt generate de `stock_account` și depind de două setări: *Evaluare stocuri* (pe categorie sau,
+implicit, pe companie) și contul de evaluare al locației de producție.
 
-- categoria produsului are evaluarea stocului automată (la livrare / recepție);
-- locația de producție a transferului are un cont de evaluare.
+| Evaluare stocuri | Locație cu cont | Rezultat |
+|---|---|---|
+| **Perpetuă (la facturare)** | da | o notă la validarea fiecărui transfer |
+| **Periodic (la închidere)** | da | valorile intră cumulat în nota de închidere a stocului |
+| oricare | nu | nicio notă pentru aceste transferuri |
 
 Contul de stoc vine din categoria produsului, iar contul pereche din locația de producție. Ca să obțineți
 conturi diferite la consum și la recepție, folosiți două locații de producție: una cu contul 601 pentru
-consum și una cu contul 711 pentru recepție. Cu o singură locație, ambele note folosesc același cont.
-Fără aceste condiții, transferurile schimbă valoarea stocului, dar nu creează note.
+consum și una cu contul 711 pentru recepție. Cu o singură locație, ambele note folosesc același cont, deci
+601 ar fi creditat la recepție sau 711 debitat la consum.
 
-Confirmați conturile cu contabilul firmei. Exemplu orientativ, cu planul de conturi RO și o categorie de materii prime / produse
-finite (OMFP 1802/2014); conturile efective depind de configurarea categoriei:
+Confirmați conturile cu contabilul firmei. Exemplu orientativ, cu planul de conturi RO
+(OMFP 1802/2014); conturile efective depind de configurarea categoriei și a locațiilor:
 
 | Transfer | Debit | Credit |
 |---|---|---|
 | Consum (2 duzini × 10 lei/bucată = 240 lei) | 601 (consum / producție) | 301 (stoc componentă) |
 | Recepție (produs obținut, la 240 lei) | 345 (stoc produs finit) | 711 (producție stocată) sau contul de producție configurat |
 
-Recepția este evaluată la prețul unitar repartizat pe document, deci valoarea ei este egală cu
-valoarea consumată.
+Mișcarea de recepție este evaluată la prețul unitar de pe document. Valoarea ei este egală cu valoarea
+consumată dacă toate condițiile de mai jos sunt îndeplinite:
+
+- consumul s-a făcut integral;
+- prețul unitar al produselor obținute nu a fost modificat manual;
+- componentele nu folosesc metoda FIFO (la FIFO, consumul ia costul loturilor de intrare, nu costul de pe linie).
 
 ## 7. Legături cu alte module / declarații
 
@@ -147,7 +183,7 @@ validarea transferurilor când opțiunea nu e bifată.
 
 - [ ] 2 duzini consumate dintr-o componentă cu unitatea de bază bucată mută din stoc 24 de bucăți.
 - [ ] *Valoare* pe linia de consum = cantitatea în unitatea de bază × costul (240 la 2 duzini × 10 lei).
-- [ ] Valoarea recepției este egală cu valoarea consumului, când consumul s-a făcut integral.
+- [ ] Valoarea recepției este egală cu valoarea consumului, în condițiile din „Note de monografie și raportare”.
 - [ ] A doua apăsare a lui **Confirmă** pe un document finalizat dă eroare, fără transferuri noi.
 - [ ] Cu *backorder* „Întreabă” și stoc parțial, documentul rămâne în Ciornă până la decizie, apoi
   **Confirmă** finalizează recepția.

@@ -65,9 +65,19 @@ class TestMrpSimpleScreenshots(AccountTestInvoicingCommon, ScreenshotCase or obj
         )
         cls.type_receipt = picking_type("Recepție producție", "RPS", production, cls.stock_location)
 
+        # cost mediu: altfel produsul obținut rămâne evaluat la costul standard, nu la cel repartizat
+        cls.category = env["product.category"].create({"name": "Cofetărie", "property_cost_method": "average"})
+
         def product(name, cost, price, qty):
             rec = env["product.product"].create(
-                {"name": name, "type": "consu", "is_storable": True, "standard_price": cost, "list_price": price}
+                {
+                    "name": name,
+                    "type": "consu",
+                    "is_storable": True,
+                    "categ_id": cls.category.id,
+                    "standard_price": cost,
+                    "list_price": price,
+                }
             )
             if qty:
                 env["stock.quant"]._update_available_quantity(rec, cls.stock_location, qty)
@@ -111,10 +121,11 @@ class TestMrpSimpleScreenshots(AccountTestInvoicingCommon, ScreenshotCase or obj
             auto_create_sale=True,
             partner_id=cls.partner.id,
             final_product_name="Tort aniversar premium",
-            final_product_category=env.ref("product.product_category_goods").id,
+            final_product_category=cls.category.id,
+            # produsul final adaugă singur linia de recepție
+            product_in_ids=[],
             final_product_uom_id=unit.id,
         )
-        cls.mrp_sale.compute_finit_price()
         cls.mrp_sale.sudo().do_transfer()
 
     def _form(self, rec):

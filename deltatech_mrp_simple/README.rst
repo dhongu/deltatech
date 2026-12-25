@@ -48,7 +48,9 @@ in proportion to their standard value (cost price times quantity), or to
 their quantity when none has a cost price. **Recompute prices** redoes
 the split; the *Unit Price* of a product obtained can also be changed by
 hand. The receipt enters the stock valuation at this price, not at the
-current cost of the product.
+current cost of the product. This applies to products with the *Average
+Cost (AVCO)* or *First In First Out (FIFO)* costing method: with
+*Standard Price*, the stock stays valued at the standard cost.
 
 **Zero cost check.** A product obtained with a unit price of 0 blocks
 the confirmation, unless the system parameter
@@ -81,6 +83,15 @@ Limitations
 
 - **Add lines** stays available after confirmation, although the lines
   of a confirmed document no longer change the transfers.
+- When the quantity of a consumed line changes, its unit goes back to
+  the unit of the product. Set the quantity first, then the unit.
+- The receipt keeps the full cost of the document when the consumption
+  is done only in part (with or without a backorder).
+- With **Create product & sale**, leave the *Receipt* list empty: the
+  final product is added at the full cost of the components, whatever
+  lines are already there.
+- The transfers take the date of the confirmation, not the *Date* of the
+  document.
 
 **Table of contents**
 
@@ -99,10 +110,10 @@ Open **Inventory > Operations > Simple Production** and click **New**.
    |Simple Production form in Draft with the two picking types and the
    validation options|
 
-2. In **Consume**, add the components with their quantity and unit of
-   measure (**Add lines** adds several at once). The value of a line is
-   the quantity, converted to the product unit, times the cost: 2 dozens
-   at 1.20 per unit are worth 28.80.
+2. In **Consume**, add the components with their quantity, then their
+   unit of measure (**Add lines** adds several at once). The value of a
+   line is the quantity, converted to the product unit, times the cost:
+   2 dozens at 1.20 per unit are worth 28.80.
 
    |Consume list with 2 dozens of a component valued at 28.80|
 
@@ -113,9 +124,9 @@ Open **Inventory > Operations > Simple Production** and click **New**.
    |Receipt list with the cost allocated to the product obtained and the
    Recompute prices button highlighted|
 
-4. Click **Confirm**. The consumption and receipt transfers are created
-   and validated, and open from the **Consume** and **Receipt** smart
-   buttons.
+4. Click **Confirm**. The consumption and receipt transfers are created,
+   validated when their option is ticked, and open from the **Consume**
+   and **Receipt** smart buttons.
 
    |Confirmed document with the Consume and Receipt buttons highlighted|
 
@@ -126,9 +137,9 @@ Open **Inventory > Operations > Simple Production** and click **New**.
 
    |Create Backorder dialog shown over the document|
 
-5. With **Create product & sale** ticked, **Confirm** also creates the
-   final product and a quotation for the client, which has the **MRP
-   Simple** smart button.
+5. With **Create product & sale** ticked, leave the **Receipt** list
+   empty. **Confirm** also creates the final product and a quotation for
+   the client, which has the **MRP Simple** smart button.
 
    |Quotation with the MRP Simple smart button highlighted|
 
