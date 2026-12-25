@@ -1,3 +1,9 @@
+## 19.0.1.4.0 (2026-12-25)
+
+- New setting per company, off by default: **Today's cost on undelivered lines**. The cost of the lines not entirely delivered or invoiced is updated when the order is confirmed, with the **Update Cost** button and by a scheduled action (installed inactive, with age limits for quotations and orders). A cost typed by hand is kept until the delivery.
+- With the setting on and the policy *Block the sale*, the price is checked against the cost of today when the order is confirmed.
+- A line whose cost went over the price after the sale can be edited, as long as the change does not touch the price or the cost (description, analytic distribution). Before, any change was refused.
+
 ## 19.0.1.3.8 (2026-12-24)
 
 - **Fix: the below-cost check no longer corrupts the net unit price of the line.** The check runs on every `write` of a line, including the one made by the price computation in the middle of a recomputation. There it read `price_reduce_taxexcl` and stored it as old subtotal / new quantity (221.11 instead of 331.66), which could then block a sale above cost. It happened when a flow wrote the quantity with `ignore_price_check` and the subtotal was read later without it. Prices already stored wrong are not corrected by the update.

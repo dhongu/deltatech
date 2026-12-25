@@ -22,6 +22,23 @@
                         <label for="sale_margin_limit_check_validate" class="o_light_label" />
                     </div>
                 </setting>
+                <setting
+                    id="sale_margin_current_cost_setting"
+                    company_dependent="1"
+                    help="Update the cost of the lines still to be delivered: on confirmation, with the Update Cost button and by the scheduled action, once you activate it."
+                >
+                    <field name="sale_margin_current_cost" />
+                    <div class="mt-2" invisible="not sale_margin_current_cost">
+                        <div>
+                            <label for="sale_margin_quotation_days" class="o_light_label me-2" />
+                            <field name="sale_margin_quotation_days" class="oe_inline" />
+                        </div>
+                        <div>
+                            <label for="sale_margin_order_days" class="o_light_label me-2" />
+                            <field name="sale_margin_order_days" class="oe_inline" />
+                        </div>
+                    </div>
+                </setting>
             </xpath>
         </field>
     </record>

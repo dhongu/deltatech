@@ -25,6 +25,8 @@ The comparison is made in the unit of the line. Example: at a cost of 3 per kg, 
 
 Click **Confirm**. On the **Warn only** policy, the order chatter receives one note listing the lines sold below cost and the margin of each. The note is written once, at confirmation, not on every price correction.
 
+If **Today's cost on undelivered lines** is on, the lines take the cost of today before the check, so the margin and the note show the current cost. To update the cost earlier or later, click **Update Cost** on the order. This button also replaces the costs typed by hand; the optional column **Manual cost** shows which lines have one.
+
 **Step 4 — Invoice**
 
 The same policy applies on the customer invoice line, so an invoice for an order sold below cost is created without error on **Warn only**.
