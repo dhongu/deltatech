@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase, tagged
+from odoo.tools import mute_logger
 
 
 def _refuse_unlink(self):
@@ -91,6 +92,7 @@ class TestCleanupFailures(TransactionCase):
                 pattern="REFUSED_%", max_date_days=1, dry_run=False, exclude_models=["business.%"]
             )
 
+    @mute_logger("odoo.addons.deltatech_actions.models.account_move")
     def test_xml_cleanup_counts_only_deleted(self):
         for _i in range(12):
             self.env["ir.attachment"].create(
