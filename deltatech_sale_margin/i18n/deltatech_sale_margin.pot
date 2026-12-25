@@ -898,3 +898,89 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.view_commission_update_purchase_price_form
 msgid "or"
 msgstr ""
+
+#. module: deltatech_sale_margin
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.sale_margin_sale_order
+msgid ""
+"Bring the undelivered lines to the cost of today. The costs typed by hand "
+"are replaced too."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_order_line__purchase_price_manual
+msgid "Manual cost"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_res_company__sale_margin_order_days
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_res_config_settings__sale_margin_order_days
+msgid "Orders newer than (days)"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_res_company__sale_margin_quotation_days
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_res_config_settings__sale_margin_quotation_days
+msgid "Quotations newer than (days)"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.actions.server,name:deltatech_sale_margin.cron_refresh_current_cost_ir_actions_server
+msgid "Sale: update the cost of the undelivered lines"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,help:deltatech_sale_margin.field_res_company__sale_margin_current_cost
+#: model:ir.model.fields,help:deltatech_sale_margin.field_res_config_settings__sale_margin_current_cost
+#: model:ir.model.fields,help:deltatech_sale_margin.field_sale_order__sale_margin_current_cost
+msgid ""
+"The cost of the sale order lines that are not entirely delivered or invoiced follows the cost of the product: it is updated when the order is confirmed, with the Update Cost button and by the scheduled action. A cost typed by hand is kept.\n"
+"With the policy Block the sale, the price is also checked when the order is confirmed."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,help:deltatech_sale_margin.field_sale_order_line__purchase_price_manual
+msgid ""
+"The cost of this line was typed by hand: it is not replaced by the cost of "
+"today."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,help:deltatech_sale_margin.field_res_company__sale_margin_order_days
+#: model:ir.model.fields,help:deltatech_sale_margin.field_res_config_settings__sale_margin_order_days
+msgid ""
+"The scheduled action updates only the confirmed orders newer than this. 0 = "
+"no order."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,help:deltatech_sale_margin.field_res_company__sale_margin_quotation_days
+#: model:ir.model.fields,help:deltatech_sale_margin.field_res_config_settings__sale_margin_quotation_days
+msgid ""
+"The scheduled action updates only the quotations newer than this. 0 = no "
+"quotation."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_res_company__sale_margin_current_cost
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_res_config_settings__sale_margin_current_cost
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_order__sale_margin_current_cost
+msgid "Today's cost on undelivered lines"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.sale_margin_sale_order
+msgid "Update Cost"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_margin.res_config_settings_view_form
+msgid ""
+"Update the cost of the lines still to be delivered: on confirmation, with "
+"the Update Cost button and by the scheduled action, once you activate it."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#. odoo-python
+#: code:addons/deltatech_sale_margin/models/sale.py:0
+msgid "You are not allowed to update the cost of the sale order lines."
+msgstr ""

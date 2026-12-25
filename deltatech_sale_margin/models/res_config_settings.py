@@ -29,3 +29,6 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="sale.margin_limit_check_validate",
         help="Check the price only when the order is confirmed, instead of on every change of a line.",
     )
+    sale_margin_current_cost = fields.Boolean(related="company_id.sale_margin_current_cost", readonly=False)
+    sale_margin_quotation_days = fields.Integer(related="company_id.sale_margin_quotation_days", readonly=False)
+    sale_margin_order_days = fields.Integer(related="company_id.sale_margin_order_days", readonly=False)
