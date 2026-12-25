@@ -1,3 +1,7 @@
+## 20.0.1.0.8 (2026-12-25)
+
+- Documentation: the printed invoice screenshot shows an obviously fictitious tax ID for the demo company.
+
 ## 20.0.1.0.7 (2026-12-17)
 
 - The gross and net weights on sale orders, purchase orders and invoices are

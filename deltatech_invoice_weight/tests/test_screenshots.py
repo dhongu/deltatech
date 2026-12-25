@@ -36,6 +36,9 @@ class TestInvoiceWeightScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
             raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         company = cls.prepare_ro_company(name="Demo Distribuție SRL")
+        # CUI cu cifra de control greșită: nu poate aparține unei firme reale, iar capturile
+        # documentelor tipărite îl arată (în manual și pe Odoo Apps).
+        company.partner_id.with_context(no_vat_validation=True).vat = "RO12345678"
         env = cls.env
         admin = env.ref("base.user_admin")
         admin.write({"company_ids": [(4, company.id)], "company_id": company.id})
