@@ -19,11 +19,14 @@ Report Packaging
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_report_packaging
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_report_packaging/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-27%20automated%20tests%20%C2%B7%2098%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_report_packaging
     :alt: 27 automated tests · 98% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Calculates packaging materials from invoiced product quantities and
 provides an aggregate packaging-material report from the invoice list.
@@ -52,7 +55,7 @@ Usage
 =====
 
 Set the packaging materials on the product, in the **Packaging
-materials** section of the product form. Each material takes two
+materials** section of the **Inventory** tab. Each material takes two
 quantities per unit: **Purchase quantity**, for the way the vendor packs
 the product, and **Sale quantity**, for the way it is packed when
 shipped to the customer. Leave one of them at zero for a material used
@@ -64,7 +67,16 @@ its own uses the ones of its category; a category that has none uses the
 ones of its parent, so a configuration set on a top category covers
 every subcategory under it. The materials of the product take precedence
 over the ones of the category and replace all of them at once, and the
-product form shows what it inherits as long as it has none of its own.
+product form says that it uses the materials of its category as long as
+it has none of its own.
+
+|Packaging materials of a product category: paper and PET, with a
+purchase and a sale quantity|
+
+|Packaging materials of a product, in the Inventory tab|
+
+The quantities have no unit of measure. Choose one unit for the whole
+company, such as the kilogram, and use it on every product.
 
 An empty configuration means *take the materials of the category*, so a
 product that uses no packaging material at all inside a category that
@@ -79,21 +91,39 @@ category applies at once to its products.
 
 On a customer or vendor invoice, the **Packaging materials** tab shows
 the quantity of each material, computed as the invoiced quantity
-multiplied by the quantity configured on the product — the purchase
-quantity on vendor bills and refunds, the sale quantity on customer
-invoices and credit notes. Materials with a zero quantity in that
-direction are not reported. The quantities are computed again when the
-invoice is posted.
+converted to the unit of the product and multiplied by the configured
+quantity — the purchase quantity on vendor bills and refunds, the sale
+quantity on customer invoices and credit notes. Materials with a zero
+quantity in that direction are not reported. The quantities are computed
+again when the invoice is posted.
+
+|Packaging materials tab of a customer invoice, with the Refresh button
+and the computed quantities|
+
+|Packaging materials tab of a vendor bill, computed with the purchase
+quantities|
 
 To correct a quantity, edit it — or delete the line — directly in the
-tab. The **Auto-update packaging materials** switch in the tab is unset
-automatically, and the validation of the invoice no longer overwrites
-what you entered. Press **Refresh** to discard the corrections, compute
-the quantities from the invoice lines again and put the invoice back
-under automatic update.
+tab. The **Auto-update packaging materials** switch, on the right of the
+tab, is unset automatically, and the validation of the invoice no longer
+overwrites what you entered. Press **Refresh** to discard the
+corrections, compute the quantities from the invoice lines again and put
+the invoice back under automatic update.
 
-To obtain the aggregate report, select several invoices in the list view
-and run the packaging-material report action.
+To obtain the aggregate report, select several invoices in the list
+view, choose **Actions > Packaging materials report** and click
+**Apply**. The report adds up all the selected documents: credit notes
+are added, not subtracted, and draft invoices are included. Run it
+separately for sales, purchases and credit notes.
+
+|Packaging materials report with the totals of the two selected
+invoices|
+
+.. |Packaging materials of a product category: paper and PET, with a purchase and a sale quantity| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_packaging/static/description/en/01_categorie_materiale.png
+.. |Packaging materials of a product, in the Inventory tab| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_packaging/static/description/en/02_produs_materiale.png
+.. |Packaging materials tab of a customer invoice, with the Refresh button and the computed quantities| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_packaging/static/description/en/03_factura_client.png
+.. |Packaging materials tab of a vendor bill, computed with the purchase quantities| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_packaging/static/description/en/04_factura_furnizor.png
+.. |Packaging materials report with the totals of the two selected invoices| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_packaging/static/description/en/05_raport.png
 
 Changelog
 =========
