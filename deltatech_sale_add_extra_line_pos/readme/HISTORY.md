@@ -1,3 +1,10 @@
+## 19.0.1.1.1 (2026-12-25)
+
+- [FIX] after a product is added, its line stays selected. The extra line was
+  left selected, so the quantity typed next changed the extra line: 1 drink and
+  3 deposits instead of 3 and 3. Refs #4891
+- Reload the open POS sessions after the update.
+
 ## 19.0.1.1.0 (2026-12-24)
 
 - [IMP] a refund started from a receipt brings the extra line together with its product: when the cashier sets the quantity to return, the quantity of the extra line is filled in, also for a partial return, for a second return of the same receipt and for several products with the same extra product. The cashier can still change it. Taking a product out of the return order takes its extra line out too. Fixes #4881

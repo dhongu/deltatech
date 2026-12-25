@@ -43,6 +43,11 @@ class TestPosExtraLine(TestPointOfSaleHttpCommon):
     def test_extra_line_follows_main_line(self):
         self.start_pos_tour("DeltatechExtraLinePosTour")
 
+    def test_main_line_stays_selected(self):
+        """#4891: the quantity typed after adding a product is applied to it, not to the extra line."""
+        self.juice.product_variant_id.barcode = "4891000000017"
+        self.start_pos_tour("DeltatechExtraLinePosSelectionTour")
+
     def test_cancelled_main_line_adds_no_extra(self):
         """POSEXTRA-001: no extra line when the main product addition is cancelled."""
         chair = self.env["product.template"].search(

@@ -7,6 +7,7 @@ import * as ReceiptScreen from "@point_of_sale/../tests/pos/tours/utils/receipt_
 import * as TicketScreen from "@point_of_sale/../tests/pos/tours/utils/ticket_screen_util";
 import {inLeftSide} from "@point_of_sale/../tests/pos/tours/utils/common";
 import {registry} from "@web/core/registry";
+import {scan_barcode} from "@point_of_sale/../tests/generic_helpers/utils";
 
 // "Bottled Water" adds "Bottle Deposit" with extra_qty = 2: the deposit line
 // follows the water quantity, and stays a single line.
@@ -37,7 +38,7 @@ registry.category("web_tour.tours").add("DeltatechExtraLinePosTour", {
             ProductScreen.checkOrderlinesNumber(2),
             // POSEXTRA-002: removing the main line removes its deposit too
             // (the first backspace sets it to 0, the second deletes it).
-            ProductScreen.clickOrderline("Bottled Water", "3"),
+            ProductScreen.selectedOrderlineHas("Bottled Water", "3"),
             ProductScreen.clickNumpad("⌫"),
             ProductScreen.selectedOrderlineHas("Bottled Water", "0"),
             ProductScreen.clickNumpad("⌫"),
@@ -115,7 +116,7 @@ registry.category("web_tour.tours").add("DeltatechExtraLinePosRefundTour", {
             Chrome.startPoS(),
             Dialog.confirm("Open Register"),
             ProductScreen.clickDisplayedProduct("Bottled Water"),
-            ProductScreen.clickOrderline("Bottled Water", "1"),
+            ProductScreen.selectedOrderlineHas("Bottled Water", "1"),
             ProductScreen.clickNumpad("3"),
             ProductScreen.orderLineHas("Bottle Deposit", "6"),
             ProductScreen.clickDisplayedProduct("Canned Juice"),
@@ -160,5 +161,50 @@ registry.category("web_tour.tours").add("DeltatechExtraLinePosRefundTour", {
             ProductScreen.clickNumpad("⌫"),
             ProductScreen.orderLineHas("Bottle Deposit", "-4"),
             ProductScreen.checkOrderlinesNumber(2),
+        ].flat(),
+});
+
+// #4891: the generated line is added last, but the product line stays selected,
+// so the quantity typed next is the one of the product. "Canned Juice" takes one
+// deposit for each piece.
+registry.category("web_tour.tours").add("DeltatechExtraLinePosSelectionTour", {
+    steps: () =>
+        [
+            Chrome.startPoS(),
+            Dialog.confirm("Open Register"),
+            // First addition: the deposit line is created.
+            ProductScreen.clickDisplayedProduct("Canned Juice"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "1"),
+            ProductScreen.clickNumpad("3"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "3"),
+            ProductScreen.orderLineHas("Bottle Deposit", "3"),
+            // Merged into the existing line: the old "3" is not continued.
+            ProductScreen.clickDisplayedProduct("Canned Juice"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "4"),
+            ProductScreen.clickNumpad("5"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "5"),
+            ProductScreen.orderLineHas("Bottle Deposit", "5"),
+            // Merged, after the deposit line was removed by hand: it is created again.
+            ProductScreen.clickOrderline("Bottle Deposit", "5"),
+            ProductScreen.clickNumpad("⌫"),
+            ProductScreen.selectedOrderlineHas("Bottle Deposit", "0"),
+            ProductScreen.clickNumpad("⌫"),
+            Order.doesNotHaveLine({productName: "Bottle Deposit"}),
+            ProductScreen.clickDisplayedProduct("Canned Juice"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "6"),
+            ProductScreen.clickNumpad("2"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "2"),
+            ProductScreen.orderLineHas("Bottle Deposit", "2"),
+            ProductScreen.checkOrderlinesNumber(2),
+            // Barcode scan of a product that brings a new extra line.
+            ProductScreen.clickNumpad("⌫"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "0"),
+            ProductScreen.clickNumpad("⌫"),
+            ProductScreen.orderIsEmpty(),
+            scan_barcode("4891000000017"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "1"),
+            ProductScreen.clickNumpad("3"),
+            ProductScreen.selectedOrderlineHas("Canned Juice", "3"),
+            ProductScreen.orderLineHas("Bottle Deposit", "3"),
         ].flat(),
 });
