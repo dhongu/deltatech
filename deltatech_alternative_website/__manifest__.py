@@ -6,7 +6,7 @@
 {
     "name": "Website Alternative Codes",
     "summary": "Show alternative code in website",
-    "version": "20.0.1.0.13",
+    "version": "20.0.1.0.14",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
