@@ -254,6 +254,17 @@ the synthetic stock account:
 Changelog
 =========
 
+20.0.1.0.3 (2026-12-25)
+-----------------------
+
+- Port of 19.0.1.0.3: at validation the cost of the disassembled product
+  is allocated on the actual cost (new field *Actual Cost Set*), so the
+  stock moves, the journal entry and the line values use the same total
+  (#3674).
+- Validated and cancelled reports and their lines can no longer be
+  created, modified or deleted directly; the state and the actual cost
+  change only through the workflow (#3675).
+
 20.0.1.0.2 (2026-12-17)
 -----------------------
 

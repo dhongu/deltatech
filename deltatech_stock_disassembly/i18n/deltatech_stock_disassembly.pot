@@ -1038,3 +1038,70 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_disassembly.report_stock_disassembly_document
 msgid "Within norm"
 msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid ""
+"A disassembly report is created in draft: it is validated with the Validate "
+"button."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid "A disassembly report that is not in draft cannot be modified: %s."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#: model:ir.model.fields,field_description:deltatech_stock_disassembly.field_stock_disassembly__source_cost_fixed
+msgid "Actual Cost Set"
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid "Lines cannot be added to a disassembly report that is not in draft."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid "Lines cannot be moved to a disassembly report that is not in draft."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#: model:ir.model.fields,help:deltatech_stock_disassembly.field_stock_disassembly__source_cost_fixed
+msgid ""
+"Set during validation, as soon as the actual cost of the disassembled "
+"product is known: from then on the cost is allocated on it, not on the "
+"estimate."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid ""
+"The fields %s are set by the validation workflow and cannot be changed "
+"directly."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid ""
+"The lines of a disassembly report that is not in draft cannot be deleted."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid ""
+"The lines of a disassembly report that is not in draft cannot be modified."
+msgstr ""
+
+#. module: deltatech_stock_disassembly
+#. odoo-python
+#: code:addons/deltatech_stock_disassembly/models/stock_disassembly.py:0
+msgid "This change of state is not allowed for the disassembly report."
+msgstr ""
