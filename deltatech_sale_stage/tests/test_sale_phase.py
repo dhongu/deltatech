@@ -1,5 +1,5 @@
-from odoo.exceptions import UserError
-from odoo.tests import common, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import common, new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -180,3 +180,87 @@ class TestSaleOrderInvoicedPhase(AccountTestInvoicingCommon):
         order.with_context(active_ids=[order.id, other.id]).write({"phase_id": self.phase_confirmed.id})
         self.assertEqual(order.note and "ran 1" in order.note, True)
         self.assertNotIn("ran", other.note or "")
+
+    def _invoiceable_order(self):
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "order_line": [(0, 0, {"product_id": self.service.id, "product_uom_qty": 1})],
+            }
+        )
+        order.action_confirm()
+        return order
+
+    def _user_without_sales_rights(self, login, group):
+        user = new_test_user(
+            self.env,
+            login=login,
+            groups=f"base.group_user,{group}",
+            company_id=self.env.company.id,
+            company_ids=[(6, 0, self.env.company.ids)],
+        )
+        with self.assertRaises(AccessError):
+            self.env["sale.order.phase"].with_user(user).search([])
+        return user
+
+    def test_invoice_post_without_phase_access(self):
+        # contabilul fără drepturi pe fazele comenzii poate valida factura
+        accountant = self._user_without_sales_rights("dt_accountant", "account.group_account_invoice")
+        order = self._invoiceable_order()
+        invoice = order._create_invoices()
+        self.env.flush_all()
+        self.env.invalidate_all()
+        invoice.with_user(accountant).action_post()
+        self.assertEqual(order.phase_id, self.phase_invoiced)
+
+    def test_picking_phase_without_phase_access(self):
+        # gestionarul fără drepturi pe Vânzări validează livrarea care mută comanda în faza tipului de operație
+        stock_user = self._user_without_sales_rights("dt_stock_user", "stock.group_stock_user")
+        product = self.env["product.product"].create({"name": "Test goods", "type": "consu"})
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner_a.id,
+                "order_line": [(0, 0, {"product_id": product.id, "product_uom_qty": 1})],
+            }
+        )
+        order.action_confirm()
+        picking = order.picking_ids
+        phase = self.env["sale.order.phase"].create({"name": "Prepared phase", "sequence": 5})
+        picking.picking_type_id.phase_id = phase
+        picking.move_ids.quantity = 1
+        picking.move_ids.picked = True
+        self.env.flush_all()
+        self.env.invalidate_all()
+        picking.with_user(stock_user).button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(order.phase_id, phase)
+
+    def _phase_action(self, code):
+        return self.env["ir.actions.server"].create(
+            {
+                "name": "Phase action",
+                "model_id": self.env["ir.model"]._get("sale.order").id,
+                "state": "code",
+                "code": code,
+            }
+        )
+
+    def test_phase_action_runs_as_current_user(self):
+        # acțiunea fazei rulează cu drepturile contabilului, nu cu cele ridicate pentru citirea fazei
+        accountant = self._user_without_sales_rights("dt_accountant_action", "account.group_account_invoice")
+        self.phase_invoiced.action_id = self._phase_action("record.write({'note': 'su=%s uid=%s' % (env.su, env.uid)})")
+        order = self._invoiceable_order()
+        invoice = order._create_invoices()
+        self.env.flush_all()
+        self.env.invalidate_all()
+        invoice.with_user(accountant).action_post()
+        self.assertEqual(order.phase_id, self.phase_invoiced)
+        self.assertIn(f"su=False uid={accountant.id}", order.note)
+
+    def test_phase_action_keeps_caller_sudo(self):
+        # apelantul sudo (ex. confirmarea din plata online) păstrează drepturile pentru acțiunea fazei
+        self.phase_confirmed.action_id = self._phase_action("record.write({'note': 'phase action ran'})")
+        order = self.env["sale.order"].create({"partner_id": self.partner_a.id})
+        order.with_user(self.env.ref("base.public_user")).sudo().set_phase("confirmed")
+        self.assertEqual(order.phase_id, self.phase_confirmed)
+        self.assertIn("phase action ran", order.note or "")
