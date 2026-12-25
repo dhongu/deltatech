@@ -100,3 +100,43 @@ class TestProductChatterUnlink(TransactionCase):
         message = self._post(template)
         template.with_user(self.user).unlink()
         self.assertFalse(message.exists())
+
+    def test_write_content_blocked_without_group(self):
+        for record in (self.template, self.variant):
+            message = self._post(record)
+            with self.assertRaises(AccessError):
+                message.with_user(self.user).write({"body": ""})
+            with self.assertRaises(AccessError):
+                message.with_user(self.user).write({"attachment_ids": [(5, 0, 0)]})
+            self.assertIn("Hello", str(message.body))
+
+    def test_write_content_allowed_with_group_or_sudo(self):
+        message = self._post(self.template)
+        message.sudo().write({"body": "Sudo"})
+        self.assertIn("Sudo", str(message.body))
+        self.user.group_ids = [(4, self.group.id)]
+        message.with_user(self.user).write({"body": "Edited"})
+        self.assertIn("Edited", str(message.body))
+
+    def test_write_content_other_models_not_restricted(self):
+        self.user.group_ids = [(4, self.env.ref("base.group_partner_manager").id)]
+        partner = self.env["res.partner"].create({"name": "Chatter Partner"})
+        message = partner.with_user(self.user).message_post(body="Hello", message_type="comment")
+        message.with_user(self.user).write({"body": "Edited"})
+        self.assertIn("Edited", str(message.body))
+
+    def test_activity_with_attachment_can_be_done(self):
+        """The standard moves the attachments of a completed activity on its message: not an edit by the user."""
+        activity = self.template.with_user(self.user).activity_schedule(
+            "mail.mail_activity_data_todo", user_id=self.user.id
+        )
+        attachment = (
+            self.env["ir.attachment"]
+            .with_user(self.user)
+            .create({"name": "a.txt", "raw": b"a", "res_model": "mail.activity", "res_id": activity.id})
+        )
+        activity.action_feedback(feedback="Done")
+        message = self.env["mail.message"].search(
+            [("model", "=", "product.template"), ("res_id", "=", self.template.id)], order="id desc", limit=1
+        )
+        self.assertEqual(message.attachment_ids, attachment)

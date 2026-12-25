@@ -40,6 +40,10 @@ What it does
 - Blocks direct record deletions of ``mail.message`` linked to products
   (e.g., via ORM/RPC, scripts, or third‑party modules) when the user
   lacks the group.
+- Blocks direct edits of the body or attachments of ``mail.message``
+  linked to products (ORM/RPC) when the user lacks the group.
+- Code that runs with superuser rights (``sudo``), such as the standard
+  flows of Odoo, is not restricted.
 
 How it works
 ------------
@@ -63,7 +67,10 @@ Usage
 
 1. Install the module.
 2. Assign the group to authorized users: Settings → Users & Companies →
-   Users → Access Rights → "Delete Product Chatter Messages".
+   Users → Access Rights → "Delete Product Chatter Messages". The
+   Products row is a single choice: selecting the group there replaces
+   *Create*. To keep both rights, add the user to the group from
+   Settings → Users & Companies → Groups (developer mode).
 3. Test on a product form’s chatter:
 
    - Without the group: deletion/edit of messages is blocked with an
@@ -79,6 +86,8 @@ Compatibility
 Notes
 -----
 
+- Deleting an attachment from its own icon in the chatter is not
+  restricted; the text of the message stays protected.
 - Restriction applies only to messages on ``product.template`` and
   ``product.product``. Other models are unaffected.
 - No data is modified beyond preventing unauthorized deletions/edits of
@@ -91,6 +100,15 @@ Notes
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-12-25)
+-----------------------
+
+- Direct edits of the content (body, attachments) of product chatter
+  messages through the ORM/RPC are now restricted to the security group,
+  like deletion and the chatter "Edit"/"Delete" actions. Sudo is not
+  restricted. Tests added.
+- Port of 19.0.1.0.5 (dhongu/deltatech#3420).
 
 20.0.1.0.3 (2026-10-22)
 -----------------------
