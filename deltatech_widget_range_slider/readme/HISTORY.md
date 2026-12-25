@@ -1,3 +1,8 @@
+## 19.0.1.1.1 (2026-12-25)
+
+- Fixed: `readonly` set in the view on the "to" field, as a fixed value or an expression, now
+  keeps its handle still. The "to" value is still saved when the field is not in the view.
+
 ## 19.0.1.1.0 (2026-12-12)
 
 - Value tooltip above the handles (`show_tooltip`), with one or two handles; with

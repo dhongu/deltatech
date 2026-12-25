@@ -145,8 +145,12 @@ by inheriting one, and name the "to" field with ``end_field``:
   used. A limit field at 0 is a limit (Odoo numeric fields are never
   empty).
 - When the limits conflict (minimum ≥ maximum) the track is disabled.
-- ``readonly`` on the widget's field shows the interval as text; a
-  read-only "to" field keeps its handle still.
+- ``readonly`` on the widget's field shows the interval as text. A "to"
+  field that is read-only on the model or in the view (also by an
+  expression, e.g. ``readonly="state != 'draft'"``) keeps its handle
+  still.
+- A hidden "to" field does not reliably lock the handle: to lock it,
+  keep the field visible or set ``readonly`` on the widget's field.
 - Typed values (``editable_tooltip``) follow the same rules as the
   handles: they snap to the step, stay within the limits, and "from"
   cannot pass "to". A text that is not a number is dropped and the
@@ -269,6 +273,13 @@ itself changes no view: use the fields of your own project (see
 
 Changelog
 =========
+
+19.0.1.1.1 (2026-12-25)
+-----------------------
+
+- Fixed: ``readonly`` set in the view on the "to" field, as a fixed
+  value or an expression, now keeps its handle still. The "to" value is
+  still saved when the field is not in the view.
 
 19.0.1.1.0 (2026-12-12)
 -----------------------

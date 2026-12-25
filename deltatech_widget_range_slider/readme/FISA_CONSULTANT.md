@@ -92,7 +92,9 @@ gradații cu 7 etichete), plus contactele **Brutăria Spicul**, **Cofetăria Dul
 
 3. Câmpurile din `end_field`, `min_field` și `max_field` se încarcă și dacă nu sunt în view. Puneți
    câmpul „până la” și ca un câmp obișnuit doar dacă utilizatorii trebuie să-l poată și tasta (cum
-   este **Livrare până la** în exemplu).
+   este **Livrare până la** în exemplu). Cu `readonly` pe acest câmp, fix sau prin expresie (de
+   ex. `readonly="state != 'draft'"`), mânerul lui nu se mișcă. Un câmp ascuns nu blochează
+   sigur mânerul: pentru blocare, lăsați câmpul vizibil sau puneți `readonly` pe câmpul „de la”.
 4. Dacă sunt date și o limită fixă, și una din câmp, se folosește cea mai strictă. Un câmp-limită cu
    valoarea 0 este o limită (câmpurile numerice Odoo nu sunt niciodată goale).
 
@@ -202,6 +204,8 @@ nouă.
   doar prin deschidere.
 - [ ] În lista editabilă, săgețile pe mâner nu mută selecția pe alt rând.
 - [ ] În citire (câmp `readonly` sau rând care nu e în editare, în listă) apare doar textul „de la – până la”.
+- [ ] Cu câmpul „până la” în view și `readonly` pe el, mânerul lui nu se mișcă (nici cu tastatura,
+  nici trăgând), iar mânerul „de la” se mișcă.
 - [ ] Pe telefon, zona de atingere a mânerelor are 44 px și se trag cu degetul.
 - [ ] Cu `show_tooltip`, valoarea apare deasupra mânerului la focus sau sub mouse și urmează mânerul.
 - [ ] Cu `editable_tooltip`, 12,3 tastat și Enter, la pas 0,5, dau 12,5; „de la” tastat peste
@@ -216,6 +220,7 @@ nouă.
 |---|---|---|
 | „<De la> nu poate fi mai mare decât <Până la>” | „Până la” a fost tastat sau calculat sub „de la” | Mutați unul din mânere sau corectați câmpul „până la” |
 | Șina e estompată și mânerele nu se mișcă | Limitele sunt în conflict (minim ≥ maxim), de ex. `max_field` are valoarea 0 | Completați câmpul-limită sau corectați `min` / `max` din view |
+| Mânerul „până la” nu se mișcă, dar „de la” se mișcă | Câmpul „până la” este doar în citire, pe model sau în view | Comportament normal; scoateți `readonly` dacă utilizatorul trebuie să-l modifice |
 | Mânerul stă la capătul șinei, dar textul arată altă valoare | Valoarea salvată e în afara limitelor curente | Mutați mânerul: valoarea nouă intră în limite |
 | Valoarea tastată în tooltip revine la cea veche | Textul nu conține un număr (ex. „abc”) | Tastați un număr; se acceptă atât virgula, cât și punctul zecimal |
 | Valoarea tastată în tooltip se schimbă după Enter | S-a aliniat la pas sau a fost oprită la limită / la celălalt mâner | Comportament normal; alegeți un pas mai mic dacă e nevoie de mai multă precizie |

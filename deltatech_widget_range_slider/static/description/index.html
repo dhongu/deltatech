@@ -162,8 +162,11 @@ and name the "to" field with <code class="border rounded px-2" style="font-famil
 <li>When a fixed limit and a field limit are both set, the stricter one is used. A limit field
   at 0 is a limit (Odoo numeric fields are never empty).</li>
 <li>When the limits conflict (minimum &#8805; maximum) the track is disabled.</li>
-<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> on the widget's field shows the interval as text; a read-only "to" field keeps
-  its handle still.</li>
+<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> on the widget's field shows the interval as text. A "to" field that is read-only
+  on the model or in the view (also by an expression, e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly="state != 'draft'"</code>)
+  keeps its handle still.</li>
+<li>A hidden "to" field does not reliably lock the handle: to lock it, keep the field visible or
+  set <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> on the widget's field.</li>
 <li>Typed values (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">editable_tooltip</code>) follow the same rules as the handles: they snap to the
   step, stay within the limits, and "from" cannot pass "to". A text that is not a number is
   dropped and the previous value comes back.</li>
@@ -307,6 +310,11 @@ changes no view: use the fields of your own project (see <em>Configuration</em>)
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<ul>
+<li>Fixed: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> set in the view on the "to" field, as a fixed value or an expression, now
+  keeps its handle still. The "to" value is still saved when the field is not in the view.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-12)</span></h2>
 <ul>
 <li>Value tooltip above the handles (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">show_tooltip</code>), with one or two handles; with
