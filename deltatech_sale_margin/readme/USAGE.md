@@ -8,7 +8,7 @@ Go to **Sales → Orders** and create a quotation. Add a product that has a purc
 
 As soon as you leave the price field, if the margin falls below the configured limit, the line is highlighted and a banner appears at the top of the order. The signal comes when the price is decided, not at confirmation, when it is too late.
 
-On the **Warn only** policy the banner states that the order can be confirmed, so nobody waits for an approval that does not exist. On the **Block the sale** policy, a user outside the exception group gets an error and cannot save the price.
+On the **Warn only** policy the banner states that the order can be confirmed, so nobody waits for an approval that does not exist. On the **Block the sale** policy, a user outside the exception groups gets an error when changing an existing line to a price below cost. A new order can be saved as a quotation, but not confirmed.
 
 The comparison is made in the unit of the line. Example: at a cost of 3 per kg, a 12 kg box costs 36, so a price of 30 per box is below cost.
 
@@ -23,7 +23,9 @@ The comparison is made in the unit of the line. Example: at a cost of 3 per kg, 
 
 **Step 3 — Confirm the order**
 
-Click **Confirm**. On the **Warn only** policy, the order chatter receives one note listing the lines sold below cost and the margin of each. The note is written once, at confirmation, not on every price correction.
+Click **Confirm**. On the **Block the sale** policy, a new order with a line below cost is refused with the message *You can not sell below the purchase price*. Correct the price, or ask a user from the exception groups to confirm the order. A line below cost added to a confirmed order is refused when you save it.
+
+On the **Warn only** policy, the order chatter receives one note listing the lines sold below cost and the margin of each. The note is written once, at confirmation, not on every price correction.
 
 If **Today's cost on undelivered lines** is on, the lines take the cost of today before the check, so the margin and the note show the current cost. To update the cost earlier or later, click **Update Cost** on the order. This button also replaces the costs typed by hand; the optional column **Manual cost** shows which lines have one.
 
@@ -31,7 +33,7 @@ If **Today's cost on undelivered lines** is on, the lines take the cost of today
 
 The same policy applies on the customer invoice line, so an invoice for an order sold below cost is created without error on **Warn only**.
 
-Delivery lines, services, loyalty rewards and website orders are not checked.
+Delivery lines, services, and loyalty rewards are not checked. New website and marketplace orders are not checked either, even when a salesperson confirms them: their price comes from the shop. Orders confirmed by the customer, by signature or online payment, are not stopped.
 
 **Step 5 — Check the cost on the customer invoice**
 

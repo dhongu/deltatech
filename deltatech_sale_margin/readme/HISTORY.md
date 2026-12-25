@@ -1,3 +1,8 @@
+## 19.0.1.4.1 (2026-12-25)
+
+- **Fix: on the policy *Block the sale*, a new order below cost could be confirmed by a user without the right to sell below cost** (dhongu/deltatech#4925). Only the change of an existing line was refused. The new order is still saved as a quotation, but its confirmation is refused; a line below cost added to a confirmed order is refused when it is saved. A free line of a product that has a cost counts as below cost.
+- Not affected: prices entered or accepted by a user with the right, website and marketplace orders (also when a salesperson confirms them), orders confirmed by the customer (signature or online payment) or settled in the Point of Sale, and the quotations created before this update. A cost that went up after the quotation does not stop the confirmation, as before.
+
 ## 19.0.1.4.0 (2026-12-25)
 
 - New setting per company, off by default: **Today's cost on undelivered lines**. The cost of the lines not entirely delivered or invoiced is updated when the order is confirmed, with the **Update Cost** button and by a scheduled action (installed inactive, with age limits for quotations and orders). A cost typed by hand is kept until the delivery.
