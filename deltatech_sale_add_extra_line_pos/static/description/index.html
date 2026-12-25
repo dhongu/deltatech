@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Sale Add Extra Line - Point of Sale <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Extension</span></h2>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">The <strong>deltatech_sale_add_extra_line_pos</strong> module is an Odoo addon that extends the Point of Sale (POS) functionality to automatically add extra product lines to POS orders based on configured products. This module is a specialized extension of the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_add_extra_line</code> module, specifically designed for the Point of Sale system.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Features</span></h2>
@@ -70,6 +79,12 @@
 </li>
 <li>
 <p><strong>Line Consolidation</strong>: If an extra product is referenced by multiple products in the cart, the module consolidates them into a single line with the aggregated quantity</p>
+</li>
+<li>
+<p><strong>Refunds</strong>: When a receipt is refunded, the quantity to return of the extra product is filled in from the quantity of the returned products, also for partial returns</p>
+</li>
+<li>
+<p><strong>Manual Lines</strong>: A line of the extra product added by the cashier, for example empty bottles brought back by the customer, stays separate from the generated line and keeps its quantity</p>
 </li>
 <li>
 <p><strong>Session Processing</strong>: When the POS session is closed, the extra product information is properly transferred to the backend for order processing</p>
@@ -97,8 +112,114 @@ alongside the rest of the Terrabit POS suite and the official Romanian fiscal co
 without any overlap:</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">deltatech_pos</span><div>/ <strong>deltatech_pos_base</strong> &#8212; print fiscal receipts and drive cash management on a certified cash register</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">deltatech_ecr_connect</span><div>&#8212; shared fiscal document model, ECR format converter and Terrabit Connect sender</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">deltatech_pos_stock</span><div>&#8212; shows available stock directly in the POS interface</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">deltatech_pos_price_sync</span><div>&#8212; pushes live product price changes to already open POS sessions</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">deltatech_pos_fix</span><div>&#8212; corrects POS total calculation for tax-included fiscal position mapping</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">l10n_ro_pos_fiscal_compliance</span><div>&#8212; AMEF fiscal receipt tracking, Z report reconciliation and session blocking</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">l10n_ro_anaf_d394_pos</span><div>&#8212; reports POS fiscal receipts in the D394 (op. 2) declaration to ANAF</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">l10n_ro_pos_returns</span><div>&#8212; dedicated return invoice and cash register line for every POS return</div></div></div></li></ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Step 1 &#8212; Set the extra product</strong></p>
+<ol>
+<li>Open the main product from <strong>Point of Sale &#8594; Products &#8594; Products</strong>.</li>
+<li>On the <strong>Sales</strong> tab, group <strong>Extra Line</strong>, select the <strong>Extra Product</strong>.</li>
+<li>Enter the <strong>Extra Qty</strong>: the quantity of the extra product for one unit of the main product.</li>
+<li>Make sure that the extra product can be sold and is available in the point of sale. If the point of
+   sale is limited to some categories, the extra product must be in one of them. If not, the register
+   does not add it.</li>
+<li>Reload the registers that are already open.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form, Sales tab, with the Extra Product and Extra Qty fields highlighted" src="en/01_configurare_produs.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form, Sales tab, with the Extra Product and Extra Qty fields highlighted</span>
+  </div>
+</div>
+<p><strong>Step 2 &#8212; Add the product to the order</strong></p>
+<p>Click the product or scan its barcode. The register adds the line of the extra product below it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Register order with a bottle of water and the deposit line added automatically" src="en/02_adaugare_produs.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Register order with a bottle of water and the deposit line added automatically</span>
+  </div>
+</div>
+<p><strong>Step 3 &#8212; Change the quantity</strong></p>
+<p>Change the quantity of the main product. The register calculates the quantity of the extra line again. If more products
+use the same extra product, the order has only one extra line, with the total quantity.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Register order with two drinks and one deposit line with the total quantity" src="en/03_modificare_cantitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Register order with two drinks and one deposit line with the total quantity</span>
+  </div>
+</div>
+<p><strong>Step 4 &#8212; Remove a product</strong></p>
+<p>Remove the main product. The quantity of the extra line decreases. If no other product needs the extra line, the register
+removes it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Register order after the water was removed: the deposit line follows the remaining product" src="en/04_stergere_linie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Register order after the water was removed: the deposit line follows the remaining product</span>
+  </div>
+</div>
+<p><strong>Step 5 &#8212; Return products from a receipt</strong></p>
+<ol>
+<li>Open <strong>Orders</strong>, select the <strong>Paid</strong> filter and select the receipt.</li>
+<li>Select the main product and enter the quantity to return. The register fills in the quantity of the extra line. You can
+   change it.</li>
+<li>Click <strong>Refund</strong>.</li>
+</ol>
+<p>If the receipt has a return that is not paid yet, finish that return first. Until then, the register does not add the extra
+line to a second return.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Paid receipt with one bottle to return and the deposit quantity filled in automatically" src="en/05_retur_de_pe_bon.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Paid receipt with one bottle to return and the deposit quantity filled in automatically</span>
+  </div>
+</div>
+<p><strong>Step 6 &#8212; Take the payment</strong></p>
+<p>Take the payment as usual. The extra product is a separate line, with its own price and tax.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Payment screen with the total that includes the deposits" src="en/06_plata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Payment screen with the total that includes the deposits</span>
+  </div>
+</div>
+<p><strong>Lines added by the cashier</strong></p>
+<p>The cashier can also add the extra product by hand, for example with a negative quantity for empty bottles. This line stays
+separate and keeps its quantity.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<ul>
+<li>Port of 19.0.1.1.0: a refund started from a receipt brings the extra line together with its
+  product, also for a partial return, for a second return of the same receipt and for several
+  products with the same extra product. The cashier can still change it (#4881).</li>
+<li>A line of the extra product added by the cashier (for example empty bottles brought back)
+  keeps its quantity and is not merged with the generated line (#4882).</li>
+<li>New technical field <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">is_extra_line</code> on the POS order line. A migration flags the extra lines
+  of the existing receipts, based on the current configuration of the products.</li>
+<li>Reload the open POS sessions after the update.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-22)</span></h2>
 <ul>
 <li>Listed on Odoo Apps as <em>POS Auto Extra Lines</em> (was <em>POS Add Extra Line</em>). The technical name <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_add_extra_line_pos</code> does not change.</li>
