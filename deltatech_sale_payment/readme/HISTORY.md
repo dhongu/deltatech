@@ -1,3 +1,8 @@
+## 20.0.1.3.7 (2026-12-25)
+
+- Documentation: a fully paid quotation is confirmed even when it asks for an online signature and is not signed; the
+  consultant sheet said it stayed a quotation. Screenshots refreshed.
+
 ## 20.0.1.3.6 (2026-12-05)
 
 - Fixed SALEPAY-009: *Confirm* or *Add* with the amount 0 closed the wizard without any message
