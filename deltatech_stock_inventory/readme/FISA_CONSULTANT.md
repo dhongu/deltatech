@@ -26,7 +26,7 @@ validare, valoarea efectiv înregistrată. Totalurile apar pe document. Manageru
 câți lei înseamnă plusurile și minusurile înainte de a le înregistra, nu doar după.
 
 În jurul inventarului, modulul mai adaugă:
-- amplasamente manuale pe produs (raft / rând / etaj / casetă), pe fiecare depozit;
+- amplasamente manuale pe produs (raft / rând / poliță / cutie), pe fiecare depozit;
 - afișarea stocului pe depozite în kanban-ul de produse;
 - un drept separat pentru cine poate modifica cantitățile;
 - confirmarea rapidă a stocului unui produs;
@@ -119,7 +119,12 @@ Date minime pentru demo (folosite și în capturi):
    - grupul „Unire documente inventar" celor care unesc inventare.
 4. **Amplasamente manuale** (opțional, recomandat când **nu** folosiți reguli de depozitare): în
    **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**, bifați **Afișează câmpurile de
-   amplasare manuală**. Pe produs apar câmpurile Raft / Rând / Etaj / Casetă, pe fiecare depozit.
+   amplasare manuală**. Pe produs apar câmpurile **Raft / Rând / Poliță / Cutie**, pe fiecare depozit
+   (captura de la pasul 12). Cu setarea debifată, câmpurile nu apar pe niciun formular de produs.
+   - Tabelul pe depozite apare doar cu cel puțin două depozite în companie.
+   - **La actualizare** de la o versiune mai veche (înainte de 20.0.2.10.16), setarea se bifează
+     automat: câmpurile erau vizibile mereu și rămân vizibile. O bază care vine de la 19.0.2.10.8 sau
+     mai nou își păstrează setarea. La o instalare nouă, setarea este debifată.
 5. **Afișarea stocului în kanban** (doar cu cel puțin două depozite în companie): pe fiecare depozit
    (**Inventar → Configurare → Depozite**), câmpul **Afișare stoc în kanban** are trei valori:
    - *Toate* — stocul întregului depozit;
@@ -219,6 +224,13 @@ Alte acțiuni utile:
 - un produs găsit fizic, dar lipsă din listă, se adaugă ca linie nouă; **Prețul** ei se propune tot
   din costul produsului în compania inventarului. Modulul respinge a doua linie pentru aceeași
   combinație produs / locație / lot / pachet / proprietar.
+
+**Căutarea după Diferență.** Câmpul **Diferență** se compară cu valoarea cerută (egal, diferit, mai mic,
+mai mare, în listă), cu rotunjirea unității de măsură a produsului; o valoare goală înseamnă 0. Căutarea
+funcționează doar în liniile unui document de inventar, dintr-un filtru definit de un modul sau de o
+integrare care transmite documentul. Din **Filtru personalizat...**, Odoo refuză regula cu mesajul
+„Operator neacceptat pe Diferență…” (secțiunea 9). În listă, liniile cu diferență se recunosc după
+culoarea roșie, iar lista completă a diferențelor este în raportul de la pasul 8.
 
 ![Liniile după numărare: minus pe Șurub M8, plus pe Vopsea albă 5L](screenshots/05_linii_numarate.png)
 
@@ -361,6 +373,16 @@ Accesați **Inventar → Produse → Produse din depozit**, deschideți produsul
 
 **Confirmă** creează și validează un inventar fără diferențe, adică o confirmare că stocul faptic e
 egal cu cel scriptic. Pentru cantitățile deja inventariate în ziua curentă nu se mai creează linii.
+
+Tot pe formularul din **Produse din depozit**:
+- butonul **Disponibil** (*On Hand*) arată stocul și deschide cantitățile pe locații. Apare la orice
+  produs cu **Urmărește stocul** bifat;
+- un produs creat de aici sau din câmpurile de produs ale inventarului este un bun cu stoc urmărit:
+  **Tip produs** = **Bunuri**, cu **Urmărește stocul** bifat;
+- tabelul **Stoc** arată amplasamentul manual pe depozite, dacă setarea de la secțiunea 5, punctul 4
+  este bifată.
+
+![Formularul Produse din depozit pentru Vopsea albă 5L: butonul Disponibil cu 22,00 Unități și tabelul Stoc cu Raft R2, Rând 3, Poliță B, Cutie 12 marcate; Urmărește stocul bifat](screenshots/17_produs_din_depozit.png)
 
 ![Asistentul de confirmare a stocului](screenshots/13_confirmare_stoc.png)
 
@@ -520,6 +542,14 @@ referă.
 - [ ] Referința notei contabile și a mișcărilor este numele documentului de inventar.
 - [ ] Pe un inventar cu mai multe locații, raportul **Diferențe inventar** arată fiecare minus o
       singură dată, sub locația lui.
+- [ ] Într-un filtru care transmite documentul de inventar, **Diferență** diferită de 0 dă doar liniile cu
+      plus sau minus (pe demo: Șurub M8 și Vopsea albă 5L), iar **Diferență** = 0 doar Diblu 8 mm.
+- [ ] Butonul **Disponibil** apare pe formularul din **Produse din depozit** la un produs cu **Urmărește
+      stocul** bifat și lipsește la un serviciu. Un produs nou creat de acolo are **Tip produs** =
+      **Bunuri** și **Urmărește stocul** bifat.
+- [ ] Cu **Afișează câmpurile de amplasare manuală** bifată, produsul arată **Raft / Rând / Poliță /
+      Cutie**; cu setarea debifată, câmpurile dispar. După actualizarea de la o versiune mai veche de
+      20.0.2.10.16, setarea este bifată.
 - [ ] Kanban-ul de produse arată stocul pe depozite doar cu cel puțin două depozite în companie.
 - [ ] **Reaprovizionare**: **Grupare** conține numele companiei, codul depozitului și data. Două
       reaprovizionări din aceeași zi și din același depozit ajung pe același transfer. După ce
@@ -545,12 +575,14 @@ referă.
 | „The company of the merged inventory must match the company of the selected inventories." | **Companie** din asistentul de unire diferă de compania documentelor | Alegeți în asistent compania documentelor selectate |
 | „The selected location belongs to a different company." | **Locație** din asistentul de unire aparține altei companii | Alegeți o locație a companiei documentelor sau goliți câmpul |
 | „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | Pe referința din **Grupare** există deja o mutare executată pentru același produs, în același depozit și aceeași companie. Mutările altor depozite sau companii nu declanșează mesajul | Schimbați **Grupare** sau așteptați ziua următoare |
+| „Operator neacceptat pe Diferență 'Linie Inventar'…" la **Filtru personalizat...** | Odoo verifică regula fără să transmită documentul de inventar, iar **Diferență** se poate căuta doar într-un document | Folosiți raportul **Diferențe inventar** sau culoarea roșie a liniilor. Filtrul se poate adăuga printr-un modul |
+| Câmpurile Raft / Rând / Poliță / Cutie nu apar pe produs | Setarea **Afișează câmpurile de amplasare manuală** este debifată sau firma are un singur depozit | Bifați setarea în **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**. Cu un singur depozit, tabelul pe depozite nu se afișează |
 | Validarea nu produce notă contabilă | Evaluare manuală pe categorie sau lipsa contului de pierderi pe locația de ajustare | Setați evaluarea automatizată și **Cont pierderi** pe **Inventory adjustment** |
 
 ## 10. Capturi de ecran
 
 Capturile (`readme/screenshots/`) se generează automat din `tests/test_screenshots.py`, cu mixinul
-`ScreenshotCase` din `l10n_ro_doc_screenshots` (import defensiv). Sunt în **limba română**, pe
+`ScreenshotCase` din `deltatech_doc_screenshots` (import defensiv). Sunt în **limba română**, pe
 compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din secțiunea 4.
 
 | # | Fișier | Conținut |
@@ -571,6 +603,7 @@ compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din sec�
 | 14 | `14_kanban_stoc_depozite.png` | Kanban de produse cu stocul pe `WH` / `WH2` |
 | 15 | `15_reaprovizionare_grupare.png` | Asistentul de reaprovizionare, cu **Grupare** |
 | 16 | `16_anulare_inventar.png` | Inventarul **Not ok** În desfășurare, cu butonul **Anulează inventar** |
+| 17 | `17_produs_din_depozit.png` | Pasul 12: formularul din **Produse din depozit**, cu butonul **Disponibil** și amplasamentul manual |
 
 Orele din interfață și din PDF pot diferi între capturi: browserul care le generează rulează pe alt
 fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al utilizatorului.
@@ -578,7 +611,7 @@ fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al ut
 Regenerare:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_stock_inventory,l10n_ro,l10n_ro_doc_screenshots \
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_stock_inventory,l10n_ro,deltatech_doc_screenshots \
     --test-tags=fise_screenshots --stop-after-init --http-port=8987 --gevent-port=8988
 ```
 
