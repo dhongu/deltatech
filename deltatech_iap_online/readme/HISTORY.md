@@ -1,3 +1,12 @@
+## 20.0.1.3.1 (2026-12-25)
+
+- Users who are not administrators can no longer set the status, the control fields (request token, callback
+  URL, database, company, credits) or an activation when they create a request.
+- Only a request prepared by the module is sent again after 10 minutes. A request still waiting at the moment of
+  the upgrade is not sent again: start it once more.
+- A usage entry (*Done*) is created by server code with superuser rights or by an administrator.
+- Port of 19.0.1.3.2.
+
 ## 20.0.1.3.0 (2026-12-03)
 
 Port of 19.0.1.3.0 (deltatech#4495):

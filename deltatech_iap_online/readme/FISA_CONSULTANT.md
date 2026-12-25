@@ -7,7 +7,7 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 **Utilizator principal:** Administratorul bazei Odoo (consultantul care face implementarea)
 **Prioritate:** 🟡 Medie (modul de bază, fără ecrane pentru utilizatorii obișnuiți; e cerut de
 fiecare serviciu Terrabit pentru Odoo Online)
-**Versiune descrisă:** 20.0.1.1.0 (cu meniul **Setări → Credite Terrabit** și consumul de credite)
+**Versiune descrisă:** 20.0.1.3.1 (cu meniul **Setări → Credite Terrabit**, consumul de credite și câmpurile de control rezervate administratorilor)
 
 ---
 
@@ -44,7 +44,10 @@ operațional:
   contului) și cererile (URL-ul de callback).
 - **Utilizator intern** — nu vede niciun ecran al modulului (nici meniul **Credite Terrabit**); prin butoanele modulelor de serviciu
   creează cereri, pe care nu le poate citi. Un modul de serviciu le dă utilizatorilor săi drept de
-  citire pe serviciu când butoanele lui au nevoie de token.
+  citire pe serviciu când butoanele lui au nevoie de token. La creare poate completa doar serviciul,
+  tipul cererii, datele de intrare și documentul: starea, tokenul, URL-ul de callback, datele companiei,
+  rezultatul și creditele le completează modulul. Dacă le setează el, sau dacă încearcă o cerere de
+  activare (`register`), primește eroare de acces. Doar administratorii pot crea astfel de cereri.
 
 Roluri recomandate pentru testare:
 - un utilizator **administrator**: fără modul dezvoltator pentru **Setări → Credite Terrabit**, cu
@@ -163,8 +166,8 @@ butonul de coloane opționale, din dreapta antetului).
    cererile încă în așteptare (*Sent*) apar cu albastru; restul au starea *Done*. Activările
    (`register`) sunt mai jos în listă, la data activării.
 2. **Verificați** — fiecare activare (`register`) și fiecare actualizare de credite (`balance`) are
-   starea *Done*; o cerere rămasă *Sent* mai mult de 10 minute a fost retrimisă o singură dată,
-   automat; o eroare repetată la toate cererile indică o problemă de cont, nu de document.
+   starea *Done*; o cerere pregătită de modul și rămasă *Sent* mai mult de 10 minute a fost retrimisă
+   o singură dată, automat; o eroare repetată la toate cererile indică o problemă de cont, nu de document.
 3. **Filtrați** — din căutare, filtrele **Erori** și **În așteptare** restrâng lista. Lista nu are
    buton de creare: cererile se nasc doar din butoanele serviciilor.
 
@@ -243,7 +246,9 @@ modul.
   activare), apoi trimiterea prin webhook, doar dacă serviciul e activ;
 - primirea răspunsului: starea cererii, eroarea, soldul de credite, creditele consumate și cele
   rămase după cerere (dacă serverul le trimite) și, la activare, tokenul contului;
-- retrimiterea, o singură dată, a unei cereri rămase fără răspuns 10 minute după creare.
+- retrimiterea, o singură dată, a unei cereri rămase fără răspuns 10 minute după creare. Se retrimit
+  doar cererile pregătite de modul (câmpul **Pregătită**). O cerere aflată în așteptare în momentul
+  actualizării la 20.0.1.3.1 nu se mai retrimite singură: porniți-o din nou din butonul serviciului.
 
 **Ce rămâne manual:**
 - activarea serviciului (**Activează**) și cumpărarea creditelor pe pagina serverului;
@@ -275,6 +280,8 @@ modul.
 - [ ] Butonul **Consum credite** de pe serviciu deschide lista cu filtrele **Serviciu** și **Taxate**.
 - [ ] Un utilizator intern fără drepturi de administrare nu vede meniurile **Credite Terrabit** și
       **Servicii Terrabit**, dar poate porni cereri din modulul de serviciu.
+- [ ] Același utilizator nu poate crea o cerere de activare (`register`) și nici una cu starea, tokenul
+      sau creditele completate: primește eroare de acces.
 - [ ] În **Cereri** nu rămân cereri *Sent* mai vechi de 10–15 minute (ar indica un server
       inaccesibil).
 
@@ -290,7 +297,7 @@ server, care nu se traduc).
 | The service is not active yet: Settings > Terrabit Credits > Services and Credits (în coloana **Eroare** a cererii; meniul este **Setări → Credite Terrabit → Servicii și credite**) | Cererea a pornit dintr-un document înainte de activarea serviciului, sau **Actualizează creditele** a fost apăsat înainte să sosească tokenul (activare eșuată sau încă în curs). | Verificați în **Cereri** că activarea (`register`) are starea *Done*; dacă are *Error*, apăsați **Activează din nou**. Apoi porniți din nou cererea. |
 | The answer has no account token (pe o cerere `register`) | Serverul a răspuns la activare fără token; tokenul existent nu se șterge. | Încercați **Activează din nou**; dacă persistă, contactați Terrabit. |
 | Mesaj al serviciului în coloana **Eroare** (ex. Invalid CUI) | Serverul a respins datele de intrare ale cererii. | Corectați datele pe documentul indicat de **Model document** / **ID document** și porniți din nou cererea. |
-| Cererea rămâne *Sent* | Serverul nu a răspuns (inaccesibil sau fără callback către bază). | Așteptați retrimiterea automată de la 10 minute; dacă rămâne *Sent*, verificați **URL server** și accesul serverului la adresa bazei. |
+| Cererea rămâne *Sent* | Serverul nu a răspuns (inaccesibil sau fără callback către bază). | Așteptați retrimiterea automată de la 10 minute (doar pentru cererile pregătite de modul; una rămasă de dinaintea actualizării la 20.0.1.3.1 se pornește din nou din butonul serviciului); dacă rămâne *Sent*, verificați **URL server** și accesul serverului la adresa bazei. |
 | **Consum credite** e gol („Încă nu s-au consumat credite”), deși serviciul a răspuns | Cererile au primit răspuns înainte de versiunea 20.0.1.1.0, sau serverul nu a trimis costul răspunsului; fără cost, cererea nu intră sub filtrul **Taxate**. | Actualizați modulul; consumul se înregistrează de la următoarele răspunsuri. Dacă și cererile noi au **Credite consumate** 0,000 deși **Credite rămase** scade, contactați Terrabit. |
 
 ## 10. Capturi de ecran
@@ -325,6 +332,8 @@ fiecare limbă (`ro`, apoi `en`).
 
 ## 11. Observații pentru manual
 
+- O înregistrare de consum cu starea *Done* (cu cost și sold) o creează doar un modul de serviciu, din
+  cod, sau un administrator. Un utilizator intern nu o poate crea de mână.
 - Explicați întâi de ce există modulul (Odoo Online nu permite cod Python, deci prelucrarea se face
   pe serverul Terrabit) și ce date ies din bază; clientul trebuie să le cunoască înainte de
   activare.
