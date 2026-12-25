@@ -22,3 +22,4 @@ from . import test_inventory_cancel_quants
 from . import test_inventory_reset_done
 from . import test_inventory_company_price
 from . import test_inventory_merge_company
+from . import test_reserved_pickings
