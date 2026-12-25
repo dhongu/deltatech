@@ -4,10 +4,14 @@
   "features": [
     "DDS references and geolocation by lot",
     "Printed on delivery slip and invoice",
-    "5-year register and TRACES check",
-    "Carried through manufacturing"
+    "5-year register and TRACES check"
   ],
-  "max_features": 4,
+  "max_features": 3,
   "eu": true,
-  "screenshot": {"file": "static/description/en/11_aviz_dds.png", "crop": [0, 290, 520]}
+  "screenshot": {
+    "file": "static/description/en/11_aviz_dds.png",
+    "crop": [0, 290, 520]
+  },
+  "scene": "lemn",
+  "edition": "community"
 }
