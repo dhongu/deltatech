@@ -29,15 +29,26 @@ noii date. La validare, prețurile se reconvertesc din nou dacă data cursului s
 
 - **Codul fiscal, art. 281–282** — exigibilitatea intervine la livrare; dacă factura se emite înainte
   de livrare, la data facturii.
-- **HG 1/2016, Titlul VII, pct. 35** — alin. (1): „ultimul curs comunicat” este cursul din ziua bancară
-  precedentă; alin. (2): la regularizarea avansului se păstrează cursul facturii de avans (exemplul nr. 1).
+- **HG 1/2016, Titlul VII, pct. 35** — alin. (1): „ultimul curs comunicat” este cursul comunicat pentru ziua anterioară;
+  alin. (2): la regularizarea avansului se păstrează cursul facturii de avans (exemplul nr. 1).
 
-Data cursului este data facturii sau, când toate bunurile au fost livrate într-o singură zi anterioară
-datei facturii (modul `sale_stock`), data livrării. Modulul folosește cursul pe care Odoo îl aplică la
+Data cursului este data facturii sau, cu modulul `sale_stock`, data livrării, când toate livrările
+finalizate ale bunurilor facturate sunt într-o singură zi, anterioară facturii.
+
+**Limitare:** modulul nu compară cantitatea livrată cu cea facturată. Dacă facturați 10 bucăți și ați
+livrat ieri doar 4, toate cele 10 iau cursul de ieri. La livrări parțiale, facturați separat cantitatea
+livrată sau verificați **Curs client**.
+
+Modulul folosește cursul pe care Odoo îl aplică la
 acea dată. **În Odoo 20 un curs se aplică din ziua de după data lui**: cursul comunicat de BNR pe 21 și
-înregistrat cu data 21 se folosește pentru facturile din 22. Verificați cu ce dată încarcă furnizorul
-automat cursul BNR: cu data de a doua zi, ar ajunge pe facturi cu o zi mai târziu. Actualizarea
-cursurilor rămâne în sarcina configurării monedelor. Când factura este emisă
+înregistrat cu data 21 se folosește pentru facturile din 22.
+
+**Atenție:** furnizorul automat BNR din Odoo Enterprise înregistrează cursul cu data BNR **plus o zi**.
+Cursul comunicat pe 21 are deci data 22 și se aplică abia din 23, cu o zi mai târziu decât cere norma.
+Comparați **Curs client** de pe o factură cu cursul BNR al zilei precedente. Dacă diferă, corectați data
+cursurilor sau scrieți cursul corect pe factură.
+
+Actualizarea cursurilor rămâne în sarcina configurării monedelor. Când factura este emisă
 în lei, baza de impozitare este suma în lei de pe factură; **Curs client** stabilește doar conversia
 comercială a prețului din comandă (de exemplu cursul prevăzut în contract).
 
@@ -60,27 +71,31 @@ minime pentru demo:
 - moneda EUR activă, cu cursuri pentru ziua comenzii și pentru ziua facturii (ex. 4,97 și 4,98 lei);
 - o listă de prețuri în EUR;
 - un jurnal de vânzări fără monedă (factura va fi în lei) sau cu monedă proprie;
-- un client și un produs cu preț de vânzare.
+- un client și un produs cu preț de vânzare;
+- pentru avansuri: contul **419** ales în setări (secțiunea 5).
 
 ## 5. Configurare inițială
 
 1. Instalați modulul `deltatech_sale_currency` (depinde de `sale` și `account`).
-2. **Contabilitate → Configurare → Monede**: activați valuta folosită pe comenzi și verificați că are
+2. **Contabilitate** (în Community, **Facturare**) **→ Configurare → Valute**: activați valuta folosită pe comenzi și verificați că are
    cursuri (actualizarea automată a cursurilor BNR, dacă este folosită).
-3. **Contabilitate → Configurare → Jurnale**: pe jurnalul de vânzări folosit, câmpul **Monedă** decide
+3. **Contabilitate → Configurare → Jurnale**: pe jurnalul de vânzări folosit, câmpul **Moneda** decide
    moneda facturii; lăsat gol, factura va fi în moneda companiei.
 4. **Vânzări → Produse → Liste de prețuri**: creați lista de prețuri în valută.
-5. Opțional, în modul dezvoltator, **Setări → Tehnic → Parametri → Parametri de sistem**: `deltatech_sale_currency.max_rate_age_days` —
+5. Opțional, în modul dezvoltator, **Setări → Tehnic → Parametri → Parametri sistem**: `deltatech_sale_currency.max_rate_age_days` —
    numărul maxim de zile scurse de la prima zi în care se aplică ultimul curs încărcat (implicit 4; `0` dezactivează
    verificarea). Peste această vechime, confirmarea facturii este refuzată.
-6. Opțional, modulul `sale_stock`: cu el, data livrării devine data cursului (Pasul 5).
+6. Pentru avansuri: **Contabilitate → Configurare → Setări**, blocul **Conturi implicite**, câmpul
+   **Cont plată în avans**: alegeți contul **419** (sau 4191 / 4192). Localizarea România nu completează
+   acest câmp. Dacă rămâne gol, avansul ajunge pe contul de venituri al produsului (ex. 707).
+7. Opțional, modulul `sale_stock`: cu el, data livrării devine data cursului (Pasul 5).
 
 ## 6. Flux de utilizare
 
 ### Pasul 1 — Comanda în valută
 
 Agentul creează oferta în **Vânzări → Comenzi → Oferte**, alege clientul și lista de prețuri în EUR.
-Prețurile liniilor sunt în EUR. Moneda facturii vine din jurnalul ales în câmpul **Jurnal facturare** al comenzii (pagina
+Prețurile liniilor sunt în EUR. Moneda facturii vine din jurnalul ales în câmpul **Jurnal** al comenzii (pagina
 **Alte informații**, vizibil în modul dezvoltator). Dacă acest câmp e gol, factura este în lei,
 indiferent de jurnalul implicit. Agentul confirmă comanda cu **Confirmă**.
 
@@ -93,7 +108,7 @@ factura** (*Create Invoice*), alege **Factură normală** și apasă **Creează 
 
 ![Fereastra de creare a facturii, cu opțiunea Factură normală](../static/description/02_creare_factura.png)
 
-1. **Găsește pe ecran** — pe factura nouă: câmpul **Monedă**, rândul **Curs client** (sub datele
+1. **Găsește pe ecran** — pe factura nouă: câmpul **Moneda**, rândul **Curs client** (sub datele
    facturii) și coloana **Preț** pe linii.
 2. **Verifică** — moneda este cea a jurnalului (sau lei, dacă jurnalul nu are monedă), nu EUR;
    **Curs client** arată cursul Odoo al datei cursului (data facturii sau, cu `sale_stock`, data livrării unice anterioare; ex. `4,98 RON pentru 1 EUR`); prețul fiecărei linii =
@@ -110,7 +125,7 @@ de moneda facturii. La o comandă în lei facturată în lei, rândul nu apare.
 ### Pasul 3 — Data facturii și reconversia
 
 Utilizatorul completează **Data facturii** (sau schimbă **Moneda**). La schimbare, **Curs client** ia
-cursul Odoo al datei facturii, iar prețurile liniilor provenite din comandă se recalculează pornind
+cursul Odoo al datei facturii (sau al livrării, vezi secțiunea 2), iar prețurile liniilor provenite din comandă se recalculează pornind
 din prețul din comandă (ex. cu data de ieri și cursul 4,97: 100 EUR → 497,00 lei). Dacă în
 **Curs client** fusese scris de mână alt curs, Odoo îl înlocuiește și afișează avertismentul
 *Cursul clientului a fost înlocuit*, cu cursul vechi și cel nou: scrieți din nou cursul convenit. Dacă unitatea de măsură a liniei de
@@ -139,7 +154,11 @@ La **Confirmă**, dacă data cursului diferă de cea folosită la conversie (cio
 factură creată și postată în lot sau prin RPC, factură fără dată, care primește la postare data de azi), prețurile liniilor din comandă se reconvertesc la
 cursul datei de exigibilitate, iar în chatter se scrie cursul vechi și cel nou. Pe ciornă apare
 avertismentul *Data la care devine exigibilă taxa s-a schimbat* cu butonul **Convertește din nou la
-cursul curent**. Un curs scris de mână în **Curs client** se păstrează. Prețurile scrise de mână pe
+cursul curent**, când data facturii sau a livrării s-a schimbat după conversie. La o ciornă fără dată,
+avertismentul nu apare: reconversia se face direct la **Confirmă**.
+
+Un curs scris de mână în **Curs client** se păstrează la **Confirmă**, dar butonul îl înlocuiește cu
+cursul Odoo și scrie acest lucru în chatter. Prețurile scrise de mână pe
 linii se păstrează la validare; mențiunea din chatter apare când data cursului s-a schimbat.
 
 ![Ciornă cu avertismentul că data exigibilității s-a schimbat și butonul de reconversie](../static/description/06_avertisment_data.png)
@@ -165,16 +184,17 @@ TVA 21%, scrieți 121. Apoi stabiliți data și cursul și validați factura de 
 Pe factura finală, linia de avans nu se mai convertește: se stornează cu exact suma în lei din facturile
 de avans postate (aceeași bază și același TVA ca la avans).
 
-**Atenție:** validați factura de avans înainte de a crea factura finală. Dacă nicio factură de avans nu este
-postată, se scade suma din factura de avans **în ciornă**, ca în Odoo standard. În acest caz nu apare linia
+**Atenție:** validați factura de avans înainte de a crea factura finală. Dacă factura
+unui avans nu este postată, se scade suma din factura **în ciornă**, ca în Odoo standard. În acest caz nu apare linia
 de ajustare a bazei. Dacă apoi schimbați cursul pe factura de avans, suma scăzută pe factura finală nu se
-actualizează: ștergeți ciorna facturii finale și creați-o din nou. Când există cel puțin o factură de avans
-postată, cele în ciornă nu se mai iau în calcul.
+actualizează: ștergeți ciorna facturii finale și creați-o din nou. Regula se aplică pe fiecare avans: un avans în
+ciornă se scade chiar dacă alt avans al comenzii este postat.
 
 Baza livrării pentru partea acoperită de
 avans se calculează la cursul avansului (HG 1/2016, pct. 35 alin. (2)): modulul adaugă câte o linie
 **Ajustare bază - partea acoperită de avansul … la cursul …** pe avans și pe taxă, cu valoarea
-EUR avans × (curs avans − curs nou), pe contul primei linii de produs (la o factură cu mărfuri și servicii acoperite de același avans, emiteți facturi separate). Dacă avansul este
+EUR avans × (curs avans − curs nou), pe contul primei linii de produs. Dacă același avans acoperă mărfuri și
+servicii, emiteți facturi separate. Dacă avansul este
 în altă monedă decât factura finală, crearea facturii finale este refuzată.
 
 Exemplu: avans cu baza de 100 EUR (121 EUR cu TVA) la 5,00 = 500 lei; factura finală la 4,00 pentru 200 EUR: produse 800, ajustare
@@ -184,7 +204,16 @@ Exemplu: avans cu baza de 100 EUR (121 EUR cu TVA) la 5,00 = 500 lei; factura fi
 
 ### Note de monografie și raportare
 
-Factura postată este în moneda facturii (lei). Notele, pe operațiuni (exemplu cu TVA 21%, avans de
+Factura postată este în moneda facturii (lei).
+
+Factura de avans din exemplu, cu contul 419 configurat (secțiunea 5):
+
+| Operațiune | Dr | Cr | Sumă |
+|---|---|---|---|
+| Avans facturat, baza | 4111 Clienți | 419 Clienți - creditori | 500 |
+| Avans facturat, TVA | 4111 Clienți | 4427 TVA colectată | 105 |
+
+Notele facturii finale, pe operațiuni (exemplu cu TVA 21%, avans de
 500 lei cu TVA 105; produse 800, ajustare +100):
 
 | Operațiune | Dr | Cr | Sumă |
@@ -218,12 +247,13 @@ La companiile cu **storno în roșu** (implicit pentru România), Odoo afișeaz�
 
 ![Nota contabilă a facturii finale: 4111 debit 484, 707 credit 800 și 100, 419 credit −500, 4427 credit 84](../static/description/10_nota_factura_finala.png)
 
-Pentru că factura este în lei, creanța nu generează diferențe de curs la încasare (665/765); ajustarea
+Pentru că factura este în lei, creanța nu generează diferențe de curs la încasare (665/765). Excepție:
+dacă prin contract plata se face la cursul zilei plății, diferențele se înregistrează pe 668/768; ajustarea
 de avans nu este diferență de curs, ci componentă a bazei impozabile. Contul 419 nu se reevaluează.
 Cursul păstrat este cel al facturii de avans: dacă avansul a fost încasat înainte de emiterea facturii
 de avans, emiteți factura la data încasării sau corectați **Curs client** pe ea (HG 1/2016, pct. 35 alin. (2)).
 Linia de ajustare se recalculează la creare, la **Confirmă** și la butonul de reconversie, nu la fiecare
-schimbare de dată în formular.
+schimbare de dată sau de curs în formular. Totalul ciornei este definitiv abia după **Confirmă**.
 
 Notele de credit (stornările) păstrează prețurile facturii stornate; nu se reconvertesc la cursul datei
 stornării; pe nota de credit rândul **Curs client** nu apare, iar schimbarea datei nu modifică prețurile.
@@ -248,8 +278,8 @@ clientul, dacă este altul decât cel din Odoo; verificarea prețurilor înainte
 
 ## 8. Verificări pentru consultant
 
-- [ ] O comandă în EUR, cu **Jurnal facturare** gol sau fără monedă, dă o factură în lei.
-- [ ] Cu un jurnal cu monedă proprie (ex. USD) ales pe comandă în **Jurnal facturare**, factura este în moneda jurnalului.
+- [ ] O comandă în EUR, cu **Jurnal** gol sau fără monedă, dă o factură în lei.
+- [ ] Cu un jurnal cu monedă proprie (ex. USD) ales pe comandă în **Jurnal**, factura este în moneda jurnalului.
 - [ ] Prețul pe factură = preț comandă × cursul datei cursului (data facturii sau a livrării, vezi secțiunea 2); **Curs client** arată acest curs.
 - [ ] Schimbarea **Datei facturii** recalculează **Curs client** și prețurile la cursul noii date.
 - [ ] Un curs scris în **Curs client** recalculează prețurile liniilor din comandă.
@@ -263,9 +293,11 @@ clientul, dacă este altul decât cel din Odoo; verificarea prețurilor înainte
 - [ ] Un curs mai vechi de `max_rate_age_days` refuză confirmarea; un curs scris de mână ocolește verificarea; un curs negativ este refuzat.
 - [ ] Un avans în altă monedă decât factura finală refuză crearea facturii finale.
 - [ ] O notă de credit pe o factură postată păstrează prețurile facturii stornate.
-- [ ] Cu `sale_stock`: bunurile livrate într-o singură zi anterioară facturii folosesc cursul zilei livrării.
+- [ ] Cu `sale_stock`: bunurile livrate într-o singură zi anterioară facturii folosesc cursul zilei livrării
+      (și la o livrare parțială, vezi limitarea din secțiunea 2).
 - [ ] La livrări în zile diferite se folosește cursul datei facturii, iar chatterul avertizează.
 - [ ] La factura finală, avansul se stornează cu suma în lei din factura de avans, nu reconvertit.
+- [ ] **Cont plată în avans** este 419; factura de avans are linia pe 419, nu pe 707.
 - [ ] Cu factura de avans încă în ciornă, factura finală scade suma din ciornă, fără linie de ajustare.
 - [ ] Cu cursul avansului diferit de cel nou, apare linia de ajustare a bazei; baza = EUR avans × curs avans + restul × curs nou.
 - [ ] O ciornă validată în altă zi are prețurile reconvertite și o notă în chatter.
