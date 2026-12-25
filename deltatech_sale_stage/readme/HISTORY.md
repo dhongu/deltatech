@@ -1,3 +1,7 @@
+## 20.0.1.2.12 (2026-12-25)
+
+- Fix: a user without sales rights (e.g. a stock user) can validate a delivery whose operation type sets a phase on the order; it used to stop with an access error on the order phases. Only reading the phase uses elevated rights: the phase server action, the confirmation and the cancellation still run with the current user's rights.
+
 ## 20.0.1.2.11 (2026-12-03)
 
 - Fix: the *invoiced* phase check on the order form was inverted; it now blocks selecting an *Invoiced* phase on an order that is not fully invoiced, instead of one that is.
