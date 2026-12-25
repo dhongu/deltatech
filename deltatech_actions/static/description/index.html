@@ -154,6 +154,25 @@ state directly to <code class="border rounded px-2" style="font-family:ui-monosp
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.9.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<p>Port of 19.0.0.9.10 and 19.0.0.9.12, which were missing on 20.0.</p>
+<ul>
+<li>Fixed ACTIONS-002: the old messages cleanup failed when no excluded models were
+  set (empty <em>Excluded models</em> setting, or a direct call without exclusions).</li>
+<li>Fixed ACTIONS-005: when a deletion was refused, the cleanups logged the error
+  and still reported the records as deleted, and <em>Run now</em> showed <em>Cleanup done</em>.
+  The error is now raised: <em>Run now</em> shows <em>Cleanup failed</em> and deletes nothing,
+  and the scheduled action and the auto-vacuum job report the failure instead of
+  progress. The XML cleanup skips the invoices it cannot clean, counts only what
+  it deleted and reports the rest.</li>
+<li>The duplicate contact and company merges take the members of a group in
+  creation order, so the pair merged first is always the two oldest records.</li>
+<li>The PDF and label cleanups delete in chunks of 200 attachments. Inside a cron,
+  each chunk is committed and reported on the cron's progress, and the cleanup
+  stops when no time is left for another chunk.</li>
+<li>Indexed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account_edi_document.attachment_id</code>, checked by the foreign key on
+  every deleted attachment.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.0.9.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-02)</span></h2>
 <ul>
 <li>The <em>Database Cleanup</em> section of the general settings is placed before the developer tools,
@@ -210,12 +229,6 @@ state directly to <code class="border rounded px-2" style="font-family:ui-monosp
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.9.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
 <ul>
 <li>Own module icon, instead of the generic gears it had.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.9.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-23)</span></h2>
-<ul>
-<li>Overrides that call <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">super()</code> without returning its result now pass it on
-  (pylint-odoo <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">missing-return</code>). The parent methods return <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">None</code> today, so the
-  behavior is unchanged.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
