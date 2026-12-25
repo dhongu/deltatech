@@ -5,7 +5,7 @@
 import uuid
 
 from odoo import api, fields, models
-from odoo.tools import float_round
+from odoo.tools import float_compare, float_round
 
 
 class SaleOrder(models.Model):
@@ -16,7 +16,37 @@ class SaleOrder(models.Model):
     @api.onchange("order_line")
     def _onchange_order_line_extra(self):
         """Update the extra lines in the backend form."""
-        self.order_line.with_context(backend=True).check_extra_product()
+        lines = self.order_line
+        if self.state == "sale":
+            # a line confirmed without an extra line stays without one, whatever its product
+            # requires now: only the lines added or changed since then can get an extra line
+            lines = lines.filtered(
+                lambda li: not li._origin or li._origin.product_id != li.product_id or li._get_extra_line()
+            )
+        lines.with_context(backend=True).check_extra_product()
+
+    def _update_order_line_info(self, product_id, quantity, **kwargs):
+        """Update the extra lines from the product catalog, which does not run the onchange."""
+        previous_lines = self.order_line
+        price_unit = super()._update_order_line_info(product_id, quantity, **kwargs)
+        lines = self.order_line.filtered(lambda li: li.product_id.id == product_id and not li.is_extra_line)
+        if self.state == "sale":
+            # same rule as in the form, see `_onchange_order_line_extra`
+            lines = lines.filtered(lambda li: li not in previous_lines or li._get_extra_line())
+        if not lines:
+            return price_unit
+        lines_before_sync = self.order_line
+        lines.check_extra_product()
+        for extra_line in self.order_line - lines_before_sync:
+            # the catalog inserts the product at the end of a section: without making room
+            # for it, the extra line would be displayed in the next section
+            for line in self.order_line - extra_line:
+                if line.sequence >= extra_line.sequence:
+                    line.sequence += 1
+        if quantity and len(lines) == 1:
+            # a module may change the price of the main line together with its extra line
+            return lines._get_discounted_price()
+        return price_unit
 
     def _verify_cart_after_update(self):
         # În Odoo 19 API-ul website_sale a fost refactorizat: `_cart_update` nu mai
@@ -48,6 +78,14 @@ class SaleOrderLine(models.Model):
         copy=False,
         help="Technical field: last unit price computed for this extra line. "
         "A unit price that differs from it was set by the user and is kept as is.",
+    )
+    extra_qty_multiplier = fields.Float(
+        help="Technical field: on an extra line, the extra quantity for one unit of the main product, "
+        "as set on the product when the line was last computed. A confirmed order keeps it.",
+    )
+    extra_source_product_id = fields.Many2one(
+        "product.product",
+        help="Technical field: on an extra line, the main product it was generated for.",
     )
     extra_main_line_id = fields.Many2one(
         "sale.order.line",
@@ -88,13 +126,17 @@ class SaleOrderLine(models.Model):
         """Return the quantity of the extra line for ``qty`` of this main line.
 
         The quantity of the main line is converted into the unit of measure of its product
-        (20 boxes of 12 are 240 units), then multiplied by the extra quantity of the product.
+        (20 boxes of 12 are 240 units), then multiplied by the extra quantity of the product -
+        on a confirmed order, by the one agreed at confirmation.
         """
         self.ensure_one()
         if self.product_uom_id and self.product_id and self.product_uom_id != self.product_id.uom_id:
             qty = self.product_uom_id._compute_quantity(qty, self.product_id.uom_id, round=False)
         digits = self.env["decimal.precision"].precision_get("Product Unit")
-        return float_round(qty * (self.product_id.extra_qty or 1.0), precision_digits=digits)
+        multiplier = 0.0
+        if self.order_id.state == "sale":
+            multiplier = self._get_extra_line()[:1].extra_qty_multiplier
+        return float_round(qty * (multiplier or self.product_id.extra_qty or 1.0), precision_digits=digits)
 
     @api.depends("is_extra_line")
     def _compute_qty_delivered_method(self):
@@ -172,8 +214,14 @@ class SaleOrderLine(models.Model):
         )
 
     def _remove_extra_line(self, extra_line):
-        """Drop an extra line that no longer matches its main line."""
-        if self.env.context.get("backend", False):
+        """Drop an extra line that no longer matches its main line.
+
+        A line of a confirmed order cannot be deleted: its quantity becomes 0, and it is
+        unpaired from the main line, so that it no longer follows its quantities.
+        """
+        if self.order_id.state == "sale" and extra_line._origin:
+            extra_line.update({"product_uom_qty": 0, "line_uuid": False})
+        elif self.env.context.get("backend", False):
             # in the form, the line is taken out of the order and deleted on save
             self.order_id.order_line -= extra_line
         else:
@@ -213,45 +261,72 @@ class SaleOrderLine(models.Model):
     def check_extra_product(self):
         # an extra line does not get an extra line of its own; filtered upfront, as the
         # loop may delete extra lines that are still in `self`
+        digits = self.env["decimal.precision"].precision_get("Product Unit")
         for line in self.filtered(lambda li: not li.is_extra_line):
             extra_product = line._get_extra_product()
             extra_line_id = line._get_extra_line()
-            if extra_line_id and extra_line_id.product_id != extra_product:
+            # a confirmed order keeps the extra product and the multiplier agreed, until the
+            # product of the main line itself is changed
+            keep_agreed = (
+                line.order_id.state == "sale"
+                and extra_line_id
+                and extra_line_id.extra_source_product_id in (self.env["product.product"], line.product_id)
+            )
+            if extra_line_id and extra_line_id.product_id != extra_product and not keep_agreed:
                 # the main line changed product (or its product changed extra product):
                 # the old extra line goes, and the right one is generated below, with the
                 # computed price - a manual price belonged to the old extra product
                 line._remove_extra_line(extra_line_id)
                 extra_line_id = self.browse()
-            if extra_product:
-                new_line = not extra_line_id
-                if new_line:
-                    new_uuid = str(uuid.uuid4())
-                    values = {
-                        "product_uom_qty": line._get_extra_line_qty(line.product_uom_qty),
-                        "product_id": extra_product.id,
-                        "state": "draft",
-                        "order_id": line.order_id.id,
-                        "sequence": line.sequence + 1,
-                        "line_uuid": new_uuid,
-                        "is_extra_line": True,
-                    }
-                    backend = self.env.context.get("backend", False)
-                    if backend:
-                        extra_line_id = line.order_id.order_line.new(values)
-                    else:
-                        extra_line_id = line.order_id.order_line.create(values)
-                    line.line_uuid = new_uuid
+            if not extra_line_id and not extra_product:
+                continue
+            new_line = not extra_line_id
+            if not keep_agreed:
+                source_values = {
+                    "extra_qty_multiplier": line.product_id.extra_qty or 1.0,
+                    "extra_source_product_id": line.product_id.id,
+                }
+            if new_line:
+                new_uuid = str(uuid.uuid4())
+                # no `state` here: it is the one of the order, and a line with another state
+                # on a confirmed order would be neither delivered nor invoiced
+                values = {
+                    "product_uom_qty": line._get_extra_line_qty(line.product_uom_qty),
+                    "product_id": extra_product.id,
+                    "order_id": line.order_id.id,
+                    "sequence": line.sequence + 1,
+                    "line_uuid": new_uuid,
+                    "is_extra_line": True,
+                    **source_values,
+                }
+                backend = self.env.context.get("backend", False)
+                if backend:
+                    extra_line_id = line.order_id.order_line.new(values)
+                else:
+                    extra_line_id = line.order_id.order_line.create(values)
+                line.line_uuid = new_uuid
+            elif not keep_agreed:
+                extra_line_id.update(source_values)
 
-                extra_line_id.product_uom_qty = line._get_extra_line_qty(line.product_uom_qty)
-                # a price typed in on the extra line wins over the computed one, until the
-                # extra line is deleted (it is then regenerated with the computed price)
-                if not new_line and extra_line_id._has_manual_price():
-                    continue
-                price_unit = line._get_extra_price_unit()
-                if price_unit is None:
-                    # no price decided (no percent): the standard price computation applies,
-                    # so the extra line gets the price of its own product in the pricelist,
-                    # currency and unit of measure of the order
-                    continue
-                # keep track of the price we set, so that a later manual change is recognized
-                extra_line_id.update({"price_unit": price_unit, "extra_price_computed": price_unit})
+            # the multiplier of a line confirmed before it was recorded may be unknown (see
+            # the migration to 19.0.1.8.0): its quantity is then left as it is
+            if not keep_agreed or extra_line_id.extra_qty_multiplier:
+                product_uom_qty = line._get_extra_line_qty(line.product_uom_qty)
+                if float_compare(extra_line_id.product_uom_qty, product_uom_qty, precision_digits=digits):
+                    extra_line_id.product_uom_qty = product_uom_qty
+            if extra_line_id.product_id != extra_product:
+                # agreed extra product, no longer the one set on the product: the price
+                # settings of the product are not about it anymore
+                continue
+            # a price typed in on the extra line wins over the computed one, until the
+            # extra line is deleted (it is then regenerated with the computed price)
+            if not new_line and extra_line_id._has_manual_price():
+                continue
+            price_unit = line._get_extra_price_unit()
+            if price_unit is None:
+                # no price decided (no percent): the standard price computation applies,
+                # so the extra line gets the price of its own product in the pricelist,
+                # currency and unit of measure of the order
+                continue
+            # keep track of the price we set, so that a later manual change is recognized
+            extra_line_id.update({"price_unit": price_unit, "extra_price_computed": price_unit})

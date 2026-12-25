@@ -3,4 +3,4 @@
 # See README.rst file on addons root folder for license details
 
 from . import test_sale, test_screenshots, test_website_cart, test_onchange_collision
-from . import test_extra_line_delivered
+from . import test_extra_line_delivered, test_catalog, test_confirmed_order

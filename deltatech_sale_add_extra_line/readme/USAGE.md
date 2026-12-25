@@ -19,6 +19,8 @@ Go to **Sales → Orders → Quotations → New**, choose the customer and add t
 
 The line shows up immediately in the form and is stored when you save the order.
 
+You can also add the main product from the product **Catalog** of the order. The extra line is added, updated and removed together with the product.
+
 **Step 3 — Use the quantity multiplier**
 
 The extra line quantity always follows the main line, multiplied by **Extra Quantity**. In the example, a case of beer has **Extra Quantity = 6** (six packagings per case) and **Extra Percent = 0**.
@@ -56,6 +58,7 @@ Confirm the order and click **Create Invoice**. The extra line reaches the invoi
 
 ## Good to know
 
+- **Confirmed orders:** a confirmed order keeps the extra product and the quantity multiplier it was confirmed with, even if you change them on the product later. Only the lines that you add afterwards use the current settings. Odoo does not allow you to delete a line of a confirmed order: if you change the main product, the quantity of the old extra line becomes 0.
 - **Online shop:** the extra line is generated automatically in the cart. The customer cannot remove it: if the quantity is set to 0, it is regenerated at the next cart update while the main product stays in the cart.
 - **Point of Sale** (optional module): only the quantity is synchronized. The **Extra Percent** is not applied, so set the extra product to the desired price and leave the percentage at 0.
 - **Orders created in other ways** (file import, API, quotation templates, other modules) do not receive the extra line automatically.

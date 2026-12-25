@@ -10,6 +10,8 @@ The **deltatech_sale_add_extra_line** module is an Odoo addon that provides auto
 - **Manual Price Override**: A unit price typed in on the extra line is kept and no longer recomputed from the main line. The quantity keeps following the main line. To go back to the computed price, delete the extra line — it is regenerated automatically
 - **Quantity-based Calculation**: The quantity of the extra product is calculated based on the quantity of the main product, converted into the unit of measure of the product (20 boxes of 12 give 240 extra units), and a configurable multiplier
 - **Delivered and Invoiced with the Main Line**: A service extra line (a deposit, a fee, a stamp) has no delivery of its own: it is delivered and invoiced together with its main line, whatever its own invoicing policy. A partial delivery invoices only the extra quantity of the delivered products, and a return takes it back on the credit note
+- **Product Catalog Support**: A product added, updated or removed from the product catalog of the order keeps its extra line in step
+- **Confirmed Orders Keep Their Terms**: A confirmed order keeps the extra product and the multiplier it was confirmed with, even if the product settings change later; only new lines use the current settings
 - **eCommerce Cart Support**: Orders placed from the online shop get the extra line as well — it is created when the main product is added to the cart, follows every quantity change and is removed together with the main line
 - **Point of Sale**: The separate module `deltatech_sale_add_extra_line_pos` adds the extra line in the Point of Sale too (quantity only, the percent is not applied)
 
@@ -42,7 +44,7 @@ This module is particularly useful for:
 The module extends the standard Odoo sale order functionality by:
 
 - Adding fields to product templates for extra product configuration
-- Synchronizing the extra line from the order form (onchange on the order lines) and from the eCommerce cart
+- Synchronizing the extra line from the order form (onchange on the order lines), from the product catalog and from the eCommerce cart
 - Implementing quantity and price calculation logic
 - Following the delivered and invoiced quantities of the main line on a service extra line
 
