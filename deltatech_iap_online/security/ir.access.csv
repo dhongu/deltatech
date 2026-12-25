@@ -1,4 +1,4 @@
 id,name,model_id,group_id/id,operation,domain
 access_x_iap_online_service_system,x_iap_online_service system,x_iap_online_service,base.group_system,crud,
-access_x_iap_online_request_user,x_iap_online_request user,x_iap_online_request,base.group_user,c,
+access_x_iap_online_request_user,x_iap_online_request user,x_iap_online_request,base.group_user,c,"[('x_state', '=', False), ('x_prepared', '=', False), ('x_kind', '!=', 'register'), ('x_token', '=', False), ('x_callback_url', '=', False), ('x_db_uuid', '=', False), ('x_company_vat', '=', False), ('x_company_name', '=', False), ('x_error', '=', False), ('x_result', '=', False), ('x_cost', 'in', [False, 0]), ('x_balance_after', 'in', [False, 0])]"
 access_x_iap_online_request_system,x_iap_online_request system,x_iap_online_request,base.group_system,crud,
