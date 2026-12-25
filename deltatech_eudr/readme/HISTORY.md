@@ -1,3 +1,7 @@
+## 19.0.1.0.2 (2026-12-25)
+
+- The wood in the Odoo Apps banner has its natural colour. Nothing changes in the module itself.
+
 ## 19.0.1.0.1 (2026-12-25)
 
 - New Odoo Apps banner, with a 3D scene on a dark background: the plot of land with its coordinates, the
