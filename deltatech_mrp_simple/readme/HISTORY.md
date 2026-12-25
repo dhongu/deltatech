@@ -1,3 +1,15 @@
+## 20.0.1.1.6 (2026-12-25)
+
+- Port of 19.0.1.1.6 (SIMPLE-004): for lines in a unit other than the product unit,
+  the quantity prepared for validation was converted twice. The done quantity is now
+  expressed in the unit of the move line.
+- SIMPLE-005: the result of the automatic validation of the consumption was ignored,
+  so a backorder dialog left the components unconsumed while the production was
+  marked Done. The confirmation now stops and shows the dialog; after the decision,
+  Confirm resumes with the receipt, without creating the pickings again.
+- SIMPLE-006: costs and prices ignored the unit of the line. The quantity is converted
+  to the product unit, and the consume moves are valued at the cost per unit of the line.
+
 ## 20.0.1.1.5 (2026-11-06)
 
 - Port of 19.0.1.1.4 (SIMPLE-003): the receipt moves of a simple production are valued
