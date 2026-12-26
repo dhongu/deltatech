@@ -66,11 +66,15 @@ salvează pe comandă.
 Costul este o fotografie din momentul confirmării: o schimbare ulterioară a costului produsului sau a
 liniilor comenzii nu îl actualizează automat (vezi Pasul 3).
 
+![Oferta cu două produse, înainte de Confirmă](../static/description/01_confirmare_oferta.png)
+
 ### Pasul 2 — Citirea costului în lista de comenzi
 
 Managerul deschide **Vânzări → Comenzi → Comenzi** (sau **Oferte**). Coloana **Costul mărfurilor**
 este afișată implicit (se poate ascunde din selectorul de coloane), cu totalul **Total cost al
 mărfurilor** la baza listei.
+
+![Lista de comenzi, cu coloana Costul mărfurilor și totalul ei](../static/description/02_lista_costul_marfurilor.png)
 
 1. **Găsește pe ecran** — pe fiecare rând, coloana **Costul mărfurilor** lângă **Total**.
 2. **Verifică** — pentru o comandă de test, valoarea este egală cu Σ (cost produs × cantitate),
@@ -87,6 +91,8 @@ confirmate din baza de date, nu doar pentru cele selectate, cu costul curent al 
 
 Folosiți-o după instalarea modulului (comenzile confirmate anterior au cost 0) sau după o actualizare
 a costurilor, știind că suprascrie costul din momentul confirmării.
+
+![Meniul Acțiuni, cu Calculează costul mărfurilor](../static/description/03_actiune_recalculare.png)
 
 ### Note de monografie și raportare
 
@@ -128,10 +134,19 @@ costurilor.
 
 ## 10. Capturi de ecran
 
-Fișa este doar text: modulul nu are capturi ale fluxului și nici test `tests/test_screenshots.py`.
-În `static/description/` sunt doar iconița, bannerul și imaginea principală pentru Odoo Apps. Capturile
-pentru lista de comenzi cu coloana de cost și pentru acțiunea de recalculare (pașii 2–3) se pot genera
-ulterior cu skill-ul `fisa-screenshots`.
+Generate în română de `tests/test_screenshots.py`, pe compania demo „Demo Cost SRL”.
+
+| # | Fișier | Conținut |
+|---|--------|----------|
+| 1 | `static/description/01_confirmare_oferta.png` | Oferta cu două produse, cu butonul **Confirmă** marcat |
+| 2 | `static/description/02_lista_costul_marfurilor.png` | Lista de comenzi: coloana **Costul mărfurilor** și totalul; oferta neconfirmată nu apare în listă |
+| 3 | `static/description/03_actiune_recalculare.png` | Meniul **Acțiuni** cu intrarea **Calculează costul mărfurilor** |
+
+Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_sale_cost_product,l10n_ro,l10n_ro_doc_screenshots --test-tags=/deltatech_sale_cost_product:TestSaleCostProductScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
