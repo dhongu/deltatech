@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_sale_live_wall.AnimatedNumber">
+        <span class="o_live_wall_number" t-esc="props.format(state.value)" />
+    </t>
+
+    <t t-name="deltatech_sale_live_wall.LiveWall">
+        <div
+            class="o_live_wall"
+            t-att-class="{o_live_wall_idle: !state.controls, o_live_wall_still: still}"
+            t-ref="root"
+            t-on-mousemove="showControls"
+            t-on-click="unlockSound"
+        >
+            <div class="o_live_wall_stage">
+                <header class="o_live_wall_header">
+                    <div class="o_live_wall_company" t-esc="state.data.company.name" />
+                    <div class="o_live_wall_controls">
+                        <div class="o_live_wall_periods" role="group" aria-label="Period">
+                            <button
+                                t-foreach="periods"
+                                t-as="period"
+                                t-key="period.id"
+                                t-att-data-period="period.id"
+                                t-att-aria-pressed="period.id === state.period ? 'true' : 'false'"
+                                t-on-click="() => this.setPeriod(period.id)"
+                                t-esc="period.label"
+                            />
+                        </div>
+                        <button class="o_live_wall_preview" title="Try a celebration" t-on-click="preview">
+                            <i class="fa fa-trophy" />
+                        </button>
+                        <button
+                            class="o_live_wall_sound"
+                            t-att-title="soundLabel"
+                            t-on-click="toggleSound"
+                        >
+                            <i class="fa" t-att-class="state.sound ? 'fa-volume-up' : 'fa-volume-off'" />
+                        </button>
+                        <button title="Full screen" t-on-click="toggleFullscreen">
+                            <i class="fa" t-att-class="state.fullscreen ? 'fa-compress' : 'fa-expand'" />
+                        </button>
+                        <button class="o_live_wall_close" title="Back to Odoo" t-on-click="close">
+                            <i class="fa fa-times" />
+                        </button>
+                    </div>
+                    <div class="o_live_wall_clock">
+                        <span class="o_live_wall_date" t-esc="date" />
+                        <strong t-esc="time" />
+                        <span class="o_live_wall_status" t-att-class="{o_live_wall_offline: !state.online}">
+                            <t t-if="state.online">Live</t>
+                            <t t-else="">Offline</t>
+                        </span>
+                    </div>
+                </header>
+
+                <main class="o_live_wall_main">
+                    <section class="o_live_wall_figures">
+                        <h1 t-esc="title" />
+                        <div class="o_live_wall_total">
+                            <AnimatedNumber value="state.data.total" from="0" format="money" still="still" />
+                        </div>
+                        <p class="o_live_wall_comparison" t-if="comparison">
+                            <strong t-att-class="{o_live_wall_up: comparison.up, o_live_wall_down: comparison.down}">
+                                <i t-if="comparison.up" class="fa fa-arrow-up" title="Up" />
+                                <i t-elif="comparison.down" class="fa fa-arrow-down" title="Down" />
+                                <t t-esc="comparison.value" />
+                            </strong>
+                            <t t-esc="comparison.label" />
+                        </p>
+                        <div class="o_live_wall_target" t-if="target">
+                            <div class="o_live_wall_target_bar">
+                                <div t-attf-style="width: {{target.width}}%" />
+                            </div>
+                            <span>
+                                <strong><t t-esc="target.percent" />%</strong>
+                                of the target of <t t-esc="money(state.data.target)" />
+                            </span>
+                        </div>
+
+                        <dl class="o_live_wall_tiles">
+                            <div t-if="state.data.period !== 'today'">
+                                <dt>Today</dt>
+                                <dd>
+                                    <AnimatedNumber
+                                        value="state.data.today.total"
+                                        from="0"
+                                        format="money"
+                                        still="still"
+                                    />
+                                </dd>
+                            </div>
+                            <div class="o_live_wall_orders">
+                                <dt>Orders</dt>
+                                <dd><AnimatedNumber
+                                        value="state.data.count"
+                                        from="0"
+                                        format="integer"
+                                        still="still"
+                                    /></dd>
+                            </div>
+                            <div>
+                                <dt>Average order</dt>
+                                <dd><AnimatedNumber
+                                        value="state.data.average"
+                                        from="0"
+                                        format="money"
+                                        still="still"
+                                    /></dd>
+                            </div>
+                        </dl>
+
+                        <div class="o_live_wall_chart">
+                            <div class="o_live_wall_plot">
+                                <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id="o_live_wall_fill" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0" stop-color="#7be06b" stop-opacity="0.38" />
+                                            <stop offset="1" stop-color="#7be06b" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path class="o_live_wall_line_previous" t-att-d="chart.previous" />
+                                    <path fill="url(#o_live_wall_fill)" t-att-d="chart.area" />
+                                    <path class="o_live_wall_line" t-att-d="chart.current" />
+                                </svg>
+                                <span class="o_live_wall_dot" t-att-style="chart.dot" />
+                                <span class="o_live_wall_legend" t-esc="previousLabel" />
+                            </div>
+                            <div class="o_live_wall_ticks">
+                                <span
+                                    t-foreach="ticks"
+                                    t-as="tick"
+                                    t-key="tick.at"
+                                    t-att-style="tick.style"
+                                    t-esc="tick.label"
+                                />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="o_live_wall_leaders">
+                        <h2>Leaderboard</h2>
+                        <ol t-if="leaders.length">
+                            <li
+                                t-foreach="leaders"
+                                t-as="leader"
+                                t-key="leader.id"
+                                class="o_live_wall_leader"
+                                t-att-class="{o_live_wall_first: leader.rank === 0}"
+                                t-att-data-rank="leader.rank + 1"
+                                t-attf-style="--rank: {{leader.rank}}"
+                            >
+                                <span class="o_live_wall_rank" t-esc="leader.rank + 1" />
+                                <img t-att-src="avatar(leader.id)" alt="" />
+                                <div class="o_live_wall_score">
+                                    <div>
+                                        <span class="o_live_wall_name" t-esc="leader.name" />
+                                        <span class="o_live_wall_move" t-if="leader.move">
+                                            <i class="fa fa-caret-up" />
+                                            <t t-esc="leader.move" />
+                                        </span>
+                                        <strong>
+                                            <AnimatedNumber
+                                                value="leader.amount"
+                                                from="0"
+                                                format="money"
+                                                still="still"
+                                            />
+                                        </strong>
+                                    </div>
+                                    <div class="o_live_wall_bar">
+                                        <div t-attf-style="width: {{leader.width}}%" />
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                        <p t-else="" class="o_live_wall_empty">The first sale takes the first place.</p>
+                    </section>
+                </main>
+
+                <footer class="o_live_wall_latest" t-if="latest.length">
+                    <h2>Last orders</h2>
+                    <ul>
+                        <li t-foreach="latest" t-as="order" t-key="order.id">
+                            <strong t-esc="money(order.amount)" />
+                            <span><t t-esc="order.user_name || order.name" /> · <t t-esc="order.ago" /></span>
+                        </li>
+                    </ul>
+                </footer>
+            </div>
+
+            <button t-if="state.sound and state.soundBlocked" class="o_live_wall_unlock">
+                <i class="fa fa-volume-off" />
+                Click once to turn the sound on
+            </button>
+
+            <div t-if="state.celebration" class="o_live_wall_celebration" role="status" t-on-click="next">
+                <p class="o_live_wall_celebration_title" t-esc="state.celebration.title" />
+                <img t-if="state.celebration.userId" t-att-src="avatar(state.celebration.userId)" alt="" />
+                <i t-else="" class="fa fa-shopping-bag" />
+                <p class="o_live_wall_celebration_name" t-esc="state.celebration.name" />
+                <p class="o_live_wall_celebration_amount">
+                    <AnimatedNumber
+                        t-key="state.celebration.reference || state.celebration.name"
+                        value="state.celebration.amount"
+                        from="0"
+                        format="money"
+                        still="still"
+                    />
+                </p>
+                <p
+                    class="o_live_wall_celebration_reference"
+                    t-if="state.celebration.reference"
+                    t-esc="state.celebration.reference"
+                />
+            </div>
+            <canvas class="o_live_wall_confetti" t-ref="canvas" />
+        </div>
+    </t>
+</templates>

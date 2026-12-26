@@ -1,0 +1,690 @@
+// One dark look of its own, whatever the theme of the user: it is read from across the room.
+// Every size is in em, and 1em follows the size of the screen.
+$ink: #0c1310;
+$panel: #15201b;
+$line: #26342d;
+$text: #f5f2e8;
+$soft: #9fb0a6;
+$green: #7be06b;
+$gold: #ffc53d;
+$coral: #ff7a59;
+
+.o_live_wall {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    container-type: size;
+    background: $ink;
+    color: $text;
+
+    button {
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 0.15em solid $gold;
+            outline-offset: 0.1em;
+        }
+    }
+
+    h1,
+    h2,
+    p,
+    dl,
+    dd,
+    ol,
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    h1,
+    h2,
+    dt {
+        color: $soft;
+        font-size: 1.25em;
+        font-weight: 500;
+    }
+
+    strong {
+        font-weight: 700;
+    }
+}
+
+.o_live_wall_idle {
+    cursor: none;
+
+    .o_live_wall_controls {
+        opacity: 0;
+    }
+}
+
+.o_live_wall_number {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.o_live_wall_stage {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6em;
+    height: 100%;
+    padding: 1.8em 2.4em;
+    font-size: #{"min(1.02cqw, 1.85cqh)"};
+    line-height: 1.25;
+}
+
+// Header
+
+.o_live_wall_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2em;
+}
+
+.o_live_wall_company {
+    flex: 1;
+    font-size: 1.6em;
+    font-weight: 700;
+}
+
+.o_live_wall_clock {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0.9em;
+    white-space: nowrap;
+
+    strong {
+        font-size: 1.6em;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.o_live_wall_date {
+    color: $soft;
+    font-size: 1.15em;
+}
+
+.o_live_wall_status {
+    color: $green;
+    font-size: 1.15em;
+
+    &::before {
+        display: inline-block;
+        width: 0.6em;
+        height: 0.6em;
+        margin-right: 0.4em;
+        border-radius: 50%;
+        background: currentcolor;
+        content: "";
+        animation: o_live_wall_pulse 2s ease-in-out infinite;
+    }
+
+    &.o_live_wall_offline {
+        color: $coral;
+    }
+}
+
+.o_live_wall_controls {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.15em;
+    transition: opacity 0.4s;
+
+    > button {
+        width: 2.3em;
+        height: 2.3em;
+        border-radius: 50%;
+        color: $soft;
+
+        &:hover {
+            background: $line;
+            color: $text;
+        }
+    }
+}
+
+.o_live_wall_periods {
+    display: flex;
+    margin-right: 0.6em;
+    padding: 0.2em;
+    border-radius: 2em;
+    background: $panel;
+
+    button {
+        padding: 0.35em 1.1em;
+        border-radius: 2em;
+        color: $soft;
+
+        &[aria-pressed="true"] {
+            background: $text;
+            color: $ink;
+            font-weight: 600;
+        }
+    }
+}
+
+// Figures
+
+.o_live_wall_main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 3.2em;
+    min-height: 0;
+}
+
+.o_live_wall_figures {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.o_live_wall_total {
+    margin: 0.05em 0 0.08em;
+    font-size: 7.4em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+
+.o_live_wall_comparison {
+    color: $soft;
+    font-size: 1.35em;
+
+    strong {
+        margin-right: 0.4em;
+    }
+}
+
+.o_live_wall_up {
+    color: $green;
+}
+
+.o_live_wall_comparison .fa {
+    margin-right: 0.25em;
+}
+
+.o_live_wall_down {
+    color: $coral;
+}
+
+.o_live_wall_target {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    margin-top: 1.3em;
+
+    > span {
+        color: $soft;
+        font-size: 1.25em;
+        white-space: nowrap;
+    }
+
+    strong {
+        color: $gold;
+    }
+}
+
+.o_live_wall_target_bar {
+    flex: 1;
+    height: 1.1em;
+    overflow: hidden;
+    border-radius: 1em;
+    background: $line;
+
+    > div {
+        height: 100%;
+        border-radius: 1em;
+        background: $gold;
+        transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+.o_live_wall_tiles {
+    display: flex;
+    gap: 3.4em;
+    margin-top: 1.7em !important;
+
+    dd {
+        font-size: 2.7em;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+    }
+}
+
+.o_live_wall_chart {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    margin-top: 1.4em;
+}
+
+.o_live_wall_plot {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    border-bottom: 0.1em solid $line;
+
+    svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    path {
+        vector-effect: non-scaling-stroke;
+    }
+}
+
+.o_live_wall_line,
+.o_live_wall_line_previous {
+    fill: none;
+    stroke-linejoin: round;
+}
+
+.o_live_wall_line {
+    stroke: $green;
+    stroke-width: 4;
+}
+
+.o_live_wall_line_previous {
+    stroke: $soft;
+    stroke-dasharray: 3 7;
+    stroke-width: 2;
+}
+
+.o_live_wall_dot {
+    position: absolute;
+    width: 1.1em;
+    height: 1.1em;
+    margin: -0.55em;
+    border-radius: 50%;
+    background: $green;
+    box-shadow: 0 0 0 0.35em rgba($green, 0.25);
+}
+
+.o_live_wall_legend {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: $soft;
+    font-size: 1.05em;
+
+    &::before {
+        display: inline-block;
+        width: 1.8em;
+        margin-right: 0.5em;
+        border-top: 0.14em dashed $soft;
+        content: "";
+        vertical-align: middle;
+    }
+}
+
+.o_live_wall_ticks {
+    position: relative;
+    height: 1.7em;
+    color: $soft;
+    font-size: 1.05em;
+
+    span {
+        position: absolute;
+        top: 0.25em;
+        transform: translateX(-50%);
+
+        &:last-child {
+            transform: translateX(-100%);
+        }
+    }
+}
+
+// Leaderboard
+
+.o_live_wall_leaders {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    ol {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        margin-top: 0.8em;
+    }
+}
+
+.o_live_wall_leader {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 1.1em;
+    width: 100%;
+    height: calc(100% / 8);
+    transform: translateY(calc(var(--rank) * 100%));
+    transition: transform 1.4s cubic-bezier(0.65, 0, 0.2, 1);
+
+    img {
+        width: 3.3em;
+        height: 3.3em;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+}
+
+.o_live_wall_rank {
+    width: 1.1em;
+    color: $soft;
+    font-size: 1.9em;
+    font-weight: 700;
+    text-align: center;
+}
+
+.o_live_wall_score {
+    flex: 1;
+    min-width: 0;
+
+    > div:first-child {
+        display: flex;
+        align-items: baseline;
+        gap: 0.7em;
+        font-size: 1.5em;
+    }
+
+    strong {
+        margin-left: auto;
+    }
+}
+
+.o_live_wall_name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_live_wall_move {
+    color: $green;
+    font-size: 0.8em;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: o_live_wall_rise 0.8s ease-out;
+}
+
+.o_live_wall_bar {
+    height: 0.55em;
+    margin-top: 0.45em;
+    border-radius: 1em;
+    background: $line;
+
+    > div {
+        height: 100%;
+        border-radius: 1em;
+        background: $green;
+        transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+.o_live_wall_first {
+    img {
+        box-shadow:
+            0 0 0 0.22em $ink,
+            0 0 0 0.45em $gold;
+    }
+
+    .o_live_wall_rank,
+    strong {
+        color: $gold;
+    }
+
+    .o_live_wall_bar > div {
+        background: $gold;
+    }
+}
+
+.o_live_wall_empty {
+    margin: auto !important;
+    color: $soft;
+    font-size: 1.6em;
+}
+
+// Last orders
+
+.o_live_wall_latest {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+    padding-top: 1.3em;
+    border-top: 0.1em solid $line;
+
+    h2 {
+        white-space: nowrap;
+    }
+
+    ul {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1.8em;
+    }
+
+    li {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    strong {
+        display: block;
+        font-size: 1.35em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    span {
+        color: $soft;
+    }
+}
+
+.o_live_wall_unlock {
+    position: absolute;
+    right: 50%;
+    bottom: 1em;
+    padding: 0.6em 1.4em !important;
+    transform: translateX(50%);
+    border-radius: 2em;
+    background: $gold !important;
+    color: $ink !important;
+    font-size: #{"max(14px, 1.2cqw)"} !important;
+    font-weight: 600 !important;
+}
+
+// Celebration
+
+.o_live_wall_celebration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba($ink, 0.93);
+    font-size: #{"min(1.02cqw, 1.85cqh)"};
+    text-align: center;
+    animation: o_live_wall_fade 0.35s ease-out;
+
+    img,
+    > .fa {
+        width: 13em;
+        height: 13em;
+        margin: 1.6em 0 1.4em;
+        border-radius: 50%;
+        box-shadow:
+            0 0 0 0.5em $ink,
+            0 0 0 0.95em $gold;
+        object-fit: cover;
+        animation: o_live_wall_pop 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+    }
+
+    > .fa {
+        background: $gold;
+        color: $ink;
+        line-height: 13em;
+
+        &::before {
+            font-size: 6em;
+        }
+    }
+}
+
+.o_live_wall_celebration_title {
+    color: $gold;
+    font-size: 2.6em;
+    font-weight: 700;
+}
+
+.o_live_wall_celebration_name {
+    font-size: 4em;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.o_live_wall_celebration_amount {
+    font-size: 8.4em;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+.o_live_wall_celebration_reference {
+    color: $soft;
+    font-size: 1.5em;
+}
+
+.o_live_wall_confetti {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+@keyframes o_live_wall_pulse {
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes o_live_wall_fade {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes o_live_wall_pop {
+    from {
+        transform: scale(0.2);
+    }
+}
+
+@keyframes o_live_wall_rise {
+    from {
+        transform: translateY(1em);
+        opacity: 0;
+    }
+}
+
+.o_live_wall_still * {
+    animation: none !important;
+    transition: none !important;
+}
+
+// Phones and narrow windows: one column that scrolls
+
+@container (max-width: 760px) {
+    .o_live_wall_stage {
+        display: flex;
+        flex-direction: column;
+        padding: 1em;
+        overflow-y: auto;
+        font-size: 11px;
+    }
+
+    .o_live_wall_header {
+        flex-wrap: wrap;
+        gap: 0.8em;
+    }
+
+    .o_live_wall_main {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+    }
+
+    .o_live_wall_total {
+        font-size: 4.2em;
+    }
+
+    .o_live_wall_target {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5em;
+    }
+
+    .o_live_wall_target_bar {
+        flex: none;
+    }
+
+    .o_live_wall_controls {
+        opacity: 1 !important;
+    }
+
+    .o_live_wall_tiles {
+        flex-wrap: wrap;
+        gap: 1em 2em;
+
+        dd {
+            font-size: 2em;
+        }
+    }
+
+    .o_live_wall_chart {
+        flex: none;
+        height: 16em;
+    }
+
+    .o_live_wall_leaders ol {
+        flex: none;
+        height: 40em;
+    }
+
+    .o_live_wall_latest {
+        flex-shrink: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1em;
+
+        ul {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1em;
+        }
+    }
+
+    .o_live_wall_celebration {
+        font-size: 6.5px;
+    }
+
+    .o_live_wall_date {
+        display: none;
+    }
+}

@@ -1,0 +1,295 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_sale_live_wall
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 12:59+0000\n"
+"PO-Revision-Date: 2026-12-24 12:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "%s orders confirmed"
+msgstr "%s comenzi confirmate"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Average order"
+msgstr "Comanda medie"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Back to Odoo"
+msgstr "Înapoi în Odoo"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Click once to turn the sound on"
+msgstr "Un clic pornește sunetul"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model,name:deltatech_sale_live_wall.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model,name:deltatech_sale_live_wall.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Down"
+msgstr "În scădere"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Full screen"
+msgstr "Ecran complet"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Last month"
+msgstr "Luna trecută"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Last orders"
+msgstr "Ultimele comenzi"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Last week"
+msgstr "Săptămâna trecută"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Leaderboard"
+msgstr "Clasament"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Live"
+msgstr "Live"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.actions.client,name:deltatech_sale_live_wall.action_live_wall
+#: model:ir.ui.menu,name:deltatech_sale_live_wall.menu_live_wall
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_live_wall.res_config_settings_view_form
+msgid "Live Wall"
+msgstr "Perete live"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_config_settings__live_wall_currency_id
+msgid "Live Wall Currency"
+msgstr "Moneda peretelui live"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Month"
+msgstr "Lună"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_company__live_wall_monthly_target
+#: model:ir.model.fields,field_description:deltatech_sale_live_wall.field_res_config_settings__live_wall_monthly_target
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_live_wall.res_config_settings_view_form
+msgid "Monthly Sales Target"
+msgstr "Ținta lunară de vânzări"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "New order"
+msgstr "Comandă nouă"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "New sale!"
+msgstr "Vânzare nouă!"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "New sales!"
+msgstr "Vânzări noi!"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Offline"
+msgstr "Fără conexiune"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Orders"
+msgstr "Comenzi"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Period"
+msgstr "Perioada"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model,name:deltatech_sale_live_wall.model_sale_order
+msgid "Sales Order"
+msgstr "Comandă de vânzare"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Sales this month"
+msgstr "Vânzări luna aceasta"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Sales this week"
+msgstr "Vânzări săptămâna aceasta"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Sales today"
+msgstr "Vânzări astăzi"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Test"
+msgstr "Probă"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "The first sale takes the first place."
+msgstr "Prima vânzare ia primul loc."
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Today"
+msgstr "Astăzi"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Try a celebration"
+msgstr "Probează o celebrare"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Turn the sound off"
+msgstr "Oprește sunetul"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Turn the sound on"
+msgstr "Pornește sunetul"
+
+#. module: deltatech_sale_live_wall
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_live_wall.res_config_settings_view_form
+msgid ""
+"Untaxed value of the orders to confirm in a month, shown as progress on the "
+"Live Wall"
+msgstr ""
+"Valoarea fără TVA a comenzilor de confirmat într-o lună, afișată ca progres "
+"pe Peretele live"
+
+#. module: deltatech_sale_live_wall
+#: model:ir.model.fields,help:deltatech_sale_live_wall.field_res_company__live_wall_monthly_target
+#: model:ir.model.fields,help:deltatech_sale_live_wall.field_res_config_settings__live_wall_monthly_target
+msgid ""
+"Untaxed value of the orders to confirm in a month. The Live Wall shows the "
+"progress to it."
+msgstr ""
+"Valoarea fără TVA a comenzilor de confirmat într-o lună. Peretele live arată"
+" cât s-a atins din ea."
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "Up"
+msgstr "În creștere"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Week"
+msgstr "Săptămână"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "Yesterday"
+msgstr "Ieri"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "against last month at this moment"
+msgstr "față de luna trecută, la același moment"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "against last week at this moment"
+msgstr "față de săptămâna trecută, la același moment"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "against yesterday at this hour"
+msgstr "față de ieri, la aceeași oră"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.esm.js:0
+msgid "just now"
+msgstr "chiar acum"
+
+#. module: deltatech_sale_live_wall
+#. odoo-javascript
+#: code:addons/deltatech_sale_live_wall/static/src/live_wall.xml:0
+msgid "of the target of"
+msgstr "din ținta de"
