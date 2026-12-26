@@ -45,3 +45,8 @@ msgstr "Documentul %s a fost numerotat"
 #: model:ir.model,name:deltatech_picking_number.model_stock_picking
 msgid "Transfer"
 msgstr ""
+
+#. module: deltatech_picking_number
+#: model:ir.model.fields,field_description:deltatech_picking_number.field_stock_picking__has_request_sequence
+msgid "Has Request Sequence"
+msgstr "Are secvență la cerere"
