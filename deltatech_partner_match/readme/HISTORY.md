@@ -1,3 +1,7 @@
+## 19.0.1.3.5 (2026-12-26)
+
+- Arabic translation (`ar.po`) added, AI-assisted.
+
 ## 19.0.1.3.4 (2026-12-21)
 
 - `_find_similar_partners` scores all the candidates and applies `limit` after the sort. The
