@@ -31,9 +31,8 @@
    ![Preview: the code of another vendor Product not found in red, the two codes of the vendor matched and OK, one with the price from the file](static/description/en/05_asistent_previzualizare.png)
 
 6. The valid rows become order lines: the unit price comes from the vendor pricelist, as for a line added
-   by hand, unless the row has a price in a column mapped on **Unit Price**; a **Discount (%)** column only
-   sets the discount. The discount of the vendor pricelist line is not applied to imported lines: put it in
-   the file when the vendor grants one.
+   by hand, unless the row has a price in a column mapped on **Unit Price**. The discount of the vendor
+   pricelist line applies too, unless the row has a discount in a column mapped on **Discount (%)**.
 
    ![Request for quotation with the imported lines: one at the vendor pricelist price, one at the price from the file](static/description/en/06_cerere_oferta_linii_importate.png)
 

@@ -45,6 +45,38 @@ class TestImportLinesPurchase(ImportLinesCommon):
         wizard.action_import()
         self.assertRecordValues(self.order.order_line, [{"product_qty": 3.0, "price_unit": 6.25}])
 
+    def _set_vendor_discount(self, discount):
+        self.product.seller_ids.filtered(lambda s: s.partner_id == self.vendor).discount = discount
+
+    def test_seller_discount_without_price_column(self):
+        self._set_vendor_discount(10.0)
+        wizard = self._open_wizard(self.order, [["Code", "Qty"], ["IL-S", "2"]])
+        wizard.action_preview()
+        wizard.action_import()
+        self.assertRecordValues(self.order.order_line, [{"price_unit": 7.5, "discount": 10.0}])
+
+    def test_seller_discount_with_price_column(self):
+        self._set_vendor_discount(10.0)
+        wizard = self._open_wizard(self.order, [["Code", "Qty", "Price"], ["IL-S", "2", "6,25"]])
+        wizard.action_preview()
+        wizard.action_import()
+        self.assertRecordValues(self.order.order_line, [{"price_unit": 6.25, "discount": 10.0}])
+
+    def test_seller_discount_with_description_column(self):
+        self._set_vendor_discount(10.0)
+        wizard = self._open_wizard(self.order, [["Code", "Qty", "Description"], ["IL-S", "2", "Custom text"]])
+        wizard.action_preview()
+        wizard.action_import()
+        self.assertRecordValues(self.order.order_line, [{"name": "Custom text", "discount": 10.0}])
+
+    def test_discount_column_overrides_seller_discount(self):
+        self._set_vendor_discount(10.0)
+        rows = [["Code", "Qty", "Price", "Discount"], ["IL-S", "2", "6,25", "5"], ["IL-S", "1", "6,25", ""]]
+        wizard = self._open_wizard(self.order, rows)
+        wizard.action_preview()
+        wizard.action_import()
+        self.assertRecordValues(self.order.order_line, [{"discount": 5.0}, {"discount": 10.0}])
+
     def test_vendor_code_not_allowed_on_sale_keys(self):
         self.assertIn("vendor_code", self.order._import_lines_match_keys())
         self.order.button_confirm()

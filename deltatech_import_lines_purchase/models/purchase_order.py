@@ -66,4 +66,18 @@ class PurchaseOrder(models.Model):
 
     def _import_lines_create(self, rows, wizard):
         self.ensure_one()
+        old_lines = self.order_line
         self.write({"order_line": [Command.create(self._import_lines_prepare_line(row)) for row in rows]})
+        new_lines = (self.order_line - old_lines).sorted("id")
+        self._import_lines_apply_seller_discount(rows, new_lines)
+
+    def _import_lines_apply_seller_discount(self, rows, lines):
+        """Apply the discount of the selected vendor line where the file gives none.
+
+        A price or a description from the file is set at create, which keeps Odoo from
+        computing the whole group of ``_compute_price_unit_and_date_planned_and_name``,
+        the discount included, so the discount is set here as on a line added by hand.
+        """
+        for row, line in zip(rows, lines, strict=True):
+            if "discount" not in row and line.selected_seller_id.discount:
+                line.discount = line.selected_seller_id.discount
