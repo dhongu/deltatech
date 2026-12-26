@@ -51,7 +51,7 @@ msgstr ""
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_res_company
-msgid "Companies"
+msgid "Company"
 msgstr ""
 
 #. module: deltatech_stock_negative
@@ -69,7 +69,7 @@ msgstr ""
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_stock_location
-msgid "Inventory Locations"
+msgid "Inventory Location"
 msgstr ""
 
 #. module: deltatech_stock_negative
@@ -97,7 +97,7 @@ msgstr ""
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_stock_quant
-msgid "Quants"
+msgid "Quant"
 msgstr ""
 
 #. module: deltatech_stock_negative
