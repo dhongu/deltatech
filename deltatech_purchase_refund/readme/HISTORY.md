@@ -1,3 +1,12 @@
+## 19.0.1.1.0 (2026-12-26)
+
+- New option *Separate Vendor Credit Note for Returns*, for each company, in the purchase settings. When the
+  orders billed together have both quantities to bill and quantities to refund, **Create Bills** makes a vendor
+  bill and a vendor credit note, both with positive quantities and linked in the chatter. The option is off by
+  default: without it, **Create Bills** works as before (dhongu/deltatech#4038).
+- An advance added on the purchase order is no longer taken for a return: a new document opened from
+  **Vendor Bills** on such an order is a bill, not a credit note.
+
 ## 19.0.1.0.5 (2026-12-24)
 
 - The vendor credit note filled from a purchase order line gets the right sign: its total was

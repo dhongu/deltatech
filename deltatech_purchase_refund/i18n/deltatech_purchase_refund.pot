@@ -16,20 +16,41 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_purchase_refund
+#: model:ir.model,name:deltatech_purchase_refund.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#: model:ir.model,name:deltatech_purchase_refund.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#: model_terms:ir.ui.view,arch_db:deltatech_purchase_refund.res_config_settings_view_form
+msgid "Create a vendor bill and a vendor credit note when the orders have both quantities to bill and quantities to refund"
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_account_move__display_name
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:deltatech_purchase_refund.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:deltatech_purchase_refund.field_purchase_order_line__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: deltatech_purchase_refund
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_account_move__id
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_res_config_settings__id
 #: model:ir.model.fields,field_description:deltatech_purchase_refund.field_purchase_order__id
 #: model:ir.model.fields,field_description:deltatech_purchase_refund.field_purchase_order_line__id
 msgid "ID"
 msgstr ""
 
 #. module: deltatech_purchase_refund
-#: model:ir.model,name:deltatech_purchase_refund.model_purchase_order
-msgid "Purchase Order"
+#: model:ir.model,name:deltatech_purchase_refund.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: deltatech_purchase_refund
@@ -38,6 +59,35 @@ msgid "Purchase Order Line"
 msgstr ""
 
 #. module: deltatech_purchase_refund
+#: model:ir.model,name:deltatech_purchase_refund.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: deltatech_purchase_refund
 #: model_terms:ir.ui.view,arch_db:deltatech_purchase_refund.view_move_form
 msgid "Select a purchase order"
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_res_company__purchase_split_refund
+#: model:ir.model.fields,field_description:deltatech_purchase_refund.field_res_config_settings__purchase_split_refund
+msgid "Separate Vendor Credit Note for Returns"
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#. odoo-python
+#: code:addons/deltatech_purchase_refund/models/account_move.py:0
+msgid "The quantities to bill of the same purchase orders are on %s."
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#. odoo-python
+#: code:addons/deltatech_purchase_refund/models/account_move.py:0
+msgid "The quantities to refund of the same purchase orders are on %s."
+msgstr ""
+
+#. module: deltatech_purchase_refund
+#: model:ir.model.fields,help:deltatech_purchase_refund.field_res_company__purchase_split_refund
+#: model:ir.model.fields,help:deltatech_purchase_refund.field_res_config_settings__purchase_split_refund
+msgid "When the purchase orders billed together have both quantities to bill and quantities to refund, Create Bills makes a vendor bill and a vendor credit note instead of one document with negative lines."
 msgstr ""
