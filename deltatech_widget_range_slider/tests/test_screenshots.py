@@ -43,7 +43,7 @@ FORM_ARCH = """
         <field name="x_delivery_from" widget="range_slider"
                options="{'end_field': 'x_delivery_to', 'min_field': 'x_open_from', 'max_field': 'x_open_to',
                          'step': 0.5, 'digits': [16, 1], 'show_tooltip': True}"/>
-        <field name="x_delivery_to" digits="[16, 1]"/>
+        <field name="x_delivery_to" digits="[16, 1]" readonly="ref == 'CONTRACT'"/>
         <field name="x_score" widget="range_slider" options="{'min': 0, 'max': 100, 'step': 5}"/>
         <field name="x_discount" widget="range_slider"
                options="{'min': 0, 'max': 30, 'step': 0.5, 'digits': [16, 1], 'unit': '%',
@@ -186,6 +186,9 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
             {"name": "Atelierul Lemnul", "city": "Oradea", "lang": "ro_RO", "x_delivery_from": 8, "x_delivery_to": 12}
         )
 
+        # Pe acest contact, expresia din view pune „până la” doar în citire.
+        cls.partner_readonly = Partner.create({"name": "Patiseria Nor", "city": "Galați", "ref": "CONTRACT", **values})
+
         def form(partner):
             return f"/odoo/action-base.action_partner_form/{partner.id}"
 
@@ -195,6 +198,7 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
         cls.invalid_path = form(cls.partner_invalid)
         cls.mobile_path = form(cls.partner_mobile)
         cls.tooltip_path = form(cls.partner_tooltip)
+        cls.readonly_path = form(cls.partner_readonly)
         cls.list_path = "/odoo/action-base.action_partner_form?view_type=list"
 
     @classmethod
@@ -271,6 +275,14 @@ class TestRangeSliderScreenshots(ScreenshotCase or object):
                 ),
                 "eval_wait": 800,
                 "highlight": [DISCOUNT],
+            },
+            {
+                "path": self.readonly_path,
+                "name": "08_pana_la_doar_citire.png",
+                "wait": f"{D_END}[aria-disabled='true']",
+                "eval": scenario(f'await key("{D_END}", "ArrowRight", 3); await key("{D_START}", "ArrowRight", 2);'),
+                "eval_wait": 800,
+                "highlight": [DELIVERY, ".o_field_widget[name='x_delivery_to']"],
             },
         ]
 

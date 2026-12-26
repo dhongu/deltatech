@@ -53,8 +53,11 @@ Date minime pentru demo (doar în testul de capturi): pe **Contacte**, câmpuril
 **Livrare până la**, **Scor client** (0–100) și **Discount maxim** (0–30 %, pas 0,5, tooltip editabil,
 gradații cu 7 etichete), plus contactele **Brutăria Spicul**, **Cofetăria Dulce**, **Florăria Iris**,
 **Librăria Alfa**, **Papetăria Creion** și **Cafeneaua Boema**, toate cu program 7,0–20,0, livrare
-9,0–17,0, scor 70 și discount 10,0 %, plus **Atelierul Lemnul** (livrare 8,0–12,0). Câmpurile, view-urile moștenite și contactele se creează doar în
-`tests/test_screenshots.py`, în tranzacția testului; modulul nu le instalează.
+9,0–17,0, scor 70 și discount 10,0 %, plus **Atelierul Lemnul** (livrare 8,0–12,0). Contactul
+**Patiseria Nor** are aceleași valori și referința `CONTRACT`: view-ul demo pune **Livrare până la**
+doar în citire pe el (`readonly="ref == 'CONTRACT'"`, Pasul 8). Câmpurile, view-urile moștenite și
+contactele se creează doar în `tests/test_screenshots.py`, în tranzacția testului; modulul nu le
+instalează.
 
 ## 5. Configurare inițială
 
@@ -92,7 +95,9 @@ gradații cu 7 etichete), plus contactele **Brutăria Spicul**, **Cofetăria Dul
 
 3. Câmpurile din `end_field`, `min_field` și `max_field` se încarcă și dacă nu sunt în view. Puneți
    câmpul „până la” și ca un câmp obișnuit doar dacă utilizatorii trebuie să-l poată și tasta (cum
-   este **Livrare până la** în exemplu).
+   este **Livrare până la** în exemplu). Cu `readonly` pe acest câmp, fix sau prin expresie (de
+   ex. `readonly="state != 'draft'"`), mânerul lui nu se mișcă. Un câmp ascuns nu blochează
+   sigur mânerul: pentru blocare, lăsați câmpul vizibil sau puneți `readonly` pe câmpul „de la”.
 4. Dacă sunt date și o limită fixă, și una din câmp, se folosește cea mai strictă. Un câmp-limită cu
    valoarea 0 este o limită (câmpurile numerice Odoo nu sunt niciodată goale).
 
@@ -172,6 +177,17 @@ Pe ecranul îngust, scala **Programului** păstrează mai puține etichete (0,0,
 
 ![Formularul contactului Cafeneaua Boema pe telefon: Program, Fereastră de livrare, Scor client și Discount maxim au mânere mari; sub Program scala are doar etichetele 0,0, 6,0, 12,0, 18,0 și 24,0; în dreapta apar 7,0 – 20,0, 9,0 – 17,0, 70 și 10,0%](../static/description/07_mobil_formular.png)
 
+### Pasul 8 — „Până la” doar în citire
+
+Deschideți contactul **Patiseria Nor**, al cărui capăt de livrare este fixat prin contract: view-ul
+din exemplu pune **Livrare până la** doar în citire (`readonly="ref == 'CONTRACT'"`). Apăsați Tab
+până la mânerul din stânga al **Ferestrei de livrare**, apoi săgeata dreapta de două ori: intervalul
+devine **10,0 – 17,0**. Mânerul din dreapta nu primește focus cu Tab și nu se mișcă nici cu
+tastatura, nici trăgând. La fel se poartă când `readonly` este fix (`readonly="1"`) sau când câmpul
+este doar în citire pe model.
+
+![Contactul Patiseria Nor: Livrare până la apare doar în citire cu 17,0, iar în Fereastră de livrare mânerul din stânga a ajuns la 10,0 și cel din dreapta a rămas la 17,0](../static/description/08_pana_la_doar_citire.png)
+
 ### Note de monografie și raportare
 
 Nu se aplică: widget-ul doar scrie valorile în câmpurile din view; nu generează note contabile și
@@ -202,6 +218,8 @@ nouă.
   doar prin deschidere.
 - [ ] În lista editabilă, săgețile pe mâner nu mută selecția pe alt rând.
 - [ ] În citire (câmp `readonly` sau rând care nu e în editare, în listă) apare doar textul „de la – până la”.
+- [ ] Cu câmpul „până la” în view și `readonly` pe el, mânerul lui nu se mișcă (nici cu tastatura,
+  nici trăgând), iar mânerul „de la” se mișcă.
 - [ ] Pe telefon, zona de atingere a mânerelor are 44 px și se trag cu degetul.
 - [ ] Cu `show_tooltip`, valoarea apare deasupra mânerului la focus sau sub mouse și urmează mânerul.
 - [ ] Cu `editable_tooltip`, 12,3 tastat și Enter, la pas 0,5, dau 12,5; „de la” tastat peste
@@ -216,6 +234,7 @@ nouă.
 |---|---|---|
 | „<De la> nu poate fi mai mare decât <Până la>” | „Până la” a fost tastat sau calculat sub „de la” | Mutați unul din mânere sau corectați câmpul „până la” |
 | Șina e estompată și mânerele nu se mișcă | Limitele sunt în conflict (minim ≥ maxim), de ex. `max_field` are valoarea 0 | Completați câmpul-limită sau corectați `min` / `max` din view |
+| Mânerul „până la” nu se mișcă, dar „de la” se mișcă | Câmpul „până la” este doar în citire, pe model sau în view | Comportament normal; scoateți `readonly` dacă utilizatorul trebuie să-l modifice |
 | Mânerul stă la capătul șinei, dar textul arată altă valoare | Valoarea salvată e în afara limitelor curente | Mutați mânerul: valoarea nouă intră în limite |
 | Valoarea tastată în tooltip revine la cea veche | Textul nu conține un număr (ex. „abc”) | Tastați un număr; se acceptă atât virgula, cât și punctul zecimal |
 | Valoarea tastată în tooltip se schimbă după Enter | S-a aliniat la pas sau a fost oprită la limită / la celălalt mâner | Comportament normal; alegeți un pas mai mic dacă e nevoie de mai multă precizie |
@@ -235,6 +254,7 @@ view-urile moștenite și contactele se creează doar în tranzacția testului.
 | `05_lista_editabila.png` | Lista editabilă, șina pe rândul în editare, textul pe celelalte |
 | `06_tooltip_editabil.png` | 12,3 tastat în tooltip-ul Discountului maxim, aliniat la 12,5% |
 | `07_mobil_formular.png` | Formularul pe telefon, mânere cu zonă de atingere de 44 px, scala cu mai puține etichete |
+| `08_pana_la_doar_citire.png` | „Livrare până la” doar în citire: mânerul din dreapta rămâne pe loc, cel din stânga se mișcă |
 
 Regenerare:
 

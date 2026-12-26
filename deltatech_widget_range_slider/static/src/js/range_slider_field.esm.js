@@ -7,6 +7,7 @@ import {Component, onWillDestroy, proxy, signal, t, untrack, useEffect, useProps
 import {formatFloat, formatInteger} from "@web/views/fields/formatters";
 import {parseFloat, parseInteger} from "@web/views/fields/parsers";
 import {_t} from "@web/core/l10n/translation";
+import {evaluateBooleanExpr} from "@web/core/py_js/py";
 import {hasTouch} from "@web/core/browser/feature_detection";
 import {registry} from "@web/core/registry";
 import {roundDecimals} from "@web/core/utils/numbers";
@@ -39,6 +40,22 @@ export function evenDivisor(count, from) {
         }
     }
     return Math.min(start, count);
+}
+
+/**
+ * The fields the widget depends on are merged with their nodes in the view: `readonly` and
+ * `invisible` with AND. A plain `readonly: false` would therefore erase the view's `readonly`.
+ * The two markers below keep it, and leave the record's own behaviour (what is saved, edited
+ * in mass or copied) as with a `false` modifier.
+ */
+/** Always false; it stays alone on a field which is not in the view. */
+const NOT_IN_VIEW = "False and 'range_slider_dependency'";
+/** False for the record, true only when the widget evaluates it: the view's `readonly` shows. */
+const PROBE_KEY = "range_slider_probe";
+const PROBE = `context.get('${PROBE_KEY}')`;
+
+function isOnlyDependency(invisible) {
+    return !invisible.replaceAll(NOT_IN_VIEW, "").replace(/\band\b|[()\s]/g, "");
 }
 
 const START = "start";
@@ -289,7 +306,20 @@ export class RangeSliderField extends Component {
         if (this.record.fields[name]?.readonly) {
             return true;
         }
-        return Boolean(this.record.activeFields[name] && this.record._isReadonly(name));
+        return this.isReadonlyInView(name);
+    }
+
+    /** `readonly` of the field's own node in the view, which may depend on the record. */
+    isReadonlyInView(fieldName) {
+        const activeField = this.record.activeFields[fieldName];
+        if (!activeField || isOnlyDependency(activeField.invisible)) {
+            return false;
+        }
+        const evalContext = this.record.evalContextWithVirtualIds;
+        return evaluateBooleanExpr(activeField.readonly, {
+            ...evalContext,
+            context: {...evalContext.context, [PROBE_KEY]: true},
+        });
     }
 
     handleLabel(handle) {
@@ -700,12 +730,15 @@ export const rangeSliderField = {
     fieldDependencies: ({type, attrs, options}) => {
         const deps = [];
         if (options.end_field) {
-            // Not read-only, so that the "to" value is saved when it is not in the view.
-            deps.push({name: options.end_field, type, readonly: attrs.readonly || false});
+            // Read-only only with the widget's field, so that the "to" value is saved when it
+            // is not in the view.
+            const readonly = attrs.readonly ? `(${attrs.readonly}) or ${PROBE}` : PROBE;
+            deps.push({name: options.end_field, type, readonly, invisible: NOT_IN_VIEW});
         }
         for (const option of ["min_field", "max_field"]) {
             if (options[option]) {
-                deps.push({name: options[option], type: "float", readonly: true});
+                // The limit may be the "to" field of another slider: not a node of the view.
+                deps.push({name: options[option], type: "float", readonly: true, invisible: NOT_IN_VIEW});
             }
         }
         return deps;
