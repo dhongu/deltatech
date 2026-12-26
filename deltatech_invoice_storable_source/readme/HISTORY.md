@@ -1,3 +1,7 @@
+## 19.0.1.0.2 (2026-12-26)
+
+- Documentation: the *Credit Note* button has the Romanian label of the interface.
+
 ## 19.0.1.0.1 (2026-12-01)
 
 - Tests: the vendor bill checks call `_post` directly, so they also pass when
