@@ -295,6 +295,13 @@ wizard.
 Changelog
 =========
 
+19.0.1.4.2 (2026-12-26)
+-----------------------
+
+- **Fix: the note left on the order at a confirmation below cost showed
+  its HTML tags** (``<p><b>...``) instead of the formatted text and the
+  list of lines. Product names stay escaped.
+
 19.0.1.4.1 (2026-12-25)
 -----------------------
 

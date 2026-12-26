@@ -155,6 +155,17 @@ class TestMarginCheckMode(TransactionCase):
         notes = [b for b in order.message_ids.mapped("body") if b and "below cost" in b.lower()]
         self.assertEqual(len(notes), 1, "the decision is logged exactly once")
 
+    def test_warn_mode_note_is_formatted_and_product_name_escaped(self):
+        self.company.sale_margin_check_mode = "warn"
+        order, line = self._order(2.5, user=self.operator)
+        line.product_id.sudo().name = "Pipe <b>3/4</b>"
+        order.action_confirm()
+        note = order.message_ids.filtered(lambda m: m.body and "below cost" in m.body.lower())
+        self.assertEqual(len(note), 1)
+        self.assertIn("<b>Sold below cost - confirmed.</b>", note.body)
+        self.assertIn("<li>Pipe &lt;b&gt;3/4&lt;/b&gt; - unit price 2.5", note.body)
+        self.assertNotIn("&lt;p&gt;", note.body)
+
     def test_warn_mode_allows_editing_the_price(self):
         """`check_sale_price` runs on every `write` of a line, so a blocking
         reaction there stops the seller from simply correcting a price."""
