@@ -54,8 +54,10 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Extends sale quantity multiples to eCommerce. Product minimum and multiple
-quantities can be enforced only for website carts or globally, and the active
+quantities are enforced on all sales orders, backend and website, and the active
 restrictions are displayed on product and cart pages.</p>
+<p><strong>Website Check Quantity</strong> (unticked by default) limits the rules of a product to
+website orders: quotations entered in the backend then keep the typed quantity.</p>
 <p>Cart quantities are normalized before Odoo checks stock. If stock availability
 caps a request, the cart falls back to the greatest available quantity that still
 satisfies both rules. Variant changes refresh the displayed restrictions.</p>
@@ -64,9 +66,9 @@ satisfies both rules. Variant changes refresh the displayed restrictions.</p>
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
 <li>Open the product (<em>Website &gt; eCommerce &gt; Products &gt; Products</em>), tab <strong>Sales</strong>. In the <strong>Quantity</strong> group, set
-   <strong>Qty Multiple</strong> (for example 50) and <strong>Qty Minim</strong> (for example 100). Keep <strong>Website Check Quantity</strong>
-   ticked to apply the rules only to website orders, or untick it to apply them to backend quotations
-   too. Save the product.</li>
+   <strong>Qty Multiple</strong> (for example 50) and <strong>Qty Minim</strong> (for example 100). Leave <strong>Website Check Quantity</strong>
+   unticked to apply the rules to all orders, or tick it to apply them only to website orders.
+   Save the product.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -111,7 +113,7 @@ satisfies both rules. Variant changes refresh the displayed restrictions.</p>
    and still respects both rules; below the minimum, the product is not added.</p>
 <ol start="4">
 <li>With <strong>Website Check Quantity</strong> ticked, a quotation entered in the backend keeps the typed quantity
-   (130 stays 130). Untick it to round backend quotations as well. Orders coming from the website keep
+   (130 stays 130). Unticked, backend quotations are rounded as well. Orders coming from the website keep
    the rules when edited in the backend.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -124,11 +126,24 @@ satisfies both rules. Variant changes refresh the displayed restrictions.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">A backend quotation: the line keeps Quantity 130.00, because the rule applies only to the website</span>
   </div>
 </div>
-<p><strong>Website Check Quantity</strong> is ticked by default, so after installation every product applies its rules
-only on the website. For products with several variants, set the rules on each variant.</p>
+<p><strong>Website Check Quantity</strong> is unticked by default, so installing the module does not change the
+backend behaviour. Databases that installed an earlier version keep the box ticked on existing
+products; untick it through an export and import of the product list. For products with several
+variants, set the quantities on each variant.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-26)</span></h2>
+<ul>
+<li><strong>Website Check Quantity</strong> is now unticked by default: installing the module no longer disables
+  the minimum and multiple quantity rules on backend orders.</li>
+<li>Existing databases are not changed: the box stays ticked on the products where it already is,
+  because a user choice cannot be told apart from the old default. To untick it in bulk: open the
+  product list, select the products, <em>Actions &gt; Export</em>, tick <strong>I want to update data
+  (import-compatible export)</strong>, add the field <strong>Website Check Quantity</strong>, export, set the column to
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">False</code> in the file, then import the file back.</li>
+<li>Port of 19.0.1.1.5.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-04)</span></h2>
 <ul>
 <li>Migration to Odoo 20.0: the product page restrictions follow the new <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ProductPage</code>
