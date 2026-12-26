@@ -1,5 +1,9 @@
 # Changelog
 
+## 20.0.1.4.2 (2026-12-26)
+
+- **Fix: the note left on the order at a confirmation below cost showed its HTML tags** (`<p><b>...`) instead of the formatted text and the list of lines. Product names stay escaped.
+
 ## 20.0.1.4.1 (2026-12-26)
 
 - **Fix: on the policy *Block the sale*, a new order below cost could be confirmed by a user without the right to sell below cost** (dhongu/deltatech#4925). Only the change of an existing line was refused. The new order is still saved as a quotation, but its confirmation is refused; a line below cost added to a confirmed order is refused when it is saved. A free line of a product that has a cost counts as below cost.
