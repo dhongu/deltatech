@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_live_wall" model="ir.actions.client">
+        <field name="name">Live Wall</field>
+        <field name="tag">deltatech_sale_live_wall</field>
+        <field name="target">fullscreen</field>
+        <field name="path">sales-wall</field>
+    </record>
+
+    <menuitem
+        id="menu_live_wall"
+        action="action_live_wall"
+        parent="sale.sale_order_menu"
+        groups="sales_team.group_sale_salesman_all_leads"
+        sequence="50"
+    />
+</odoo>

@@ -1,0 +1,6 @@
+{
+  "title": "Sales Live Wall",
+  "summary": "The office TV that celebrates every sale",
+  "features": ["Confetti and fanfare at every order", "Leaderboard that moves live", "Monthly target and live figures"],
+  "screenshot": {"file": "static/description/en/banner_wall.png"}
+}
