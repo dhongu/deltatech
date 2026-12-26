@@ -4,7 +4,7 @@ Set this up once per company, ideally together with the customer: choosing the p
 
 Go to **Settings → Sales → Pricing → Selling below cost**. Pick one of:
 
-- **Block the sale** (default): a price below cost cannot be saved. Confirming the order does not check the cost again, so an order can be confirmed below cost if the cost went up after the line was entered. To check at that moment against the cost of today, use Step 4; Step 3 alone does it only for products at FIFO or average cost, because at standard cost the line keeps the cost of the quotation.
+- **Block the sale** (default): an existing line cannot be changed to a price below cost. A new order below cost is saved as a quotation, but a user outside the exception groups cannot confirm it. The check uses the cost of the quotation, so an order can be confirmed below cost if the cost went up after the line was entered. To check against the cost of today, use Step 4; Step 3 alone does it only for products at FIFO or average cost, because at standard cost the line keeps the cost of the quotation.
 - **Warn only**: the line is flagged and the order can still be confirmed.
 - **No check**: nothing is flagged or blocked.
 

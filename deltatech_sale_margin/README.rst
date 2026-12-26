@@ -81,12 +81,14 @@ choosing the policy is a commercial decision, not a technical detail.
 
 Go to **Settings → Sales → Pricing → Selling below cost**. Pick one of:
 
-- **Block the sale** (default): a price below cost cannot be saved.
-  Confirming the order does not check the cost again, so an order can be
-  confirmed below cost if the cost went up after the line was entered.
-  To check at that moment against the cost of today, use Step 4; Step 3
-  alone does it only for products at FIFO or average cost, because at
-  standard cost the line keeps the cost of the quotation.
+- **Block the sale** (default): an existing line cannot be changed to a
+  price below cost. A new order below cost is saved as a quotation, but
+  a user outside the exception groups cannot confirm it. The check uses
+  the cost of the quotation, so an order can be confirmed below cost if
+  the cost went up after the line was entered. To check against the cost
+  of today, use Step 4; Step 3 alone does it only for products at FIFO
+  or average cost, because at standard cost the line keeps the cost of
+  the quotation.
 - **Warn only**: the line is flagged and the order can still be
   confirmed.
 - **No check**: nothing is flagged or blocked.
@@ -175,8 +177,9 @@ confirmation, when it is too late.
 
 On the **Warn only** policy the banner states that the order can be
 confirmed, so nobody waits for an approval that does not exist. On the
-**Block the sale** policy, a user outside the exception group gets an
-error and cannot save the price.
+**Block the sale** policy, a user outside the exception groups gets an
+error when changing an existing line to a price below cost. A new order
+can be saved as a quotation, but not confirmed.
 
 The comparison is made in the unit of the line. Example: at a cost of 3
 per kg, a 12 kg box costs 36, so a price of 30 per box is below cost.
@@ -203,10 +206,15 @@ the Confirm button active|
 
 **Step 3 — Confirm the order**
 
-Click **Confirm**. On the **Warn only** policy, the order chatter
-receives one note listing the lines sold below cost and the margin of
-each. The note is written once, at confirmation, not on every price
-correction.
+Click **Confirm**. On the **Block the sale** policy, a new order with a
+line below cost is refused with the message *You can not sell below the
+purchase price*. Correct the price, or ask a user from the exception
+groups to confirm the order. A line below cost added to a confirmed
+order is refused when you save it.
+
+On the **Warn only** policy, the order chatter receives one note listing
+the lines sold below cost and the margin of each. The note is written
+once, at confirmation, not on every price correction.
 
 If **Today's cost on undelivered lines** is on, the lines take the cost
 of today before the check, so the margin and the note show the current
@@ -219,8 +227,11 @@ column **Manual cost** shows which lines have one.
 The same policy applies on the customer invoice line, so an invoice for
 an order sold below cost is created without error on **Warn only**.
 
-Delivery lines, services, loyalty rewards and website orders are not
-checked.
+Delivery lines, services, and loyalty rewards are not checked. New
+website and marketplace orders are not checked either, even when a
+salesperson confirms them: their price comes from the shop. Orders
+confirmed by the customer, by signature or online payment, are not
+stopped.
 
 **Step 5 — Check the cost on the customer invoice**
 
@@ -287,6 +298,23 @@ Changelog
 
 Changelog
 =========
+
+20.0.1.4.1 (2026-12-26)
+-----------------------
+
+- **Fix: on the policy Block the sale, a new order below cost could be
+  confirmed by a user without the right to sell below cost**
+  (dhongu/deltatech#4925). Only the change of an existing line was
+  refused. The new order is still saved as a quotation, but its
+  confirmation is refused; a line below cost added to a confirmed order
+  is refused when it is saved. A free line of a product that has a cost
+  counts as below cost.
+- Not affected: prices entered or accepted by a user with the right,
+  website and marketplace orders (also when a salesperson confirms
+  them), orders confirmed by the customer (signature or online payment)
+  or settled in the Point of Sale, and the quotations created before
+  this update. A cost that went up after the quotation does not stop the
+  confirmation, as before. Port of 19.0.1.4.1.
 
 20.0.1.4.0 (2026-12-25)
 -----------------------

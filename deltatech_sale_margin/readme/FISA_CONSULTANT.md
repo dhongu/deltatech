@@ -22,7 +22,7 @@ Cele trei politici acoperă trei tipuri de afaceri diferite, iar alegerea greși
 
 | Politică | Pentru cine | Ce se întâmplă |
 |---|---|---|
-| **Blochează vânzarea** (implicit) | distribuție cu preț de listă, unde vânzarea sub cost e o greșeală | prețul sub cost nu se salvează; la confirmare costul nu se verifică din nou decât cu *„Verifică marja doar la confirmare”* sau cu *„Costul de azi pe liniile nelivrate”* (pasul 6) |
+| **Blochează vânzarea** (implicit) | distribuție cu preț de listă, unde vânzarea sub cost e o greșeală | o linie existentă nu se poate modifica la un preț sub cost, iar o comandă nouă sub cost nu se confirmă; creșterea costului după ofertă se verifică doar cu *„Verifică marja doar la confirmare”* sau cu *„Costul de azi pe liniile nelivrate”* (pasul 6) |
 | **Doar avertisment** | marfă perisabilă, lichidări de stoc, gesturi comerciale — unde vânzarea sub cost e o operațiune curentă | linia se marchează, comanda merge înainte |
 | **Fără verificare** | unde marja se urmărește exclusiv în rapoarte | nimic nu se semnalează |
 
@@ -63,7 +63,9 @@ Patru grupuri tehnice, instalate de modul, decid ce vede și ce poate face fieca
 | **Poate vinde sub limita de marjă** | la fel, pentru pragul de marjă | doar administratorii |
 | **Nu permite modificarea prețului în comanda de vânzare** | preț și discount devin **readonly** pe comandă, iar modificarea lor este **refuzată și pe server** (la scrierea liniei), nu doar în formular | nimeni |
 
-Restricția grupului „Nu permite modificarea prețului" se aplică la scrierea liniei, deci și prin import, API sau alt client, nu numai în formular: o valoare de preț sau discount diferită de cea pe care o calculează lista de prețuri dă eroarea *„You are not allowed to change the price or the discount on sale order lines."*. Rămân permise: **Actualizează prețurile** pe comandă, recalcularea standard a prețului, comenzile din website și importurile de marketplace, liniile de secțiune și notă, avansurile, transportul și recompensele de fidelitate. Crearea unei linii cu preț explicit nu este blocată; se verifică doar modificarea.
+Liniile noi introduse de un utilizator care **nu** e în **ambele** grupuri de excepție („Vânzare sub prețul de achiziție" și „Poate vinde sub limita de marjă") se marchează pentru verificare la confirmare. Marcajul nu blochează singur: la confirmare, pe politica „Blochează", contează drepturile celui care confirmă.
+
+Restricția grupului „Nu permite modificarea prețului" se aplică la scrierea liniei, deci și prin import, API sau alt client, nu numai în formular: o valoare de preț sau discount diferită de cea pe care o calculează lista de prețuri dă eroarea *„You are not allowed to change the price or the discount on sale order lines."*. Rămân permise: **Actualizează prețurile** pe comandă, recalcularea standard a prețului, comenzile din website și importurile de marketplace, liniile de secțiune și notă, avansurile, transportul și recompensele de fidelitate. Restricția acestui grup nu oprește crearea unei linii cu preț explicit, ci doar modificarea prețului. Separat de ea, pe politica „Blochează", o linie nouă sub cost sau sub limita de marjă se verifică la confirmare, iar pe o comandă deja confirmată este refuzată la salvare.
 
 Grupul de cost ascunde cifrele **doar pe ecran**: coloanele din formulare și raportul de profit. Un utilizator fără acest grup poate citi în continuare costul și marja printr-un export, prin API sau cu măsura de marjă din **Analiza vânzărilor**. Dacă clientul cere ca aceste date să fie inaccesibile, grupul nu este suficient: spuneți-i acest lucru la implementare.
 
@@ -119,7 +121,8 @@ Date minime pentru demo:
 ## 5. Configurare inițială
 
 1. **Alegeți politica**: **Setări → Vânzări → Prețuri → „Vânzare sub cost"**. Implicit este **Blochează
-   vânzarea** — comportamentul istoric al modulului, păstrat ca să nu se schimbe nimic la actualizare.
+   vânzarea**, iar actualizarea modulului nu schimbă politica aleasă. Din versiunea 20.0.1.4.1, pe această
+   politică, un operator fără drept nu mai poate confirma o comandă nouă introdusă sub cost.
 2. **Stabiliți pragul**: **„Limită de marjă (%)"**, în același loc. **0** semnalează doar marjele
    negative (strict sub cost); o valoare **negativă** (ex. −10) tolerează o pierdere de până la acel
    procent fără să alerteze; o valoare **pozitivă** (ex. 5) semnalează și marjele subțiri, deși pe plus.
@@ -153,8 +156,8 @@ realitate pe care vreți să o vedeți?"*
 
 ![Politica „Vânzare sub cost" și pragul de marjă, alese de consultant](screenshots/01_setari_politica.png)
 
-Pe **„Blochează vânzarea"**, operatorul din afara grupului de excepție primește o eroare și nu poate
-salva prețul. Pe **„Doar avertisment"**, nimic nu se oprește.
+Pe **„Blochează vânzarea"**, operatorul din afara grupurilor de excepție primește o eroare când modifică
+o linie existentă la un preț sub cost și când confirmă o comandă nouă sub cost (pasul 2). Pe **„Doar avertisment"**, nimic nu se oprește.
 
 ![Politica „Vânzare sub cost" și pragul de marjă, alese de consultant](screenshots/01_setari_politica.png)
 
@@ -182,6 +185,23 @@ o Cutie 12 kg costă 36 lei, deci **30 lei/cutie este sub cost**, chiar dacă �
 ⚠️ Dacă produsul are **unitatea de bază greșită** (ex. „Units" în loc de kg, cu ambalaje definite peste
 kg), semnalul **tace intenționat** pentru acel produs: costul convertit ar ieși de 1.000 de ori mai
 mare și **fiecare** linie ar apărea sub cost. Tăcerea arată că trebuie corectată fișa produsului.
+
+**Comanda nouă sub cost, pe politica „Blochează vânzarea".** Oferta se salvează, dar operatorul din afara
+grupurilor de excepție nu o poate confirma. La fel se întâmplă cu o comandă nouă cu marja sub **„Limită de
+marjă (%)"**, cu mesajul „Nu puteți vinde sub marjă: X":
+
+| Situația | Ce se întâmplă |
+|---|---|
+| Ofertă nouă, ofertă duplicată sau linie nouă pe o ofertă | se salvează; confirmarea este refuzată |
+| Linie nouă pe o comandă deja confirmată | salvarea este refuzată |
+| Linie cu preț 0, la un produs care are cost | la fel ca o linie sub cost |
+| Preț pus sau modificat de un utilizator din ambele grupuri de excepție | este acceptat; operatorul poate confirma comanda |
+| Comandă din website sau din marketplace | nu se verifică, nici când o confirmă un operator: prețul vine din magazin |
+| Comandă confirmată de client (semnătură, plată online) sau încasată în POS | nu se oprește |
+
+Verificarea folosește costul de la data ofertei. Dacă acesta a crescut între timp, comanda se confirmă.
+Excepție: cu **„Costul de azi pe liniile nelivrate"** pornită, confirmarea se face pe costul de azi (vezi
+pasul 6).
 
 **La confirmare**, pe politica „Doar avertisment", comanda primește în **chatter** o notă cu liniile
 vândute sub cost și marja fiecăreia — urma deciziei, pentru discuția de mai târziu. Nota se scrie **o
@@ -326,7 +346,7 @@ note. Raportul este o analiză de gestiune: profitul lui nu se înregistrează �
 | `deltatech_sale_commission_manufacturer` | producătorul produsului în raportul de profit (căutare, grupare) | consumator (aval), prin `deltatech_sale_commission` |
 | `deltatech_kit_price` | costul kitului din componente, pe oferte și pe comenzile nelivrate | opțional |
 | `mrp` (dacă e instalat) | costul produselor kit, din componentele livrate | opțional |
-| `website_sale` | comenzile din website sunt **excluse** din verificare (parametrul `sale.check_price_website`), ca promoțiile să fie posibile | interacțiune tratată explicit |
+| `website_sale` | comenzile noi din website sunt **excluse** din verificare, ca promoțiile să fie posibile; cu parametrul `sale.check_price_website` = `True`, și modificările făcute de operator | interacțiune tratată explicit |
 
 **Ce este automat:** marcajul liniei, bannerul comenzii, nota din chatter la confirmare, respectarea
 politicii de către constrângerea de pe linia de factură, excluderea liniilor de transport, a
@@ -340,14 +360,18 @@ cost.
 ## 8. Verificări pentru consultant
 
 - [ ] Modulul se instalează fără erori; politica apare în **Setări → Vânzări → Prețuri**.
-- [ ] Pe o bază existentă, după actualizare, politica este **Blochează vânzarea** (comportamentul
-      istoric nu se schimbă de la sine).
+- [ ] Pe o bază existentă, după actualizare, politica este cea aleasă înainte (implicit **Blochează
+      vânzarea**), iar o comandă nouă sub cost nu mai poate fi confirmată de un operator fără drept.
 - [ ] Politica e setată pe **fiecare** companie, inclusiv pe cele create după instalarea modulului.
 - [ ] Produs cu cost **3 lei/kg**, linie de **10 Cutii 12 kg** la **30 lei/cutie**, politica „Doar
       avertisment": rândul se colorează, bannerul apare, comanda **se confirmă**.
 - [ ] Aceeași linie la **40 lei/cutie** (peste costul convertit de 36): **niciun** semnal.
 - [ ] Pe politica **„Blochează vânzarea"**, un operator din afara grupului de excepție **nu** poate
-      salva prețul de 30 lei/cutie (eroare explicită).
+      salva prețul de 30 lei/cutie (eroare explicită) pe o linie existentă.
+- [ ] Pe aceeași politică, același operator salvează o ofertă **nouă** la 30 lei/cutie, dar **nu** o
+      poate confirma. După corectarea prețului la 40 lei/cutie, comanda se confirmă.
+- [ ] Pe o comandă confirmată, același operator **nu** poate salva o linie nouă la 30 lei/cutie.
+- [ ] O comandă sub cost venită din website sau din marketplace se confirmă de același operator.
 - [ ] Pe **„Blochează vânzarea"**, produs stocabil cu metoda de cost **FIFO** sau **AVCO**: salvați o ofertă
       cu preț peste cost, măriți costul produsului peste preț, apoi confirmați ca operator din afara grupului
       de excepție. Fără **„Verifică marja doar la confirmare"**, comanda **se confirmă**; cu bifa pusă,
@@ -404,9 +428,10 @@ cost.
 |-----------------|-----------------|-----------|
 | „Nu puteți vinde sub prețul de achiziție: X." (blocant) | Politica e **Blochează vânzarea** și utilizatorul nu e în grupul de excepție | Dacă vânzarea sub cost e legitimă în această afacere, treceți politica pe „Doar avertisment"; altfel, corectați prețul |
 | O comandă se confirmă sub cost, deși politica e **Blochează vânzarea** | Costul a crescut după salvarea liniei, iar la confirmare costul nu se verifică din nou | La produse FIFO sau AVCO, bifați **„Verifică marja doar la confirmare"** (secțiunea 5, punctul 5); prețul nu se mai verifică atunci la salvarea liniei. La cost standard, linia păstrează costul de pe ofertă: refaceți linia înainte de confirmare |
-| „Nu puteți vinde sub marjă: X" | Marja e sub „Limită de marjă", pe politica „Blochează" | Corectați prețul sau ajustați pragul |
+| Aceeași eroare la confirmarea unei oferte noi, deși oferta s-a salvat | O linie are prețul sub costul de la data ofertei și a fost introdusă de un utilizator fără drept | Corectați prețul sau cereți confirmarea unui utilizator din grupurile de excepție |
+| „Nu puteți vinde sub marjă: X" | Marja e sub „Limită de marjă", pe politica „Blochează". Apare la modificarea liniei, la confirmarea unei comenzi noi și la o linie nouă pe o comandă confirmată | Corectați prețul, ajustați pragul sau cereți confirmarea unui utilizator din grupurile de excepție |
 | „You are not allowed to change the price or the discount on sale order lines." (eroare de acces, în engleză) | Utilizatorul e în grupul **Nu permite modificarea prețului în comanda de vânzare** și a încercat să schimbe prețul sau discountul unei linii existente (din formular, import sau API) | Scoateți utilizatorul din grup, sau folosiți **Actualizează prețurile** ca să revină prețul din lista de prețuri |
-| „Nu puteți vinde X fără preț." | Linie cu preț 0 pe politica „Blochează" | Completați prețul; recompensele de fidelitate sunt exceptate automat |
+| „Nu puteți vinde X fără preț." | Linie cu preț 0 pe politica „Blochează", la modificarea liniei sau la confirmarea unei comenzi noi | Completați prețul; recompensele de fidelitate sunt exceptate automat |
 | „…Marja este negativă. Comanda poate fi confirmată." | **Avertisment**, nu eroare — politica e „Doar avertisment" | Nimic de remediat; decizia e comercială |
 | Ne-a blocat brusc comenzile pe o companie nouă | Politica e **per companie**; una nouă pornește pe „Blochează vânzarea" | Setați politica pe compania respectivă |
 | „Nu puteți vinde sub prețul de achiziție: X." la confirmare, deși oferta s-a salvat | „Costul de azi pe liniile nelivrate" e pornit, iar costul a crescut după ofertă | Renegociați prețul sau cereți confirmarea unui utilizator din grupul de excepție |
@@ -415,7 +440,7 @@ cost.
 | Vânzare vizibil sub cost, dar **niciun** semnal | Costul produsului este **0** | Completați costul de achiziție pe produs |
 | Un anume produs nu se marchează niciodată | Unitatea liniei și unitatea de bază a produsului sunt din **familii diferite** — garda tace ca să nu marcheze fals fiecare linie | Corectați unitatea de măsură pe fișa produsului |
 | Coloanele **Costul unității**, **Marja** și **Marjă (%)** nu apar pe liniile comenzii (nici în meniul de coloane opționale) | Utilizatorul nu e în grupul de cost | Comportament corect; marcajul și bannerul rămân vizibile |
-| Comenzile din website nu sunt verificate | Comportament intenționat (`sale.check_price_website`), ca promoțiile să fie posibile | Nimic |
+| Comenzile noi din website și din marketplace nu sunt verificate | Comportament intenționat, ca promoțiile să fie posibile. Modificarea prețului de către un operator se verifică; pentru comenzile din website, parametrul `sale.check_price_website` = `True` oprește și această verificare | Nimic |
 | Profit greșit, cost 0 sau costul de listă în raport | Livrarea nu era validată la facturare, sau produsul nu are cost | **Actualizare preț achiziție**, după validarea livrării sau corectarea costului |
 | Meniul *Raport analiză profit* lipsește | Utilizatorul nu e în grupul de cost și nici administrator Vânzări | Dați grupul de cost sau rolul **Administrator** pe Vânzări |
 | „În raportul de profit se pot modifica doar liniile de factură.” | S-a încercat modificarea unui rând care nu e linie de factură (bon POS) | Rândurile bonurilor POS sunt doar pentru citire |
@@ -460,6 +485,11 @@ că pe totaluri ambele se recalculează din sume.
 
 ### Limitări cunoscute
 
+- **Oferta sub cost acceptată de client** (semnătură sau plată online) se confirmă și pe politica
+  „Blochează": clientul nu este oprit. Bannerul de pe ofertă arată prețul sub cost înainte de trimitere.
+- **Ofertele create înainte de versiunea 20.0.1.4.1** nu se verifică la confirmare. O modificare de preț
+  sau de cantitate le verifică.
+- Cu **„Verifică marja doar la confirmare"**, o linie adăugată după confirmare nu se verifică.
 - **Costul de azi la kituri cu cost standard**: după confirmare, costul liniei rămâne cel de la confirmare.
   Costul din componente, la oferte și la kiturile FIFO sau AVCO nelivrate, cere modulul `deltatech_kit_price`.
 - **Notele de credit fără retur legat de comandă** au costul facturii doar dacă sunt stornarea ei
