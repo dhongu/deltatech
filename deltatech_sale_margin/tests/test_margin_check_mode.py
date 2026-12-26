@@ -145,7 +145,8 @@ class TestMarginCheckMode(TransactionCase):
         the price is still blocked."""
         self.company.sale_margin_check_mode = "block"
         order, line = self._order(2.5, user=self.operator)
-        order.action_confirm()
+        # the operator may not confirm a new order below cost (#4925): the customer does, online
+        order.sudo().action_confirm()
         # partial delivery: the line still has a quantity to deliver, so it is
         # not skipped by the check on that ground
         line.qty_delivered = line.product_uom_qty / 2

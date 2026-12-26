@@ -100,6 +100,7 @@ class SaleOrder(models.Model):
     def action_confirm(self):
         # before the confirmation: the margin check that follows has to see the cost of today
         self.filtered(lambda order: order.state in ("draft", "sent")).order_line._refresh_current_cost()
+        self._check_new_line_prices()
         res = super().action_confirm()
         if self.env.context.get("ignore_price_check", False):
             return res
@@ -116,6 +117,25 @@ class SaleOrder(models.Model):
                 for line in order.order_line:
                     line.with_context(call_from_action_confirm=True).check_sale_price()
         return res
+
+    def _check_new_line_prices(self):
+        """Refuse the confirmation of the lines entered below cost by a user without the right.
+
+        `create` of a line does not refuse the price (see `sale.order.line.create`), so the
+        confirmation does it. Before the confirmation, on the cost the line was entered with: a
+        cost that went up in the meantime does not stop the order, unless the settings ask for it.
+        """
+        get_str = self.env["ir.config_parameter"].sudo().get_str
+        if safe_eval(get_str("sale.margin_limit_check_validate", "0")):
+            # all the lines are checked after the confirmation
+            return
+        for order in self.filtered(lambda o: o.state in ("draft", "sent")):
+            if order.company_id.sale_margin_current_cost:
+                continue
+            # settled in the point of sale: the customer has already paid
+            if "pos_order_line_ids" in order._fields and order.sudo().pos_order_line_ids:
+                continue
+            order.order_line._check_pending_price()
 
     def action_refresh_current_cost(self):
         """Bring the undelivered lines to the cost of today, the costs typed by hand included."""
@@ -178,6 +198,12 @@ class SaleOrderLine(models.Model):
         help="The cost of this line was typed by hand: it is not replaced by the cost of today.",
     )
 
+    price_check_pending = fields.Boolean(
+        copy=False,
+        readonly=True,
+        help="The price was entered by a user who may not sell below cost and was not checked yet.",
+    )
+
     def _auto_init(self):
         # the column is empty for the existing lines; without it the update would compute them all
         if not column_exists(self.env.cr, "sale_order_line", "purchase_price_manual"):
@@ -193,10 +219,60 @@ class SaleOrderLine(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        """A new line below cost is not refused here, but marked, and checked on confirmation.
+
+        Many server flows create lines under the current user (quotation copy, EDI and Excel
+        imports, RMA), and what they create is still a draft. A line added to a confirmed order
+        has no confirmation ahead, so it is checked at once.
+        """
+        if self._price_check_new_lines():
+            vals_list = [dict(vals, price_check_pending=not vals.get("display_type")) for vals in vals_list]
         lines = super().create(vals_list)
+        get_str = self.env["ir.config_parameter"].sudo().get_str
+        if not safe_eval(get_str("sale.margin_limit_check_validate", "0")):
+            lines.filtered(lambda line: line.state == "sale")._check_pending_price()
         typed = [line.id for line, vals in zip(lines, vals_list, strict=True) if "purchase_price" in vals]
         self.browse(typed)._mark_manual_cost()
         return lines
+
+    def _price_check_automatic(self):
+        """Orders that no salesperson enters: superuser code (payment, portal, scheduled actions),
+        the shop and the marketplace imports."""
+        return self.env.su or any(
+            self.env.context.get(key) for key in ("ignore_price_check", "from_marketplace", "website_id")
+        )
+
+    def _price_check_new_lines(self):
+        """Do the lines created now have to be checked later?"""
+        user = self.env.user
+        return not self._price_check_automatic() and not (
+            user.has_group("deltatech_sale_margin.group_sale_below_purchase_price")
+            and user.has_group("deltatech_sale_margin.group_sale_below_margin")
+        )
+
+    def _check_pending_price(self):
+        """Check the new lines whose price nobody checked, with the rights of the current user."""
+        if self._price_check_automatic():
+            return
+        lines = self.filtered(
+            lambda line: line.price_check_pending
+            and line._margin_check_mode() == "block"
+            and line.product_uom_qty > 0
+            and line.product_type != "combo"
+            # priced by the expense or by the invoice, not by the seller
+            and not line.is_expense
+            and not line.is_downpayment
+            and not line.sudo().invoice_lines
+            # without a cost there is nothing to compare, not even a free line
+            and line.sudo().purchase_price > 0
+        )
+        for line in lines:
+            line.check_sale_price()
+        lines._price_check_done()
+
+    def _price_check_done(self):
+        """The price passed the check, or a user with the right accepted it."""
+        self.sudo().filtered("price_check_pending").price_check_pending = False
 
     # Not stored: it depends on a company setting and on a system parameter, and
     # storing it would mean recomputing every historical line whenever either of
@@ -442,6 +518,9 @@ class SaleOrderLine(models.Model):
                 )
 
     def write(self, vals):
+        if "price_check_pending" in vals and not self.env.su:
+            # `readonly` holds in the form only: through RPC the seller could skip the check
+            raise AccessError(self.env._("The price check mark of a sale order line cannot be changed by hand."))
         self._check_price_change(vals)
         res = super().write(vals)
         if "purchase_price" in vals and "purchase_price_manual" not in vals:
@@ -451,8 +530,11 @@ class SaleOrderLine(models.Model):
         get_str = self.env["ir.config_parameter"].sudo().get_str
         check_on_validate = safe_eval(get_str("sale.margin_limit_check_validate", "0"))
         if not check_on_validate:
-            for line in self.filtered(lambda li: li._margin_check_mode() == "block"):
+            lines = self.filtered(lambda li: li._margin_check_mode() == "block")
+            for line in lines:
                 line.check_sale_price()
+            if not self._price_check_automatic():
+                lines._price_check_lines()._price_check_done()
         return res
 
     def _price_check_lines(self):

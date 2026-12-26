@@ -4,7 +4,7 @@
 {
     "name": "Sale Margin & Profit",
     "summary": "Check price in sale order, cost price on invoices and profit report",
-    "version": "20.0.1.4.0",
+    "version": "20.0.1.4.1",
     "category": "Sales",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",

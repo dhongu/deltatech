@@ -435,7 +435,7 @@ msgstr ""
 msgid ""
 "How the system reacts when a sale order line falls below the purchase price or below the margin limit.\n"
 "\n"
-"• Block the sale: a price below cost cannot be saved (unless the user belongs to the bypass groups). The confirmation of the order does not check the cost again, unless the check is set on confirmation only. This is the historical behaviour and stays the default.\n"
+"• Block the sale: a line cannot be changed to a price below cost, and a new order below cost cannot be confirmed (unless the user belongs to the bypass groups). A cost that goes up after the quotation does not stop the confirmation, unless the check is set on confirmation only. This is the default.\n"
 "• Warn only: nothing is ever blocked. The line is flagged, the order shows a banner, and confirming it leaves a single note in the chatter. Use this when selling below cost is a normal part of the business (perishable goods, stock clearance, commercial gestures) and the point is to make it visible, not to prevent it.\n"
 "• No check: no flag, no banner, no block."
 msgstr ""
@@ -590,6 +590,11 @@ msgstr ""
 #. module: deltatech_sale_margin
 #: model:ir.model.fields.selection,name:deltatech_sale_margin.selection__sale_margin_report__state__posted
 msgid "Posted"
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,field_description:deltatech_sale_margin.field_sale_order_line__price_check_pending
+msgid "Price Check Pending"
 msgstr ""
 
 #. module: deltatech_sale_margin
@@ -790,6 +795,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_sale_margin/models/sale.py:0
 msgid "The order can still be confirmed."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#. odoo-python
+#: code:addons/deltatech_sale_margin/models/sale.py:0
+msgid "The price check mark of a sale order line cannot be changed by hand."
+msgstr ""
+
+#. module: deltatech_sale_margin
+#: model:ir.model.fields,help:deltatech_sale_margin.field_sale_order_line__price_check_pending
+msgid ""
+"The price was entered by a user who may not sell below cost and was not "
+"checked yet."
 msgstr ""
 
 #. module: deltatech_sale_margin

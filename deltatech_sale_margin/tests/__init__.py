@@ -12,3 +12,4 @@ from . import test_margin_columns_group
 from . import test_update_purchase_price
 from . import test_margin_guard
 from . import test_current_cost
+from . import test_new_order
