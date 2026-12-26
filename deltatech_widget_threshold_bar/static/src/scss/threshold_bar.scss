@@ -1,0 +1,73 @@
+// Bara cu praguri: aceleași clase pentru widget-ul din backend și pentru șablonul
+// QWeb din portal. Culorile zonelor vin din valoarea câmpului, ca stil inline.
+.o_threshold_bar {
+    width: 100%;
+    max-width: 30rem;
+
+    .o_threshold_bar_ticks {
+        position: relative;
+        height: 2.1rem;
+    }
+
+    .o_threshold_bar_tick {
+        position: absolute;
+        bottom: 0;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        white-space: nowrap;
+        opacity: 0.75;
+
+        &::after {
+            content: "";
+            display: block;
+            width: 2px;
+            height: 1rem;
+            margin-top: 2px;
+            background: currentColor;
+        }
+
+        // eticheta la stânga liniei: pragurile din mijloc și cel de la capătul barei
+        &.o_threshold_bar_tick_end {
+            transform: translateX(-100%);
+            text-align: right;
+
+            &::after {
+                margin-left: auto;
+            }
+        }
+    }
+
+    .o_threshold_bar_track {
+        position: relative;
+        height: 0.75rem;
+        margin-top: -2px;
+        border-radius: 0.25rem;
+        overflow: hidden;
+    }
+
+    .o_threshold_bar_zone,
+    .o_threshold_bar_fill {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+    }
+
+    .o_threshold_bar_zone {
+        opacity: 0.2;
+    }
+
+    .o_threshold_bar_fill_over {
+        background-image: repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 255, 255, 0.28) 6px 12px);
+    }
+
+    // pragurile fără etichete: doar o linie peste bară
+    .o_threshold_bar_mark {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        margin-left: -1px;
+        background: currentColor;
+        opacity: 0.6;
+    }
+}
