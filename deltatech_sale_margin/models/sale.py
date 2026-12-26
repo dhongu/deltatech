@@ -5,6 +5,8 @@
 import logging
 from datetime import timedelta
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools import SQL, float_compare
@@ -159,7 +161,7 @@ class SaleOrder(models.Model):
         lines = self.order_line.filtered("margin_below_limit")
         if not lines:
             return
-        details = ""
+        details = Markup()
         for line in lines:
             detail = self.env._(
                 "%(product)s - unit price %(price)s %(currency)s, margin %(margin)s%%",
@@ -168,14 +170,16 @@ class SaleOrder(models.Model):
                 currency=line.currency_id.name or "",
                 margin=round(line.sudo().margin_percent * 100, 2),
             )
-            details += f"<li>{detail}</li>"
+            details += Markup("<li>%s</li>") % detail
         self.message_post(
-            body=self.env._(
-                "<p><b>Sold below cost - confirmed.</b> The lines below are under "
-                "the configured margin limit. The order was NOT blocked; this note "
-                "keeps a trace of the decision.</p><ul>%s</ul>",
-                details,
+            body=Markup(
+                self.env._(
+                    "<p><b>Sold below cost - confirmed.</b> The lines below are under "
+                    "the configured margin limit. The order was NOT blocked; this note "
+                    "keeps a trace of the decision.</p><ul>%s</ul>"
+                )
             )
+            % details
         )
 
 
