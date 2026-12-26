@@ -74,6 +74,15 @@ Usage
 Changelog
 =========
 
+20.0.0.0.5 (2026-12-26)
+-----------------------
+
+- **Fix: the Cost of Goods column and its total were missing from the
+  quotation and order lists.** The menus of Odoo 20 open other list
+  views than the ones the module extended. The column is now added to
+  the base list, so all the lists have it, for the users in the "Can See
+  Cost Of Goods" group.
+
 20.0.0.0.4 (2026-10-26)
 -----------------------
 
