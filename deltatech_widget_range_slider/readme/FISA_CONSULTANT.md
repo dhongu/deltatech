@@ -53,8 +53,11 @@ Date minime pentru demo (doar în testul de capturi): pe **Contacte**, câmpuril
 **Livrare până la**, **Scor client** (0–100) și **Discount maxim** (0–30 %, pas 0,5, tooltip editabil,
 gradații cu 7 etichete), plus contactele **Brutăria Spicul**, **Cofetăria Dulce**, **Florăria Iris**,
 **Librăria Alfa**, **Papetăria Creion** și **Cafeneaua Boema**, toate cu program 7,0–20,0, livrare
-9,0–17,0, scor 70 și discount 10,0 %, plus **Atelierul Lemnul** (livrare 8,0–12,0). Câmpurile, view-urile moștenite și contactele se creează doar în
-`tests/test_screenshots.py`, în tranzacția testului; modulul nu le instalează.
+9,0–17,0, scor 70 și discount 10,0 %, plus **Atelierul Lemnul** (livrare 8,0–12,0). Contactul
+**Patiseria Nor** are aceleași valori și referința `CONTRACT`: view-ul demo pune **Livrare până la**
+doar în citire pe el (`readonly="ref == 'CONTRACT'"`, Pasul 8). Câmpurile, view-urile moștenite și
+contactele se creează doar în `tests/test_screenshots.py`, în tranzacția testului; modulul nu le
+instalează.
 
 ## 5. Configurare inițială
 
