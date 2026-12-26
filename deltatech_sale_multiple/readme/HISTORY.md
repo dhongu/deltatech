@@ -1,3 +1,7 @@
+## 20.0.1.1.8 (2026-12-25)
+
+- Translations: reference to a view that does not exist in Odoo 20 removed.
+
 ## 20.0.1.1.7 (2026-12-16)
 
 - [FIX] Changing only the unit of measure on a saved sale line no longer converts the quantity

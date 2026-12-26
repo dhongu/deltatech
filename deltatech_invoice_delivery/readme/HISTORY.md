@@ -1,3 +1,7 @@
+## 20.0.1.0.7 (2026-12-25)
+
+- Documentation: screenshots taken on Odoo 20, labels *Reset to Draft* and *Deliver (1 step)* as in the interface.
+
 ## 20.0.1.0.6 (2026-12-21)
 
 - [FIX] The generated sale order lines keep the analytic distribution of the invoice lines. With a mandatory

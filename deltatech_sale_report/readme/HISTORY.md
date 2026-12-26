@@ -1,3 +1,7 @@
+## 20.0.0.0.6 (2026-12-25)
+
+- Documentation: screenshots taken on Odoo 20.
+
 ## 20.0.0.0.5 (2026-12-03)
 
 - Port of the 19.0 fixes (#4091). Security: the Partner Email field of the sales analysis is restricted to the Sales / Administrator group (sales managers); other users can no longer read, filter or group by customer emails. Tests added, including a negative access test.

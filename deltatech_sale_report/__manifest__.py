@@ -4,7 +4,7 @@
 {
     "name": "Sale Report Additional Info",
     "summary": "Customer email in the sales analysis report",
-    "version": "20.0.0.0.5",
+    "version": "20.0.0.0.6",
     "author": "Terrabit, Voicu Stefa",
     "website": "https://www.terrabit.ro",
     "depends": ["sale"],

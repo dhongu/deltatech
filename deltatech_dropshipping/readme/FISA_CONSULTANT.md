@@ -71,11 +71,11 @@ livrare** adresa de livrare a clientului și adăugați produsul cu ruta de livr
 Deschideți comanda de achiziție generată (**Achiziții → Comenzi → Cereri de ofertă** sau din butonul
 inteligent de pe comanda de vânzare). Dacă prețul unitar de achiziție al unei linii, fără TVA, este
 mai mare decât prețul unitar de vânzare al liniei de vânzare corespunzătoare, fără TVA, sub bara de
-butoane apare un chenar galben: „The following products have a purchase price higher than the sale
-price:”, urmat de câte un rând pe produs, de forma
-**Produs**: Purchase *preț achiziție* > Sale *preț vânzare* (Diff: *diferență*).
+butoane apare un chenar galben: „Următoarele produse au prețul de achiziție mai mare decât prețul de
+vânzare:”, urmat de câte un rând pe produs, de forma
+**Produs**: Achiziție *preț achiziție* > Vânzare *preț vânzare* (Diferență: *diferență*).
 
-![Comanda de achiziție FE-2026-0412 către Furnizor Electrocasnice SRL, deja confirmată, cu chenarul galben sub antet: Aspirator robot R5: Purchase 120.0 > Sale 100.0 (Diff: 20.0); sunt evidențiate chenarul și prețul unitar 120,00 al liniei](../static/description/02_avertisment_pret_achizitie.png)
+![Comanda de achiziție FE-2026-0412 către Furnizor Electrocasnice SRL, deja confirmată, cu chenarul galben sub antet: Aspirator robot R5: Achiziție 120.0 > Vânzare 100.0 (Diferență: 20.0); sunt evidențiate chenarul și prețul unitar 120,00 al liniei](../static/description/02_avertisment_pret_achizitie.png)
 
 1. **Găsiți** chenarul galben imediat sub antetul comenzii și rândul fiecărui produs afectat.
 2. **Verificați** pentru fiecare rând dacă diferența este reală (preț de furnizor actualizat, preț de
@@ -170,8 +170,7 @@ Regenerare:
 ## 11. Observații pentru manual
 
 Prezentați modulul în capitolul de livrare directă, ca două ajutoare: „unde pleacă marfa” (câmpul
-**Livrare la**) și „nu vindem în pierdere” (avertismentul de pe comanda de achiziție). Textul
-avertismentului apare momentan în engleză. Precizați că prețurile se compară fără TVA și că, până la
+**Livrare la**) și „nu vindem în pierdere” (avertismentul de pe comanda de achiziție). Precizați că prețurile se compară fără TVA și că, până la
 rezolvarea problemei cunoscute, comparația nu ține cont de unitatea de măsură, monedă și discount.
 
 ---

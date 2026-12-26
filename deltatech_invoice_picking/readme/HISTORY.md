@@ -1,3 +1,8 @@
+## 20.0.1.0.24 (2026-12-25)
+
+- Documentation: the vendor bill screenshot shows the bill reference filled in from the receipt; the menu of the batch
+  transfers has its Romanian name.
+
 ## 20.0.1.0.23 (2026-12-24)
 
 - Fixed: a down payment invoice created from a delivery closed it; the transfer now stays *To invoice*.

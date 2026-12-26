@@ -1,3 +1,8 @@
+## 20.0.1.0.2 (2026-12-25)
+
+- Documentation: the consultant sheet refers to Odoo 20; the inventory valuation options and their default were checked
+  on 20.0.
+
 ## 20.0.1.0.1 (2026-12-03)
 
 - Tests: the vendor bill checks call `_post`, where the check lives, as on 19.0;

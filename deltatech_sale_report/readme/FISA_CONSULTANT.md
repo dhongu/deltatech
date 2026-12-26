@@ -81,7 +81,7 @@ comandă de vânzare confirmată pe numele lui și doi utilizatori: manager și 
    agentul ajunge la aceeași analiză deschizând adresa `/odoo/action-sale.action_order_report_all`
    în browser (sau butonul inteligent **Vândut** din fișa unui produs, care deschide analiza filtrată pe acel produs), nu prin meniu.
 
-![Analiza vânzărilor în vizualizarea pivot, pentru managerul de vânzări: filtrele Comenzi de vânzare și Ultimele 365 de zile, cantitățile comandate pe luni și pe stări; nicio coloană E-mail partener](../static/description/01_analiza_vanzari.png)
+![Analiza vânzărilor în vizualizarea pivot, pentru managerul de vânzări: filtrele Comenzi de vânzare și Ultimele 365 de zile, cantitățile comandate pe luni; nicio coloană E-mail partener](../static/description/01_analiza_vanzari.png)
 
 ### Pasul 2 — Grupați după e-mailul clientului (manager de vânzări)
 
@@ -98,7 +98,7 @@ comandă de vânzare confirmată pe numele lui și doi utilizatori: manager și 
 Câmpul **E-mail partener** este disponibil numai utilizatorilor cu rolul **Vânzări: Administrator**;
 lista câmpurilor din grupare și filtru a agentului de vânzări nu îl conține.
 
-![Analiza vânzărilor în pivot, grupată pe rânduri după E-mail partener (eticheta verde din bara de căutare): câte un rând pentru fiecare adresă de client, cu cantitatea comandată pe Vânzări și Pre-vânzări și totalul general 160,00](../static/description/02_grupare_email.png)
+![Analiza vânzărilor în pivot, grupată pe rânduri după E-mail partener (eticheta verde din bara de căutare): câte un rând pentru fiecare adresă de client, cu cantitatea comandată și totalul general 12,00](../static/description/02_grupare_email.png)
 
 ### Pasul 3 — Verificați restricția pentru agentul de vânzări
 
