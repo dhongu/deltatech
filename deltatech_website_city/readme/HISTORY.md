@@ -1,3 +1,7 @@
+## 19.0.1.2.9 (2026-12-26)
+
+- New Odoo Apps banner with a 3D scene: the city chosen from the list at checkout and the ZIP code filled in.
+
 ## 19.0.1.2.8 (2026-12-17)
 
 - Fix: changing the country on the address form kept the localities and the selection of the previous country, and hid the free-text city. The localities are now cleared and the selection reset when the country changes; an existing address keeps its locality on the first load.
