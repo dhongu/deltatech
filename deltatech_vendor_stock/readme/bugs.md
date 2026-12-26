@@ -4,7 +4,7 @@ Review date: 2026-10-02. Target version: Odoo 19.
 
 ## VENDORSTOCK-001 — P2: Availability adds supplier stock from other allowed companies
 
-- **Status:** Open.
+- **Status:** Fixed in 20.0.1.2.2: only the vendor rows of the order company, of its parent companies and the rows without a company are counted (`tests/test_vendor_company.py`).
 - **Location:** models/product.py, _compute_vendor_qty_available(); models/sale_order.py, _compute_qty_at_date().
 - **Trigger:** A shared product has supplier rows for companies A and B, and a user with both companies allowed opens an order in A.
 - **Actual behavior:** The product compute filters only product variant. It sums every visible supplier row without selecting the current/order company. The sale line copies this total and converts its unit, but never restricts suppliers to the order company.
