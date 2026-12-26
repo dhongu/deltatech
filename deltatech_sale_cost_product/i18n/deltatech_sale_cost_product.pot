@@ -47,7 +47,6 @@ msgstr ""
 
 #. module: deltatech_sale_cost_product
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_cost_product.view_order_list_inherit
-#: model_terms:ir.ui.view,arch_db:deltatech_sale_cost_product.view_quotation_list_inherit
 msgid "Total Cost of Goods"
 msgstr ""
 
