@@ -17,6 +17,16 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_dropshipping
+#. odoo-python
+#: code:addons/deltatech_dropshipping/models/purchase_order.py:0
+msgid ""
+"<li><strong>%(product)s</strong>: Purchase %(purchase)s > Sale %(sale)s "
+"(Diff: %(diff)s)</li>"
+msgstr ""
+"<li><strong>%(product)s</strong>: Achiziție %(purchase)s > Vânzare %(sale)s "
+"(Diferență: %(diff)s)</li>"
+
+#. module: deltatech_dropshipping
 #: model:ir.model.fields,field_description:deltatech_dropshipping.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
@@ -35,6 +45,13 @@ msgstr "Ultima modificare la"
 #: model:ir.model.fields,field_description:deltatech_dropshipping.field_stock_picking__partner_shipping_id
 msgid "Shipping address"
 msgstr "Livrare la"
+
+#. module: deltatech_dropshipping
+#: model_terms:ir.ui.view,arch_db:deltatech_dropshipping.purchase_order_form
+msgid ""
+"The following products have a purchase price higher than the sale price:"
+msgstr ""
+"Următoarele produse au prețul de achiziție mai mare decât prețul de vânzare:"
 
 #. module: deltatech_dropshipping
 #: model:ir.model,name:deltatech_dropshipping.model_stock_picking

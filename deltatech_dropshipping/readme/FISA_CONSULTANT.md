@@ -80,11 +80,11 @@ ambele prețuri unitare la aceeași bază înainte să le compare:
   10 EUR la cursul 5 devine 50 lei).
 
 Dacă prețul de achiziție astfel obținut este mai mare decât prețul de vânzare, sub bara de butoane
-apare un chenar galben: „The following products have a purchase price higher than the sale price:”,
+apare un chenar galben: „Următoarele produse au prețul de achiziție mai mare decât prețul de vânzare:”,
 urmat de câte un rând pe produs, de forma
-**Produs**: Purchase *preț achiziție* > Sale *preț vânzare* (Diff: *diferență*).
+**Produs**: Achiziție *preț achiziție* > Vânzare *preț vânzare* (Diferență: *diferență*).
 Cele trei sume sunt prețuri pe unitatea de măsură de bază a produsului, în moneda companiei, afișate
-cu simbolul monedei (de ex. „Purchase 80,00 lei > Sale 50,00 lei (Diff: 30,00 lei)”). Ele pot deci
+cu simbolul monedei (de ex. „Achiziție 80,00 lei > Vânzare 50,00 lei (Diferență: 30,00 lei)”). Ele pot deci
 diferi de prețurile scrise pe linii, când liniile au altă monedă, altă unitate de măsură sau reducere.
 
 1. **Găsiți** chenarul galben imediat sub antetul comenzii și rândul fiecărui produs afectat.
@@ -170,8 +170,8 @@ skill-ul `fisa-screenshots`, care generează imaginile din `tests/test_screensho
 ## 11. Observații pentru manual
 
 Prezentați modulul în capitolul de livrare directă, ca două ajutoare: „unde pleacă marfa” (câmpul
-**Livrare la**) și „nu vindem în pierdere” (avertismentul de pe comanda de achiziție). Textul
-avertismentului apare momentan în engleză. Precizați că prețurile se compară pe aceeași bază — după
+**Livrare la**) și „nu vindem în pierdere” (avertismentul de pe comanda de achiziție). Precizați
+că prețurile se compară pe aceeași bază — după
 reducerea liniei, fără TVA, pe unitatea de măsură de bază a produsului și în moneda companiei, la
 cursul de la data fiecărei comenzi — și că sumele din avertisment sunt afișate pe această bază, cu
 simbolul monedei companiei. Amintiți că, pe documentele în valută, cursurile valutare trebuie ținute
