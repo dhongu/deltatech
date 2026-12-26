@@ -6,7 +6,7 @@
     "version": "19.0.1.0.0",
     "author": "Terrabit, Voicu Stefan",
     "license": "OPL-1",
-    "price": 40.00,
+    "price": 50.00,
     "currency": "EUR",
     "consultant_sheet": "full",
     "website": "https://www.terrabit.ro",
