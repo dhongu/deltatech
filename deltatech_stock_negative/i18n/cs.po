@@ -1,0 +1,139 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_stock_negative
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 10:00+0000\n"
+"PO-Revision-Date: 2026-12-26 10:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_stock_location__allow_negative_stock
+msgid "Allow Negative Stock"
+msgstr "Povolit záporné zásoby"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_company__no_negative_stock_pos_bypass
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_config_settings__no_negative_stock_pos_bypass
+msgid "Allow negative stock from Point of Sale"
+msgstr "Povolit záporné zásoby z Prodejního místa"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_company__no_negative_stock
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_config_settings__no_negative_stock
+msgid "Allows you to prohibit negative stock quantities."
+msgstr "Umožňuje zakázat záporné množství zásob."
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_company__no_negative_stock_pos_bypass
+msgid ""
+"At a cash register the goods leave the shop as the receipt is paid, so "
+"refusing to validate its delivery does not keep the stock on the shelf - it "
+"only stops the system from recording what already happened. Leave this on to"
+" let a Point of Sale receipt go through even when it takes the location "
+"below zero; the bypass is logged, and the deviation stays visible as "
+"negative stock to be corrected. Turn it off to apply the no-negative-stock "
+"rule to Point of Sale as well."
+msgstr ""
+"U pokladny zboží opouští prodejnu v okamžiku zaplacení účtenky, takže "
+"odmítnutí potvrdit výdej neudrží zásoby v regálu, pouze zabrání systému "
+"zaznamenat to, co se již stalo. Ponechte tuto volbu zapnutou, aby účtenka z "
+"Prodejního místa prošla, i když zásoby v lokaci klesnou pod nulu; výjimka se"
+" zapíše do protokolu serveru a odchylka zůstane viditelná jako záporné "
+"zásoby k opravě. Vypněte ji, pokud má zákaz záporných zásob platit i pro "
+"Prodejní místo."
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_stock_location__check_serial_no
+msgid "Check Serial No."
+msgstr "Kontrolovat sériové č."
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_res_company
+msgid "Companies"
+msgstr "Společnosti"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurační nastavení"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_stock_location__check_serial_no
+msgid ""
+"If checked, the no-negative-stock check of serial-tracked products is done "
+"per serial number. If unchecked, it is done on the total of all serial "
+"numbers in the location, and reservation ignores the serial number."
+msgstr ""
+"Je-li zaškrtnuto, kontrola záporných zásob u produktů sledovaných podle "
+"sériového čísla se provádí pro každé sériové číslo. Není-li zaškrtnuto, "
+"provádí se pro součet všech sériových čísel v lokaci a rezervace sériové "
+"číslo ignoruje."
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_stock_location
+msgid "Inventory Locations"
+msgstr "Skladové lokace"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_config_settings__no_negative_stock_pos_bypass
+msgid ""
+"Let a Point of Sale receipt validate its delivery even when it takes the "
+"location below zero. The goods have already left the shop."
+msgstr ""
+"Umožní potvrdit výdej k účtence z Prodejního místa, i když zásoby v lokaci "
+"klesnou pod nulu. Zboží již prodejnu opustilo."
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_company__no_negative_stock
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_config_settings__no_negative_stock
+msgid "No negative stock"
+msgstr "Bez záporných zásob"
+
+#. module: deltatech_stock_negative
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_negative.res_config_settings_view_form
+msgid "No negative stocks are allowed"
+msgstr "Záporné zásoby nejsou povoleny"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Pohyby produktu (položka pohybu zásob)"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_stock_quant
+msgid "Quants"
+msgstr "Kvanty"
+
+#. module: deltatech_stock_negative
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_negative.res_config_settings_view_form
+msgid ""
+"The goods leave the shop as the receipt is paid, so a Point of Sale delivery"
+" is validated even when it takes the location below zero. The bypass is "
+"logged and the deviation stays visible as negative stock."
+msgstr ""
+"Zboží opouští prodejnu v okamžiku zaplacení účtenky, proto se výdej z "
+"Prodejního místa potvrdí, i když zásoby v lokaci klesnou pod nulu. Výjimka "
+"se zapíše do protokolu serveru a odchylka zůstane viditelná jako záporné "
+"zásoby."
+
+#. module: deltatech_stock_negative
+#. odoo-python
+#: code:addons/deltatech_stock_negative/models/stock.py:0
+msgid ""
+"You have chosen to avoid negative stock. %(lot_qty)s pieces of "
+"%(product_name)s are remaining in location %(location_name)s. Please adjust "
+"your quantities or correct your stock with an inventory adjustment."
+msgstr ""
+"Zvolili jste, že nechcete záporné zásoby. Množství produktu %(product_name)s"
+" v lokaci %(location_name)s by bylo %(lot_qty)s ks. Upravte množství nebo "
+"opravte zásoby pomocí úpravy inventáře."
