@@ -1,0 +1,2 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_line_config_details,sale.order.line.config.details user,model_sale_order_line_config_details,base.group_user,1,1,1,1
