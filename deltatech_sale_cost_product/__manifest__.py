@@ -5,7 +5,7 @@
 
 {
     "name": "Sale Cost on Order",
-    "version": "20.0.0.0.4",
+    "version": "20.0.0.0.5",
     "author": "Terrabit, Voicu Stefan",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",

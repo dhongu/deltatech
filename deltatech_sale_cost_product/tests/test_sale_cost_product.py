@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -221,3 +223,35 @@ class TestSaleCostProduct(TransactionCase):
         new_order = order.with_user(salesman).copy()
         self.assertEqual(new_order.state, "draft")
         self.assertEqual(new_order.sudo().cost_of_goods, 0.0)
+
+    def test_cost_of_goods_column_in_the_lists(self):
+        """Coloana de cost apare în listele deschise din meniuri, doar pentru membrii grupului."""
+        group = self.env.ref("deltatech_sale_cost_product.group_view_cost_on_sale")
+        manager = self.env["res.users"].create(
+            {
+                "name": "Manager list SCP",
+                "login": "manager_list_scp",
+                "group_ids": [(6, 0, [self.env.ref("sales_team.group_sale_manager").id])],
+            }
+        )
+        actions = (
+            "action_orders",
+            "action_quotations",
+            "action_quotations_with_onboarding",
+            "action_quotations_salesteams",
+            "action_orders_salesteams",
+            "action_orders_to_invoice_salesteams",
+        )
+
+        def count_columns(action):
+            views = [view for view in self.env.ref(f"sale.{action}").views if view[1] == "list"]
+            arch = self.env["sale.order"].with_user(manager).get_views(views)["views"]["list"]["arch"]
+            return len(etree.fromstring(arch).xpath("//field[@name='cost_of_goods']"))
+
+        for action in actions:
+            with self.subTest(action=action, group=False):
+                self.assertEqual(count_columns(action), 0)
+        manager.group_ids = [(4, group.id)]
+        for action in actions:
+            with self.subTest(action=action, group=True):
+                self.assertEqual(count_columns(action), 1)
