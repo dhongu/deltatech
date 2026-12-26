@@ -1,3 +1,9 @@
+## 20.0.2.4.3 (2026-12-26)
+
+- The **Postpone Delivery** and **Release Delivery** actions now process all the selected sales orders, not only the first one.
+- The two actions are available only to the users with the **Inventory / User** role, like the **Postpone** and **Release** buttons. Sales users without this role no longer see them in the **Actions** menu.
+- Port of 19.0.2.4.4.
+
 ## 20.0.2.4.2 (2026-12-10)
 
 - Packaging: `pyproject.toml` declares `deltatech_picking_postponed` through `depends_override` (installed from git), so the module can be installed with pip while the dependency is not on the wheelhouse. No functional change.

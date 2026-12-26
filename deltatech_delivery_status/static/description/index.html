@@ -132,6 +132,8 @@
 <li>On a confirmed sale order, click <strong>Postpone</strong>: all the deliveries of the order that are not done or
    cancelled become postponed.</li>
 </ol>
+<p>From the list of orders, <strong>Actions &#8594; Postpone Delivery</strong> and <strong>Actions &#8594; Release Delivery</strong> do the
+   same for all the selected orders. Like the buttons, they need the <strong>Inventory / User</strong> role.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmed sale order S00201 with the Postpone button" src="en/04_comanda_buton_amana.png"/>
@@ -229,6 +231,12 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.4.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-26)</span></h2>
+<ul>
+<li>The <strong>Postpone Delivery</strong> and <strong>Release Delivery</strong> actions now process all the selected sales orders, not only the first one.</li>
+<li>The two actions are available only to the users with the <strong>Inventory / User</strong> role, like the <strong>Postpone</strong> and <strong>Release</strong> buttons. Sales users without this role no longer see them in the <strong>Actions</strong> menu.</li>
+<li>Port of 19.0.2.4.4.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.4.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
 <ul>
 <li>Packaging: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">pyproject.toml</code> declares <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_picking_postponed</code> through <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">depends_override</code> (installed from git), so the module can be installed with pip while the dependency is not on the wheelhouse. No functional change.</li>
@@ -314,20 +322,7 @@
   once a grace period has passed without one, instead of at validation time.
   Installations without <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_delivery</code> keep the transfers on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">draft</code>. Ported from 18.0.</li>
 </ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.1.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-06-11)</span></h2>
-<ul>
-<li>Fix: releasing a postponed delivery when the payment is confirmed never
-  worked &#8212; <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_set_done</code> accessed the non-existent field
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">payment.transaction.sale_order_id</code> (the correct field is
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale_order_ids</code>), raising AttributeError for providers with
-  <em>Postponed Delivery</em> enabled. All linked postponed orders are now
-  released, and a failure to release no longer blocks the payment
-  processing (logged instead).</li>
-<li>Added <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">@api.depends("picking_ids.postponed")</code> on
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_compute_postponed_delivery</code> so the value is recomputed within the same
-  transaction after postpone/release.</li>
-<li>Added tests for the postpone/release flow and the payment-driven release.</li>
-</ul>
+<p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
 </div>
 
