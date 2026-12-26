@@ -104,6 +104,11 @@ For developers. Add ``deltatech_partner_match`` to ``depends``, then:
 Changelog
 =========
 
+20.0.1.3.3 (2026-12-26)
+-----------------------
+
+- Arabic translation (``ar.po``) added, AI-assisted.
+
 20.0.1.3.2 (2026-11-16)
 -----------------------
 
