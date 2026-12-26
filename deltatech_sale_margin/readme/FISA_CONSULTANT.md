@@ -361,7 +361,7 @@ cost.
 - [ ] Pe o comandă confirmată, același operator **nu** poate salva o linie nouă la 30 lei/cutie.
 - [ ] O comandă sub cost venită din website sau din marketplace se confirmă de același operator.
 - [ ] Pe „Doar avertisment", corectări repetate de preț **nu** adaugă note noi în chatter; după
-      confirmare există **exact o** notă.
+      confirmare există **exact o** notă, cu titlul îngroșat și lista liniilor, fără etichete HTML la vedere.
 - [ ] Factura emisă pe o comandă sub cost se creează fără eroare pe „Doar avertisment" (constrângerea
       de pe linia de factură respectă politica).
 - [ ] Preț cost pe factură = costul real al mărfii livrate (2.800,00 pe demo), nu prețul de listă.
