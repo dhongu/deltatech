@@ -1,3 +1,7 @@
+## 19.0.1.1.1 (2026-12-26)
+
+- Documentation: screenshots refreshed; the demo company has an obviously fictitious tax ID on the printed documents.
+
 ## 19.0.1.1.0 (2026-12-25)
 
 - Fix (#4928): declarations are issued only for deliveries to customers and for

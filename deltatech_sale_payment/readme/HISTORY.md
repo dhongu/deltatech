@@ -1,3 +1,8 @@
+## 19.0.1.3.10 (2026-12-26)
+
+- Documentation: an order whose payment reaches the required amount is confirmed even when it asks for an online
+  signature and is not signed; the usage guide and the consultant sheet said it stayed a quotation. Screenshots refreshed.
+
 ## 19.0.1.3.9 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

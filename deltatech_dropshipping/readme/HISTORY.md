@@ -1,3 +1,7 @@
+## 19.0.1.1.7 (2026-12-26)
+
+- Romanian translation added for the purchase price warning on the purchase order; consultant sheet updated.
+
 ## 19.0.1.1.6 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

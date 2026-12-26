@@ -1,3 +1,8 @@
+## 19.0.1.0.4 (2026-12-26)
+
+- Documentation: screenshots refreshed; the label *Reset to Draft* and the out of stock message are the ones of the
+  Romanian interface.
+
 ## 19.0.1.0.3 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

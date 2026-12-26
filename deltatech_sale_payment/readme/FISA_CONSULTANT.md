@@ -175,11 +175,10 @@ bancar** și **Stare încasare: Efectuată** (verde).
 
 Tranzacția se procesează imediat, ca la procesatorii electronici:
 - oferta se **confirmă automat** când încasarea atinge procentul de plată în avans cerut pe ofertă
-  (**Plată online**) sau, dacă oferta nu cere plată online, la orice încasare, chiar parțială; în
-  ambele cazuri, doar dacă nu cere semnătură online. Odoo cere implicit
-  semnătura (**Vânzări → Configurare → Setări → Semnătură online**), iar o ofertă nesemnată rămâne
-  **Ofertă**: o confirmați cu **Confirmă** din antetul comenzii. Pe captură, compania de demo cere
-  semnătura, deci comanda a rămas ofertă;
+  (**Plată online**) sau, dacă oferta nu cere plată online, la orice încasare, chiar parțială. Pe
+  captură, oferta a devenit **Comandă de vânzare**. Se confirmă și oferta care cere semnătură online
+  (**Vânzări → Configurare → Setări → Semnătură online**) și nu este semnată: la încasare, Odoo
+  verifică doar suma, nu și semnătura;
 - cu facturarea automată bifată (secțiunea 5), comanda confirmată se facturează: factură finală la
   încasarea integrală, factură de avans la o încasare parțială;
 - la **Transfer bancar** **nu** se creează plată contabilă: Odoo nu are metodă de plată contabilă pentru
@@ -271,15 +270,15 @@ pe factură intră în **Încasare** (secțiunea 4), fără să se adune cu tran
 tranzacțiilor sau facturilor). Pentru procesatorii **electronici**, Odoo standard confirmă oferta
 (când încasarea atinge plata în avans cerută, vezi pasul 4), creează plata și, opțional, factura.
 
-După **Confirmă încasarea** pe **Transfer bancar**, la fel: oferta se confirmă (dacă nu cere
-semnătură online) și, opțional, se facturează, fără plată contabilă.
+După **Confirmă încasarea** pe **Transfer bancar**, la fel: oferta se confirmă (chiar dacă cere
+semnătură online și nu este semnată) și, opțional, se facturează, fără plată contabilă.
 
 Procesatorul **Numerar la livrare** (din magazinul online) se comportă ca **Transfer bancar**: nici el nu
 are metodă de plată contabilă, deci Odoo nu creează plată. Rambursul se înregistrează de contabil prin
 461 (vezi „Note de monografie și raportare").
 
 **Ce rămâne manual:** confirmarea încasărilor primite prin transfer bancar sau ramburs; la acestea,
-plata contabilă și confirmarea ofertelor care cer semnătură online; facturile de avans pentru
+plata contabilă și confirmarea ofertelor încasate sub avansul cerut prin **Plată online**; facturile de avans pentru
 încasările dinaintea facturii; încasările în numerar; reconcilierea extrasului și comisioanele
 procesatorilor.
 
@@ -305,12 +304,11 @@ procesatorilor.
 - [ ] Pe o comandă încasată parțial, fereastra propune restul și adaugă o tranzacție nouă; tranzacția
       confirmată anterior rămâne neschimbată. Pe o comandă **Efectuată** propune 0.
 - [ ] O comandă cu plată **Autorizată** este refuzată de fereastră.
-- [ ] După **Confirmă** pe **Transfer bancar**: oferta se confirmă dacă nu cere semnătură online (altfel
-      rămâne **Ofertă**), cu facturarea automată bifată apare factura, iar tranzacția nu rămâne în
+- [ ] După **Confirmă** pe **Transfer bancar**: oferta devine **Comandă de vânzare**, chiar dacă cere semnătură
+      online și nu este semnată; cu facturarea automată bifată apare factura, iar tranzacția nu rămâne în
       așteptare. Nu există plată contabilă (dacă jurnalul nu are linie de metodă pentru procesator);
       contabilul înregistrează plata pe factură (Dr 5121 / Cr 4111).
-- [ ] O ofertă **fără** plată online cerută, încasată **parțial** prin fereastră, se confirmă (dacă nu
-      cere semnătură online); cu plată online cerută de 50%, o încasare de 30% o lasă **Ofertă**.
+- [ ] O ofertă **fără** plată online cerută, încasată **parțial** prin fereastră, se confirmă; cu plată online cerută de 50%, o încasare de 30% o lasă **Ofertă**.
 - [ ] Pe un procesator electronic, linia metodei din jurnalul de bancă are **5125**, nu contul implicit
       **Încasări restante** (5121xx); plata creată la procesare are Dr 5125 / Cr 4111.
 - [ ] După decontarea procesatorului (net + comision 627), soldul 5125 al procesatorului este zero.
@@ -331,7 +329,6 @@ procesatorilor.
 | „Valoarea trebuie să fie pozitivă" | Valoare negativă în fereastră | Introduceți suma încasată, pozitivă; un retur de bani se face din factură / nota de credit |
 | „Ups! Se pare că ai dat peste niște înregistrări strict confidențiale. Ne pare rău, … nu are acces de «write» la: …" la **Confirmă** / **Adaugă** | Vânzătorul are **Numai documente proprii**, iar comanda e a altui vânzător | Confirmarea o face vânzătorul comenzii sau un utilizator cu **Toate documentele** |
 | Comanda e **Efectuată**, dar nu există plată contabilă | Procesator **Transfer bancar** sau **Numerar la livrare**: Odoo nu creează plată pentru ei (dacă jurnalul nu are linie de metodă pentru procesator) | Contabilul înregistrează plata din extras sau pe factură |
-| Comanda e **Efectuată**, dar a rămas **Ofertă** | Oferta cere semnătură online și nu e semnată | Confirmați comanda din antetul ei |
 | Plata cardului debitează contul **Încasări restante** (5121xx) | Linia metodei procesatorului are contul implicit | Setați **5125** pe linia metodei (secțiunea 5) |
 | Sold debitor rămas pe 5125 după decontarea procesatorului | Comisionul reținut de procesator nu a fost înregistrat | Înregistrați comisionul pe 627 la reconcilierea extrasului |
 | „Procesatorul de plată … aparține altei companii decât comanda …" | Utilizatorul are mai multe companii active și a ales în fereastră procesatorul altei companii | Alegeți procesatorul companiei comenzii sau al unei companii-mamă (pe comanda unei sucursale) |
@@ -370,7 +367,7 @@ semnalul că o comandă cu plată în avans poate pleca. Insistați pe patru luc
 **moneda comenzii** și nu adună de două ori aceiași bani (tranzacție + plată pe factură); (2)
 **Confirmă încasarea** marchează **starea**, nu înregistrează plata: la transfer bancar, contabilitatea
 înregistrează plata din extras (și factura de avans, dacă banii vin înaintea facturii), iar oferta se
-confirmă singură doar dacă nu cere semnătură online; (3)
+confirmă singură, chiar dacă nu este semnată online; (3)
 fereastra propune restul de încasat, nu atinge tranzacțiile confirmate și refuză plățile cu cardul
 autorizate; (4) confirmarea o poate face oricine are drept de modificare pe comandă, fără Facturare.
 

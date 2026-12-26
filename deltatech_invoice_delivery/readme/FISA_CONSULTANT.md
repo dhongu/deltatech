@@ -179,7 +179,7 @@ Dacă stocul nu acoperă cantitatea cerută, factura **nu** se postează și ră
 listează fiecare produs cu cantitatea disponibilă și cea cerută. Completați stocul sau reduceți
 cantitatea și confirmați din nou.
 
-![Dialogul Operație invalidă peste factura în ciornă: Factura nu poate fi validată, stocul nu este suficient; Vopsea lavabilă 15 L: disponibil 27.0 Unități, cerut 60.0 Unități](../static/description/10_stoc_insuficient.png)
+![Dialogul Operație invalidă peste factura în ciornă: Factura nu poate fi validată, deoarece stocul este insuficient; Vopsea lavabilă 15 L: disponibil 27.0 Unități, cerut 60.0 Unități](../static/description/10_stoc_insuficient.png)
 
 ## 7. Legături cu alte module / declarații
 
@@ -214,7 +214,7 @@ facturii, nota din chatter, verificarea stocului.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Factura nu poate fi validată, stocul nu este suficient: produs: disponibil X, cerut Y | stoc insuficient pentru una sau mai multe linii | alimentați stocul sau reduceți cantitatea, apoi confirmați din nou |
+| Factura nu poate fi validată, deoarece stocul este insuficient: produs: disponibil X, cerut Y | stoc insuficient pentru una sau mai multe linii | alimentați stocul sau reduceți cantitatea, apoi confirmați din nou |
 | Livrarea din factură funcționează doar cu depozite care livrează într-un singur pas | depozitul livrează în 2 sau 3 pași | în **Inventar → Configurare → Depozite** setați **Livrare (1 pas)** |
 | Produs: lotul sau numărul de serie nu a putut fi rezervat | produs urmărit pe loturi/serii fără lot disponibil | asigurați loturile în stoc |
 | Eroare de acces la crearea înregistrărilor „Comandă de vânzare” (mesaj standard Odoo de drepturi insuficiente) | utilizatorul care confirmă nu are drepturi de Vânzări | acordați drepturi de Vânzări și Inventar utilizatorului |
@@ -249,7 +249,7 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
   stornarea exactă a costului, returnați din livrarea inițială și emiteți o notă de credit.
 - Butonul **Confirmă** postează imediat și o factură cu data în viitor, iar livrarea iese atunci. Doar
   facturile programate (postare automată sau validare în lot fără forțare) rămân nelivrate până la data lor.
-- După postare, corecțiile se fac prin retur din livrare și notă de credit: „Readuceți în ciornă” nu șterge
+- După postare, corecțiile se fac prin retur din livrare și notă de credit: „Resetare la Ciornă” nu șterge
   comanda și livrarea, iar la o nouă postare livrarea nu se reface.
 - Modulul acoperă toate căile de postare (buton, validare în lot, fereastra de confirmare); facturile
   programate se livrează la postarea efectivă.

@@ -1,3 +1,7 @@
+## 19.0.1.0.25 (2026-12-26)
+
+- Documentation: the vendor bill screenshot shows the bill reference filled in from the receipt.
+
 ## 19.0.1.0.24 (2026-12-22)
 
 - A down payment invoice created from a delivery no longer closes it: the transfer stays *To invoice*.

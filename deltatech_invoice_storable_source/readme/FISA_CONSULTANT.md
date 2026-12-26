@@ -120,7 +120,7 @@ livrați marfa și facturați din comandă, sau ștergeți linia dacă a fost ad
 
 Controlul privește și **notele de credit** și **bonurile** către clienți, precum și confirmarea
 din listă (**Acțiuni → Confirmă înregistrările**) și postarea automată programată. Nota de credit făcută dintr-o factură
-emisă din comandă (butonul **Notă de credit** de pe factură) păstrează legătura cu comanda și se
+emisă din comandă (butonul **Notă credit** de pe factură) păstrează legătura cu comanda și se
 confirmă normal. Liniile cu servicii nu sunt verificate.
 
 ![Factură de client în ciornă pentru Client Demo SRL, cu linia Marfă depozit pe contul 707000, și fereastra Operație invalidă cu mesajul: Factură ciornă, produsele stocabile se pot factura doar dintr-o comandă de vânzare, linii fără comandă de vânzare Marfă depozit](../static/description/03_factura_client_fara_comanda.png)
