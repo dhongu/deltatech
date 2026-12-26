@@ -1,3 +1,12 @@
+## 19.0.1.3.0 (2026-12-26)
+
+- **New option per register: *Refuse payment without stock*** (off by default). The server checks the
+  stock in the source location of the register when the payment is opened, before a card terminal is
+  charged and when the order is validated. If the stock is not enough, the payment is refused and the
+  register lists the products, the quantity on the order and the quantity left. Without a connection
+  the sale goes on, with a warning. With the option off, nothing changes
+  ([#4034](https://github.com/dhongu/deltatech/issues/4034)).
+
 ## 19.0.1.2.7 (2026-12-10)
 
 - Description: a note explains that the "In-App Purchases" label on the Apps Store comes from the standard Point of Sale module, not from this module.
