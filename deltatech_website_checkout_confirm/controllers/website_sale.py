@@ -24,6 +24,8 @@ class WebsiteSaleCheckout(WebsiteSale):
         does (`payment.transaction._check_amount_and_confirm_order`)."""
         if order.state not in ("draft", "sent") or order._has_to_be_signed():
             return False
+        if not order._checkout_confirm_allowed():
+            return False
         # Grouped payments (one transaction for several orders) are not supported, as in standard.
         txs = order.transaction_ids.filtered(
             lambda tx: tx.sale_order_ids == order
