@@ -14,7 +14,8 @@ class AccountMove(models.Model):
             and move.company_id.analytic_distribution_validation_enabled
         )
         for move in vendor_bills:
-            for line in move.invoice_line_ids:
+            # sections, subsections and notes are descriptive rows, without amount or account: nothing to distribute
+            for line in move.invoice_line_ids.filtered(lambda invoice_line: invoice_line.display_type == "product"):
                 if not line.analytic_distribution:
                     raise ValidationError(self.env._("Analytic distribution is required for all invoice lines."))
                 analytic_distribution = line.analytic_distribution
