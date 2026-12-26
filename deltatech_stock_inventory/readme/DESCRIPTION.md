@@ -46,6 +46,10 @@ additional features for better inventory management and stock valuation control.
 - **Enhanced Reporting**:
   - Built-in inventory reports.
   - Detailed views of inventory adjustments.
+- **Location Lock During the Count**:
+  - Option *Lock Locations* on the inventory document, off by default. While the inventory is in progress, the
+    moves in and out of its locations and of their children are refused, with a message that names the inventory.
+  - Validating or cancelling the inventory removes the lock.
 - **Inventory Management Functions**:
   - Filtering by location, rack, or product.
   - Marking inventory lines as "OK" for verification.
