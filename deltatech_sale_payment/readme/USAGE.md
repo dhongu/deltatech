@@ -67,9 +67,8 @@ The transaction is processed immediately, as with electronic providers:
 
 - the quotation is **confirmed automatically** when the payment reaches the prepayment percentage
   required on the quotation (**Online Payment**) or, if the quotation does not require online
-  payment, on any payment, even partial. In both cases only if online signature is not required. If
-  the quotation requires a signature, it stays a **Quotation** and you confirm it with **Confirm**
-  from the order header;
+  payment, on any payment, even partial. A quotation that requires an online signature and is not signed
+  is confirmed too: on payment, Odoo checks only the amount, not the signature;
 - with automatic invoicing enabled (see *Configuration*), the confirmed order is invoiced: a final
   invoice on full payment, a down payment invoice on partial payment;
 - for **Bank Transfer** no accounting payment is created. The accountant registers the payment on the

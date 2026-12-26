@@ -166,9 +166,8 @@ provider.</p>
 <ul>
 <li>the quotation is <strong>confirmed automatically</strong> when the payment reaches the prepayment percentage
   required on the quotation (<strong>Online Payment</strong>) or, if the quotation does not require online
-  payment, on any payment, even partial. In both cases only if online signature is not required. If
-  the quotation requires a signature, it stays a <strong>Quotation</strong> and you confirm it with <strong>Confirm</strong>
-  from the order header;</li>
+  payment, on any payment, even partial. A quotation that requires an online signature and is not signed
+  is confirmed too: on payment, Odoo checks only the amount, not the signature;</li>
 <li>with automatic invoicing enabled (see <em>Configuration</em>), the confirmed order is invoiced: a final
   invoice on full payment, a down payment invoice on partial payment;</li>
 <li>for <strong>Bank Transfer</strong> no accounting payment is created. The accountant registers the payment on the
@@ -210,6 +209,11 @@ provider.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.3.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-26)</span></h2>
+<ul>
+<li>Documentation: an order whose payment reaches the required amount is confirmed even when it asks for an online
+  signature and is not signed; the usage guide and the consultant sheet said it stayed a quotation. Screenshots refreshed.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.3.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-11)</span></h2>
 <ul>
 <li>Refreshed the Romanian translation (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">i18n/ro.po</code>) and the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">.pot</code> template.</li>
@@ -250,14 +254,6 @@ provider.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.3.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-01)</span></h2>
 <ul>
 <li>Tests: the invoice payment tests sell a product without cost, so they no longer fail with "You can not sell below the purchase price." when <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_sale_commission</code> is installed in the same database.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.3.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-01)</span></h2>
-<p>"Confirm Payment" wizard (SALEPAY-002 to SALEPAY-005):</p>
-<ul>
-<li>SALEPAY-002: the payment date is kept. It goes in the transaction's state message, in a note on the order and, when the provider creates an accounting payment, as the date of that payment. The transaction is post-processed when it is confirmed instead of waiting for the cron, so the payment exists with that date right away.</li>
-<li>SALEPAY-003: the wizard takes over only a transaction still waiting for the money (draft or pending). A confirmed transaction is never cancelled or deleted any more: the wizard proposes the rest to pay and adds a new transaction for it. An order with an authorized payment is refused, the authorization is captured or voided at the provider.</li>
-<li>SALEPAY-004: whoever may change the order may confirm its payment. The wizard checks the write access on the order and writes the transaction as superuser, so a salesman without Invoicing rights no longer gets an access error; salesmen can read the transactions, and the action is shown to sales users only.</li>
-<li>SALEPAY-005: the post-processing of a transaction whose provider has no payment method line (wire transfer, "none": Odoo has no <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">account.payment.method</code> for them) creates no accounting payment instead of failing with "Please define a payment method line on your payment." every 10 minutes for 4 days. The quotation is confirmed (when it needs no online signature) and, with automatic invoicing, invoiced, as for the other providers; the accountant records the payment from the bank statement.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
