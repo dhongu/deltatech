@@ -20,8 +20,8 @@ Modulul `deltatech_sale_multiple_website` duce aceste reguli în magazinul onlin
   la clic pe pictograma ⓘ;
 - cantitatea pusă în coș este rotunjită în sus la prima cantitate permisă (130 bucăți devin 150);
 - în coș, sub produs, regulile sunt amintite (**Minim: 100,00  x50,00**);
-- produsul poate avea regulile **doar pe website** (implicit) sau **peste tot**, inclusiv la comenzile
-  introduse de vânzători în backend, prin bifa **Verifică cantitatea pe website**.
+- produsul are regulile **peste tot** (implicit), inclusiv la comenzile introduse de vânzători în backend,
+  sau **doar pe website**, prin bifa **Verifică cantitatea pe website**.
 
 Dacă stocul disponibil nu acoperă cantitatea cerută, coșul primește cea mai mare cantitate care încape
 în stoc și respectă în continuare minimul și multiplul.
@@ -40,7 +40,7 @@ actualizate în coș înainte de plată.
 | Responsabil catalog (drept de modificare pe produse) | Completează Cantitate multiplă, Cantitate minimă și bifa Verifică cantitatea pe website |
 | Administrator magazin online | Verifică afișarea restricțiilor pe pagina produsului și în coș |
 | Client al magazinului (vizitator sau utilizator portal) | Vede restricțiile; cantitatea din coș i se rotunjește automat |
-| Vânzător (backend) | Introduce oferte; regula i se aplică doar dacă bifa Verifică cantitatea pe website este debifată sau dacă editează o comandă venită de pe site |
+| Vânzător (backend) | Introduce oferte; regula i se aplică dacă bifa Verifică cantitatea pe website este debifată sau dacă editează o comandă venită de pe site |
 
 **Roluri recomandate la testare:** un utilizator *Vânzări / Administrator* cu acces la Website, pentru
 configurare; un vizitator neautentificat în magazin, pentru coș; un utilizator *Vânzări / Utilizator:
@@ -61,7 +61,7 @@ Câmpuri implicate (tabul **Vânzări** al produsului, grupul **Cantitate**):
 |---|---|---|---|
 | Cantitate multiplă | `qty_multiple` | `deltatech_sale_multiple` | Cantitatea se rotunjește în sus la acest multiplu; 0 sau 1 = fără multiplu |
 | Cantitate minimă | `qty_minim` | `deltatech_sale_multiple` | Cantitatea minimă vândută; 0 = fără minim |
-| Verifică cantitatea pe website | `check_min_website` | acest modul | Bifat (implicit): regulile se aplică doar comenzilor de pe website; debifat: peste tot |
+| Verifică cantitatea pe website | `check_min_website` | acest modul | Debifat (implicit): regulile se aplică peste tot; bifat: doar comenzilor de pe website |
 
 Regulile sunt în unitatea de măsură implicită a produsului și se convertesc automat dacă linia din
 comandă are altă unitate de măsură.
@@ -70,10 +70,12 @@ comandă are altă unitate de măsură.
 
 1. Instalați modulul (depinde de `deltatech_sale_multiple` și de `website_sale_stock`, adică
    **eCommerce** cu stoc); nu are setări proprii.
-2. **Atenție la instalare:** bifa **Verifică cantitatea pe website** are valoarea implicită *bifat*,
-   deci după instalare **toate produsele** existente trec pe „doar pe website". Dacă firma folosea deja
-   `deltatech_sale_multiple` și vânzătorii se bazau pe rotunjirea din backend, debifați bifa pe
-   produsele respective (de exemplu, din listă, cu editare în masă).
+2. Bifa **Verifică cantitatea pe website** este *debifată* implicit: instalarea nu schimbă rotunjirea
+   din backend. Bifați-o doar pe produsele a căror regulă privește numai magazinul online.
+   **La actualizarea de la o versiune mai veche de 20.0.1.1.4**, bifa rămâne pusă pe produsele existente.
+   Pentru a o scoate în masă: în lista de produse selectați produsele, **Acțiuni → Export**, bifați
+   opțiunea de export compatibil cu importul (actualizare date), adăugați câmpul **Verifică cantitatea
+   pe website**, exportați, puneți `False` pe coloană în fișier și importați fișierul înapoi.
 3. Pentru produsele cu **mai multe variante**, grupul **Cantitate** nu apare pe produs: regulile se
    completează pe fiecare variantă (butonul inteligent **Variante** din formularul produsului, apoi
    deschideți varianta). Bifa **Verifică cantitatea pe website** este comună tuturor variantelor produsului.
@@ -88,9 +90,9 @@ comandă are altă unitate de măsură.
 tabul **Vânzări**.
 
 În grupul **Cantitate** completați **Cantitate multiplă** (1), de exemplu 50, și **Cantitate minimă**
-(2), de exemplu 100. Lăsați bifat **Verifică cantitatea pe website** (3) dacă regula privește doar
-magazinul online; debifați-l dacă vânzătorii trebuie să respecte aceeași regulă și în ofertele din
-backend. Salvați produsul.
+(2), de exemplu 100. Bifați **Verifică cantitatea pe website** (3) numai dacă regula privește doar
+magazinul online; lăsați-o debifată dacă vânzătorii trebuie să respecte aceeași regulă și în ofertele
+din backend. În exemplu, bifa este pusă. Salvați produsul.
 
 ![Formularul produsului Șurub autoforant 4,2 x 13 mm, tabul Vânzări: în grupul Cantitate, Cantitate multiplă 50,00 (1), Cantitate minimă 100,00 (2) și bifa Verifică cantitatea pe website (3)](../static/description/01_reguli_cantitate_produs.png)
 
@@ -164,7 +166,8 @@ peste tot", comunicarea către clienți a ambalajelor (descrierea produsului).
       odată cu varianta.
 - [ ] La un produs cu stoc limitat (fără comandă peste stoc), cantitatea din coș nu depășește stocul și
       rămâne multiplu valid; sub minim, produsul nu se adaugă.
-- [ ] După instalare, produsele care trebuiau rotunjite și în backend au bifa debifată.
+- [ ] Un produs nou are bifa **Verifică cantitatea pe website** debifată: oferta din backend se rotunjește.
+- [ ] După actualizare, produsele care trebuie rotunjite și în backend au bifa debifată.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -172,7 +175,7 @@ peste tot", comunicarea către clienți a ambalajelor (descrierea produsului).
 |---|---|---|
 | *Cantitatea minimă de vânzare trebuie să fie mai mare sau egală cu zero.* | Cantitate minimă negativă | Introduceți 0 sau o valoare pozitivă |
 | *Multiplicatorul cantității de vânzare trebuie să fie mai mare sau egal cu zero.* | Cantitate multiplă negativă | Introduceți 0, 1 (fără multiplu) sau o valoare pozitivă |
-| Vânzătorul spune că ofertele din backend nu se mai rotunjesc după instalare | Bifa **Verifică cantitatea pe website** e bifată implicit pe toate produsele | Debifați bifa pe produsele care trebuie rotunjite și în backend |
+| Ofertele din backend nu se rotunjesc | Bifa **Verifică cantitatea pe website** e pusă pe produs (implicit în versiunile mai vechi de 20.0.1.1.4) | Debifați bifa; pentru multe produse, export și import (secțiunea 5) |
 | Pe un produs nou, Cantitate multiplă revine la 1,00 și Cantitate minimă la 0,00 după prima salvare | Valorile completate înainte de prima salvare a produsului nu se păstrează (comportament al modulului de bază) | Completați din nou valorile pe produsul salvat și salvați |
 | Grupul **Cantitate** lipsește din tabul **Vânzări** | Produsul are mai multe variante | Completați regulile pe fiecare variantă |
 | Clientul nu poate adăuga produsul în coș, primește avertisment de stoc | Stocul disponibil e sub cantitatea minimă | Aprovizionați sau permiteți comanda fără stoc |
@@ -202,8 +205,9 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 
 - Explicați clientului final că rotunjirea se face **în sus**: cantitatea din coș și totalul pot fi mai
   mari decât ce a scris; restricțiile afișate pe pagina produsului previn surpriza.
-- Valoarea implicită *bifat* a lui **Verifică cantitatea pe website** schimbă comportamentul din backend
-  pentru clienții care foloseau deja `deltatech_sale_multiple`: discutați-o la instalare.
+- La clienții care au avut o versiune mai veche de 20.0.1.1.4, bifa **Verifică cantitatea pe website**
+  poate fi pusă pe toate produsele: verificați la actualizare dacă vânzătorii se bazează pe rotunjirea
+  din backend.
 - La produsele cu variante, regulile se completează pe variantă, dar bifa „doar pe website" este una
   pentru tot produsul.
 - În coșul în română, titlul „Order summary” și linkul „Save for Later” rămân în engleză: sunt
