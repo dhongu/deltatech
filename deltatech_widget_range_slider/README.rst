@@ -52,13 +52,27 @@ End on a focused handle. On phones and touch screens each handle has a
 moving to another row.
 
 **Single handle**: without ``end_field`` the widget is a plain slider
-for one value.
+for one value, e.g. a discount or a percentage.
+
+**Tooltips you can type in**: the value can be shown above each handle
+while the slider is hovered, focused or dragged. With the editable
+tooltip, the user types an exact value and presses Enter; it is snapped
+to the step and kept within the limits and the other handle.
+
+**Tick marks and labels**: marks under the track split it evenly when
+the number of steps allows it; their labels are thinned out when the
+field is narrow (on a phone, in a narrow column), or their number is
+fixed.
+
+**Units**: a suffix such as ``%`` follows the values in the text, the
+tooltips and read mode.
 
 The widget is declared in XML (``widget="range_slider"``); no standard
 view is changed by the module.
 
 The behaviour follows the ``sap.m.RangeSlider`` and ``sap.m.Slider``
-controls of OpenUI5; no OpenUI5 code is used.
+controls of OpenUI5 (including the advanced tooltips, inputs as tooltips
+and the responsive scale); no OpenUI5 code is used.
 
 **Table of contents**
 
@@ -76,30 +90,53 @@ by inheriting one, and name the "to" field with ``end_field``:
    <field name="temp_min" widget="range_slider"
           options="{'end_field': 'temp_max', 'min': -20, 'max': 40, 'step': 0.5}"/>
 
-+------------------------+------------------------+--------------------+
-| Option                 | Meaning                | Default            |
-+========================+========================+====================+
-| ``end_field``          | the "to" field, of the | none               |
-|                        | same type; without it  |                    |
-|                        | the slider has a       |                    |
-|                        | single handle          |                    |
-+------------------------+------------------------+--------------------+
-| ``min``, ``max``       | fixed limits of the    | ``0`` and ``100``  |
-|                        | track                  |                    |
-+------------------------+------------------------+--------------------+
-| ``min_field``,         | numeric field of the   | none               |
-| ``max_field``          | record holding the     |                    |
-|                        | limit                  |                    |
-+------------------------+------------------------+--------------------+
-| ``step``               | the values snap to     | ``1``              |
-|                        | multiples of the step, |                    |
-|                        | counted from the       |                    |
-|                        | minimum                |                    |
-+------------------------+------------------------+--------------------+
-| ``digits``             | ``[precision, scale]`` | the field's digits |
-|                        | used to display and    |                    |
-|                        | round the values       |                    |
-+------------------------+------------------------+--------------------+
++------------------------+--------------------------+--------------------+
+| Option                 | Meaning                  | Default            |
++========================+==========================+====================+
+| ``end_field``          | the "to" field, of the   | none               |
+|                        | same type; without it    |                    |
+|                        | the slider has a single  |                    |
+|                        | handle                   |                    |
++------------------------+--------------------------+--------------------+
+| ``min``, ``max``       | fixed limits of the      | ``0`` and ``100``  |
+|                        | track                    |                    |
++------------------------+--------------------------+--------------------+
+| ``min_field``,         | numeric field of the     | none               |
+| ``max_field``          | record holding the limit |                    |
++------------------------+--------------------------+--------------------+
+| ``step``               | the values snap to       | ``1``              |
+|                        | multiples of the step,   |                    |
+|                        | counted from the minimum |                    |
++------------------------+--------------------------+--------------------+
+| ``digits``             | ``[precision, scale]``   | the field's digits |
+|                        | used to display and      |                    |
+|                        | round the values         |                    |
++------------------------+--------------------------+--------------------+
+| ``show_tooltip``       | shows the value above    | off                |
+|                        | each handle while the    |                    |
+|                        | slider is hovered,       |                    |
+|                        | focused or dragged       |                    |
++------------------------+--------------------------+--------------------+
+| ``editable_tooltip``   | the tooltip is an input  | off                |
+|                        | where the value can be   |                    |
+|                        | typed (alias             |                    |
+|                        | ``inputs_as_tooltips``); |                    |
+|                        | shown even without       |                    |
+|                        | ``show_tooltip``         |                    |
++------------------------+--------------------------+--------------------+
+| ``tickmarks``          | tick marks under the     | off                |
+|                        | track, with labels       |                    |
+|                        | thinned out to the       |                    |
+|                        | field's width            |                    |
++------------------------+--------------------------+--------------------+
+| ``tickmarks_labels``   | number of labels on the  | automatic          |
+|                        | scale (at least 2),      |                    |
+|                        | instead of the automatic |                    |
+|                        | thinning                 |                    |
++------------------------+--------------------------+--------------------+
+| ``unit``               | suffix after the values, | none               |
+|                        | e.g. ``%`` or ``°C``     |                    |
++------------------------+--------------------------+--------------------+
 
 - The fields named in ``end_field``, ``min_field`` and ``max_field`` are
   loaded even when they are not in the view. Put the "to" field in the
@@ -108,8 +145,29 @@ by inheriting one, and name the "to" field with ``end_field``:
   used. A limit field at 0 is a limit (Odoo numeric fields are never
   empty).
 - When the limits conflict (minimum ≥ maximum) the track is disabled.
-- ``readonly`` on the widget's field shows the interval as text; a
-  read-only "to" field keeps its handle still.
+- ``readonly`` on the widget's field shows the interval as text. A "to"
+  field that is read-only on the model or in the view (also by an
+  expression, e.g. ``readonly="state != 'draft'"``) keeps its handle
+  still.
+- A hidden "to" field does not reliably lock the handle: to lock it,
+  keep the field visible or set ``readonly`` on the widget's field.
+- Typed values (``editable_tooltip``) follow the same rules as the
+  handles: they snap to the step, stay within the limits, and "from"
+  cannot pass "to". A text that is not a number is dropped and the
+  previous value comes back.
+- Tick marks are at least 8 px apart: with many steps there is one mark
+  every few steps, chosen so that the marks split the track evenly when
+  the number of steps allows it (otherwise the last interval is
+  shorter).
+
+Example: a maximum discount in percent, with a single handle, a tooltip
+to type the exact value and a scale of seven labels (0, 5, ..., 30):
+
+.. code:: xml
+
+   <field name="x_max_discount" widget="range_slider"
+          options="{'min': 0, 'max': 30, 'step': 0.5, 'unit': '%',
+                    'editable_tooltip': True, 'tickmarks': True, 'tickmarks_labels': 7}"/>
 
 Example: an accepted temperature range on a product, in a custom module
 that adds the two fields:
@@ -133,16 +191,20 @@ Usage
 
 The examples below use the contact form and list, with the widget put on
 demo fields by inherited views (*Opening hours*, *Delivery window* with
-*Deliver until*, *Customer score*). The module itself changes no view:
-use the fields of your own project (see *Configuration*).
+*Deliver until*, *Customer score*, *Maximum discount*). The module
+itself changes no view: use the fields of your own project (see
+*Configuration*).
 
 1. Open a record whose view uses the **Range Slider** widget: each field
    shows a track with its handles on the values and the interval as text
-   on the right. A field without ``end_field`` has a single handle.
+   on the right. A field without ``end_field`` has a single handle. With
+   ``tickmarks``, marks and labels are shown under the track; with
+   ``unit``, the values carry a suffix such as ``%``.
 
-   |Contact form: Opening hours has handles at 7.0 and 20.0, Delivery
-   window at 9.0 and 17.0, and Customer score has a single handle at 70;
-   the intervals are shown as text on the right of each track|
+   |Contact form: Opening hours has handles at 7.0 and 20.0 and a scale
+   from 0.0 to 24.0 under its track, Delivery window has handles at 9.0
+   and 17.0, Customer score a single handle at 70, and Maximum discount
+   a single handle at 10.0% with a scale from 0.0 to 30.0|
 
 2. Move a handle with the keyboard: press Tab until the handle has the
    focus, then ArrowRight / ArrowUp add one step, ArrowLeft / ArrowDown
@@ -179,22 +241,73 @@ use the fields of your own project (see *Configuration*).
    8.0 and 14.0, the other rows show only their interval, such as 9.0 –
    17.0|
 
-6. On a phone or a touch screen each handle has a 44 × 44 px touch area
-   and a finger drag does not scroll the page.
+6. Type an exact value in the tooltip (``editable_tooltip``): focus the
+   handle and press F2, or click the tooltip while the slider is
+   hovered, type the value and press Enter (or leave the input). The
+   value is snapped to the step and kept within the limits; "from"
+   cannot pass "to". Escape cancels the typing; going through the input
+   without typing changes nothing. With ``show_tooltip`` alone the
+   tooltip only shows the value.
 
-   |Contact form on a phone: Opening hours, Delivery window and Customer
-   score with large handles, the intervals 7.0 – 20.0 and 9.0 – 17.0 and
-   the score 70 on the right|
+   |Maximum discount: 12.3 typed in the tooltip above the handle and
+   confirmed with Enter, snapped to the step of 0.5; the tooltip shows
+   12.5% and the text on the right 12.5%|
 
-.. |Contact form: Opening hours has handles at 7.0 and 20.0, Delivery window at 9.0 and 17.0, and Customer score has a single handle at 70; the intervals are shown as text on the right of each track| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/01_formular_interval.png
+7. On a phone or a touch screen each handle has a 44 × 44 px touch area
+   and a finger drag does not scroll the page. On a narrow screen the
+   scale keeps fewer labels.
+
+   |Contact form on a phone: Opening hours, Delivery window, Customer
+   score and Maximum discount with large handles, the Opening hours
+   scale with fewer labels (0.0, 6.0, ..., 24.0), the intervals 7.0 –
+   20.0 and 9.0 – 17.0, the score 70 and the discount 10.0% on the
+   right|
+
+8. A "to" field that is read-only in the view keeps its handle still,
+   while the "from" handle still moves. The same happens when
+   ``readonly`` is a fixed value or an expression, or when the field is
+   read-only on the model. Here *Deliver until* is read-only for this
+   contact (``readonly="ref == 'CONTRACT'"``): the right handle cannot
+   take the focus with Tab and does not move with the keyboard or by
+   dragging.
+
+   |Deliver until is read-only with 17.0; in Delivery window the left
+   handle has moved to 10.0 and the right one stayed at 17.0|
+
+.. |Contact form: Opening hours has handles at 7.0 and 20.0 and a scale from 0.0 to 24.0 under its track, Delivery window has handles at 9.0 and 17.0, Customer score a single handle at 70, and Maximum discount a single handle at 10.0% with a scale from 0.0 to 30.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/01_formular_interval.png
 .. |Delivery window after three presses on ArrowRight with a step of 0.5: the left handle is at 10.5 and the text reads 10.5 – 17.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/02_maner_tastatura.png
 .. |Opening hours shortened to 7.0 – 15.0 and Delivery window 9.0 – 15.0, its right handle at the end of the track, at the closing hour| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/03_limite_din_program.png
 .. |Deliver until typed as 8.0: Delivery window is red with 9.0 – 8.0 and the error message, and a warning sign is shown next to the save button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/04_validare_interval.png
 .. |Editable contact list: the edited row has the track with handles at 8.0 and 14.0, the other rows show only their interval, such as 9.0 – 17.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/05_lista_editabila.png
-.. |Contact form on a phone: Opening hours, Delivery window and Customer score with large handles, the intervals 7.0 – 20.0 and 9.0 – 17.0 and the score 70 on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/06_mobil_formular.png
+.. |Maximum discount: 12.3 typed in the tooltip above the handle and confirmed with Enter, snapped to the step of 0.5; the tooltip shows 12.5% and the text on the right 12.5%| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/06_tooltip_editabil.png
+.. |Contact form on a phone: Opening hours, Delivery window, Customer score and Maximum discount with large handles, the Opening hours scale with fewer labels (0.0, 6.0, ..., 24.0), the intervals 7.0 – 20.0 and 9.0 – 17.0, the score 70 and the discount 10.0% on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/07_mobil_formular.png
+.. |Deliver until is read-only with 17.0; in Delivery window the left handle has moved to 10.0 and the right one stayed at 17.0| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_range_slider/static/description/en/08_pana_la_doar_citire.png
 
 Changelog
 =========
+
+20.0.1.1.1 (2026-12-26)
+-----------------------
+
+- Fixed: ``readonly`` set in the view on the "to" field, as a fixed
+  value or an expression, now keeps its handle still. The "to" value is
+  still saved when the field is not in the view.
+- Port of 19.0.1.1.1.
+
+20.0.1.1.0 (2026-12-10)
+-----------------------
+
+- Value tooltip above the handles (``show_tooltip``), with one or two
+  handles; with ``editable_tooltip`` (alias ``inputs_as_tooltips``) the
+  tooltip is an input: Enter or leaving the input applies the typed
+  value, snapped to the step and kept within the track and the other
+  handle; Escape cancels; F2 on a handle moves to its input.
+- Tick marks under the track (``tickmarks``), at least 8 px apart and
+  split evenly when the number of steps allows it, with labels thinned
+  out to the width of the field, or a given number of labels
+  (``tickmarks_labels``).
+- ``unit`` option: a suffix such as ``%`` after the values, in the text,
+  the tooltips and read mode.
 
 20.0.1.0.0 (2026-12-10)
 -----------------------

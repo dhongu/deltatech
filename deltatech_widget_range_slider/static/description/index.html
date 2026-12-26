@@ -162,8 +162,11 @@ and name the "to" field with <code class="border rounded px-2" style="font-famil
 <li>When a fixed limit and a field limit are both set, the stricter one is used. A limit field
   at 0 is a limit (Odoo numeric fields are never empty).</li>
 <li>When the limits conflict (minimum &#8805; maximum) the track is disabled.</li>
-<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> on the widget's field shows the interval as text; a read-only "to" field keeps
-  its handle still.</li>
+<li><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> on the widget's field shows the interval as text. A "to" field that is read-only
+  on the model or in the view (also by an expression, e.g. <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly="state != 'draft'"</code>)
+  keeps its handle still.</li>
+<li>A hidden "to" field does not reliably lock the handle: to lock it, keep the field visible or
+  set <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> on the widget's field.</li>
 <li>Typed values (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">editable_tooltip</code>) follow the same rules as the handles: they snap to the
   step, stay within the limits, and "from" cannot pass "to". A text that is not a number is
   dropped and the previous value comes back.</li>
@@ -304,9 +307,32 @@ changes no view: use the fields of your own project (see <em>Configuration</em>)
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Contact form on a phone: Opening hours, Delivery window, Customer score and Maximum discount with large handles, the Opening hours scale with fewer labels (0.0, 6.0, ..., 24.0), the intervals 7.0 &#8211; 20.0 and 9.0 &#8211; 17.0, the score 70 and the discount 10.0% on the right</span>
   </div>
 </div>
+<ol start="8">
+<li>A "to" field that is read-only in the view keeps its handle still, while the "from" handle
+   still moves. The same happens when <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> is a fixed value or an expression, or when the
+   field is read-only on the model. Here <em>Deliver until</em> is read-only for this contact
+   (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly="ref == 'CONTRACT'"</code>): the right handle cannot take the focus with Tab and does not
+   move with the keyboard or by dragging.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Deliver until is read-only with 17.0; in Delivery window the left handle has moved to 10.0 and the right one stayed at 17.0" src="en/08_pana_la_doar_citire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Deliver until is read-only with 17.0; in Delivery window the left handle has moved to 10.0 and the right one stayed at 17.0</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-26)</span></h2>
+<ul>
+<li>Fixed: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readonly</code> set in the view on the "to" field, as a fixed value or an expression, now
+  keeps its handle still. The "to" value is still saved when the field is not in the view.</li>
+<li>Port of 19.0.1.1.1.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-10)</span></h2>
 <ul>
 <li>Value tooltip above the handles (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">show_tooltip</code>), with one or two handles; with

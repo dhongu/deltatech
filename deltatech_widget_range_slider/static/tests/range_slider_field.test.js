@@ -538,6 +538,124 @@ describe("RangeSlider (desktop)", () => {
     });
 
     test.tags("desktop");
+    test("#4661: a 'to' field not in the view moves and is saved", async () => {
+        watchSave(["qty_from", "qty_to"]);
+        await mountForm(RANGE);
+        await pressOn(END(), "ArrowRight");
+        await clickSave();
+        expectSaved("save qty_from=undefined qty_to=61");
+    });
+
+    test.tags("desktop");
+    test("#4661: an editable 'to' field in the view moves and is saved", async () => {
+        watchSave(["qty_from", "qty_to"]);
+        await mountForm(RANGE, {extra: `<field name="qty_to"/>`});
+        await pressOn(END(), "ArrowRight");
+        await clickSave();
+        expectSaved("save qty_from=undefined qty_to=61");
+    });
+
+    for (const readonly of ["1", "True"]) {
+        test.tags("desktop");
+        test(`#4661: readonly="${readonly}" on the 'to' field keeps its handle still`, async () => {
+            await mountForm(RANGE, {extra: `<field name="qty_to" readonly="${readonly}"/>`});
+            await pressOn(END(), "ArrowRight");
+            await dragTo(END(), 0.9);
+            expect(TEXT()).toHaveText("20 – 60");
+            expect(END()).toHaveAttribute("aria-disabled", "true");
+            // The 'from' handle still moves.
+            await pressOn(START(), "ArrowRight");
+            expect(TEXT()).toHaveText("21 – 60");
+        });
+    }
+
+    test.tags("desktop");
+    test("#4661: a readonly expression on the 'to' field follows the record", async () => {
+        watchSave(["qty_to"]);
+        await mountForm(RANGE, {
+            extra: `<field name="name"/><field name="qty_to" readonly="name == 'lock'"/>`,
+        });
+        await pressOn(END(), "ArrowRight");
+        expect(TEXT()).toHaveText("20 – 61");
+        await contains(".o_field_widget[name=name] input").edit("lock");
+        await pressOn(END(), "ArrowRight");
+        expect(TEXT()).toHaveText("20 – 61");
+        await contains(".o_field_widget[name=name] input").edit("free");
+        await pressOn(END(), "ArrowRight");
+        expect(TEXT()).toHaveText("20 – 62");
+        await clickSave();
+        expectSaved("save qty_to=62");
+    });
+
+    test.tags("desktop");
+    test("#4661: the 'to' field before the widget in the view, read-only", async () => {
+        await mountForm(`<field name="qty_to" readonly="1"/>${RANGE}`);
+        await pressOn(END(), "ArrowRight");
+        expect(TEXT()).toHaveText("20 – 60");
+    });
+
+    test.tags("desktop");
+    test("#4661: two widgets on the same interval, 'to' field not in the view", async () => {
+        await mountForm(RANGE, {extra: RANGE});
+        await pressOn(`${END()}:eq(0)`, "ArrowRight");
+        expect(`${TEXT()}:eq(0)`).toHaveText("20 – 61");
+    });
+
+    test.tags("desktop");
+    test("#4661: the hidden node the server adds for an expression does not lock", async () => {
+        // A field used only by a modifier is added by the server as hidden and read-only.
+        watchSave(["qty_to"]);
+        await mountForm(RANGE, {extra: `<field name="qty_to" invisible="True" readonly="True"/>`});
+        await pressOn(END(), "ArrowRight");
+        await clickSave();
+        expectSaved("save qty_to=61");
+    });
+
+    test.tags("desktop");
+    test("#4661: the 'to' handle moves and is saved when also read for a limit", async () => {
+        watchSave(["qty_from", "qty_to"]);
+        await mountForm(RANGE, {
+            extra: `<field name="temp_min" widget="range_slider" options="{'max_field': 'qty_to'}"/>`,
+        });
+        await pressOn(END(), "ArrowRight");
+        await clickSave();
+        expectSaved("save qty_from=undefined qty_to=61");
+    });
+
+    for (const [label, extra, saved] of [
+        ["not in the view", "", "61"],
+        ["editable", `<field name="qty_to"/>`, "61"],
+        ["read-only", `<field name="qty_to" readonly="1"/>`, null],
+    ]) {
+        test.tags("desktop");
+        test(`#4661: editable list, 'to' field ${label}`, async () => {
+            watchSave(["qty_to"]);
+            await mountView({
+                type: "list",
+                resModel: "range.line",
+                arch: `<list editable="bottom">${RANGE}${extra}</list>`,
+            });
+            await contains(".o_data_row:first .o_data_cell[name=qty_from]").click();
+            await pressOn(END(), "ArrowRight");
+            await pressOn(START(), "ArrowRight");
+            await contains(".o_list_button_save").click();
+            expectSaved(`save qty_to=${saved || "undefined"}`);
+        });
+    }
+
+    test.tags("desktop");
+    test("#4661: multi-edit saves a 'to' field that is not in the view", async () => {
+        onRpc("range.line", "web_save", ({args}) => expect.step(`save qty_to=${args[1].qty_to}`));
+        await mountView({type: "list", resModel: "range.line", arch: `<list multi_edit="1">${RANGE}</list>`});
+        await contains(".o_data_row:eq(0) .o_list_record_selector input").click();
+        await contains(".o_data_row:eq(1) .o_list_record_selector input").click();
+        await contains(".o_data_row:eq(0) .o_data_cell[name=qty_from]").click();
+        await pressOn(END(), "ArrowRight");
+        await contains(".modal-footer .btn-primary").click();
+        expectSaved("save qty_to=61");
+    });
+
+    test.tags("desktop");
     test("CA12: compact handles on desktop", async () => {
         await mountForm(RANGE);
         expect(`${QTY} .o_range_slider`).not.toHaveClass("o_range_slider_large");

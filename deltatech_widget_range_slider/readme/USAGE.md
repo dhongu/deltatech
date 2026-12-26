@@ -45,3 +45,11 @@ changes no view: use the fields of your own project (see *Configuration*).
    not scroll the page. On a narrow screen the scale keeps fewer labels.
 
    ![Contact form on a phone: Opening hours, Delivery window, Customer score and Maximum discount with large handles, the Opening hours scale with fewer labels (0.0, 6.0, ..., 24.0), the intervals 7.0 – 20.0 and 9.0 – 17.0, the score 70 and the discount 10.0% on the right](static/description/en/07_mobil_formular.png)
+
+8. A "to" field that is read-only in the view keeps its handle still, while the "from" handle
+   still moves. The same happens when `readonly` is a fixed value or an expression, or when the
+   field is read-only on the model. Here *Deliver until* is read-only for this contact
+   (`readonly="ref == 'CONTRACT'"`): the right handle cannot take the focus with Tab and does not
+   move with the keyboard or by dragging.
+
+   ![Deliver until is read-only with 17.0; in Delivery window the left handle has moved to 10.0 and the right one stayed at 17.0](static/description/en/08_pana_la_doar_citire.png)
