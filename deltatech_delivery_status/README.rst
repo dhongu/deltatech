@@ -160,6 +160,10 @@ Usage
 1. On a confirmed sale order, click **Postpone**: all the deliveries of
    the order that are not done or cancelled become postponed.
 
+   From the list of orders, **Actions → Postpone Delivery** and
+   **Actions → Release Delivery** do the same for all the selected
+   orders. Like the buttons, they need the **Inventory / User** role.
+
    |Confirmed sale order S00201 with the Postpone button|
 
 2. A postponed delivery shows the **Postponed** ribbon and waits, even
@@ -211,6 +215,16 @@ Usage
 
 Changelog
 =========
+
+20.0.2.4.3 (2026-12-26)
+-----------------------
+
+- The **Postpone Delivery** and **Release Delivery** actions now process
+  all the selected sales orders, not only the first one.
+- The two actions are available only to the users with the **Inventory /
+  User** role, like the **Postpone** and **Release** buttons. Sales
+  users without this role no longer see them in the **Actions** menu.
+- Port of 19.0.2.4.4.
 
 20.0.2.4.2 (2026-12-10)
 -----------------------

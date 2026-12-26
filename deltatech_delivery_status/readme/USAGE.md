@@ -23,6 +23,9 @@
 1. On a confirmed sale order, click **Postpone**: all the deliveries of the order that are not done or
    cancelled become postponed.
 
+   From the list of orders, **Actions → Postpone Delivery** and **Actions → Release Delivery** do the
+   same for all the selected orders. Like the buttons, they need the **Inventory / User** role.
+
    ![Confirmed sale order S00201 with the Postpone button](static/description/en/04_comanda_buton_amana.png)
 
 2. A postponed delivery shows the **Postponed** ribbon and waits, even if the products are reserved.

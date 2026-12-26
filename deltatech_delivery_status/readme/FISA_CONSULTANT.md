@@ -42,9 +42,9 @@ validarea cât timp livrarea e amânată, deci nu schimbă notele contabile ale 
 | Administrator | Configurează furnizorii de plată, echipele de vânzări și tipurile de operație |
 | Consultant | Explică regulile de amânare automată și eliberare la plată |
 
-Butoanele **Amână** și **Eliberează** de pe comandă apar doar utilizatorilor cu drept **Inventar /
-Utilizator**. Acțiunile **Amână livrarea** și **Eliberează livrarea** din meniul **Acțiuni** nu au
-această restricție: le poate folosi orice utilizator al comenzilor de vânzare. Roluri recomandate pentru testare: **Vânzări / Administrator**, **Inventar /
+Butoanele **Amână** și **Eliberează** de pe comandă, ca și acțiunile **Amână livrarea** și
+**Eliberează livrarea** din meniul **Acțiuni**, apar doar utilizatorilor cu drept **Inventar /
+Utilizator**. Roluri recomandate pentru testare: **Vânzări / Administrator**, **Inventar /
 Administrator** și **Administrare / Setări** (pentru furnizorii de plată).
 
 ## 4. Conturi și date implicate
@@ -104,6 +104,10 @@ nu sunt efectuate sau anulate devin **Amânate**.
 Comenzile unui furnizor cu **Livrare amânată** sau ale unei echipe cu amânarea pentru transfer ajung
 amânate singure la confirmare, dacă plata nu e efectuată încă; butonul e pentru cazurile hotărâte de
 operator.
+
+Pentru mai multe comenzi deodată, selectați-le în listă și folosiți meniul **Acțiuni → Amână
+livrarea** sau **Acțiuni → Eliberează livrarea**. Acțiunea prelucrează toate comenzile selectate:
+**Amână livrarea** sare peste livrările efectuate sau anulate și peste comenzile fără livrare.
 
 ### Pasul 2 — Livrarea amânată
 
@@ -196,6 +200,8 @@ operator, corecția **Stării livrării** când nu există integrare cu curierul
 
 - [ ] **Amână** pe o comandă confirmată bifează **Amânată** pe toate livrările ei neefectuate și
   neanulate; butonul se schimbă în **Eliberează**.
+- [ ] **Amână livrarea** / **Eliberează livrarea** din meniul **Acțiuni** prelucrează toate comenzile
+  selectate și apar doar utilizatorilor cu drept **Inventar / Utilizator**.
 - [ ] O livrare amânată are banda **Amânată**, starea **În așteptarea altei operații** (dacă produsele
   sunt rezervate), iar **Validează** se oprește cu mesajul „Transferul ... este amânat".
 - [ ] Filtrul **Livrare amânată** din comenzi arată doar comenzile cu livrări amânate; filtrul
@@ -217,6 +223,7 @@ operator, corecția **Stării livrării** când nu există integrare cu curierul
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | `Transferul <nume> este amânat` | **Validează** pe un transfer amânat | Eliberați livrarea din comandă (**Eliberează**) sau debifați **Amânată** pe transfer, după ce plata e încasată |
+| Acțiunile **Amână livrarea** / **Eliberează livrarea** lipsesc din meniul **Acțiuni** | Utilizatorul nu are dreptul **Inventar / Utilizator** | Acordați dreptul de inventar |
 | `Căutare nesuportată pe Livrare amânată` | Filtru personalizat pe **Livrare amânată** cu alt operator decât egal / diferit de o valoare bifată sau nebifată | Folosiți filtrul predefinit **Livrare amânată** |
 
 ## 10. Capturi de ecran
