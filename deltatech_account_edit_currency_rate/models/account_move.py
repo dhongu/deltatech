@@ -30,7 +30,46 @@ class AccountMove(models.Model):
                 move.invoice_currency_rate = 1 / move.currency_rate_custom
         return res
 
+    def _is_header_rate_overriding_custom(self, header_rate):
+        """The header rate is document currency per company currency, the inverse of the custom rate.
+        Compared relatively, since the header shows a rounded value."""
+        self.ensure_one()
+        return bool(self.currency_rate_custom) and bool(
+            float_compare((header_rate or 0.0) * self.currency_rate_custom, 1.0, precision_digits=4)
+        )
+
+    @api.onchange("invoice_currency_rate")
+    def _onchange_invoice_currency_rate_custom(self):
+        # CUSTOMRATE-003: a rate set in the header (typed or picked) replaces the custom one
+        if self._is_header_rate_overriding_custom(self.invoice_currency_rate):
+            with self.env.protecting([self._fields["invoice_currency_rate"]], self):
+                self.currency_rate_custom = 0.0
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # the custom rate drives the header rate, so a header rate sent along with it is ignored
+        vals_list = [
+            {key: value for key, value in vals.items() if key != "invoice_currency_rate"}
+            if vals.get("currency_rate_custom")
+            else vals
+            for vals in vals_list
+        ]
+        return super().create(vals_list)
+
     def write(self, vals):
+        # CUSTOMRATE-003: the custom rate and the header rate cannot diverge. The custom rate wins when
+        # both are sent; a header rate set alone (e.g. the refresh button) clears the custom rate.
+        if "invoice_currency_rate" in vals:
+            if vals.get("currency_rate_custom"):
+                vals = {key: value for key, value in vals.items() if key != "invoice_currency_rate"}
+            elif "currency_rate_custom" not in vals:
+                overridden = self.filtered(
+                    lambda move: move._is_header_rate_overriding_custom(vals["invoice_currency_rate"])
+                )
+                if overridden:
+                    overridden.write({**vals, "currency_rate_custom": 0.0})
+                    remaining = self - overridden
+                    return remaining.write(vals) if remaining else True
         if "currency_rate_custom" in vals and not self.env.context.get("skip_readonly_check"):
             new_rate = vals["currency_rate_custom"] or 0.0
             for move in self:
