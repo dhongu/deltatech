@@ -1,0 +1,11 @@
+{
+  "title": "Sale Line Configuration Details",
+  "summary": "Product configuration shown right on the order line",
+  "features": [
+    "Details button and popup on each line",
+    "Dimensions, parts and images in one field",
+    "Safe display, reads older formats"
+  ],
+  "lang": "en",
+  "screenshot": "abstract"
+}
