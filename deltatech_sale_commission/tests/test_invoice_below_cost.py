@@ -24,7 +24,6 @@ class TestInvoiceBelowCost(AccountTestInvoicingCommon):
         cls.product_a.standard_price = 800.0
 
     def _confirmed_order_below_cost(self):
-        # lines passed inline to `create` are not checked by deltatech_sale_margin
         order = self.env["sale.order"].create(
             {
                 "partner_id": self.partner_a.id,
@@ -33,7 +32,8 @@ class TestInvoiceBelowCost(AccountTestInvoicingCommon):
                 ],
             }
         )
-        order.action_confirm()
+        # the user may not confirm a new order below cost (#4925): the customer does, online
+        order.sudo().action_confirm()
         return order
 
     def test_user_is_outside_the_bypass_group(self):
