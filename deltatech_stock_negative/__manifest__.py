@@ -3,8 +3,8 @@
 
 {
     "name": "No Negative Stock",
-    "summary": "Negative stocks are not allowed",
-    "version": "20.0.2.1.2",
+    "summary": "Block transfers that would take stock below zero",
+    "version": "20.0.2.1.3",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Generic Modules/Stock",
