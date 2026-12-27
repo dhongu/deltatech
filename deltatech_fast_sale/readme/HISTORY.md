@@ -1,3 +1,8 @@
+## 19.0.1.0.7 (2026-12-27)
+
+- New Apps Store banner with a 3D scene: one button that confirms the order, delivers the goods and opens
+  the invoice. No code change.
+
 ## 19.0.1.0.6 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
