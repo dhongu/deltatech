@@ -5,6 +5,7 @@
   - is left out by the **Discount** wizard of the order, for the discount on lines and for the global discount;
   - does not count for the free shipping threshold, nor for the shipping rules based on the order amount;
   - has no quantity and delete buttons in the eCommerce cart, is not counted as an article and is not offered for reorder.
+- `delivery` is now declared as a dependency; it was already installed through `website_sale`.
 - Without a module that uses the hook, nothing changes: the regular extra lines keep their behavior.
 
 ## 19.0.1.8.0 (2026-12-25)

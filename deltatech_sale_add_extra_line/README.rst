@@ -141,7 +141,7 @@ Configuration
 =============
 
 Install the module together with its dependencies (``sale``,
-``website_sale``, ``stock``). Then set up the products:
+``delivery``, ``website_sale``, ``stock``). Then set up the products:
 
 1. Create the **extra** product as a regular sellable product, with the
    correct sales price and taxes.
@@ -155,6 +155,10 @@ Install the module together with its dependencies (``sale``,
      each unit sold).
 
 3. Make sure the user has the **Sales / User** access group.
+
+A protected extra line (a fixed amount, such as a packaging deposit) has
+no setting here: the module that brings the deposit turns the protection
+on.
 
 For the Point of Sale, install the optional module
 ``deltatech_sale_add_extra_line_pos``.
@@ -305,6 +309,8 @@ Changelog
   - has no quantity and delete buttons in the eCommerce cart, is not
     counted as an article and is not offered for reorder.
 
+- ``delivery`` is now declared as a dependency; it was already installed
+  through ``website_sale``.
 - Without a module that uses the hook, nothing changes: the regular
   extra lines keep their behavior.
 

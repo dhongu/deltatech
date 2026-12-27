@@ -8,7 +8,7 @@
     "category": "Sales",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
-    "depends": ["sale", "website_sale", "stock"],
+    "depends": ["sale", "delivery", "website_sale", "stock"],
     "license": "LGPL-3",
     "consultant_sheet": "full",
     "data": ["views/product_view.xml", "views/sale.xml", "views/website_sale_templates.xml"],
