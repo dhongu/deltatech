@@ -29,6 +29,7 @@ câți lei înseamnă plusurile și minusurile înainte de a le înregistra, nu 
 - amplasamente manuale pe produs (raft / rând / etaj / casetă), pe fiecare depozit;
 - afișarea stocului pe depozite în kanban-ul de produse;
 - un drept separat pentru cine poate modifica cantitățile;
+- blocarea opțională a locațiilor inventariate, cât timp se numără;
 - confirmarea rapidă a stocului unui produs;
 - unirea mai multor inventare validate;
 - gruparea zilnică a reaprovizionărilor manuale.
@@ -172,6 +173,10 @@ Apăsați **Nou** și completați:
 - **Cantitate Fizică** — alegeți:
   - *Implicit stocul disponibil*: numărătorul corectează doar ce diferă;
   - *Implicit zero*: numărătorul trebuie să completeze tot, iar ce nu e numărat rămâne 0.
+- **Blochează locațiile** — nebifat implicit. Bifați-l dacă nimic nu trebuie să intre sau să iasă din
+  locații cât timp se numără. Blocarea cuprinde toate produsele din locații și din sublocațiile lor,
+  chiar dacă ați completat **Produse**. Fără **Locații**, se blochează toate locațiile interne și de
+  tranzit ale companiei. Opțiunea se poate schimba doar în ciornă.
 
 ![Document de inventar nou, în ciornă](screenshots/02_document_nou.png)
 
@@ -187,6 +192,30 @@ fiecare combinație produs / locație / lot / pachet / proprietar care are stoc.
 Se deschide direct lista de linii, editabilă.
 
 ![Liniile inventarului, generate din stoc](screenshots/03_linii_generate.png)
+
+Dacă ați bifat **Blochează locațiile**, blocarea începe acum, iar documentul numit *Nou* primește
+imediat numărul `INV`, ca mesajul de blocare să îl poată numi. Pornirea este refuzată dacă alt inventar
+în desfășurare blochează deja una dintre locații.
+
+Cât timp inventarul este în desfășurare:
+- orice mișcare care intră sau iese din locațiile blocate este refuzată la validare: recepții, livrări,
+  transferuri interne, rebut, consum și producție, ajustări din **Inventariere fizică**, corecții pe
+  transferuri deja efectuate;
+- rezervările existente rămân, iar transferurile se pot crea și rezerva, dar nu se pot valida;
+- mișcările inventarului propriu trec;
+- **Validare inventar** sau **Anulează inventar** ridică blocarea. Transferurile refuzate se validează
+  apoi din nou, manual.
+
+![Livrare refuzată de inventarul în desfășurare](screenshots/16_livrare_blocata.png)
+
+**Efectul asupra vânzărilor și a operațiunilor automate.** Stabiliți înainte de pornire cine este oprit:
+- **Punct de vânzare**: vânzarea și încasarea merg mai departe, dar transferul de stoc al bonului rămâne
+  nevalidat, fără mesaj pentru casier. După inventar, validați aceste transferuri din **Inventar →
+  Transferuri**. Până atunci, stocul din sistem este mai mare decât cel fizic, deci numărați după
+  închiderea magazinului.
+- **Livrări validate automat** (de exemplu la confirmarea sau la facturarea comenzii): operațiunea care
+  validează livrarea se oprește cu același mesaj și nu salvează nimic. Reluați-o după inventar.
+- **Acțiuni planificate**: livrarea nu se validează, iar mesajul apare doar în jurnalul serverului.
 
 ### Pasul 4 — Tipărirea listei de numărare
 
@@ -243,7 +272,8 @@ Acesta este pasul de citire a documentului; nu validați înainte de a-l parcurg
 3. **Tratați liniile nenumărate**. Liniile rămase cu **E Ok** nebifat nu au fost atinse de numărător.
    Aveți două variante:
    - **Inventar nou pentru Not ok** — mută liniile nenumărate într-un document nou, În desfășurare, ca
-     să fie numărate separat;
+     să fie numărate separat. Dacă documentul blochează locațiile, și cel nou le blochează; cele două
+     documente nu se blochează reciproc, dar locațiile rămân blocate până la validarea amândurora;
    - **Elimină liniile Not ok** — le șterge din document, iar produsele respective nu se inventariază acum.
 
 ![Documentul în desfășurare, cu totalurile valorice](screenshots/06_valori_document.png)
@@ -448,6 +478,13 @@ referă.
       are butonul **Validare inventar**. Vede însă coloana **Preț** și valorile din rapoartele PDF.
 - [ ] Pe demo, înainte de validare, **Valoare diferență** = +150,00 lei.
 - [ ] **Inventar nou pentru Not ok** mută liniile nenumărate într-un document nou, În desfășurare.
+- [ ] Fără **Blochează locațiile**, transferurile din locațiile inventariate se validează ca înainte.
+- [ ] Cu **Blochează locațiile** bifat și inventarul În desfășurare, o livrare și o recepție dintr-o
+      sublocație sunt refuzate, iar mesajul numește inventarul. Un transfer din altă locație se
+      validează.
+- [ ] După **Validare inventar** sau **Anulează inventar**, aceeași livrare se validează.
+- [ ] Un al doilea inventar cu **Blochează locațiile**, pe aceeași locație sau pe o sublocație, nu
+      pornește.
 - [ ] La validare, un document lăsat cu numele *Nou* primește număr `INV…`. Un document cu nume dat
       (ca pe demo) îl păstrează. Mișcările au data inventarului.
 - [ ] **Valoare postată** este completată pe liniile cu diferență și, la produsele cu cost unitar
@@ -483,6 +520,9 @@ referă.
 | „There is already one inventory adjustment line for this product…" | Linie duplicată pentru aceeași combinație produs / locație / lot / pachet / proprietar | Corectați cantitatea pe linia existentă |
 | „You can only adjust storable products." | Produs consumabil sau serviciu adăugat pe inventar | Marcați produsul ca stocabil sau scoateți-l din inventar |
 | „You cannot set a negative product quantity in an inventory line…" | Cantitate numărată negativă pe o linie | Corectați cantitatea la 0 sau la valoarea numărată |
+| „Locația … este blocată de inventarul …, care este în desfășurare." | Mișcare din sau spre o locație a unui inventar cu **Blochează locațiile** | Așteptați validarea inventarului sau anulați-l, apoi validați din nou transferul |
+| „Locația … este deja blocată de inventarul …" | Pornirea unui inventar cu **Blochează locațiile** peste altul în desfășurare | Validați sau anulați primul inventar ori porniți-l pe al doilea fără blocare |
+| Transferuri din punctul de vânzare rămase nevalidate | Bonuri emise cât timp locația era blocată | După inventar, validați transferurile din **Inventar → Transferuri** |
 | „No lines" la validare | Produs urmărit pe lot / serie, cu diferență, fără lot completat | Completați lotul / seria pe linie |
 | „Utilizatorul dumneavoastră nu poate actualiza cantitățile produselor" | Utilizatorul nu are grupul „Poate actualiza cantitățile" | Adăugați grupul din **Setări → Utilizatori** |
 | „All inventories must be in done state to be merged" | La unire au fost selectate documente nevalidate | Selectați doar documente validate |
@@ -513,6 +553,7 @@ compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din sec�
 | 13 | `13_confirmare_stoc.png` | Asistentul **Confirmă inventar** |
 | 14 | `14_kanban_stoc_depozite.png` | Kanban de produse cu stocul pe `WH` / `WH2` |
 | 15 | `15_reaprovizionare_grupare.png` | Asistentul de reaprovizionare, cu **Grupare** |
+| 16 | `16_livrare_blocata.png` | Livrare refuzată cât timp inventarul blochează locația |
 
 Orele din interfață și din PDF pot diferi între capturi: browserul care le generează rulează pe alt
 fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al utilizatorului.
@@ -544,6 +585,10 @@ OMFP 2861/2009).
 
 ### Limitări cunoscute
 
+- **Blocarea nu oprește vânzarea în punctul de vânzare**, ci doar transferul ei de stoc (pasul 3).
+- **Blocarea se verifică la validarea mișcării.** O mișcare aflată în curs de validare exact în momentul
+  pornirii inventarului poate trece; linia apare atunci cu butonul de reîmprospătare (↻).
+- **Orice utilizator de stoc** poate bifa **Blochează locațiile** și poate anula inventarul.
 - **Data notei contabile** este data validării, nu data inventarului (vezi monografia).
 - **Un singur cont de pierderi** pe locația de ajustare, pentru plus și minus și pentru toate
   categoriile. Materiile prime și produsele finite cer locații de ajustare separate (secțiunea 4).
