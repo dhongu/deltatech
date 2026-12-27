@@ -12,6 +12,8 @@ class TestVariantReference(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # the "Attributes & Variants" tab of the product form needs variants enabled
+        cls.env.user.group_ids += cls.env.ref("product.group_product_variant")
         cls.env.company.variant_code_separator = "-"
         cls.sequence = cls.env["ir.sequence"].create({"name": "Variant Root", "prefix": "VR", "padding": 4})
         cls.category = cls.env["product.category"].create({"name": "Variant Ref", "sequence_id": cls.sequence.id})

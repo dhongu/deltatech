@@ -182,6 +182,14 @@ class TestProductCodeScreenshots(ScreenshotCase or object):
                 "settle": 2500,
                 "highlight": ["div[name='reference_root']", "button[name='action_recalculate_variant_reference']"],
             },
+            # 8. Separatorul, pe formularul companiei
+            {
+                "url": f"id={self.env.company.id}&model=res.company&view_type=form",
+                "name": "08_separator_companie.png",
+                "wait": ".o_form_view",
+                "settle": 2500,
+                "highlight": ["div[name='variant_code_separator']"],
+            },
             # 7. Previzualizarea recalculării, după schimbarea unui cod
             {
                 "url": product_form + str(self.shirt.id),

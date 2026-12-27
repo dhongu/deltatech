@@ -34,9 +34,11 @@ Use this when each variant needs a readable reference, for example `TL100-RO-M`.
 
 ![Attribute form with Use in Variant Reference ticked and a Reference Code on each value](static/description/en/05_atribut_coduri.png)
 
-2. Optionally, choose the **Variant Reference Separator** on the company form (hyphen by default; dot, slash or none).
+2. Optionally, go to **Settings → Users & Companies → Companies**, open the company and choose the **Variant Reference Separator** (hyphen by default; dot, slash or none).
+
+![Company form with the Variant Reference Separator field highlighted](static/description/en/08_separator_companie.png)
 3. On the product, open the **Attributes & Variants** tab and type the **Variant Reference Root**. **Generate Root** takes it from the code sequence of the category.
-4. Add the attributes and save. Each new variant gets the root followed by the codes. Attributes that do not create variants are ignored.
+4. Add the attributes and save. Each new variant gets the root followed by the codes. Attributes that do not create variants are ignored (the checkbox is hidden on them). A reference typed or imported when the variant is created takes priority.
 
 ![Attributes & Variants tab: Variant Reference Root TL100, the recalculation button and a warning about two outdated references](static/description/en/06_radacina_produs.png)
 

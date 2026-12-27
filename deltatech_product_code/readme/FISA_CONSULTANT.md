@@ -108,8 +108,14 @@ cuprinde și produsele fără referință, dacă sunt cel puțin două. Codul de
 
 ### Pasul 5 — Coduri pe valorile de atribut
 
+Alegeți întâi separatorul: **Setări → Utilizatori și companii → Companii**, deschideți compania și completați
+**Separator în referința variantei** (cratimă implicit, punct, bară oblică sau fără separator).
+
+![Formularul companiei, cu câmpul Separator în referința variantei marcat](../static/description/08_separator_companie.png)
+
 Deschideți atributul (**Vânzări → Configurare → Atribute**). Bifați **Folosește în referința variantei** și
-completați **Cod de referință** pe fiecare valoare. Ordinea codurilor în referință este ordinea atributelor.
+completați **Cod de referință** pe fiecare valoare. Bifa **Folosește în referința variantei** nu apare la atributele
+cu **Creare variantă** setată pe **Niciodată**. Ordinea codurilor în referință este ordinea atributelor.
 
 ![Atributul Culoare cu „Folosește în referința variantei” bifat și codurile RO și AL pe valori](../static/description/05_atribut_coduri.png)
 
@@ -118,7 +124,8 @@ completați **Cod de referință** pe fiecare valoare. Ordinea codurilor în ref
 Pe produs, în fila **Atribute & variante**, completați **Rădăcina referinței** sau apăsați **Generează rădăcina**
 (ia următorul număr din secvența categoriei). Adăugați atributele și salvați: fiecare variantă nouă primește
 rădăcina urmată de coduri. Atributele care nu creează variante sunt ignorate. Referințele variantelor rămân
-editabile.
+editabile. O referință scrisă de mână (sau importată) la crearea variantei are prioritate față de cea compusă din
+coduri.
 
 ![Fila Atribute și variante: rădăcina TL100, butonul de recalculare și avertismentul pentru două referințe rămase în urmă](../static/description/06_radacina_produs.png)
 
@@ -171,6 +178,8 @@ Modulul nu generează note contabile și nu apare în declarații.
 | … referința … ar fi duplicată … | la recalculare, două variante ar primi aceeași referință, sau referința există pe alt produs | dați coduri diferite sau folosiți în referință atributul care deosebește variantele |
 | … valori fără cod de referință: … | o valoare de atribut folosită în referință nu are cod | completați codul pe valoare și recalculați |
 | Referințele acestor produse se compun din rădăcină și coduri de atribut … | „Forțează un nou cod intern” pe un produs cu rădăcină | folosiți „Recalculează referințele variantelor” |
+| Nu este bifată nicio variantă. | „Aplică la cele bifate” fără nicio linie bifată | bifați cel puțin o variantă sau închideți fereastra |
+| Niciunul dintre produsele selectate nu are rădăcină de referință. | recalculare pornită pe produse fără rădăcină | completați **Rădăcina referinței** pe produs |
 | Setați o secvență de cod pe categoria produsului … sau scrieți rădăcina. | „Generează rădăcina” fără secvență pe categorie | setați secvența sau scrieți rădăcina |
 | Referința internă 'X' există deja la produsul 'Y'! | alt produs activ, din aceeași companie sau partajat, are aceeași referință | schimbați referința sau arhivați produsul vechi |
 | Prefixul de companie GS1 trebuie să aibă între 6 și 11 cifre. | prefix GS1 scris greșit pe categorie | corectați prefixul primit de la GS1 |
@@ -204,6 +213,7 @@ defensiv), în RO, pe „RO Company”. Regenerare:
 - `05_atribut_coduri.png` — atributul cu coduri pe valori.
 - `06_radacina_produs.png` — rădăcina pe produs și avertismentul.
 - `07_recalculare.png` — previzualizarea recalculării.
+- `08_separator_companie.png` — separatorul pe formularul companiei.
 
 ## 11. Observații pentru manual
 
@@ -214,6 +224,7 @@ defensiv), în RO, pe „RO Company”. Regenerare:
 - Referința scrisă de mână nu declanșează generarea codului de bare.
 - Dacă codul de bare calculat din referință există deja pe alt produs, câmpul rămâne gol, fără mesaj.
 - La importuri, o referință goală (inclusiv șir gol) primește cod din secvență.
+- O referință scrisă de mână la crearea variantei are prioritate: modulul nu o înlocuiește cu cea din coduri.
 - Variantele create cât o valoare nu are cod rămân fără referință; după completarea codului folosiți recalcularea.
 - Codul de bare intern al variantelor cu referință din atribute este aleator (referința nu este un număr).
 - La un produs partajat între companii se folosește separatorul companiei în care se lucrează.
