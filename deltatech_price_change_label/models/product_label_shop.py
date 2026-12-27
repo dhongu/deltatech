@@ -136,6 +136,10 @@ class ProductLabelShop(models.Model):
     def _start(self, baseline):
         self.check_access("write")
         self.write({"state": "running", "date_checked": fields.Datetime.now()})
+        if not baseline:
+            # a store started again: the labels printed before the stop come in the queue too
+            lines = self.env["product.label.queue"].sudo().search([("shop_id", "in", self.ids)])
+            lines.filtered("is_printed").write({"is_printed": False, "change_date": fields.Datetime.now()})
         self._queue_full_check(baseline=baseline)
         return True
 
@@ -173,13 +177,21 @@ class ProductLabelShop(models.Model):
         self.ensure_one()
         if not self.location_ids or not products:
             return {}
+        # a location shared between companies can have locations of another company under it
+        company_domain = self.env["stock.location"]._check_company_domain(self.company_id)
+        locations = (
+            self.env["stock.location"]
+            .sudo()
+            .with_context(active_test=False)
+            .search(Domain("id", "child_of", self.location_ids.ids) & Domain(company_domain))
+        )
         groups = (
             self.env["stock.quant"]
             .sudo()
             ._read_group(
                 [
                     ("product_id", "in", products.ids),
-                    ("location_id", "child_of", self.location_ids.ids),
+                    ("location_id", "in", locations.ids),
                     ("quantity", ">", 0),
                 ],
                 ["product_id", "location_id"],

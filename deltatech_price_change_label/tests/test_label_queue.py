@@ -122,6 +122,18 @@ class TestLabelQueue(TransactionCase):
         self.assertEqual(self.shop.to_print_count, 2)
         self.assertEqual(self._line().reason, "Not printed yet")
 
+    def test_start_again(self):
+        self._start()
+        self.shop.action_stop()
+        self.shop.action_start_print_all()
+        self._process()
+        self.assertEqual(self.shop.to_print_count, 2)
+        self.shop.action_stop()
+        self.product.list_price = 110
+        self._start()
+        self.assertEqual(self.shop.to_print_count, 0)
+        self.assertAlmostEqual(self._line().printed_price, 133.1)
+
     # ---------------------------------------------------------------------------------------------
     # Detection
     # ---------------------------------------------------------------------------------------------
@@ -386,6 +398,47 @@ class TestLabelQueue(TransactionCase):
         self.assertEqual(lines.shop_id, self.shop | outlet)
         with self.assertRaises(AccessError):
             self._line(shop=second).with_user(user).action_mark_printed()
+
+    def test_company_check(self):
+        """A line links only products and locations of the company of the store, or shared ones"""
+        company = self.env["res.company"].create({"name": "Second company"})
+        own = self._create_product("Own", 10, company_id=self.company.id)
+        foreign = self._create_product("Foreign", 10, company_id=company.id)
+        Location = self.env["stock.location"]
+        shared = Location.create({"name": "Shared", "usage": "internal", "company_id": False})
+        shelf, foreign_shelf = Location.create(
+            [
+                {"name": name, "location_id": shared.id, "company_id": owner.id}
+                for name, owner in (("Shelf", self.company), ("Foreign shelf", company))
+            ]
+        )
+        self.assertFalse(self.product.company_id)
+        with self.assertRaises(UserError):
+            self.Queue.create({"shop_id": self.shop.id, "product_id": foreign.id})
+        with self.assertRaises(UserError):
+            self.Queue.create({"shop_id": self.shop.id, "product_id": self.product.id, "location_id": foreign_shelf.id})
+
+        # the stock of the other company, under the shared location, does not stop the check
+        products = self.product | self.other | own
+        products.is_storable = True
+        Quant = self.env["stock.quant"]
+        Quant._update_available_quantity(self.product, shelf, 1)
+        Quant._update_available_quantity(self.product, foreign_shelf, 100)
+        Quant._update_available_quantity(self.other, foreign_shelf, 100)
+        Quant._update_available_quantity(own, shared, 1)
+        self.shop.location_ids = shared
+        self._start()
+        self.assertEqual(self._line().location_id, shelf)
+        self.assertEqual(self._line(own).location_id, shared)
+        self.assertFalse(self._line(self.other))
+        self.assertFalse(self._line(foreign))
+
+        # the store moves to the other company: the lines of the old company leave the queue
+        self.shop.write({"company_id": company.id, "pricelist_id": False, "location_ids": [Command.clear()]})
+        self._process()
+        self.assertFalse(self._line(own))
+        self.assertTrue(self._line(foreign))
+        self.assertEqual(self._line().company_id, company)
 
     # ---------------------------------------------------------------------------------------------
     # Printing

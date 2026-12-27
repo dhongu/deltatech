@@ -84,6 +84,14 @@ Start a label store
 |Running label store with the price list of the cash register and the
 number of labels to print|
 
+If you change the locations, the categories, the price list, the
+language or the company of a running store, all its products are checked
+again.
+
+Click *Stop* to stop following the store. Its labels leave the *Labels
+to Print* list and the changes are not recorded. When you start the
+store again, choose one of the two start buttons again.
+
 Print the labels in the queue
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -153,6 +161,8 @@ Changelog
 - The **Shelf label with price** layout prints the price per unit of
   measure and the deposit, when the product has them, and the currency
   of the chosen price list instead of the one of the product.
+- A label links only products and locations of the company of its store,
+  or shared between companies.
 - Refs #4039.
 
 19.0.1.0.3 (2026-10-23)

@@ -10,6 +10,12 @@
 
 ![Running label store with the price list of the cash register and the number of labels to print](static/description/en/01_magazin_etichete.png)
 
+If you change the locations, the categories, the price list, the language or the company of a running
+store, all its products are checked again.
+
+Click *Stop* to stop following the store. Its labels leave the *Labels to Print* list and the changes are
+not recorded. When you start the store again, choose one of the two start buttons again.
+
 ### Print the labels in the queue
 
 1. Go to *Sales > Products > Labels to Print*. The list shows the reason, the printed price and the new

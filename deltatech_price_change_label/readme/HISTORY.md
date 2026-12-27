@@ -10,6 +10,7 @@
   saved products and rules are only noted; the prices are computed in small batches by a scheduled action.
 - The **Shelf label with price** layout prints the price per unit of measure and the deposit, when the
   product has them, and the currency of the chosen price list instead of the one of the product.
+- A label links only products and locations of the company of its store, or shared between companies.
 - Refs #4039.
 
 ## 19.0.1.0.3 (2026-10-23)

@@ -153,6 +153,15 @@ Apoi porniți magazinul cu unul dintre butoane:
 Cât timp apare mesajul „Produsele magazinului sunt în curs de verificare”, nu modificați prețuri:
 prima verificare reține prețurile curente ca prețuri tipărite. Reîncărcați pagina ca să vedeți starea.
 
+**Dacă modificați setările unui magazin pornit** (locațiile, categoriile, lista de prețuri, limba sau
+compania), modulul verifică din nou toate produsele magazinului. Reapare mesajul de verificare; așteptați
+să dispară înainte de tipărire. Etichetele ale căror valori s-au schimbat intră în coadă.
+
+**Butonul Oprește** oprește urmărirea magazinului. Etichetele lui nu mai apar în **Etichete de tipărit**,
+iar verificările în curs se șterg. Modificările făcute cât timp magazinul este oprit nu se înregistrează. La
+repornire, alegeți din nou varianta: **Pornește: etichetele sunt corecte** ia prețurile curente ca prețuri
+tipărite, iar **Pornește: tipărește toate etichetele** aduce în coadă toate produsele magazinului.
+
 **Verificați:** după dispariția mesajului, butonul **Etichete de tipărit** arată 0 la prima variantă
 de pornire și numărul produselor la a doua.
 
@@ -239,6 +248,10 @@ a etichetelor de pe raft.
       de început.
 - [ ] Prețul nou din coadă, prețul de pe etichetă și prețul de la casă sunt egale.
 - [ ] După **Tipărește**, liniile sunt **Tipărită**; o linie cu **Nr. etich.** 0 rămâne în coadă.
+- [ ] Schimbarea listei de prețuri pe un magazin pornit declanșează o nouă verificare a tuturor produselor;
+      produsele cu alt preț intră în coadă.
+- [ ] După **Oprește**, etichetele magazinului nu mai apar în **Etichete de tipărit**.
+- [ ] Un produs arhivat dispare din coadă după rularea acțiunii planificate.
 - [ ] O regulă dintr-o listă de prețuri a altui magazin nu aduce nimic în coada acestui magazin.
 
 ## 9. Mesaje de eroare frecvente
@@ -251,6 +264,7 @@ a etichetelor de pe raft.
 | Etichetele se decalează pe coală | Formatul de hârtie al imprimantei nu corespunde (eticheta are 7 × 3,5 cm) | Folosiți hârtie de etichete potrivită sau alegeți un format cu dimensiune fixă (A4 3x8, termice) |
 | „Selectați etichetele unui singur magazin: fiecare magazin are lista lui de prețuri.” | Liniile selectate sunt din mai multe magazine | Filtrați sau grupați după **Magazin** și tipăriți pe rând |
 | O modificare nu apare în coadă | Magazinul este **Oprit**, produsul nu este din categoriile sau locațiile magazinului, ori acțiunea planificată nu rulează | Porniți magazinul; verificați setările și acțiunile planificate; apăsați **Verifică acum** |
+| O linie a dispărut din coadă, deși eticheta nu a fost tipărită | Valoarea a revenit la cea tipărită, magazinul a fost oprit, sau produsul nu mai este al magazinului: a fost arhivat, nu se mai vinde, a devenit serviciu ori a trecut în altă categorie sau companie | Verificați produsul și starea magazinului. Dacă produsul a ieșit din magazin, scoateți eticheta de pe raft. Dacă a ieșit din greșeală, corectați produsul și apăsați **Verifică acum** pe magazin |
 | Eticheta a fost tipărită din produs sau din document, dar linia rămâne în coadă | Doar tipărirea din coadă marchează liniile | Apăsați **Marchează ca tipărite** |
 | Prețul din coadă diferă de cel de la casă | Casa folosește altă listă de prețuri sau o poziție fiscală | Puneți pe magazin lista de prețuri a casei |
 

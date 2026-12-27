@@ -9,6 +9,7 @@ from odoo.tools import float_compare
 class ProductLabelQueue(models.Model):
     _name = "product.label.queue"
     _description = "Shelf Label"
+    _check_company_auto = True
     _order = "shop_id, location_id, label_name, id"
     _rec_name = "label_name"
 
@@ -16,9 +17,15 @@ class ProductLabelQueue(models.Model):
     company_id = fields.Many2one(related="shop_id.company_id", store=True, index=True)
     currency_id = fields.Many2one(related="shop_id.currency_id")
     product_id = fields.Many2one(
-        "product.product", "Product", required=True, index=True, ondelete="cascade", readonly=True
+        "product.product",
+        "Product",
+        required=True,
+        index=True,
+        ondelete="cascade",
+        readonly=True,
+        check_company=True,
     )
-    location_id = fields.Many2one("stock.location", "Location", ondelete="set null", readonly=True)
+    location_id = fields.Many2one("stock.location", "Location", ondelete="set null", readonly=True, check_company=True)
 
     label_name = fields.Char("Name", readonly=True)
     label_code = fields.Char("Internal Reference", readonly=True)
