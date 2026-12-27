@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_product_label_shop_user,product.label.shop sale user,model_product_label_shop,sales_team.group_sale_salesman,1,0,0,0
+access_product_label_shop_manager,product.label.shop sale manager,model_product_label_shop,sales_team.group_sale_manager,1,1,1,1
+access_product_label_queue_user,product.label.queue sale user,model_product_label_queue,sales_team.group_sale_salesman,1,0,0,0
+access_product_label_change_system,product.label.change system,model_product_label_change,base.group_system,1,0,0,1

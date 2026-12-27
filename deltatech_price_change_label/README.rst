@@ -25,14 +25,35 @@ Price Change Labels
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
-Adds a **Print Labels** button to the price change document. It opens
-the product labels wizard of ``deltatech_product_labels`` with one line
-for each product of the document, so the shelf labels of all the
-products with a new price can be printed at once.
+Keeps the shelf labels of each store in line with the price at the cash
+register, and prints them.
+
+**Queue of labels to print.** For each **label store** (locations,
+product categories, price list, language, layout), the queue lists the
+labels that no longer match the product, with the reason, the printed
+price and the new one. A label comes in the queue when one of these
+changes:
+
+- the sales price or a rule of the price list of the store, including
+  the price lists it is based on;
+- the **start and the end of a dated rule** (a promotion), without
+  anybody editing anything;
+- the name, the internal reference, the barcode, the taxes or the price
+  per unit of measure.
+
+The line closes by itself when the value is back to the printed one. The
+queue is off until a label store is started. Saving products or
+importing a large price list is not slowed down: the prices are computed
+in batches by a scheduled action.
+
+**Labels of a price change document.** The **Print Labels** button of
+the price change document opens the product labels wizard of
+``deltatech_product_labels`` with one line for each product of the
+document.
 
 The module adds the **Shelf label with price** layout (product name,
-price including taxes, code and unit of measure), proposed by default
-from the document; any other label layout can be chosen.
+price including taxes, price per unit of measure, deposit, code and unit
+of measure), proposed by default; any other label layout can be chosen.
 
 The module installs by itself when both ``deltatech_price_change`` and
 ``deltatech_product_labels`` are installed.
@@ -42,22 +63,111 @@ The module installs by itself when both ``deltatech_price_change`` and
 .. contents::
    :local:
 
+Usage
+=====
+
+Start a label store
+-------------------
+
+1. Go to *Sales > Configuration > Label Stores* and create a store.
+2. Set the *Price List* used at the cash register of the store. Leave it
+   empty to print the sales price.
+3. Set the *Locations* and the *Product Categories* to follow only a
+   part of the products.
+4. Set the *Label Language* and the *Label Layout*.
+5. Click *Start: the Labels Are Correct* if the labels on the shelf are
+   good. Click *Start: Print All Labels* if you do not know what is on
+   the shelf.
+6. Wait until the message about the check of the products disappears. Do
+   not change prices until then.
+
+|Running label store with the price list of the cash register and the
+number of labels to print|
+
+Print the labels in the queue
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Go to *Sales > Products > Labels to Print*. The list shows the
+   reason, the printed price and the new price of each label. A change
+   comes in the list in a few minutes.
+
+   |Queue with the reason, the printed price and the new price of each
+   label|
+
+2. Select the labels of one store and click *Print Labels*.
+
+3. Check the lines and click *Print*. The labels are marked as printed.
+
+   |Product labels wizard opened from the queue, with the price list of
+   the store|
+
+4. Replace the labels on the shelf. The labels are in the language of
+   the store (Romanian in this example).
+
+   |Printed shelf labels with the prices including taxes|
+
+If you printed a label from the product or from a document, select it
+and click *Mark as Printed*. If a label is lost or damaged, remove the
+*To Print* filter, select it and click *Print Again*. The label is back
+in the queue: select it and click *Print Labels*.
+
+What is checked once a day
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The cost, the exchange rates, the new stock in the locations of the
+store, the translations of the name and the deposit are checked by the
+daily scheduled action. Click *Check Now* on the store to check them
+immediately.
+
+Print the labels of a price change document
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Open the price change document and click *Print Labels*. The wizard has
+one line for each product of the document.
+
+.. |Running label store with the price list of the cash register and the number of labels to print| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_price_change_label/static/description/en/01_magazin_etichete.png
+.. |Queue with the reason, the printed price and the new price of each label| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_price_change_label/static/description/en/02_etichete_de_tiparit.png
+.. |Product labels wizard opened from the queue, with the price list of the store| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_price_change_label/static/description/en/03_asistent_din_coada.png
+.. |Printed shelf labels with the prices including taxes| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_price_change_label/static/description/en/04_etichete_raft.png
+
 Changelog
 =========
 
-19.0.1.0.3 (2026-10-23)
+19.0.1.1.0 (2026-12-27)
 -----------------------
+
+- New queue **Labels to Print**: for each **label store** (locations,
+  categories, price list, language, layout), the shelf label comes in
+  the queue when the price, the name, the reference, the barcode, the
+  taxes or the price per unit of a product change. The changes of the
+  price list rules are followed too, and so are the start and the end of
+  the dated rules, which no document records.
+- A line closes by itself when the value is back to the printed one. The
+  labels are printed from the queue with the wizard of
+  ``deltatech_product_labels``, in the language of the store, and marked
+  as printed.
+- The feature is **off** until a label store is started; without a
+  running store nothing is recorded. The saved products and rules are
+  only noted; the prices are computed in small batches by a scheduled
+  action.
+- The **Shelf label with price** layout prints the price per unit of
+  measure and the deposit, when the product has them, and the currency
+  of the chosen price list instead of the one of the product.
+- Refs #4039.
+
+19.0.1.0.3 (2026-10-23)
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - New module icon and main image for the Odoo Apps Store (banner).
 
 19.0.1.0.2 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - The price including taxes of the labels is computed by
   ``deltatech_product_labels``, whose default layouts now print it too.
 
 19.0.1.0.1 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - New label layout **Shelf label with price**: product name, price
   including taxes, code and unit of measure. The labels layouts of
@@ -69,7 +179,7 @@ Changelog
 - Romanian translation.
 
 19.0.1.0.0 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Initial version: **Print Labels** button on the price change document,
   which opens the product labels wizard with the products of the
