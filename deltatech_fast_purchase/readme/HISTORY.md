@@ -1,3 +1,8 @@
+## 20.0.1.0.6 (2026-12-27)
+
+- New Apps Store banner with a 3D scene: one click that receives the goods of the vendor and opens the
+  draft bill. No code change.
+
 ## 20.0.1.0.5 (2026-12-17)
 
 - Removed the unused, fully commented-out `account_invoice.py`. Added a test for receipts whose quantity is below the rounding of the product unit of measure. No change in behavior.
