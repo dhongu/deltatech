@@ -151,7 +151,7 @@ Verificați pe ecran:
 Sunt situații în care prețul calculat nu se potrivește și operatorul trebuie să impună un preț
 negociat. Modificați **prețul unitar direct pe linia extra** și salvați.
 
-De la versiunea **19.0.1.1.0** (modul livrat: 19.0.1.8.0), prețul introdus manual **rămâne**: nu mai este rescris de recalculul
+De la versiunea **19.0.1.1.0** (modul livrat: 19.0.1.9.0), prețul introdus manual **rămâne**: nu mai este rescris de recalculul
 automat. În captură, montajul a fost negociat la **300,00 lei** în loc de 450,00 lei, iar cantitatea
 centralelor a fost apoi urcată la **3**.
 
@@ -320,6 +320,25 @@ liniei extra de tip serviciu odată cu linia principală (inclusiv pe nota de cr
 Ce rămâne manual: configurarea produsului extra și a taxei lui, verificarea liniei pe factură,
 alegerea prețului atunci când procentul nu se potrivește.
 
+### Linia suplimentară protejată
+
+O garanție de ambalaj este o sumă fixă, care nu face parte din preț; o taxă de montaj poate primi reducere.
+Din versiunea 19.0.1.9.0, un modul poate marca linia extra ca **protejată**, prin metoda
+`_is_protected_extra_line()` de pe linia comenzii. Modulul de față nu protejează singur nicio linie și nu are
+o bifă pentru asta: fără un modul care activează protecția, tot ce urmează nu se aplică.
+
+| Subiect | Linie extra obișnuită | Linie extra protejată |
+|---|---|---|
+| Lista de prețuri | se aplică, dacă **Procent suplimentar = 0** | nu se aplică; prețul vine din produsul extra |
+| **Procent suplimentar** | se aplică | nu se aplică |
+| Butonul **Reducere** al comenzii (pe linii sau global) | include linia | nu include linia |
+| Pragul de livrare gratuită și regulile de livrare după valoarea comenzii | linia contează | linia nu contează |
+| Coșul din magazinul online | are butoane și se numără ca articol | se vede, fără butoane de cantitate și ștergere, și nu se numără |
+| Comandă repetată din portal | linia se poate propune separat | linia vine doar odată cu produsul principal |
+
+Suma de plată nu se schimbă: garanția rămâne în totalul comenzii și în plata online. Un preț sau o reducere
+introduse **manual** direct pe linia protejată rămân, ca la orice linie.
+
 **Limitări cunoscute în Odoo 19 — de comunicat clientului:**
 
 1. **Automatismul are trei declanșatoare: formularul comenzii, catalogul de produse și coșul din
@@ -354,6 +373,11 @@ alegerea prețului atunci când procentul nu se potrivește.
 8. **Comanda confirmată reține produsul extra și multiplicatorul, nu și procentul.** Dacă schimbați
    **Procent suplimentar** pe produs și modificați apoi o comandă confirmată cu același produs extra,
    prețul calculat al liniei extra se actualizează după procentul nou. Un preț introdus manual rămâne.
+9. **Protecția liniei extra nu acoperă programele de loialitate și Punctul de vânzare.** Recompensele și
+   pragurile din `sale_loyalty`, precum și reducerile și listele de prețuri din POS, includ în continuare linia.
+10. **Livrarea facturată la costul real compară pragul cu totalul care include garanția.** La trimiterea
+    coletului, Odoo verifică din nou pragul de livrare gratuită pe totalul comenzii. Dacă doar garanția trece
+    comanda peste prag, costul transportului devine 0, deși oferta l-a calculat.
 
 ## 8. Verificări pentru consultant
 
@@ -388,6 +412,10 @@ alegerea prețului atunci când procentul nu se potrivește.
       modificarea cantității din coș o sincronizează.
 - [ ] S-a comunicat clientului că linia extra se generează la editarea comenzii în interfață, din
       catalogul de produse și în coșul din magazin — comenzile importate sau create prin API/alte module nu o primesc.
+- [ ] Dacă un modul instalat protejează linia extra: cu o listă de prețuri cu reducere și după **Reducere** pe
+      comandă, linia extra păstrează prețul produsului ei și reducerea 0.
+- [ ] Dacă linia extra este protejată: în coș se vede fără butoane, iar numărul de articole nu o include;
+      livrarea devine gratuită doar când marfa, fără garanție, atinge pragul.
 - [ ] S-a comunicat clientului că, în coș, linia extra reapare dacă cumpărătorul o șterge.
 
 ## 9. Mesaje de eroare frecvente
@@ -397,6 +425,8 @@ Modulul nu ridică mesaje de eroare proprii; problemele se manifestă ca **compo
 | Simptom | Cauză probabilă | Remediere |
 |---|---|---|
 | Linia extra nu apare în comandă | Produsul principal nu are **Produs suplimentar** completat, sau a fost completat pe altă variantă/șablon | Verificați fila **Vânzări → Linie suplimentară** pe șablonul produsului adăugat în comandă |
+| Garanția primește reducere sau trece comanda peste pragul de livrare gratuită | Niciun modul instalat nu protejează linia extra: implicit, ea este o linie obișnuită | Verificați dacă modulul care aduce garanția activează linia protejată; altfel, corectați manual prețul și reducerea liniei |
+| Prețul garanției nu urmează **Procent suplimentar** sau lista de prețuri | Linia extra este protejată | Modificați prețul de vânzare al produsului extra |
 | Linia extra apare cu preț 0 | **Procent suplimentar = 0** și produsul extra nu are preț de listă (sau lista de prețuri a clientului îl aduce la 0) | Completați prețul produsului extra sau setați un procent |
 | Prețul liniei extra nu se mai actualizează | Prețul a fost modificat manual pe linia extra — comportament dorit de la 19.0.1.1.0 | Ștergeți linia extra; se regenerează cu prețul calculat |
 | Prețul introdus manual este rescris | Modul la o versiune anterioară lui 19.0.1.1.0 | Actualizați modulul; scriptul de migrare preia prețurile liniilor existente |

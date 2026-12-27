@@ -1,3 +1,12 @@
+## 19.0.1.9.0 (2026-12-27)
+
+- [IMP] protected extra line (#4880): the new hook `_is_protected_extra_line` on the order line, `False` by default, lets a module mark an extra line as a fixed amount that is not part of the price, for example a packaging deposit. A protected line:
+  - takes the price of its product, without price list and without the **Extra Percent** of the main product (the amount a module decides through `_get_extra_price_unit` still applies);
+  - is left out by the **Discount** wizard of the order, for the discount on lines and for the global discount;
+  - does not count for the free shipping threshold, nor for the shipping rules based on the order amount;
+  - has no quantity and delete buttons in the eCommerce cart, is not counted as an article and is not offered for reorder.
+- Without a module that uses the hook, nothing changes: the regular extra lines keep their behavior.
+
 ## 19.0.1.8.0 (2026-12-25)
 
 - [FIX] a product added from the product catalog of the order gets its extra line (SALEEXTRA-003, #4883): the catalog does not run the onchange of the form, so the extra line only appeared on the next change made in the form. The extra line now appears, changes its quantity and is removed together with the product, and stays in the same section of the order.
