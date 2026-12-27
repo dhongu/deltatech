@@ -120,3 +120,10 @@ class TestCheckoutConfirm(PaymentCommon, HttpCase):
         self._create_tx("done", sale_order_ids=[(6, 0, (self.order | other).ids)])
         self._open_confirmation()
         self.assertEqual(self.order.state, "draft")
+
+    def test_hook_keeps_quotation(self):
+        """Another module can refuse the automatic confirmation of a paid order."""
+        self._create_tx("done")
+        with patch.object(type(self.env["sale.order"]), "_checkout_confirm_allowed", return_value=False):
+            self._open_confirmation()
+        self.assertEqual(self.order.state, "draft")
