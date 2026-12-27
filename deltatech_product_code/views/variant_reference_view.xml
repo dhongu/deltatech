@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="product_attribute_view_form" model="ir.ui.view">
+        <field name="name">product.attribute.form.reference</field>
+        <field name="model">product.attribute</field>
+        <field name="inherit_id" ref="product.product_attribute_view_form" />
+        <field name="arch" type="xml">
+            <field name="create_variant" position="after">
+                <field name="use_in_reference" invisible="create_variant == 'no_variant'" />
+            </field>
+            <xpath expr="//field[@name='value_ids']/list/field[@name='name']" position="after">
+                <field name="reference_code" column_invisible="not parent.use_in_reference" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_only_form_view" model="ir.ui.view">
+        <field name="name">product.template.form.reference</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='variants']" position="inside">
+                <group name="variant_reference">
+                    <group>
+                        <field name="reference_root" />
+                    </group>
+                    <group>
+                        <div colspan="2">
+                            <button
+                                name="action_generate_reference_root"
+                                type="object"
+                                string="Generate Root"
+                                class="btn-secondary me-2"
+                                invisible="reference_root"
+                                groups="product.group_product_manager"
+                            />
+                            <button
+                                name="action_recalculate_variant_reference"
+                                type="object"
+                                string="Recalculate Variant References"
+                                class="btn-secondary"
+                                invisible="not reference_root"
+                                groups="product.group_product_manager"
+                            />
+                        </div>
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not variant_reference_warning">
+                    <field name="variant_reference_warning" nolabel="1" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form" model="ir.ui.view">
+        <field name="name">res.company.form.variant.reference</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form" />
+        <field name="arch" type="xml">
+            <field name="currency_id" position="after">
+                <field name="variant_code_separator" />
+            </field>
+        </field>
+    </record>
+
+</odoo>

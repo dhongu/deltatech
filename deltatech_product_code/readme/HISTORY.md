@@ -1,3 +1,11 @@
+# 19.0.1.3.0 (2026-12-27)
+
+- Variant references from attribute values: a reference root on the product, a reference code on each attribute value and a separator per company. The order of the codes follows the attribute sequence; attributes that do not create variants are ignored. Only new variants are filled in automatically.
+- "Recalculate Variant References" shows the current and the new reference of each variant before anything is changed. References set by hand or by another source are not ticked. The old and new references are logged on the product.
+- Duplicate references and values without code are shown on the product; such variants are left without reference.
+- "Force new internal code" is refused on products with a reference root.
+- Nothing changes on upgrade: the feature is active only on products with a reference root.
+
 # 19.0.1.2.4 (2026-12-03)
 
 - Fix: products created together in one batch (imports, several variants at once) with GS1 barcode generation now receive distinct GTINs. Before, they all got the same code and the whole batch was rejected as a duplicate barcode.

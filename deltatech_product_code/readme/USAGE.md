@@ -25,3 +25,25 @@ Open the product (or select several in the list), open the **Actions** menu (gea
 ![Actions menu open on product ZZ0001 Filtru de aer, with Find Duplicate and Force new internal code at the end of the list](static/description/en/04_actiuni_produs.png)
 
 Two active products of the same company cannot share a reference: saving is refused with "Internal Reference already exists".
+
+## Variant references from attribute values
+
+Use this when each variant needs a readable reference, for example `TL100-RO-M`. It requires variants to be enabled.
+
+1. Open the attribute. Tick **Use in Variant Reference** and type a **Reference Code** on each value. The attribute sequence gives the order of the codes.
+
+![Attribute form with Use in Variant Reference ticked and a Reference Code on each value](static/description/en/05_atribut_coduri.png)
+
+2. Optionally, go to **Settings → Users & Companies → Companies**, open the company and choose the **Variant Reference Separator** (hyphen by default; dot, slash or none).
+
+![Company form with the Variant Reference Separator field highlighted](static/description/en/08_separator_companie.png)
+3. On the product, open the **Attributes & Variants** tab and type the **Variant Reference Root**. **Generate Root** takes it from the code sequence of the category.
+4. Add the attributes and save. Each new variant gets the root followed by the codes. Attributes that do not create variants are ignored (the checkbox is hidden on them). A reference typed or imported when the variant is created takes priority.
+
+![Attributes & Variants tab: Variant Reference Root TL100, the recalculation button and a warning about two outdated references](static/description/en/06_radacina_produs.png)
+
+5. Existing references are never changed automatically. After you change a code, the order, the root or the attributes, click **Recalculate Variant References**, check the current and the new reference, then click **Apply to Selected**. References set by hand or by another source are not ticked.
+
+![Recalculation preview: two variants unchanged and two that will change, ticked](static/description/en/07_recalculare.png)
+
+A variant is left without reference when a value has no code or when the reference would be duplicated; the product shows the reason. Imports and marketplace connectors that match by Internal Reference do not find the old reference after a recalculation; the product log keeps the old and new values. Without a reference root, a product keeps the category sequence.

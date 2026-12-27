@@ -43,6 +43,11 @@ Key Features
   check digit computed automatically.
 - Consistency checks to prevent duplicate product codes.
 - Supports both products and product variants.
+- Variant references built from attribute values: reference root on the
+  product, short code on each attribute value, separator per company
+  (e.g. ``TS100-RED-XL``).
+- Preview before existing references are recalculated; references typed
+  by hand are kept unless ticked.
 
 Usage
 -----
@@ -123,13 +128,75 @@ and Force new internal code at the end of the list|
 Two active products of the same company cannot share a reference: saving
 is refused with "Internal Reference already exists".
 
+Variant references from attribute values
+----------------------------------------
+
+Use this when each variant needs a readable reference, for example
+``TL100-RO-M``. It requires variants to be enabled.
+
+1. Open the attribute. Tick **Use in Variant Reference** and type a
+   **Reference Code** on each value. The attribute sequence gives the
+   order of the codes.
+
+|Attribute form with Use in Variant Reference ticked and a Reference
+Code on each value|
+
+2. Optionally, choose the **Variant Reference Separator** on the company
+   form (hyphen by default; dot, slash or none).
+3. On the product, open the **Attributes & Variants** tab and type the
+   **Variant Reference Root**. **Generate Root** takes it from the code
+   sequence of the category.
+4. Add the attributes and save. Each new variant gets the root followed
+   by the codes. Attributes that do not create variants are ignored.
+
+|Attributes & Variants tab: Variant Reference Root TL100, the
+recalculation button and a warning about two outdated references|
+
+5. Existing references are never changed automatically. After you change
+   a code, the order, the root or the attributes, click **Recalculate
+   Variant References**, check the current and the new reference, then
+   click **Apply to Selected**. References set by hand or by another
+   source are not ticked.
+
+|Recalculation preview: two variants unchanged and two that will change,
+ticked|
+
+A variant is left without reference when a value has no code or when the
+reference would be duplicated; the product shows the reason. Imports and
+marketplace connectors that match by Internal Reference do not find the
+old reference after a recalculation; the product log keeps the old and
+new values. Without a reference root, a product keeps the category
+sequence.
+
 .. |Product category form, Products group: Code Sequence filled in, Generate Barcode ticked, Barcode Source set to Internal prefix, Prefix Barcode 20 and Barcode Random unticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/01_categorie.png
 .. |New product form, General Information tab: Category set to Piese de schimb, Reference and Barcode fields empty and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/02_produs_nou.png
 .. |Saved product: the breadcrumb shows [ZZ0001] Filtru de aer, Reference is ZZ0001 and Barcode is 2000000000015, both filled in automatically| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/03_cod_generat.png
 .. |Actions menu open on product ZZ0001 Filtru de aer, with Find Duplicate and Force new internal code at the end of the list| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/04_actiuni_produs.png
+.. |Attribute form with Use in Variant Reference ticked and a Reference Code on each value| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/05_atribut_coduri.png
+.. |Attributes & Variants tab: Variant Reference Root TL100, the recalculation button and a warning about two outdated references| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/06_radacina_produs.png
+.. |Recalculation preview: two variants unchanged and two that will change, ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_product_code/static/description/en/07_recalculare.png
 
 Changelog
 =========
+
+19.0.1.3.0 (2026-12-27)
+=======================
+
+- Variant references from attribute values: a reference root on the
+  product, a reference code on each attribute value and a separator per
+  company. The order of the codes follows the attribute sequence;
+  attributes that do not create variants are ignored. Only new variants
+  are filled in automatically.
+- "Recalculate Variant References" shows the current and the new
+  reference of each variant before anything is changed. References set
+  by hand or by another source are not ticked. The old and new
+  references are logged on the product.
+- Duplicate references and values without code are shown on the product;
+  such variants are left without reference.
+- "Force new internal code" is refused on products with a reference
+  root.
+- Nothing changes on upgrade: the feature is active only on products
+  with a reference root.
 
 19.0.1.2.4 (2026-12-03)
 =======================
