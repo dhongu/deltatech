@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<odoo>
+
+    <!-- A protected extra line cannot be removed on its own; its quantity buttons are hidden by `_is_sellable`. -->
+    <template id="cart_lines" inherit_id="website_sale.cart_lines">
+        <xpath expr="//div[@name='o_wsale_cart_line_button_container']/a" position="attributes">
+            <attribute name="t-if">not line._is_protected_extra_line()</attribute>
+        </xpath>
+        <xpath
+            expr="//div[@name='o_wsale_cart_line_button_container_mobile']/button[not(hasclass('o_add_wishlist'))]"
+            position="attributes"
+        >
+            <attribute name="t-if">not line._is_protected_extra_line()</attribute>
+        </xpath>
+    </template>
+
+</odoo>

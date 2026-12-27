@@ -60,5 +60,6 @@ Confirm the order and click **Create Invoice**. The extra line reaches the invoi
 
 - **Confirmed orders:** a confirmed order keeps the extra product and the quantity multiplier it was confirmed with, even if you change them on the product later. Only the lines that you add afterwards use the current settings. Odoo does not allow you to delete a line of a confirmed order: if you change the main product, the quantity of the old extra line becomes 0.
 - **Online shop:** the extra line is generated automatically in the cart. The customer cannot remove it: if the quantity is set to 0, it is regenerated at the next cart update while the main product stays in the cart.
+- **Protected extra line:** another module can mark an extra line, such as a packaging deposit, as a fixed amount. The line then keeps the price of its product, without price list or discounts, does not count for the free shipping threshold, and has no buttons in the cart. No line is protected by default.
 - **Point of Sale** (optional module): only the quantity is synchronized. The **Extra Percent** is not applied, so set the extra product to the desired price and leave the percentage at 0.
 - **Orders created in other ways** (file import, API, quotation templates, other modules) do not receive the extra line automatically.
