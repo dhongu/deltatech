@@ -705,7 +705,7 @@
     "deltatech_purchase_refund": {
       "coverage": 85.4,
       "lines": 41,
-      "tests": 3
+      "tests": 13
     },
     "deltatech_purchase_stock": {
       "coverage": 100.0,

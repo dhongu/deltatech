@@ -1,3 +1,8 @@
+## 19.0.1.0.6 (2026-12-27)
+
+- New Apps Store banner with a 3D scene: goods returned to the vendor and the negative quantity turned
+  into a credit note. No code change.
+
 ## 19.0.1.0.5 (2026-12-24)
 
 - The vendor credit note filled from a purchase order line gets the right sign: its total was
