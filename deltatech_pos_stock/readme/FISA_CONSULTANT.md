@@ -15,7 +15,8 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 produs mai e pe stoc trebuie să întrebe depozitul sau să caute în backend. Modulul pune pe fiecare
 card de produs din POS o **etichetă** cu **prețul** și **cantitatea în stoc**, actualizată în timp
 real când se schimbă stocul. Produsele fără stoc apar cu cantitatea **în roșu**, iar la adăugarea
-unuia în bon casa afișează un **avertisment**; vânzarea nu se blochează. Pentru magazinele în care
+unuia în bon casa afișează un **avertisment**; vânzarea nu se blochează. Opțional, pe casele alese, plata este
+**refuzată** când stocul nu ajunge. Pentru magazinele în care
 livrările sunt validate de depozit, eticheta poate arăta cantitatea **disponibilă** (stocul minus
 rezervările), nu stocul fizic.
 
@@ -45,11 +46,12 @@ Date minime pentru demo:
 - un punct de vânzare (ex. „Magazin Centru”) al cărui **Tip operație** aparține depozitului din
   care se vinde;
 - 3–4 produse **Bunuri** cu **Urmărește stocul** bifat, **disponibile în POS**, cu stoc diferit
-  (ex. Cafea boabe 1 kg — 25, Ceai verde 100 g — 8, Zahăr 1 kg — 0);
+  (ex. Cafea boabe 1 kg — 25, Ceai verde 100 g — 8, Ciocolată neagră 100 g — 3, Zahăr 1 kg — 0);
 - un produs fără urmărirea stocului (ex. Pungă hârtie), ca să se vadă că el are doar prețul pe
   etichetă;
 - pentru varianta **Disponibil**: o livrare confirmată și rezervată (ex. 5 kg cafea pentru un client),
   ca să apară diferența dintre stocul fizic și cel disponibil;
+- pentru refuzul plății: o a doua casă (ex. „Showroom”) pe **Disponibil**, cu **Refuză plata fără stoc** bifat;
 - o sesiune POS deschisă.
 
 ## 5. Configurare inițială
@@ -78,7 +80,9 @@ Managerul POS deschide **Punct de vânzare → Configurare → Setări**, alege 
 
 - **Afișează stocul** — cantitatea pe etichetă (implicit bifat);
 - **Afișează prețul** — prețul pe etichetă (implicit bifat);
-- **Cantitate afișată** (apare doar cu stocul bifat):
+- **Refuză plata fără stoc** — casa refuză plata când stocul nu ajunge (implicit nebifat, vezi Pasul 5);
+- **Cantitate afișată** (apare cu **Afișează stocul** sau **Refuză plata fără stoc** bifat; se folosește și
+  la verificarea plății):
   - **În stoc** (implicit) — stocul fizic din depozitul casei;
   - **Disponibil** — stocul minus tot ce e deja rezervat pentru alte operațiuni (livrări,
     transferuri interne, componente de producție) și n-a ieșit încă din depozit.
@@ -87,7 +91,7 @@ Managerul POS deschide **Punct de vânzare → Configurare → Setări**, alege 
 
 Apăsați **Salvează**.
 
-![Setările Punctului de vânzare, casa Showroom, secțiunea Interfață PoS: blocul Stocul produsului cu Afișează stocul și Afișează prețul bifate și Cantitate afișată setată pe Disponibil](../static/description/01_setari_stoc.png)
+![Setările Punctului de vânzare, casa Showroom, secțiunea Interfață PoS: blocul Stocul produsului cu Afișează stocul, Afișează prețul și Refuză plata fără stoc bifate și Cantitate afișată setată pe Disponibil](../static/description/01_setari_stoc.png)
 
 ### Pasul 2 — Eticheta de pe cardurile de produs
 
@@ -117,7 +121,7 @@ actualizează și la rezervarea sau anularea unei livrări.
 Casierul apasă pe un produs care are cantitatea 0 (sau negativă) pe etichetă. Produsul intră în bon
 ca de obicei, iar în dreapta sus apare avertismentul **„<produs> nu mai are stoc.”**
 
-Vânzarea **nu se blochează**: dacă marfa e fizic pe raft (de exemplu o recepție încă neînregistrată),
+Vânzarea **nu se blochează** (cu **Refuză plata fără stoc** nebifat, setarea implicită): dacă marfa e fizic pe raft (de exemplu o recepție încă neînregistrată),
 casierul continuă bonul. Avertismentul îi spune doar că evidența din Odoo nu acoperă vânzarea.
 Avertismentul compară doar cantitatea de pe etichetă cu zero: cantitățile deja puse în bonul curent
 nu se scad (un produs cu stoc 1 adăugat de trei ori nu dă avertisment). Avertismentul și culoarea
@@ -136,12 +140,53 @@ stoc fizic, dar complet rezervat, dă avertisment.
 
 ![Ecranul de vânzare al casei Showroom, setată pe Disponibil: eticheta Cafea boabe 1 kg arată 20, adică 25 în stoc minus 5 rezervate pentru o livrare](../static/description/04_pos_cantitate_disponibila.png)
 
+### Pasul 5 — Plata refuzată când stocul nu ajunge
+
+Pasul se aplică doar pe casele cu **Refuză plata fără stoc** bifat. Produsele se adaugă în bon ca de
+obicei. Când casierul apasă **Plată**, serverul verifică stocul. Dacă
+stocul nu ajunge, ecranul de plată nu se deschide și apare fereastra **Stoc insuficient**, cu trei
+coloane: **Produs**, **În comandă** și **Rămas în stoc**. Comanda rămâne pe ecran.
+
+1. Apăsați **Ok**.
+2. Micșorați cantitatea sau scoateți produsul din bon.
+3. Apăsați din nou **Plată**.
+
+Verificarea se repetă la **Validează** și înainte de trimiterea cererii către terminalul de card,
+pentru că altă casă poate vinde marfa între timp. Butoanele de plată rapidă fac aceeași verificare.
+
+![Casa Showroom cu fereastra Stoc insuficient: Ciocolată neagră 100 g, 4 în comandă și 3 rămase în stoc](../static/description/05_pos_plata_refuzata.png)
+
+Reguli de calcul:
+
+- Stocul se citește din **locația sursă** a **Tipului de operație** al casei, cu sublocațiile ei. Eticheta
+  arată stocul întregului depozit, deci poate fi mai mare.
+- Se folosește stocul fizic sau cantitatea disponibilă, după **Cantitate afișată**.
+- Liniile aceluiași produs se adună. Cantitățile returnate se scad, dacă retururile casei intră în aceeași
+  locație. Un bon doar cu retururi nu este refuzat.
+- La un kit se verifică **componentele**, în unitatea lor de măsură; sub numele componentei apare
+  „Componentă din:” și numele kitului.
+- La produsele cu lot sau număr de serie se verifică totalul, nu fiecare lot.
+- Produsele fără **Urmărește stocul**, serviciile și liniile din ordinele de reparație nu se verifică.
+- La o comandă de vânzare încasată la casă, rezervarea comenzii respective nu se consideră lipsă.
+- Cu **Gestionare stoc** pe „La închiderea sesiunii”, se scad și comenzile plătite din sesiunile
+  deschise, care nu au încă transfer.
+- Comenzile cu livrare ulterioară se verifică la fel ca celelalte. Cu **În stoc**, rezervările nu se scad;
+  dacă folosiți livrarea ulterioară sau livrări validate de depozit, alegeți **Disponibil**.
+
+**Fără conexiune cu serverul, vânzarea nu se blochează.** Dacă serverul dă eroare sau nu răspunde în 5 secunde, casa
+afișează un avertisment și continuă. O comandă cu plata prin card, cod QR sau online deja încasată nu
+mai este refuzată, iar comenzile plătite se sincronizează întotdeauna.
+
+Verificarea nu se face la comenzile pe care s-a încasat deja o sumă electronic, nici dacă se adaugă ulterior
+produse. Nu se face nici la comenzile plătite de client la kiosk sau pe telefon (**Self Order**).
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu schimbă rapoartele. Vânzările făcute după avertisment se
 contabilizează la închiderea sesiunii ca orice vânzare POS, iar descărcarea de gestiune urmează
 regulile standard ale depozitului; dacă stocul era 0, ieșirea poate duce stocul pe negativ, după cum
-permite configurarea stocului.
+permite configurarea stocului. Opțiunea **Refuză plata fără stoc** este un control intern al magazinului,
+nu o obligație legală.
 
 ## 7. Legături cu alte module / declarații
 
@@ -149,6 +194,7 @@ permite configurarea stocului.
 |---|---|
 | `point_of_sale` | ecranul de vânzare în care apare eticheta; setările pe casă |
 | `stock` | cantitatea în stoc și rezervările din depozitul casei |
+| `mrp`, `pos_sale`, `pos_repair` (opționale, nu sunt dependențe) | la verificarea plății: componentele kiturilor, rezervarea comenzii de vânzare încasate, liniile din reparații |
 | `deltatech_pos_price_sync` | trimite noile prețuri la casele deschise pe același canal ca stocul |
 | `deltatech_pos` / `deltatech_pos_base` (suita bitshop) | bonul fiscal pe casa de marcat; nu sunt influențate de etichetă |
 
@@ -156,13 +202,15 @@ permite configurarea stocului.
 etichetei la orice mișcare de stoc (și la rezervări, pe casele cu **Disponibil**), avertismentul la
 adăugarea unui produs fără stoc.
 
+**Ce e automat, dacă opțiunea este bifată:** verificarea stocului pe server la plată și refuzul plății.
+
 **Ce rămâne manual:** setarea pe fiecare casă, bifa **Urmărește stocul** pe produse, alegerea
 tipului de operație (deci a depozitului) casei, decizia casierului de a vinde sau nu un produs fără stoc.
 
 ## 8. Verificări pentru consultant
 
 - [ ] În **Setări → Interfață PoS** apare blocul **Stocul produsului**, cu **Afișează stocul**,
-  **Afișează prețul** și **Cantitate afișată**.
+  **Afișează prețul**, **Refuză plata fără stoc** și **Cantitate afișată**.
 - [ ] Pe cardurile produselor cu **Urmărește stocul** apar prețul și cantitatea; pe cele fără urmărirea
   stocului apare doar prețul.
 - [ ] Prețul de pe etichetă respectă setarea **Prețuri produs** (cu sau fără taxe) și lista de prețuri
@@ -178,12 +226,24 @@ tipului de operație (deci a depozitului) casei, decizia casierului de a vinde s
   are pe etichetă doar cantitatea, iar un produs fără **Urmărește stocul** nu are etichetă deloc
   (nici un dreptunghi gol).
 - [ ] Cu **Afișează stocul** și **Afișează prețul** debifate, eticheta dispare.
+- [ ] Pe o casă nouă, **Refuză plata fără stoc** este nebifat, iar un bon peste stoc se poate plăti.
+- [ ] Cu **Refuză plata fără stoc** bifat, un produs cu 3 bucăți în stoc și 4 în bon dă fereastra **Stoc
+  insuficient** (4 în comandă, 3 rămase); după corectarea cantității la 3, plata se deschide.
+- [ ] Pe o casă cu **Refuză plata fără stoc** și **Disponibil**, un bon peste cantitatea liberă, dar sub
+  stocul fizic, este refuzat.
+- [ ] Dacă altă casă vinde marfa după deschiderea plății, refuzul apare la **Validează**.
+- [ ] Un retur și un produs fără **Urmărește stocul** se încasează normal pe aceeași casă.
+- [ ] Cu rețeaua oprită, casa afișează avertismentul că stocul nu a putut fi verificat și vânzarea continuă.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | „<produs> nu mai are stoc.” | Cantitatea afișată pe etichetă e 0 sau negativă | Mesaj informativ: vânzarea continuă; verificați stocul în backend dacă marfa e pe raft |
+| Fereastra **Stoc insuficient** la plată | Casa are **Refuză plata fără stoc**, iar locația ei sursă nu are cantitatea din bon | Micșorați cantitatea; dacă marfa e pe raft, înregistrați recepția sau ajustarea de inventar și apăsați din nou **Plată** |
+| Eticheta arată stoc, dar plata este refuzată | Marfa este în altă locație decât locația sursă a casei; sau stocul se actualizează la închiderea sesiunii și marfa e pe bonuri deja plătite; sau câmpul **Depozit** (livrarea mai târziu) diferă de depozitul **Tipului de operație** | Transferați marfa în locația sursă, închideți sesiunile rămase deschise sau verificați **Tipul de operație** și **Depozitul** casei |
+| „Stocul nu a putut fi verificat pe server. Vânzarea continuă fără verificare.” | Casa nu are conexiune, serverul nu a răspuns în 5 secunde sau a dat eroare | Mesaj informativ: vânzarea continuă; verificați stocul după revenirea conexiunii |
+| Stoc negativ, deși opțiunea este bifată | Vânzări făcute fără conexiune, plăți electronice deja încasate, două case care au validat în același moment sau o casă pe **În stoc** care a vândut marfă rezervată pentru o livrare | Verificați bonurile din acel interval și corectați stocul; pentru rezervări, alegeți **Disponibil** |
 | Eticheta nu are cantitate, doar preț | Produsul nu are **Urmărește stocul** bifat | Bifați **Urmărește stocul** pe produs, dacă trebuie urmărit |
 | Eticheta lipsește complet | **Afișează stocul** și **Afișează prețul** sunt debifate pe casă; sau **Afișează prețul** e debifat și produsul nu are **Urmărește stocul** bifat (nu are nimic de arătat) | Bifați opțiunea lipsă și reîncărcați POS-ul; pentru produsele fără urmărirea stocului, eticheta apare doar cu **Afișează prețul** bifat |
 | Cantitatea diferă de raportul de stoc | Raportul arată toate depozitele; eticheta, doar depozitul casei; sau casa e pe **Disponibil** | Verificați depozitul casei (al **Tipului de operație** sau, cu livrarea mai târziu, câmpul **Depozit**) și **Cantitate afișată** |
@@ -203,6 +263,7 @@ cu două case: „Magazin Centru” (În stoc) și „Showroom” (Disponibil). 
 | `02_pos_badge_stoc_pret.png` | Cardurile de produs cu eticheta de preț și stoc; produs fără stoc cu cantitatea colorată |
 | `03_pos_avertizare_fara_stoc.png` | Avertismentul la adăugarea unui produs fără stoc |
 | `04_pos_cantitate_disponibila.png` | Casa setată pe **Disponibil**: stocul minus rezervările |
+| `05_pos_plata_refuzata.png` | Fereastra **Stoc insuficient** la plata unui bon peste stoc |
 
 Regenerare:
 
@@ -216,6 +277,8 @@ Regenerare:
 
 - De explicat casierului că avertismentul nu oprește vânzarea și de ce: evidența din Odoo poate fi
   în urma raftului.
+- De explicat când se bifează **Refuză plata fără stoc**: doar unde recepțiile se înregistrează înainte de
+  vânzare; altfel casa refuză marfă care e pe raft.
 - De explicat diferența **În stoc** / **Disponibil** pe un exemplu cu o livrare rezervată; alegerea
   depinde de cine validează livrările.
 - Eticheta arată stocul depozitului casei: la magazinele cu mai multe depozite, verificați întâi

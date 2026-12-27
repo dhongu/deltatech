@@ -766,6 +766,69 @@ msgid "New"
 msgstr "Nou"
 
 #. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__lock_locations
+msgid "Lock Locations"
+msgstr "Blochează locațiile"
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__lock_locations
+msgid ""
+"While the inventory is in progress, the transfers in and out of its "
+"locations and of their children are refused, for all the products. Without "
+"locations, all the internal and transit locations of the company are locked."
+" Validating or cancelling the inventory removes the lock."
+msgstr ""
+"Cât timp inventarul este în desfășurare, transferurile din și spre locațiile"
+" lui și sublocațiile lor sunt refuzate, pentru toate produsele. Fără "
+"locații, se blochează toate locațiile interne și de tranzit ale companiei. "
+"Validarea sau anularea inventarului ridică blocarea."
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__split_inventory_id
+msgid "Split From"
+msgstr "Separat din"
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__split_inventory_id
+msgid ""
+"First inventory from which the not counted lines were moved to this one. The"
+" inventories split from each other do not lock each other."
+msgstr ""
+"Primul inventar din care liniile nenumărate au fost mutate în acesta. "
+"Inventarele separate unul din altul nu se blochează reciproc."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_move_line.py:0
+msgid ""
+"Location %(location)s is locked by the inventory %(inventory)s, which is in "
+"progress."
+msgstr ""
+"Locația %(location)s este blocată de inventarul %(inventory)s, care este în "
+"desfășurare."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_move_line.py:0
+msgid ""
+"Products can be moved in or out of it after the inventory is validated or "
+"cancelled."
+msgstr ""
+"Produsele se pot muta din sau spre această locație după validarea sau "
+"anularea inventarului."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"Location %(location)s is already locked by the inventory %(inventory)s. "
+"Validate or cancel that inventory, or start this one without locking the "
+"locations."
+msgstr ""
+"Locația %(location)s este deja blocată de inventarul %(inventory)s. Validați"
+" sau anulați acel inventar ori porniți-l pe acesta fără blocarea locațiilor."
+
+#. module: deltatech_stock_inventory
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
 msgid "New inventory for Not Ok"
 msgstr "Inventar nou pentru Not ok"

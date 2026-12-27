@@ -1,3 +1,14 @@
+## 19.0.2.11.0 (2026-12-26)
+
+- New option *Lock Locations* on the inventory document, off by default: while the inventory is *In
+  Progress*, the moves in and out of its locations and of their children are refused, for all the
+  products, with a message that names the inventory. The moves of the inventory itself pass.
+  Validating or cancelling the inventory removes the lock (Refs #4030).
+- An inventory that locks its locations receives its `INV` number at the start, not at validation,
+  and does not start if another inventory in progress already locks one of its locations.
+- The inventories split with *New inventory for Not Ok* keep the lock and do not block each other.
+- The inventories already open at the upgrade are not changed: they lock nothing.
+
 ## 19.0.2.10.15 (2026-12-22)
 
 - Tests: aligned with the standard move reference, which names the user assigned to the count.

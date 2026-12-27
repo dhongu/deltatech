@@ -27,6 +27,12 @@ msgid "Available"
 msgstr "Disponibil"
 
 #. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
+msgid "Component of:"
+msgstr "Componentă din:"
+
+#. module: deltatech_pos_stock
 #: model:ir.model,name:deltatech_pos_stock.model_res_config_settings
 msgid "Config Settings"
 msgstr "Setări de configurare"
@@ -70,6 +76,24 @@ msgid "ID"
 msgstr "ID"
 
 #. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
+msgid "Left in stock"
+msgstr "Rămas în stoc"
+
+#. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
+msgid "Not enough stock"
+msgstr "Stoc insuficient"
+
+#. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
+msgid "Ok"
+msgstr "Ok"
+
+#. module: deltatech_pos_stock
 #: model:ir.model.fields.selection,name:deltatech_pos_stock.selection__pos_config__stock_badge_quantity__on_hand
 msgid "On hand"
 msgstr "În stoc"
@@ -87,11 +111,25 @@ msgstr ""
 "este validat de depozit, nu la casă."
 
 #. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
+msgid "On the order"
+msgstr "În comandă"
+
+#. module: deltatech_pos_stock
+#. odoo-python
+#: code:addons/deltatech_pos_stock/models/pos_config.py:0
+msgid "Only Point of Sale users can check the stock of a register."
+msgstr "Doar utilizatorii Punctului de vânzare pot verifica stocul unei case."
+
+#. module: deltatech_pos_stock
 #: model:ir.model,name:deltatech_pos_stock.model_pos_config
 msgid "Point of Sale Configuration"
 msgstr "Configurarea Punctului de Vânzare"
 
 #. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
 #: model:ir.model,name:deltatech_pos_stock.model_product_template
 msgid "Product"
 msgstr "Produs"
@@ -118,6 +156,17 @@ msgid "Quants"
 msgstr "Poziții de stoc"
 
 #. module: deltatech_pos_stock
+#: model:ir.model.fields,field_description:deltatech_pos_stock.field_pos_config__stock_block
+#: model:ir.model.fields,field_description:deltatech_pos_stock.field_res_config_settings__pos_stock_block
+msgid "Refuse Payment without Stock"
+msgstr "Refuză plata fără stoc"
+
+#. module: deltatech_pos_stock
+#: model_terms:ir.ui.view,arch_db:deltatech_pos_stock.res_config_settings_view_form
+msgid "Refuse payment without stock"
+msgstr "Refuză plata fără stoc"
+
+#. module: deltatech_pos_stock
 #: model_terms:ir.ui.view,arch_db:deltatech_pos_stock.res_config_settings_view_form
 msgid "Show price"
 msgstr "Afișează prețul"
@@ -126,3 +175,32 @@ msgstr "Afișează prețul"
 #: model_terms:ir.ui.view,arch_db:deltatech_pos_stock.res_config_settings_view_form
 msgid "Show stock"
 msgstr "Afișează stocul"
+
+#. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/xml/stock_shortage_dialog.xml:0
+msgid ""
+"The payment is refused. Reduce the quantity or remove the products below."
+msgstr ""
+"Plata este refuzată. Micșorați cantitatea sau scoateți produsele de mai jos."
+
+#. module: deltatech_pos_stock
+#: model:ir.model.fields,help:deltatech_pos_stock.field_pos_config__stock_block
+#: model:ir.model.fields,help:deltatech_pos_stock.field_res_config_settings__pos_stock_block
+msgid ""
+"The server checks the stock in the source location of the register when the "
+"payment is opened and again when it is validated. If a product does not have"
+" enough stock, the payment is refused and the register lists what is "
+"missing."
+msgstr ""
+"Serverul verifică stocul din locația sursă a casei la deschiderea plății și "
+"din nou la validare. Dacă un produs nu are stoc suficient, plata este "
+"refuzată și casa afișează ce lipsește."
+
+#. module: deltatech_pos_stock
+#. odoo-javascript
+#: code:addons/deltatech_pos_stock/static/src/js/pos_stock_block.esm.js:0
+msgid ""
+"The stock could not be checked on the server. The sale goes on without it."
+msgstr ""
+"Stocul nu a putut fi verificat pe server. Vânzarea continuă fără verificare."

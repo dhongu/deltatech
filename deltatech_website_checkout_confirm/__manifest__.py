@@ -5,7 +5,7 @@
     "name": "eCommerce Checkout Confirm Order",
     "category": "Website",
     "summary": "Confirm eCommerce orders on the checkout confirmation page, including wire transfer and cash on delivery",
-    "version": "19.0.1.0.5",
+    "version": "19.0.1.0.6",
     "author": "Terrabit, Dorin Hongu",
     "license": "LGPL-3",
     "website": "https://www.terrabit.ro",

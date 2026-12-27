@@ -16,8 +16,9 @@ sales flow start right away.
 
 **Same checks as the standard payment flow**: the order is confirmed only if it is still a quotation,
 no online signature is pending, and the qualifying transactions, linked only to this order, cover
-the amount required for confirmation (the full amount or the prepayment percentage set on the
-quotation). Reloading the page on an already confirmed order does nothing.
+the amount required for confirmation. This amount is the prepayment percentage of the quotation, if
+the quotation requires online payment; otherwise there is no minimum. The order also stays a
+quotation if another module asks for it. Reloading the page on an already confirmed order does nothing.
 
 ## Limitations
 

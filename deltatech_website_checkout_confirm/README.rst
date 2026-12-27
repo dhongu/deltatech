@@ -19,11 +19,14 @@ eCommerce Checkout Confirm Order
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_checkout_confirm
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_checkout_confirm/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_checkout_confirm
-    :alt: 11 automated tests · 95% code coverage
+    :alt: 15 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 In standard Odoo eCommerce, a quotation paid by wire transfer or cash on
 delivery stays a quotation after checkout: the transaction is only
@@ -48,9 +51,10 @@ or ``Authorized`` transaction.
 **Same checks as the standard payment flow**: the order is confirmed
 only if it is still a quotation, no online signature is pending, and the
 qualifying transactions, linked only to this order, cover the amount
-required for confirmation (the full amount or the prepayment percentage
-set on the quotation). Reloading the page on an already confirmed order
-does nothing.
+required for confirmation. This amount is the prepayment percentage of
+the quotation, if the quotation requires online payment; otherwise there
+is no minimum. The order also stays a quotation if another module asks
+for it. Reloading the page on an already confirmed order does nothing.
 
 Limitations
 -----------
@@ -63,8 +67,77 @@ Limitations
 .. contents::
    :local:
 
+Usage
+=====
+
+The module has no settings. It works with the payment providers and the
+quotation settings of Odoo.
+
+**Step 1 — Check the payment provider**
+
+Go to *Website > Configuration > eCommerce > Payment Providers* and open
+*Wire Transfer*. Set the state to *Enabled* and publish the provider.
+
+|The Wire Transfer provider, with the state Enabled and the button
+Published|
+
+**Step 2 — The customer places the order**
+
+The customer selects *Wire Transfer* on the payment page of the webshop,
+then selects *Pay now*.
+
+|The payment page of the webshop, with Wire Transfer selected and the
+button Pay now|
+
+The confirmation page opens. At this moment Odoo confirms the order,
+although the money has not arrived.
+
+|The confirmation page of the webshop, with the order number and the
+payment reference|
+
+**Step 3 — Process the order**
+
+Go to *Website > eCommerce > Orders > Orders*. The list shows the
+confirmed orders of the webshop.
+
+|The list of webshop orders, with the filters Confirmed and From
+Website|
+
+Open the order. It is a sales order. If the *Inventory* app is installed
+and the product is a good, the delivery exists.
+
+|The sales order, with the button Delivery and the state Sales Order|
+
+**Orders that stay quotations**
+
+The confirmation page does not confirm the order when:
+
+- the order has no payment transaction;
+- the online payment is not finished: its transaction is neither
+  confirmed nor authorized;
+- the quotation requires online payment and the transactions cover less
+  than its prepayment percentage;
+- the order needs an online signature;
+- one transaction pays several orders;
+- another module asks to keep the quotation, for example until the
+  customer confirms a cash on delivery order.
+
+.. |The Wire Transfer provider, with the state Enabled and the button Published| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_checkout_confirm/static/description/en/01_transfer_bancar.png
+.. |The payment page of the webshop, with Wire Transfer selected and the button Pay now| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_checkout_confirm/static/description/en/02_plata.png
+.. |The confirmation page of the webshop, with the order number and the payment reference| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_checkout_confirm/static/description/en/03_pagina_confirmare.png
+.. |The list of webshop orders, with the filters Confirmed and From Website| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_checkout_confirm/static/description/en/04_lista_comenzi.png
+.. |The sales order, with the button Delivery and the state Sales Order| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_checkout_confirm/static/description/en/05_comanda_de_vanzare.png
+
 Changelog
 =========
+
+19.0.1.0.6 (2026-12-26)
+-----------------------
+
+- New hook on the sales order, ``_checkout_confirm_allowed``: another
+  module can keep an order as a quotation after checkout, for example
+  until the customer confirms it.
+- Usage page, demo and consultant sheet, with screenshots.
 
 19.0.1.0.5 (2026-11-03)
 -----------------------

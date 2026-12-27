@@ -1,4 +1,4 @@
-## 19.0.1.1.0 (2026-12-26)
+## 19.0.1.1.0 (2026-12-27)
 
 - New option *Separate Vendor Credit Note for Returns*, for each company, in the purchase settings. When the
   orders billed together have both quantities to bill and quantities to refund, **Create Bills** makes a vendor
@@ -6,6 +6,11 @@
   default: without it, **Create Bills** works as before (dhongu/deltatech#4038).
 - An advance added on the purchase order is no longer taken for a return: a new document opened from
   **Vendor Bills** on such an order is a bill, not a credit note.
+
+## 19.0.1.0.6 (2026-12-27)
+
+- New Apps Store banner with a 3D scene: goods returned to the vendor and the negative quantity turned
+  into a credit note. No code change.
 
 ## 19.0.1.0.5 (2026-12-24)
 

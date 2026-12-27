@@ -3,7 +3,7 @@
 #
 # Screenshots for the consultant sheet (RO) and readme/USAGE.md (EN): the POS setting, the badge
 # with price and stock on the product cards, the warning when a product without stock is added,
-# and the register that shows the available quantity (stock minus reservations).
+# the register that shows the available quantity (stock minus reservations) and the refused payment.
 #
 # Run:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
@@ -60,6 +60,16 @@ OPEN_REGISTER = """
 ADD_OUT_OF_STOCK = """
     await clickText('.product-screen article.product', /Zahăr/);
     await wait('.o_notification');
+    await sleep(800);
+"""
+
+# 4 pieces of chocolate on the order, 3 in stock
+REFUSED_PAYMENT = """
+    for (let i = 0; i < 4; i++) {
+        await clickText('.product-screen article.product', /Ciocolată/);
+    }
+    (await wait('.product-screen .pay-order-button')).click();
+    await wait('.modal .pos-stock-shortage');
     await sleep(800);
 """
 
@@ -168,7 +178,7 @@ class TestPosStockScreenshots(AccountTestInvoicingCommon, ScreenshotCase or obje
             "display_price": True,
         }
         cls.config_available = env["pos.config"].create(
-            {"name": "Showroom", "stock_badge_quantity": "available", **common}
+            {"name": "Showroom", "stock_badge_quantity": "available", "stock_block": True, **common}
         )
         # created last, so the settings page opens on it
         cls.config = env["pos.config"].create({"name": "Magazin Centru", "stock_badge_quantity": "on_hand", **common})
@@ -203,11 +213,7 @@ class TestPosStockScreenshots(AccountTestInvoicingCommon, ScreenshotCase or obje
                 "wait": ".o_form_view div[name='pos_display_stock']",
                 "timeout": 60000,
                 "eval": "document.querySelector(\"div[name='pos_display_stock']\").scrollIntoView({block: 'center'})",
-                "highlight": [
-                    "div:has(> div[name='pos_display_stock'])",
-                    "div:has(> div[name='pos_display_price'])",
-                    "div:has(> div[name='pos_stock_badge_quantity'])",
-                ],
+                "highlight": [".content-group:has(div[name='pos_display_stock'])"],
                 "settle": 2500,
             },
             self._pos(
@@ -225,6 +231,12 @@ class TestPosStockScreenshots(AccountTestInvoicingCommon, ScreenshotCase or obje
                 self.config_available,
                 "04_pos_cantitate_disponibila.png",
                 highlight=[self._card(self.products[0], ".product-qty")],
+            ),
+            self._pos(
+                self.config_available,
+                "05_pos_plata_refuzata.png",
+                REFUSED_PAYMENT,
+                highlight=[".modal .pos-stock-shortage"],
             ),
         ]
 

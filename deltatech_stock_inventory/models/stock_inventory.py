@@ -83,6 +83,22 @@ class Inventory(models.Model):
         "Include Exhausted Products",
         help="Include also products with quantity of 0",
     )
+    lock_locations = fields.Boolean(
+        tracking=True,
+        help="While the inventory is in progress, the transfers in and out of its locations and of their "
+        "children are refused, for all the products. Without locations, all the internal and transit "
+        "locations of the company are locked. Validating or cancelling the inventory removes the lock.",
+    )
+    split_inventory_id = fields.Many2one(
+        "stock.inventory",
+        "Split From",
+        copy=False,
+        readonly=True,
+        index="btree_not_null",
+        ondelete="set null",
+        help="First inventory from which the not counted lines were moved to this one. "
+        "The inventories split from each other do not lock each other.",
+    )
     can_archive_svl = fields.Boolean(compute="_compute_archive_svl")
     archive_svl = fields.Boolean(string="Clear old valuation")
 
@@ -225,6 +241,40 @@ class Inventory(models.Model):
         self._check_company()
         return self.action_open_inventory_lines()
 
+    def _shares_lock_with(self, locking_inventory):
+        """True if the moves of ``self`` pass the lock of ``locking_inventory``.
+
+        An inventory passes its own lock and the lock of the inventories split from the same document.
+        """
+        if not self:
+            return False
+        inventory = self.sudo()
+        return (inventory.split_inventory_id or inventory) == (
+            locking_inventory.split_inventory_id or locking_inventory
+        )
+
+    def _prepare_location_lock(self):
+        """Refuse to lock locations already locked and give the document a number for the lock message."""
+        self.ensure_one()
+        domain = (
+            [("id", "child_of", self.location_ids.ids)]
+            if self.location_ids
+            else [("company_id", "=", self.company_id.id), ("usage", "in", ["internal", "transit"])]
+        )
+        locks = self.env["stock.location"].search(domain)._get_locking_inventories()
+        if locks:
+            location, inventories = next(iter(locks.items()))
+            raise UserError(
+                self.env._(
+                    "Location %(location)s is already locked by the inventory %(inventory)s. "
+                    "Validate or cancel that inventory, or start this one without locking the locations.",
+                    location=location.display_name,
+                    inventory=inventories[0].name,
+                )
+            )
+        if self.name in ("/", self.env._("New")):
+            self.name = self.env.ref("deltatech_stock_inventory.sequence_inventory_doc").next_by_id()
+
     def _action_start(self):
         """Confirms the Inventory Adjustment and generates its inventory lines
         if its state is draft and don't have already inventory lines (can happen
@@ -233,6 +283,8 @@ class Inventory(models.Model):
         for inventory in self:
             if inventory.state != "draft":
                 continue
+            if inventory.lock_locations:
+                inventory._prepare_location_lock()
             vals = {"state": "confirm", "date": inventory.date}
             if not inventory.line_ids and not inventory.start_empty:
                 self.env["stock.inventory.line"].create(inventory._get_inventory_lines_values())

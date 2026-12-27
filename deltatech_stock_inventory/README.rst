@@ -110,6 +110,14 @@ Features
   - Built-in inventory reports.
   - Detailed views of inventory adjustments.
 
+- **Location Lock During the Count**:
+
+  - Option *Lock Locations* on the inventory document, off by default.
+    While the inventory is in progress, the moves in and out of its
+    locations and of their children are refused, with a message that
+    names the inventory.
+  - Validating or cancelling the inventory removes the lock.
+
 - **Inventory Management Functions**:
 
   - Filtering by location, rack, or product.
@@ -148,22 +156,62 @@ Usage
 =====
 
 1. Create a new inventory document from the **Inventory** menu.
-2. Configure inventory parameters (locations, products, etc.).
-3. Start the inventory to generate lines based on current stock.
+
+2. Configure inventory parameters (locations, products, etc.). Check
+   *Lock Locations* to stop all the moves in and out of these locations,
+   and of their children, while you count.
+
+   |Lock Locations on a new inventory document|
+
+3. Start the inventory to generate lines based on current stock. If
+   *Lock Locations* is checked, the lock starts now. A transfer, a
+   delivery, a receipt, a scrap or a manufacturing order that moves
+   stock in or out of the locations is refused, and the message names
+   the inventory. The existing reservations stay.
+
+   |Delivery refused by the inventory in progress|
+
 4. Count products and update quantities in the system.
+
 5. Use the **Check** function to verify the inventory.
+
 6. Validate the inventory to create stock moves and update valuation.
+   The lock is removed when the inventory is validated or cancelled.
+   Then validate again the refused transfers.
+
 7. Optionally, enable the display of manual location fields
    (Rack/Row/Shelf/Case) from settings if you are not using "putaway"
    rules.
+
 8. View stock broken down by warehouse directly in the product Kanban
    view. The warehouses are listed alphabetically by name, or in the
    order of the Warehouses list when *Kanban stock by warehouse
    sequence* is checked in the settings.
+
 9. Use barcode scanning for faster operation.
+
+.. |Lock Locations on a new inventory document| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_inventory/static/description/en/02_new_document.png
+.. |Delivery refused by the inventory in progress| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_inventory/static/description/en/16_locked_transfer.png
 
 Changelog
 =========
+
+19.0.2.11.0 (2026-12-26)
+------------------------
+
+- New option *Lock Locations* on the inventory document, off by default:
+  while the inventory is *In Progress*, the moves in and out of its
+  locations and of their children are refused, for all the products,
+  with a message that names the inventory. The moves of the inventory
+  itself pass. Validating or cancelling the inventory removes the lock
+  (Refs #4030).
+- An inventory that locks its locations receives its ``INV`` number at
+  the start, not at validation, and does not start if another inventory
+  in progress already locks one of its locations.
+- The inventories split with *New inventory for Not Ok* keep the lock
+  and do not block each other.
+- The inventories already open at the upgrade are not changed: they lock
+  nothing.
 
 19.0.2.10.15 (2026-12-22)
 -------------------------
