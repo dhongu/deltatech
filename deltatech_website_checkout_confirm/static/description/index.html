@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 12 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 15 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:95%;background-color:#57B952;"></div>
       </div>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">In standard Odoo eCommerce, a quotation paid by wire transfer or cash on delivery stays a quotation
 after checkout: the transaction is only <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">pending</code>, so the order is confirmed later, by hand or when
 the payment is received. This module confirms the order as soon as the customer reaches the
@@ -62,12 +71,86 @@ sales flow start right away.</p>
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Confirmed</code> or <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">Authorized</code> transaction.</p>
 <p><strong>Same checks as the standard payment flow</strong>: the order is confirmed only if it is still a quotation,
 no online signature is pending, and the qualifying transactions, linked only to this order, cover
-the amount required for confirmation (the full amount or the prepayment percentage set on the
-quotation). Reloading the page on an already confirmed order does nothing.</p>
+the amount required for confirmation. This amount is the prepayment percentage of the quotation, if
+the quotation requires online payment; otherwise there is no minimum. The order also stays a
+quotation if another module asks for it. Reloading the page on an already confirmed order does nothing.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
 <ul>
 <li>A transaction that pays several orders at once is not taken into account, as in the standard
   post-processing.</li>
+</ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The module has no settings. It works with the payment providers and the quotation settings of Odoo.</p>
+<p><strong>Step 1 &#8212; Check the payment provider</strong></p>
+<p>Go to <em>Website &gt; Configuration &gt; eCommerce &gt; Payment Providers</em> and open <em>Wire Transfer</em>. Set the state to <em>Enabled</em> and
+publish the provider.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The Wire Transfer provider, with the state Enabled and the button Published" src="en/01_transfer_bancar.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The Wire Transfer provider, with the state Enabled and the button Published</span>
+  </div>
+</div>
+<p><strong>Step 2 &#8212; The customer places the order</strong></p>
+<p>The customer selects <em>Wire Transfer</em> on the payment page of the webshop, then selects <em>Pay now</em>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The payment page of the webshop, with Wire Transfer selected and the button Pay now" src="en/02_plata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The payment page of the webshop, with Wire Transfer selected and the button Pay now</span>
+  </div>
+</div>
+<p>The confirmation page opens. At this moment Odoo confirms the order, although the money has not arrived.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The confirmation page of the webshop, with the order number and the payment reference" src="en/03_pagina_confirmare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The confirmation page of the webshop, with the order number and the payment reference</span>
+  </div>
+</div>
+<p><strong>Step 3 &#8212; Process the order</strong></p>
+<p>Go to <em>Website &gt; eCommerce &gt; Orders &gt; Orders</em>. The list shows the confirmed orders of the webshop.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The list of webshop orders, with the filters Confirmed and From Website" src="en/04_lista_comenzi.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The list of webshop orders, with the filters Confirmed and From Website</span>
+  </div>
+</div>
+<p>Open the order. It is a sales order. If the <em>Inventory</em> app is installed and the product is a good, the delivery exists.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The sales order, with the button Delivery and the state Sales Order" src="en/05_comanda_de_vanzare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The sales order, with the button Delivery and the state Sales Order</span>
+  </div>
+</div>
+<p><strong>Orders that stay quotations</strong></p>
+<p>The confirmation page does not confirm the order when:</p>
+<ul>
+<li>the order has no payment transaction;</li>
+<li>the online payment is not finished: its transaction is neither confirmed nor authorized;</li>
+<li>the quotation requires online payment and the transactions cover less than its prepayment percentage;</li>
+<li>the order needs an online signature;</li>
+<li>one transaction pays several orders;</li>
+<li>another module asks to keep the quotation, for example until the customer confirms a cash on delivery order.</li>
 </ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -76,6 +159,7 @@ quotation). Reloading the page on an already confirmed order does nothing.</p>
 <ul>
 <li>New hook on the sales order, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">_checkout_confirm_allowed</code>: another module can keep an order as a quotation
   after checkout, for example until the customer confirms it.</li>
+<li>Usage page, demo and consultant sheet, with screenshots.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.5 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>

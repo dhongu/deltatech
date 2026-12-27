@@ -2,6 +2,7 @@
 
 - New hook on the sales order, `_checkout_confirm_allowed`: another module can keep an order as a quotation
   after checkout, for example until the customer confirms it.
+- Usage page, demo and consultant sheet, with screenshots.
 
 ## 19.0.1.0.5 (2026-11-03)
 
