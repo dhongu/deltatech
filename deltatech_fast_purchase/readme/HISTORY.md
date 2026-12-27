@@ -1,3 +1,8 @@
+## 19.0.1.0.7 (2026-12-27)
+
+- New Apps Store banner with a 3D scene: one click that receives the goods of the vendor and opens the
+  draft bill. No code change.
+
 ## 19.0.1.0.6 (2026-12-17)
 
 - Fixed the receipt of a quantity below the rounding of the product unit of measure (for example 1 g of a product kept in kg) when the system parameter `stock.propagate_uom` is `1`: the receipt is validated again. Version 19.0.1.0.5 left it open, with nothing received.
