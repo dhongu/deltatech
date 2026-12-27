@@ -1,3 +1,7 @@
+## 20.0.1.0.25 (2026-12-27)
+
+- New Odoo Apps banner with a 3D scene: the done deliveries gathered in one invoice with locked quantities.
+
 ## 20.0.1.0.24 (2026-12-25)
 
 - Documentation: the vendor bill screenshot shows the bill reference filled in from the receipt; the menu of the batch
