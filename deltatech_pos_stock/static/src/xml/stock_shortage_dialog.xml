@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="deltatech_pos_stock.StockShortageDialog">
+        <Dialog title.translate="Not enough stock" size="'md'">
+            <p>The payment is refused. Reduce the quantity or remove the products below.</p>
+            <table class="table pos-stock-shortage mb-0">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th class="text-end">On the order</th>
+                        <th class="text-end">Left in stock</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="props.shortages" t-as="shortage" t-key="shortage.product_id">
+                        <td>
+                            <span class="shortage-name fw-bold" t-esc="shortage.name" />
+                            <div t-if="shortage.kits.length" class="shortage-kits small text-muted">
+                                Component of: <t t-esc="shortage.kits.join(', ')" />
+                            </div>
+                        </td>
+                        <td class="shortage-ordered text-end">
+                            <t t-esc="formatQty(shortage.qty_ordered)" /> <t t-esc="shortage.uom" />
+                        </td>
+                        <td class="shortage-left text-end text-danger">
+                            <t t-esc="formatQty(shortage.qty_left)" /> <t t-esc="shortage.uom" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-on-click="props.close">Ok</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
