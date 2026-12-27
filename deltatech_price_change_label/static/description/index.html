@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,16 +53,117 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds a <strong>Print Labels</strong> button to the price change document. It opens the product labels wizard of
-<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code> with one line for each product of the document, so the shelf labels of
-all the products with a new price can be printed at once.</p>
-<p>The module adds the <strong>Shelf label with price</strong> layout (product name, price including taxes, code
-and unit of measure), proposed by default from the document; any other label layout can be chosen.</p>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Keeps the shelf labels of each store in line with the price at the cash register, and prints them.</p>
+<p><strong>Queue of labels to print.</strong> For each <strong>label store</strong> (locations, product categories, price list,
+language, layout), the queue lists the labels that no longer match the product, with the reason, the
+printed price and the new one. A label comes in the queue when one of these changes:</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>the sales price or a rule of the price list of the store, including the price lists it is based on;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>the <strong>start and the end of a dated rule</strong> (a promotion), without anybody editing anything;</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-percent" style="" aria-hidden="true"></span></span><div>the name, the internal reference, the barcode, the taxes or the price per unit of measure.</div></div></li></ul>
+<p>The line closes by itself when the value is back to the printed one. The queue is off until a label store
+is started. Saving products or importing a large price list is not slowed down: the prices are computed in
+batches by a scheduled action.</p>
+<p><strong>Labels of a price change document.</strong> The <strong>Print Labels</strong> button of the price change document opens the
+product labels wizard of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code> with one line for each product of the document.</p>
+<p>The module adds the <strong>Shelf label with price</strong> layout (product name, price including taxes, price per unit
+of measure, deposit, code and unit of measure), proposed by default; any other label layout can be chosen.</p>
 <p>The module installs by itself when both <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_price_change</code> and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code>
 are installed.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Start a label store</h3>
+<ol>
+<li>Go to <em>Sales &gt; Configuration &gt; Label Stores</em> and create a store.</li>
+<li>Set the <em>Price List</em> used at the cash register of the store. Leave it empty to print the sales price.</li>
+<li>Set the <em>Locations</em> and the <em>Product Categories</em> to follow only a part of the products.</li>
+<li>Set the <em>Label Language</em> and the <em>Label Layout</em>.</li>
+<li>Click <em>Start: the Labels Are Correct</em> if the labels on the shelf are good. Click <em>Start: Print All
+   Labels</em> if you do not know what is on the shelf.</li>
+<li>Wait until the message about the check of the products disappears. Do not change prices until then.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Running label store with the price list of the cash register and the number of labels to print" src="en/01_magazin_etichete.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Running label store with the price list of the cash register and the number of labels to print</span>
+  </div>
+</div>
+<p>If you change the locations, the categories, the price list, the language or the company of a running
+store, all its products are checked again.</p>
+<p>Click <em>Stop</em> to stop following the store. Its labels leave the <em>Labels to Print</em> list and the changes are
+not recorded. When you start the store again, choose one of the two start buttons again.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Print the labels in the queue</h3>
+<ol>
+<li>Go to <em>Sales &gt; Products &gt; Labels to Print</em>. The list shows the reason, the printed price and the new
+   price of each label. A change comes in the list in a few minutes.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Queue with the reason, the printed price and the new price of each label" src="en/02_etichete_de_tiparit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Queue with the reason, the printed price and the new price of each label</span>
+  </div>
+</div>
+<ol start="2">
+<li>Select the labels of one store and click <em>Print Labels</em>.</li>
+<li>Check the lines and click <em>Print</em>. The labels are marked as printed.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product labels wizard opened from the queue, with the price list of the store" src="en/03_asistent_din_coada.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product labels wizard opened from the queue, with the price list of the store</span>
+  </div>
+</div>
+<ol start="4">
+<li>Replace the labels on the shelf. The labels are in the language of the store (Romanian in this example).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Printed shelf labels with the prices including taxes" src="en/04_etichete_raft.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Printed shelf labels with the prices including taxes</span>
+  </div>
+</div>
+<p>If you printed a label from the product or from a document, select it and click <em>Mark as Printed</em>. If a
+label is lost or damaged, remove the <em>To Print</em> filter, select it and click <em>Print Again</em>. The label
+is back in the queue: select it and click <em>Print Labels</em>.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">What is checked once a day</h3>
+<p>The cost, the exchange rates, the new stock in the locations of the store, the translations of the name
+and the deposit are checked by the daily scheduled action. Click <em>Check Now</em> on the store to check them
+immediately.</p>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Print the labels of a price change document</h3>
+<p>Open the price change document and click <em>Print Labels</em>. The wizard has one line for each product of the
+document.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-27)</span></h2>
+<ul>
+<li>New queue <strong>Labels to Print</strong>: for each <strong>label store</strong> (locations, categories, price list, language,
+  layout), the shelf label comes in the queue when the price, the name, the reference, the barcode, the
+  taxes or the price per unit of a product change. The changes of the price list rules are followed too,
+  and so are the start and the end of the dated rules, which no document records.</li>
+<li>A line closes by itself when the value is back to the printed one. The labels are printed from the
+  queue with the wizard of <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_product_labels</code>, in the language of the store, and marked as printed.</li>
+<li>The feature is <strong>off</strong> until a label store is started; without a running store nothing is recorded. The
+  saved products and rules are only noted; the prices are computed in small batches by a scheduled action.</li>
+<li>The <strong>Shelf label with price</strong> layout prints the price per unit of measure and the deposit, when the
+  product has them, and the currency of the chosen price list instead of the one of the product.</li>
+<li>A label links only products and locations of the company of its store, or shared between companies.</li>
+<li>Refs #4039.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-23)</span></h2>
 <ul>
 <li>New module icon and main image for the Odoo Apps Store (banner).</li>

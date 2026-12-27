@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="ir_cron_label_queue" model="ir.cron">
+        <field name="name">Shelf labels: check the changed products and price rules</field>
+        <field name="model_id" ref="model_product_label_change" />
+        <field name="state">code</field>
+        <field name="code">model._cron_process()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+
+    <record id="ir_cron_label_full_check" model="ir.cron">
+        <field name="name">Shelf labels: daily check of all the products</field>
+        <field name="model_id" ref="model_product_label_change" />
+        <field name="state">code</field>
+        <field name="code">model._cron_full_check()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field
+            name="nextcall"
+            eval="(DateTime.now() + timedelta(days=1)).replace(hour=1, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"
+        />
+    </record>
+</odoo>

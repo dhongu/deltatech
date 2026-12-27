@@ -1,3 +1,18 @@
+## 19.0.1.1.0 (2026-12-27)
+
+- New queue **Labels to Print**: for each **label store** (locations, categories, price list, language,
+  layout), the shelf label comes in the queue when the price, the name, the reference, the barcode, the
+  taxes or the price per unit of a product change. The changes of the price list rules are followed too,
+  and so are the start and the end of the dated rules, which no document records.
+- A line closes by itself when the value is back to the printed one. The labels are printed from the
+  queue with the wizard of `deltatech_product_labels`, in the language of the store, and marked as printed.
+- The feature is **off** until a label store is started; without a running store nothing is recorded. The
+  saved products and rules are only noted; the prices are computed in small batches by a scheduled action.
+- The **Shelf label with price** layout prints the price per unit of measure and the deposit, when the
+  product has them, and the currency of the chosen price list instead of the one of the product.
+- A label links only products and locations of the company of its store, or shared between companies.
+- Refs #4039.
+
 ## 19.0.1.0.3 (2026-10-23)
 
 - New module icon and main image for the Odoo Apps Store (banner).

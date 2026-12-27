@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_product_label_queue_list" model="ir.ui.view">
+        <field name="name">product.label.queue.list</field>
+        <field name="model">product.label.queue</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="state == 'printed'">
+                <header>
+                    <button name="action_print_labels" type="object" string="Print Labels" class="btn-primary" />
+                    <button name="action_mark_printed" type="object" string="Mark as Printed" />
+                    <button name="action_reprint" type="object" string="Print Again" />
+                </header>
+                <field name="currency_id" column_invisible="1" />
+                <field name="shop_id" />
+                <field name="location_id" optional="show" />
+                <field name="label_name" />
+                <field name="label_code" optional="show" />
+                <field name="label_barcode" optional="hide" />
+                <field name="reason" />
+                <field name="printed_price" optional="show" />
+                <field name="price" />
+                <field name="unit_price" optional="hide" />
+                <field name="deposit" optional="hide" />
+                <field name="change_date" optional="show" />
+                <field name="printed_date" optional="hide" />
+                <field name="printed_uid" optional="hide" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-warning="state == 'to_print'"
+                    decoration-success="state == 'printed'"
+                />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_label_queue_search" model="ir.ui.view">
+        <field name="name">product.label.queue.search</field>
+        <field name="model">product.label.queue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field
+                    name="label_name"
+                    string="Product"
+                    filter_domain="['|', '|', ('label_name', 'ilike', self), ('label_code', 'ilike', self), ('label_barcode', 'ilike', self)]"
+                />
+                <field name="shop_id" />
+                <field name="location_id" />
+                <filter name="to_print" string="To Print" domain="[('state', '=', 'to_print')]" />
+                <filter name="printed" string="Printed" domain="[('state', '=', 'printed')]" />
+                <separator />
+                <filter name="price_changed" string="Price Changed" domain="[('price_changed', '=', True)]" />
+                <filter name="name_changed" string="Name Changed" domain="[('name_changed', '=', True)]" />
+                <filter name="barcode_changed" string="Barcode Changed" domain="[('barcode_changed', '=', True)]" />
+                <filter name="not_printed" string="Not Printed Yet" domain="[('is_printed', '=', False)]" />
+                <group>
+                    <filter name="group_shop" string="Store" context="{'group_by': 'shop_id'}" />
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_product_label_queue" model="ir.actions.act_window">
+        <field name="name">Labels to Print</field>
+        <field name="res_model">product.label.queue</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('shop_id.state', '=', 'running')]</field>
+        <field name="context">{'search_default_to_print': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No label to print</p>
+            <p>
+                The labels come here by themselves when the price, the name or the barcode of a product changes in a
+                running label store.
+            </p>
+        </field>
+    </record>
+
+    <record id="view_product_label_shop_list" model="ir.ui.view">
+        <field name="name">product.label.shop.list</field>
+        <field name="model">product.label.shop</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="warehouse_id" optional="show" />
+                <field name="pricelist_id" />
+                <field name="to_print_count" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'running'"
+                    decoration-muted="state == 'draft'"
+                />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_label_shop_form" model="ir.ui.view">
+        <field name="name">product.label.shop.form</field>
+        <field name="model">product.label.shop</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_start"
+                        type="object"
+                        string="Start: the Labels Are Correct"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_start_print_all"
+                        type="object"
+                        string="Start: Print All Labels"
+                        invisible="state != 'draft'"
+                    />
+                    <button name="action_check_now" type="object" string="Check Now" invisible="state != 'running'" />
+                    <button name="action_stop" type="object" string="Stop" invisible="state != 'running'" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <div class="alert alert-info" role="alert" invisible="not pending_count">
+                    The products of the store are being checked. The list is complete when this message disappears.
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_queue"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-tags"
+                            invisible="state != 'running'"
+                        >
+                            <field name="to_print_count" widget="statinfo" />
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. Downtown Store" /></h1>
+                    </div>
+                    <group>
+                        <group string="Products">
+                            <field name="warehouse_id" />
+                            <field name="location_ids" widget="many2many_tags" />
+                            <field name="categ_ids" widget="many2many_tags" />
+                        </group>
+                        <group string="Label">
+                            <field name="pricelist_id" />
+                            <field name="lang" />
+                            <field name="layout_id" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="active" invisible="1" />
+                            <field name="pending_count" invisible="1" />
+                            <field name="date_checked" invisible="state != 'running'" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_label_shop" model="ir.actions.act_window">
+        <field name="name">Label Stores</field>
+        <field name="res_model">product.label.shop</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a label store</p>
+            <p>The store sets the products, the price list and the language of the shelf labels.</p>
+        </field>
+    </record>
+
+    <record id="product_product_label_view_form" model="ir.ui.view">
+        <field name="name">product.product.label.form.shop</field>
+        <field name="model">product.product.label</field>
+        <field name="inherit_id" ref="deltatech_product_labels.product_product_label_view_form" />
+        <field name="arch" type="xml">
+            <field name="pricelist_id" position="before">
+                <field name="label_shop_id" invisible="not label_shop_id" />
+            </field>
+            <field name="pricelist_id" position="attributes">
+                <attribute name="readonly">label_shop_id</attribute>
+                <attribute name="force_save">1</attribute>
+            </field>
+            <field name="label_shop_id" position="attributes">
+                <attribute name="force_save">1</attribute>
+            </field>
+            <field name="print_only_lots" position="attributes">
+                <attribute name="invisible">label_shop_id</attribute>
+            </field>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_product_label_queue"
+        name="Labels to Print"
+        action="action_product_label_queue"
+        parent="sale.product_menu_catalog"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_product_label_shop"
+        name="Label Stores"
+        action="action_product_label_shop"
+        parent="sale.menu_sale_config"
+        sequence="90"
+    />
+</odoo>
