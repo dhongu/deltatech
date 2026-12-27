@@ -9,6 +9,7 @@
 #       --test-tags=fise_screenshots --stop-after-init
 import unittest
 
+from odoo import Command
 from odoo.tests import tagged
 
 try:
@@ -42,6 +43,20 @@ FILL_NEW_PRODUCT = """async () => {
 }"""
 
 
+# fila Atribute și variante deschisă: butonul de recalculare deschide previzualizarea
+OPEN_WIZARD = """async () => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const selector = "button[name='action_recalculate_variant_reference']";
+    for (let t = 0; t < 10000 && !document.querySelector(selector); t += 200) {
+        await sleep(200);
+    }
+    document.querySelector(selector).click();
+    for (let t = 0; t < 10000 && !document.querySelector('.modal .o_data_row'); t += 200) {
+        await sleep(200);
+    }
+}"""
+
+
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestProductCodeScreenshots(ScreenshotCase or object):
     screenshots_module = "deltatech_product_code"
@@ -72,11 +87,49 @@ class TestProductCodeScreenshots(ScreenshotCase or object):
         # produsul de la pașii 3 și 4: codurile generate la creare
         cls.coded_product = env["product.template"].create({"name": "Filtru de aer", "categ_id": cls.category.id})
         cls.product_action = env.ref("product.product_template_action")
+        # pașii 5-7: referința variantei din rădăcină și codurile valorilor de atribut
+        # fila „Atribute și variante” apare doar cu variantele activate
+        env.ref("base.user_admin").group_ids += env.ref("product.group_product_variant")
+        cls.color = env["product.attribute"].create(
+            {
+                "name": "Culoare",
+                "sequence": 1,
+                "use_in_reference": True,
+                "value_ids": [
+                    Command.create({"name": "Roșu", "reference_code": "R"}),
+                    Command.create({"name": "Albastru", "reference_code": "AL"}),
+                ],
+            }
+        )
+        size = env["product.attribute"].create(
+            {
+                "name": "Mărime",
+                "sequence": 2,
+                "use_in_reference": True,
+                "value_ids": [
+                    Command.create({"name": "S", "reference_code": "S"}),
+                    Command.create({"name": "M", "reference_code": "M"}),
+                ],
+            }
+        )
+        cls.shirt = env["product.template"].create(
+            {
+                "name": "Tricou de lucru",
+                "reference_root": "TL100",
+                "attribute_line_ids": [
+                    Command.create({"attribute_id": a.id, "value_ids": [Command.set(a.value_ids.ids)]})
+                    for a in cls.color + size
+                ],
+            }
+        )
+        # codul schimbat după crearea variantelor: referințele rămân, apar în previzualizare
+        cls.color.value_ids.filtered(lambda v: v.name == "Roșu").reference_code = "RO"
         env.flush_all()
         env.invalidate_all()
 
     def _shots(self):
         product_form = "model=product.template&view_type=form&id="
+        variants_tab = ".o_notebook a[name='variants']"
         return [
             # 1. Categoria cu secvența și opțiunile de cod de bare
             {
@@ -110,6 +163,33 @@ class TestProductCodeScreenshots(ScreenshotCase or object):
                 "name": "04_actiuni_produs.png",
                 "wait": ".o_form_view",
                 "click_btn": ".o_cp_action_menus button",
+                "settle": 2500,
+            },
+            # 5. Atributul cu coduri pe valori
+            {
+                "url": f"id={self.color.id}&model=product.attribute&view_type=form",
+                "name": "05_atribut_coduri.png",
+                "wait": ".o_form_view",
+                "settle": 2500,
+                "highlight": ["div[name='use_in_reference']", "div[name='value_ids']"],
+            },
+            # 6. Fila Atribute și variante: rădăcina referinței
+            {
+                "url": product_form + str(self.shirt.id),
+                "click_btn": variants_tab,
+                "name": "06_radacina_produs.png",
+                "wait": ".o_form_view",
+                "settle": 2500,
+                "highlight": ["div[name='reference_root']", "button[name='action_recalculate_variant_reference']"],
+            },
+            # 7. Previzualizarea recalculării, după schimbarea unui cod
+            {
+                "url": product_form + str(self.shirt.id),
+                "click_btn": variants_tab,
+                "eval": OPEN_WIZARD,
+                "name": "07_recalculare.png",
+                "wait": ".o_form_view",
+                "eval_wait": 2000,
                 "settle": 2500,
             },
         ]

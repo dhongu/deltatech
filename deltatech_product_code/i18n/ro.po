@@ -16,9 +16,60 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/wizard/variant_reference_wizard.py:0
+msgid ""
+"%(product)s: the reference %(code)s would be duplicated. Use different codes"
+" or add the attribute that tells the variants apart."
+msgstr ""
+"%(product)s: referința %(code)s ar fi duplicată. Folosiți coduri diferite "
+"sau adăugați atributul care deosebește variantele."
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/wizard/variant_reference_wizard.py:0
+msgid "%(product)s: values without reference code: %(values)s"
+msgstr "%(product)s: valori fără cod de referință: %(values)s"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid ""
+"All GTIN codes of the GS1 company prefix %(prefix)s are used. Request a new "
+"prefix from GS1."
+msgstr ""
+"Toate codurile GTIN ale prefixului de companie GS1 %(prefix)s sunt folosite."
+" Solicitați un prefix nou la GS1."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__apply
+msgid "Apply"
+msgstr "Aplică"
+
+#. module: deltatech_product_code
+#: model_terms:ir.ui.view,arch_db:deltatech_product_code.variant_reference_wizard_view_form
+msgid "Apply to Selected"
+msgstr "Aplică la cele bifate"
+
+#. module: deltatech_product_code
+#: model:ir.model,name:deltatech_product_code.model_product_attribute_value
+msgid "Attribute Value"
+msgstr "Valoare atribut"
+
+#. module: deltatech_product_code
 #: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__barcode_random
 msgid "Barcode Random"
 msgstr "Cod de bare aleator"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__barcode_source
+msgid "Barcode Source"
+msgstr "Sursă cod de bare"
+
+#. module: deltatech_product_code
+#: model_terms:ir.ui.view,arch_db:deltatech_product_code.variant_reference_wizard_view_form
+msgid "Cancel"
+msgstr "Anulează"
 
 #. module: deltatech_product_code
 #: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__sequence_id
@@ -26,19 +77,132 @@ msgid "Code Sequence"
 msgstr "Secvență cod"
 
 #. module: deltatech_product_code
+#: model:ir.model,name:deltatech_product_code.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,help:deltatech_product_code.field_product_category__gs1_company_prefix
+msgid ""
+"Company prefix received from GS1 (e.g. 594xxxx). The GTIN-13 codes are "
+"allocated in its range."
+msgstr ""
+"Prefixul de companie primit de la GS1 (de ex. 594xxxx). Codurile GTIN-13 se "
+"alocă în plaja lui."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__create_uid
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__create_date
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__old_code
+msgid "Current Reference"
+msgstr "Referința actuală"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_attribute__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_attribute_value__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__display_name
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__res_company__variant_code_separator___
+msgid "Dot (.)"
+msgstr "Punct (.)"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__variant_reference_wizard_line__state__duplicate
+msgid "Duplicate reference"
+msgstr "Referință duplicată"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "Duplicate references: %s"
+msgstr "Referințe duplicate: %s"
+
+#. module: deltatech_product_code
 #: model:ir.actions.server,name:deltatech_product_code.action_find_duplicate
+#: model:ir.actions.server,name:deltatech_product_code.action_find_duplicate_product
 msgid "Find Duplicate"
 msgstr "Găsește duplicat"
 
 #. module: deltatech_product_code
 #: model:ir.actions.server,name:deltatech_product_code.action_force_new_code
+#: model:ir.actions.server,name:deltatech_product_code.action_force_new_code_product
 msgid "Force new internal code"
 msgstr "Forțează un nou cod intern"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__gs1_available_count
+msgid "Free GTIN Codes"
+msgstr "Coduri GTIN libere"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__gs1_company_prefix
+msgid "GS1 Company Prefix"
+msgstr "Prefix de companie GS1"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__product_category__barcode_source__gs1
+msgid "GS1 company prefix"
+msgstr "Prefix de companie GS1"
 
 #. module: deltatech_product_code
 #: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__generate_barcode
 msgid "Generate Barcode"
 msgstr "Generează cod de bare"
+
+#. module: deltatech_product_code
+#: model_terms:ir.ui.view,arch_db:deltatech_product_code.product_template_only_form_view
+msgid "Generate Root"
+msgstr "Generează rădăcina"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__res_company__variant_code_separator__-
+msgid "Hyphen (-)"
+msgstr "Cratimă (-)"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_attribute__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_attribute_value__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_product__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__id
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_product_code
+#: model_terms:ir.ui.view,arch_db:deltatech_product_code.variant_reference_wizard_view_form
+msgid ""
+"Imports and marketplace connectors that match products by Internal Reference will not find the old\n"
+"                    reference after it is changed. The old and new references are logged on the product."
+msgstr ""
+"După schimbare, importurile și conectorii de marketplace care caută "
+"produsele după referința internă nu mai găsesc referința veche. Referințele "
+"vechi și cele noi se notează pe produs."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_template__default_code
+msgid "Internal Reference"
+msgstr "Referință internă"
 
 #. module: deltatech_product_code
 #. odoo-python
@@ -47,10 +211,83 @@ msgid "Internal Reference '%(code)s' already exists on product '%(name)s'!"
 msgstr "Referința internă '%(code)s' există deja la produsul '%(name)s'!"
 
 #. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__product_category__barcode_source__internal
+msgid "Internal prefix"
+msgstr "Prefix intern"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,help:deltatech_product_code.field_product_category__barcode_source
+msgid ""
+"Internal prefix: the barcode is built from the prefix and the internal reference (or a random number).\n"
+"GS1 company prefix: the barcode is the next free GTIN-13 in the range of the GS1 company prefix."
+msgstr ""
+"Prefix intern: codul de bare se formează din prefix și referința internă (sau un număr aleator).\n"
+"Prefix de companie GS1: codul de bare este următorul GTIN-13 liber din plaja prefixului GS1 al companiei."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__write_uid
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__write_date
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,help:deltatech_product_code.field_product_product__variant_reference_generated
+msgid ""
+"Last reference composed from the attribute codes. A different internal "
+"reference was set by hand or by another source and is not overwritten "
+"without confirmation."
+msgstr ""
+"Ultima referință compusă din codurile de atribut. O altă referință internă a"
+" fost pusă de mână sau din altă sursă și nu se suprascrie fără confirmare."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard__line_ids
+msgid "Line"
+msgstr "Linie"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__new_code
+msgid "New Reference"
+msgstr "Referința nouă"
+
+#. module: deltatech_product_code
 #: model_terms:ir.ui.view,arch_db:deltatech_product_code.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:deltatech_product_code.product_template_only_form_view
 msgid "New internal code"
 msgstr ""
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid ""
+"No free code found in the sequence %(sequence)s after the code %(code)s. "
+"Check the next number of the sequence."
+msgstr ""
+"Nu s-a găsit niciun cod liber în secvența %(sequence)s după codul %(code)s. "
+"Verificați următorul număr al secvenței."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__res_company__variant_code_separator__none
+msgid "No separator"
+msgstr "Fără separator"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/wizard/variant_reference_wizard.py:0
+msgid "No variant is selected."
+msgstr "Nu este bifată nicio variantă."
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/wizard/variant_reference_wizard.py:0
+msgid "None of the selected products has a variant reference root."
+msgstr "Niciunul dintre produsele selectate nu are rădăcină de referință."
 
 #. module: deltatech_product_code
 #: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__prefix_barcode
@@ -58,9 +295,23 @@ msgid "Prefix Barcode"
 msgstr "Prefix cod de bare"
 
 #. module: deltatech_product_code
+#: model:ir.model.fields,help:deltatech_product_code.field_product_category__prefix_barcode
+msgid ""
+"Prefixes 20-29 are reserved by GS1 for internal use; 40-44 belong to GS1 "
+"Germany."
+msgstr ""
+"Prefixele 20-29 sunt rezervate de GS1 pentru uz intern; 40-44 aparțin GS1 "
+"Germania."
+
+#. module: deltatech_product_code
 #: model:ir.model,name:deltatech_product_code.model_product_template
 msgid "Product"
 msgstr "Produs"
+
+#. module: deltatech_product_code
+#: model:ir.model,name:deltatech_product_code.model_product_attribute
+msgid "Product Attribute"
+msgstr "Atribut produs"
 
 #. module: deltatech_product_code
 #: model:ir.model,name:deltatech_product_code.model_product_category
@@ -78,47 +329,68 @@ msgid "Products"
 msgstr "Produse"
 
 #. module: deltatech_product_code
-#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__barcode_source
-msgid "Barcode Source"
-msgstr "Sursă cod de bare"
+#. odoo-python
+#: code:addons/deltatech_product_code/wizard/variant_reference_wizard.py:0
+#: model:ir.actions.server,name:deltatech_product_code.action_recalculate_variant_reference_product
+#: model:ir.actions.server,name:deltatech_product_code.action_recalculate_variant_reference_template
+#: model:ir.model,name:deltatech_product_code.model_variant_reference_wizard
+#: model_terms:ir.ui.view,arch_db:deltatech_product_code.product_template_only_form_view
+msgid "Recalculate Variant References"
+msgstr "Recalculează referințele variantelor"
 
 #. module: deltatech_product_code
-#: model:ir.model.fields.selection,name:deltatech_product_code.selection__product_category__barcode_source__internal
-msgid "Internal prefix"
-msgstr "Prefix intern"
+#: model:ir.model,name:deltatech_product_code.model_variant_reference_wizard_line
+msgid "Recalculate Variant References Line"
+msgstr "Linie de recalculare a referințelor"
 
 #. module: deltatech_product_code
-#: model:ir.model.fields.selection,name:deltatech_product_code.selection__product_category__barcode_source__gs1
-msgid "GS1 company prefix"
-msgstr "Prefix de companie GS1"
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_attribute_value__reference_code
+msgid "Reference Code"
+msgstr "Cod de referință"
 
 #. module: deltatech_product_code
-#: model:ir.model.fields,help:deltatech_product_code.field_product_category__barcode_source
+#: model:ir.model.fields,help:deltatech_product_code.field_res_company__variant_code_separator
 msgid ""
-"Internal prefix: the barcode is built from the prefix and the internal reference (or a random number).\n"
-"GS1 company prefix: the barcode is the next free GTIN-13 in the range of the GS1 company prefix."
+"Separator between the reference root of the product and the codes of the "
+"attribute values."
 msgstr ""
-"Prefix intern: codul de bare se formează din prefix și referința internă (sau un număr aleator).\n"
-"Prefix de companie GS1: codul de bare este următorul GTIN-13 liber din plaja prefixului GS1 al companiei."
+"Separatorul dintre rădăcina de referință a produsului și codurile valorilor "
+"de atribut."
 
 #. module: deltatech_product_code
-#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__gs1_company_prefix
-msgid "GS1 Company Prefix"
-msgstr "Prefix de companie GS1"
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "Set a code sequence on the category of %s or type the root."
+msgstr ""
+"Setați o secvență de cod pe categoria produsului %s sau scrieți rădăcina."
 
 #. module: deltatech_product_code
-#: model:ir.model.fields,help:deltatech_product_code.field_product_category__gs1_company_prefix
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__variant_reference_wizard_line__state__manual
+msgid "Set by hand or by another source"
+msgstr "Pusă de mână sau din altă sursă"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,help:deltatech_product_code.field_product_attribute_value__reference_code
 msgid ""
-"Company prefix received from GS1 (e.g. 594xxxx). The GTIN-13 codes are "
-"allocated in its range."
+"Short code used in the internal reference of the variants, e.g. RED or XL."
 msgstr ""
-"Prefixul de companie primit de la GS1 (de ex. 594xxxx). Codurile GTIN-13 se "
-"alocă în plaja lui."
+"Cod scurt folosit în referința internă a variantelor, de exemplu RO sau XL."
 
 #. module: deltatech_product_code
-#: model:ir.model.fields,field_description:deltatech_product_code.field_product_category__gs1_available_count
-msgid "Free GTIN Codes"
-msgstr "Coduri GTIN libere"
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__res_company__variant_code_separator__/
+msgid "Slash (/)"
+msgstr "Bară oblică (/)"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "Some new variants were left without internal reference: %s"
+msgstr "Unele variante noi au rămas fără referință internă: %s"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__state
+msgid "Status"
+msgstr "Stare"
 
 #. module: deltatech_product_code
 #. odoo-python
@@ -127,26 +399,118 @@ msgid "The GS1 company prefix must have between 6 and 11 digits."
 msgstr "Prefixul de companie GS1 trebuie să aibă între 6 și 11 cifre."
 
 #. module: deltatech_product_code
-#. odoo-python
-#: code:addons/deltatech_product_code/models/product.py:0
+#: model:ir.model.fields,help:deltatech_product_code.field_product_attribute__use_in_reference
 msgid ""
-"All GTIN codes of the GS1 company prefix %(prefix)s are used. Request a new "
-"prefix from GS1."
+"The code of the attribute value is added to the internal reference of the "
+"variants of the products that have a reference root. The attribute sequence "
+"gives the order."
 msgstr ""
-"Toate codurile GTIN ale prefixului de companie GS1 %(prefix)s sunt folosite. "
-"Solicitați un prefix nou la GS1."
-
-#. module: deltatech_product_code
-#: model:ir.model.fields,help:deltatech_product_code.field_product_category__prefix_barcode
-msgid "Prefixes 20-29 are reserved by GS1 for internal use; 40-44 belong to GS1 Germany."
-msgstr "Prefixele 20-29 sunt rezervate de GS1 pentru uz intern; 40-44 aparțin GS1 Germania."
+"Codul valorii de atribut se adaugă la referința internă a variantelor "
+"produselor care au rădăcină de referință. Secvența atributului dă ordinea."
 
 #. module: deltatech_product_code
 #. odoo-python
 #: code:addons/deltatech_product_code/models/product.py:0
 msgid ""
-"No free code found in the sequence %(sequence)s after the code %(code)s. "
-"Check the next number of the sequence."
+"The references of these products are built from a reference root and "
+"attribute codes: %s. Use Recalculate Variant References."
 msgstr ""
-"Nu s-a găsit niciun cod liber în secvența %(sequence)s după codul %(code)s. "
-"Verificați următorul număr al secvenței."
+"Referințele acestor produse se compun din rădăcină și coduri de atribut: %s."
+" Folosiți „Recalculează referințele variantelor”."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__variant_reference_wizard_line__state__unchanged
+msgid "Unchanged"
+msgstr "Neschimbată"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_attribute__use_in_reference
+msgid "Use in Variant Reference"
+msgstr "Folosește în referința variantei"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__variant_reference_wizard_line__state__missing_code
+msgid "Value without code"
+msgstr "Valoare fără cod"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__note
+msgid "Values without Code"
+msgstr "Valori fără cod"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "Values without reference code: %s"
+msgstr "Valori fără cod de referință: %s"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__product_id
+msgid "Variant"
+msgstr "Variantă"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_product__variant_reference_generated
+msgid "Variant Reference Generated"
+msgstr "Referință de variantă generată"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_product__reference_root
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_template__reference_root
+msgid "Variant Reference Root"
+msgstr "Rădăcina referinței"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_res_company__variant_code_separator
+msgid "Variant Reference Separator"
+msgstr "Separator în referința variantei"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_product__variant_reference_warning
+#: model:ir.model.fields,field_description:deltatech_product_code.field_product_template__variant_reference_warning
+msgid "Variant Reference Warning"
+msgstr "Avertisment referințe variante"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/wizard/variant_reference_wizard.py:0
+msgid "Variant references recalculated: %s"
+msgstr "Referințe de variante recalculate: %s"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "Variants whose reference differs from the root and the codes: %s"
+msgstr "Variante cu referință diferită de rădăcină și coduri: %s"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,help:deltatech_product_code.field_product_product__reference_root
+#: model:ir.model.fields,help:deltatech_product_code.field_product_template__reference_root
+msgid ""
+"When filled in, the internal reference of each new variant is this root "
+"followed by the codes of its attribute values."
+msgstr ""
+"Când este completată, referința internă a fiecărei variante noi este această"
+" rădăcină urmată de codurile valorilor de atribut."
+
+#. module: deltatech_product_code
+#: model:ir.model.fields.selection,name:deltatech_product_code.selection__variant_reference_wizard_line__state__change
+msgid "Will change"
+msgstr "Se schimbă"
+
+#. module: deltatech_product_code
+#: model:ir.model.fields,field_description:deltatech_product_code.field_variant_reference_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Asistent"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "duplicate reference %(code)s"
+msgstr "referință duplicată %(code)s"
+
+#. module: deltatech_product_code
+#. odoo-python
+#: code:addons/deltatech_product_code/models/product.py:0
+msgid "values without reference code: %s"
+msgstr "valori fără cod de referință: %s"
