@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_delivery_document" inherit_id="stock.report_delivery_document">
+        <!-- before the list of the quantities that remain to be delivered -->
+        <xpath expr="//t[@t-set='backorders']" position="before">
+            <t t-set="x_company" t-value="o.company_id" />
+            <!-- the quantity of the moves: reserved before the validation, delivered after it -->
+            <t t-set="x_moves" t-value="o.move_ids.filtered(lambda m: m.state != 'cancel' and m.quantity)" />
+            <t t-set="x_uoms" t-value="x_moves.product_uom if not x_company.x_hide_slip_quantity else []" />
+            <t t-set="x_weight" t-value="0" />
+            <!-- stock_delivery (the module that adds the carrier) already prints the shipping weight, at the top -->
+            <t
+                t-if="not x_company.x_hide_slip_weight and not ('carrier_id' in o._fields and o.shipping_weight)"
+                t-set="x_weight"
+                t-value="sum(x_moves.mapped(lambda m: m.product_uom._compute_quantity(m.quantity, m.product_id.uom_id) * m.product_id.weight))"
+            />
+            <t
+                t-set="x_packages"
+                t-value="len(o.move_line_ids.result_package_id) if not x_company.x_hide_slip_packages else 0"
+            />
+            <div t-if="x_uoms or x_weight or x_packages" class="mt-3" name="delivery_slip_totals">
+                <div t-if="x_uoms" name="total_quantity">
+                    <strong>Total quantity:</strong>
+                    <t t-foreach="x_uoms" t-as="x_uom">
+                        <span class="text-nowrap"><span
+                                t-out="sum(x_moves.filtered(lambda m: m.product_uom == x_uom).mapped('quantity'))"
+                                t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"
+                            /> <span t-out="x_uom.name" /></span><t t-if="not x_uom_last">, </t>
+                    </t>
+                </div>
+                <div t-if="x_weight" name="total_weight">
+                    <strong>Total weight:</strong>
+                    <span
+                        t-out="x_weight"
+                        t-options="{'widget': 'float', 'decimal_precision': 'Stock Weight'}"
+                    /> <span t-out="x_moves[0].product_id.weight_uom_name" />
+                </div>
+                <div t-if="x_packages" name="total_packages">
+                    <strong>Number of packages:</strong>
+                    <span t-out="x_packages" />
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@name='signature']" position="after">
+            <div
+                t-if="not o.signature and not o.company_id.x_hide_slip_signatures"
+                class="row mt-5"
+                style="page-break-inside: avoid;"
+                name="delivery_slip_signatures"
+            >
+                <div class="col-6">
+                    <strong>Handed over by</strong>
+                    <div class="mt-3"><span>Name:</span> <span t-out="'_' * 30" /></div>
+                    <div class="mt-3"><span>Date:</span> <span t-out="'_' * 30" /></div>
+                    <div class="mt-3"><span>Signature:</span> <span t-out="'_' * 30" /></div>
+                </div>
+                <div class="col-6">
+                    <strong>Received by</strong>
+                    <div class="mt-3"><span>Name:</span> <span t-out="'_' * 30" /></div>
+                    <div class="mt-3"><span>Date:</span> <span t-out="'_' * 30" /></div>
+                    <div class="mt-3"><span>Signature:</span> <span t-out="'_' * 30" /></div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

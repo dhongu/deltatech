@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.delivery.slip.totals</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='shipping_setting_container']" position="inside">
+                <setting id="x_hide_slip_quantity" company_dependent="1" help="Do not print the total quantity per unit of measure on the delivery slip">
+                    <field name="x_hide_slip_quantity" />
+                </setting>
+                <setting id="x_hide_slip_weight" company_dependent="1" help="Do not print the total weight of the products on the delivery slip">
+                    <field name="x_hide_slip_weight" />
+                </setting>
+                <setting id="x_hide_slip_packages" company_dependent="1" help="Do not print the number of packages on the delivery slip">
+                    <field name="x_hide_slip_packages" />
+                </setting>
+                <setting id="x_hide_slip_signatures" company_dependent="1" help="Do not print the block for the names, dates and signatures at the end of the delivery slip">
+                    <field name="x_hide_slip_signatures" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
