@@ -81,6 +81,12 @@ Configuration
    Receipts** account (5125 "Sume în curs de decontare") on the payment
    methods of the bank / card journal. The company card journal can be
    set on the employee (*Settings* tab, **Company Card Journal**).
+7. In *Accounting > Configuration > Settings*, section **Expenses
+   Deduction**, choose what happens when an advance is given to an
+   employee who did not justify the previous one (warning, the default,
+   or blocking) and who receives the activities for the overdue
+   advances. The public holidays are the ones of the company working
+   schedule (*Public Holidays*, or the global time off of the schedule).
 
 Usage
 =====
@@ -133,11 +139,58 @@ without a receipt and without VAT. On validation it is booked as Dr 625
 of the header; several lines can cover several trips. The account (625
 by default) comes from the report.
 
+**Justification deadline.** Choose the **Advance Type**; for a travel or
+a protocol action, fill in the **Return / End Date** (also after the
+advance was given). The **Justification Deadline** is 4 working days
+from the advance in the locality, 3 from the return for a travel, 4 from
+the end of a protocol action. After it, the report has a red banner,
+appears under the **Deadline Exceeded** filter and the responsible user
+receives an activity, closed when the report is validated.
+
+**New advance over an unjustified one.** If the employee has another
+open advance or a debit balance on 542, the draft report shows it.
+Depending on the company setting, the advance is given with a note in
+the chatter or refused; the cases allowed by law are checked as
+**Exception (art. 30)**, with a reason.
+
 Changelog
 =========
 
 Changelog
 =========
+
+20.0.3.10.0 (2026-12-28)
+------------------------
+
+Forward-port of 19.0.3.13.0.
+
+- **Justification deadline** of the cash advance (Decree 209/1976 art.
+  29), from the new **Advance Type**: 4 working days from the advance
+  for expenses in the locality, 3 from the return for a travel, 4 from
+  the end of a protocol action. Weekends and the public holidays of the
+  company working schedule are not counted. The overdue advances have a
+  banner, a **Deadline Exceeded** filter and a daily activity for the
+  responsible user.
+- **New advance over an unjustified one** (art. 30): when the employee
+  has another open advance or a debit balance on 542, the expense report
+  shows a warning. The company can choose to block the new advance
+  instead (*Accounting > Configuration > Settings > Expenses
+  Deduction*), except for the cases allowed by law, checked on the
+  report with their reason.
+- The expense report has a chatter. The advances existing on update get
+  no deadline until their type is chosen.
+
+20.0.3.9.1 (2026-12-23)
+-----------------------
+
+- Fix: an advance in foreign currency revalued at month end
+  (``l10n_ro_currency_revaluation``) is now settled against its revalued
+  amount. Before, the expense report booked the exchange difference from
+  the rate of the advance: the gain or loss was recorded twice and 542
+  kept a balance in company currency (#4844). Reports validated earlier
+  are not changed. If an advance is entered after the revaluation of its
+  month, redo that revaluation first: cancel it, delete it, create a new
+  one.
 
 20.0.3.9.0 (2026-12-08)
 -----------------------

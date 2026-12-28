@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_advance_deadline" model="mail.activity.type">
+        <field name="name">Advance not justified</field>
+        <field name="icon">schedule</field>
+        <field name="delay_count">0</field>
+        <field name="res_model">deltatech.expenses.deduction</field>
+    </record>
+
+    <record id="ir_cron_advance_deadline" model="ir.cron">
+        <field name="name">Expenses Deduction: advances not justified in time</field>
+        <field name="model_id" ref="model_deltatech_expenses_deduction" />
+        <field name="state">code</field>
+        <field name="code">model._cron_advance_deadline()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>
