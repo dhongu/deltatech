@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="scheduled_report_preview_view_form" model="ir.ui.view">
+        <field name="name">scheduled.report.preview.form</field>
+        <field name="model">scheduled.report.preview</field>
+        <field name="arch" type="xml">
+            <form>
+                <p class="text-muted">What you can read. The other users receive the records they can read.</p>
+                <field name="body" readonly="1" />
+                <footer>
+                    <button string="Close" special="cancel" class="btn-primary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

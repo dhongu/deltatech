@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="scheduled_report_view_form" model="ir.ui.view">
+        <field name="name">scheduled.report.form</field>
+        <field name="model">scheduled.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_send_now" type="object" string="Send Now" class="btn-primary" confirm="Send the report to all its recipients now?" invisible="not id" />
+                    <button name="action_preview" type="object" string="Preview" />
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. Overdue invoices" /></h1>
+                    </div>
+                    <group>
+                        <group string="Content" name="content">
+                            <field name="import_filter_id" options="{'no_create': True, 'no_open': True}" />
+                            <field name="model" />
+                            <field name="date_field" widget="field_selector" options="{'model': 'model', 'follow_relations': False, 'allow_properties': False}" required="period" placeholder="Date field" />
+                            <field name="period" invisible="not date_field" />
+                            <field name="group_field" widget="field_selector" options="{'model': 'model', 'follow_relations': False, 'allow_properties': False}" />
+                            <field name="group_field_is_date" invisible="1" />
+                            <field name="group_interval" invisible="not group_field_is_date" />
+                            <field name="sort_field" widget="field_selector" options="{'model': 'model', 'follow_relations': False, 'allow_properties': False}" />
+                            <field name="sort_desc" invisible="not sort_field" />
+                        </group>
+                        <group string="Schedule" name="schedule">
+                            <field name="frequency" />
+                            <field name="weekday" invisible="frequency != 'weekly'" required="frequency == 'weekly'" />
+                            <field name="month_day" invisible="frequency != 'monthly'" />
+                            <field name="hour" widget="float_time" invisible="frequency == 'cron'" />
+                            <field name="cron_expression" placeholder="0 8 * * 1-5" invisible="frequency != 'cron'" required="frequency == 'cron'" />
+                            <field name="tz" />
+                            <field name="next_run" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Recipients" name="recipients">
+                            <group>
+                                <group string="With their own access rights">
+                                    <field name="recipient_user_ids" widget="many2many_tags" options="{'no_create': True}" />
+                                    <field name="send_to_responsible" />
+                                    <field name="responsible_field" widget="field_selector" options="{'model': 'model', 'follow_relations': False, 'allow_properties': False}" invisible="not send_to_responsible" required="send_to_responsible" />
+                                </group>
+                                <group string="With the access rights of a user">
+                                    <field name="run_user_id" options="{'no_create': True}" readonly="1" groups="!base.group_system" />
+                                    <field name="run_user_id" options="{'no_create': True}" groups="base.group_system" />
+                                    <field name="recipient_partner_ids" widget="many2many_tags" context="{'show_email': True}" />
+                                    <field name="recipient_emails" placeholder="manager@example.com, office@example.com" />
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Format">
+                                    <field name="format_table" />
+                                    <field name="format_xlsx" />
+                                    <field name="format_pdf" />
+                                    <field name="skip_empty" />
+                                </group>
+                                <group string="Message">
+                                    <field name="note" nolabel="1" colspan="2" placeholder="Text shown above the table" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Filter" name="filter">
+                            <field name="domain" widget="domain" options="{'model': 'model', 'in_dialog': True}" />
+                        </page>
+                        <page string="Columns" name="columns">
+                            <button name="action_reset_columns" type="object" string="Take the columns of the list" class="btn-link" icon="fa-refresh" />
+                            <field name="column_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="model" column_invisible="1" />
+                                    <field name="field_label" />
+                                    <field name="field_name" widget="field_selector" options="{'model': 'model', 'follow_relations': False, 'allow_properties': False}" />
+                                    <field name="name" placeholder="Name of the field" />
+                                    <field name="total" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sending Log" name="log">
+                            <field name="log_ids" readonly="1" context="{'hide_report': True}" />
+                        </page>
+                        <page string="Other" name="other">
+                            <group>
+                                <field name="user_id" groups="deltatech_scheduled_report.group_scheduled_report_manager" />
+                                <field name="company_id" groups="base.group_multi_company" placeholder="All companies" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="scheduled_report_view_list" model="ir.ui.view">
+        <field name="name">scheduled.report.list</field>
+        <field name="model">scheduled.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="model" />
+                <field name="frequency" />
+                <field name="next_run" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="scheduled_report_view_search" model="ir.ui.view">
+        <field name="name">scheduled.report.search</field>
+        <field name="model">scheduled.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="user_id" />
+                <filter name="my" string="My Reports" domain="[('user_id', '=', uid)]" />
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+                <group>
+                    <filter name="group_model" string="List of" context="{'group_by': 'model'}" />
+                    <filter name="group_user" string="Owner" context="{'group_by': 'user_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_scheduled_report" model="ir.actions.act_window">
+        <field name="name">Scheduled Reports</field>
+        <field name="res_model">scheduled.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Send a list by e-mail, on a schedule</p>
+            <p>Choose a list, a period and the recipients: each user receives only what they can read.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_scheduled_report_root"
+        name="Scheduled Reports"
+        web_icon="deltatech_scheduled_report,static/description/icon.png"
+        groups="group_scheduled_report_user"
+        sequence="250"
+    />
+    <menuitem id="menu_scheduled_report" name="Reports" parent="menu_scheduled_report_root" action="action_scheduled_report" sequence="10" />
+    <menuitem id="menu_scheduled_report_log" parent="menu_scheduled_report_root" action="action_scheduled_report_log" sequence="20" />
+</odoo>
