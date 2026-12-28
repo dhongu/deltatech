@@ -137,7 +137,9 @@ registry.category("web_tour.tours").add("deltatech_pos_stock_block_offline", {
             start(),
             ProductScreen.clickDisplayedProduct(PRODUCT),
             setQuantity("4"),
-            OfflineUtil.setOfflineMode(),
+            // Without the "Connection Lost" dialog of the register: it opens at the first failed
+            // synchronisation, at an unpredictable moment, and covers the next button
+            OfflineUtil.setOfflineMode(true),
             ProductScreen.clickPayButton(),
             warningIs("The stock could not be checked on the server"),
             PaymentScreen.clickPaymentMethod("Cash"),
