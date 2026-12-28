@@ -233,7 +233,8 @@ Capturile EN pentru `readme/USAGE.md` au aceleași nume, în `static/description
 
 - De explicat casierului că linia suplimentară a produselor vândute nu se adaugă manual și nu
   trebuie ștearsă separat: urmează singură produsul principal.
-- După actualizarea la 20.0.1.1.0, sesiunile POS deschise trebuie reîncărcate.
+- După actualizarea la 20.0.1.1.0 sau la o versiune mai nouă (inclusiv 20.0.1.1.1), sesiunile POS
+  deschise trebuie reîncărcate.
 - Disponibilitatea în POS a produsului suplimentar este cea mai frecventă cauză a „liniei care nu
   apare”.
 - Diferența față de comenzile de vânzare: în POS nu se aplică **Procent suplimentar**.
