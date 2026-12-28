@@ -16,6 +16,31 @@
                         string="Convert again at the current rate"
                     />
                 </div>
+                <div
+                    class="alert alert-info"
+                    role="status"
+                    invisible="not sale_source_currency_id or sale_customer_rate &lt;= 0"
+                >
+                    <div class="d-inline-block me-4">
+                        Total in the currency of the sales order:
+                        <field name="sale_source_amount_total" class="oe_inline fw-bold" />
+                    </div>
+                    <div class="d-inline-block me-4">
+                        Untaxed amount:
+                        <field name="sale_source_amount_untaxed" class="oe_inline" />
+                    </div>
+                    <div class="d-inline-block me-4">
+                        Tax:
+                        <field name="sale_source_amount_tax" class="oe_inline" />
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="after">
+                <field
+                    name="sale_source_price_unit"
+                    optional="hide"
+                    column_invisible="not parent.sale_source_currency_id"
+                />
             </xpath>
             <field name="delivery_date" position="after">
                 <field name="sale_source_currency_id" invisible="1" />

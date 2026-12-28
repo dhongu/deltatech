@@ -22,7 +22,11 @@ Key Features
 4.  **Down Payments**:
     *   The final invoice deducts the down payment at the amount of its invoice, without converting it again, and adds a base adjustment line for the difference between the two rates. Post the down payment invoice first: a draft one is deducted too, but without the adjustment line.
 
-5.  **Cross-Module Integration**:
+5.  **Totals in the Order Currency**:
+    *   The invoice shows the untaxed amount, the tax and the total in the order currency, and an optional **Price in Order Currency** column on the lines.
+    *   Two company options, off by default (*Accounting > Configuration > Settings > Currencies*), print the exchange rate and the totals in the order currency below the legal totals of the invoice.
+
+6.  **Cross-Module Integration**:
     *   Seamlessly integrates with both the **Sales** and **Accounting** modules to ensure a consistent data flow.
 
 Usage

@@ -19,9 +19,9 @@ Sale Invoice Currency
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_currency/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-43%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_currency
-    :alt: 4 automated tests · 75% code coverage
+    :alt: 43 automated tests · 87% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -76,7 +76,16 @@ Key Features
      payment invoice first: a draft one is deducted too, but without the
      adjustment line.
 
-5. **Cross-Module Integration**:
+5. **Totals in the Order Currency**:
+
+   - The invoice shows the untaxed amount, the tax and the total in the
+     order currency, and an optional **Price in Order Currency** column
+     on the lines.
+   - Two company options, off by default (*Accounting > Configuration >
+     Settings > Currencies*), print the exchange rate and the totals in
+     the order currency below the legal totals of the invoice.
+
+6. **Cross-Module Integration**:
 
    - Seamlessly integrates with both the **Sales** and **Accounting**
      modules to ensure a consistent data flow.
@@ -102,6 +111,19 @@ Usage
 
 Changelog
 =========
+
+20.0.0.2.0 (2026-12-28)
+-----------------------
+
+- An invoice created from orders in another currency shows the untaxed
+  amount, the tax and the total in the order currency, at the **Customer
+  Rate**, and the lines have an optional **Price in Order Currency**
+  column.
+- The printed invoice can show, below the legal totals, the rate used
+  (``1 EUR = 5.0968 RON``, with its date unless the rate was typed by
+  hand) and the totals in the order currency. Each one is an option of
+  the company, off by default: *Accounting > Configuration > Settings >
+  Currencies*.
 
 20.0.0.1.0 (2026-12-25)
 -----------------------
