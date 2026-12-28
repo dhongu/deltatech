@@ -34,3 +34,13 @@ employee; after validation, the employee's 542 balance is zero.
 **Per diem.** A line of type *Per Diem* is the per diem of a trip, without a receipt and without VAT. On
 validation it is booked as Dr 625 = Cr 542 with the employee as partner, in the same entry as the per diem
 of the header; several lines can cover several trips. The account (625 by default) comes from the report.
+
+**Justification deadline.** Choose the **Advance Type**; for a travel or a protocol action, fill in the
+**Return / End Date** (also after the advance was given). The **Justification Deadline** is 4 working days
+from the advance in the locality, 3 from the return for a travel, 4 from the end of a protocol action.
+After it, the report has a red banner, appears under the **Deadline Exceeded** filter and the responsible
+user receives an activity, closed when the report is validated.
+
+**New advance over an unjustified one.** If the employee has another open advance or a debit balance on 542,
+the draft report shows it. Depending on the company setting, the advance is given with a note in the
+chatter or refused; the cases allowed by law are checked as **Exception (art. 30)**, with a reason.

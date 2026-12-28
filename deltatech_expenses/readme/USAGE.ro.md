@@ -33,3 +33,13 @@ avansul, chitanțele, diurna și diferența se introduc în valută, iar fiecare
 chitanță la data ei, diurna și diferența la data decontului — OMFP 1802/2014 pct. 319). La validare
 542 se închide în valută, iar soldul rămas în lei se înregistrează ca diferență de curs:
 Dr 665 = Cr 542 (nefavorabilă) sau Dr 542 = Cr 765 (favorabilă).
+
+**Termenul de justificare.** Alegeți **Tip avans**; la deplasare sau protocol, completați **Data întoarcerii /
+încheierii** (și după acordarea avansului). **Termenul de justificare** este de 4 zile lucrătoare de la avans
+în localitate, 3 de la întoarcere la deplasare, 4 de la încheierea acțiunii de protocol. După el, decontul are
+o bandă roșie, apare la filtrul **Termen depășit**, iar responsabilul primește o activitate, închisă la
+validarea decontului.
+
+**Avans nou peste unul nejustificat.** Dacă angajatul are alt avans deschis sau sold debitor pe 542, decontul în
+Ciornă o arată. După setarea companiei, avansul se acordă cu o notă în istoric sau se refuză; cazurile permise de
+lege se bifează la **Excepție (art. 30)**, cu motivul lor.

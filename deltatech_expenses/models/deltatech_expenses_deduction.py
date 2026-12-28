@@ -9,7 +9,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 
 class DeltatechExpensesDeduction(models.Model):
     _name = "deltatech.expenses.deduction"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = "Expenses Deduction"
     _order = "date_expense desc, id desc"
     _rec_name = "number"
@@ -587,6 +587,10 @@ class DeltatechExpensesDeduction(models.Model):
             "expenses_line_ids",
             "voucher_ids",
             "payment_ids",
+            "advance_type",
+            "date_return",
+            "art30_exception",
+            "art30_exception_reason",
         }
 
     def _get_advance_locked_fields(self):
@@ -603,6 +607,8 @@ class DeltatechExpensesDeduction(models.Model):
             "employee_id",
             "company_id",
             "currency_id",
+            "art30_exception",
+            "art30_exception_reason",
         }
 
     def _check_workflow_write(self, vals):
@@ -767,6 +773,7 @@ class DeltatechExpensesDeduction(models.Model):
         self = self.sudo()
         self._check_settlement_mode()
         for expenses in self:
+            expenses._check_unjustified_advance()
             if not expenses.number or expenses.number == "/":
                 sequence = self.env.ref("deltatech_expenses.sequence_expenses_deduction")
                 name = sequence.next_by_id()
@@ -1320,6 +1327,7 @@ class DeltatechExpensesDeduction(models.Model):
             expenses._close_542_exchange_difference(date_expense, expenses_vals.get("move_id"), advance_lines)
 
             expenses.write(expenses_vals)
+            expenses._close_deadline_activity()
 
     def _get_542_revaluation_difference(self, advance_lines):
         """Diferența de curs deja înregistrată pe avans de reevaluarea lunară (`l10n_ro_currency_revaluation`,

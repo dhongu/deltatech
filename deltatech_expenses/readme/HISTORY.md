@@ -1,3 +1,15 @@
+## 19.0.3.13.0 (2026-12-28)
+
+- **Justification deadline** of the cash advance (Decree 209/1976 art. 29), from the new **Advance Type**: 4
+  working days from the advance for expenses in the locality, 3 from the return for a travel, 4 from the end of a
+  protocol action. Weekends and the public holidays of the company working schedule are not counted. The overdue
+  advances have a banner, a **Deadline Exceeded** filter and a daily activity for the responsible user.
+- **New advance over an unjustified one** (art. 30): when the employee has another open advance or a debit balance
+  on 542, the expense report shows a warning. The company can choose to block the new advance instead
+  (*Accounting > Configuration > Settings > Expenses Deduction*), except for the cases allowed by law, checked on
+  the report with their reason.
+- The expense report has a chatter. The advances existing on update get no deadline until their type is chosen.
+
 ## 19.0.3.12.9 (2026-12-23)
 
 - Fix: an advance in foreign currency revalued at month end (`l10n_ro_currency_revaluation`) is now

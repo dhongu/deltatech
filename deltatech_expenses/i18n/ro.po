@@ -567,6 +567,7 @@ msgstr "Cheltuieli"
 #: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction_line__expenses_deduction_id
 #: model:ir.ui.menu,name:deltatech_expenses.menu_deltatech_expenses_deduction
 #: model_terms:ir.ui.view,arch_db:deltatech_expenses.view_deltatech_expenses_deduction_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.res_config_settings_view_form
 msgid "Expenses Deduction"
 msgstr "Decont Cheltuieli"
 
@@ -1304,3 +1305,330 @@ msgstr "Diurnă"
 #: code:addons/deltatech_expenses/models/deltatech_expenses_deduction.py:0
 msgid "Select an expense account for the per diem line %s."
 msgstr "Alegeți un cont de cheltuieli pentru linia de diurnă %s."
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_advance_deadline.py:0
+msgid ""
+"%(employee)s did not justify the previous advance (%(info)s), so a new advance cannot be given (Decree 209/1976 art. "
+"30). Settle the previous advance first or, in the cases allowed by law, check the exception and fill in its reason."
+msgstr ""
+"%(employee)s nu a justificat avansul anterior (%(info)s), deci nu i se poate acorda un avans nou (Decretul 209/1976 "
+"art. 30). Decontați întâi avansul anterior sau, în cazurile permise de lege, bifați excepția și completați motivul."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_ids
+msgid "Activities"
+msgstr "Activități"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Marcaj excepție activitate"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_state
+msgid "Activity State"
+msgstr "Stare activitate"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictogramă tip activitate"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__advance_type
+msgid "Advance Type"
+msgstr "Tip avans"
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_advance_deadline.py:0
+msgid "Advance given although %(employee)s did not justify the previous advance (%(info)s)."
+msgstr "Avans acordat deși %(employee)s nu a justificat avansul anterior (%(info)s)."
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_advance_deadline.py:0
+msgid ""
+"Advance given as an exception (Decree 209/1976 art. 30), with a previous advance not justified (%(info)s). Reason: "
+"%(reason)s"
+msgstr ""
+"Avans acordat ca excepție (Decretul 209/1976 art. 30), cu un avans anterior nejustificat (%(info)s). Motiv: %(reason)s"
+
+#. module: deltatech_expenses
+#: model:mail.activity.type,name:deltatech_expenses.mail_activity_type_advance_deadline
+msgid "Advance not justified"
+msgstr "Avans nejustificat"
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_advance_deadline.py:0
+msgid "Advance not justified by %(employee)s, deadline %(date)s"
+msgstr "Avans nejustificat de %(employee)s, termen %(date)s"
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.view_deltatech_expenses_deduction_filter
+msgid "Advances not justified in time"
+msgstr "Avansuri nejustificate la termen"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields.selection,name:deltatech_expenses.selection__res_company__expenses_unjustified_advance_policy__block
+msgid "Blocking"
+msgstr "Blocare"
+
+#. module: deltatech_expenses
+#: model:ir.model,name:deltatech_expenses.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: deltatech_expenses
+#: model:ir.model,name:deltatech_expenses.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__justify_overdue
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.view_deltatech_expenses_deduction_filter
+msgid "Deadline Exceeded"
+msgstr "Termen depășit"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__art30_exception
+msgid ""
+"Decree 209/1976 art. 30 allows a new advance before the previous one is justified only when a travel is extended, for "
+"several protocol actions in the same period, or for tickets with a reserved seat."
+msgstr ""
+"Decretul 209/1976 art. 30 permite un avans nou înainte de justificarea celui anterior doar la prelungirea delegației, "
+"pentru mai multe acțiuni de protocol în aceeași perioadă sau pentru bilete cu loc rezervat."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__art30_exception
+msgid "Exception (art. 30)"
+msgstr "Excepție (art. 30)"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__art30_exception_reason
+msgid "Exception Reason"
+msgstr "Motivul excepției"
+
+#. module: deltatech_expenses
+#: model:ir.actions.server,name:deltatech_expenses.ir_cron_advance_deadline_ir_actions_server
+msgid "Expenses Deduction: advances not justified in time"
+msgstr "Decont cheltuieli: avansuri nejustificate la termen"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields.selection,name:deltatech_expenses.selection__deltatech_expenses_deduction__advance_type__local
+msgid "Expenses in the locality"
+msgstr "Cheltuieli în localitate"
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_advance_deadline.py:0
+msgid "Fill in the reason of the exception (Decree 209/1976 art. 30) for the new advance of %(employee)s."
+msgstr "Completați motivul excepției (Decretul 209/1976 art. 30) pentru avansul nou al angajatului %(employee)s."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Pictogramă Font awesome, de ex. fa-tasks"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogramă"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictograma unei activități de excepție."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__date_justify_deadline
+msgid "Justification Deadline"
+msgstr "Termen de justificare"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__justify_reminder_deadline
+msgid "Justify Reminder Deadline"
+msgstr "Termenul pentru care s-a creat activitatea"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__date_justify_deadline
+msgid ""
+"Last day to justify the advance. Saturdays, Sundays and the public holidays of the company working schedule are not "
+"counted."
+msgstr ""
+"Ultima zi pentru justificarea avansului. Nu se numără sâmbetele, duminicile și sărbătorile legale din programul de "
+"lucru al companiei."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Termenul activității mele"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_res_company__expenses_unjustified_advance_policy
+#: model:ir.model.fields,field_description:deltatech_expenses.field_res_config_settings__expenses_unjustified_advance_policy
+msgid "New Advance with an Unjustified One"
+msgstr "Avans nou peste unul nejustificat"
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.res_config_settings_view_form
+msgid "New advance with an unjustified one"
+msgstr "Avans nou peste unul nejustificat"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Termenul următoarei activități"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_summary
+msgid "Next Activity Summary"
+msgstr "Rezumatul următoarei activități"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipul următoarei activități"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_res_company__expenses_deadline_user_id
+#: model:ir.model.fields,field_description:deltatech_expenses.field_res_config_settings__expenses_deadline_user_id
+msgid "Overdue Advances Responsible"
+msgstr "Responsabil avansuri cu termen depășit"
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.res_config_settings_view_form
+msgid "Overdue advances"
+msgstr "Avansuri cu termen depășit"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction_line__type
+msgid ""
+"Per Diem: no receipt, no VAT; on validation it is booked as Dr per diem account = Cr 542, with the employee as "
+"partner."
+msgstr ""
+"Diurnă: fără chitanță, fără TVA; la validare se înregistrează Dr cont diurnă = Cr 542, cu angajatul ca partener."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields.selection,name:deltatech_expenses.selection__deltatech_expenses_deduction__advance_type__protocol
+msgid "Protocol"
+msgstr "Protocol"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_res_company__expenses_deadline_user_id
+#: model:ir.model.fields,help:deltatech_expenses.field_res_config_settings__expenses_deadline_user_id
+msgid ""
+"Receives an activity for each advance not justified in time. Without it, the activity goes to the user who approved "
+"the advance."
+msgstr ""
+"Primește o activitate pentru fiecare avans nejustificat la termen. Dacă lipsește, activitatea merge la utilizatorul "
+"care a aprobat avansul."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__activity_user_id
+msgid "Responsible User"
+msgstr "Utilizator responsabil"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__date_return
+msgid "Return / End Date"
+msgstr "Data întoarcerii / încheierii"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__advance_type
+msgid ""
+"Sets the justification deadline (Decree 209/1976 art. 29): 4 working days from the advance for expenses in the "
+"locality, 3 working days from the return for a travel or for expenses outside the locality, 4 working days from the "
+"end of a protocol action."
+msgstr ""
+"Stabilește termenul de justificare (Decretul 209/1976 art. 29): 4 zile lucrătoare de la avans pentru cheltuieli în "
+"localitate, 3 zile lucrătoare de la întoarcere pentru deplasări sau cheltuieli în afara localității, 4 zile lucrătoare"
+" de la încheierea unei acțiuni de protocol."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stare pe baza activităților\n"
+"Întârziată: termenul a trecut\n"
+"Astăzi: termenul este astăzi\n"
+"Planificată: activități viitoare."
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.view_deltatech_expenses_deduction_form
+msgid "The advance was not justified in time: the deadline was"
+msgstr "Avansul nu a fost justificat la termen: termenul a fost"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__date_return
+msgid ""
+"The day the employee returned from the travel, or the last day of the protocol action. Without it, the deadline cannot"
+" be calculated."
+msgstr ""
+"Ziua în care angajatul s-a întors din deplasare sau ultima zi a acțiunii de protocol. Fără ea, termenul nu se poate "
+"calcula."
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.view_deltatech_expenses_deduction_form
+msgid "The employee did not justify the previous advance (Decree 209/1976 art. 30):"
+msgstr "Angajatul nu a justificat avansul anterior (Decretul 209/1976 art. 30):"
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_deduction.py:0
+msgid "The generated receipt does not match the gross amount of line %s."
+msgstr "Chitanța generată nu se potrivește cu suma brută a liniei %s."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields.selection,name:deltatech_expenses.selection__deltatech_expenses_deduction__advance_type__travel
+msgid "Travel"
+msgstr "Deplasare"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_deltatech_expenses_deduction__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipul activității de excepție de pe înregistrare."
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,field_description:deltatech_expenses.field_deltatech_expenses_deduction__unjustified_advance_info
+msgid "Unjustified Advance Info"
+msgstr "Avansuri nejustificate"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields.selection,name:deltatech_expenses.selection__res_company__expenses_unjustified_advance_policy__warn
+msgid "Warning"
+msgstr "Avertizare"
+
+#. module: deltatech_expenses
+#: model:ir.model.fields,help:deltatech_expenses.field_res_company__expenses_unjustified_advance_policy
+#: model:ir.model.fields,help:deltatech_expenses.field_res_config_settings__expenses_unjustified_advance_policy
+msgid ""
+"What happens when an advance is given to an employee who did not justify the previous one (Decree 209/1976 art. 30): a"
+" warning on the expense report, or the advance is refused unless the exception allowed by law is checked."
+msgstr ""
+"Ce se întâmplă când se acordă un avans unui angajat care nu l-a justificat pe cel anterior (Decretul 209/1976 art. "
+"30): o avertizare pe decont sau refuzul avansului, dacă nu e bifată excepția permisă de lege."
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.res_config_settings_view_form
+msgid "When the employee did not justify the previous advance (Decree 209/1976 art. 30)"
+msgstr "Când angajatul nu a justificat avansul anterior (Decretul 209/1976 art. 30)"
+
+#. module: deltatech_expenses
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses.res_config_settings_view_form
+msgid "Who receives the activity for the advances not justified in time; if empty, the user who approved the advance"
+msgstr ""
+"Cine primește activitatea pentru avansurile nejustificate la termen; dacă e gol, utilizatorul care a aprobat avansul"
+
+#. module: deltatech_expenses
+#. odoo-python
+#: code:addons/deltatech_expenses/models/deltatech_expenses_advance_deadline.py:0
+msgid "balance on 542: %(amount)s"
+msgstr "sold pe 542: %(amount)s"
