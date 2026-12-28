@@ -118,6 +118,15 @@ Features
     names the inventory.
   - Validating or cancelling the inventory removes the lock.
 
+- **Blind Count**:
+
+  - Option *Blind Count* on the inventory document, off by default. The
+    users who count do not see the on hand quantity and the difference
+    on the inventory, and the printed count sheet does not show them
+    either.
+  - *Finish Count* freezes the counted quantities, so that the
+    differences are checked before the validation.
+
 - **Inventory Management Functions**:
 
   - Filtering by location, rack, or product.
@@ -159,7 +168,9 @@ Usage
 
 2. Configure inventory parameters (locations, products, etc.). Check
    *Lock Locations* to stop all the moves in and out of these locations,
-   and of their children, while you count.
+   and of their children, while you count. Check *Blind Count* to hide
+   the on hand quantity and the difference from the users who count. The
+   inventory administrators still see them.
 
    |Lock Locations on a new inventory document|
 
@@ -171,7 +182,17 @@ Usage
 
    |Delivery refused by the inventory in progress|
 
-4. Count products and update quantities in the system.
+4. Count products and update quantities in the system. In a blind count,
+   all the counted quantities start from zero and the printed count
+   sheet has no on hand quantity.
+
+   |Blind count, as seen by the user who counts|
+
+   When the count is complete, press *Finish Count*. The inventory
+   becomes *Count Finished*, its lines can no longer be changed and the
+   differences are visible. *Resume Count*, for the inventory
+   administrators, opens the count again. The step is optional, except
+   for a blind count, where every line must also be marked *Is Ok*.
 
 5. Use the **Check** function to verify the inventory.
 
@@ -192,9 +213,25 @@ Usage
 
 .. |Lock Locations on a new inventory document| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_inventory/static/description/en/02_new_document.png
 .. |Delivery refused by the inventory in progress| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_inventory/static/description/en/16_locked_transfer.png
+.. |Blind count, as seen by the user who counts| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_stock_inventory/static/description/en/17_blind_count.png
 
 Changelog
 =========
+
+20.0.2.12.0 (2026-12-28)
+------------------------
+
+- New option *Blind Count* on the inventory document, off by default:
+  until the count is finished, the on hand quantity and the difference
+  are hidden from the users who are not inventory administrators, the
+  count sheet is printed without them for everybody, and the counted
+  quantities start from zero (Refs #4030).
+- New button *Finish Count* and new state *Count Finished*, between the
+  count and the validation: the lines can no longer be changed, added or
+  deleted and the location lock stays. An inventory administrator can
+  resume the count. The step is optional, except for a blind count,
+  which cannot be validated without it and cannot be finished while it
+  has lines not marked *Is Ok*.
 
 20.0.2.11.0 (2026-12-28)
 ------------------------

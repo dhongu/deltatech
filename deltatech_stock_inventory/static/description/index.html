@@ -100,6 +100,10 @@ cost only for a product that has no valued stock yet.</li>
 <li class="small">Option <em>Lock Locations</em> on the inventory document, off by default. While the inventory is in progress, the
 moves in and out of its locations and of their children are refused, with a message that names the inventory.</li>
 <li class="small">Validating or cancelling the inventory removes the lock.</li>
+</ul></div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Blind Count</span><div><ul class="ps-3 mt-1 mb-0">
+<li class="small">Option <em>Blind Count</em> on the inventory document, off by default. The users who count do not see the on hand
+quantity and the difference on the inventory, and the printed count sheet does not show them either.</li>
+<li class="small"><em>Finish Count</em> freezes the counted quantities, so that the differences are checked before the validation.</li>
 </ul></div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Inventory Management Functions</span><div><ul class="ps-3 mt-1 mb-0">
 <li class="small">Filtering by location, rack, or product.</li>
 <li class="small">Marking inventory lines as "OK" for verification.</li>
@@ -119,7 +123,8 @@ moves in and out of its locations and of their children are refused, with a mess
 <li>Create a new inventory document from the <strong>Inventory</strong> menu.</li>
 <li>Configure inventory parameters (locations, products, etc.).
    Check <em>Lock Locations</em> to stop all the moves in and out of these locations, and of their children,
-   while you count.</li>
+   while you count. Check <em>Blind Count</em> to hide the on hand quantity and the difference from the users
+   who count. The inventory administrators still see them.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -148,19 +153,45 @@ moves in and out of its locations and of their children are refused, with a mess
   </div>
 </div>
 <ol start="4">
-<li>Count products and update quantities in the system.</li>
-<li>Use the <strong>Check</strong> function to verify the inventory.</li>
-<li>Validate the inventory to create stock moves and update valuation. The lock is removed when the
-   inventory is validated or cancelled. Then validate again the refused transfers.</li>
-<li>Optionally, enable the display of manual location fields (Rack/Row/Shelf/Case) from settings if you are not using "putaway" rules.</li>
-<li>View stock broken down by warehouse directly in the product Kanban view. The warehouses are
-   listed alphabetically by name, or in the order of the Warehouses list when <em>Kanban stock by
-   warehouse sequence</em> is checked in the settings.</li>
-<li>Use barcode scanning for faster operation.</li>
+<li>Count products and update quantities in the system. In a blind count, all the counted quantities
+   start from zero and the printed count sheet has no on hand quantity.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Blind count, as seen by the user who counts" src="en/17_blind_count.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Blind count, as seen by the user who counts</span>
+  </div>
+</div>
+<p>When the count is complete, press <em>Finish Count</em>. The inventory becomes <em>Count Finished</em>, its lines can no
+   longer be changed and the differences are visible. <em>Resume Count</em>, for the inventory
+   administrators, opens the count again. The step is optional, except for a blind count, where every
+   line must also be marked <em>Is Ok</em>.
+5. Use the <strong>Check</strong> function to verify the inventory.
+6. Validate the inventory to create stock moves and update valuation. The lock is removed when the
+   inventory is validated or cancelled. Then validate again the refused transfers.
+7. Optionally, enable the display of manual location fields (Rack/Row/Shelf/Case) from settings if you are not using "putaway" rules.
+8. View stock broken down by warehouse directly in the product Kanban view. The warehouses are
+   listed alphabetically by name, or in the order of the Warehouses list when <em>Kanban stock by
+   warehouse sequence</em> is checked in the settings.
+9. Use barcode scanning for faster operation.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.12.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-28)</span></h2>
+<ul>
+<li>New option <em>Blind Count</em> on the inventory document, off by default: until the count is finished, the
+  on hand quantity and the difference are hidden from the users who are not inventory administrators,
+  the count sheet is printed without them for everybody, and the counted quantities start from zero
+  (Refs #4030).</li>
+<li>New button <em>Finish Count</em> and new state <em>Count Finished</em>, between the count and the validation: the lines
+  can no longer be changed, added or deleted and the location lock stays. An inventory administrator can resume the
+  count. The step is optional, except for a blind count, which cannot be validated without it and
+  cannot be finished while it has lines not marked <em>Is Ok</em>.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.11.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-28)</span></h2>
 <ul>
 <li>New option <em>Lock Locations</em> on the inventory document, off by default: while the inventory is <em>In
@@ -238,13 +269,6 @@ moves in and out of its locations and of their children are refused, with a mess
   the canceled quantity stayed on the quant and a later <em>Apply</em> from the standard adjustment screen
   posted it into a new validated inventory. Quants also counted by another inventory in progress
   are left untouched (#4115).</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.2.10.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-16)</span></h2>
-<ul>
-<li><em>Cancel Inventory</em> / <em>Set to Draft</em> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">action_cancel_draft</code>) now refuses a validated inventory
-  adjustment. Called through RPC on a done document, it deleted the count lines and set the
-  document to draft, which then allowed deleting it while its done stock moves stayed in place,
-  without any link to the inventory document. Correct a validated inventory with a new one (#4114).</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

@@ -44,6 +44,17 @@ class TestInventoryCancelQuants(TransactionCase):
         self.assertFalse(self.quant.inventory_id)
         self.assertFalse(self.quant.inventory_line_id)
 
+    def test_cancel_finished_count_clears_pending_count(self):
+        inventory = self._inventory()
+        inventory.line_ids.product_qty = 12
+        inventory.action_finish_count()
+
+        inventory.action_cancel_draft()
+
+        self.assertEqual(inventory.state, "draft")
+        self.assertFalse(inventory.line_ids)
+        self.assertFalse(self.quant.inventory_quantity_set)
+
     def test_apply_after_cancel_does_not_post_discarded_count(self):
         inventory = self._inventory()
         inventory.line_ids.product_qty = 12
@@ -83,6 +94,8 @@ class TestInventoryCancelQuants(TransactionCase):
         )
         line.product_qty = 15
         self.assertEqual(self.quant.inventory_quantity, 15)
+        # și după terminarea numărării celuilalt inventar
+        other.action_finish_count()
 
         inventory.action_cancel_draft()
 

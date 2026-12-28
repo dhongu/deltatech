@@ -24,7 +24,9 @@ class StockLocation(models.Model):
         """
         # sudo: blocarea se aplică și utilizatorilor fără drepturi pe documentele de inventar
         inventories = (
-            self.env["stock.inventory"].sudo().search([("state", "=", "confirm"), ("lock_locations", "=", True)])
+            self.env["stock.inventory"]
+            .sudo()
+            .search([("state", "in", ("confirm", "counted")), ("lock_locations", "=", True)])
         )
         result = {}
         if not inventories:
