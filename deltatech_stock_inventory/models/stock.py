@@ -98,7 +98,14 @@ class StockInventory(models.Model):
                 line.unlink()
 
     def action_new_for_not_ok(self):
-        new_inv = self.copy({"line_ids": False, "state": "confirm"})
+        new_inv = self.copy(
+            {
+                "line_ids": False,
+                "state": "confirm",
+                # cele două documente numără locații comune: nu trebuie să se blocheze reciproc
+                "split_inventory_id": (self.split_inventory_id or self).id,
+            }
+        )
         for line in self.line_ids:
             if not line.is_ok:
                 line.write({"inventory_id": new_inv.id})

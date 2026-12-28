@@ -749,6 +749,57 @@ msgid "New"
 msgstr ""
 
 #. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__lock_locations
+msgid "Lock Locations"
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__lock_locations
+msgid ""
+"While the inventory is in progress, the transfers in and out of its "
+"locations and of their children are refused, for all the products. Without "
+"locations, all the internal and transit locations of the company are locked."
+" Validating or cancelling the inventory removes the lock."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__split_inventory_id
+msgid "Split From"
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__split_inventory_id
+msgid ""
+"First inventory from which the not counted lines were moved to this one. The"
+" inventories split from each other do not lock each other."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_move_line.py:0
+msgid ""
+"Location %(location)s is locked by the inventory %(inventory)s, which is in "
+"progress."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_move_line.py:0
+msgid ""
+"Products can be moved in or out of it after the inventory is validated or "
+"cancelled."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"Location %(location)s is already locked by the inventory %(inventory)s. "
+"Validate or cancel that inventory, or start this one without locking the "
+"locations."
+msgstr ""
+
+#. module: deltatech_stock_inventory
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
 msgid "New inventory for Not Ok"
 msgstr ""

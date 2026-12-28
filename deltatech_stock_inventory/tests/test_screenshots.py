@@ -203,15 +203,56 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
         shot.update(extra)
         return shot
 
-    def _capture(self, shots):
+    def _capture(self, shots, **kwargs):
         self.env.flush_all()
-        self.capture_screenshots(shots)
+        self.capture_screenshots(shots, **kwargs)
         self.env.invalidate_all()
+
+    def _locked_picking_shot(self, name):
+        """Livrare rezervată din locația inventarului; click pe Validare deschide mesajul de refuz."""
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.wh.out_type_id.id,
+                "location_id": self.loc_wh.id,
+                "location_dest_id": self.env.ref("stock.stock_location_customers").id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.surub.id,
+                            "uom_id": self.surub.uom_id.id,
+                            "product_uom_qty": 4,
+                            "location_id": self.loc_wh.id,
+                            "location_dest_id": self.env.ref("stock.stock_location_customers").id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        picking.action_assign()
+        return {
+            "url": f"id={picking.id}&model=stock.picking&view_type=form",
+            "name": name,
+            "wait": ".o_form_view",
+            "click_btn": "button[name='button_validate']:visible",
+            "wait_after": ".modal",
+            "settle": 2000,
+        }
+
+    def test_capture_usage(self):
+        """Capturile EN pentru readme/USAGE.md: opțiunea de blocare și livrarea refuzată."""
+        self.inv.write({"name": "Annual inventory", "lock_locations": True})
+        self._capture(
+            [self._form(self.inv, "02_new_document.png", highlight=["div[name='lock_locations']"])], lang="en_US"
+        )
+        self.inv.action_start()
+        self._capture([self._locked_picking_shot("16_locked_transfer.png")], lang="en_US")
 
     def test_capture_fise(self):
         inv = self.inv
 
-        # Faza 1 — documentul în ciornă
+        # Faza 1 — documentul în ciornă, cu blocarea locațiilor bifată
+        inv.lock_locations = True
         self._capture(
             [
                 self._form(
@@ -220,6 +261,7 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
                     highlight=[
                         "div[name='location_ids']",
                         "div[name='prefill_counted_quantity']",
+                        "div[name='lock_locations']",
                         "button[name='action_start']",
                     ],
                 ),
@@ -240,6 +282,11 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
                 self.report_shot(REPORT_POSITION, inv, "04_lista_numarare_pdf.png"),
             ]
         )
+
+        # livrarea din locația blocată e refuzată, cu numele inventarului
+        self._capture([self._locked_picking_shot("18_livrare_blocata.png")])
+        # fără rezervarea ei în capturile următoare (stocul liber din kanban)
+        self.env["stock.picking"].search([("picking_type_id", "=", self.wh.out_type_id.id)]).action_cancel()
 
         # Faza 3 — numărat: minus Șurub M8, plus Vopsea albă 5L, Diblu rămâne nenumărat
         lines = {line.product_id: line for line in inv.line_ids}
