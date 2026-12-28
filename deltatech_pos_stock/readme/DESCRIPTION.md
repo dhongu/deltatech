@@ -11,5 +11,8 @@ Key features:
   transfers, manufacturing).
 - Products with nothing left show the quantity in red; adding one to the order raises a
   warning but does not block the sale.
+- Optionally, per register: refuse the payment when the stock is not enough. The server checks
+  the stock when the payment is opened and again when it is validated, and the register lists
+  the products, the quantity on the order and the quantity left. Off by default.
 - Compatible with the Odoo 20 POS (Owl 3).
 - Only displays stock for storable products.

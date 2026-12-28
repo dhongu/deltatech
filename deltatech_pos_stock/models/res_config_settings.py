@@ -9,3 +9,4 @@ class ResConfigSettings(models.TransientModel):
     pos_stock_badge_quantity = fields.Selection(
         related="pos_config_id.stock_badge_quantity", readonly=False, required=True
     )
+    pos_stock_block = fields.Boolean(related="pos_config_id.stock_block", readonly=False)
