@@ -5,7 +5,7 @@
 {
     "name": "Expenses Deduction",
     "summary": "Cash advances settled with an expense report (account 542)",
-    "version": "19.0.3.12.9",
+    "version": "19.0.3.13.0",
     "category": "Accounting & Finance",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
@@ -28,7 +28,9 @@
         "views/report_expenses.xml",
         "views/account_journal_view.xml",
         "views/hr_employee_view.xml",
+        "views/res_config_settings_view.xml",
         "data/data.xml",
+        "data/advance_deadline.xml",
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Mature",

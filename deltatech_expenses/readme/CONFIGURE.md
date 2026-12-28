@@ -14,3 +14,7 @@
    **Outstanding Payments** and an **Outstanding Receipts** account (5125 "Sume în curs de
    decontare") on the payment methods of the bank / card journal. The company card journal can be
    set on the employee (*Settings* tab, **Company Card Journal**).
+7. In *Accounting > Configuration > Settings*, section **Expenses Deduction**, choose what happens when an
+   advance is given to an employee who did not justify the previous one (warning, the default, or blocking)
+   and who receives the activities for the overdue advances. The public holidays are the ones of the
+   company working schedule (*Public Holidays*, or the global time off of the schedule).

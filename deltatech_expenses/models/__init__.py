@@ -13,3 +13,9 @@ from . import account_voucher
 from . import account_journal
 
 from . import hr_employee
+
+from . import deltatech_expenses_advance_deadline
+
+from . import res_company
+
+from . import res_config_settings

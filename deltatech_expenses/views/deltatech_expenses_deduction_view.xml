@@ -49,6 +49,15 @@
                         invisible="not no_payment_moves"
                     />
                 </header>
+                <field name="justify_overdue" invisible="1" />
+                <div class="alert alert-danger mb-0" role="alert" invisible="not justify_overdue">
+                    The advance was not justified in time: the deadline was
+                    <field name="date_justify_deadline" class="oe_inline" readonly="1" />
+                </div>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not unjustified_advance_info">
+                    The employee did not justify the previous advance (Decree 209/1976 art. 30):
+                    <field name="unjustified_advance_info" class="oe_inline" />
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <!-- fișa 542 a angajatului: doar contabilitatea citește notele contabile -->
@@ -120,6 +129,28 @@
                         <group>
                             <field name="date_advance" readonly="state != 'draft'" invisible="no_payment_moves" />
                             <field name="date_expense" readonly="state not in ['draft', 'advance']" />
+                            <field
+                                name="advance_type"
+                                readonly="state not in ['draft', 'advance']"
+                                invisible="advance &lt;= 0 or no_payment_moves"
+                            />
+                            <field
+                                name="date_return"
+                                readonly="state not in ['draft', 'advance']"
+                                invisible="advance &lt;= 0 or no_payment_moves or advance_type not in ['travel', 'protocol']"
+                            />
+                            <field name="date_justify_deadline" invisible="not date_justify_deadline" />
+                            <field
+                                name="art30_exception"
+                                readonly="state != 'draft'"
+                                invisible="not unjustified_advance_info and not art30_exception"
+                            />
+                            <field
+                                name="art30_exception_reason"
+                                readonly="state != 'draft'"
+                                invisible="not art30_exception"
+                                required="art30_exception"
+                            />
                         </group>
                         <group>
                             <field
@@ -337,6 +368,7 @@
                         </page>
                     </notebook>
                 </sheet>
+                <chatter />
             </form>
         </field>
     </record>
@@ -393,6 +425,8 @@
                 <field name="date_expense" />
                 <field name="employee_id" />
                 <field name="amount" />
+                <field name="justify_overdue" column_invisible="1" />
+                <field name="date_justify_deadline" optional="show" decoration-danger="justify_overdue" />
                 <field name="currency_id" groups="base.group_multi_currency" optional="show" />
                 <field
                     name="state"
@@ -414,6 +448,13 @@
                 <filter name="state_new" domain="[('state','=','draft')]" string="New" help="New Expenses Deduction" />
                 <filter name="state_advance" domain="[('state','=','advance')]" string="Advance" />
                 <filter name="state_done" domain="[('state','=','done')]" string="Done" />
+                <separator/>
+                <filter
+                    name="justify_overdue"
+                    domain="[('state', '=', 'advance'), ('date_justify_deadline', '&lt;', 'today')]"
+                    string="Deadline Exceeded"
+                    help="Advances not justified in time"
+                />
                 <separator/>
                 <filter name="my_expenses" domain="[('employee_id.user_id', '=', uid)]" string="My Expenses" />
                 <group>
