@@ -65,7 +65,31 @@ class TestContent(ScheduledReportCase):
         self.report.column_ids = [Command.clear(), Command.create({"field_name": "create_date"})]
         self.assertTrue(self._sheet().cell(2, 1).is_date)
 
+    def test_pdf_template(self):
+        """The header shows the company of the "Run As" user and the table has no links."""
+        company = self.env["res.company"].create({"name": "Second company"})
+        self.agent.write({"company_ids": [Command.link(company.id)], "company_id": company.id})
+        self.report.company_id = False
+        report = self.report.sudo()._with_rights_of(self.agent)
+        content, _type = (
+            report.env["ir.actions.report"]
+            .sudo()
+            ._render_qweb_html(
+                "deltatech_scheduled_report.action_report_scheduled_report",
+                report.ids,
+                data={"table": report._get_table()},
+            )
+        )
+        html = content.decode()
+        self.assertIn("Beta &lt;b&gt;", html)
+        self.assertNotIn("/odoo/res.partner/", html)
+        self.assertIn(self.author.company_id.name, html)
+        self.assertNotIn(company.name, html)
+
     def test_pdf(self):
+        engine = self.env["ir.actions.report"]._get_pdf_engine()
+        if self.env["ir.actions.report"].get_pdf_engine_state(engine) == "install":
+            self.skipTest("There is no PDF engine on this system")
         report = self.report.sudo()._with_rights_of(self.author).with_context(force_report_rendering=True)
         with self.allow_pdf_render():
             content = report._render_pdf(report._get_table())

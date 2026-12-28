@@ -56,27 +56,36 @@ Date minime pentru demo:
    care preia filtrul, gruparea și sortarea unei căutări salvate.
 3. Alegeți câmpul din **Perioada se aplică pe** și apoi **Perioadă** (ex. „Săptămâna aceasta”). Perioada
    se mută singură odată cu data trimiterii.
-4. Opțional, alegeți **Grupare după** (un nivel, cu subtotaluri) și **Sortare după**.
+4. Opțional, alegeți **Grupare după** (un nivel, cu subtotaluri). La un câmp de tip dată apare și
+   **Interval**: zi, săptămână, lună sau an.
+5. Opțional, alegeți **Sortare după** și bifați **Descrescător** pentru ordinea inversă.
 
 ### Pasul 2 — Coloanele și filtrul
 
 1. În tabul **Coloane** sunt preluate coloanele vizibile ale listei. Le puteți adăuga, șterge, reordona
    sau redenumi, iar la cele numerice puteți bifa **Total**.
-2. În tabul **Filtru** restrângeți înregistrările.
+2. Butonul **Preia coloanele listei** înlocuiește coloanele din raport cu cele vizibile acum în listă.
+3. În tabul **Filtru** restrângeți înregistrările.
 
 ### Pasul 3 — Programarea
 
-Alegeți frecvența, ora și fusul orar. Câmpul **Următoarea trimitere** arată când pleacă raportul. La
-raportul lunar, în lunile mai scurte se folosește ultima zi a lunii.
+1. Alegeți frecvența. În funcție de ea, completați:
+   - **În fiecare zi** sau **De luni până vineri**: doar ora;
+   - **În fiecare săptămână**: **Ziua săptămânii** (obligatorie) și ora;
+   - **În fiecare lună**: **Ziua lunii** și ora; în lunile mai scurte se folosește ultima zi a lunii;
+   - **Expresie cron**: expresia cu 5 câmpuri, în locul orei, ex. `0 8 * * 1-5`.
+2. Alegeți fusul orar. Câmpul **Următoarea trimitere** arată când pleacă raportul.
 
 ### Pasul 4 — Destinatarii și formatul
 
 1. **Utilizatori**: fiecare primește raportul cu propriile drepturi, în limba și fusul lui orar.
 2. **Trimite responsabilului**: fiecare responsabil (ex. agentul de vânzări) primește doar rândurile lui.
+   Alegeți și **Câmpul responsabilului** (obligatoriu): un câmp al listei care indică un utilizator.
 3. **Contacte** și **Alte adrese**: primesc ce poate vedea utilizatorul din **Rulează ca**, fără linkuri
    spre Odoo.
 4. Alegeți formatele: **Tabel în e-mail**, **XLSX**, **PDF**. Cu **Trimite doar dacă nu e gol**, un raport
    fără înregistrări nu se trimite.
+5. Opțional, în grupul **Mesaj**, scrieți textul afișat deasupra tabelului.
 
 ### Pasul 5 — Verificarea și trimiterea
 
@@ -129,6 +138,10 @@ Ce rămâne manual: definirea raportului și urmărirea trimiterilor eșuate.
 | Mesaj în discuția raportului: „Raportul nu a putut fi trimis…” | Cel puțin un destinatar este blocat sau trimiterea a eșuat | Un manager deschide **Jurnal de trimiteri**, filtrul **Netrimise**, și citește motivul |
 | „Uh-oh! You’ve got some company inconsistencies here:” la salvare (mesaj standard Odoo, netradus) | Un utilizator destinatar sau cel din **Rulează ca** nu are acces la compania raportului | Dați-i acces la companie, alegeți alt utilizator sau goliți compania raportului |
 | „Destinatarul nu are adresă de e-mail.” | Adresa lipsește din fișa utilizatorului sau a contactului | Completați adresa |
+| „Raportul nu are destinatari.” la **Trimite acum** | Nu este completat niciun destinatar | Adăugați utilizatori, contacte sau adrese, ori bifați **Trimite responsabilului** |
+| „Alegeți câmpul dată pe care se aplică perioada.” | Este aleasă o perioadă, dar nu și câmpul dată | Completați **Perioada se aplică pe** sau goliți perioada |
+| „Filtrul raportului nu este valid: …” | Filtrul folosește un câmp sau o valoare care nu există în listă | Corectați filtrul din tabul **Filtru** |
+| „Raportul trebuie să ruleze cu drepturile unui utilizator intern.” | În **Rulează ca** este un utilizator de portal sau utilizatorul de sistem | Alegeți un utilizator intern |
 | „Expresia cron … nu este validă.” | Expresia nu are 5 câmpuri numerice sau data nu există niciodată | Corectați, ex. `0 8 * * 1-5` |
 | Jurnalul arată „Predat cozii de e-mail”, dar mesajul nu ajunge | Serverul de e-mail de ieșire | Verificați mesajul în lista tehnică de e-mailuri |
 

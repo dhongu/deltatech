@@ -85,9 +85,7 @@
                     <div class="page">
                         <h3 t-out="o.name" />
                         <p t-if="o.note" style="white-space:pre-line;" t-out="o.note" />
-                        <t t-call="deltatech_scheduled_report.table" t-if="table['count']">
-                            <t t-set="record_url" t-value="False" />
-                        </t>
+                        <t t-call="deltatech_scheduled_report.table" t-if="table['count']" record_url="False" />
                         <p t-else="">There are no records.</p>
                     </div>
                 </t>
