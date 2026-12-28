@@ -76,23 +76,29 @@ class DeltatechExpensesDeduction(models.Model):
         "company_id",
     )
     def _compute_date_justify_deadline(self):
+        to_compute = {}
         for expenses in self:
             start = expenses.date_advance if expenses.advance_type == "local" else expenses.date_return
             days = self._JUSTIFY_WORKING_DAYS.get(expenses.advance_type)
             # termenul e al avansului de pe decont: fără note de plată, avansul nu trece prin decont
             has_advance = expenses.advance > 0 and not expenses.no_payment_moves
             if has_advance and days and start:
-                expenses.date_justify_deadline = expenses._add_working_days(start, days)
+                company = expenses.company_id or self.env.company
+                to_compute.setdefault(company, []).append((expenses, start, days))
             else:
                 expenses.date_justify_deadline = False
+        for company, items in to_compute.items():
+            # o singură căutare a sărbătorilor pe firmă, pentru toate deconturile ei
+            starts = [start for _expenses, start, _days in items]
+            tz, leaves = self._get_public_holidays(company, min(starts), max(starts) + timedelta(days=60))
+            for expenses, start, days in items:
+                expenses.date_justify_deadline = self._add_working_days(start, days, tz, leaves)
 
-    def _add_working_days(self, start, days):
-        """The date after `days` working days from `start`, which is not counted."""
-        self.ensure_one()
-        company = self.company_id or self.env.company
+    @api.model
+    def _get_public_holidays(self, company, date_from, date_to):
+        """The time zone of the company working schedule and its public holidays, as UTC intervals."""
         # sudo: angajatul nu are neapărat drept de citire pe programul de lucru al companiei
         calendar = company.sudo().resource_calendar_id
-        tz = pytz.timezone(calendar.tz or self.env.user.tz or "UTC")
         leaves = (
             self.env["resource.calendar.leaves"]
             .sudo()
@@ -101,18 +107,24 @@ class DeltatechExpensesDeduction(models.Model):
                     ("resource_id", "=", False),
                     ("company_id", "in", (False, company.id)),
                     ("calendar_id", "in", (False, calendar.id)),
-                    ("date_to", ">=", datetime.combine(start, time.min)),
-                    ("date_from", "<=", datetime.combine(start + timedelta(days=60), time.max)),
+                    ("date_to", ">=", datetime.combine(date_from, time.min)),
+                    ("date_from", "<=", datetime.combine(date_to, time.max)),
                 ]
             )
         )
+        tz = pytz.timezone(calendar.tz or self.env.user.tz or "UTC")
+        return tz, [(leave.date_from, leave.date_to) for leave in leaves]
+
+    @api.model
+    def _add_working_days(self, start, days, tz, leaves):
+        """The date after `days` working days from `start`, which is not counted."""
 
         def is_working_day(day):
             if day.weekday() >= 5:
                 return False
             # o zi e sărbătoare dacă intervalul acoperă amiaza ei, în fusul orar al programului
             noon = tz.localize(datetime.combine(day, time(12))).astimezone(pytz.utc).replace(tzinfo=None)
-            return not any(leave.date_from <= noon <= leave.date_to for leave in leaves)
+            return not any(date_from <= noon <= date_to for date_from, date_to in leaves)
 
         day = start
         while days:

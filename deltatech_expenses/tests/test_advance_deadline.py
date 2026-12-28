@@ -2,6 +2,7 @@
 # See README.rst file on addons root folder for license details
 
 from datetime import date, datetime, timedelta
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import UserError
@@ -169,6 +170,27 @@ class TestAdvanceDeadline(ExpensesCommon):
         deduction._cron_advance_deadline()
         self.assertFalse(deduction.justify_overdue)
         self.assertFalse(self._activities(deduction))
+
+    def test_holidays_are_searched_once_for_all_the_advances(self):
+        self.env["resource.calendar.leaves"].create(
+            {
+                "name": "Holiday",
+                "company_id": self.company.id,
+                "date_from": datetime(2026, 3, 8, 22, 0, 0),
+                "date_to": datetime(2026, 3, 9, 21, 59, 59),
+            }
+        )
+        starts = [date(2026, 3, 5), date(2026, 3, 5), date(2026, 6, 1)]
+        deductions = self.env["deltatech.expenses.deduction"].union(
+            *[self._deduction(date_advance=start) for start in starts]
+        )
+        leaves_class = self.env.registry["resource.calendar.leaves"]
+        with patch.object(leaves_class, "search", autospec=True, side_effect=leaves_class.search) as search:
+            deductions._compute_date_justify_deadline()
+        self.assertEqual(search.call_count, 1)
+        self.assertEqual(
+            deductions.mapped("date_justify_deadline"), [date(2026, 3, 12), date(2026, 3, 12), date(2026, 6, 5)]
+        )
 
     # --- avans nou peste unul nejustificat (art. 30) ---
 
