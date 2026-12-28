@@ -1,0 +1,1013 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_scheduled_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 08:50+0000\n"
+"PO-Revision-Date: 2026-12-28 08:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "%s (copy)"
+msgstr "%s (copie)"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "A scheduled report cannot be read with superuser rights."
+msgstr "Un raport programat nu poate fi citit cu drepturi de superutilizator."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__access_user_id
+msgid "Access Rights Of"
+msgstr "Cu drepturile lui"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_needaction
+msgid "Action Needed"
+msgstr "Acțiune necesară"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "All companies"
+msgstr "Toate companiile"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_search
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_attachment_count
+msgid "Attachment Count"
+msgstr "Număr de atașamente"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report_log__state__blocked
+msgid "Blocked by access rights"
+msgstr "Blocat de drepturi"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__body
+msgid "Body"
+msgstr "Conținut"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.actions.act_window,help:deltatech_scheduled_report.action_scheduled_report
+msgid ""
+"Choose a list, a period and the recipients: each user receives only what "
+"they can read."
+msgstr ""
+"Alegeți lista, perioada și destinatarii: fiecare utilizator primește doar ce"
+" are dreptul să vadă."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.constraint,message:deltatech_scheduled_report.constraint_scheduled_report_one_format
+msgid "Choose at least one format of the report."
+msgstr "Alegeți cel puțin un format al raportului."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "Choose the date field on which the period is applied."
+msgstr "Alegeți câmpul dată pe care se aplică perioada."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "Choose the field with the responsible user."
+msgstr "Alegeți câmpul în care se află responsabilul."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_preview_view_form
+msgid "Close"
+msgstr "Închide"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__column_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Columns"
+msgstr "Coloane"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__company_id
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__recipient_partner_ids
+msgid "Contacts"
+msgstr "Contacte"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__run_user_id
+msgid ""
+"Contacts and external addresses receive what this user can read. Only an "
+"administrator can choose another user."
+msgstr ""
+"Contactele și adresele externe primesc ce poate vedea acest utilizator. Doar"
+" un administrator poate alege alt utilizator."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Content"
+msgstr "Conținut"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__import_filter_id
+msgid "Copies the domain, the grouping and the order of a favorite search."
+msgstr "Copiază filtrul, gruparea și sortarea dintr-o căutare favorită."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__create_uid
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__create_uid
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__create_uid
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__create_date
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__create_date
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__create_date
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__create_date
+msgid "Created on"
+msgstr "Creat în"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__cron_expression
+msgid "Cron Expression"
+msgstr "Expresie cron"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__frequency__cron
+msgid "Cron expression"
+msgstr "Expresie cron"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__date
+msgid "Date"
+msgstr "Data"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__group_interval
+msgid "Date Interval"
+msgstr "Interval"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Date field"
+msgstr "Câmp dată"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__group_interval__day
+msgid "Day"
+msgstr "Zi"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__month_day
+msgid "Day of the Month"
+msgstr "Ziua lunii"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__sort_desc
+msgid "Descending"
+msgstr "Descrescător"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__display_name
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__display_name
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__display_name
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__domain
+msgid "Domain"
+msgstr "Filtru"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__send_to_responsible
+msgid "Each responsible user receives only their own records."
+msgstr "Fiecare responsabil primește doar înregistrările lui."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__recipient_user_ids
+msgid ""
+"Each user receives the records they can read, in their language and "
+"timezone."
+msgstr ""
+"Fiecare utilizator primește înregistrările pe care le poate vedea, în limba "
+"și fusul lui orar."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report_log__state__empty
+msgid "Empty, not sent"
+msgstr "Gol, netrimis"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report_column__name
+msgid "Empty: the name of the field, in the language of the recipient."
+msgstr "Gol: numele câmpului, în limba destinatarului."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__frequency__daily
+msgid "Every day"
+msgstr "În fiecare zi"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__frequency__monthly
+msgid "Every month"
+msgstr "În fiecare lună"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__frequency__weekly
+msgid "Every week"
+msgstr "În fiecare săptămână"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report_log__state__failed
+msgid "Failed"
+msgstr "Eșuat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__field_name
+msgid "Field"
+msgstr "Câmp"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Filter"
+msgstr "Filtru"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_follower_ids
+msgid "Followers"
+msgstr "Urmăritori"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Urmăritori (parteneri)"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Format"
+msgstr "Format"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__frequency
+msgid "Frequency"
+msgstr "Frecvență"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__5
+msgid "Friday"
+msgstr "Vineri"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__group_field
+msgid "Group By"
+msgstr "Grupare după"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__group_field_is_date
+msgid "Group Field Is Date"
+msgstr "Gruparea este pe dată"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report_log__state__sent
+msgid "Handed to the mail queue"
+msgstr "Predat cozii de e-mail"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__has_message
+msgid "Has Message"
+msgstr "Are mesaj"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__id
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__id
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__id
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Dacă este bifat, mesajele noi necesită atenția dumneavoastră."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Dacă este bifat, unele mesaje au o eroare de livrare."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__import_filter_id
+msgid "Import a Favorite"
+msgstr "Importă un favorit"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__month_day
+msgid "In the shorter months, the last day of the month is used."
+msgstr "În lunile mai scurte se folosește ultima zi a lunii."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__note
+msgid "Introduction"
+msgstr "Introducere"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__last_30_days
+msgid "Last 30 days"
+msgstr "Ultimele 30 de zile"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__write_uid
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__write_uid
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__write_uid
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__write_date
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__write_date
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__write_date
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__last_month
+msgid "Last month"
+msgstr "Luna trecută"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__last_week
+msgid "Last week"
+msgstr "Săptămâna trecută"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__model
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__model
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_search
+msgid "List of"
+msgstr "Lista de"
+
+#. module: deltatech_scheduled_report
+#: model:res.groups,name:deltatech_scheduled_report.group_scheduled_report_manager
+msgid "Manager"
+msgstr "Manager"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__message
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Message"
+msgstr "Mesaj"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_has_error
+msgid "Message Delivery error"
+msgstr "Eroare de livrare a mesajului"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__cron_expression
+msgid ""
+"Minute, hour, day of the month, month, day of the week (0 = Sunday). For "
+"example 0 8 * * 1-5: Monday to Friday, at 8:00."
+msgstr ""
+"Minut, oră, ziua lunii, luna, ziua săptămânii (0 = duminică). De exemplu 0 8"
+" * * 1-5: de luni până vineri, la 8:00."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__1
+msgid "Monday"
+msgstr "Luni"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__frequency__workdays
+msgid "Monday to Friday"
+msgstr "De luni până vineri"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__group_interval__month
+msgid "Month"
+msgstr "Lună"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_search
+msgid "My Reports"
+msgstr "Rapoartele mele"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Name of the field"
+msgstr "Numele câmpului"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__next_7_days
+msgid "Next 7 days"
+msgstr "Următoarele 7 zile"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__next_run
+msgid "Next Sending"
+msgstr "Următoarea trimitere"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "No"
+msgstr "Nu"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "None"
+msgstr "Fără valoare"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "None of the columns can be read."
+msgstr "Niciuna dintre coloane nu poate fi citită."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_log_view_search
+msgid "Not Sent"
+msgstr "Netrimise"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Număr de acțiuni"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__message_has_error_counter
+msgid "Number of errors"
+msgstr "Număr de erori"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Număr de mesaje care necesită o acțiune"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Număr de mesaje cu eroare de livrare"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__format_xlsx
+msgid "Only for the users who are allowed to export data."
+msgstr "Doar pentru utilizatorii care au dreptul să exporte date."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.mail_body
+msgid "Only the first"
+msgstr "Aici apar doar primele"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__sort_field
+msgid "Order By"
+msgstr "Sortare după"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Other"
+msgstr "Altele"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__recipient_emails
+msgid "Other Addresses"
+msgstr "Alte adrese"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__overdue
+msgid "Overdue (before today)"
+msgstr "Restant (înainte de azi)"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__user_id
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_search
+msgid "Owner"
+msgstr "Proprietar"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__format_pdf
+msgid "PDF"
+msgstr "PDF"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__period
+msgid "Period"
+msgstr "Perioadă"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__date_field
+msgid "Period Applied On"
+msgstr "Perioada se aplică pe"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Preview"
+msgstr "Previzualizare"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "Preview: %s"
+msgstr "Previzualizare: %s"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__recipient
+msgid "Recipient"
+msgstr "Destinatar"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Recipients"
+msgstr "Destinatari"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__record_count
+msgid "Records"
+msgstr "Înregistrări"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__report_id
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__report_id
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_preview__report_id
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_log_view_search
+msgid "Report"
+msgstr "Raport"
+
+#. module: deltatech_scheduled_report
+#: model:ir.ui.menu,name:deltatech_scheduled_report.menu_scheduled_report
+msgid "Reports"
+msgstr "Rapoarte"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__responsible_field
+msgid "Responsible Field"
+msgstr "Câmpul responsabilului"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__run_user_id
+msgid "Run As"
+msgstr "Rulează ca"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__6
+msgid "Saturday"
+msgstr "Sâmbătă"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report_log__source__schedule
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Schedule"
+msgstr "Programare"
+
+#. module: deltatech_scheduled_report
+#: model:ir.actions.report,name:deltatech_scheduled_report.action_report_scheduled_report
+#: model:ir.model,name:deltatech_scheduled_report.model_scheduled_report
+msgid "Scheduled Report"
+msgstr "Raport programat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model,name:deltatech_scheduled_report.model_scheduled_report_column
+msgid "Scheduled Report Column"
+msgstr "Coloană de raport programat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model,name:deltatech_scheduled_report.model_scheduled_report_preview
+msgid "Scheduled Report Preview"
+msgstr "Previzualizare raport programat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model,name:deltatech_scheduled_report.model_scheduled_report_log
+msgid "Scheduled Report Sending"
+msgstr "Trimitere de raport programat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.actions.act_window,name:deltatech_scheduled_report.action_scheduled_report
+#: model:ir.ui.menu,name:deltatech_scheduled_report.menu_scheduled_report_root
+#: model:res.groups.privilege,name:deltatech_scheduled_report.res_groups_privilege_scheduled_report
+msgid "Scheduled Reports"
+msgstr "Rapoarte programate"
+
+#. module: deltatech_scheduled_report
+#: model:ir.actions.server,name:deltatech_scheduled_report.ir_cron_scheduled_report_ir_actions_server
+msgid "Scheduled Reports: send the due reports"
+msgstr "Rapoarte programate: trimite rapoartele scadente"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Send Now"
+msgstr "Trimite acum"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__skip_empty
+msgid "Send Only If Not Empty"
+msgstr "Trimite doar dacă nu e gol"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.actions.act_window,help:deltatech_scheduled_report.action_scheduled_report
+msgid "Send a list by e-mail, on a schedule"
+msgstr "Trimiteți o listă pe e-mail, programat"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report_log__source__manual
+msgid "Send now"
+msgstr "Trimite acum"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Send the report to all its recipients now?"
+msgstr "Trimiteți raportul acum tuturor destinatarilor?"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__send_to_responsible
+msgid "Send to the Responsible"
+msgstr "Trimite responsabilului"
+
+#. module: deltatech_scheduled_report
+#: model:ir.actions.act_window,name:deltatech_scheduled_report.action_scheduled_report_log
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__log_ids
+#: model:ir.ui.menu,name:deltatech_scheduled_report.menu_scheduled_report_log
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Sending Log"
+msgstr "Jurnal de trimiteri"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__recipient_emails
+msgid "Separated by commas."
+msgstr "Separate prin virgulă."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__source
+msgid "Source"
+msgstr "Sursă"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_log__state
+msgid "State"
+msgstr "Stare"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_log_view_search
+msgid "Status"
+msgstr "Stare"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report_column__total
+msgid "Subtotal on each group and total at the end, for the numeric fields."
+msgstr ""
+"Subtotal pe fiecare grup și total la final, pentru câmpurile numerice."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__7
+msgid "Sunday"
+msgstr "Duminică"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__format_table
+msgid "Table in the E-mail"
+msgstr "Tabel în e-mail"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Take the columns of the list"
+msgstr "Preia coloanele listei"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "Text shown above the table"
+msgstr "Text afișat deasupra tabelului"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__note
+msgid "Text shown above the table."
+msgstr "Text afișat deasupra tabelului."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.mail_body
+msgid "The complete list is attached."
+msgstr "Lista completă este atașată."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid ""
+"The cron expression %s is not valid. Write 5 numeric fields, for example 0 8"
+" * * 1-5."
+msgstr ""
+"Expresia cron %s nu este validă. Scrieți 5 câmpuri numerice, de exemplu 0 8 "
+"* * 1-5."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.constraint,message:deltatech_scheduled_report.constraint_scheduled_report_month_day_range
+msgid "The day of the month must be between 1 and 31."
+msgstr "Ziua lunii trebuie să fie între 1 și 31."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "The field %(field)s cannot be used here."
+msgstr "Câmpul %(field)s nu poate fi folosit aici."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "The field used for grouping cannot be read."
+msgstr "Câmpul folosit la grupare nu poate fi citit."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "The filter of the report is not valid: %s"
+msgstr "Filtrul raportului nu este valid: %s"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_delivery.py:0
+msgid "The recipient has no e-mail address."
+msgstr "Destinatarul nu are adresă de e-mail."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report__company_id
+#: model:ir.model.fields,help:deltatech_scheduled_report.field_scheduled_report_log__company_id
+msgid ""
+"The report contains only the records of this company. Empty: all the "
+"companies of the user whose access rights are used."
+msgstr ""
+"Raportul conține doar înregistrările acestei companii. Gol: toate companiile"
+" utilizatorului ale cărui drepturi se folosesc."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_delivery.py:0
+msgid ""
+"The report could not be sent to %s recipient(s). The reason is in the "
+"sending log, visible to the managers."
+msgstr ""
+"Raportul nu a putut fi trimis la %s destinatar(i). Motivul este în jurnalul "
+"de trimiteri, vizibil managerilor."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid ""
+"The report has more than %s records. Restrict its filter or its period."
+msgstr "Raportul are peste %s înregistrări. Restrângeți filtrul sau perioada."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "The report has no recipients."
+msgstr "Raportul nu are destinatari."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.mail_body
+msgid "The report is attached."
+msgstr "Raportul este atașat."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "The report must run with the rights of an internal user."
+msgstr "Raportul trebuie să ruleze cu drepturile unui utilizator intern."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "The report was processed. The e-mails are sent in the next minutes."
+msgstr "Raportul a fost procesat. E-mailurile pleacă în următoarele minute."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.constraint,message:deltatech_scheduled_report.constraint_scheduled_report_hour_range
+msgid "The time must be between 00:00 and 23:59."
+msgstr "Ora trebuie să fie între 00:00 și 23:59."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_delivery.py:0
+msgid "The user cannot read the data of this report."
+msgstr "Utilizatorul nu poate citi datele acestui raport."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.mail_body
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.report_document
+msgid "There are no records."
+msgstr "Nu există înregistrări."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__this_month
+msgid "This month"
+msgstr "Luna aceasta"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid ""
+"This report runs with the access rights of another user: only that user or "
+"an administrator can change it."
+msgstr ""
+"Raportul rulează cu drepturile altui utilizator: doar acesta sau un "
+"administrator îl poate modifica."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__this_week
+msgid "This week"
+msgstr "Săptămâna aceasta"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__4
+msgid "Thursday"
+msgstr "Joi"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__hour
+msgid "Time"
+msgstr "Ora"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__tz
+msgid "Timezone"
+msgstr "Fus orar"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__name
+msgid "Title"
+msgstr "Titlu"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__today
+msgid "Today"
+msgstr "Astăzi"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__total
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.table
+msgid "Total"
+msgstr "Total"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__2
+msgid "Tuesday"
+msgstr "Marți"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_delivery.py:0
+msgid "Unexpected error, see the server log."
+msgstr "Eroare neașteptată, vedeți jurnalul serverului."
+
+#. module: deltatech_scheduled_report
+#: model:res.groups,name:deltatech_scheduled_report.group_scheduled_report_user
+msgid "User"
+msgstr "Utilizator"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__recipient_user_ids
+msgid "Users"
+msgstr "Utilizatori"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__weekday__3
+msgid "Wednesday"
+msgstr "Miercuri"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__group_interval__week
+msgid "Week"
+msgstr "Săptămână"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "Week of %s"
+msgstr "Săptămâna din %s"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__weekday
+msgid "Weekday"
+msgstr "Ziua săptămânii"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_preview_view_form
+msgid "What you can read. The other users receive the records they can read."
+msgstr ""
+"Ce puteți vedea dumneavoastră. Ceilalți utilizatori primesc înregistrările "
+"pe care le pot vedea ei."
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "With the access rights of a user"
+msgstr "Cu drepturile unui utilizator"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "With their own access rights"
+msgstr "Cu propriile drepturi"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_delivery.py:0
+msgid "Without XLSX: the user is not allowed to export data."
+msgstr "Fără XLSX: utilizatorul nu are dreptul să exporte date."
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report.py:0
+msgid "Write the addresses separated by commas."
+msgstr "Scrieți adresele separate prin virgulă."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report__format_xlsx
+msgid "XLSX"
+msgstr "XLSX"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__group_interval__year
+msgid "Year"
+msgstr "An"
+
+#. module: deltatech_scheduled_report
+#. odoo-python
+#: code:addons/deltatech_scheduled_report/models/scheduled_report_table.py:0
+msgid "Yes"
+msgstr "Da"
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields.selection,name:deltatech_scheduled_report.selection__scheduled_report__period__yesterday
+msgid "Yesterday"
+msgstr "Ieri"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "e.g. Overdue invoices"
+msgstr "ex. Facturi restante"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.scheduled_report_view_form
+msgid "manager@example.com, office@example.com"
+msgstr "manager@example.com, office@example.com"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.mail_body
+msgid "records"
+msgstr "înregistrări"
+
+#. module: deltatech_scheduled_report
+#: model_terms:ir.ui.view,arch_db:deltatech_scheduled_report.mail_body
+msgid "records are shown here; the totals include all of them."
+msgstr "înregistrări; totalurile le includ pe toate."
+
+#. module: deltatech_scheduled_report
+#: model:ir.model.fields,field_description:deltatech_scheduled_report.field_scheduled_report_column__field_label
+msgid "Column"
+msgstr "Coloană"

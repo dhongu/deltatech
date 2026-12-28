@@ -1,0 +1,10 @@
+{
+  "title": "Scheduled Reports",
+  "summary": "Any Odoo list, by e-mail, on time",
+  "features": [
+    "Respects each user's access rights",
+    "Table in the e-mail, XLSX or PDF",
+    "Daily, weekly, monthly or cron"
+  ],
+  "screenshot": "abstract"
+}
