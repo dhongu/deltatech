@@ -161,6 +161,41 @@ class TestBlindCount(TransactionCase):
         with self.assertRaisesRegex(UserError, "not finished"):
             inventory.with_user(self.manager).action_resume_count()
 
+    def test_lines_frozen_after_the_count(self):
+        """The server refuses to delete, move or re-identify a line, not only to change its quantity."""
+        inventory = self._inventory(blind=False)
+        other = self._inventory(blind=False)
+        line = self._line(inventory)
+        line.is_ok = False
+        other_line = self._line(other)
+        inventory.action_finish_count()
+        for vals in (
+            {"is_ok": True},
+            {"prod_lot_id": False},
+            {"location_id": self.zone.location_id.id},
+            {"product_id": self.product_3.id},
+            {"standard_price": 5},
+            {"inventory_id": other.id},
+        ):
+            with self.subTest(vals=vals), self.assertRaisesRegex(UserError, "is finished"):
+                line.write(vals)
+        with self.assertRaisesRegex(UserError, "is finished"):
+            other_line.write({"inventory_id": inventory.id})
+        with self.assertRaisesRegex(UserError, "is finished"):
+            # doar administratorul are drept de ștergere pe linii
+            line.with_user(self.manager).unlink()
+        with self.assertRaisesRegex(UserError, "is finished"):
+            inventory.with_user(self.manager).action_remove_not_ok()
+        with self.assertRaisesRegex(UserError, "is finished"):
+            inventory.action_new_for_not_ok()
+        # stocul scriptic se poate reciti și după terminarea numărării
+        line.action_refresh_quantity()
+
+        inventory.with_user(self.manager).action_resume_count()
+        line.is_ok = True
+        line.with_user(self.manager).unlink()
+        self.assertEqual(inventory.line_ids.product_id, self.product_2)
+
     def test_lock_kept_until_validation(self):
         inventory = self._inventory(blind=False, lock_locations=True)
         inventory.action_finish_count()
