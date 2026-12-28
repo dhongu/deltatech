@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_scheduled_report_user,scheduled.report user,model_scheduled_report,group_scheduled_report_user,1,1,1,1
+access_scheduled_report_column_user,scheduled.report.column user,model_scheduled_report_column,group_scheduled_report_user,1,1,1,1
+access_scheduled_report_log_user,scheduled.report.log user,model_scheduled_report_log,group_scheduled_report_user,1,0,0,0
+access_scheduled_report_preview_user,scheduled.report.preview user,model_scheduled_report_preview,group_scheduled_report_user,1,1,1,1
