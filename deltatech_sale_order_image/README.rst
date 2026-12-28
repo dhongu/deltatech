@@ -25,12 +25,15 @@ Sale Order Line Images
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
-Adds the product image to the lines of the quotation and sale order PDF.
+Adds the product image to the lines of the quotation and sale order: on
+the form, in the PDF and on the customer portal.
 
-The image is the product (or variant) image, printed in its own column
-before the description. It can be switched off per company in *Sales >
-Configuration > Settings > Quotations & Orders > Include image* (on by
-default). Section and combo rows keep the table aligned.
+The image is the product (or variant) image. In the PDF it is printed in
+its own column before the description; on the portal it is at the start
+of the description; on the form it is an optional column, shown by
+default. The PDF and portal images can be switched off per company in
+*Sales > Configuration > Settings > Quotations & Orders > Include image*
+(on by default). Section and combo rows keep the table aligned.
 
 **Table of contents**
 
@@ -53,11 +56,21 @@ Usage
    Configuration > Settings** (Quotations & Orders). The option is on by
    default and is set per company.
 
-The image only appears on the printed document, not on the quotation
-form.
+The lines of the quotation form show the image in the optional *Image*
+column. The quotation opened from the customer portal shows it at the
+start of the description, with the same **Include image** option as the
+PDF.
 
 Changelog
 =========
+
+19.0.1.1.0 (2026-12-28)
+-----------------------
+
+- *Image* column on the lines of the quotation and order form (optional
+  column, shown by default).
+- The image on the quotation opened from the customer portal, with the
+  same company option as the PDF.
 
 19.0.1.0.1 (2026-11-17)
 -----------------------

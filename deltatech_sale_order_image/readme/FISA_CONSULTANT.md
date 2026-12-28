@@ -51,18 +51,20 @@ folosește imaginea variantei de pe linie; dacă varianta nu are imagine proprie
 
 ### Pasul 2 — Oferta
 
-**Vânzări → Comenzi → Oferte**, creați o ofertă cu linii de produs, secțiuni și note. Imaginea
-nu apare în formularul ofertei, ci doar în documentul tipărit. Nici facturile contabile nu sunt modificate.
+**Vânzări → Comenzi → Oferte**, creați o ofertă cu linii de produs, secțiuni și note. Coloana
+**Imagine** apare pe linii, înaintea produsului, și se poate ascunde din coloanele opționale. Facturile
+contabile nu sunt modificate.
 
 ### Pasul 3 — Tipărirea
 
-Din ofertă, butonul **Tipăriți** (pe comanda confirmată, meniul ⚙ → **Tipăriți**), raportul ofertei în format PDF; același document se trimite și prin **Trimiteți prin e-mail**. Butonul **Previzualizează** deschide pagina din portal, unde imaginea nu apare. Pe fiecare linie de produs apare
+Din ofertă, butonul **Tipăriți** (pe comanda confirmată, meniul ⚙ → **Tipăriți**), raportul ofertei în format PDF; același document se trimite și prin **Trimiteți prin e-mail**. Butonul **Previzualizează** deschide pagina din portal, unde imaginea apare la începutul descrierii. Pe fiecare linie de produs apare
 imaginea, de maximum 50 px lățime, în prima coloană. Liniile fără imagine rămân cu celula goală. Rândurile
 de secțiune, de notă și de combo se întind peste coloana nouă și rămân aliniate cu restul tabelului. Imaginea apare și pe **Factura pro-forma**, care folosește același șablon.
 
 ### Pasul 4 — Oprirea imaginii
 
-Debifați **Include imaginea** în Setări și tipăriți din nou: coloana dispare, fără alte modificări.
+Debifați **Include imaginea** în Setări și tipăriți din nou: coloana dispare din PDF, iar imaginea dispare și
+din portal. În formular, coloana **Imagine** rămâne.
 
 ### Note de monografie și raportare
 
@@ -83,7 +85,8 @@ Nu se generează note contabile și nu se modifică niciun raport contabil.
 - [ ] Opțiunea **Include imaginea** e bifată pe compania corectă.
 - [ ] Produsul din ofertă are imagine; după tipărire apare în prima coloană.
 - [ ] Rândurile de secțiune și de notă ocupă tot tabelul, fără coloane decalate.
-- [ ] După debifarea opțiunii, PDF-ul nu mai conține coloana.
+- [ ] Coloana **Imagine** apare pe liniile din formularul ofertei.
+- [ ] După debifarea opțiunii, imaginea lipsește din PDF și din portal.
 - [ ] Cu `l10n_ro_sale_order_report`, numărul liniei apare înaintea imaginii.
 
 ## 9. Mesaje de eroare frecvente
@@ -107,8 +110,8 @@ Generarea lor se face cu skill-ul `fisa-screenshots` (test `tests/test_screensho
 
 ## 11. Observații pentru manual
 
-- Imaginea e doar în PDF, nu în formularul ofertei.
-- Pe portalul clientului și în pagina web a ofertei imaginea nu e afectată de acest modul.
+- Imaginea apare în formular, în PDF și pe oferta deschisă din portal. Opțiunea **Include imaginea** le
+  controlează doar pe ultimele două.
 - Modulul conține cod Python, deci nu poate fi instalat pe Odoo Online; necesită Odoo.sh sau on-premise.
 
 ---

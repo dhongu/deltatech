@@ -1,13 +1,9 @@
 {
   "title": "Sale Order Line Images",
-  "summary": "Product image on quotation and sale order PDF lines",
+  "summary": "Product image on quotations and orders",
   "module_icon": true,
   "edition": "community",
   "lang": "en",
-  "features": [
-    "Product or variant image per PDF line",
-    "Switch on or off per company",
-    "Sections and combos stay aligned"
-  ],
+  "features": ["Image on the form, PDF and portal", "Switch on or off per company", "Sections and combos stay aligned"],
   "screenshot": "abstract"
 }

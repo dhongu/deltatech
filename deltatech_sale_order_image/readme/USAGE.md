@@ -7,4 +7,5 @@
 4. To print without images, clear **Include image** in **Sales > Configuration > Settings**
    (Quotations & Orders). The option is on by default and is set per company.
 
-The image only appears on the printed document, not on the quotation form.
+The lines of the quotation form show the image in the optional *Image* column. The quotation opened from the
+customer portal shows it at the start of the description, with the same **Include image** option as the PDF.

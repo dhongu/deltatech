@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Quotation and order opened from the portal: the image follows the same company option as the PDF -->
+    <template id="sale_order_portal_content" inherit_id="sale.sale_order_portal_content">
+        <xpath expr="//td[@name='td_product_name']/*[1]" position="before">
+            <img
+                t-if="sale_order.company_id.include_image_line and line.product_id.image_128"
+                t-att-src="image_data_uri(line.product_id.image_128)"
+                class="me-2"
+                style="max-height: 48px; max-width: 48px;"
+                alt="Image"
+            />
+        </xpath>
+    </template>
+</odoo>
