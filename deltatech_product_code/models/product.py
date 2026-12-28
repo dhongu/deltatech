@@ -222,7 +222,8 @@ class ProductTemplate(models.Model):
     def get_new_code(self, categ, default_code, barcode):
         values = {}
         if not default_code or default_code in ["/", "auto"] or self.env.context.get("force_code", False):
-            if categ.sequence_id:
+            # variants coded from attribute values do not consume the category sequence
+            if categ.sequence_id and not self.env.context.get("skip_code_sequence"):
                 default_code = self._get_free_code(categ.sequence_id)
                 values["default_code"] = default_code
 
@@ -243,6 +244,7 @@ class ProductTemplate(models.Model):
         return values
 
     def button_new_code(self):
+        self._check_no_reference_root()
         for product in self:
             values = self.env["product.template"].get_new_code(product.categ_id, product.default_code, product.barcode)
             product.write(values)
@@ -310,6 +312,83 @@ class ProductTemplate(models.Model):
         action["context"] = self.env.context
         return action
 
+    reference_root = fields.Char(
+        string="Variant Reference Root",
+        copy=False,
+        help="When filled in, the internal reference of each new variant is this root followed by "
+        "the codes of its attribute values.",
+    )
+    variant_reference_warning = fields.Text(compute="_compute_variant_reference_warning")
+
+    @api.depends(
+        "reference_root",
+        "product_variant_ids.default_code",
+        "attribute_line_ids.value_ids.reference_code",
+        "attribute_line_ids.attribute_id.use_in_reference",
+        "attribute_line_ids.attribute_id.sequence",
+    )
+    def _compute_variant_reference_warning(self):
+        for template in self:
+            warnings = []
+            if template.reference_root and template._origin.id:
+                lines = template._origin.product_variant_ids._get_variant_reference_preview()
+                missing = sorted({name for line in lines for name in line["missing"]})
+                duplicates = sorted({line["new_code"] for line in lines if line["state"] == "duplicate"})
+                outdated = len([line for line in lines if line["state"] in ("change", "manual")])
+                if missing:
+                    warnings.append(self.env._("Values without reference code: %s", ", ".join(missing)))
+                if duplicates:
+                    warnings.append(self.env._("Duplicate references: %s", ", ".join(duplicates)))
+                if outdated:
+                    warnings.append(
+                        self.env._("Variants whose reference differs from the root and the codes: %s", outdated)
+                    )
+            template.variant_reference_warning = "\n".join(warnings) or False
+
+    def _check_no_reference_root(self):
+        rooted = self.filtered("reference_root")
+        if rooted:
+            raise UserError(
+                self.env._(
+                    "The references of these products are built from a reference root and attribute codes: "
+                    "%s. Use Recalculate Variant References.",
+                    ", ".join(rooted.mapped("display_name")),
+                )
+            )
+
+    def action_generate_reference_root(self):
+        for template in self.filtered(lambda t: not t.reference_root):
+            sequence = template.categ_id.sequence_id
+            if not sequence:
+                raise UserError(
+                    self.env._("Set a code sequence on the category of %s or type the root.", template.display_name)
+                )
+            template.reference_root = self._get_free_code(sequence)
+
+    def action_recalculate_variant_reference(self):
+        wizard = self.env["variant.reference.wizard"]._create_from_variants(self.product_variant_ids)
+        return wizard._get_action()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        templates = super().create(vals_list)
+        # a reference typed (or imported) together with the root wins over the composed one
+        for template, vals in zip(templates, vals_list):
+            code = vals.get("default_code")
+            if code and template.reference_root and len(template.product_variant_ids) == 1:
+                template.product_variant_ids.default_code = code
+        return templates
+
+    def _create_variant_ids(self):
+        rooted = self.filtered("reference_root")
+        if not rooted:
+            return super()._create_variant_ids()
+        before = rooted.with_context(active_test=False).product_variant_ids
+        res = super(ProductTemplate, self.with_context(defer_variant_reference=True))._create_variant_ids()
+        new_variants = rooted.with_context(active_test=False).product_variant_ids - before
+        new_variants.with_context(defer_variant_reference=False)._fill_variant_reference()
+        return res
+
 
 class ProductProduct(models.Model):
     _inherit = "product.product"
@@ -329,8 +408,14 @@ class ProductProduct(models.Model):
         code_model = self.env["product.template"]
         if "gs1_pending_references" not in self.env.context:
             code_model = code_model.with_context(gs1_pending_references={})
-        for vals in vals_list:
+        # positions of the variants that get their reference from the attribute values
+        rooted = []
+        for index, vals in enumerate(vals_list):
             if "default_code" not in vals or vals["default_code"] in ["/", "", False]:
+                if self._get_reference_root_template(vals):
+                    vals.pop("default_code", None)
+                    rooted.append(index)
+                    continue
                 categ_id = vals.get("categ_id")
                 # categoria in product.product apare la crearea din campuri legate de product.product, ex pe linie de vanzare
                 if categ_id:
@@ -362,9 +447,14 @@ class ProductProduct(models.Model):
                             if force_code_template:
                                 template.write(values)
                             vals.update(values)
-        return super().create(vals_list)
+        variants = super().create(vals_list)
+        # for _create_variant_ids the codes are filled after the replaced variants are archived
+        if rooted and not self.env.context.get("defer_variant_reference"):
+            self.browse([variants[index].id for index in rooted])._fill_variant_reference()
+        return variants
 
     def button_new_code(self):
+        self.product_tmpl_id._check_no_reference_root()
         for product in self:
             values = self.env["product.template"].get_new_code(product.categ_id, product.default_code, product.barcode)
             product.write(values)
@@ -399,3 +489,130 @@ class ProductProduct(models.Model):
         action["domain"] = [("id", "in", product_ids)]
         action["context"] = self.env.context
         return action
+
+    variant_reference_generated = fields.Char(
+        copy=False,
+        readonly=True,
+        help="Last reference composed from the attribute codes. A different internal reference was set by hand "
+        "or by another source and is not overwritten without confirmation.",
+    )
+
+    @api.model
+    def _get_reference_root_template(self, vals):
+        template = self.env["product.template"].browse(vals.get("product_tmpl_id"))
+        return template.filtered("reference_root")
+
+    def _compose_variant_reference(self):
+        """Return (reference, names of the values without code). The reference is False if incomplete."""
+        self.ensure_one()
+        template = self.product_tmpl_id
+        root = (template.reference_root or "").strip()
+        if not root:
+            return False, []
+        values = self.product_template_attribute_value_ids.filtered(
+            lambda v: v.attribute_id.use_in_reference and v.attribute_id.create_variant != "no_variant"
+        ).sorted(lambda v: (v.attribute_id.sequence, v.attribute_id.id))
+        parts = [root]
+        missing = []
+        for value in values:
+            code = (value.product_attribute_value_id.reference_code or "").strip()
+            if code:
+                parts.append(code)
+            else:
+                missing.append(f"{value.attribute_id.name}: {value.name}")
+        if missing:
+            return False, missing
+        company = template.company_id or self.env.company
+        separator = company.variant_code_separator
+        return ("" if separator == "none" else separator).join(parts), []
+
+    def _get_variant_reference_preview(self):
+        """One dict per variant of a product with reference root: what a recalculation would do.
+
+        States: unchanged, change, manual (reference not composed by the module), missing_code, duplicate.
+        """
+        lines = []
+        for variant in self.filtered(lambda p: p.product_tmpl_id.reference_root):
+            new_code, missing = variant._compose_variant_reference()
+            if missing:
+                state = "missing_code"
+            elif new_code == variant.default_code:
+                state = "unchanged"
+            elif variant.default_code and variant.default_code != variant.variant_reference_generated:
+                state = "manual"
+            else:
+                state = "change"
+            lines.append({"product": variant, "new_code": new_code, "missing": missing, "state": state})
+
+        codes = list({line["new_code"] for line in lines if line["new_code"]})
+        if not codes:
+            return lines
+        # how many variants of the set would end up with each composed code
+        counts = defaultdict(int)
+        for line in lines:
+            if line["new_code"]:
+                counts[line["new_code"]] += 1
+        others = defaultdict(list)
+        # deltatech_product_unique_code also refuses the codes of archived products (no dependency on it)
+        bypass_group = self.env.ref(
+            "deltatech_product_unique_code.group_product_duplicate_code", raise_if_not_found=False
+        )
+        archived_count = bool(bypass_group) and bypass_group not in self.env.user.group_ids
+        products = self.env["product.product"].sudo().with_context(active_test=not archived_count)
+        own_ids = {line["product"].id for line in lines}
+        for other in products.search([("default_code", "in", codes), ("id", "not in", list(own_ids))]):
+            others[other.default_code].append(other.product_tmpl_id.company_id)
+        for line in lines:
+            code = line["new_code"]
+            company = line["product"].product_tmpl_id.company_id
+            if code and (counts[code] > 1 or any(_conflicting_company(company, c) for c in others[code])):
+                line["state"] = "duplicate"
+        return lines
+
+    def _fill_variant_reference(self):
+        """Complete the empty references of new variants. Existing references are never touched here.
+
+        Variants with a value without code or with a duplicate reference stay empty: variant creation
+        (imports, connectors, sales orders) must not fail because of the coding.
+        """
+        variants = self.exists().filtered(lambda p: p.active and not p.default_code)
+        if not variants:
+            return
+        # the whole template is needed to see the duplicates between old and new variants
+        preview = variants.product_tmpl_id.product_variant_ids._get_variant_reference_preview()
+        problems = defaultdict(list)
+        for line in preview:
+            variant = line["product"]
+            if variant not in variants:
+                continue
+            if line["state"] == "change":
+                variant.write({"default_code": line["new_code"], "variant_reference_generated": line["new_code"]})
+            elif line["state"] == "duplicate":
+                problems[variant.product_tmpl_id].append(
+                    self.env._("duplicate reference %(code)s", code=line["new_code"])
+                )
+            elif line["state"] == "missing_code":
+                problems[variant.product_tmpl_id].append(
+                    self.env._("values without reference code: %s", ", ".join(line["missing"]))
+                )
+        for template, messages in problems.items():
+            template.message_post(
+                body=self.env._(
+                    "Some new variants were left without internal reference: %s", "; ".join(sorted(set(messages)))
+                )
+            )
+        variants._fill_variant_barcode()
+
+    def _fill_variant_barcode(self):
+        code_model = self.env["product.template"].with_context(skip_code_sequence=True, gs1_pending_references={})
+        for variant in self.filtered(lambda p: not p.barcode and p.categ_id.generate_barcode):
+            # composed references are not numbers: the internal barcode is random for them
+            code = variant.default_code or ""
+            code = code if code.isdigit() and len(code) <= 10 else False
+            values = code_model.get_new_code(variant.categ_id, code, False)
+            if values.get("barcode"):
+                variant.barcode = values["barcode"]
+
+    def action_recalculate_variant_reference(self):
+        wizard = self.env["variant.reference.wizard"]._create_from_variants(self)
+        return wizard._get_action()
