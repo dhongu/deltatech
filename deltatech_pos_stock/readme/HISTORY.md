@@ -1,3 +1,17 @@
+## 20.0.1.3.0 (2026-12-28)
+
+- **New option per register: *Refuse payment without stock*** (off by default). The server checks the
+  stock in the source location of the register when the payment is opened, before a card terminal is
+  charged and when the order is validated. If the stock is not enough, the payment is refused and the
+  register lists the products, the quantity on the order and the quantity left. Without a connection
+  the sale goes on, with a warning. With the option off, nothing changes
+  ([#4034](https://github.com/dhongu/deltatech/issues/4034)).
+
+- **Fix: no empty badge on non-storable products.** With *Show stock* ticked and *Show price*
+  unticked, products that do not track inventory showed an empty dark badge on their card;
+  the badge is now rendered only when it has a price or a quantity to show
+  ([#4364](https://github.com/dhongu/deltatech/issues/4364)).
+
 ## 20.0.1.2.5 (2026-11-28)
 
 - Migrated to Odoo 20.0.

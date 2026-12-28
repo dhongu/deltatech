@@ -4,7 +4,7 @@
         <!-- În 19.0 cardul nu mai are `div.product-information-tag`; badge-ul e poziționat absolut în `article`. -->
         <xpath expr="//div[hasclass('product-content')]" position="before">
             <div
-                t-if="this.pos and this.pos.config and (this.pos.config.display_stock or this.pos.config.display_price) and this.props.product"
+                t-if="this.pos and this.pos.config and this.props.product and ((this.pos.config.display_price and this.formattedPrice) or (this.pos.config.display_stock and this.props.product.is_storable))"
                 class="product-stock-tag"
             >
                 <div t-if="this.pos.config.display_price and this.formattedPrice" class="product-price-badge">
