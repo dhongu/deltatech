@@ -149,6 +149,20 @@ class TestAdvanceDeadline(ExpensesCommon):
         deduction.validate_expenses()
         self.assertFalse(self._activities(deduction))
 
+    def test_cron_reminds_again_after_the_report_is_invalidated(self):
+        deduction = self._overdue()
+        deduction.with_user(self.approver).validate_advance()
+        deduction._cron_advance_deadline()
+        self.assertEqual(len(self._activities(deduction)), 1)
+        deadline = deduction.date_justify_deadline
+        deduction.validate_expenses()
+        self.assertFalse(self._activities(deduction))
+        deduction.invalidate_expenses()
+        deduction.with_user(self.approver).validate_advance()
+        self.assertEqual(deduction.date_justify_deadline, deadline)
+        deduction._cron_advance_deadline()
+        self.assertEqual(len(self._activities(deduction)), 1)
+
     def test_cron_activity_goes_to_the_responsible_of_the_company(self):
         self.company.expenses_deadline_user_id = self.accountant
         deduction = self._overdue()

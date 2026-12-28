@@ -697,7 +697,8 @@ class DeltatechExpensesDeduction(models.Model):
             domain = [("expenses_deduction_id", "=", expenses.id)]
             moves |= self.env["account.move"].search(domain)
 
-        self.write({"state": "draft", "move_id": False})
+        # termenul semnalat se golește: avansul dat din nou primește iar activitate, chiar cu același termen
+        self.write({"state": "draft", "move_id": False, "justify_reminder_deadline": False})
         if moves:
             # second, invalidate the move(s)
             moves.button_cancel()
