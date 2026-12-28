@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_widget_threshold_bar.ThresholdBarField">
+        <t t-set="bar" t-value="barData" />
+        <div t-if="bar" class="o_threshold_bar" t-att-title="bar.tooltip || undefined">
+            <div t-if="props.showLabels and bar.ticks.length" class="o_threshold_bar_ticks">
+                <t t-foreach="bar.ticks" t-as="tick" t-key="tick_index">
+                    <span
+                        t-attf-class="o_threshold_bar_tick {{ tick.end ? 'o_threshold_bar_tick_end' : '' }}"
+                        t-attf-style="left: {{ tick.left.toFixed(2) }}%"
+                        t-esc="tick.label"
+                    />
+                </t>
+            </div>
+            <div
+                class="o_threshold_bar_track"
+                role="progressbar"
+                aria-valuemin="0"
+                t-att-aria-valuemax="bar.valueMax"
+                t-att-aria-valuenow="bar.valueNow"
+                t-att-aria-valuetext="bar.tooltip || undefined"
+            >
+                <t t-foreach="bar.zones" t-as="zone" t-key="zone_index">
+                    <span class="o_threshold_bar_zone" t-att-style="partStyle(zone)" />
+                </t>
+                <t t-foreach="bar.fills" t-as="fill" t-key="fill_index">
+                    <span
+                        t-attf-class="o_threshold_bar_fill {{ fill.over ? 'o_threshold_bar_fill_over' : '' }}"
+                        t-att-style="partStyle(fill)"
+                    />
+                </t>
+                <t t-if="!props.showLabels">
+                    <t t-foreach="bar.ticks" t-as="tick" t-key="tick_index">
+                        <span
+                            class="o_threshold_bar_mark"
+                            t-attf-style="left: {{ tick.left.toFixed(2) }}%"
+                        />
+                    </t>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

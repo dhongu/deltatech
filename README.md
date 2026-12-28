@@ -275,6 +275,7 @@ addon | version | maintainers | summary
 [deltatech_website_warehouse_stock](deltatech_website_warehouse_stock/) | 19.0.0.0.7 | <a href='https://github.com/VoicuStefan2001'><img src='https://github.com/VoicuStefan2001.png' width='32' height='32' style='border-radius:50%;' alt='VoicuStefan2001'/></a> | Stock availability per warehouse on the eCommerce product page
 [deltatech_widget_fontawesome](deltatech_widget_fontawesome/) | 19.0.1.0.3 | <a href='https://github.com/dhongu'><img src='https://github.com/dhongu.png' width='32' height='32' style='border-radius:50%;' alt='dhongu'/></a> | Field widget that shows the Font Awesome icon stored in a field
 [deltatech_widget_many2one_badge](deltatech_widget_many2one_badge/) | 19.0.1.0.4 |  | Many2one field widget displayed as colored badge, similar to many2many_tags
+[deltatech_widget_threshold_bar](deltatech_widget_threshold_bar/) | 19.0.1.0.0 | <a href='https://github.com/VoicuStefan2001'><img src='https://github.com/VoicuStefan2001.png' width='32' height='32' style='border-radius:50%;' alt='VoicuStefan2001'/></a> | Progress bar with thresholds and colored zones, for backend fields and portal pages
 
 [//]: # (end addons)
 
