@@ -1,3 +1,10 @@
+## 20.0.1.1.1 (2026-12-28)
+
+- Port of 19.0.1.1.1: after a product is added, its line stays selected. The extra line was left
+  selected, so the quantity typed next changed the extra line: 1 drink and 3 deposits instead of
+  3 and 3 (#4891).
+- Reload the open POS sessions after the update.
+
 ## 20.0.1.1.0 (2026-12-25)
 
 - Port of 19.0.1.1.0: a refund started from a receipt brings the extra line together with its
