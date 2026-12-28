@@ -5,7 +5,7 @@
     "name": "Scheduled Reports",
     "summary": "Send any Odoo list by e-mail on a schedule, as a table, XLSX or PDF, with the access rights of "
     "each recipient",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
