@@ -1,3 +1,11 @@
+## 20.0.0.2.0 (2026-12-28)
+
+- An invoice created from orders in another currency shows the untaxed amount, the tax and the total in the
+  order currency, at the **Customer Rate**, and the lines have an optional **Price in Order Currency** column.
+- The printed invoice can show, below the legal totals, the rate used (`1 EUR = 5.0968 RON`, with its date
+  unless the rate was typed by hand) and the totals in the order currency. Each one is an option of the
+  company, off by default: *Accounting > Configuration > Settings > Currencies*.
+
 ## 20.0.0.1.0 (2026-12-25)
 
 - Port from 19.0 (19.0.0.1.0 and 19.0.0.2.0). **Customer Rate** on the customer invoices created from orders in

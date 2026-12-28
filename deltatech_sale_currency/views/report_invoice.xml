@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='total']" position="after">
+            <t t-set="sale_currency_rate_text" t-value="o._get_sale_currency_rate_text()" />
+            <div
+                t-if="sale_currency_rate_text and (o.company_id.sale_currency_print_rate or o.company_id.sale_currency_print_totals)"
+                name="sale_currency_info"
+                class="text-end small mb-2"
+            >
+                <div t-if="o.company_id.sale_currency_print_rate" name="sale_currency_rate">
+                    Exchange rate: <span t-out="sale_currency_rate_text" />
+                </div>
+                <t t-if="o.company_id.sale_currency_print_totals">
+                    <div name="sale_currency_untaxed">
+                        Untaxed amount in <span t-field="o.sale_source_currency_id.name" />:
+                        <span t-field="o.sale_source_amount_untaxed" />
+                    </div>
+                    <div name="sale_currency_tax">
+                        Tax in <span t-field="o.sale_source_currency_id.name" />:
+                        <span t-field="o.sale_source_amount_tax" />
+                    </div>
+                    <div name="sale_currency_total">
+                        Total in <span t-field="o.sale_source_currency_id.name" />:
+                        <span t-field="o.sale_source_amount_total" />
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>
