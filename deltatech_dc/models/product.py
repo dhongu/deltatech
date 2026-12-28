@@ -9,6 +9,6 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     company_standard = fields.Char("Standard of Company", size=64)
-    data_sheet = fields.Integer("Data Sheet")
-    technical_specification = fields.Integer("Technical Specification")
+    data_sheet = fields.Char("Data Sheet")
+    technical_specification = fields.Char("Technical Specification")
     standards = fields.Text("Standards")
