@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="table" name="Scheduled Report: table">
+        <t t-set="cell_style" t-value="'padding:5px 8px;border-bottom:1px solid #e3e6ea;vertical-align:top;'" />
+        <table
+            cellspacing="0"
+            cellpadding="0"
+            style="border-collapse:collapse;width:100%;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#24292f;"
+        >
+            <thead>
+                <tr style="background-color:#e7e9ed;">
+                    <th
+                        t-foreach="table['columns']"
+                        t-as="column"
+                        t-attf-style="{{cell_style}}text-align:{{'right' if column['numeric'] else 'left'}};"
+                        t-out="column['label']"
+                    />
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="table['groups']" t-as="group">
+                    <tr t-if="table['grouped']" style="background-color:#f5f6f8;font-weight:bold;">
+                        <td
+                            t-foreach="table['columns']"
+                            t-as="column"
+                            t-attf-style="{{cell_style}}text-align:{{'right' if column['numeric'] and not column_first else 'left'}};"
+                        >
+                            <t t-if="column_first"><t t-out="group['label']" /> (<t t-out="group['count']" />)</t>
+                            <div t-if="group['totals'][column_index]" t-out="group['totals'][column_index]['text']" />
+                        </td>
+                    </tr>
+                    <tr t-foreach="group['rows']" t-as="row">
+                        <td
+                            t-foreach="row['cells']"
+                            t-as="cell"
+                            t-attf-style="{{cell_style}}text-align:{{'right' if table['columns'][cell_index]['numeric'] else 'left'}};"
+                        >
+                            <a
+                                t-if="cell_first and record_url"
+                                t-attf-href="{{record_url}}{{row['id']}}"
+                                style="color:#017e84;text-decoration:none;"
+                                t-out="cell['text'] or '#%s' % row['id']"
+                            />
+                            <t t-else="" t-out="cell['text']" />
+                        </td>
+                    </tr>
+                </t>
+                <tr t-if="table['has_totals'] and table['count']" style="font-weight:bold;">
+                    <td
+                        t-foreach="table['columns']"
+                        t-as="column"
+                        t-attf-style="padding:7px 8px;border-top:2px solid #8f959e;text-align:{{'right' if column['numeric'] and not column_first else 'left'}};"
+                    >
+                        <t t-if="column_first">Total</t>
+                        <div t-if="table['totals'][column_index]" t-out="table['totals'][column_index]['text']" />
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="mail_body" name="Scheduled Report: e-mail">
+        <!-- explicit background and colors: the preview is also shown on the dark theme -->
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#24292f;background-color:#ffffff;padding:12px;">
+            <h2 style="font-size:18px;margin:0 0 4px 0;color:#24292f;" t-out="title" />
+            <p style="margin:0 0 12px 0;color:#6b7280;font-size:12px;">
+                <t t-out="company.name" /> · <t t-out="count" /> records
+            </p>
+            <p t-if="note" style="margin:0 0 12px 0;white-space:pre-line;" t-out="note" />
+            <p t-if="not count">There are no records.</p>
+            <t t-if="count and table" t-out="table" />
+            <p t-if="count and table and truncated" style="color:#6b7280;font-size:12px;">
+                Only the first <t t-out="shown" /> records are shown here; the totals include all of them.
+                <t t-if="attachments">The complete list is attached.</t>
+            </p>
+            <p t-if="count and not table">The report is attached.</p>
+        </div>
+    </template>
+
+    <template id="report_document" name="Scheduled Report: PDF">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="company" t-value="o.company_id or o.run_user_id.company_id" />
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h3 t-out="o.name" />
+                        <p t-if="o.note" style="white-space:pre-line;" t-out="o.note" />
+                        <t t-call="deltatech_scheduled_report.table" t-if="table['count']">
+                            <t t-set="record_url" t-value="False" />
+                        </t>
+                        <p t-else="">There are no records.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="paperformat_scheduled_report" model="report.paperformat">
+        <field name="name">Scheduled Report (A4 landscape)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_spacing">15</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- no binding: the table is given by the sending, the report cannot be printed on its own -->
+    <record id="action_report_scheduled_report" model="ir.actions.report">
+        <field name="name">Scheduled Report</field>
+        <field name="model">scheduled.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">deltatech_scheduled_report.report_document</field>
+        <field name="paperformat_id" ref="paperformat_scheduled_report" />
+    </record>
+</odoo>

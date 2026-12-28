@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+rule_scheduled_report_company,Scheduled Report: companies,scheduled.report,,crud,"[('company_id', 'in', company_ids + [False])]"
+rule_scheduled_report_user,Scheduled Report: own reports,scheduled.report,group_scheduled_report_user,crud,"[('user_id', '=', user.id)]"
+rule_scheduled_report_manager,Scheduled Report: all reports,scheduled.report,group_scheduled_report_manager,crud,
+rule_scheduled_report_column_company,Scheduled Report Column: companies,scheduled.report.column,,crud,"[('report_id.company_id', 'in', company_ids + [False])]"
+rule_scheduled_report_column_user,Scheduled Report Column: own reports,scheduled.report.column,group_scheduled_report_user,crud,"[('report_id.user_id', '=', user.id)]"
+rule_scheduled_report_column_manager,Scheduled Report Column: all reports,scheduled.report.column,group_scheduled_report_manager,crud,
+rule_scheduled_report_log_company,Scheduled Report Log: companies,scheduled.report.log,,crud,"[('report_id.company_id', 'in', company_ids + [False])]"
+rule_scheduled_report_log_user,Scheduled Report Log: own rights only (the number of records found for somebody else is information too),scheduled.report.log,group_scheduled_report_user,r,"[('report_id.user_id', '=', user.id), ('access_user_id', '=', user.id)]"
+rule_scheduled_report_log_manager,Scheduled Report Log: all,scheduled.report.log,group_scheduled_report_manager,r,
+access_scheduled_report_preview_user,Scheduled Report Preview: user,scheduled.report.preview,group_scheduled_report_user,crud,
