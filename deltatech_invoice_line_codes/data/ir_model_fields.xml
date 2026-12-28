@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Data-only module (importable on Odoo Online): the fields are manual, prefixed x_. -->
+<odoo>
+    <record id="field_company_hide_reference" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="name">x_hide_invoice_reference</field>
+        <field name="field_description">Hide Internal Reference on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the internal reference under the invoice lines</field>
+    </record>
+
+    <record id="field_config_hide_reference" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings" />
+        <field name="name">x_hide_invoice_reference</field>
+        <field name="field_description">Hide Internal Reference on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the internal reference under the invoice lines</field>
+        <field name="related">company_id.x_hide_invoice_reference</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="False" />
+        <field name="copied" eval="False" />
+    </record>
+
+    <record id="field_company_hide_barcode" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="name">x_hide_invoice_barcode</field>
+        <field name="field_description">Hide Barcode on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the barcode under the invoice lines</field>
+    </record>
+
+    <record id="field_config_hide_barcode" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings" />
+        <field name="name">x_hide_invoice_barcode</field>
+        <field name="field_description">Hide Barcode on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the barcode under the invoice lines</field>
+        <field name="related">company_id.x_hide_invoice_barcode</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="False" />
+        <field name="copied" eval="False" />
+    </record>
+
+    <record id="field_company_hide_hs_code" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="name">x_hide_invoice_hs_code</field>
+        <field name="field_description">Hide HS Code on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the HS code under the invoice lines</field>
+    </record>
+
+    <record id="field_config_hide_hs_code" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings" />
+        <field name="name">x_hide_invoice_hs_code</field>
+        <field name="field_description">Hide HS Code on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the HS code under the invoice lines</field>
+        <field name="related">company_id.x_hide_invoice_hs_code</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="False" />
+        <field name="copied" eval="False" />
+    </record>
+
+    <record id="field_company_hide_origin" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="name">x_hide_invoice_origin</field>
+        <field name="field_description">Hide Country of Origin on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the country of origin under the invoice lines</field>
+    </record>
+
+    <record id="field_config_hide_origin" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings" />
+        <field name="name">x_hide_invoice_origin</field>
+        <field name="field_description">Hide Country of Origin on Invoice PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the country of origin under the invoice lines</field>
+        <field name="related">company_id.x_hide_invoice_origin</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="False" />
+        <field name="copied" eval="False" />
+    </record>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The HS code and the origin exist only with some modules: stock_delivery (hs_code, country_of_origin) or
+         account_intrastat (intrastat_code_id, intrastat_origin_country_id). They are read only if the fields exist, so the
+         module depends on neither. The invoice opened from the portal uses the same template. Priority 110: after
+         l10n_ro_invoice_report (100), which rewrites the cell. -->
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document" priority="110">
+        <xpath expr="//td[@name='account_invoice_line_name']" position="inside">
+            <t t-if="line.product_id">
+                <t t-set="x_product" t-value="line.product_id" />
+                <t t-set="x_company" t-value="o.company_id" />
+                <!-- the label printed by Odoo contains the name of the product, usually with its reference, as [REF] -->
+                <t
+                    t-set="x_reference"
+                    t-value="not x_company.x_hide_invoice_reference and x_product.default_code and x_product.default_code not in (line.label or '') and x_product.default_code"
+                />
+                <t t-set="x_barcode" t-value="not x_company.x_hide_invoice_barcode and x_product.barcode" />
+                <t t-set="x_hs_code" t-value="False" />
+                <t t-if="not x_company.x_hide_invoice_hs_code">
+                    <t t-if="'hs_code' in x_product._fields" t-set="x_hs_code" t-value="x_product.hs_code" />
+                    <t
+                        t-if="not x_hs_code and 'intrastat_code_id' in x_product._fields"
+                        t-set="x_hs_code"
+                        t-value="x_product.intrastat_code_id.code"
+                    />
+                </t>
+                <t t-set="x_origin" t-value="False" />
+                <t t-if="not x_company.x_hide_invoice_origin">
+                    <t
+                        t-if="'country_of_origin' in x_product._fields"
+                        t-set="x_origin"
+                        t-value="x_product.country_of_origin.name"
+                    />
+                    <t
+                        t-if="not x_origin and 'intrastat_origin_country_id' in x_product._fields"
+                        t-set="x_origin"
+                        t-value="x_product.intrastat_origin_country_id.name"
+                    />
+                </t>
+                <div
+                    t-if="x_reference or x_barcode or x_hs_code or x_origin"
+                    class="text-muted small"
+                    name="invoice_line_codes"
+                >
+                    <span t-if="x_reference" class="me-2">Ref.: <t t-out="x_reference" /></span>
+                    <span t-if="x_barcode" class="me-2">Barcode: <t t-out="x_barcode" /></span>
+                    <span t-if="x_hs_code" class="me-2">HS Code: <t t-out="x_hs_code" /></span>
+                    <span t-if="x_origin">Origin: <t t-out="x_origin" /></span>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
