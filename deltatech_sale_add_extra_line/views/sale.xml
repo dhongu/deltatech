@@ -10,6 +10,8 @@
                 <field name="line_uuid" column_invisible="True" force_save="1" />
                 <field name="extra_price_computed" column_invisible="True" force_save="1" />
                 <field name="is_extra_line" column_invisible="True" force_save="1" />
+                <field name="extra_qty_multiplier" column_invisible="True" force_save="1" />
+                <field name="extra_source_product_id" column_invisible="True" force_save="1" />
             </xpath>
         </field>
     </record>
