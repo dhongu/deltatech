@@ -1,0 +1,111 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_delivery_slip_totals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 13:09+0000\n"
+"PO-Revision-Date: 2026-12-28 13:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<span>Date:</span>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<span>Name:</span>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<span>Signature:</span>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<strong>Handed over by</strong>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<strong>Number of packages:</strong>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<strong>Received by</strong>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<strong>Total quantity:</strong>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.report_delivery_document
+msgid "<strong>Total weight:</strong>"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_company_hide_signatures
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_config_hide_signatures
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.res_config_settings_view_form
+msgid ""
+"Do not print the block for the names, dates and signatures at the end of the"
+" delivery slip"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_company_hide_packages
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_config_hide_packages
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.res_config_settings_view_form
+msgid "Do not print the number of packages on the delivery slip"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_company_hide_quantity
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_config_hide_quantity
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.res_config_settings_view_form
+msgid ""
+"Do not print the total quantity per unit of measure on the delivery slip"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_company_hide_weight
+#: model:ir.model.fields,help:deltatech_delivery_slip_totals.field_config_hide_weight
+#: model_terms:ir.ui.view,arch_db:deltatech_delivery_slip_totals.res_config_settings_view_form
+msgid "Do not print the total weight of the products on the delivery slip"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_company_hide_signatures
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_config_hide_signatures
+msgid "Hide Handed Over / Received Block on Delivery Slips"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_company_hide_packages
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_config_hide_packages
+msgid "Hide Number of Packages on Delivery Slips"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_company_hide_quantity
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_config_hide_quantity
+msgid "Hide Total Quantity on Delivery Slips"
+msgstr ""
+
+#. module: deltatech_delivery_slip_totals
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_company_hide_weight
+#: model:ir.model.fields,field_description:deltatech_delivery_slip_totals.field_config_hide_weight
+msgid "Hide Total Weight on Delivery Slips"
+msgstr ""
