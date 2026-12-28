@@ -1455,6 +1455,97 @@ msgstr ""
 "Stocul pe depozite din kanban-ul de produse se afișează în ordinea "
 "depozitelor (ordonați-le prin tragere în lista Depozite), nu alfabetic."
 
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__blind_count
+msgid "Blind Count"
+msgstr "Numărare oarbă"
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__hide_theoretical
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__hide_theoretical
+msgid "Hide Theoretical"
+msgstr "Ascunde stocul scriptic"
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__blind_count
+msgid ""
+"While the inventory is in progress, the on hand quantity and the difference "
+"are hidden from the users who are not inventory administrators and from the "
+"printed count sheet, and all the counted quantities start from zero. The "
+"count must be finished before the validation."
+msgstr ""
+"Cât timp inventarul este în desfășurare, stocul scriptic și diferența sunt "
+"ascunse utilizatorilor care nu sunt administratori de stoc și nu apar pe "
+"lista de numărare tipărită, iar toate cantitățile numărate pornesc de la "
+"zero. Numărarea trebuie terminată înainte de validare."
+
+#. module: deltatech_stock_inventory
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
+msgid "Finish Count"
+msgstr "Terminare numărare"
+
+#. module: deltatech_stock_inventory
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
+msgid "Resume Count"
+msgstr "Reia numărarea"
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.report_inventory_diff
+msgid "The differences are hidden until the count is finished."
+msgstr "Diferențele sunt ascunse până la terminarea numărării."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "Finish the count of the inventory '%s' before validating it."
+msgstr "Terminați numărarea inventarului „%s” înainte de validare."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "The inventory '%s' is not in progress."
+msgstr "Inventarul „%s” nu este în desfășurare."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"%(count)s lines are not counted yet, for example %(product)s in "
+"%(location)s. Enter their quantity, or check Is Ok if there is nothing on "
+"the shelf."
+msgstr ""
+"%(count)s linii nu sunt numărate încă, de exemplu %(product)s din "
+"%(location)s. Completați cantitatea sau bifați E Ok dacă raftul este gol."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "Only an inventory administrator can resume a finished count."
+msgstr "Doar un administrator de stoc poate relua o numărare terminată."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "The count of the inventory '%s' is not finished."
+msgstr "Numărarea inventarului „%s” nu este terminată."
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"The count of the inventory '%s' is finished. Resume the count to change the "
+"counted quantities."
+msgstr ""
+"Numărarea inventarului „%s” este terminată. Reluați numărarea ca să "
+"modificați cantitățile."
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields.selection,name:deltatech_stock_inventory.selection__stock_inventory__state__counted
+msgid "Count Finished"
+msgstr "Numărat"
+
 #~ msgid "Active"
 #~ msgstr "Activ"
 

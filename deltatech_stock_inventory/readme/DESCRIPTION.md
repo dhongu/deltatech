@@ -50,6 +50,10 @@ additional features for better inventory management and stock valuation control.
   - Option *Lock Locations* on the inventory document, off by default. While the inventory is in progress, the
     moves in and out of its locations and of their children are refused, with a message that names the inventory.
   - Validating or cancelling the inventory removes the lock.
+- **Blind Count**:
+  - Option *Blind Count* on the inventory document, off by default. The users who count do not see the on hand
+    quantity and the difference on the inventory, and the printed count sheet does not show them either.
+  - *Finish Count* freezes the counted quantities, so that the differences are checked before the validation.
 - **Inventory Management Functions**:
   - Filtering by location, rack, or product.
   - Marking inventory lines as "OK" for verification.
