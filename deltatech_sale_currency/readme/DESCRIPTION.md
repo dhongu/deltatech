@@ -19,7 +19,11 @@ Key Features
     *   When the invoice lines come from orders in another currency, the invoice shows a **Customer Rate** row (e.g. `5.3491 RON per 1 EUR`), filled in with the Odoo rate of the invoice date.
     *   Type another rate (e.g. the one agreed with the customer) and the prices are recomputed at once; changing the invoice date brings back the Odoo rate, with a warning when a typed rate is replaced.
 
-4.  **Cross-Module Integration**:
+4.  **Totals in the Order Currency**:
+    *   The invoice shows the untaxed amount, the tax and the total in the order currency, and an optional **Price in Order Currency** column on the lines.
+    *   Two company options, off by default (*Accounting > Configuration > Settings > Currencies*), print the exchange rate and the totals in the order currency below the legal totals of the invoice.
+
+5.  **Cross-Module Integration**:
     *   Seamlessly integrates with both the **Sales** and **Accounting** modules to ensure a consistent data flow.
 
 Usage

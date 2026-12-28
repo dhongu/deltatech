@@ -37,6 +37,51 @@ class AccountMove(models.Model):
         help="Date of the rate used for the last conversion of the order prices (the date the tax becomes due).",
     )
     sale_currency_stale = fields.Boolean(compute="_compute_sale_currency_stale")
+    sale_source_amount_untaxed = fields.Monetary(
+        string="Untaxed Amount in Order Currency",
+        currency_field="sale_source_currency_id",
+        compute="_compute_sale_source_amounts",
+    )
+    sale_source_amount_tax = fields.Monetary(
+        string="Tax in Order Currency",
+        currency_field="sale_source_currency_id",
+        compute="_compute_sale_source_amounts",
+    )
+    sale_source_amount_total = fields.Monetary(
+        string="Total in Order Currency",
+        currency_field="sale_source_currency_id",
+        compute="_compute_sale_source_amounts",
+        help="Total of the invoice divided by the Customer Rate. It is informative: the legal amounts are the "
+        "ones in the invoice currency.",
+    )
+
+    @api.depends("amount_untaxed", "amount_total", "sale_customer_rate", "sale_source_currency_id")
+    def _compute_sale_source_amounts(self):
+        for move in self:
+            source, rate = move.sale_source_currency_id, move.sale_customer_rate
+            if source and rate > 0:
+                untaxed = source.round(move.amount_untaxed / rate)
+                total = source.round(move.amount_total / rate)
+            else:
+                untaxed = total = 0.0
+            move.sale_source_amount_untaxed = untaxed
+            move.sale_source_amount_tax = total - untaxed
+            move.sale_source_amount_total = total
+
+    def _get_sale_currency_rate_text(self):
+        """Rate used for the order prices, e.g. ``1 EUR = 5.0968 RON (10/15/2026)``.
+
+        A rate typed by hand is not the rate of a date, so it is written without one.
+        """
+        self.ensure_one()
+        rate = self.sale_customer_rate
+        if not self.sale_source_currency_id or rate <= 0:
+            return ""
+        text = f"1 {self.sale_source_currency_id.name} = {formatLang(self.env, rate, digits=4 if rate >= 1 else 6)} {self.currency_id.name}"
+        typed = float_compare(rate, self.sale_odoo_rate, precision_digits=6)
+        if self.sale_currency_date and not typed:
+            text += f" ({format_date(self.env, self.sale_currency_date)})"
+        return text
 
     @api.depends("invoice_date", "sale_currency_date", "sale_source_currency_id", "state")
     def _compute_sale_currency_stale(self):

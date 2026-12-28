@@ -71,6 +71,8 @@ minime pentru demo:
    numărul maxim de zile dintre data cursului și ultimul curs încărcat (implicit 4; `0` dezactivează
    verificarea). Peste această vechime, confirmarea facturii este refuzată.
 6. Opțional, modulul `sale_stock`: cu el, data livrării devine data cursului (Pasul 5).
+7. Opțional, **Contabilitate → Configurare → Setări**, secțiunea **Valute**: **Tipărește cursul comenzii**
+   și **Tipărește totalurile în moneda comenzii** (debifate implicit, pe fiecare companie). Vezi Pasul 7.
 
 ## 6. Flux de utilizare
 
@@ -146,6 +148,27 @@ EUR avans × (curs avans − curs nou), pe contul primei linii de produs (la o f
 
 Exemplu: avans 100 EUR la 5,00 = 500 lei; factura finală la 4,00 pentru 200 EUR: produse 800, ajustare
 +100, avans −500; de plată 400 lei = 100 EUR rămași × 4,00.
+
+### Pasul 7 — Totalurile în moneda comenzii
+
+Pe factura provenită din comenzi în altă monedă, o bandă deasupra formularului arată **Total în moneda
+comenzii**, **Bază** și **TVA**, calculate ca sumele facturii împărțite la **Curs client**. Pe linii,
+coloana opțională **Preț în moneda comenzii** (din butonul de coloane al listei) arată prețul împărțit la
+același curs; e goală pe liniile adăugate manual, pe avansul stornat și pe ajustarea bazei.
+
+Cu opțiunile din Setări bifate, factura tipărită (și cea din portal) are, sub totalurile legale:
+
+- **Curs valutar:** `1 EUR = 5,0968 RON (28.12.2026)`; data este data cursului și lipsește când cursul a
+  fost scris de mână, pentru că nu e cursul unei zile;
+- **Bază în EUR**, **TVA în EUR** și **Total în EUR**.
+
+Exemplu: 3 bucăți × 133,33 EUR, curs 5,0968, TVA 21%: bază 2.038,67 lei, TVA 428,12 lei, total
+2.466,79 lei; în EUR 399,99 + 84,00 = 483,99. Pe factura finală cu avans, totalul în EUR este restul de
+plată. Din cauza rotunjirii prețului în lei, totalul în valută poate diferi cu câțiva cenți de cel din
+comandă.
+
+Mențiunea este informativă: art. 319 alin. (20) din Codul fiscal nu cere cursul pe factură, iar TVA
+rămâne exprimată în lei (alin. (23)). Nu se transmite în XML-ul e-Factura.
 
 ### Note de monografie și raportare
 
@@ -229,6 +252,9 @@ clientul, dacă este altul decât cel din Odoo; verificarea prețurilor înainte
 - [ ] Cu cursul avansului diferit de cel nou, apare linia de ajustare a bazei; baza = EUR avans × curs avans + restul × curs nou.
 - [ ] O ciornă validată în altă zi are prețurile reconvertite și o notă în chatter.
 - [ ] Fără curs la data de exigibilitate, validarea este refuzată.
+- [ ] Banda **Total în moneda comenzii** = totalul facturii / **Curs client**; nu apare la o factură în moneda comenzii.
+- [ ] Cu opțiunile din Setări debifate, factura tipărită nu are nicio mențiune despre curs; bifate, apar cursul, respectiv totalurile în valută.
+- [ ] La un curs scris de mână, mențiunea tipărită nu are dată.
 
 ## 9. Mesaje de eroare frecvente
 

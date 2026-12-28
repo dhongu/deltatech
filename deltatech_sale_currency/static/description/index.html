@@ -71,6 +71,13 @@
 </ul>
 </li>
 <li>
+<p><strong>Totals in the Order Currency</strong>:</p>
+<ul>
+<li>The invoice shows the untaxed amount, the tax and the total in the order currency, and an optional <strong>Price in Order Currency</strong> column on the lines.</li>
+<li>Two company options, off by default (<em>Accounting &gt; Configuration &gt; Settings &gt; Currencies</em>), print the exchange rate and the totals in the order currency below the legal totals of the invoice.</li>
+</ul>
+</li>
+<li>
 <p><strong>Cross-Module Integration</strong>:</p>
 <ul>
 <li>Seamlessly integrates with both the <strong>Sales</strong> and <strong>Accounting</strong> modules to ensure a consistent data flow.</li>
@@ -87,6 +94,14 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.3.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-28)</span></h2>
+<ul>
+<li>An invoice created from orders in another currency shows the untaxed amount, the tax and the total in the
+  order currency, at the <strong>Customer Rate</strong>, and the lines have an optional <strong>Price in Order Currency</strong> column.</li>
+<li>The printed invoice can show, below the legal totals, the rate used (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">1 EUR = 5.0968 RON</code>, with its date
+  unless the rate was typed by hand) and the totals in the order currency. Each one is an option of the
+  company, off by default: <em>Accounting &gt; Configuration &gt; Settings &gt; Currencies</em>.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.0.2.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
 <ul>
 <li>Posting a customer invoice converts the order prices again when the date of the rate changed since the
