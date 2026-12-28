@@ -13,3 +13,7 @@
    metodele de plată ale jurnalului de bancă / card un cont de **plăți în curs** și unul de
    **încasări în curs** (5125 „Sume în curs de decontare”). Jurnalul cardului de firmă se poate
    seta pe angajat (fila *Setări*, **Jurnal card firmă**).
+7. În *Contabilitate > Configurare > Setări*, secțiunea **Decont cheltuieli**, alegeți ce se întâmplă când se
+   acordă un avans unui angajat care nu l-a justificat pe cel anterior (avertizare, implicit, sau blocare)
+   și cine primește activitățile pentru avansurile cu termen depășit. Sărbătorile legale sunt cele din
+   programul de lucru al companiei.

@@ -42,6 +42,12 @@ personal)** (avansul se virează din bancă pe cardul personal al angajatului) �
 - Codul fiscal art. 319 alin. (12) lit. a) și Normele metodologice (HG 1/2016) pct. 69 alin. (6) —
   bonul fiscal ține loc de factură simplificată, deci dă drept de deducere a TVA, doar dacă are
   tipărit **codul de TVA (RO…) al firmei** și valoarea lui, cu TVA, **nu depășește 100 euro**.
+- Decretul 209/1976 (Regulamentul operațiunilor de casă) art. 29 alin. (1) — termenul de justificare a
+  avansului: 4 zile lucrătoare de la primire pentru cheltuieli în localitate; 3 zile lucrătoare de la
+  sosire, exclusiv ziua sosirii, pentru deplasări și cheltuieli în afara localității; 4 zile lucrătoare
+  de la încheierea acțiunii de protocol. Art. 30 — nu se acordă un avans nou persoanei care nu l-a
+  justificat integral pe cel anterior, cu excepția prelungirii delegației, a mai multor acțiuni de
+  protocol în aceeași perioadă și a biletelor cu loc rezervat.
 - Cote TVA 2026: 21% standard, 11% redusă (inclusiv cazarea hotelieră).
 
 ## 3. Utilizatori și roluri
@@ -149,6 +155,10 @@ Date minime pentru demo:
     Contul 542 trebuie să aibă bifat **„Permite reconcilierea”**, iar pe liniile din registrul de casă
     și din extrasul bancar partenerul este **contactul de lucru** al angajatului (același ca pe
     decont), ca reconcilierea pe 542 și soldul pe angajat să fie corecte.
+13. În **Contabilitate → Configurare → Setări**, secțiunea **Decont cheltuieli** (pe fiecare companie):
+    **Avans nou peste unul nejustificat** (**Avertizare**, implicit, sau **Blocare**) și **Avansuri cu termen
+    depășit** (utilizatorul care primește activitățile, cu rol de Aprobator sau Contabil; gol = cel care a
+    aprobat avansul). Verificați sărbătorile legale în programul de lucru al companiei: termenul le sare.
 
 ## 6. Flux de utilizare
 
@@ -187,6 +197,30 @@ jos, liniile și **Validează** apar direct în Ciornă). La un decont în valut
 contravaloarea în lei la cursul BNR din data avansului (casa este 5314).
 
 ![Nota contabilă de acordare a avansului (542 = 5311)](screenshots/02_nota_avans.png)
+
+**Termenul de justificare.** Câmpul **„Tip avans"** (Cheltuieli în localitate, Deplasare, Protocol) apare
+când decontul are avans și trece singur pe „Deplasare" la completarea ordinului de deplasare. La deplasare
+și protocol completați **„Data întoarcerii / încheierii"**, și după acordarea avansului; fără ea nu există
+termen. **„Termen de justificare"** se calculează în zile lucrătoare, fără sâmbete, duminici și sărbătorile
+legale din programul companiei:
+
+- în localitate: 4 zile de la data avansului (avans luni 2 martie 2026 → vineri 6 martie);
+- deplasare: 3 zile de la întoarcere (întoarcere vineri 6 martie 2026 → miercuri 11 martie);
+- protocol: 4 zile de la încheierea acțiunii.
+
+După termen, decontul în „Avans" are o bandă roșie, apare la filtrul **„Termen depășit"**, iar o acțiune
+planificată zilnică creează o singură activitate pentru responsabil. Activitatea se închide la validarea
+decontului; dacă termenul se schimbă și e depășit din nou, se creează alta. După **Invalidare**, dacă avansul
+se acordă din nou și termenul e tot depășit, responsabilul primește iar o activitate. În varianta fără note de plată,
+avansul nu trece prin decont, deci nu are termen. Deconturile existente la actualizare nu au tip de avans și
+nici termen, până când le alegeți tipul.
+
+**Avans nou peste unul nejustificat.** Dacă angajatul are alt decont în „Avans" sau sold debitor pe 542,
+decontul în Ciornă arată o avertizare cu numerele și soldul. Pe **Avertizare**, avansul se acordă și rămâne o
+notă în istoric; pe **Blocare**, e refuzat. Pentru cazurile de la art. 30, bifați **„Excepție (art. 30)"** și
+completați motivul: avansul se acordă, iar motivul rămâne în istoric și nu se mai poate schimba.
+Controlul nu se aplică deconturilor fără note de plată: acolo avansul se dă din casă sau din bancă.
+Penalitatea de la art. 38 nu este calculată de modul.
 
 > **Preluare din modulul standard de cheltuieli:** dacă instalați și `deltatech_expenses_hr_expense`,
 > pe formularul decontului apare butonul **„Preia cheltuieli HR"**, care preia cheltuielile eligibile
@@ -528,6 +562,10 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 - [ ] Modulul se instalează fără erori pe baza demo.
 - [ ] „Jurnal avansuri (542)" are contul implicit 542.
 - [ ] În modul Numerar, acordarea avansului produce nota Dr 542 = Cr 5311.
+- [ ] Avans în localitate acordat luni: termenul de justificare este vineri; o sărbătoare legală din programul companiei îl amână cu o zi.
+- [ ] La deplasare, termenul apare după completarea datei întoarcerii.
+- [ ] Un avans cu termen depășit are bandă roșie, apare la „Termen depășit", iar responsabilul are o singură activitate, închisă la validare.
+- [ ] Al doilea avans al aceluiași angajat este semnalat; pe „Blocare" este refuzat, iar cu excepția și motivul completate este acordat.
 - [ ] Utilizatorii au rolurile potrivite (Angajat / Aprobator / Contabil).
 - [ ] Angajatul fără grup contabil creează și deschide decontul fără eroarea „You are not allowed to access 'Journal'", iar câmpurile de jurnal nu apar pe formularul lui (le vede Contabilul).
 - [ ] Liniile de deplasare au contul 625, nu 623 implicit.
@@ -576,6 +614,9 @@ liniile „Plată furnizor”, reclasificarea avansului la furnizor pe 4091 (bun
 | „Decontul ... are un avans, dar la jurnalul ... avansurile se înregistrează din registrul de casă sau din extrasul de bancă pe 542” | Decont cu avans completat, pe un jurnal cu bifa de mai sus | Puneți avansul pe zero; avansul se înregistrează din casă sau bancă |
 | „The expense report ... is in ..., but the account ... of the expense journal ... is not” | Varianta fără note de plată: decont în valută pe un jurnal de avansuri cu 542 fără valută (sau decont în lei pe un 542 în valută) | Alegeți jurnalul de avansuri al cărui cont 542 e în valuta decontului; dacă lipsește, creați contul 542 analitic cu valuta setată pe cont și jurnalul lui (pasul 8) |
 | „Account ... does not allow reconciliation” la reconcilierea extrasului sau a casei pe 542 | Contul 542 nu are bifat „Permite reconcilierea” | Bifați „Permite reconcilierea” pe contul 542 (pasul 12) |
+| „... nu a justificat avansul anterior (...), deci nu i se poate acorda un avans nou” | Setarea e pe **Blocare**, iar angajatul are alt decont în „Avans" sau sold debitor pe 542 | Validați decontul anterior sau reglați soldul 542; în cazurile de la art. 30, bifați excepția și completați motivul |
+| „Completați motivul excepției ...” | Excepția e bifată fără motiv | Completați „Motivul excepției" |
+| Nu apare niciun termen de justificare | Lipsește data întoarcerii / încheierii, tipul avansului (deconturi vechi), avansul e zero sau jurnalul merge fără note de plată | Completați tipul și data |
 | Notele de avans nu au partener | Angajatul nu are „Work Contact" | Completați partenerul pe fișa angajatului (sau acceptați note interne) |
 | Contul 542 nu se închide | „Jurnal avansuri (542)" nu are contul implicit 542 | Setați contul implicit 542 pe jurnal |
 | „Furnizorul ... nu are un cont de datorii (401)" | Linie „Plată furnizor" cu un furnizor fără cont de plătit configurat | Completați „Cont de plătit" pe fișa furnizorului |

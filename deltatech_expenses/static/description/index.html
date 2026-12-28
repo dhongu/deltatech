@@ -124,6 +124,10 @@ paid by employees and has no cash advance. Both can be used in the same database
    <strong>Outstanding Payments</strong> and an <strong>Outstanding Receipts</strong> account (5125 "Sume &#238;n curs de
    decontare") on the payment methods of the bank / card journal. The company card journal can be
    set on the employee (<em>Settings</em> tab, <strong>Company Card Journal</strong>).</li>
+<li>In <em>Accounting &gt; Configuration &gt; Settings</em>, section <strong>Expenses Deduction</strong>, choose what happens when an
+   advance is given to an employee who did not justify the previous one (warning, the default, or blocking)
+   and who receives the activities for the overdue advances. The public holidays are the ones of the
+   company working schedule (<em>Public Holidays</em>, or the global time off of the schedule).</li>
 </ol>
 
 <div class="row text-center mt-4 mb-1 g-3">
@@ -193,6 +197,14 @@ employee; after validation, the employee's 542 balance is zero.</p>
 <p><strong>Per diem.</strong> A line of type <em>Per Diem</em> is the per diem of a trip, without a receipt and without VAT. On
 validation it is booked as Dr 625 = Cr 542 with the employee as partner, in the same entry as the per diem
 of the header; several lines can cover several trips. The account (625 by default) comes from the report.</p>
+<p><strong>Justification deadline.</strong> Choose the <strong>Advance Type</strong>; for a travel or a protocol action, fill in the
+<strong>Return / End Date</strong> (also after the advance was given). The <strong>Justification Deadline</strong> is 4 working days
+from the advance in the locality, 3 from the return for a travel, 4 from the end of a protocol action.
+After it, the report has a red banner, appears under the <strong>Deadline Exceeded</strong> filter and the responsible
+user receives an activity, closed when the report is validated.</p>
+<p><strong>New advance over an unjustified one.</strong> If the employee has another open advance or a debit balance on 542,
+the draft report shows it. Depending on the company setting, the advance is given with a note in the
+chatter or refused; the cases allowed by law are checked as <strong>Exception (art. 30)</strong>, with a reason.</p>
 
 <div class="row text-center mt-4 mb-1 g-3">
   <div class="col-md-6">
@@ -260,6 +272,10 @@ cheltuielile pl&#259;tite de angaja&#539;i &#537;i nu are avans de trezorerie. C
    metodele de plat&#259; ale jurnalului de banc&#259; / card un cont de <strong>pl&#259;&#539;i &#238;n curs</strong> &#537;i unul de
    <strong>&#238;ncas&#259;ri &#238;n curs</strong> (5125 &#8222;Sume &#238;n curs de decontare&#8221;). Jurnalul cardului de firm&#259; se poate
    seta pe angajat (fila <em>Set&#259;ri</em>, <strong>Jurnal card firm&#259;</strong>).</li>
+<li>&#206;n <em>Contabilitate &gt; Configurare &gt; Set&#259;ri</em>, sec&#539;iunea <strong>Decont cheltuieli</strong>, alege&#539;i ce se &#238;nt&#226;mpl&#259; c&#226;nd se
+   acord&#259; un avans unui angajat care nu l-a justificat pe cel anterior (avertizare, implicit, sau blocare)
+   &#537;i cine prime&#537;te activit&#259;&#539;ile pentru avansurile cu termen dep&#259;&#537;it. S&#259;rb&#259;torile legale sunt cele din
+   programul de lucru al companiei.</li>
 </ol>
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">Utilizare</h3>
 <ol>
@@ -294,6 +310,14 @@ avansul, chitan&#539;ele, diurna &#537;i diferen&#539;a se introduc &#238;n valu
 chitan&#539;&#259; la data ei, diurna &#537;i diferen&#539;a la data decontului &#8212; OMFP 1802/2014 pct. 319). La validare
 542 se &#238;nchide &#238;n valut&#259;, iar soldul r&#259;mas &#238;n lei se &#238;nregistreaz&#259; ca diferen&#539;&#259; de curs:
 Dr 665 = Cr 542 (nefavorabil&#259;) sau Dr 542 = Cr 765 (favorabil&#259;).</p>
+<p><strong>Termenul de justificare.</strong> Alege&#539;i <strong>Tip avans</strong>; la deplasare sau protocol, completa&#539;i <strong>Data &#238;ntoarcerii /
+&#238;ncheierii</strong> (&#537;i dup&#259; acordarea avansului). <strong>Termenul de justificare</strong> este de 4 zile lucr&#259;toare de la avans
+&#238;n localitate, 3 de la &#238;ntoarcere la deplasare, 4 de la &#238;ncheierea ac&#539;iunii de protocol. Dup&#259; el, decontul are
+o band&#259; ro&#537;ie, apare la filtrul <strong>Termen dep&#259;&#537;it</strong>, iar responsabilul prime&#537;te o activitate, &#238;nchis&#259; la
+validarea decontului.</p>
+<p><strong>Avans nou peste unul nejustificat.</strong> Dac&#259; angajatul are alt avans deschis sau sold debitor pe 542, decontul &#238;n
+Ciorn&#259; o arat&#259;. Dup&#259; setarea companiei, avansul se acord&#259; cu o not&#259; &#238;n istoric sau se refuz&#259;; cazurile permise de
+lege se bifeaz&#259; la <strong>Excep&#539;ie (art. 30)</strong>, cu motivul lor.</p>
 
 <div class="row text-center mt-4 mb-1 g-3">
   <div class="col-md-6">
