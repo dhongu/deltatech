@@ -1,0 +1,11 @@
+{
+  "title": "Delivery Slip Totals",
+  "summary": "Totals and signatures on the delivery slip",
+  "features": [
+    "Total quantity per unit of measure",
+    "Total weight and number of packages",
+    "Handed over / received signatures"
+  ],
+  "online": true,
+  "screenshot": "abstract"
+}
