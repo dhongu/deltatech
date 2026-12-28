@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_label_shop_user,product.label.shop sale user,product.label.shop,sales_team.group_sale_salesman,r,
+access_product_label_shop_manager,product.label.shop sale manager,product.label.shop,sales_team.group_sale_manager,crud,
+product_label_shop_company_rule,Label store: multi-company,product.label.shop,,crud,"[('company_id', 'in', company_ids)]"
+access_product_label_queue_user,product.label.queue sale user,product.label.queue,sales_team.group_sale_salesman,r,
+product_label_queue_company_rule,Shelf label: multi-company,product.label.queue,,crud,"[('company_id', 'in', company_ids)]"
+access_product_label_change_system,product.label.change system,product.label.change,base.group_system,rd,

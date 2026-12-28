@@ -6,11 +6,19 @@
         <field name="model">product.product.label</field>
         <field name="inherit_id" ref="deltatech_product_labels.product_product_label_view_form" />
         <field name="arch" type="xml">
+            <field name="pricelist_id" position="before">
+                <field name="label_shop_id" invisible="not label_shop_id" force_save="1" />
+            </field>
             <field name="pricelist_id" position="attributes">
                 <attribute name="required">pricelist_required</attribute>
+                <attribute name="readonly">label_shop_id</attribute>
+                <attribute name="force_save">1</attribute>
             </field>
             <field name="pricelist_id" position="after">
                 <field name="pricelist_required" invisible="1" />
+            </field>
+            <field name="print_only_lots" position="attributes">
+                <attribute name="invisible">label_shop_id</attribute>
             </field>
         </field>
     </record>

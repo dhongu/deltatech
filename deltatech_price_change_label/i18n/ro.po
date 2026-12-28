@@ -16,21 +16,385 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_price_change_label
+#: model:ir.model.constraint,message:deltatech_price_change_label.constraint_product_label_queue_shop_product_uniq
+msgid "A product has only one shelf label in each store."
+msgstr "Un produs are o singură etichetă de raft în fiecare magazin."
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_shop__location_ids
+msgid ""
+"A product is followed from the moment it has stock in one of these "
+"locations. Leave empty to follow all the products of the store."
+msgstr ""
+"Un produs este urmărit din momentul în care are stoc într-una dintre aceste "
+"locații. Lăsați gol pentru a urmări toate produsele magazinului."
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__all_products
+msgid "All Products"
+msgstr "Toate produsele"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/models/product_label_queue.py:0
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__label_barcode
+msgid "Barcode"
+msgstr "Cod de bare"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__barcode_changed
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Barcode Changed"
+msgstr "Cod de bare modificat"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__baseline
+msgid "Baseline"
+msgstr "Valori de pornire"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__categ_ids
+msgid "Categ"
+msgstr "Categorii"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__change_date
+msgid "Changed On"
+msgstr "Modificat la"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Check Now"
+msgstr "Verifică acum"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__pending_count
+msgid "Checks in Progress"
+msgstr "Verificări în curs"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__company_id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.actions.act_window,help:deltatech_price_change_label.action_product_label_shop
+msgid "Create a label store"
+msgstr "Creați un magazin de etichete"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__create_uid
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__create_uid
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__create_date
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__create_date
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__create_date
+msgid "Created on"
+msgstr "Creat în"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__currency_id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_account_tax__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__display_name
 #: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_price_change__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_product__display_name
 #: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_product_label__display_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_template__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_account_tax__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__id
 #: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_price_change__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_product__id
 #: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_product_label__id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_template__id
 msgid "ID"
 msgstr "ID"
 
 #. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_queue__price
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_queue__printed_price
+msgid "Including taxes"
+msgstr "Cu TVA inclus"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__label_code
+msgid "Internal Reference"
+msgstr "Referință internă"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Label"
+msgstr "Etichetă"
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_product_label_change
+msgid "Label Change to Check"
+msgstr "Modificare de verificat pentru etichete"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__lang
+msgid "Label Language"
+msgstr "Limba etichetei"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__layout_id
+msgid "Label Layout"
+msgstr "Formatul etichetei"
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_product_label_shop
+msgid "Label Store"
+msgstr "Magazin de etichete"
+
+#. module: deltatech_price_change_label
+#: model:ir.actions.act_window,name:deltatech_price_change_label.action_product_label_shop
+#: model:ir.ui.menu,name:deltatech_price_change_label.menu_product_label_shop
+msgid "Label Stores"
+msgstr "Magazine de etichete"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__is_printed
+msgid "Label on the Shelf"
+msgstr "Etichetă la raft"
+
+#. module: deltatech_price_change_label
+#: model:ir.actions.act_window,name:deltatech_price_change_label.action_product_label_queue
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__to_print_count
+#: model:ir.ui.menu,name:deltatech_price_change_label.menu_product_label_queue
+msgid "Labels to Print"
+msgstr "Etichete de tipărit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__write_uid
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__write_uid
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__write_date
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__write_date
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_shop__layout_id
+msgid "Layout proposed when the labels of the store are printed."
+msgstr "Formatul propus la tipărirea etichetelor magazinului."
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__location_id
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Location"
+msgstr "Locație"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__location_ids
+msgid "Locations"
+msgstr "Locații"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_list
+msgid "Mark as Printed"
+msgstr "Marchează ca tipărite"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__label_name
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__name_changed
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Name Changed"
+msgstr "Nume modificat"
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/models/product_label_queue.py:0
+msgid "Name or reference"
+msgstr "Nume sau referință"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__deposit
+msgid "New Deposit"
+msgstr "Garanție nouă"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__price
+msgid "New Price"
+msgstr "Preț nou"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__unit_price
+msgid "New Unit Price"
+msgstr "Preț unitar nou"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.actions.act_window,help:deltatech_price_change_label.action_product_label_queue
+msgid "No label to print"
+msgstr "Nicio etichetă de tipărit"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Not Printed Yet"
+msgstr "Netipărite încă"
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/models/product_label_queue.py:0
+msgid "Not printed yet"
+msgstr "Netipărită încă"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_shop__categ_ids
+msgid ""
+"Only the products of these categories and of their subcategories. Leave "
+"empty for all."
+msgstr ""
+"Doar produsele din aceste categorii și din subcategoriile lor. Lăsați gol "
+"pentru toate."
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/models/product_label_queue.py:0
+msgid "Price"
+msgstr "Preț"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__price_changed
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Price Changed"
+msgstr "Preț modificat"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__pricelist_id
+msgid "Price List"
+msgstr "Listă de prețuri"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__date_checked
+msgid "Price Rules Checked On"
+msgstr "Reguli de preț verificate la"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_change__pricelist_ref
+msgid "Price list of the changed rules; 0 when the product itself changed"
+msgstr ""
+"Lista de prețuri a regulilor modificate; 0 când s-a modificat produsul"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__pricelist_ref
+msgid "Pricelist Ref"
+msgstr "Lista de prețuri (ID)"
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_product_pricelist_item
+msgid "Pricelist Rule"
+msgstr "Regulă listă de prețuri"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_list
+msgid "Print Again"
+msgstr "Tipărește din nou"
+
+#. module: deltatech_price_change_label
 #: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_change_price_form
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_list
 msgid "Print Labels"
 msgstr "Tipărește etichete"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields.selection,name:deltatech_price_change_label.selection__product_label_queue__state__printed
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Printed"
+msgstr "Tipărită"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_barcode
+msgid "Printed Barcode"
+msgstr "Cod de bare tipărit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_uid
+msgid "Printed By"
+msgstr "Tipărită de"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_deposit
+msgid "Printed Deposit"
+msgstr "Garanție tipărită"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_name
+msgid "Printed Name"
+msgstr "Nume tipărit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_date
+msgid "Printed On"
+msgstr "Tipărită la"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_price
+msgid "Printed Price"
+msgstr "Preț tipărit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_code
+msgid "Printed Reference"
+msgstr "Referință tipărită"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__printed_unit_price
+msgid "Printed Unit Price"
+msgstr "Preț unitar tipărit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_product_template
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__product_ids
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__product_id
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__categ_ids
+msgid "Product Categories"
+msgstr "Categorii de produse"
 
 #. module: deltatech_price_change_label
 #: model:ir.model,name:deltatech_price_change_label.model_product_price_change
@@ -38,9 +402,192 @@ msgid "Product Price Change"
 msgstr "Modificare preț produs"
 
 #. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_product_product
+msgid "Product Variant"
+msgstr "Variantă produs"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Products"
+msgstr "Produse"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__reason
+msgid "Reason"
+msgstr "Motiv"
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_ir_actions_report
+msgid "Report Action"
+msgstr "Acțiune raport"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields.selection,name:deltatech_price_change_label.selection__product_label_shop__state__running
+msgid "Running"
+msgstr "Pornit"
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/models/product_label_queue.py:0
+msgid "Select the labels of a single store: each store has its price list."
+msgstr ""
+"Selectați etichetele unui singur magazin: fiecare magazin are lista lui de "
+"prețuri."
+
+#. module: deltatech_price_change_label
+#. odoo-python
+#: code:addons/deltatech_price_change_label/models/product_label_queue.py:0
+msgid "Select the labels to print."
+msgstr "Selectați etichetele de tipărit."
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_product_label_queue
+msgid "Shelf Label"
+msgstr "Etichetă de raft"
+
+#. module: deltatech_price_change_label
 #: model:ir.actions.report,name:deltatech_price_change_label.report_shelf_label
 msgid "Shelf label with price"
 msgstr "Etichetă de raft cu preț"
+
+#. module: deltatech_price_change_label
+#: model:ir.actions.server,name:deltatech_price_change_label.ir_cron_label_queue_ir_actions_server
+msgid "Shelf labels: check the changed products and price rules"
+msgstr "Etichete de raft: verifică produsele și regulile de preț modificate"
+
+#. module: deltatech_price_change_label
+#: model:ir.actions.server,name:deltatech_price_change_label.ir_cron_label_full_check_ir_actions_server
+msgid "Shelf labels: daily check of all the products"
+msgstr "Etichete de raft: verificarea zilnică a tuturor produselor"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__shop_id
+msgid "Shop"
+msgstr "Magazin"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Start: Print All Labels"
+msgstr "Pornește: tipărește toate etichetele"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Start: the Labels Are Correct"
+msgstr "Pornește: etichetele sunt corecte"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__state
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__state
+msgid "State"
+msgstr "Stare"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "Stop"
+msgstr "Oprește"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields.selection,name:deltatech_price_change_label.selection__product_label_shop__state__draft
+msgid "Stopped"
+msgstr "Oprit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_queue__shop_id
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_product_label__label_shop_id
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "Store"
+msgstr "Magazin"
+
+#. module: deltatech_price_change_label
+#: model:ir.model,name:deltatech_price_change_label.model_account_tax
+msgid "Tax"
+msgstr "Taxă"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_change__template_ids
+msgid "Template"
+msgstr "Șabloane"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_change__baseline
+msgid "The current values are the ones of the labels on the shelf"
+msgstr "Valorile curente sunt cele de pe etichetele de la raft"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_shop__state
+msgid "The labels are followed only for the running stores."
+msgstr "Etichetele sunt urmărite doar pentru magazinele pornite."
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.actions.act_window,help:deltatech_price_change_label.action_product_label_queue
+msgid ""
+"The labels come here by themselves when the price, the name or the barcode of a product changes in a\n"
+"                running label store."
+msgstr ""
+"Etichetele apar aici singure când se modifică prețul, numele sau codul de "
+"bare al unui produs dintr-un magazin de etichete pornit."
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_shop__pricelist_id
+msgid ""
+"The price list used at the cash register of the store. Leave empty to print "
+"the sales price."
+msgstr ""
+"Lista de prețuri folosită la casa magazinului. Lăsați gol pentru a tipări "
+"prețul de vânzare."
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_shop__date_checked
+msgid ""
+"The price rules that started or ended up to this moment are already in the "
+"queue."
+msgstr ""
+"Regulile de preț începute sau încheiate până la acest moment sunt deja în "
+"coadă."
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid ""
+"The products of the store are being checked. The list is complete when this "
+"message disappears."
+msgstr ""
+"Produsele magazinului sunt în curs de verificare. Lista este completă când "
+"dispare acest mesaj."
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.actions.act_window,help:deltatech_price_change_label.action_product_label_shop
+msgid ""
+"The store sets the products, the price list and the language of the shelf "
+"labels."
+msgstr ""
+"Magazinul stabilește produsele, lista de prețuri și limba etichetelor de "
+"raft."
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields.selection,name:deltatech_price_change_label.selection__product_label_queue__state__to_print
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_queue_search
+msgid "To Print"
+msgstr "De tipărit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,field_description:deltatech_price_change_label.field_product_label_shop__warehouse_id
+msgid "Warehouse"
+msgstr "Depozit"
+
+#. module: deltatech_price_change_label
+#: model:ir.model.fields,help:deltatech_price_change_label.field_product_label_queue__change_date
+msgid "When the label came in the queue"
+msgstr "Momentul în care eticheta a intrat în coadă"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.shelf_label
+msgid "deposit"
+msgstr "garanție"
+
+#. module: deltatech_price_change_label
+#: model_terms:ir.ui.view,arch_db:deltatech_price_change_label.view_product_label_shop_form
+msgid "e.g. Downtown Store"
+msgstr "ex. Magazin Centru"
 
 #. module: deltatech_price_change_label
 #: model:ir.model,name:deltatech_price_change_label.model_product_product_label
