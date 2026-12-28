@@ -54,6 +54,33 @@ class TestAnalyticEnforce(AccountTestInvoicingCommon):
         self.assertEqual(customer_invoice.state, "posted")
         self.assertEqual(bill.state, "posted")
 
+    def test_post_bill_with_section_and_note(self):
+        """ANALYTICENFORCE-003: sections, subsections and notes need no analytic distribution."""
+        bill = self._create_invoice(
+            move_type="in_invoice",
+            invoice_line_ids=[
+                Command.create({"display_type": "line_section", "name": "Section"}),
+                Command.create({"display_type": "line_subsection", "name": "Subsection"}),
+                self._prepare_invoice_line(price_unit=100, analytic_distribution=self.valid_distribution),
+                Command.create({"display_type": "line_note", "name": "Note"}),
+            ],
+        )
+        self.assertEqual(len(bill.invoice_line_ids), 4)
+        bill.action_post()
+        self.assertEqual(bill.state, "posted")
+
+    def test_post_bill_with_section_and_invalid_product_line(self):
+        """A section does not hide a product line without distribution."""
+        bill = self._create_invoice(
+            move_type="in_invoice",
+            invoice_line_ids=[
+                Command.create({"display_type": "line_section", "name": "Section"}),
+                self._prepare_invoice_line(price_unit=100, analytic_distribution=False),
+            ],
+        )
+        with self.assertRaises(ValidationError):
+            bill.action_post()
+
     def test_post_single_invalid_bill(self):
         with self.assertRaises(ValidationError):
             self._bill({"1": 100}).action_post()
