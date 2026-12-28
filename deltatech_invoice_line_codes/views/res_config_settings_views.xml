@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.invoice.line.codes</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']" position="inside">
+                <setting id="x_hide_invoice_reference" company_dependent="1" help="Do not print the internal reference under the invoice lines">
+                    <field name="x_hide_invoice_reference" />
+                </setting>
+                <setting id="x_hide_invoice_barcode" company_dependent="1" help="Do not print the barcode under the invoice lines">
+                    <field name="x_hide_invoice_barcode" />
+                </setting>
+                <setting id="x_hide_invoice_hs_code" company_dependent="1" help="Do not print the HS code under the invoice lines">
+                    <field name="x_hide_invoice_hs_code" />
+                </setting>
+                <setting id="x_hide_invoice_origin" company_dependent="1" help="Do not print the country of origin under the invoice lines">
+                    <field name="x_hide_invoice_origin" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
