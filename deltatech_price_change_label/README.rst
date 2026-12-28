@@ -25,19 +25,40 @@ Price Change Labels
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
-Adds a **Print Labels** button to the price change document. It opens
-the product labels wizard of ``deltatech_product_labels`` with one line
-for each product of the document, so the shelf labels of all the
-products with a new price can be printed at once.
+Keeps the shelf labels of each store in line with the price at the cash
+register, and prints them.
+
+**Queue of labels to print.** For each **label store** (locations,
+product categories, price list, language, layout), the queue lists the
+labels that no longer match the product, with the reason, the printed
+price and the new one. A label comes in the queue when one of these
+changes:
+
+- the sales price or a rule of the price list of the store, including
+  the price lists it is based on;
+- the **start and the end of a dated rule** (a promotion), without
+  anybody editing anything;
+- the name, the internal reference, the barcode, the taxes or the price
+  per unit of measure.
+
+The line closes by itself when the value is back to the printed one. The
+queue is off until a label store is started. Saving products or
+importing a large price list is not slowed down: the prices are computed
+in batches by a scheduled action.
+
+**Labels of a price change document.** The **Print Labels** button of
+the price change document opens the product labels wizard of
+``deltatech_product_labels`` with one line for each product of the
+document.
 
 On a price change of type *In pricelist*, the wizard proposes the
 pricelist of the document, so the labels show the price confirmed in
 that pricelist instead of the general sales price.
 
 The module adds the **Shelf label with price** layout (product name,
-price including taxes in the currency of the selected price list, code
-and unit of measure), proposed by default from the document; any other
-label layout can be chosen.
+price including taxes in the currency of the selected price list, price
+per unit of measure, deposit, code and unit of measure), proposed by
+default; any other label layout can be chosen.
 
 The module installs by itself when both ``deltatech_price_change`` and
 ``deltatech_product_labels`` are installed.
@@ -49,6 +70,70 @@ The module installs by itself when both ``deltatech_price_change`` and
 
 Usage
 =====
+
+Start a label store
+-------------------
+
+1. Go to *Sales > Configuration > Label Stores* and create a store.
+2. Set the *Price List* used at the cash register of the store. Leave it
+   empty to print the sales price.
+3. Set the *Locations* and the *Product Categories* to follow only a
+   part of the products.
+4. Set the *Label Language* and the *Label Layout*.
+5. Click *Start: the Labels Are Correct* if the labels on the shelf are
+   good. Click *Start: Print All Labels* if you do not know what is on
+   the shelf.
+6. Wait until the message about the check of the products disappears. Do
+   not change prices until then.
+
+|Running label store with the price list of the cash register and the
+number of labels to print|
+
+If you change the locations, the categories, the price list, the
+language or the company of a running store, all its products are checked
+again.
+
+Click *Stop* to stop following the store. Its labels leave the *Labels
+to Print* list and the changes are not recorded. When you start the
+store again, choose one of the two start buttons again.
+
+Print the labels in the queue
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Go to *Sales > Products > Labels to Print*. The list shows the
+   reason, the printed price and the new price of each label. A change
+   comes in the list in a few minutes.
+
+   |Queue with the reason, the printed price and the new price of each
+   label|
+
+2. Select the labels of one store and click *Print Labels*.
+
+3. Check the lines and click *Print*. The labels are marked as printed.
+
+   |Product labels wizard opened from the queue, with the price list of
+   the store|
+
+4. Replace the labels on the shelf. The labels are in the language of
+   the store (Romanian in this example).
+
+   |Printed shelf labels with the prices including taxes|
+
+If you printed a label from the product or from a document, select it
+and click *Mark as Printed*. If a label is lost or damaged, remove the
+*To Print* filter, select it and click *Print Again*. The label is back
+in the queue: select it and click *Print Labels*.
+
+What is checked once a day
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The cost, the exchange rates, the new stock in the locations of the
+store, the translations of the name and the deposit are checked by the
+daily scheduled action. Click *Check Now* on the store to check them
+immediately.
+
+Print the labels of a price change document
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Open the price change document from **Sales → Products → Product
    Price Change**. When the document has lines, the **Print Labels**
@@ -89,6 +174,10 @@ Usage
    |Two shelf labels: the mug at 47.19 lei and the thermos at 107.69
    lei, VAT included, with their internal references|
 
+.. |Running label store with the price list of the cash register and the number of labels to print| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/05_magazin_etichete.png
+.. |Queue with the reason, the printed price and the new price of each label| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/06_etichete_de_tiparit.png
+.. |Product labels wizard opened from the queue, with the price list of the store| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/07_asistent_din_coada.png
+.. |Printed shelf labels with the prices including taxes| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/08_etichete_din_coada.png
 .. |Price change document CLP000001 in the Done state, with the mug changed from 35.00 to 39.00 and the thermos from 79.00 to 89.00; the Print Labels button in the header is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/01_document_buton_etichete.png
 .. |Product Labels wizard: Warehouse Magazin Centru, Layout Shelf label with price, empty Price List, one line for the mug (39.00) and one for the thermos (89.00), each with Label Qty 1| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/02_asistent_etichete.png
 .. |Product Labels wizard opened from CLP000002, a document of type In pricelist: Price List Promoții magazin proposed and the thermos line at 79.00, the price confirmed in the pricelist| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_price_change_label/static/description/en/03_asistent_lista_preturi.png
@@ -97,8 +186,32 @@ Usage
 Changelog
 =========
 
-20.0.1.0.5 (2026-12-16)
+20.0.1.1.0 (2026-12-28)
 -----------------------
+
+- New queue **Labels to Print**: for each **label store** (locations,
+  categories, price list, language, layout), the shelf label comes in
+  the queue when the price, the name, the reference, the barcode, the
+  taxes or the price per unit of a product change. The changes of the
+  price list rules are followed too, and so are the start and the end of
+  the dated rules, which no document records.
+- A line closes by itself when the value is back to the printed one. The
+  labels are printed from the queue with the wizard of
+  ``deltatech_product_labels``, in the language of the store, and marked
+  as printed.
+- The feature is **off** until a label store is started; without a
+  running store nothing is recorded. The saved products and rules are
+  only noted; the prices are computed in small batches by a scheduled
+  action.
+- The **Shelf label with price** layout prints the price per unit of
+  measure and the deposit, when the product has them, and the currency
+  of the chosen price list instead of the one of the product.
+- A label links only products and locations of the company of its store,
+  or shared between companies.
+- Refs #4039.
+
+20.0.1.0.5 (2026-12-16)
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Print Labels** on an *In pricelist* price change proposes the
   pricelist of the document, so the labels show the price just confirmed
@@ -107,7 +220,7 @@ Changelog
   (#4112).
 
 20.0.1.0.4 (2026-12-16)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - The **Shelf label with price** layout prints the currency of the label
   line (the currency of the selected pricelist) instead of the currency
@@ -115,26 +228,26 @@ Changelog
   company currency symbol (#4111).
 
 20.0.1.0.3 (2026-11-08)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - New module icon (ported from 19.0); the Apps Store main image shows
   it.
 
 20.0.1.0.2 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - The price including taxes of the labels is computed by
   ``deltatech_product_labels``, whose default layouts now print it too.
 
 20.0.1.0.1 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Migration to 20.0 (19.0.1.0.0 and 19.0.1.0.1): **Print Labels**
   button, layout **Shelf label with price** and the warehouse of the
   document proposed in the wizard.
 
 19.0.1.0.1 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - New label layout **Shelf label with price**: product name, price
   including taxes, code and unit of measure. The labels layouts of
@@ -146,7 +259,7 @@ Changelog
 - Romanian translation.
 
 19.0.1.0.0 (2026-10-22)
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 - Initial version: **Print Labels** button on the price change document,
   which opens the product labels wizard with the products of the
