@@ -1,0 +1,7 @@
+{
+  "title": "Invoice Line Codes",
+  "summary": "Product codes under the lines of the invoice",
+  "features": ["Internal reference and barcode", "HS code and country of origin", "Choose the codes per company"],
+  "online": true,
+  "screenshot": "abstract"
+}

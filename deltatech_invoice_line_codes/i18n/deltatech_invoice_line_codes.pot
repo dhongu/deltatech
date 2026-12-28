@@ -1,0 +1,88 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_invoice_line_codes
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 13:09+0000\n"
+"PO-Revision-Date: 2026-12-28 13:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_invoice_line_codes
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.report_invoice_document
+msgid "Barcode:"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_company_hide_hs_code
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_config_hide_hs_code
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.res_config_settings_view_form
+msgid "Do not print the HS code under the invoice lines"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_company_hide_barcode
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_config_hide_barcode
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.res_config_settings_view_form
+msgid "Do not print the barcode under the invoice lines"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_company_hide_origin
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_config_hide_origin
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.res_config_settings_view_form
+msgid "Do not print the country of origin under the invoice lines"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_company_hide_reference
+#: model:ir.model.fields,help:deltatech_invoice_line_codes.field_config_hide_reference
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.res_config_settings_view_form
+msgid "Do not print the internal reference under the invoice lines"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.report_invoice_document
+msgid "HS Code:"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_company_hide_barcode
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_config_hide_barcode
+msgid "Hide Barcode on Invoice PDFs"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_company_hide_origin
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_config_hide_origin
+msgid "Hide Country of Origin on Invoice PDFs"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_company_hide_hs_code
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_config_hide_hs_code
+msgid "Hide HS Code on Invoice PDFs"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_company_hide_reference
+#: model:ir.model.fields,field_description:deltatech_invoice_line_codes.field_config_hide_reference
+msgid "Hide Internal Reference on Invoice PDFs"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.report_invoice_document
+msgid "Origin:"
+msgstr ""
+
+#. module: deltatech_invoice_line_codes
+#: model_terms:ir.ui.view,arch_db:deltatech_invoice_line_codes.report_invoice_document
+msgid "Ref.:"
+msgstr ""
