@@ -43,6 +43,7 @@ class ScheduledReport(models.Model):
     _description = "Scheduled Report"
     _inherit = ["mail.thread"]
     _order = "name, id"
+    _check_company_auto = True
 
     name = fields.Char(required=True, translate=True, tracking=True)
     active = fields.Boolean(default=True, tracking=True)
@@ -62,6 +63,7 @@ class ScheduledReport(models.Model):
         default=lambda self: self.env.user,
         copy=False,
         tracking=True,
+        check_company=True,
         domain=[("share", "=", False)],
         help="Contacts and external addresses receive what this user can read. Only an administrator can choose "
         "another user.",
@@ -143,6 +145,7 @@ class ScheduledReport(models.Model):
     recipient_user_ids = fields.Many2many(
         "res.users",
         string="Users",
+        check_company=True,
         domain=[("share", "=", False)],
         help="Each user receives the records they can read, in their language and timezone.",
     )
@@ -150,6 +153,7 @@ class ScheduledReport(models.Model):
         string="Send to the Responsible", help="Each responsible user receives only their own records."
     )
     responsible_field = fields.Char(string="Responsible Field")
+    # fără check_company: contactul e doar o adresă, iar un raport fără companie ar refuza contactele cu companie
     recipient_partner_ids = fields.Many2many("res.partner", string="Contacts")
     recipient_emails = fields.Char(string="Other Addresses", help="Separated by commas.")
 

@@ -45,6 +45,7 @@ Date minime pentru demo:
 3. Verificați că acțiunea programată **Rapoarte programate: trimite rapoartele scadente** este activă.
    Rulează la 15 minute, deci un raport poate pleca cu până la 15 minute după ora aleasă.
 4. Pentru fișierul XLSX, destinatarii au nevoie de dreptul Odoo de **export** al datelor.
+5. Jurnalul de trimiteri se păstrează 365 de zile; liniile mai vechi se șterg automat, fără setare.
 
 ## 6. Flux de utilizare
 
@@ -84,6 +85,12 @@ raportul lunar, în lunile mai scurte se folosește ultima zi a lunii.
 3. Tabul **Jurnal de trimiteri** are câte o linie pentru fiecare destinatar: ale cui drepturi s-au folosit,
    câte înregistrări au fost găsite și starea. „Predat cozii de e-mail” înseamnă că mesajul a fost creat;
    livrarea depinde de serverul de e-mail.
+4. Meniul **Rapoarte programate → Jurnal de trimiteri** arată trimiterile tuturor rapoartelor la care aveți
+   acces. Filtrul **Netrimise** păstrează doar trimiterile blocate sau eșuate, iar gruparea se face după
+   **Raport** sau **Stare**. Un utilizator vede doar liniile citite cu propriile drepturi; managerul le vede
+   pe toate.
+5. Dacă un destinatar este blocat sau trimiterea către el eșuează, proprietarul raportului primește un mesaj
+   în discuția raportului, cu numărul de destinatari. Motivul se află în jurnal, la manager.
 
 ### Note de monografie și raportare
 
@@ -119,6 +126,8 @@ Ce rămâne manual: definirea raportului și urmărirea trimiterilor eșuate.
 | „Raportul are peste 10.000 înregistrări.” | Filtrul sau perioada sunt prea largi | Restrângeți filtrul sau perioada |
 | „Raportul rulează cu drepturile altui utilizator…” | Raportul are alt utilizator în **Rulează ca** | Modificarea o face acel utilizator sau un administrator; altfel, duplicați raportul |
 | Stare „Blocat de drepturi” în jurnal | Destinatarul nu poate citi lista sau nu are acces la companie | Verificați drepturile sau scoateți destinatarul |
+| Mesaj în discuția raportului: „Raportul nu a putut fi trimis…” | Cel puțin un destinatar este blocat sau trimiterea a eșuat | Un manager deschide **Jurnal de trimiteri**, filtrul **Netrimise**, și citește motivul |
+| „Uh-oh! You’ve got some company inconsistencies here:” la salvare (mesaj standard Odoo, netradus) | Un utilizator destinatar sau cel din **Rulează ca** nu are acces la compania raportului | Dați-i acces la companie, alegeți alt utilizator sau goliți compania raportului |
 | „Destinatarul nu are adresă de e-mail.” | Adresa lipsește din fișa utilizatorului sau a contactului | Completați adresa |
 | „Expresia cron … nu este validă.” | Expresia nu are 5 câmpuri numerice sau data nu există niciodată | Corectați, ex. `0 8 * * 1-5` |
 | Jurnalul arată „Predat cozii de e-mail”, dar mesajul nu ajunge | Serverul de e-mail de ieșire | Verificați mesajul în lista tehnică de e-mailuri |

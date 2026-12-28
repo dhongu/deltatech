@@ -4,8 +4,8 @@
 from unittest.mock import patch
 
 from odoo import Command
-from odoo.exceptions import AccessError, ValidationError
-from odoo.tests import tagged
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tests import new_test_user, tagged
 
 from .common import ScheduledReportCase
 
@@ -96,6 +96,31 @@ class TestAccess(ScheduledReportCase):
         report.sudo().company_id = company
         with self.assertRaises(AccessError):
             self._table(report, self.agent)
+
+    def test_users_of_another_company(self):
+        """The users of a report must have access to its company; without a company, everybody is accepted."""
+        company = self.env["res.company"].create({"name": "Second company"})
+        stranger = new_test_user(
+            self.env, "sr_stranger", groups="base.group_user", company_id=company.id, company_ids=[company.id]
+        )
+        report = self._create_report(self.env.ref("base.user_admin"), company_id=self.env.company.id)
+        with self.assertRaises(UserError):
+            report.recipient_user_ids = stranger
+        with self.assertRaises(UserError):
+            report.run_user_id = stranger
+        partner = self.env["res.partner"].create({"name": "Contact", "company_id": company.id})
+        report.write({"company_id": False, "recipient_user_ids": stranger.ids, "recipient_partner_ids": partner.ids})
+        with self.assertRaises(UserError):
+            report.company_id = self.env.company
+
+    def test_main_company_of_the_recipient(self):
+        """Without a company on the report, the main company of the user comes first."""
+        company = self.env["res.company"].create({"name": "Second company"})
+        self.agent.write({"company_ids": [Command.link(company.id)], "company_id": company.id})
+        self.report.company_id = False
+        env = self.report.sudo()._with_rights_of(self.agent).env
+        self.assertEqual(env.company, company)
+        self.assertEqual(env.companies, self.agent.company_ids)
 
     def test_preview_uses_own_rights(self):
         self._restrict_partners(self.author)
