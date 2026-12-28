@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Data-only module (importable on Odoo Online): the fields are manual, prefixed x_. -->
+<odoo>
+    <record id="field_line_product_image" model="ir.model.fields">
+        <field name="model_id" ref="purchase.model_purchase_order_line" />
+        <field name="name">x_product_image</field>
+        <field name="field_description">Image</field>
+        <field name="ttype">binary</field>
+        <field name="help">Product image (variant image when the product has variants)</field>
+        <field name="related">product_id.image_128</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="True" />
+        <field name="copied" eval="False" />
+    </record>
+
+    <record id="field_company_hide_image" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="name">x_hide_purchase_image_pdf</field>
+        <field name="field_description">Hide Product Images on Purchase PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the product image on the request for quotation and on the purchase order. The images stay visible on screen.</field>
+    </record>
+
+    <record id="field_config_hide_image" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings" />
+        <field name="name">x_hide_purchase_image_pdf</field>
+        <field name="field_description">Hide Product Images on Purchase PDFs</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the product image on the request for quotation and on the purchase order. The images stay visible on screen.</field>
+        <field name="related">company_id.x_hide_purchase_image_pdf</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="False" />
+        <field name="copied" eval="False" />
+    </record>
+</odoo>

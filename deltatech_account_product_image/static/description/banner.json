@@ -1,0 +1,11 @@
+{
+  "title": "Invoice Line Images",
+  "summary": "Product image on invoices and vendor bills",
+  "features": [
+    "Image column on the invoice form",
+    "Image on the PDF and customer portal",
+    "Switch PDF images off per company"
+  ],
+  "online": true,
+  "screenshot": "abstract"
+}
