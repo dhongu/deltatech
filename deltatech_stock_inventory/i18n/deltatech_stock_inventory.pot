@@ -1392,3 +1392,86 @@ msgid ""
 "warehouses (drag to reorder them in the Warehouses list), not "
 "alphabetically."
 msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__blind_count
+msgid "Blind Count"
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory__hide_theoretical
+#: model:ir.model.fields,field_description:deltatech_stock_inventory.field_stock_inventory_line__hide_theoretical
+msgid "Hide Theoretical"
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields,help:deltatech_stock_inventory.field_stock_inventory__blind_count
+msgid ""
+"While the inventory is in progress, the on hand quantity and the difference "
+"are hidden from the users who are not inventory administrators and from the "
+"printed count sheet, and all the counted quantities start from zero. The "
+"count must be finished before the validation."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
+msgid "Finish Count"
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.view_inventory_form
+msgid "Resume Count"
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_inventory.report_inventory_diff
+msgid "The differences are hidden until the count is finished."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "Finish the count of the inventory '%s' before validating it."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "The inventory '%s' is not in progress."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"%(count)s lines are not counted yet, for example %(product)s in "
+"%(location)s. Enter their quantity, or check Is Ok if there is nothing on "
+"the shelf."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "Only an inventory administrator can resume a finished count."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid "The count of the inventory '%s' is not finished."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#. odoo-python
+#: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"The count of the inventory '%s' is finished. Resume the count to change the "
+"counted quantities."
+msgstr ""
+
+#. module: deltatech_stock_inventory
+#: model:ir.model.fields.selection,name:deltatech_stock_inventory.selection__stock_inventory__state__counted
+msgid "Count Finished"
+msgstr ""

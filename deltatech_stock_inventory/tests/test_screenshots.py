@@ -238,6 +238,42 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
             "settle": 2000,
         }
 
+    def _blind_inventory(self, name):
+        """Numărare oarbă pornită, cu o singură linie numărată."""
+        inventory = self.env["stock.inventory"].create(
+            {
+                "name": name,
+                "location_ids": [Command.set(self.loc_wh.ids)],
+                "company_id": self.company.id,
+                "blind_count": True,
+            }
+        )
+        inventory.action_start()
+        line = inventory.line_ids.filtered(lambda li: li.product_id == self.surub)
+        line.write({"product_qty": 95, "is_ok": True})
+        return inventory
+
+    def _capture_as_counter(self, inventory, name, **kwargs):
+        """Browserul e autentificat ca admin: îi scoatem dreptul de administrator de stoc cât ține captura."""
+        admin = self.env.ref("base.user_admin")
+        manager = self.env.ref("stock.group_stock_manager")
+        groups = admin.group_ids
+        implying = groups.filtered(lambda group: manager in group.all_implied_ids)
+        admin.group_ids = [Command.unlink(group.id) for group in implying] + [
+            Command.link(self.env.ref("stock.group_stock_user").id)
+        ]
+        self.assertFalse(admin.has_group("stock.group_stock_manager"))
+        self._capture([self._form(inventory, name, highlight=["button[name='action_finish_count']"])], **kwargs)
+        admin.group_ids = [Command.set(groups.ids)]
+
+    def test_capture_blind_count(self):
+        inventory = self._blind_inventory("Inventar orb depozit central")
+        self._capture_as_counter(inventory, "17_numarare_oarba.png")
+        self._capture([self.report_shot(REPORT_POSITION, inventory, "18_lista_numarare_oarba_pdf.png")])
+
+    def test_capture_usage_blind_count(self):
+        self._capture_as_counter(self._blind_inventory("Blind inventory"), "17_blind_count.png", lang="en_US")
+
     def test_capture_usage(self):
         """Capturile EN pentru readme/USAGE.md: opțiunea de blocare și livrarea refuzată."""
         self.inv.write({"name": "Annual inventory", "lock_locations": True})

@@ -31,6 +31,7 @@
                         <h2>
                             Stock Inventory by position
                         </h2>
+                        <t t-set="blind" t-value="o.blind_count and o.state == 'confirm'" />
                         <t t-set="locations" t-value="o.line_ids.mapped('location_id')" />
                         <t t-foreach="locations" t-as="location">
                             <t t-set="loc_lines" t-value="o.line_ids.filtered(lambda l: l.location_id == location)" />
@@ -64,7 +65,7 @@
                                     </t>
                                     <t t-call="deltatech_stock_inventory.report_inventory_line" />
                                 </t>
-                                <t t-call="deltatech_stock_inventory.report_inventory_total" />
+                                <t t-if="not blind" t-call="deltatech_stock_inventory.report_inventory_total" />
                             </table>
                         </t>
                         <div>
@@ -125,7 +126,11 @@
                         <h2>
                             Stock Inventory
                         </h2>
-                        <t t-set="locations" t-value="o.line_ids.mapped('location_id')" />
+                        <p t-if="o.hide_theoretical">The differences are hidden until the count is finished.</p>
+                        <t
+                            t-set="locations"
+                            t-value="o.line_ids.mapped('location_id') if not o.hide_theoretical else []"
+                        />
                         <t t-foreach="locations" t-as="location">
                             <t t-set="loc_lines" t-value="o.line_ids.filtered(lambda l: l.location_id == location)" />
                             <t t-set="show_lot" t-value="any(loc_lines.mapped('prod_lot_id'))" />
@@ -185,7 +190,7 @@
             <th t-if="show_package">
                 <strong>Package</strong>
             </th>
-            <th class="text-end">
+            <th t-if="not blind" class="text-end">
                 <strong>Theoretical Quantity</strong>
             </th>
             <th class="text-end">
@@ -194,16 +199,16 @@
             <th>
                 <strong>Unit of measure</strong>
             </th>
-            <th class="text-end">
+            <th t-if="not blind" class="text-end">
                 <strong>Amount</strong>
             </th>
-            <th class="text-end">
+            <th t-if="not blind" class="text-end">
                 <strong>Difference Quantity</strong>
             </th>
-            <th class="text-end">
+            <th t-if="not blind" class="text-end">
                 <strong>Plus Amount</strong>
             </th>
-            <th class="text-end">
+            <th t-if="not blind" class="text-end">
                 <strong>Minus Amount</strong>
             </th>
         </tr>
@@ -219,7 +224,7 @@
             <td t-if="show_package">
                 <span t-field="line.package_id" />
             </td>
-            <td class="text-end">
+            <td t-if="not blind" class="text-end">
                 <span t-field="line.theoretical_qty" />
             </td>
             <td class="text-end">
@@ -230,20 +235,20 @@
             <td>
                 <span t-field="line.product_uom_id" groups="uom.group_uom" />
             </td>
-            <td class="text-end">
+            <td t-if="not blind" class="text-end">
                 <span t-esc="round(line.product_qty*price,2)" t-options='{"widget": "float", "precision": 2}' />
             </td>
-            <td class="text-end">
+            <td t-if="not blind" class="text-end">
                 <t t-if='dif!=0'>
                     <span t-esc="dif" t-options='{"widget": "float", "decimal_precision": "Product Unit"}' />
                 </t>
             </td>
-            <td class="text-end">
+            <td t-if="not blind" class="text-end">
                 <t t-if='dif&gt;0'>
                     <span t-esc="round(dif*price,2)" t-options='{"widget": "float", "precision": 2}' />
                 </t>
             </td>
-            <td class="text-end">
+            <td t-if="not blind" class="text-end">
                 <t t-if='dif&lt;0'>
                     <span t-esc="round(-1*dif*price,2)" t-options='{"widget": "float", "precision": 2}' />
                 </t>
