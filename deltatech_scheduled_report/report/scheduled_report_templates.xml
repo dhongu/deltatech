@@ -60,8 +60,9 @@
     </template>
 
     <template id="mail_body" name="Scheduled Report: e-mail">
-        <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#24292f;">
-            <h2 style="font-size:18px;margin:0 0 4px 0;" t-out="title" />
+        <!-- explicit background and colors: the preview is also shown on the dark theme -->
+        <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#24292f;background-color:#ffffff;padding:12px;">
+            <h2 style="font-size:18px;margin:0 0 4px 0;color:#24292f;" t-out="title" />
             <p style="margin:0 0 12px 0;color:#6b7280;font-size:12px;">
                 <t t-out="company.name" /> · <t t-out="count" /> records
             </p>
