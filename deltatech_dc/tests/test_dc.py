@@ -235,6 +235,7 @@ class TestDC(TransactionCase):
         so = self.env["sale.order"].create(
             {
                 "partner_id": self.partner_a.id,
+                "client_order_ref": "CMD-DC-1",
                 "order_line": [(0, 0, {"product_id": self.product_with_lot.id, "product_uom_qty": 2})],
             }
         )
@@ -262,3 +263,4 @@ class TestDC(TransactionCase):
         text = self._render_html("deltatech_dc.action_report_dc_picking_form_2", picking)
         self.assertIn("LOT-INV", text)
         self.assertIn("Product with Lot", text)
+        self.assertIn("CMD-DC-1", text)

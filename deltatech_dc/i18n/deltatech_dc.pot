@@ -100,7 +100,7 @@ msgstr ""
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
-msgid "<span>, with dates the tax identification</span>"
+msgid "<span>, with the tax identification</span>"
 msgstr ""
 
 #. module: deltatech_dc
@@ -146,7 +146,7 @@ msgstr ""
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
-msgid "<span>and controlled according to Quality Control Plan dated in</span>"
+msgid "<span>and controlled according to Quality Control Plan dated</span>"
 msgstr ""
 
 #. module: deltatech_dc
@@ -375,10 +375,10 @@ msgstr ""
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
 msgid ""
-"We hereby certify that the above mentioned materials has been inspected by ourselves and\n"
-"                                meets our manufacturing specification and the\n"
+"We hereby certify that the above mentioned materials have been inspected by ourselves and\n"
+"                                meet our manufacturing specification and the\n"
 "                                requirements of your order. Final physical properties and compliance with any finished\n"
-"                                product specification depends on satisfactory\n"
+"                                product specification depend on satisfactory\n"
 "                                processing by yourselves."
 msgstr ""
 
@@ -391,7 +391,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid ""
 "and cannot be made\n"
-"                        public without the council's approval."
+"                        public without the board's approval."
 msgstr ""
 
 #. module: deltatech_dc
@@ -414,4 +414,16 @@ msgstr ""
 msgid ""
 "with registration certificate (number), Unique\n"
 "                Registration Code (number), as a distributor, we provide a warranty for the following products:"
+msgstr ""
+
+#. module: deltatech_dc
+#. odoo-python
+#: code:addons/deltatech_dc/report/report_dc.py:0
+msgid "A declaration of conformity is issued only for deliveries to customers. Receipts, returns and internal transfers do not get one."
+msgstr ""
+
+#. module: deltatech_dc
+#. odoo-python
+#: code:addons/deltatech_dc/report/report_dc.py:0
+msgid "A declaration of conformity is issued only for posted customer invoices. Vendor bills, credit notes and draft or cancelled invoices do not get one."
 msgstr ""

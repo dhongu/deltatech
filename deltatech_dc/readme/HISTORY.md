@@ -1,3 +1,19 @@
+# 20.0.1.1.0 (2026-12-28)
+
+- Fix (#4928): declarations are issued only for deliveries to customers and for
+  posted customer invoices and sales receipts. Receipts, returns, internal
+  transfers, vendor bills and credit notes show a message and create nothing.
+  This applies to *Declaration of Conformity 2* too. Declarations already
+  created from such documents are kept.
+- Change (#4092): *Data Sheet* and *Technical Specification* are text fields, so
+  they accept references like "TDS-14/2025". A migration keeps the values.
+- Fix (#4092): the *Expiration Date* column of *Declaration of Conformity 2*
+  prints the expiration date of the lot, not the best-before date.
+- Fix (#4092): English wording of the printed declarations.
+- Fix: *Declaration of Conformity 2* no longer fails when `sale_stock` is not
+  installed; the sale order line is left out.
+- The unused dependency on Manufacturing (`mrp`) was removed.
+
 # 20.0.1.0.16 (2026-12-25)
 
 - Documentation: screenshots refreshed; the demo company has an obviously fictitious tax ID on the printed documents.
