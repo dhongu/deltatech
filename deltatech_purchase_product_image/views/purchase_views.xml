@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_form_product_image" model="ir.ui.view">
+        <field name="name">purchase.order.form.product.image</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/column[@name='product_and_description']" position="before">
+                <field name="x_product_image" widget="image" options="{'size': [48, 48]}" optional="show" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

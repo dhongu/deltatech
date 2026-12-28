@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The image goes at the start of the product cell, not in a column of its own, so the other
+         columns and the section rows stay as they are. The vendor portal already shows the image. -->
+    <template id="report_purchaseorder_document" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//td[@id='product']/*[1]" position="before">
+            <img
+                t-if="not o.company_id.x_hide_purchase_image_pdf and line.product_id.image_128"
+                t-att-src="image_data_uri(line.product_id.image_128)"
+                class="me-2"
+                style="max-height: 48px; max-width: 48px;"
+                alt="Image"
+            />
+        </xpath>
+    </template>
+
+    <template id="report_purchasequotation_document" inherit_id="purchase.report_purchasequotation_document">
+        <xpath expr="//td[@id='product']/*[1]" position="before">
+            <img
+                t-if="not o.company_id.x_hide_purchase_image_pdf and order_line.product_id.image_128"
+                t-att-src="image_data_uri(order_line.product_id.image_128)"
+                class="me-2"
+                style="max-height: 48px; max-width: 48px;"
+                alt="Image"
+            />
+        </xpath>
+    </template>
+</odoo>

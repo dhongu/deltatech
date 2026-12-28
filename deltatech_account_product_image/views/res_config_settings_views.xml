@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.account.product.image</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='invoicing_settings']" position="inside">
+                <setting id="x_hide_invoice_image_pdf" company_dependent="1" help="Do not print the product image on the invoice PDF and on the invoice opened from the portal">
+                    <field name="x_hide_invoice_image_pdf" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

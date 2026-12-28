@@ -7,6 +7,7 @@
 4. To print without images, clear **Include image** in **Sales > Configuration > Settings**
    (Quotations & Orders). The option is on by default and is set per company.
 
-The image only appears on the printed document, not on the quotation form.
+The lines of the quotation form show the image in the optional *Image* column. The quotation opened from the
+customer portal shows it at the start of the description, with the same **Include image** option as the PDF.
 
-Odoo 20 also has its own option, **Display Product Images** (same settings page), which prints the image inside the product cell. Do not enable both: with both on, the image is printed twice on the quotation or order. Pick one of the two.
+Odoo 20 also has its own option, **Display Product Images** (same settings page), which shows the image inside the product cell, in the PDF and on the portal. Do not enable both: with both on, the image is printed twice in the PDF. The portal shows it only once.
