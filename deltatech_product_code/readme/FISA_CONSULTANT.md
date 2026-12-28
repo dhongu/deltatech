@@ -122,10 +122,17 @@ cu **Creare variantă** setată pe **Niciodată**. Ordinea codurilor în referin
 ### Pasul 6 — Rădăcina pe produs
 
 Pe produs, în fila **Atribute & variante**, completați **Rădăcina referinței** sau apăsați **Generează rădăcina**
-(ia următorul număr din secvența categoriei). Adăugați atributele și salvați: fiecare variantă nouă primește
+(ia următorul număr din secvența categoriei; butonul cere același drept ca recalcularea, vezi pasul 7). Adăugați atributele și salvați: fiecare variantă nouă primește
 rădăcina urmată de coduri. Atributele care nu creează variante sunt ignorate. Referințele variantelor rămân
 editabile. O referință scrisă de mână (sau importată) la crearea variantei are prioritate față de cea compusă din
 coduri.
+
+Sub rădăcină apare un avertisment când ceva nu se potrivește:
+
+- **Valori fără cod de referință** — valorile de atribut cărora le lipsește codul.
+- **Referințe duplicate** — referințele pe care le-ar primi mai multe variante sau care există pe alt produs.
+- **Variante cu referință diferită de rădăcină și coduri** — câte variante au altă referință decât cea compusă:
+  rămase în urmă după o schimbare, goale sau scrise de mână. Pentru cele scrise intenționat de mână nu e nimic de corectat.
 
 ![Fila Atribute și variante: rădăcina TL100, butonul de recalculare și avertismentul pentru două referințe rămase în urmă](../static/description/06_radacina_produs.png)
 
@@ -134,8 +141,11 @@ coduri.
 Referințele existente nu se schimbă singure. După o schimbare de cod, de ordine, de rădăcină sau de atribute,
 apăsați **Recalculează referințele variantelor** (și din meniul **Acțiuni**, pentru mai multe produse), verificați
 referința actuală și cea nouă, apoi **Aplică la cele bifate**. Referințele puse de mână sau din altă sursă, inclusiv
-toate cele existente înainte de actualizarea modulului, apar nebifate. Butonul și acțiunea sunt disponibile
-utilizatorilor cu dreptul de a crea produse.
+toate cele existente înainte de actualizarea modulului, apar nebifate. Liniile cu starea „Valoare fără cod” sau
+„Referință duplicată” nu se pot bifa: corectați întâi codurile, apoi reluați recalcularea.
+
+Butonul și acțiunea din meniu apar doar utilizatorilor din grupul tehnic `product.group_product_manager`, adică cei
+cu dreptul **Creează** pentru produse în drepturile de acces ale utilizatorului.
 
 ![Previzualizarea recalculării: două variante neschimbate și două bifate, care se schimbă](../static/description/07_recalculare.png)
 
@@ -169,6 +179,7 @@ Modulul nu generează note contabile și nu apare în declarații.
 - [ ] O referință scrisă de mână pe o variantă rămâne după schimbarea unui cod și apare nebifată la recalculare.
 - [ ] O valoare fără cod sau două variante cu aceeași referință lasă variantele fără referință, cu motivul afișat pe produs.
 - [ ] Pe un produs cu rădăcină, „Forțează un nou cod intern” este refuzat.
+- [ ] Mai multe produse create odată (de exemplu la import), pe o categorie cu prefix de companie GS1, primesc coduri de bare diferite.
 - [ ] Un produs creat rapid din linia de comandă (doar numele) rămâne fără cod: confirmați cu utilizatorii.
 
 ## 9. Mesaje de eroare frecvente
@@ -177,6 +188,8 @@ Modulul nu generează note contabile și nu apare în declarații.
 |---|---|---|
 | … referința … ar fi duplicată … | la recalculare, două variante ar primi aceeași referință, sau referința există pe alt produs | dați coduri diferite sau folosiți în referință atributul care deosebește variantele |
 | … valori fără cod de referință: … | o valoare de atribut folosită în referință nu are cod | completați codul pe valoare și recalculați |
+| Unele variante noi au rămas fără referință internă: … (în istoricul produsului) | la crearea variantelor, o valoare nu avea cod sau referința ar fi fost duplicată; crearea nu este blocată | completați sau corectați codurile, apoi folosiți „Recalculează referințele variantelor” |
+| Variante cu referință diferită de rădăcină și coduri: … (avertisment pe produs) | codurile, ordinea sau rădăcina s-au schimbat, ori referința a fost scrisă de mână | recalculați referințele; cele scrise de mână pot rămâne așa |
 | Referințele acestor produse se compun din rădăcină și coduri de atribut … | „Forțează un nou cod intern” pe un produs cu rădăcină | folosiți „Recalculează referințele variantelor” |
 | Nu este bifată nicio variantă. | „Aplică la cele bifate” fără nicio linie bifată | bifați cel puțin o variantă sau închideți fereastra |
 | Niciunul dintre produsele selectate nu are rădăcină de referință. | recalculare pornită pe produse fără rădăcină | completați **Rădăcina referinței** pe produs |
@@ -223,6 +236,7 @@ defensiv), în RO, pe „RO Company”. Regenerare:
 - Codul se generează la salvare, nu live pe formular.
 - Referința scrisă de mână nu declanșează generarea codului de bare.
 - Dacă codul de bare calculat din referință există deja pe alt produs, câmpul rămâne gol, fără mesaj.
+- La crearea în lot cu prefix de companie GS1, fiecare produs primește propriul GTIN, în ordine.
 - La importuri, o referință goală (inclusiv șir gol) primește cod din secvență.
 - O referință scrisă de mână la crearea variantei are prioritate: modulul nu o înlocuiește cu cea din coduri.
 - Variantele create cât o valoare nu are cod rămân fără referință; după completarea codului folosiți recalcularea.
