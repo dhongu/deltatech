@@ -1,0 +1,7 @@
+{
+  "title": "Purchase Order Amount in Words",
+  "summary": "The total in words on purchase orders",
+  "features": ["Purchase order PDF", "Vendor portal", "Language of the vendor"],
+  "online": true,
+  "screenshot": "abstract"
+}
