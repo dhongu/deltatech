@@ -554,6 +554,7 @@ referă.
 | „Locația … este deja blocată de inventarul …" | Pornirea unui inventar cu **Blochează locațiile** peste altul în desfășurare | Validați sau anulați primul inventar ori porniți-l pe al doilea fără blocare |
 | „… linii nu sunt numărate încă…" | **Terminare numărare** pe o numărare oarbă cu linii nebifate **E Ok** | Completați cantitatea sau bifați **E Ok**, dacă raftul este gol |
 | „Terminați numărarea inventarului … înainte de validare." | Validare directă a unei numărări oarbe | Apăsați întâi **Terminare numărare** |
+| „Diferențele sunt ascunse până la terminarea numărării." | Căutare sau filtrare după **Diferență** pe liniile unei numărări oarbe, de către un gestionar | Scoateți filtrul; diferențele devin vizibile după **Terminare numărare** |
 | „Numărarea inventarului … este terminată…" | Modificarea unei linii în starea **Numărat** | Administratorul de stoc apasă **Reia numărarea** |
 | Transferuri din punctul de vânzare rămase nevalidate | Bonuri emise cât timp locația era blocată | După inventar, validați transferurile din **Inventar → Transferuri** |
 | „No lines" la validare | Produs urmărit pe lot / serie, cu diferență, fără lot completat | Completați lotul / seria pe linie |
