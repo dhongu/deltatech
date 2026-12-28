@@ -69,6 +69,12 @@ Features
   extra line as well — it is created when the main product is added to
   the cart, follows every quantity change and is removed together with
   the main line
+- **Protected Extra Line (for developers)**: A module can mark an extra
+  line as protected through the ``_is_protected_extra_line`` hook, for a
+  fixed amount such as a packaging deposit. The line then takes the
+  price of its product, without price list or discounts, does not count
+  for the free shipping threshold, and has no buttons in the eCommerce
+  cart. No line is protected by default
 - **Point of Sale**: The separate module
   ``deltatech_sale_add_extra_line_pos`` adds the extra line in the Point
   of Sale too (quantity only, the percent is not applied)
@@ -133,6 +139,29 @@ services to customer orders.
 
 Changelog
 =========
+
+20.0.1.9.0 (2026-12-28)
+-----------------------
+
+- [IMP] protected extra line (#4880): the new hook
+  ``_is_protected_extra_line`` on the order line, ``False`` by default,
+  lets a module mark an extra line as a fixed amount that is not part of
+  the price, for example a packaging deposit. A protected line:
+
+  - takes the price of its product, without price list and without the
+    **Extra Percent** of the main product (the amount a module decides
+    through ``_get_extra_price_unit`` still applies);
+  - is left out by the **Discount** wizard of the order, for the
+    discount on lines and for the global discount;
+  - does not count for the free shipping threshold, nor for the shipping
+    rules based on the order amount;
+  - has no quantity and delete buttons in the eCommerce cart, is not
+    counted as an article and is not offered for reorder.
+
+- ``delivery`` is now declared as a dependency; it was already installed
+  through ``website_sale``.
+- Without a module that uses the hook, nothing changes: the regular
+  extra lines keep their behavior.
 
 20.0.1.8.0 (2026-12-25)
 -----------------------

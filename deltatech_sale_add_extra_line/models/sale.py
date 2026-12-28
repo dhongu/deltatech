@@ -64,6 +64,26 @@ class SaleOrder(models.Model):
         self.order_line.check_extra_product()
         return super()._verify_cart_after_update()
 
+    def _compute_cart_info(self):
+        """The protected extra lines are displayed in the cart, but not counted as articles."""
+        res = super()._compute_cart_info()
+        for order in self:
+            protected_lines = order.website_order_line.filtered(lambda li: li._is_protected_extra_line())
+            order.cart_quantity -= int(sum(protected_lines.mapped("product_uom_qty")))
+        return res
+
+    def _compute_amount_total_without_delivery(self):
+        """Leave the protected extra lines out of the amount compared with the shipping thresholds.
+
+        Only for `delivery.carrier`, which asks for it in the context: the express checkout
+        charges the customer the amount returned here, deposits included.
+        """
+        amount = super()._compute_amount_total_without_delivery()
+        if self.env.context.get("exclude_protected_extra_lines"):
+            protected_lines = self.order_line.filtered(lambda li: li._is_protected_extra_line())
+            amount -= sum(protected_lines.mapped("price_total"))
+        return amount
+
 
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
@@ -138,6 +158,33 @@ class SaleOrderLine(models.Model):
             multiplier = self._get_extra_line()[:1].extra_qty_multiplier
         return float_round(qty * (multiplier or self.product_id.extra_qty or 1.0), precision_digits=digits)
 
+    def _is_protected_extra_line(self):
+        """Tell whether this line is a protected extra line: a fixed amount that is not part of the price.
+
+        ``False`` by default. A module returns ``True`` for the lines that carry, for example,
+        a packaging deposit. Such a line takes the price of its product, without price list,
+        percent or order discount, does not count for the free shipping threshold, and cannot
+        be changed on its own in the eCommerce cart.
+        """
+        self.ensure_one()
+        return False
+
+    @api.depends("is_extra_line")
+    def _compute_pricelist_item_id(self):
+        # without a rule, the standard computation gives the price of the product, in the
+        # currency and unit of measure of the order, and no discount
+        protected_lines = self.filtered(lambda li: li._is_protected_extra_line())
+        protected_lines.pricelist_item_id = False
+        return super(SaleOrderLine, self - protected_lines)._compute_pricelist_item_id()
+
+    def _is_sellable(self):
+        # no link to the product and no quantity buttons in the cart
+        return super()._is_sellable() and not self._is_protected_extra_line()
+
+    def _is_reorder_allowed(self):
+        # it comes back together with its main line
+        return super()._is_reorder_allowed() and not self._is_protected_extra_line()
+
     @api.depends("is_extra_line")
     def _compute_qty_delivered_method(self):
         res = super()._compute_qty_delivered_method()
@@ -191,10 +238,13 @@ class SaleOrderLine(models.Model):
         By default the percent of the main line price set on the product; ``None``
         keeps the standard price of the extra product. A module can decide the price from
         the line instead, together with ``_get_extra_product`` - for example a fixed
-        amount that differs for each main product.
+        amount that differs for each main product. The percent does not apply to a protected
+        extra line, which is a fixed amount.
         """
         self.ensure_one()
-        if self.product_id.extra_percent:
+        if self.product_id.extra_percent and not any(
+            line._is_protected_extra_line() for line in self._get_extra_line()
+        ):
             # the extra quantity is counted in the unit of the product: so is the price
             price_unit = self.price_unit
             if self.product_uom_id and self.product_id and self.product_uom_id != self.product_id.uom_id:

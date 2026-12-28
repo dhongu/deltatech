@@ -13,6 +13,7 @@ The **deltatech_sale_add_extra_line** module is an Odoo addon that provides auto
 - **Product Catalog Support**: A product added, updated or removed from the product catalog of the order keeps its extra line in step
 - **Confirmed Orders Keep Their Terms**: A confirmed order keeps the extra product and the multiplier it was confirmed with, even if the product settings change later; only new lines use the current settings
 - **eCommerce Cart Support**: Orders placed from the online shop get the extra line as well — it is created when the main product is added to the cart, follows every quantity change and is removed together with the main line
+- **Protected Extra Line (for developers)**: A module can mark an extra line as protected through the `_is_protected_extra_line` hook, for a fixed amount such as a packaging deposit. The line then takes the price of its product, without price list or discounts, does not count for the free shipping threshold, and has no buttons in the eCommerce cart. No line is protected by default
 - **Point of Sale**: The separate module `deltatech_sale_add_extra_line_pos` adds the extra line in the Point of Sale too (quantity only, the percent is not applied)
 
 ## How It Works
