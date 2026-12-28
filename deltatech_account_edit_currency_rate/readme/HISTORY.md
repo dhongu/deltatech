@@ -1,3 +1,11 @@
+## 19.0.1.0.8 (2026-12-24)
+
+- Fix CUSTOMRATE-003: the custom rate and the rate in the invoice header no longer diverge.
+  Setting the header rate (refresh button, rate picker, manual edit, import/RPC) clears the
+  custom rate; before, the amounts followed the header rate while the custom rate was still
+  shown, and the invoice could be posted like that. When both rates are sent together, the
+  custom rate is used.
+
 ## 19.0.1.0.7 (2026-12-24)
 
 - Fix CUSTOMRATE-002: the custom currency rate is accepted only on invoices. On a journal

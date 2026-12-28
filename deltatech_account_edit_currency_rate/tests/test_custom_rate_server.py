@@ -165,3 +165,84 @@ class TestCustomRateServer(AccountTestInvoicingCommon):
             self.assertAlmostEqual(line.currency_rate, 2.0)
         self.assertEqual(sorted(entry.line_ids.mapped("balance")), [-50.0, 50.0])
         self.assertAlmostEqual(sum(entry.line_ids.mapped("debit")), sum(entry.line_ids.mapped("credit")))
+
+    # CUSTOMRATE-003: the custom rate and the rate in the invoice header cannot diverge
+
+    def _custom_invoice(self):
+        invoice = self._invoice(taxes=self.tax)
+        invoice.currency_rate_custom = 5.0
+        self._assert_balances(invoice, -500.0, -105.0, 605.0)
+        return invoice
+
+    def test_refresh_official_rate_clears_custom_rate(self):
+        invoice = self._custom_invoice()
+        invoice.refresh_invoice_currency_rate()
+        self.assertFalse(invoice.currency_rate_custom)
+        self.assertAlmostEqual(invoice.invoice_currency_rate, 2.0)
+        self.assertAlmostEqual(invoice.invoice_line_ids.currency_rate, 2.0)
+        self._assert_balances(invoice, -50.0, -10.5, 60.5)
+
+    def test_header_rate_write_clears_custom_rate(self):
+        invoice = self._custom_invoice()
+        other = self._invoice(taxes=self.tax)
+        (invoice | other).write({"invoice_currency_rate": 0.25})
+        for move in invoice | other:
+            self.assertFalse(move.currency_rate_custom)
+            self.assertAlmostEqual(move.invoice_currency_rate, 0.25)
+            self.assertAlmostEqual(move.invoice_line_ids.currency_rate, 0.25)
+            self._assert_balances(move, -400.0, -84.0, 484.0)
+
+    def test_header_rate_form_clears_custom_rate(self):
+        invoice = self._custom_invoice()
+        with Form(invoice) as move_form:
+            move_form.invoice_currency_rate = 0.25
+            self.assertFalse(move_form.currency_rate_custom)
+            self.assertAlmostEqual(move_form.invoice_currency_rate, 0.25)
+        self.assertFalse(invoice.currency_rate_custom)
+        self.assertAlmostEqual(invoice.invoice_currency_rate, 0.25)
+        self._assert_balances(invoice, -400.0, -84.0, 484.0)
+
+    def test_form_custom_rate_after_header_rate(self):
+        invoice = self._invoice(taxes=self.tax)
+        with Form(invoice) as move_form:
+            move_form.invoice_currency_rate = 0.25
+            move_form.currency_rate_custom = 5.0
+            self.assertAlmostEqual(move_form.currency_rate_custom, 5.0)
+            self.assertAlmostEqual(move_form.invoice_currency_rate, 0.2)
+        self.assertAlmostEqual(invoice.currency_rate_custom, 5.0)
+        self._assert_balances(invoice, -500.0, -105.0, 605.0)
+
+    def test_equivalent_header_rate_keeps_custom_rate(self):
+        invoice = self._invoice()
+        invoice.currency_rate_custom = 4.97
+        # the header shows 6 decimals: 1 / 4.97 = 0.201207
+        invoice.write({"invoice_currency_rate": 0.201207})
+        self.assertAlmostEqual(invoice.currency_rate_custom, 4.97)
+
+    def test_custom_rate_wins_over_header_rate_in_same_values(self):
+        invoice = self._invoice(taxes=self.tax)
+        invoice.write({"currency_rate_custom": 5.0, "invoice_currency_rate": 0.25})
+        self.assertAlmostEqual(invoice.invoice_currency_rate, 0.2)
+        self._assert_balances(invoice, -500.0, -105.0, 605.0)
+        created = self.env["account.move"].create(
+            {
+                "move_type": "out_invoice",
+                "partner_id": self.partner_a.id,
+                "invoice_date": "2026-10-01",
+                "currency_id": self.eur.id,
+                "currency_rate_custom": 5.0,
+                "invoice_currency_rate": 0.25,
+                "invoice_line_ids": [
+                    (0, 0, {"product_id": self.product_a.id, "price_unit": 100.0, "tax_ids": [(6, 0, [])]})
+                ],
+            }
+        )
+        self.assertAlmostEqual(created.invoice_currency_rate, 0.2)
+        self._assert_balances(created, -500.0, 0.0, 500.0)
+
+    def test_posted_header_rate_with_custom_rate_locked(self):
+        invoice = self._custom_invoice()
+        invoice.action_post()
+        with self.assertRaises(UserError):
+            invoice.write({"invoice_currency_rate": 0.25})
+        self._assert_balances(invoice, -500.0, -105.0, 605.0)
