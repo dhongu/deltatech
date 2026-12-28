@@ -1,0 +1,9 @@
+// The code goes under the name, not next to it
+.product-content:has(> .product-code) {
+    flex-direction: column;
+}
+
+.product-code {
+    flex-shrink: 0;
+    margin-bottom: 0.25rem;
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.pos.product.code</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_interface_section']" position="inside">
+                <setting
+                    id="pos_product_card_code"
+                    string="Code on the Product Card"
+                    help="Show the internal reference or the barcode under the product name"
+                    invisible="not pos_config_id"
+                >
+                    <field name="pos_product_card_code" />
+                </setting>
+                <setting
+                    id="pos_line_show_reference"
+                    string="Internal Reference on the Lines"
+                    help="Write the reference before the product name on the order lines, receipts and invoices"
+                    invisible="not pos_config_id"
+                >
+                    <field name="pos_line_show_reference" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
