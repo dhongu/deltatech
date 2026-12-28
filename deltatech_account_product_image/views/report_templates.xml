@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The image goes at the start of the product cell, not in a column of its own, so the other
+         columns and the section rows stay as they are. The invoice opened from the portal uses the
+         same template. Priority 110: after l10n_ro_invoice_report (100), which rewrites the cell. -->
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document" priority="110">
+        <xpath expr="//td[@name='account_invoice_line_name']/*[1]" position="before">
+            <img
+                t-if="not o.company_id.x_hide_invoice_image_pdf and line.product_id.image_128"
+                t-att-src="image_data_uri(line.product_id.image_128)"
+                class="me-2"
+                style="max-height: 48px; max-width: 48px;"
+                alt="Image"
+            />
+        </xpath>
+    </template>
+</odoo>

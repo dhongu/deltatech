@@ -1,0 +1,7 @@
+{
+  "title": "Purchase Order Line Images",
+  "summary": "Product image on RFQs and purchase orders",
+  "features": ["Image column on the order form", "Image on the RFQ and order PDF", "Switch PDF images off per company"],
+  "online": true,
+  "screenshot": "abstract"
+}

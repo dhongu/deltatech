@@ -5,7 +5,7 @@
     <span class="d-inline-block rounded-4 p-2 flex-shrink-0 my-2" style="background-color:#ffffff;margin-right:24px;"><img src="icon.png" alt="Sale Order Line Images" style="width:80px;height:80px;border:none;"/></span>
     <div class="flex-grow-1 my-2" style="width:320px;min-width:0;margin-right:24px;">
       <h1 class="fw-bold mb-2" style="color:#ffffff;font-size:36px;line-height:1.1;letter-spacing:-0.5px;border:none;">Sale Order Line Images</h1>
-      <p class="mb-3" style="font-size:18px;color:#cdeccf;line-height:1.45;">Product image on quotation and sale order PDF lines</p>
+      <p class="mb-3" style="font-size:18px;color:#cdeccf;line-height:1.45;">Product image on quotations and orders</p>
       <div>
         <span class="d-inline-block rounded-pill fw-bold me-2 mb-2" style="background-color:#ffffff;border:1px solid #ffffff;color:#006F42;padding:6px 14px;font-size:12px;"><span class="fa fa-check-circle" style="margin-right:6px;" aria-hidden="true"></span>Odoo 19.0</span>
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px solid #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-folder-open-o" style="margin-right:6px;" aria-hidden="true"></span>Sales</span>
@@ -53,9 +53,11 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds the product image to the lines of the quotation and sale order PDF.</p>
-<p>The image is the product (or variant) image, printed in its own column before the description.
-It can be switched off per company in <em>Sales &gt; Configuration &gt; Settings &gt; Quotations &amp; Orders &gt; Include image</em>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds the product image to the lines of the quotation and sale order: on the form, in the PDF and on the
+customer portal.</p>
+<p>The image is the product (or variant) image. In the PDF it is printed in its own column before the description;
+on the portal it is at the start of the description; on the form it is an optional column, shown by default.
+The PDF and portal images can be switched off per company in <em>Sales &gt; Configuration &gt; Settings &gt; Quotations &amp; Orders &gt; Include image</em>
 (on by default). Section and combo rows keep the table aligned.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
@@ -70,10 +72,16 @@ It can be switched off per company in <em>Sales &gt; Configuration &gt; Settings
 <li>To print without images, clear <strong>Include image</strong> in <strong>Sales &gt; Configuration &gt; Settings</strong>
    (Quotations &amp; Orders). The option is on by default and is set per company.</li>
 </ol>
-<p>The image only appears on the printed document, not on the quotation form.</p>
+<p>The lines of the quotation form show the image in the optional <em>Image</em> column. The quotation opened from the
+customer portal shows it at the start of the description, with the same <strong>Include image</strong> option as the PDF.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-28)</span></h2>
+<ul>
+<li><em>Image</em> column on the lines of the quotation and order form (optional column, shown by default).</li>
+<li>The image on the quotation opened from the customer portal, with the same company option as the PDF.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-17)</span></h2>
 <ul>
 <li>Fix: the quotation / sale order PDF failed with <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'</code> on databases where <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">sale</code> was not updated since the core column counter (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">colspan_count</code>) was added on 2026-08-20. The image header now starts from the legacy column formula when the counter is missing.</li>
