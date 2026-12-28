@@ -1,0 +1,7 @@
+{
+  "title": "Sale Order Amount in Words",
+  "summary": "The total in words on quotations and orders",
+  "features": ["Quotation, order and pro-forma invoice", "PDF and customer portal", "Language of the customer"],
+  "online": true,
+  "screenshot": "abstract"
+}

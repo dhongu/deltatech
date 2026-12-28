@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- The request for quotation has no totals, so it has no amount in words either. -->
+    <template id="report_purchaseorder_document" inherit_id="purchase.report_purchaseorder_document" priority="110">
+        <xpath expr="//div[@id='total']" position="after">
+            <div t-if="not o.company_id.x_hide_purchase_amount_words" class="text-end lh-sm mb-2" name="amount_words">
+                <div name="amount_words_label">Total amount in words:</div>
+                <small class="text-muted lh-sm" t-out="o.currency_id.amount_to_text(o.amount_total).replace(',', '')" />
+            </div>
+        </xpath>
+    </template>
+
+    <template id="purchase_order_portal_content" inherit_id="purchase.purchase_order_portal_content" priority="110">
+        <xpath expr="//div[@id='total']" position="after">
+            <div t-if="order.state == 'purchase' and not order.company_id.x_hide_purchase_amount_words" class="text-end lh-sm mb-2" name="amount_words">
+                <div name="amount_words_label">Total amount in words:</div>
+                <small class="text-muted lh-sm" t-out="order.currency_id.amount_to_text(order.amount_total).replace(',', '')" />
+            </div>
+        </xpath>
+    </template>
+</odoo>
