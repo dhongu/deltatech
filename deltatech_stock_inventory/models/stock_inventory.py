@@ -249,8 +249,9 @@ class Inventory(models.Model):
 
     def action_cancel_draft(self):
         # self.mapped('move_ids')._action_cancel()
-        self.line_ids.unlink()
+        # întâi starea: liniile unei numărări terminate nu se pot șterge
         self.write({"state": "draft"})
+        self.line_ids.unlink()
 
     def action_start(self):
         self.ensure_one()
@@ -284,6 +285,16 @@ class Inventory(models.Model):
             if inventory.state != "counted":
                 raise UserError(self.env._("The count of the inventory '%s' is not finished.", inventory.name))
         self.write({"state": "confirm"})
+
+    def _check_count_not_finished(self):
+        finished = self.filtered(lambda inventory: inventory.state == "counted")
+        if finished:
+            raise UserError(
+                self.env._(
+                    "The count of the inventory '%s' is finished. Resume the count to change its lines.",
+                    finished[0].name,
+                )
+            )
 
     def _shares_lock_with(self, locking_inventory):
         """True if the moves of ``self`` pass the lock of ``locking_inventory``.
@@ -518,6 +529,21 @@ class Inventory(models.Model):
         if self.exhausted:
             vals += self._get_exhausted_inventory_lines_vals({(loc["product_id"], loc["location_id"]) for loc in vals})
         return vals
+
+
+# what the user enters on a line, frozen once the count is finished
+COUNT_FIELDS = {
+    "inventory_id",
+    "product_id",
+    "product_uom_id",
+    "location_id",
+    "prod_lot_id",
+    "package_id",
+    "partner_id",
+    "product_qty",
+    "standard_price",
+    "is_ok",
+}
 
 
 class InventoryLine(models.Model):
@@ -767,23 +793,18 @@ class InventoryLine(models.Model):
                         product = self.env["product.product"].browse(self.env.context.get("default_product_id", False))
                         values["product_uom_id"] = product.product_tmpl_id.uom_id.id
         res = super().create(vals_list)
-        res._check_count_not_finished()
+        res.inventory_id._check_count_not_finished()
         res._check_no_duplicate_line()
         return res
 
-    def _check_count_not_finished(self):
-        finished = self.inventory_id.filtered(lambda inventory: inventory.state == "counted")
-        if finished:
-            raise UserError(
-                self.env._(
-                    "The count of the inventory '%s' is finished. Resume the count to change the counted quantities.",
-                    finished[0].name,
-                )
-            )
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_count_finished(self):
+        self.inventory_id._check_count_not_finished()
 
     def write(self, vals):
-        if "product_qty" in vals:
-            self._check_count_not_finished()
+        if COUNT_FIELDS & vals.keys():
+            target = self.env["stock.inventory"].browse(vals.get("inventory_id"))
+            (self.inventory_id | target)._check_count_not_finished()
         res = super().write(vals)
         if "product_qty" in vals:
             for line in self:

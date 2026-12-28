@@ -181,6 +181,13 @@ quantity and the difference on the inventory, and the printed count sheet does n
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.12.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-28)</span></h2>
+<ul>
+<li>Fix: in the state <em>Count Finished</em>, the server refuses every change of what was entered on the lines, not
+  only of the counted quantity: deleting a line, changing its product, location, lot, package, owner,
+  price or <em>Is Ok</em>, and moving a line to or from another inventory. Until now, only the screen blocked them.
+  Cancelling the inventory still works (Refs #4030).</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.12.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-28)</span></h2>
 <ul>
 <li>New option <em>Blind Count</em> on the inventory document, off by default: until the count is finished, the
@@ -245,18 +252,6 @@ quantity and the difference on the inventory, and the printed count sheet does n
   currently hold a reservation on the product (on the template, all its variants) and opens their
   list. It was added on 18.0 after the module had been migrated and was missing in 19.0. The
   button is shown for products that track inventory (<em>Track Inventory</em>) and to inventory users.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.10.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-16)</span></h2>
-<ul>
-<li>Searching inventory lines by <em>Difference</em> now compares with the requested value (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">=</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">!=</code>,
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">in</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">not in</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&lt;=</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&gt;</code>, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">&gt;=</code>). Before, <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">= 0</code> returned every line of the inventory and
-  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">!= x</code> always returned the lines with a nonzero difference, whatever the value.</li>
-<li>Creating a product from <em>Warehouse Products</em> or from the product fields of an inventory no longer
-  sends the removed product type <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product</code>: the new product is storable goods. The <em>On Hand</em> button
-  of the <em>Warehouse Products</em> form is shown again for storable products (it was hidden for all).</li>
-<li>The <em>Show manual location fields</em> setting now controls the Rack/Row/Shelf/Case fields on the
-  product forms. On upgrade the setting is turned on, so the fields stay visible until it is
-  disabled.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

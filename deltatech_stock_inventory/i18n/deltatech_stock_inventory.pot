@@ -1467,8 +1467,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
 msgid ""
-"The count of the inventory '%s' is finished. Resume the count to change the "
-"counted quantities."
+"The count of the inventory '%s' is finished. Resume the count to change its "
+"lines."
 msgstr ""
 
 #. module: deltatech_stock_inventory

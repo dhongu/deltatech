@@ -1535,11 +1535,11 @@ msgstr "Numărarea inventarului „%s” nu este terminată."
 #. odoo-python
 #: code:addons/deltatech_stock_inventory/models/stock_inventory.py:0
 msgid ""
-"The count of the inventory '%s' is finished. Resume the count to change the "
-"counted quantities."
+"The count of the inventory '%s' is finished. Resume the count to change its "
+"lines."
 msgstr ""
 "Numărarea inventarului „%s” este terminată. Reluați numărarea ca să "
-"modificați cantitățile."
+"modificați liniile."
 
 #. module: deltatech_stock_inventory
 #: model:ir.model.fields.selection,name:deltatech_stock_inventory.selection__stock_inventory__state__counted

@@ -218,6 +218,16 @@ Usage
 Changelog
 =========
 
+19.0.2.12.1 (2026-12-28)
+------------------------
+
+- Fix: in the state *Count Finished*, the server refuses every change of
+  what was entered on the lines, not only of the counted quantity:
+  deleting a line, changing its product, location, lot, package, owner,
+  price or *Is Ok*, and moving a line to or from another inventory.
+  Until now, only the screen blocked them. Cancelling the inventory
+  still works (Refs #4030).
+
 19.0.2.12.0 (2026-12-28)
 ------------------------
 
