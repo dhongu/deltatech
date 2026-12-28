@@ -12,6 +12,8 @@ Key Features
 - GTIN-13 allocation from the GS1 company prefix: each new product receives the next free code in the range assigned by GS1, with the check digit computed automatically.
 - Consistency checks to prevent duplicate product codes.
 - Supports both products and product variants.
+- Variant references built from attribute values: reference root on the product, short code on each attribute value, separator per company (e.g. `TS100-RED-XL`).
+- Preview before existing references are recalculated; references typed by hand are kept unless ticked.
 
 Usage
 -----
