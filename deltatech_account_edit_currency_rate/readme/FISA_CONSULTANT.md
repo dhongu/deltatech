@@ -97,10 +97,13 @@ Ce se întâmplă: factura se recalculează la cursul introdus. Valorile în lei
 totalurile se refac imediat; același calcul se face și când factura este creată sau modificată prin
 import ori prin integrare, nu doar din formular.
 
-⚠️ Cât timp cursul propriu este completat, nu editați cursul de sub **Moneda** și nu apăsați butonul lui de
-reîmprospătare: sumele în lei trec la cursul din antet, dar **Curs valutar** rămâne 5,0000, iar factura se poate
-confirma așa. Dacă s-a întâmplat, goliți câmpul, salvați și introduceți cursul din nou. Pentru revenirea la cursul
-oficial, goliți câmpul.
+Cursul de sub **Moneda** și **Curs valutar** merg împreună: câștigă ultima modificare. Dacă schimbați cursul de sub
+**Moneda** sau apăsați butonul lui de reîmprospătare, **Curs valutar** se golește, iar sumele în lei trec la cursul
+din antet. Pentru revenirea la cursul oficial, goliți câmpul sau apăsați butonul de reîmprospătare. Când ambele
+cursuri vin împreună (la creare sau la import ori integrare), câștigă cursul propriu.
+
+⚠️ Facturile în ciornă modificate astfel înainte de versiunea 20.0.1.0.6 pot arăta un curs propriu care nu s-a
+aplicat. Verificați-le înainte de confirmare; dacă diferă, goliți câmpul, salvați și introduceți cursul din nou.
 
 Cursul propriu se folosește doar pe facturi; pe notele contabile câmpul nu apare, iar un curs propriu
 trimis prin import sau integrare este refuzat (vezi secțiunea 9).
@@ -122,7 +125,8 @@ trimis prin import sau integrare este refuzat (vezi secțiunea 9).
 ### Pasul 4 — Factura confirmată
 
 După **Confirmă**, câmpul **Curs valutar** devine needitabil. Pentru a schimba cursul, factura se
-readuce în ciornă (**Resetare la ciornă**), se corectează cursul și se confirmă din nou.
+readuce în ciornă (**Resetare la ciornă**), se corectează cursul și se confirmă din nou. Pe o factură confirmată cu
+curs propriu, și schimbarea cursului din antet (prin import sau integrare) dă același mesaj de eroare (secțiunea 9).
 
 ![Factura INV/2026/00001 confirmată, în starea Postat, cu tabul Alte informații deschis: câmpul Curs valutar, evidențiat, arată 5,0000 și nu mai poate fi modificat](../static/description/04_factura_confirmata.png)
 
@@ -191,6 +195,7 @@ refuzarea cursului propriu pe notele contabile.
 - [ ] Câmpul **Curs valutar** apare în **Alte informații** doar pe facturile în valută.
 - [ ] Cu 100 EUR la cursul 5,0000, nota are 500 / 105 / 605 lei.
 - [ ] Golirea câmpului readuce valorile la cursul oficial al zilei.
+- [ ] Butonul de reîmprospătare de sub **Moneda** golește **Curs valutar** și readuce valorile la cursul oficial.
 - [ ] Pe factura confirmată câmpul este needitabil; după **Resetare la ciornă** se poate schimba.
 - [ ] Factura duplicată nu are curs propriu.
 - [ ] Nota de credit are același curs ca factura originală (5,0000), iar nota ei contabilă are
@@ -206,7 +211,7 @@ refuzarea cursului propriu pe notele contabile.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| `You cannot change the custom currency rate of the posted entry ... Reset it to draft first.` (în română: *Nu puteți modifica cursul valutar personalizat al înregistrării postate ... Readuceți-o mai întâi în ciornă.*) | Cursul a fost schimbat pe o factură confirmată (de exemplu prin import sau integrare) | Readuceți factura în ciornă, schimbați cursul, confirmați din nou |
+| `You cannot change the custom currency rate of the posted entry ... Reset it to draft first.` (în română: *Nu puteți modifica cursul valutar personalizat al înregistrării postate ... Readuceți-o mai întâi în ciornă.*) | Cursul propriu sau cursul din antet a fost schimbat pe o factură confirmată (de exemplu prin import sau integrare) | Readuceți factura în ciornă, schimbați cursul, confirmați din nou |
 | `The custom currency rate can only be set on invoices, not on the journal entry ...` (în română: *Cursul valutar personalizat poate fi setat doar pe facturi, nu și pe nota contabilă ...*) | Un import sau o integrare a completat cursul propriu pe o notă contabilă, nu pe o factură | Lăsați cursul propriu necompletat pe nota contabilă; dacă e nevoie de alte valori în lei, introduceți direct sumele în lei (Debit / Credit) pe linii |
 | Câmpul **Curs valutar** nu apare | Factura este în moneda companiei (lei) | Nu e nevoie de curs propriu |
 

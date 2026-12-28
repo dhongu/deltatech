@@ -19,9 +19,9 @@ Custom Invoice Exchange Rate
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_account_edit_currency_rate/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-23%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_account_edit_currency_rate/tests
-    :alt: 16 automated tests
+    :alt: 23 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -139,6 +139,16 @@ Usage
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-28)
+-----------------------
+
+- Fix CUSTOMRATE-003: the custom rate and the rate in the invoice header
+  no longer diverge. Setting the header rate (refresh button, rate
+  picker, manual edit, import/RPC) clears the custom rate; before, the
+  amounts followed the header rate while the custom rate was still
+  shown, and the invoice could be posted like that. When both rates are
+  sent together, the custom rate is used.
 
 20.0.1.0.5 (2026-12-24)
 -----------------------

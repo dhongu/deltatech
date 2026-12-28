@@ -23,7 +23,7 @@
     "deltatech_account_edit_currency_rate": {
       "coverage": 57.6,
       "lines": 66,
-      "tests": 11
+      "tests": 23
     },
     "deltatech_account_ubl_import": {
       "coverage": 94.5,
