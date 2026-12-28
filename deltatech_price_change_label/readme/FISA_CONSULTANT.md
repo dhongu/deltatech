@@ -205,6 +205,11 @@ iar verificările în curs se șterg. Modificările făcute cât timp magazinul 
 repornire, alegeți din nou varianta: **Pornește: etichetele sunt corecte** ia prețurile curente ca prețuri
 tipărite, iar **Pornește: tipărește toate etichetele** aduce în coadă toate produsele magazinului.
 
+Pe magazinul pornit apare câmpul **Reguli de preț verificate la**, completat automat. Regulile din listele
+de prețuri care au început sau s-au încheiat până la acel moment au fost deja preluate pentru coadă. Dacă o
+promoție a început după acea oră, prețul ei ajunge în coadă la următoarea rulare a acțiunii planificate
+(la o oră).
+
 **Verificați:** după dispariția mesajului, butonul **Etichete de tipărit** arată 0 la prima variantă
 de pornire și numărul produselor la a doua.
 
