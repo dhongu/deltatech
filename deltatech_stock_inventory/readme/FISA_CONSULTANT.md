@@ -18,7 +18,7 @@ document care să grupeze numărarea: nu există o listă de inventariere cu num
 poată fi tipărită, numărată pe hârtie, verificată și abia apoi validată. Modulul readuce **documentul
 de inventar** (metoda „clasică" din versiunile vechi de Odoo): un document cu număr `INV00001`, filtre
 pe locații și produse, linii cu stoc scriptic și stoc faptic, stări *Ciornă → În desfășurare →
-Validat* și mișcări de stoc generate la validare.
+Numărat (opțional) → Validat* și mișcări de stoc generate la validare.
 
 Pe lângă cantități, documentul arată **impactul valoric** înainte de validare: pe fiecare linie apar
 costul unitar, valoarea stocului scriptic, valoarea stocului numărat, valoarea diferenței, iar după
@@ -30,6 +30,7 @@ câți lei înseamnă plusurile și minusurile înainte de a le înregistra, nu 
 - afișarea stocului pe depozite în kanban-ul de produse;
 - un drept separat pentru cine poate modifica cantitățile;
 - blocarea opțională a locațiilor inventariate, cât timp se numără;
+- numărarea oarbă, opțională: numărătorii nu văd stocul scriptic până la terminarea numărării;
 - confirmarea rapidă a stocului unui produs;
 - unirea mai multor inventare validate;
 - gruparea zilnică a reaprovizionărilor manuale.
@@ -186,7 +187,11 @@ Apăsați **Nou** și completați:
 - **Blochează locațiile** — nebifat implicit. Bifați-l dacă nimic nu trebuie să intre sau să iasă din
   locații cât timp se numără. Blocarea cuprinde toate produsele din locații și din sublocațiile lor,
   chiar dacă ați completat **Produse**. Fără **Locații**, se blochează toate locațiile interne și de
-  tranzit ale companiei. Opțiunea se poate schimba doar în ciornă.
+  tranzit ale companiei. Opțiunea se poate schimba doar în ciornă. Inventarele deja în desfășurare la
+  actualizarea modulului nu blochează nimic.
+- **Numărare oarbă** — nebifat implicit. Bifați-l dacă numărătorii nu trebuie să știe stocul scriptic.
+  Toate cantitățile pornesc de la zero, deci opțiunea **Cantitate Fizică** dispare. Se poate schimba
+  doar în ciornă.
 
 ![Document de inventar nou, în ciornă](screenshots/02_document_nou.png)
 
@@ -253,6 +258,25 @@ Completați **Cantitate Fizică** pe fiecare linie. La modificarea cantității,
 **Diferență** arată faptic minus scriptic. Pentru manageri, coloana **Valoare diferență** arată
 diferența în lei, cu total în subsolul listei.
 
+**Cu Numărare oarbă**, un utilizator fără drept de administrator de stoc nu vede coloanele
+**Disponibil** și **Diferență**, culorile liniilor și butonul ↻. O linie nouă nu propune stocul
+existent, iar raportul **Diferențe inventar** iese gol. Administratorul de stoc vede totul pe ecran.
+Lista de numărare se tipărește fără stoc scriptic și fără valori pentru oricine, deci și când o
+tipărește administratorul.
+
+![Numărare oarbă, văzută de gestionar](screenshots/19_numarare_oarba.png)
+
+![Lista de numărare oarbă (PDF)](screenshots/20_lista_numarare_oarba_pdf.png)
+
+**Terminare numărare.** La final, apăsați **Terminare numărare**. Documentul trece în starea
+**Numărat**: liniile nu se mai pot modifica, diferențele devin vizibile, iar blocarea locațiilor
+rămâne până la validare. Butonul **Afișează liniile** deschide liniile, needitabile, ca să verificați
+diferențele. Administratorul de stoc poate redeschide numărarea cu **Reia numărarea**.
+- Fără numărare oarbă, pasul este opțional: inventarul se poate valida direct din *În desfășurare*.
+- Cu numărare oarbă, pasul este obligatoriu și cere ca toate liniile să fie bifate **E Ok**. Altfel, o
+  linie uitată, rămasă pe zero, ar scoate din gestiune tot stocul produsului. Pentru un raft găsit
+  gol, bifați **E Ok** și lăsați cantitatea zero.
+
 Alte acțiuni utile:
 - dacă stocul s-a mișcat după pornirea inventarului, linia afișează butonul de reîmprospătare
   (↻), care recitește stocul scriptic și costul unitar;
@@ -295,6 +319,10 @@ Acesta este pasul de citire a documentului; nu validați înainte de a-l parcurg
      documente nu se blochează reciproc, dar locațiile rămân blocate până la validarea amândurora;
    - **Elimină liniile Not ok** — le șterge din document, iar produsele respective nu se inventariază acum.
 
+   Ambele butoane apar doar cât timp documentul este *În desfășurare*: folosiți-le înainte de
+   **Terminare numărare**. În starea **Numărat** ele lipsesc, iar liniile nu se pot muta sau șterge;
+   administratorul de stoc apasă întâi **Reia numărarea**.
+
 ![Documentul în desfășurare, cu totalurile valorice](screenshots/06_valori_document.png)
 
 ### Pasul 7 — Validarea inventarului
@@ -315,7 +343,7 @@ Managerul de stoc apasă **Validare inventar**. La validare:
 - costul stocului existent nu se modifică. La cost mediu, costul se recalculează ponderat cu plusul
   intrat.
 
-Butonul **Afișează liniile** redeschide liniile, needitabile. Butonul inteligent **Mișcări produs** listează
+Butonul **Afișează liniile**, prezent și în starea **Numărat**, redeschide liniile, needitabile. Butonul inteligent **Mișcări produs** listează
 mișcările generate.
 
 ![Inventarul validat, cu valoarea postată](screenshots/07_inventar_validat.png)
@@ -468,11 +496,11 @@ altă companie nu blochează reaprovizionarea.
 
 ![Asistentul de reaprovizionare cu Grupare](screenshots/15_reaprovizionare_grupare.png)
 
-### Pasul 15 — Anularea unui inventar în desfășurare
+### Pasul 15 — Anularea unui inventar nevalidat
 
 Când o numărare trebuie abandonată (comisie greșită, locație numărată din nou de la zero):
 1. Accesați **Inventar → Operații → Ajustări → Documente inventariere** și deschideți documentul
-   **În desfășurare**.
+   **În desfășurare** sau **Numărat**.
 2. Apăsați **Anulează inventar** și confirmați mesajul de avertizare.
 
 Documentul revine în **Ciornă** și liniile lui se șterg. Odată cu ele, modulul renunță și la
@@ -486,7 +514,7 @@ mai poate fi aplicată din greșeală de acolo. Pentru o numărare nouă, porni�
 completați cantitatea direct în **Inventariere fizică**.
 
 Excepție: dacă același produs, în aceeași locație, este numărat și pe un alt document **În
-desfășurare**, numărarea de pe quant rămâne, pentru că aparține celuilalt document.
+desfășurare** sau **Numărat**, numărarea de pe quant rămâne, pentru că aparține celuilalt document.
 
 ![Inventar în desfășurare, cu butonul Anulează inventar](screenshots/16_anulare_inventar.png)
 
@@ -562,6 +590,13 @@ referă.
       are butonul **Validare inventar**. Vede însă coloana **Preț** și valorile din rapoartele PDF.
 - [ ] Pe demo, înainte de validare, **Valoare diferență** = +150,00 lei.
 - [ ] **Inventar nou pentru Not ok** mută liniile nenumărate într-un document nou, În desfășurare.
+- [ ] Cu **Numărare oarbă**, un gestionar fără drept de administrator nu vede **Disponibil** și
+      **Diferență** pe linii, iar lista tipărită nu are stoc scriptic. Administratorul le vede pe ecran.
+- [ ] Cu **Numărare oarbă**, **Terminare numărare** este refuzată cât timp o linie nu e bifată **E Ok**,
+      iar **Validare inventar** apare abia în starea **Numărat**.
+- [ ] În starea **Numărat**, liniile nu se mai pot modifica, iar locațiile blocate rămân blocate. Doar
+      administratorul de stoc are butonul **Reia numărarea**.
+- [ ] Fără **Numărare oarbă**, inventarul se validează direct din *În desfășurare*, ca înainte.
 - [ ] Fără **Blochează locațiile**, transferurile din locațiile inventariate se validează ca înainte.
 - [ ] Cu **Blochează locațiile** bifat și inventarul În desfășurare, o livrare și o recepție dintr-o
       sublocație sunt refuzate, iar mesajul numește inventarul. Un transfer din altă locație se
@@ -579,14 +614,14 @@ referă.
       cont de pierderi pe locația de ajustare, nu se generează nicio notă.
 - [ ] Data notei contabile este data validării. Verificați că inventarul a fost validat în perioada
       corectă.
-- [ ] Un document **În desfășurare** sau **Validat** nu poate fi șters, doar unul în ciornă.
-      **Anulează inventar** (pe un document *În desfășurare*) îl readuce în *Ciornă* și îi șterge
+- [ ] Un document **În desfășurare**, **Numărat** sau **Validat** nu poate fi șters, doar unul în ciornă.
+      **Anulează inventar** (pe un document *În desfășurare* sau *Numărat*) îl readuce în *Ciornă* și îi șterge
       liniile. Un document **Validat** nu se anulează și nu se readuce în ciornă: diferențele lui se
       corectează cu un inventar nou.
-- [ ] După **Anulează inventar** pe un document În desfășurare cu o cantitate numărată (de exemplu
+- [ ] După **Anulează inventar** pe un document În desfășurare sau Numărat, cu o cantitate numărată (de exemplu
       12 față de stocul de 10), produsul nu mai apare în filtrul **Pentru Aplicare** din **Inventariere
       fizică**, coloana **Faptic** e goală și stocul rămâne 10. Pe un produs numărat și pe alt
-      document În desfășurare, numărarea celuilalt document rămâne.
+      document În desfășurare sau Numărat, numărarea celuilalt document rămâne.
 - [ ] Un utilizator fără grupul „Poate actualiza cantitățile" primește eroare la **Aplică** pe
       **Inventariere fizică**, dacă ajustarea are diferență.
 - [ ] **Notă inventar** apare ca referință pe mișcarea generată și se golește după aplicare.
@@ -628,14 +663,18 @@ referă.
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare sau Validat | Un document În desfășurare: **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge. Un document Validat nu se șterge |
+| „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare, Numărat sau Validat | Un document În desfășurare sau Numărat: **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge. Un document Validat nu se șterge |
 | „You cannot cancel or reset to draft the validated inventory adjustment(s)…" | Anulare sau readucere în ciornă pe un inventar Validat (de exemplu, printr-o integrare sau prin API) | Inventarul validat rămâne așa; corectați cantitățile cu un inventar nou |
-| După anularea unui inventar, produsul încă apare în **Pentru Aplicare** în Inventariere fizică, cu cantitatea numărată pe documentul anulat | Versiune a modulului mai veche de 20.0.2.10.11, la care anularea nu golea numărarea de pe quant-uri; sau produsul e numărat și pe un alt document În desfășurare | Actualizați modulul; pe quant-urile rămase apăsați **Golește** în Inventariere fizică, nu **Aplică**. Dacă există alt document În desfășurare, numărarea îi aparține acestuia |
+| După anularea unui inventar, produsul încă apare în **Pentru Aplicare** în Inventariere fizică, cu cantitatea numărată pe documentul anulat | Versiune a modulului mai veche de 20.0.2.10.11, la care anularea nu golea numărarea de pe quant-uri; sau produsul e numărat și pe un alt document În desfășurare sau Numărat | Actualizați modulul; pe quant-urile rămase apăsați **Golește** în Inventariere fizică, nu **Aplică**. Dacă există alt document În desfășurare sau Numărat, numărarea îi aparține acestuia |
 | „There is already one inventory adjustment line for this product…" | Linie duplicată pentru aceeași combinație produs / locație / lot / pachet / proprietar | Corectați cantitatea pe linia existentă |
 | „You can only adjust storable products." | Produs consumabil sau serviciu adăugat pe inventar | Marcați produsul ca stocabil sau scoateți-l din inventar |
 | „You cannot set a negative product quantity in an inventory line…" | Cantitate numărată negativă pe o linie | Corectați cantitatea la 0 sau la valoarea numărată |
 | „Locația … este blocată de inventarul …, care este în desfășurare." | Mișcare din sau spre o locație a unui inventar cu **Blochează locațiile** | Așteptați validarea inventarului sau anulați-l, apoi validați din nou transferul |
 | „Locația … este deja blocată de inventarul …" | Pornirea unui inventar cu **Blochează locațiile** peste altul în desfășurare | Validați sau anulați primul inventar ori porniți-l pe al doilea fără blocare |
+| „… linii nu sunt numărate încă…" | **Terminare numărare** pe o numărare oarbă cu linii nebifate **E Ok** | Completați cantitatea sau bifați **E Ok**, dacă raftul este gol |
+| „Terminați numărarea inventarului … înainte de validare." | Validare directă a unei numărări oarbe | Apăsați întâi **Terminare numărare** |
+| „Diferențele sunt ascunse până la terminarea numărării." | Căutare sau filtrare după **Diferență** pe liniile unei numărări oarbe, de către un gestionar | Scoateți filtrul; diferențele devin vizibile după **Terminare numărare** |
+| „Numărarea inventarului … este terminată…" | Modificarea, adăugarea sau ștergerea unei linii în starea **Numărat** | Administratorul de stoc apasă **Reia numărarea** |
 | Transferuri din punctul de vânzare rămase nevalidate | Bonuri emise cât timp locația era blocată | După inventar, validați transferurile din **Inventar → Transferuri** |
 | „No lines" la validare | Produs urmărit pe lot / serie, cu diferență, fără lot completat | Completați lotul / seria pe linie |
 | „Utilizatorul dumneavoastră nu poate actualiza cantitățile produselor" | Utilizatorul nu are grupul „Poate actualiza cantitățile" | Adăugați grupul din **Setări → Utilizatori** |
@@ -676,6 +715,8 @@ compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din sec�
 | 16 | `16_anulare_inventar.png` | Inventarul **Not ok** În desfășurare, cu butonul **Anulează inventar** |
 | 17 | `17_produs_din_depozit.png` | Pasul 12: formularul din **Produse din depozit**, cu butonul **Disponibil** și amplasamentul manual |
 | 18 | `18_livrare_blocata.png` | Livrare refuzată cât timp inventarul blochează locația |
+| 19 | `19_numarare_oarba.png` | Liniile unei numărări oarbe, văzute de un gestionar |
+| 20 | `20_lista_numarare_oarba_pdf.png` | PDF-ul **Tipărește lista de numărare** la o numărare oarbă |
 
 Orele din interfață și din PDF pot diferi între capturi: browserul care le generează rulează pe alt
 fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al utilizatorului.
@@ -710,6 +751,9 @@ OMFP 2861/2009).
 - **Blocarea nu oprește vânzarea în punctul de vânzare**, ci doar transferul ei de stoc (pasul 3).
 - **Blocarea se verifică la validarea mișcării.** O mișcare aflată în curs de validare exact în momentul
   pornirii inventarului poate trece; linia apare atunci cu butonul de reîmprospătare (↻).
+- **Numărarea oarbă ascunde stocul în documentul de inventar, nu în tot sistemul.** Un gestionar îl
+  poate afla în continuare din fișa produsului, din **Inventariere fizică** sau dintr-un export al
+  liniilor. Pentru o separare strictă, dați numărătorilor lista tipărită.
 - **Orice utilizator de stoc** poate bifa **Blochează locațiile** și poate anula inventarul.
 - **Data notei contabile** este data validării, nu data inventarului (vezi monografia).
 - **Un singur cont de pierderi** pe locația de ajustare, pentru plus și minus și pentru toate

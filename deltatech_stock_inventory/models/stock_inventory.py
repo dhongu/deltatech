@@ -39,6 +39,7 @@ class Inventory(models.Model):
             ("draft", "Draft"),
             ("cancel", "Cancelled"),
             ("confirm", "In Progress"),
+            ("counted", "Count Finished"),
             ("done", "Validated"),
         ],
         copy=False,
@@ -88,6 +89,13 @@ class Inventory(models.Model):
         "children are refused, for all the products. Without locations, all the internal and transit "
         "locations of the company are locked. Validating or cancelling the inventory removes the lock.",
     )
+    blind_count = fields.Boolean(
+        tracking=True,
+        help="While the inventory is in progress, the on hand quantity and the difference are hidden from "
+        "the users who are not inventory administrators and from the printed count sheet, and all the "
+        "counted quantities start from zero. The count must be finished before the validation.",
+    )
+    hide_theoretical = fields.Boolean(compute="_compute_hide_theoretical")
     split_inventory_id = fields.Many2one(
         "stock.inventory",
         "Split From",
@@ -100,6 +108,13 @@ class Inventory(models.Model):
     )
     can_archive_svl = fields.Boolean(compute="_compute_archive_svl")
     archive_svl = fields.Boolean(string="Clear old valuation")
+
+    @api.depends("blind_count", "state")
+    @api.depends_context("uid")
+    def _compute_hide_theoretical(self):
+        is_manager = self.env.user.has_group("stock.group_stock_manager")
+        for inventory in self:
+            inventory.hide_theoretical = inventory.blind_count and inventory.state == "confirm" and not is_manager
 
     def _compute_archive_svl(self):
         get_str = self.env["ir.config_parameter"].sudo().get_str
@@ -139,7 +154,9 @@ class Inventory(models.Model):
         if not self.exists():
             return
         self.ensure_one()
-        if self.state != "confirm":
+        if self.blind_count and self.state == "confirm":
+            raise UserError(self.env._("Finish the count of the inventory '%s' before validating it.", self.name))
+        if self.state not in ("confirm", "counted"):
             raise UserError(
                 self.env._(
                     "You can't validate the inventory '%s', maybe this inventory "
@@ -243,8 +260,9 @@ class Inventory(models.Model):
                 )
             )
         self._clear_pending_quant_counts()
-        self.line_ids.unlink()
+        # întâi starea: liniile unei numărări terminate nu se pot șterge
         self.write({"state": "draft"})
+        self.line_ids.unlink()
 
     def _clear_pending_quant_counts(self):
         """Renuntarea la un inventar in lucru renunta si la numararea lui de pe quant-uri.
@@ -254,7 +272,7 @@ class Inventory(models.Model):
         ecranul standard de ajustari ar posta cantitatea abandonata intr-un document nou.
         Quant-urile numarate si de un alt inventar in lucru raman neatinse.
         """
-        inventories = self.filtered(lambda inv: inv.state == "confirm")
+        inventories = self.filtered(lambda inv: inv.state in ("confirm", "counted"))
         if not inventories:
             return
         quants = inventories.line_ids.get_quants()
@@ -264,7 +282,7 @@ class Inventory(models.Model):
         other_lines = self.env["stock.inventory.line"].search(
             [
                 ("inventory_id", "not in", inventories.ids),
-                ("inventory_id.state", "=", "confirm"),
+                ("inventory_id.state", "in", ("confirm", "counted")),
                 ("product_id", "in", quants.product_id.ids),
                 ("location_id", "in", quants.location_id.ids),
             ]
@@ -277,6 +295,33 @@ class Inventory(models.Model):
         self._action_start()
         self._check_company()
         return self.action_open_inventory_lines()
+
+    def action_finish_count(self):
+        """Freeze the counted quantities, so that the differences can be checked before the validation."""
+        for inventory in self:
+            if inventory.state != "confirm":
+                raise UserError(self.env._("The inventory '%s' is not in progress.", inventory.name))
+            # numărarea oarbă pornește de la zero: o linie nenumărată ar scoate tot stocul la validare
+            not_counted = inventory.line_ids.filtered(lambda line: not line.is_ok)
+            if inventory.blind_count and not_counted:
+                raise UserError(
+                    self.env._(
+                        "%(count)s lines are not counted yet, for example %(product)s in %(location)s. "
+                        "Enter their quantity, or check Is Ok if there is nothing on the shelf.",
+                        count=len(not_counted),
+                        product=not_counted[0].product_id.display_name,
+                        location=not_counted[0].location_id.display_name,
+                    )
+                )
+        self.write({"state": "counted"})
+
+    def action_resume_count(self):
+        if not self.env.user.has_group("stock.group_stock_manager"):
+            raise UserError(self.env._("Only an inventory administrator can resume a finished count."))
+        for inventory in self:
+            if inventory.state != "counted":
+                raise UserError(self.env._("The count of the inventory '%s' is not finished.", inventory.name))
+        self.write({"state": "confirm"})
 
     def _shares_lock_with(self, locking_inventory):
         """True if the moves of ``self`` pass the lock of ``locking_inventory``.
@@ -361,8 +406,9 @@ class Inventory(models.Model):
             "default_is_editable": True,
             "default_inventory_id": self.id,
             "default_company_id": self.company_id.id,
+            "hide_theoretical": self.hide_theoretical,
         }
-        if self.state == "done":
+        if self.state in ("counted", "done"):
             context["default_is_editable"] = False
         # Define domains and context
         domain = [
@@ -495,7 +541,7 @@ class Inventory(models.Model):
         for product, location, lot, package, owner, quantity in quants_groups:
             line_values = {
                 "inventory_id": self.id,
-                "product_qty": 0 if self.prefill_counted_quantity == "zero" else quantity,
+                "product_qty": 0 if self.blind_count or self.prefill_counted_quantity == "zero" else quantity,
                 "theoretical_qty": quantity,
                 "prod_lot_id": lot.id,
                 "partner_id": owner.id,
@@ -510,6 +556,21 @@ class Inventory(models.Model):
         if self.exhausted:
             vals += self._get_exhausted_inventory_lines_vals({(loc["product_id"], loc["location_id"]) for loc in vals})
         return vals
+
+
+# what the user enters on a line, frozen once the count is finished
+COUNT_FIELDS = {
+    "inventory_id",
+    "product_id",
+    "product_uom_id",
+    "location_id",
+    "prod_lot_id",
+    "package_id",
+    "partner_id",
+    "product_qty",
+    "standard_price",
+    "is_ok",
+}
 
 
 class InventoryLine(models.Model):
@@ -609,6 +670,13 @@ class InventoryLine(models.Model):
     )
     product_tracking = fields.Selection(string="Tracking", related="product_id.tracking", readonly=True)
     quant_id = fields.Many2one("stock.quant")
+    hide_theoretical = fields.Boolean(compute="_compute_hide_theoretical")
+
+    @api.depends("inventory_id.blind_count", "inventory_id.state")
+    @api.depends_context("uid")
+    def _compute_hide_theoretical(self):
+        for line in self:
+            line.hide_theoretical = line.inventory_id.hide_theoretical
 
     @api.depends("product_qty", "theoretical_qty")
     def _compute_difference(self):
@@ -699,7 +767,11 @@ class InventoryLine(models.Model):
             # We force `product_qty` to 1 for SN tracked product because it's
             # the only relevant value aside 0 for this kind of product.
             self.product_qty = 1
-        elif self.product_id and self.product_uom_id.compare(self.product_qty, self.theoretical_qty) == 0:
+        elif (
+            self.product_id
+            and not self.inventory_id.blind_count
+            and self.product_uom_id.compare(self.product_qty, self.theoretical_qty) == 0
+        ):
             # We update `product_qty` only if it equals to `theoretical_qty` to
             # avoid to reset quantity when user manually set it.
             self.product_qty = theoretical_qty
@@ -736,11 +808,30 @@ class InventoryLine(models.Model):
                         product = self.env["product.product"].browse(self.env.context.get("default_product_id", False))
                         values["product_uom_id"] = product.product_tmpl_id.uom_id.id
         res = super().create(vals_list)
+        res._check_count_not_finished()
         res._check_no_duplicate_line()
         return res
 
+    def _check_count_not_finished(self):
+        finished = self.inventory_id.filtered(lambda inventory: inventory.state == "counted")
+        if finished:
+            raise UserError(
+                self.env._(
+                    "The count of the inventory '%s' is finished. Resume the count to change its lines.",
+                    finished[0].name,
+                )
+            )
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_count_finished(self):
+        self._check_count_not_finished()
+
     def write(self, vals):
+        if COUNT_FIELDS & vals.keys():
+            self._check_count_not_finished()
         res = super().write(vals)
+        if "inventory_id" in vals:
+            self._check_count_not_finished()
         if "product_qty" in vals:
             for line in self:
                 quants = line.get_quants()
@@ -940,6 +1031,8 @@ class InventoryLine(models.Model):
             raise NotImplementedError()
         values = [float(v or 0.0) for v in (value if operator in ("in", "not in") else [value])]
         inventory_id = self.env.context.get("default_inventory_id")
+        if self.env["stock.inventory"].browse(inventory_id).hide_theoretical:
+            raise UserError(self.env._("The differences are hidden until the count is finished."))
         lines = self.search([("inventory_id", "=", inventory_id)])
         line_ids = lines.filtered(
             lambda line: checks[operator]([line.product_id.uom_id.compare(line.difference_qty, v) for v in values])

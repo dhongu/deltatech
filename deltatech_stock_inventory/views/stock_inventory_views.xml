@@ -8,8 +8,8 @@
             <list
                 default_order="location_id,product_id"
                 editable="top"
-                decoration-danger="product_qty != theoretical_qty"
-                decoration-muted="product_qty == theoretical_qty"
+                decoration-danger="not hide_theoretical and product_qty != theoretical_qty"
+                decoration-muted="not hide_theoretical and product_qty == theoretical_qty"
                 decoration-bf="is_editable"
             >
                 <field name="company_id" column_invisible="1" />
@@ -17,6 +17,7 @@
                 <field name="is_editable" column_invisible="1" />
                 <field name="is_price_editable" column_invisible="1" />
                 <field name="outdated" column_invisible="1" />
+                <field name="hide_theoretical" column_invisible="1" />
                 <field
                     name="product_id"
                     context="{'default_type': 'consu', 'default_is_storable': True}"
@@ -56,18 +57,26 @@
                     force_save="1"
                     readonly="1"
                     optional="show"
+                    invisible="hide_theoretical"
+                    column_invisible="context.get('hide_theoretical', False)"
                 />
                 <button
                     name="action_refresh_quantity"
                     title="Refresh quantity"
                     icon="refresh"
                     type="object"
-                    invisible="not outdated"
+                    invisible="not outdated or hide_theoretical"
                 />
                 <field name="product_qty" width="0.5" string="Counted" readonly="state!='confirm'" />
 
 
-                <field name="difference_qty" optional="show" width="0.5" />
+                <field
+                    name="difference_qty"
+                    optional="show"
+                    width="0.5"
+                    invisible="hide_theoretical"
+                    column_invisible="context.get('hide_theoretical', False)"
+                />
                 <field name="product_uom_id" string="UoM" groups="uom.group_uom" width="0.3" force_save="1" />
                 <field name="inventory_id" column_invisible="1" />
                 <field name="state" column_invisible="1" />
@@ -174,6 +183,7 @@
                     widget="badge"
                     decoration-success="state == 'done'"
                     decoration-info="state in ('draft', 'confirm')"
+                    decoration-warning="state == 'counted'"
                 />
             </list>
         </field>
@@ -201,7 +211,7 @@
                                 <field
                                     name="state"
                                     widget="label_selection"
-                                    options="{'classes': {'draft': 'info', 'cancel': 'default', 'confirm': 'success', 'done': 'success'}}"
+                                    options="{'classes': {'draft': 'info', 'cancel': 'default', 'confirm': 'success', 'counted': 'warning', 'done': 'success'}}"
                                 />
                             </div>
                             <div class="o_kanban_record_bottom">
@@ -241,7 +251,7 @@
                     />
                      <button
                         name="action_open_inventory_lines"
-                        invisible="state != 'done'"
+                        invisible="state not in ('counted', 'done')"
                         string="Show Lines"
                         type="object"
                         class="oe_highlight"
@@ -249,14 +259,28 @@
                     />
 
                     <button
+                        name="action_finish_count"
+                        string="Finish Count"
+                        type="object"
+                        invisible="state != 'confirm' or not line_ids"
+                        groups="stock.group_stock_user"
+                    />
+                    <button
                         name="action_validate"
                         string="Validate Inventory"
                         type="object"
-                        invisible="state != 'confirm' or not line_ids"
+                        invisible="state not in ('confirm', 'counted') or (state == 'confirm' and blind_count) or not line_ids"
                         class="oe_highlight"
                         groups="stock.group_stock_manager"
                     />
 
+                    <button
+                        name="action_resume_count"
+                        string="Resume Count"
+                        type="object"
+                        invisible="state != 'counted'"
+                        groups="stock.group_stock_manager"
+                    />
                     <button
                         name="action_print"
                         string="Print Count Sheet"
@@ -272,7 +296,7 @@
                     />
                     <button
                         name="action_cancel_draft"
-                        invisible="state != 'confirm'"
+                        invisible="state not in ('confirm', 'counted')"
                         string="Cancel Inventory"
                         type="object"
                         confirm="If you cancel this inventory adjustment, all its inventory adjustment lines will be lost. Are you sure you want to discard it ?"
@@ -330,13 +354,14 @@
                             />
                             <field name="exhausted" readonly="state!='draft'" />
                             <field name="lock_locations" readonly="state!='draft'" />
+                            <field name="blind_count" readonly="state!='draft'" />
                         </group>
                         <group>
                             <field name="date" readonly="state=='done'" />
                             <field name="create_uid" string="Created by" widget="many2one_avatar_user" />
 
                             <field name="company_id" options="{'no_create': True}" readonly="state!='draft'" />
-                            <field name="prefill_counted_quantity" widget="radio" invisible="state != 'draft'" />
+                            <field name="prefill_counted_quantity" widget="radio" invisible="state != 'draft' or blind_count" />
                         </group>
                     </group>
                     <group groups="stock.group_stock_manager">
@@ -350,7 +375,12 @@
                             <field name="total_posted_value" invisible="state != 'done'" />
                         </group>
                     </group>
-                    <field name="line_ids" readonly="state=='done'" />
+                    <field name="hide_theoretical" invisible="1" />
+                    <field
+                        name="line_ids"
+                        readonly="state in ('counted', 'done')"
+                        context="{'hide_theoretical': hide_theoretical}"
+                    />
                 </sheet>
                 <chatter />
             </form>

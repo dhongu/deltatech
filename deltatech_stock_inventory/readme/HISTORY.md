@@ -1,3 +1,14 @@
+## 20.0.2.12.0 (2026-12-28)
+
+- New option *Blind Count* on the inventory document, off by default: until the count is finished, the
+  on hand quantity and the difference are hidden from the users who are not inventory administrators,
+  the count sheet is printed without them for everybody, and the counted quantities start from zero
+  (Refs #4030).
+- New button *Finish Count* and new state *Count Finished*, between the count and the validation: the lines
+  can no longer be changed, added or deleted and the location lock stays. An inventory administrator can resume the
+  count. The step is optional, except for a blind count, which cannot be validated without it and
+  cannot be finished while it has lines not marked *Is Ok*.
+
 ## 20.0.2.11.0 (2026-12-28)
 
 - New option *Lock Locations* on the inventory document, off by default: while the inventory is *In
