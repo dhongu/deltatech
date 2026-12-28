@@ -85,6 +85,9 @@ patch(PosStore.prototype, {
                         qty: qty,
                         is_extra_line: true,
                     });
+                    // Adding the extra line selected it: the next keys are
+                    // meant for the product the cashier has just added.
+                    this.selectOrderLine(order, line);
                 }
             }
         }

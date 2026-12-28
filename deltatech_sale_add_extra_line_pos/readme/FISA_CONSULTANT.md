@@ -72,6 +72,8 @@ adaugă în coș produsul principal (clic pe produs sau scanare cod de bare).
 
 - Imediat după linia principală apare linia produsului suplimentar, cu cantitatea
   `cantitatea produsului principal × Cantitate suplimentară`.
+- Linia produsului principal rămâne selectată. Cantitatea tastată imediat după aceea se aplică
+  produsului principal, iar linia suplimentară se recalculează.
 - Pentru un produs cântărit, configurat cu variante sau cu lot, cantitatea se ia din linia acceptată
   (greutatea citită, cantitatea confirmată), nu din cantitatea cerută.
 - Dacă casierul anulează fereastra de configurare, lot sau cântărire, nu se adaugă nici produsul
@@ -176,6 +178,8 @@ POS); prețul și taxele produsului suplimentar.
 
 - [ ] Adăugarea produsului principal adaugă automat linia suplimentară, cu cantitatea
   `cantitate × Cantitate suplimentară`.
+- [ ] După adăugarea unui produs, tastarea cifrei 3 face cantitatea produsului 3, iar linia
+  suplimentară `3 × Cantitate suplimentară`.
 - [ ] Mărirea cantității produsului principal mărește cantitatea liniei suplimentare.
 - [ ] Două produse diferite cu același produs suplimentar dau o singură linie suplimentară, cu suma
   cantităților.
@@ -197,6 +201,7 @@ POS); prețul și taxele produsului suplimentar.
 | Mesaj / simptom | Cauză | Remediere |
 |---|---|---|
 | Linia suplimentară nu apare | Produsul suplimentar nu este disponibil în POS, nu este vandabil sau nu este în categoriile permise punctului de vânzare | Corectați produsul (secțiunea 5, pasul 2) și reîncărcați POS-ul |
+| Cantitatea tastată schimbă linia suplimentară, nu produsul | POS-ul rulează o versiune mai veche de 20.0.1.1.1 | Actualizați modulul și reîncărcați POS-ul |
 | Linia suplimentară nu apare după o configurare nouă | POS-ul a fost deschis înainte de modificare | Reîncărcați pagina POS |
 | Linia suplimentară are alt preț decât procentul configurat | **Procent suplimentar** nu se aplică în POS | Setați prețul dorit pe produsul suplimentar |
 | La un retur de pe bon, linia suplimentară nu este propusă | Pe același bon există deja un retur neîncasat, care conține linia suplimentară | Din **Comenzi**, deschideți returul început și încasați-l sau ștergeți-l, apoi începeți din nou al doilea retur |
@@ -228,7 +233,8 @@ Capturile EN pentru `readme/USAGE.md` au aceleași nume, în `static/description
 
 - De explicat casierului că linia suplimentară a produselor vândute nu se adaugă manual și nu
   trebuie ștearsă separat: urmează singură produsul principal.
-- După actualizarea la 20.0.1.1.0, sesiunile POS deschise trebuie reîncărcate.
+- După actualizarea la 20.0.1.1.0 sau la o versiune mai nouă (inclusiv 20.0.1.1.1), sesiunile POS
+  deschise trebuie reîncărcate.
 - Disponibilitatea în POS a produsului suplimentar este cea mai frecventă cauză a „liniei care nu
   apare”.
 - Diferența față de comenzile de vânzare: în POS nu se aplică **Procent suplimentar**.
