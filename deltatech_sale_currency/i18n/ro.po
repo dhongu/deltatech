@@ -24,6 +24,16 @@ msgid ""
 msgstr "Ajustare bază - partea acoperită de avansul %(invoice)s la cursul %(rate)s (HG 1/2016, pct. 35 alin. (2))"
 
 #. module: deltatech_sale_currency
+#: model:ir.model,name:deltatech_sale_currency.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: deltatech_sale_currency
+#: model:ir.model,name:deltatech_sale_currency.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_sale_currency
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
 msgid "Convert again at the current rate"
 msgstr "Convertește din nou la cursul curent"
@@ -61,6 +71,8 @@ msgstr "Data cursului folosit la ultima conversie a prețurilor din comandă (da
 #. module: deltatech_sale_currency
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order__display_name
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order_line__display_name
 msgid "Display Name"
@@ -84,8 +96,15 @@ msgstr ""
 "după ce ați stabilit data facturii."
 
 #. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.report_invoice_document
+msgid "Exchange rate:"
+msgstr "Curs valutar:"
+
+#. module: deltatech_sale_currency
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__id
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move_line__id
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_config_settings__id
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order__id
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_sale_order_line__id
 msgid "ID"
@@ -123,6 +142,34 @@ msgid "Odoo Sale Rate"
 msgstr "Curs Odoo vânzare"
 
 #. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.res_config_settings_view_form
+msgid "On invoices of sales orders in another currency, print the rate used for the prices"
+msgstr "Pe facturile comenzilor în altă monedă, tipărește cursul folosit la prețuri"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.res_config_settings_view_form
+msgid "On invoices of sales orders in another currency, print the totals in the order currency below the legal ones"
+msgstr "Pe facturile comenzilor în altă monedă, tipărește totalurile în moneda comenzii, sub cele legale"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_res_company__sale_currency_print_rate
+#: model:ir.model.fields,help:deltatech_sale_currency.field_res_config_settings__sale_currency_print_rate
+msgid "On the invoices of sales orders in another currency, print the rate used for the order prices below the totals."
+msgstr "Pe facturile comenzilor în altă monedă, tipărește sub totaluri cursul folosit la prețurile din comandă."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_res_company__sale_currency_print_totals
+#: model:ir.model.fields,help:deltatech_sale_currency.field_res_config_settings__sale_currency_print_totals
+msgid ""
+"On the invoices of sales orders in another currency, print the totals in the order currency below the legal totals."
+msgstr "Pe facturile comenzilor în altă monedă, tipărește totalurile în moneda comenzii, sub totalurile legale."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move_line__sale_source_price_unit
+msgid "Price in Order Currency"
+msgstr "Preț în moneda comenzii"
+
+#. module: deltatech_sale_currency
 #. odoo-python
 #: code:addons/deltatech_sale_currency/models/account_move.py:0
 msgid "Prices converted again at posting: rate %(old)s of %(old_date)s replaced by %(new)s of %(date)s."
@@ -135,6 +182,18 @@ msgstr ""
 #: code:addons/deltatech_sale_currency/models/account_move.py:0
 msgid "Prices typed by hand were kept: %(lines)s."
 msgstr "Prețurile scrise de mână au fost păstrate: %(lines)s."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_company__sale_currency_print_rate
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_config_settings__sale_currency_print_rate
+msgid "Print the Rate of the Sales Order"
+msgstr "Tipărește cursul comenzii"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_company__sale_currency_print_totals
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_res_config_settings__sale_currency_print_totals
+msgid "Print the Totals in the Sales Order Currency"
+msgstr "Tipărește totalurile în moneda comenzii"
 
 #. module: deltatech_sale_currency
 #: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_currency_date
@@ -163,6 +222,22 @@ msgstr "Comandă de vânzare"
 #: model:ir.model,name:deltatech_sale_currency.model_sale_order_line
 msgid "Sales Order Line"
 msgstr "Linie comandă vânzare"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.report_invoice_document
+msgid "Tax in"
+msgstr "TVA în"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_source_amount_tax
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_source_amount_tax
+msgid "Tax in Order Currency"
+msgstr "TVA în moneda comenzii"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
+msgid "Tax:"
+msgstr "TVA:"
 
 #. module: deltatech_sale_currency
 #. odoo-python
@@ -219,6 +294,55 @@ msgid ""
 " again."
 msgstr ""
 "Nu există curs %(currency)s pentru %(date)s (ultimul este %(last)s). Încărcați cursul, apoi validați din nou factura."
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.report_invoice_document
+msgid "Total in"
+msgstr "Total în"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_source_amount_total
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_source_amount_total
+msgid "Total in Order Currency"
+msgstr "Total în moneda comenzii"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
+msgid "Total in the currency of the sales order:"
+msgstr "Total în moneda comenzii:"
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_bank_statement_line__sale_source_amount_total
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move__sale_source_amount_total
+msgid ""
+"Total of the invoice divided by the Customer Rate. It is informative: the legal amounts are the ones in the invoice "
+"currency."
+msgstr "Totalul facturii împărțit la Curs client. Este informativ: sumele legale sunt cele în moneda facturii."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,help:deltatech_sale_currency.field_account_move_line__sale_source_price_unit
+msgid ""
+"Unit price divided by the Customer Rate. Empty on the lines which do not come from a sales order, on the reversed down"
+" payments and on their rate adjustment."
+msgstr ""
+"Prețul unitar împărțit la Curs client. Gol pe liniile care nu provin dintr-o comandă, pe avansurile stornate și pe "
+"ajustarea cursului lor."
+
+#. module: deltatech_sale_currency
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_bank_statement_line__sale_source_amount_untaxed
+#: model:ir.model.fields,field_description:deltatech_sale_currency.field_account_move__sale_source_amount_untaxed
+msgid "Untaxed Amount in Order Currency"
+msgstr "Bază în moneda comenzii"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.report_invoice_document
+msgid "Untaxed amount in"
+msgstr "Bază în"
+
+#. module: deltatech_sale_currency
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_currency.view_move_form
+msgid "Untaxed amount:"
+msgstr "Bază:"
 
 #. module: deltatech_sale_currency
 #. odoo-python
