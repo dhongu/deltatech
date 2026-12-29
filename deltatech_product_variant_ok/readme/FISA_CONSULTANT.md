@@ -54,7 +54,11 @@ Pentru mai multe variante, afișați coloanele în lista de variante, selectați
 Filtrele **Retrase din vânzare**, **Retrase din achiziție** și **Retrase din POS** arată variantele debifate.
 
 Când debifați ultima variantă, se debifează și produsul. Când bifați din nou produsul, se bifează toate variantele lui.
-Când debifați produsul, se debifează toate.
+Când debifați produsul, se debifează toate. Când bifați o singură variantă a unui produs debifat, se bifează și produsul,
+iar celelalte variante rămân debifate.
+
+O variantă nouă pornește bifată. Dacă produsul are bifa de vânzări, achiziție sau POS debifată, varianta nouă pornește
+cu bifa corespunzătoare debifată.
 
 ### Pasul 2 — Efectul în documente
 
@@ -85,6 +89,7 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 
 - [ ] O variantă debifată nu mai apare pe o ofertă nouă, dar o comandă existentă cu ea se poate confirma.
 - [ ] Debifarea ultimei variante debifează produsul, iar rebifarea produsului le bifează pe toate.
+- [ ] O variantă adăugată la un produs cu bifa de vânzări debifată pornește debifată.
 - [ ] O cerere de ofertă cu varianta retrasă nu se confirmă, iar mesajul o numește.
 - [ ] Pe site combinația este gri, iar pagina se deschide pe o variantă care se vinde.
 - [ ] În POS, după reîncărcare, varianta nu se poate adăuga nici din selector, nici cu cititorul.
