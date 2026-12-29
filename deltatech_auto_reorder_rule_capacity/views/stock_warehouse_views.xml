@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_warehouse_form" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.capacity.rules</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_capacity_rules"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-cubes"
+                    invisible="not active"
+                    groups="stock.group_stock_manager"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Rules from Capacity</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_warehouse_orderpoint_tree_editable" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.list.capacity</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable" />
+        <field name="arch" type="xml">
+            <field name="product_max_qty" position="after">
+                <field name="capacity_rule" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_warehouse_orderpoint_form" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.form.capacity</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_form" />
+        <field name="arch" type="xml">
+            <field name="replenishment_uom_id" position="after">
+                <field name="capacity_rule" />
+                <field name="capacity_location_ids" widget="many2many_tags" readonly="1" invisible="not capacity_rule" />
+            </field>
+        </field>
+    </record>
+
+    <record id="warehouse_orderpoint_search" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.search.capacity</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.warehouse_orderpoint_search" />
+        <field name="arch" type="xml">
+            <filter name="inactive" position="after">
+                <separator />
+                <filter string="From Capacity" name="capacity_rule" domain="[('capacity_rule', '=', True)]" />
+            </filter>
+        </field>
+    </record>
+
+    <record id="stock_reorder_report_search" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.reorder.search.capacity</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.stock_reorder_report_search" />
+        <field name="arch" type="xml">
+            <filter name="filter_creation_automatic_trigger" position="after">
+                <separator />
+                <filter string="From Capacity" name="capacity_rule" domain="[('capacity_rule', '=', True)]" />
+            </filter>
+        </field>
+    </record>
+</odoo>
