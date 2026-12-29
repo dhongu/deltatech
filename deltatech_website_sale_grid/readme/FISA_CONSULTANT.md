@@ -106,6 +106,7 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 | Grila nu apare, deși este activată | Produsul nu îndeplinește condițiile din secțiunea 5 | Verificați modul de creare a variantelor pe atribute |
 | „Completați cantitatea pentru cel puțin o variantă disponibilă.” | Nicio cantitate completată sau varianta nu mai este disponibilă | Completați cel puțin o celulă |
 | „… nu este disponibil.” (în coș) | Varianta a devenit indisponibilă după deschiderea paginii | Celelalte variante au fost adăugate; alegeți altă variantă |
+| „Unele variante nu mai sunt disponibile…” (în coș) | Variante arhivate sau șterse după deschiderea paginii | Celelalte variante au fost adăugate; reîncărcați pagina produsului |
 
 ## 10. Capturi de ecran
 
