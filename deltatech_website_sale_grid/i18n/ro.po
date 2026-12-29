@@ -110,6 +110,12 @@ msgstr ""
 "ului."
 
 #. module: deltatech_website_sale_grid
+#. odoo-python
+#: code:addons/deltatech_website_sale_grid/controllers/main.py:0
+msgid "Some variants are no longer available and were not added to your cart."
+msgstr "Unele variante nu mai sunt disponibile și nu au fost adăugate în coș."
+
+#. module: deltatech_website_sale_grid
 #: model:ir.model.fields.selection,name:deltatech_website_sale_grid.selection__product_template__website_order_grid__selector
 msgid "Variant selector"
 msgstr "Selector de variantă"

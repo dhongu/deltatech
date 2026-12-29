@@ -21,7 +21,7 @@ class WebsiteSaleGrid(Cart):
         if not template._use_website_grid():
             return request.redirect(template.website_url)
 
-        quantities = self._get_grid_quantities(template, post)
+        quantities, has_missing = self._get_grid_quantities(template, post)
         allowed = template._get_website_grid_variants()
         if not any(product in allowed for product in quantities):
             return request.redirect(f"{template.website_url}?grid_empty=1")
@@ -40,20 +40,30 @@ class WebsiteSaleGrid(Cart):
             # the warning of an existing line is shown on the line
             if values.get("warning") and not values.get("line_id"):
                 warnings.append(values["warning"])
+        if has_missing:
+            warnings.append(request.env._("Some variants are no longer available and were not added to your cart."))
         if warnings:
             order_sudo.shop_warning = "\n".join(dict.fromkeys(warnings))
         order_sudo._verify_cart_after_update()
         return request.redirect("/shop/cart")
 
     def _get_grid_quantities(self, template, post):
-        """Positive quantities of the form, by variant; the ids of other products are ignored."""
-        quantities = {}
-        for product in template.product_variant_ids:
+        """Positive quantities of the form, by variant, and whether some of them belong to no variant of the product.
+
+        That is the case of the variants archived or deleted after the customer opened the page.
+        """
+        posted = {}
+        for key, value in post.items():
+            if not key.startswith("grid_qty_"):
+                continue
             try:
                 # whole quantities only, as everywhere in the shop
-                quantity = int(post.get(f"grid_qty_{product.id}") or 0)
+                product_id, quantity = int(key.removeprefix("grid_qty_")), int(value or 0)
             except ValueError:
                 continue
             if quantity > 0:
-                quantities[product] = quantity
-        return quantities
+                posted[product_id] = quantity
+        quantities = {
+            product: posted.pop(product.id) for product in template.product_variant_ids if product.id in posted
+        }
+        return quantities, bool(posted)

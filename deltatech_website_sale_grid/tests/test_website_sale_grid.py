@@ -198,8 +198,9 @@ class TestWebsiteSaleGrid(HttpCase):
         self.assertEqual(texts[0], ["n/a", "n/a"])
         self.assertEqual(len(products), 4)
         # the customer had the page open before the change
-        self._add(page_before)
+        response = self._add(page_before)
         self.assertEqual(self._cart_lines()[1], {sold: 2})
+        self.assertIn("Some variants are no longer available", response.text)
 
     def test_other_product_ignored(self):
         other = self._create_template("Other", self.size)
