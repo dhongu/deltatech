@@ -1,0 +1,254 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_auto_reorder_rule_capacity
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 12:47+0000\n"
+"PO-Revision-Date: 2026-12-29 12:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.view_warehouse_form
+msgid "<span class=\"o_stat_text\">Rules from Capacity</span>"
+msgstr "<span class=\"o_stat_text\">Reguli din capacitate</span>"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__take_over
+msgid "Also use the rules with minimum and maximum 0, such as those created automatically with each new product. Otherwise they are treated as made by hand."
+msgstr "Folosește și regulile cu minim și maxim 0, de exemplu cele create automat la fiecare produs nou. Altfel, sunt tratate ca făcute de mână."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.view_stock_capacity_rule_wizard_form
+msgid "Apply"
+msgstr "Aplică"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__archive
+msgid "Archive"
+msgstr "Arhivare"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__reset
+msgid "Back to 0"
+msgstr "Revine la 0"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__location_ids model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__capacity_location_ids
+msgid "Capacity Locations"
+msgstr "Locații cu capacitate"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.view_stock_capacity_rule_wizard_form
+msgid "Close"
+msgstr "Închide"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__create_uid model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__create_date model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__current_max_qty
+msgid "Current Max"
+msgstr "Max actual"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__current_min_qty
+msgid "Current Min"
+msgstr "Min actual"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "Unitatea de măsură implicită folosită pentru toate operațiunile de stoc."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__display_name model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__display_name model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse__display_name model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__capacity_taken_over
+msgid "Existing Rule Taken Over"
+msgstr "Regulă existentă preluată"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__capacity_rule model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.stock_reorder_report_search model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.warehouse_orderpoint_search
+msgid "From Capacity"
+msgstr "Din capacitate"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__has_changes
+msgid "Has Changes"
+msgstr "Are modificări"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__id model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__id model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse__id model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__write_uid model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__write_date model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__capacity_location_ids
+msgid "Locations whose capacity gives the maximum of the rule. They still count after they are emptied."
+msgstr "Locațiile a căror capacitate dă maximul regulii. Contează și după ce se golesc."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__manual
+msgid "Made by hand"
+msgstr "Făcută de mână"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__min_percent
+msgid "Minimum (% of the maximum)"
+msgstr "Minim (% din maxim)"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model,name:deltatech_auto_reorder_rule_capacity.model_stock_warehouse_orderpoint
+msgid "Minimum Inventory Rule"
+msgstr "Regulă de stoc minim"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_warehouse__capacity_min_percent
+msgid "Minimum from Capacity (%)"
+msgstr "Minim din capacitate (%)"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_warehouse__capacity_min_percent
+msgid "Minimum of the rules made from capacity, as a percentage of their maximum."
+msgstr "Minimul regulilor făcute din capacitate, ca procent din maximul lor."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__max_qty
+msgid "New Max"
+msgstr "Max nou"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__min_qty
+msgid "New Min"
+msgstr "Min nou"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__create
+msgid "New rule"
+msgstr "Regulă nouă"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__unchanged
+msgid "No change"
+msgstr "Fără modificare"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.view_stock_capacity_rule_wizard_form
+msgid "No product has a shelf with a capacity in this warehouse."
+msgstr "Niciun produs nu are un raft cu capacitate în acest depozit."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__operation
+msgid "Operation"
+msgstr "Operație"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__product_id
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__restore
+msgid "Restore"
+msgstr "Restabilire"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__line_ids
+msgid "Rules"
+msgstr "Reguli"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#. odoo-python
+#: code:addons/deltatech_auto_reorder_rule_capacity/models/stock_warehouse.py:0 code:addons/deltatech_auto_reorder_rule_capacity/wizard/stock_capacity_rule_wizard.py:0 model:ir.model,name:deltatech_auto_reorder_rule_capacity.model_stock_capacity_rule_wizard model_terms:ir.ui.view,arch_db:deltatech_auto_reorder_rule_capacity.view_stock_capacity_rule_wizard_form
+msgid "Rules from Capacity"
+msgstr "Reguli din capacitate"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model,name:deltatech_auto_reorder_rule_capacity.model_stock_capacity_rule_wizard_line
+msgid "Rules from Capacity Line"
+msgstr "Linie reguli din capacitate"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__take_over
+msgid "Take over the empty rule"
+msgstr "Preluarea regulii goale"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__take_over
+msgid "Take over the empty rules"
+msgstr "Preia regulile goale"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__capacity_rule
+msgid "The minimum and the maximum are set by the Rules from Capacity action of the warehouse. Untick it to keep the quantities you enter by hand."
+msgstr "Minimul și maximul sunt stabilite de acțiunea Reguli din capacitate a depozitului. Debifați ca să păstrați cantitățile introduse de mână."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.constraint,message:deltatech_auto_reorder_rule_capacity.constraint_stock_warehouse_check_capacity_min_percent
+msgid "The minimum from capacity must be between 0 and 100%."
+msgstr "Minimul din capacitate trebuie să fie între 0 și 100%."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#. odoo-python
+#: code:addons/deltatech_auto_reorder_rule_capacity/wizard/stock_capacity_rule_wizard.py:0
+msgid "The minimum must be between 0 and 100% of the maximum."
+msgstr "Minimul trebuie să fie între 0 și 100% din maxim."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__min_percent
+msgid "The minimum of each rule, as a percentage of the capacity. The value is kept on the warehouse."
+msgstr "Minimul fiecărei reguli, ca procent din capacitate. Valoarea se păstrează pe depozit."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,help:deltatech_auto_reorder_rule_capacity.field_stock_warehouse_orderpoint__capacity_taken_over
+msgid "The rule existed with minimum and maximum 0 before the action. When the product has no capacity anymore, it goes back to 0 instead of being archived."
+msgstr "Regula exista cu minim și maxim 0 înainte de acțiune. Când produsul nu mai are capacitate, revine la 0 în loc să fie arhivată."
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__uom_id
+msgid "Unit"
+msgstr "Unitate"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__update
+msgid "Update"
+msgstr "Actualizare"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model,name:deltatech_auto_reorder_rule_capacity.model_stock_warehouse model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__warehouse_id
+msgid "Warehouse"
+msgstr "Depozit"
+
+#. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Asistent"
