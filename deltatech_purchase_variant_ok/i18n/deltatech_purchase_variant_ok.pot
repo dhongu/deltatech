@@ -1,0 +1,51 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_purchase_variant_ok
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 08:23+0000\n"
+"PO-Revision-Date: 2026-12-29 08:23+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_purchase_variant_ok
+#: model:ir.model.fields,field_description:deltatech_purchase_variant_ok.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:deltatech_purchase_variant_ok.field_purchase_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_purchase_variant_ok
+#: model:ir.model.fields,field_description:deltatech_purchase_variant_ok.field_purchase_order__id
+#: model:ir.model.fields,field_description:deltatech_purchase_variant_ok.field_purchase_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_purchase_variant_ok
+#: model:ir.model.fields,field_description:deltatech_purchase_variant_ok.field_purchase_order_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: deltatech_purchase_variant_ok
+#: model:ir.model,name:deltatech_purchase_variant_ok.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: deltatech_purchase_variant_ok
+#: model:ir.model,name:deltatech_purchase_variant_ok.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: deltatech_purchase_variant_ok
+#. odoo-python
+#: code:addons/deltatech_purchase_variant_ok/models/purchase_order.py:0
+msgid ""
+"These product variants are retired from purchases. Remove them before confirming %(order)s:\n"
+"%(variants)s"
+msgstr ""
