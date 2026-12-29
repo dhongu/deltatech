@@ -41,6 +41,8 @@ Nu se generează note contabile. Setările sunt pe site (**Comandă în grilă**
    - **Selector de variantă**: rămâne selectorul standard;
    - necompletat: se aplică setarea site-ului.
 
+   Câmpul este vizibil numai dacă produsul se poate vinde și are cel puțin un atribut în tabul **Atribute & variante**.
+
 Grila apare numai dacă produsul îndeplinește toate condițiile:
 
 - atributele cu mai multe valori creează variantele **instantaneu**;
