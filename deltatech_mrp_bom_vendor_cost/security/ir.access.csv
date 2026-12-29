@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_mrp_bom_vendor_cost,mrp.bom.vendor.cost,mrp.bom.vendor.cost,mrp.group_mrp_user,crud,
+access_mrp_bom_vendor_cost_line,mrp.bom.vendor.cost.line,mrp.bom.vendor.cost.line,mrp.group_mrp_user,crud,
+access_mrp_bom_vendor_cost_quantity,mrp.bom.vendor.cost.quantity,mrp.bom.vendor.cost.quantity,mrp.group_mrp_user,crud,
