@@ -1,0 +1,122 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_website_sale_grid
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 09:17+0000\n"
+"PO-Revision-Date: 2026-12-29 09:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_website_sale_grid
+#. odoo-python
+#: code:addons/deltatech_website_sale_grid/controllers/main.py:0
+msgid "%(product)s is not available."
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_grid.order_grid
+msgid "<i class=\"fa fa-shopping-cart me-2\"/>Add quantities to cart"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model,name:deltatech_website_sale_grid.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_grid.res_config_settings_view_form_order_grid
+msgid ""
+"Customers order several sizes and colours at once, from a grid on the "
+"product page. Each product can have its own setting."
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_website__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_grid.order_grid
+msgid "Enter the quantity for at least one available variant."
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields.selection,name:deltatech_website_sale_grid.selection__product_template__website_order_grid__grid
+msgid "Grid of variants"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields,help:deltatech_website_sale_grid.field_product_product__website_order_grid
+#: model:ir.model.fields,help:deltatech_website_sale_grid.field_product_template__website_order_grid
+msgid ""
+"Grid of variants: the customer fills in a quantity for each variant and adds them to the cart at once.\n"
+"Empty: the setting of the website applies.\n"
+"The grid needs attributes that create the variants instantly."
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_website__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_res_config_settings__website_sale_order_grid
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_website__sale_order_grid
+msgid "Order Grid"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_product_product__website_order_grid
+#: model:ir.model.fields,field_description:deltatech_website_sale_grid.field_product_template__website_order_grid
+msgid "Order on Website"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_grid.order_grid
+msgid "Out of stock"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model,name:deltatech_website_sale_grid.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields,help:deltatech_website_sale_grid.field_res_config_settings__website_sale_order_grid
+#: model:ir.model.fields,help:deltatech_website_sale_grid.field_website__sale_order_grid
+msgid ""
+"Show the grid of variants on the page of the products that follow the "
+"setting of the website."
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model.fields.selection,name:deltatech_website_sale_grid.selection__product_template__website_order_grid__selector
+msgid "Variant selector"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model:ir.model,name:deltatech_website_sale_grid.model_website
+msgid "Website"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_grid.product_template_only_form_view_order_grid
+msgid "Website setting"
+msgstr ""
+
+#. module: deltatech_website_sale_grid
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_grid.order_grid
+msgid "n/a"
+msgstr ""
