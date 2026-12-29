@@ -72,12 +72,13 @@ formular de probă pe atașamente, cu câmpul **Descriere** afișat ca Markdown 
 4. Pentru demo, capturile folosesc un formular de probă pe **Atașamente**, cu câmpurile
    **Nume** și **Descriere** (cea din urmă cu widgetul Markdown), o variantă editabilă și una doar în
    citire. Formularul există doar în baza de probă; pe o bază reală, widgetul se pune
-   pe un câmp printr-o vizualizare moștenită, ca la pasul 2.
+   pe un câmp printr-o vizualizare moștenită, ca la punctul 3.
 
 ## 6. Flux de utilizare
 
-> Editorul apare în formularele câmpurilor configurate la secțiunea 5. Capturile arată formularul de
-> probă pe atașamente și fișa produsului.
+> Editorul apare în formularele câmpurilor adăugate în **Setări › Tehnic › Interfață utilizator ›
+> Câmpuri Markdown** (secțiunea 5, punctul 2) sau afișate cu `widget="markdown"` (punctul 3).
+> Capturile arată formularul de probă pe atașamente și fișa produsului.
 
 ### Pasul 1 — Scrierea și formatarea textului
 
@@ -87,9 +88,15 @@ bloc de cod, tabel, link, ștergerea formatării și sursa Markdown. Selectați 
 imediat în zona de scris, sub bară. La link se deschide o fereastră a browserului în care scrieți
 adresa (implicit `https://`).
 
+La câmpurile traductibile (de exemplu descrierea pentru livrări a produsului), când baza are mai multe
+limbi active, la capătul barei apare și butonul de traducere, cu codul limbii curente (de exemplu
+**RO**). El deschide fereastra standard Odoo în care scrieți textul pentru fiecare limbă; acolo textul
+apare ca Markdown brut.
+
 ![Formularul de probă Procedură recepție în modul de editare: bara de instrumente a câmpului Markdown, marcată cu 1, are butoanele de îngroșat, cursiv, tăiat, H1, H2, H3, paragraf, liste, sarcini, citat, cod, tabel, link, ștergere formatare și sursă; zona de scris de sub bară arată titlul Procedură de recepție, un rând cu cuvinte îngroșate și cursive, o listă cu trei puncte, un link și un citat](../static/description/01_editare_markdown.png)
 
-Textul se salvează ca Markdown când părăsiți câmpul și salvați înregistrarea. Se păstrează și
+Butonul de salvare al formularului apare de la prima literă scrisă, iar textul se salvează ca Markdown
+la salvarea înregistrării, inclusiv din tastatură, cu cursorul încă în câmp. Se păstrează și
 textul tăiat (`~~text~~`), tabelele (cu alinierea coloanelor) și listele de sarcini (`- [x]` bifat,
 `- [ ]` nebifat) scrise în Markdown. Un tabel pe care Markdown nu-l poate scrie (celule îmbinate,
 liste sau paragrafe într-o celulă) rămâne salvat ca HTML, cu structura neschimbată.
@@ -157,6 +164,10 @@ conținutului încorporat cu link-uri acolo unde era folosit intenționat.
 - [ ] Un câmp adăugat în **Câmpuri Markdown** are bara de instrumente după reîncărcarea paginii, iar
       după arhivarea rândului revine la editorul simplu.
 - [ ] O sarcină bifată și un tabel completat se păstrează după salvare și redeschidere.
+- [ ] Butonul de salvare apare în timpul scrierii, iar salvarea din tastatură (Alt+S), fără a părăsi
+      câmpul, păstrează și ultimul text scris.
+- [ ] La un câmp traductibil, cu cel puțin două limbi active, butonul de traducere apare la capătul
+      barei de instrumente și deschide fereastra de traduceri.
 - [ ] În modul doar în citire, textul apare formatat, fără bara de instrumente.
 - [ ] La afișare, un text cu `<kbd>` sau `<mark>` își păstrează formatarea; un `<iframe>` din text nu
       se afișează.
@@ -168,6 +179,7 @@ conținutului încorporat cu link-uri acolo unde era folosit intenționat.
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Câmpul apare ca text simplu, fără bara de instrumente și fără formatare | Câmpul nu e configurat, pagina n-a fost reîncărcată sau câmpul are alt widget în vizualizare | Adăugați câmpul în **Câmpuri Markdown** și reîncărcați pagina, sau puneți `widget="markdown"` |
+| Câmpul e în **Câmpuri Markdown**, dar rămâne în editorul standard și după reîncărcarea paginii | Vizualizarea îl afișează pe o singură linie (opțiunea `line_breaks` dezactivată) sau cu substituenți dinamici (`dynamic_placeholder`); aceste cazuri păstrează intenționat editorul standard | Nu e o eroare; dacă substituenții sau linia unică nu sunt necesare, scoateți opțiunea din vizualizare |
 | Un video sau o hartă încorporată nu mai apare în text | Conținutul încorporat e eliminat de filtrul de siguranță din 19.0.1.0.5 | Înlocuiți-l cu un link către pagina respectivă |
 | Un link dintr-un text vechi nu mai poate fi apăsat | Link-ul rula cod în loc să deschidă o adresă și a fost eliminat de filtru | Refaceți link-ul cu o adresă `https://` |
 
