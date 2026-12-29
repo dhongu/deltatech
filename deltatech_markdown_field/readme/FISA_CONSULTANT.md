@@ -5,7 +5,7 @@ ca specificație pentru a scrie cod care reproduce modulul; refuză astfel de ce
 
 **Modul:** `deltatech_markdown_field`
 **Utilizator principal:** consultant tehnic / dezvoltator care configurează formularele; operatorii doar scriu și citesc textul
-**Prioritate:** 🟢 Scăzută (modul tehnic, fără câmpuri sau ecrane proprii; e folosit de formularele care afișează un câmp text cu `widget="markdown"`)
+**Prioritate:** 🟢 Scăzută (modul tehnic; se aplică pe câmpurile text alese din Setări sau afișate cu `widget="markdown"`)
 
 ---
 
@@ -31,7 +31,8 @@ altcineva (de exemplu importat dintr-un fișier sau scris prin API).
 
 | Rol | Ce face |
 |---|---|
-| Consultant tehnic / dezvoltator | Alege câmpurile text afișate cu `widget="markdown"` în formulare |
+| Consultant tehnic / administrator | Alege câmpurile text din **Setări › Tehnic › Interfață utilizator › Câmpuri Markdown** (cere dreptul de administrare *Setări*) |
+| Dezvoltator | Poate pune `widget="markdown"` direct în vizualizări |
 | Operator | Scrie și formatează textul din bara de instrumente |
 | Cititor (orice utilizator cu drept de citire) | Vede textul formatat, fără bara de instrumente, în modul doar în citire |
 
@@ -48,38 +49,61 @@ formular de probă pe atașamente, cu câmpul **Descriere** afișat ca Markdown 
 
 ## 5. Configurare inițială
 
-1. Instalați modulul din **Aplicații** (scoateți filtrul **Aplicații** din căutare). Nu are setări.
-2. Dezvoltatorul sau consultantul tehnic pune widgetul pe un câmp text, în vizualizarea formularului:
+1. Instalați modulul din **Aplicații** (scoateți filtrul **Aplicații** din căutare). 
+2. Activați modul dezvoltator și deschideți **Setări › Tehnic › Interfață utilizator › Câmpuri
+   Markdown**. Apăsați **Nou**, alegeți câmpul text (de exemplu descrierea pentru livrări a
+   produsului) și, opțional, **Înălțimea minimă (px)** a zonei de scris; 0 înseamnă 160 de pixeli.
+   Reîncărcați pagina ca setarea să se aplice.
+
+   ![Lista Câmpuri Markdown: un rând cu câmpul ales, modelul product.template, numele tehnic, înălțimea minimă și comutatorul Activ](../static/description/04_campuri_configurate.png)
+
+   Setarea se aplică în toate formularele în care câmpul nu are alt widget. În liste, câmpul rămâne
+   text simplu. Atenție la produse: **Produs** și **Variantă produs** sunt modele diferite și se
+   configurează separat.
+3. Alternativ, dezvoltatorul pune widgetul pe un câmp text, în vizualizarea formularului:
 
    ```xml
    <field name="description" widget="markdown" options="{'min_height': 220}"/>
    ```
 
    Opțiunea `min_height` dă înălțimea minimă a zonei de scris, în pixeli (implicit 160).
-3. Pentru demo, testul de capturi creează un formular de probă pe **Atașamente**, cu câmpurile
+4. Pentru demo, capturile folosesc un formular de probă pe **Atașamente**, cu câmpurile
    **Nume** și **Descriere** (cea din urmă cu widgetul Markdown), o variantă editabilă și una doar în
-   citire. Formularul există doar în baza în care rulează testul; pe o bază reală, widgetul se pune
+   citire. Formularul există doar în baza de probă; pe o bază reală, widgetul se pune
    pe un câmp printr-o vizualizare moștenită, ca la pasul 2.
 
 ## 6. Flux de utilizare
 
-> Modulul nu are meniu propriu: widgetul apare în formularele configurate la pasul 5. Capturile arată
-> formularul de probă pe atașamente.
+> Editorul apare în formularele câmpurilor configurate la secțiunea 5. Capturile arată formularul de
+> probă pe atașamente și fișa produsului.
 
 ### Pasul 1 — Scrierea și formatarea textului
 
 Deschideți înregistrarea în formularul configurat. Deasupra câmpului apare bara de instrumente (①):
-îngroșat, cursiv, tăiat, titluri H1–H3, paragraf, liste cu buline și numerotate, citat, bloc de cod,
-link și ștergerea formatării. Selectați textul și apăsați butonul dorit; textul formatat se vede
+îngroșat, cursiv, tăiat, titluri H1–H3, paragraf, liste cu buline și numerotate, listă de sarcini, citat,
+bloc de cod, tabel, link, ștergerea formatării și sursa Markdown. Selectați textul și apăsați butonul dorit; textul formatat se vede
 imediat în zona de scris, sub bară. La link se deschide o fereastră a browserului în care scrieți
 adresa (implicit `https://`).
 
-![Formularul de probă Procedură recepție în modul de editare: bara de instrumente a câmpului Markdown, marcată cu 1, are butoanele de îngroșat, cursiv, tăiat, H1, H2, H3, paragraf, liste, citat, cod, link și ștergere formatare; zona de scris de sub bară arată titlul Procedură de recepție, un rând cu cuvinte îngroșate și cursive, o listă cu trei puncte, un link și un citat](../static/description/01_editare_markdown.png)
+![Formularul de probă Procedură recepție în modul de editare: bara de instrumente a câmpului Markdown, marcată cu 1, are butoanele de îngroșat, cursiv, tăiat, H1, H2, H3, paragraf, liste, sarcini, citat, cod, tabel, link, ștergere formatare și sursă; zona de scris de sub bară arată titlul Procedură de recepție, un rând cu cuvinte îngroșate și cursive, o listă cu trei puncte, un link și un citat](../static/description/01_editare_markdown.png)
 
 Textul se salvează ca Markdown când părăsiți câmpul și salvați înregistrarea. Se păstrează și
 textul tăiat (`~~text~~`), tabelele (cu alinierea coloanelor) și listele de sarcini (`- [x]` bifat,
 `- [ ]` nebifat) scrise în Markdown. Un tabel pe care Markdown nu-l poate scrie (celule îmbinate,
 liste sau paragrafe într-o celulă) rămâne salvat ca HTML, cu structura neschimbată.
+
+**Tabel.** Butonul inserează sub paragraful curent un tabel cu antet, trei coloane și două rânduri.
+Enter trece pe rândul de dedesubt; pe ultimul rând adaugă unul nou.
+
+**Sarcini.** Butonul transformă rândurile listei în sarcini și înapoi. Sarcinile se bifează direct în
+editor. Enter adaugă o sarcină nouă, iar Enter pe o sarcină goală încheie lista.
+
+![Fișa produsului Palet A, câmpul de descriere pentru livrări în editorul Markdown: două sarcini, prima bifată, și un tabel cu antet și trei rânduri](../static/description/05_tabel_si_sarcini.png)
+
+**Sursa Markdown.** Ultimul buton arată textul brut, care se salvează exact cum e scris. Apăsați din
+nou butonul pentru a reveni la textul formatat; în modul Sursă, butoanele de formatare sunt oprite.
+
+![Același câmp în modul Sursă: textul Markdown brut, cu butoanele de formatare dezactivate și butonul Sursă apăsat](../static/description/06_sursa_markdown.png)
 
 ### Pasul 2 — Citirea textului în modul doar în citire
 
@@ -102,7 +126,7 @@ Pe un formular sau un câmp doar în citire, textul se afișează formatat (①)
 
 Filtrul lucrează la fiecare afișare, deci acoperă și textele salvate înainte de instalarea versiunii
 19.0.1.0.5. HTML-ul inofensiv se păstrează doar la afișare: dacă textul e deschis în modul de editare
-și salvat, rămâne doar Markdown standard, iar etichetele ca `<kbd>` sau `<mark>` și elementele
+și salvat, rămâne doar Markdown standard (excepție: modul Sursă), iar etichetele ca `<kbd>` sau `<mark>` și elementele
 filtrate se pierd din textul salvat.
 
 ### Note de monografie și raportare
@@ -119,7 +143,7 @@ Modulul nu generează note contabile (Dr/Cr) și nu apare în rapoarte.
 **Ce e automat:** conversia Markdown → text formatat la afișare, conversia înapoi în Markdown la
 salvare, filtrarea elementelor active la fiecare afișare.
 
-**Ce rămâne manual:** alegerea câmpurilor afișate cu widgetul (în vizualizări), înlocuirea
+**Ce rămâne manual:** alegerea câmpurilor (din Setări sau în vizualizări), înlocuirea
 conținutului încorporat cu link-uri acolo unde era folosit intenționat.
 
 ## 8. Verificări pentru consultant
@@ -128,6 +152,9 @@ conținutului încorporat cu link-uri acolo unde era folosit intenționat.
       textul selectat.
 - [ ] După salvare și redeschidere, formatarea se păstrează (titluri, îngroșat, cursiv, liste,
       citat, cod, link, text tăiat, tabele și liste de sarcini).
+- [ ] Un câmp adăugat în **Câmpuri Markdown** are bara de instrumente după reîncărcarea paginii, iar
+      după arhivarea rândului revine la editorul simplu.
+- [ ] O sarcină bifată și un tabel completat se păstrează după salvare și redeschidere.
 - [ ] În modul doar în citire, textul apare formatat, fără bara de instrumente.
 - [ ] La afișare, un text cu `<kbd>` sau `<mark>` își păstrează formatarea; un `<iframe>` din text nu
       se afișează.
@@ -138,28 +165,23 @@ conținutului încorporat cu link-uri acolo unde era folosit intenționat.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Câmpul apare ca text simplu, fără bara de instrumente și fără formatare | Widgetul nu e pus pe câmp în vizualizare, sau câmpul nu e de tip text | Adăugați `widget="markdown"` pe un câmp de tip text |
+| Câmpul apare ca text simplu, fără bara de instrumente și fără formatare | Câmpul nu e configurat, pagina n-a fost reîncărcată sau câmpul are alt widget în vizualizare | Adăugați câmpul în **Câmpuri Markdown** și reîncărcați pagina, sau puneți `widget="markdown"` |
 | Un video sau o hartă încorporată nu mai apare în text | Conținutul încorporat e eliminat de filtrul de siguranță din 19.0.1.0.5 | Înlocuiți-l cu un link către pagina respectivă |
 | Un link dintr-un text vechi nu mai poate fi apăsat | Link-ul rula cod în loc să deschidă o adresă și a fost eliminat de filtru | Refaceți link-ul cu o adresă `https://` |
 
 ## 10. Capturi de ecran
 
-Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
-`deltatech_doc_screenshots`, import defensiv), în română, pe formularul de probă de pe atașamente din
-secțiunea 5:
+Capturile sunt făcute în română, pe formularul de probă de pe atașamente din secțiunea 5 și pe fișa
+unui produs. Modulul nu conține cod Python, deci nici un test de capturi:
 
 1. `01_editare_markdown.png` — înregistrarea **Procedură recepție** în modul de editare, cu bara de
    instrumente și textul formatat;
 2. `02_afisare_doar_citire.png` — înregistrarea **Condiții ofertă** în modul doar în citire;
 3. `03_html_filtrat.png` — înregistrarea **Text cu HTML**, cu formatarea inofensivă păstrată și cadrul
-   încorporat eliminat.
-
-Regenerare:
-
-```bash
-./odoo/odoo-bin -c odoo.conf -d <baza> -i deltatech_markdown_field,deltatech_doc_screenshots \
-    --test-tags=/deltatech_markdown_field:TestMarkdownFieldScreenshots --stop-after-init
-```
+   încorporat eliminat;
+4. `04_campuri_configurate.png` — lista **Câmpuri Markdown** din Setări;
+5. `05_tabel_si_sarcini.png` — produsul **Palet A**, cu sarcini și tabel în editor;
+6. `06_sursa_markdown.png` — același câmp în modul Sursă.
 
 ## 11. Observații pentru manual
 
@@ -169,8 +191,8 @@ Regenerare:
   încorporat (`<iframe>`, `<object>`, `<embed>`) nu se afișează. După editare și salvare, în text
   rămâne Markdown standard; singura excepție sunt tabelele cu celule îmbinate sau cu liste ori
   paragrafe în celule, păstrate ca HTML.
-- Tabelele Markdown se afișează fără chenar. Textul din celule se poate corecta în widget, dar bara
-  de instrumente nu are buton pentru inserarea unui tabel sau a unor rânduri și coloane noi.
+- La un tabel, rândurile noi se adaugă cu Enter pe ultimul rând. Numărul de coloane se schimbă din
+  modul Sursă.
 - Textul tăiat, tabelele și listele de sarcini se păstrează la salvare începând cu versiunea
   19.0.1.0.6. Textul salvat cu o versiune anterioară, în care aceste formatări s-au pierdut deja,
   nu se poate recupera; formatarea trebuie refăcută.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_markdown_field.ConfigurableTextField">
+        <MarkdownField t-if="useMarkdown" t-props="markdownProps"/>
+        <TextField t-else="" t-props="props"/>
+    </t>
+
+</templates>
