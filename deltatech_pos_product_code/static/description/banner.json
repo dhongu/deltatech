@@ -1,0 +1,11 @@
+{
+  "title": "POS Product Code",
+  "summary": "Work with product codes at the till",
+  "edition": "community",
+  "features": [
+    "Reference or barcode on the product card",
+    "[REF] on the lines and the receipt",
+    "Search by packaging and vendor code"
+  ],
+  "screenshot": "abstract"
+}

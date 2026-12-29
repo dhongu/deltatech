@@ -1,0 +1,110 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_pos_product_code
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 14:00+0000\n"
+"PO-Revision-Date: 2026-12-28 14:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields.selection,name:deltatech_pos_product_code.selection__pos_config__product_card_code__barcode
+msgid "Barcode"
+msgstr "Cod de bare"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_pos_config__product_card_code
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_res_config_settings__pos_product_card_code
+#: model_terms:ir.ui.view,arch_db:deltatech_pos_product_code.res_config_settings_view_form
+msgid "Code on the Product Card"
+msgstr "Codul pe cardul produsului"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model,name:deltatech_pos_product_code.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_pos_config__display_name
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_pos_config__id
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields.selection,name:deltatech_pos_product_code.selection__pos_config__product_card_code__reference
+msgid "Internal Reference"
+msgstr "Referință internă"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_pos_config__line_show_reference
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_res_config_settings__pos_line_show_reference
+#: model_terms:ir.ui.view,arch_db:deltatech_pos_product_code.res_config_settings_view_form
+msgid "Internal Reference on the Lines"
+msgstr "Referința internă pe linii"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields.selection,name:deltatech_pos_product_code.selection__pos_config__product_card_code__reference_barcode
+msgid "Internal Reference, else Barcode"
+msgstr "Referință internă, altfel cod de bare"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields.selection,name:deltatech_pos_product_code.selection__pos_config__product_card_code__none
+msgid "None"
+msgstr "Niciunul"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model,name:deltatech_pos_product_code.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configurare punct de vânzare"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model,name:deltatech_pos_product_code.model_product_template
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_pos_product_code
+#: model_terms:ir.ui.view,arch_db:deltatech_pos_product_code.res_config_settings_view_form
+msgid "Show the internal reference or the barcode under the product name"
+msgstr "Afișează referința internă sau codul de bare sub numele produsului"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_product_product__pos_supplier_codes
+#: model:ir.model.fields,field_description:deltatech_pos_product_code.field_product_template__pos_supplier_codes
+msgid "Vendor Codes in POS"
+msgstr "Codurile furnizorilor în POS"
+
+#. module: deltatech_pos_product_code
+#: model:ir.model.fields,help:deltatech_pos_product_code.field_pos_config__line_show_reference
+#: model:ir.model.fields,help:deltatech_pos_product_code.field_res_config_settings__pos_line_show_reference
+msgid ""
+"Write [REFERENCE] before the product name on the order lines, on the Odoo "
+"receipt and on the invoice of the order."
+msgstr ""
+"Scrie [REFERINȚA] înaintea numelui produsului pe liniile comenzii, pe bonul "
+"Odoo și pe factura comenzii."
+
+#. module: deltatech_pos_product_code
+#: model_terms:ir.ui.view,arch_db:deltatech_pos_product_code.res_config_settings_view_form
+msgid ""
+"Write the reference before the product name on the order lines, receipts and"
+" invoices"
+msgstr ""
+"Scrie referința înaintea numelui produsului pe liniile comenzii, pe bonuri "
+"și pe facturi"
