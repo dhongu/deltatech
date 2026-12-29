@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_stock_capacity_rule_wizard,stock.capacity.rule.wizard,stock.capacity.rule.wizard,stock.group_stock_manager,crud,
+access_stock_capacity_rule_wizard_line,stock.capacity.rule.wizard.line,stock.capacity.rule.wizard.line,stock.group_stock_manager,crud,
