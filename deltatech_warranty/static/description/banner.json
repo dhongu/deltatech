@@ -1,11 +1,11 @@
 {
   "title": "Product Warranty",
-  "summary": "Warranty months on products & sales orders",
+  "summary": "Warranty on orders and invoice certificate",
   "icon": "clipboard",
   "features": [
     "Warranty period field on products",
     "Warranty page in the quotation PDF",
-    "Skips products without a warranty"
+    "Warranty certificate for the invoice"
   ],
   "screenshot": "abstract"
 }
