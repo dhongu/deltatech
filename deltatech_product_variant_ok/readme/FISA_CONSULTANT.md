@@ -94,6 +94,7 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 |---|---|---|
 | „Aceste variante de produs sunt retrase din vânzare…” | Linie nouă cu o variantă retrasă, posibil dintr-un import sau dintr-o comandă duplicată | Alegeți altă variantă sau rebifați-o |
 | „Aceste variante de produs sunt retrase din achiziție…” | Cererea de ofertă conține o variantă retrasă | Scoateți linia sau rebifați varianta |
+| „… nu mai este de vânzare.” (coșul din magazinul online) | Clientul crește cantitatea unei variante retrase, aflată deja în coș | Cantitatea rămâne cea din coș; pentru a vinde mai mult, rebifați varianta |
 | Bifele nu apar pe produs | Produsul nu are atribute | Folosiți bifele produsului |
 | În POS varianta încă se vinde | Sesiunea a fost deschisă înainte de schimbare | Reîncărcați pagina POS |
 
