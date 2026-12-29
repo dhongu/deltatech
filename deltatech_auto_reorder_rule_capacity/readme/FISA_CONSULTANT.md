@@ -68,11 +68,20 @@ Dacă un raft are ambele capacități, se folosește cea mai mică.
 Apăsați **Aplică**. Se deschide lista regulilor făcute din capacitate. Valorile se recalculează în acel moment, deci pot
 diferi de previzualizare dacă stocul s-a schimbat între timp.
 
+Butonul **Aplică** apare doar când există cel puțin o schimbare de făcut. Dacă toate liniile sunt **Făcută de mână** sau
+**Fără modificare**, butonul lipsește. Lista arată cel mult 100 de linii pe pagină; **Aplică** le prelucrează pe toate.
+
 Exemplu: un produs stă pe două rafturi dedicate, cu capacitatea de 40 fiecare. Maximul este 80, iar minimul, la 25%, este 20.
 
 ### Pasul 3 — O cantitate stabilită de mână
 
-Debifați **Din capacitate** pe regulă și completați cantitățile dorite. Acțiunea nu o mai modifică.
+Deschideți formularul regulii, debifați **Din capacitate** și completați cantitățile dorite. Acțiunea nu o mai modifică.
+Bifa se poate schimba și din lista regulilor, unde coloana **Din capacitate** este ascunsă inițial și se afișează din
+opțiunile listei.
+
+Cât timp bifa este activă, formularul arată și câmpul **Locații cu capacitate** (doar citire): rafturile din care s-a
+calculat maximul. Regulile făcute din capacitate se găsesc cu filtrul **Din capacitate**, disponibil în lista regulilor și
+în raportul de reaprovizionare.
 
 ### Note de monografie și raportare
 
@@ -88,7 +97,8 @@ Modulul nu generează note contabile.
 
 ## 8. Verificări pentru consultant
 
-- [ ] Un produs pe două rafturi dedicate primește maximul egal cu suma capacităților.
+- [ ] Un produs pe două rafturi dedicate primește maximul egal cu suma capacităților, iar **Locații cu capacitate** de pe regulă
+      arată ambele rafturi.
 - [ ] Un raft cu două produse și fără capacitate pe produs nu contează pentru niciunul.
 - [ ] După golirea raftului, regula produsului rămâne activă, cu aceleași cantități.
 - [ ] Dacă raftul golit primește alt produs, regula celui vechi se arhivează, iar cel nou primește una.
