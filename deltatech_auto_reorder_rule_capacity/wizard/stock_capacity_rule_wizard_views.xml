@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_stock_capacity_rule_wizard_form" model="ir.ui.view">
+        <field name="name">stock.capacity.rule.wizard.form</field>
+        <field name="model">stock.capacity.rule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rules from Capacity">
+                <field name="has_changes" invisible="1" />
+                <group>
+                    <group>
+                        <field name="warehouse_id" options="{'no_open': True}" />
+                        <field name="min_percent" />
+                    </group>
+                    <group>
+                        <field name="take_over" />
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="line_ids">
+                    No product has a shelf with a capacity in this warehouse.
+                </div>
+                <field name="line_ids" readonly="1" invisible="not line_ids">
+                    <list
+                        limit="100"
+                        decoration-muted="operation in ('manual', 'unchanged')"
+                        decoration-danger="operation in ('archive', 'reset')"
+                        decoration-success="operation in ('create', 'restore')"
+                    >
+                        <field name="product_id" />
+                        <field name="operation" />
+                        <field name="current_min_qty" />
+                        <field name="current_max_qty" />
+                        <field name="min_qty" />
+                        <field name="max_qty" />
+                        <field name="uom_id" groups="uom.group_uom" />
+                        <field name="location_ids" widget="many2many_tags" />
+                    </list>
+                </field>
+                <footer>
+                    <button
+                        name="action_apply"
+                        string="Apply"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not has_changes"
+                        data-hotkey="q"
+                    />
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
