@@ -1,0 +1,7 @@
+{
+  "title": "Sale Variant OK",
+  "summary": "Retired variants stay off the quotations",
+  "edition": "community",
+  "features": ["Hidden from lines and catalog", "Unavailable in configurator and grid", "Checked on imports and API"],
+  "screenshot": "abstract"
+}

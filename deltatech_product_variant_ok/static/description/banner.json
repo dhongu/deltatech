@@ -1,0 +1,11 @@
+{
+  "title": "Product Variant OK",
+  "summary": "Retire one variant without archiving it",
+  "edition": "community",
+  "features": [
+    "Can Be Sold and Can Be Purchased per variant",
+    "In step with the product template",
+    "Stock and history are kept"
+  ],
+  "screenshot": "abstract"
+}
