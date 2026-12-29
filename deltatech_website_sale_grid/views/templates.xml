@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="product" inherit_id="website_sale.product" name="Order Grid">
+        <xpath expr="//t[@t-call='website_sale.cta_wrapper']" position="before">
+            <t t-set="order_grid" t-value="product._get_website_grid()" />
+            <t t-if="order_grid" t-call="deltatech_website_sale_grid.order_grid" />
+        </xpath>
+        <!-- the fields of the grid sit inside the form of the product, but belong to this one -->
+        <xpath expr="//div[@id='product_full_description']" position="before">
+            <form t-if="order_grid" id="o_order_grid_form" action="/shop/cart/add_grid" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()" />
+                <input type="hidden" name="product_template_id" t-att-value="product.id" />
+            </form>
+        </xpath>
+    </template>
+
+    <template id="cta_wrapper" inherit_id="website_sale.cta_wrapper" name="Order Grid Button">
+        <!-- the grid has its own button; the script of the shop toggles the classes, hence the style -->
+        <xpath expr="//div[@id='add_to_cart_wrap']" position="attributes">
+            <attribute name="t-att-style">'display: none !important' if order_grid else None</attribute>
+        </xpath>
+    </template>
+
+    <template id="order_grid" name="Order Grid Table">
+        <div id="o_order_grid" class="o_not_editable mb-4" contenteditable="false">
+            <div t-if="request.params.get('grid_empty')" class="alert alert-warning" role="alert">
+                Enter the quantity for at least one available variant.
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered align-middle text-center mb-3">
+                    <thead>
+                        <tr>
+                            <th t-if="len(order_grid['rows']) &gt; 1" />
+                            <th t-foreach="order_grid['columns']" t-as="column" scope="col"><t t-out="column.name" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="order_grid['rows']" t-as="row">
+                            <th t-if="len(order_grid['rows']) &gt; 1" scope="row" class="text-start"><t t-out="row['name']" /></th>
+                            <td t-foreach="order_grid['columns']" t-as="column">
+                                <t t-set="cell" t-value="row['cells'][column_index]" />
+                                <span t-if="not cell" class="text-muted">n/a</span>
+                                <t t-else="">
+                                    <small t-if="cell['sold_out']" class="text-danger">Out of stock</small>
+                                    <input
+                                        t-else=""
+                                        type="number"
+                                        form="o_order_grid_form"
+                                        t-attf-name="grid_qty_{{cell['product_id']}}"
+                                        class="form-control form-control-sm text-center mx-auto px-1"
+                                        style="min-width: 3.5rem; max-width: 6rem;"
+                                        min="0"
+                                        step="1"
+                                        inputmode="numeric"
+                                        placeholder="0"
+                                        t-att-aria-label="' • '.join(filter(None, [column.name, row['name']]))"
+                                    />
+                                    <small t-if="order_grid['show_prices']" class="text-muted text-nowrap" t-out="cell['price']" t-options="{'widget': 'monetary', 'display_currency': order_grid['currency']}" />
+                                </t>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button type="submit" form="o_order_grid_form" class="btn btn-primary w-100">
+                <i class="oi me-2" data-icon="shopping_cart" />Add quantities to cart
+            </button>
+        </div>
+    </template>
+</odoo>
