@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_mail_unassigned_user,mail.unassigned.user,mail.unassigned,deltatech_mail_routing.group_mail_routing_user,rd,
+rule_mail_unassigned_company,Unassigned Email: multi-company,mail.unassigned,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_mail_unassigned_assign_user,mail.unassigned.assign.user,mail.unassigned.assign,deltatech_mail_routing.group_mail_routing_user,crud,
+access_mail_message_move_user,mail.message.move.user,mail.message.move,deltatech_mail_routing.group_mail_routing_user,crud,

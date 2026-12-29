@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.mail.routing</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='activities_setting']" position="after">
+                <setting
+                    id="mail_routing_keep_unrouted"
+                    help="Emails for which no destination is found are listed in Unassigned Emails, not only in the server log."
+                >
+                    <field name="mail_routing_keep_unrouted" />
+                </setting>
+                <setting
+                    id="mail_routing_keep_catchall"
+                    help="Emails sent to the catchall address are listed in Unassigned Emails, instead of being returned to the sender."
+                >
+                    <field name="mail_routing_keep_catchall" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

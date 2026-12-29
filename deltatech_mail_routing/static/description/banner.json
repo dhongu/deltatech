@@ -1,0 +1,7 @@
+{
+  "title": "Mail Routing",
+  "summary": "No incoming email gets lost",
+  "edition": "community",
+  "features": ["Unassigned emails in one list", "Assign to any record", "Move messages between records"],
+  "screenshot": "abstract"
+}

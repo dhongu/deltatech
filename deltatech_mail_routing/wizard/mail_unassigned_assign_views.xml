@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="mail_unassigned_assign_view_form" model="ir.ui.view">
+        <field name="name">mail.unassigned.assign.form</field>
+        <field name="model">mail.unassigned.assign</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="unassigned_ids" widget="many2many_tags" readonly="1" force_save="1" />
+                    <field name="mode" widget="radio" options="{'horizontal': true}" />
+                    <field
+                        name="target_ref"
+                        options="{'no_create': True}"
+                        invisible="mode != 'existing'"
+                        required="mode == 'existing'"
+                    />
+                    <field name="new_model" invisible="mode != 'new'" required="mode == 'new'" />
+                </group>
+                <footer>
+                    <button name="action_assign" type="object" string="Assign" class="btn-primary" data-hotkey="q" />
+                    <button special="cancel" string="Discard" class="btn-secondary" data-hotkey="x" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
