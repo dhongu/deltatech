@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <!-- forcecreate: a setting turned off by the user is deleted and must not come back at upgrade -->
+    <record id="param_keep_unrouted" model="ir.config_parameter" forcecreate="False">
+        <field name="key">deltatech_mail_routing.keep_unrouted</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_keep_catchall" model="ir.config_parameter" forcecreate="False">
+        <field name="key">deltatech_mail_routing.keep_catchall</field>
+        <field name="value">True</field>
+    </record>
+</odoo>
