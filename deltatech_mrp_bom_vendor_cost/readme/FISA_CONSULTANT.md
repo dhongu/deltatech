@@ -22,7 +22,8 @@ stocului, se aplică OMFP 1802/2014:
 
 - pct. 286 alin. (2): costul standard pornește de la niveluri normale de consum și se revizuiește periodic;
 - pct. 286 alin. (3)–(4): diferențele față de costul efectiv se evidențiază distinct și se repartizează;
-- pct. 7 și 79: costul de producție include și regia de producție alocată rațional.
+- pct. 8 subpct. 7 (definiția costului de producție): costul include și cota cheltuielilor indirecte de producție (regia)
+  alocată rațional.
 
 ## 3. Utilizatori și roluri
 
@@ -39,7 +40,7 @@ Odoo înregistrează reevaluarea stocului existent, ca la orice modificare manua
 ## 5. Configurare inițială
 
 1. Instalați `deltatech_mrp_bom_vendor_cost`. Nu are setări proprii.
-2. Pe produsele cumpărate, completați furnizorii în fila **Achiziție**: preț, cantitate minimă, unitate, valută, reducere.
+2. Pe produsele cumpărate, completați furnizorii în fila **Achiziții**: preț, cantitate minimă, unitate, valută, reducere.
 3. Pentru operații, completați costul orar pe centrul de lucru.
 4. Pentru regie, utilități și salarii, instalați și `deltatech_mrp_cost`; opțiunea **Include regia** apare automat.
 
@@ -50,7 +51,16 @@ Odoo înregistrează reevaluarea stocului existent, ca la orice modificare manua
 1. Deschideți lista de materiale și apăsați **Cost furnizor**.
 2. Alegeți **Cantitatea lotului**, varianta și **Data** prețurilor și a cursului valutar.
 3. La **Subansambluri**, alegeți lista de materiale proprie, prețul furnizorului (dacă există) sau achiziția în toate cazurile.
-4. În fila **Costuri**, verificați furnizorul, prețul, ponderea și **Sursa prețului** pentru fiecare componentă.
+4. Dacă este instalată puntea pentru regie, lăsați bifată opțiunea **Include regia** ca să adăugați regia, utilitățile și
+   salariile din fila **Costuri** a listelor de materiale. Regia este o sumă fixă pe lot, iar utilitățile și salariile cresc
+   cu cantitatea. La seturi (kit) nu se adaugă.
+5. Citiți rezultatele din dreapta formularului:
+   - **Costul lotului**: costul total al cantității alese, după scăderea părții produselor secundare;
+   - **Partea produselor secundare**: suma scăzută din costul lotului, afișată cu minus, doar dacă lista de materiale are
+     produse secundare cu cotă de cost;
+   - **Cost unitar**: costul lotului împărțit la cantitate, în unitatea listei de materiale;
+   - **Cost curent**: prețul de cost actual al produsului, în aceeași unitate, pentru comparație.
+6. În fila **Costuri**, verificați furnizorul, prețul, ponderea și **Sursa prețului** pentru fiecare componentă.
 
 Treapta de preț se alege după cantitatea totală necesară lotului, inclusiv cea din subansambluri.
 
@@ -81,17 +91,21 @@ Modulul nu are note proprii. Reevaluarea stocului la schimbarea prețului de cos
 - [ ] O componentă fără furnizor apare în avertisment și este calculată la prețul de cost curent.
 - [ ] Un preț în valută este convertit la cursul datei alese.
 - [ ] O componentă folosită și într-un subansamblu apare o singură dată, cu cantitatea totală.
+- [ ] Cu puntea instalată, debifarea opțiunii **Include regia** scoate regia, utilitățile și salariile din fila **Costuri** și
+      micșorează **Costul lotului**.
+- [ ] La o listă cu produse secundare cu cotă de cost, **Partea produselor secundare** se scade din **Costul lotului**.
 - [ ] Fără drept de modificare a produselor, butonul **Setează ca preț de cost** nu apare.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj sau simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| „Fără preț de la furnizor…” | Produsul nu are furnizor valabil la data aleasă sau prețul este 0 | Completați fila **Achiziție** |
+| „Fără preț de la furnizor…” | Produsul nu are furnizor valabil la data aleasă sau prețul este 0 | Completați fila **Achiziții** |
 | „Cantitatea necesară este sub minimul furnizorului…” | Lotul este prea mic pentru prima treaptă | Costul folosește primul preț; verificați dacă furnizorul acceptă cantitatea |
 | „Se pot compara cel mult 12 cantități.” | Prea multe rânduri în tabel | Ștergeți din rânduri |
-| „Prețul de cost nu poate fi setat…” | Produs evaluat prin FIFO sau utilizator fără drept pe produse | Verificați categoria produsului și drepturile |
-| „Costul calculat este zero…” | Componente fără preț și fără cost | Completați prețurile |
+| „Numai un administrator de producție poate seta prețul de cost.” | Utilizatorul nu este administrator de producție. În formular butonul este ascuns, deci mesajul apare doar la un apel din afara lui | Acordați rolul Producție: Administrator sau cereți unui administrator să seteze prețul |
+| „Prețul de cost nu poate fi setat…” | Produs evaluat prin FIFO cu evaluare automată sau utilizator fără drept pe produse | Verificați categoria produsului și drepturile |
+| „Costul calculat este zero…” | Componente fără preț și fără cost sau cantitate zero | Completați prețurile și cantitatea lotului |
 
 ## 10. Capturi de ecran
 
