@@ -34,6 +34,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -42,45 +47,78 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">eCommerce Country and Address <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Enhancements</span></h2>
-<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">This module provides country-related extensions for Odoo's eCommerce platform. It ensures that the checkout address form always has a default country pre-selected, based on the website's company country, improving the address entry experience for customers.</p>
+<p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">On the address form of the website, a customer without a country has to choose it from the full list
+before the states appear. This module preselects the country of the website's company, so the form
+opens ready to be filled in.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Key <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Features</span></h2>
-<ol>
-<li>
-<p><strong>Country-Specific Frontend Logic</strong>:</p>
-<ul>
-<li>Enhances the website checkout address form with improved country and state selection.</li>
-<li>Integrates with Odoo's base country data to ensure that address forms adapt to the chosen country's format.</li>
-</ul>
-</li>
-<li>
-<p><strong>Optimized Address Validation</strong>:</p>
-<ul>
-<li>Provides a foundation for more advanced address validations (like city/zip mapping) when used in conjunction with other Deltatech website extensions.</li>
-<li>Reduces checkout friction by ensuring that customers only see relevant country or state options.</li>
-</ul>
-</li>
-<li>
-<p><strong>Cross-Module Foundation</strong>:</p>
-<ul>
-<li>Acts as a standard dependency for other Romanian or region-specific website modules that require refined country handling.</li>
-</ul>
-</li>
-</ol>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
-<ol>
-<li>No specific configuration is needed beyond standard Odoo country and state settings.</li>
-<li>Install the module, and the website's checkout address page will automatically pre-select the company's country when no other country can be determined.</li>
-<li>Go to <strong>Website &gt; Configuration &gt; Countries</strong> to ensure your target markets are active and correctly configured with their respective states.</li>
-</ol>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Country already selected</span><div>when Odoo cannot determine the country of the customer, the address
+    form opens with the country of the website's company.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">States and address layout of that country</span><div>the list of states and the order of the zip and city
+    fields follow the preselected country from the start.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">New and existing addresses</span><div>it applies to a new address and to an existing address without a
+    country, at checkout and in the customer portal.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-users" style="" aria-hidden="true"></span></span><div><span class="fw-bold">The customer keeps the choice</span><div>the country remains a normal field of the form and can be
+    changed. An address that already has a country is not touched.</div></div></div></li></ul>
+<p>For a visitor without an account, the country detected from the IP address, when available, takes
+precedence over the country of the company.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
+<p>There is nothing to configure in the module. Check that the company of the website has its country set
+in <strong>Settings &gt; Users &amp; Companies &gt; Companies</strong>.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The module has no settings of its own. It works on the address form of the website: the <strong>Address</strong>
+step of the checkout and the address forms of the customer portal.</p>
+<p><strong>1. Check the country of the website's company</strong></p>
+<p>In <strong>Settings &#8594; Users &amp; Companies &#8594; Companies</strong>, open the company of the website and check that its
+country is set.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Company form of Demo Magazin SRL, General Information tab: the country Romania highlighted in the address" src="en/01_tara_companiei.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Company form of Demo Magazin SRL, General Information tab: the country Romania highlighted in the address</span>
+  </div>
+</div>
+<p><strong>2. The address form opens with the country selected</strong></p>
+<p>A customer without a country reaches the <strong>Address</strong> step: <strong>Country</strong> already shows the country of the
+website's company, and the <strong>State / Province</strong> list contains its states.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Address step of the checkout, Edit address form: Country already set to Romania and, next to it, the State / Province list, both highlighted" src="en/02_tara_preselectata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Address step of the checkout, Edit address form: Country already set to Romania and, next to it, the State / Province list, both highlighted</span>
+  </div>
+</div>
+<p><strong>3. The customer picks the state directly</strong></p>
+<p>There is no need to choose the country again. For an address in another country, the customer changes
+<strong>Country</strong> and the states are reloaded, as in standard Odoo.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The same form filled in: Cluj-Napoca, zip code 400001, country Romania and the state Cluj highlighted" src="en/03_judet_ales.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The same form filled in: Cluj-Napoca, zip code 400001, country Romania and the state Cluj highlighted</span>
+  </div>
+</div>
+<p>The country of the address always comes first, and a new address takes the country of the customer. An
+existing address without a country gets the one of the website's company. For a visitor without an account,
+the country detected from the IP address, when available, is used before the one of the company.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
 <ul>
 <li>Fix: when the country of the website's company was preselected in the checkout address form, the
-  list of states stayed empty until the customer chose the country again. The states and the order of
-  the zip and city fields now follow the preselected country (dhongu/deltatech#3706).</li>
+  page was sent without its states and with the default order of the zip and city fields, and the
+  browser had to load them afterwards. The page now contains the states and the address layout of the
+  preselected country (dhongu/deltatech#3706).</li>
+<li>Added the consultant sheet and the usage guide with screenshots; the description matches what the
+  module does.</li>
 </ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-09-29)</span></h2>
 <ul>

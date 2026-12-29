@@ -3,6 +3,8 @@
 - Fix: when the search term was deleted or shortened below 4 characters while the results for the
   longer term were still loading, the results menu opened again for the old term
   (dhongu/deltatech#3706).
+- Added the consultant sheet and the usage guide with screenshots; the description matches what the
+  module does.
 
 ## 19.0.1.0.4 (2026-11-14)
 

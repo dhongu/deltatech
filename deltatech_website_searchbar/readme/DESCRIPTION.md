@@ -22,10 +22,10 @@ How It Works
 The module patches the standard `SearchBar` public interaction from `website` using Odoo's `patch()` mechanism:
 
 *   In `setup()`, the `t-on-input` entry of `dynamicContent` is replaced with a debounced handler using the new 800ms delay.
-*   In `onInput()`, a length check is performed before calling `fetch()`. Terms shorter than 4 characters trigger only a local `render()` call to clear the dropdown.
+*   In `onInput()`, a length check is performed before calling `fetch()`. Terms shorter than 4 characters send no request: a pending answer is discarded and a local `render()` call clears the dropdown.
 
-Usage
-=====
+Configuration
+=============
 
 Install the module and the optimizations are applied automatically to all website search bars.
 No configuration is required. The constants `MIN_SEARCH_TERM_LENGTH` (4) and `DEBOUNCE_DELAY` (800ms)

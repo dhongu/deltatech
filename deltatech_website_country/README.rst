@@ -19,56 +19,94 @@ eCommerce Country
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_country
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_country/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa|
 
-eCommerce Country and Address Enhancements
-==========================================
+eCommerce Country
+=================
 
-This module provides country-related extensions for Odoo's eCommerce
-platform. It ensures that the checkout address form always has a default
-country pre-selected, based on the website's company country, improving
-the address entry experience for customers.
+On the address form of the website, a customer without a country has to
+choose it from the full list before the states appear. This module
+preselects the country of the website's company, so the form opens ready
+to be filled in.
 
 Key Features
 ============
 
-1. **Country-Specific Frontend Logic**:
+- **Country already selected**: when Odoo cannot determine the country
+  of the customer, the address form opens with the country of the
+  website's company.
+- **States and address layout of that country**: the list of states and
+  the order of the zip and city fields follow the preselected country
+  from the start.
+- **New and existing addresses**: it applies to a new address and to an
+  existing address without a country, at checkout and in the customer
+  portal.
+- **The customer keeps the choice**: the country remains a normal field
+  of the form and can be changed. An address that already has a country
+  is not touched.
 
-   - Enhances the website checkout address form with improved country
-     and state selection.
-   - Integrates with Odoo's base country data to ensure that address
-     forms adapt to the chosen country's format.
+For a visitor without an account, the country detected from the IP
+address, when available, takes precedence over the country of the
+company.
 
-2. **Optimized Address Validation**:
+Configuration
+=============
 
-   - Provides a foundation for more advanced address validations (like
-     city/zip mapping) when used in conjunction with other Deltatech
-     website extensions.
-   - Reduces checkout friction by ensuring that customers only see
-     relevant country or state options.
-
-3. **Cross-Module Foundation**:
-
-   - Acts as a standard dependency for other Romanian or region-specific
-     website modules that require refined country handling.
-
-Usage
-=====
-
-1. No specific configuration is needed beyond standard Odoo country and
-   state settings.
-2. Install the module, and the website's checkout address page will
-   automatically pre-select the company's country when no other country
-   can be determined.
-3. Go to **Website > Configuration > Countries** to ensure your target
-   markets are active and correctly configured with their respective
-   states.
+There is nothing to configure in the module. Check that the company of
+the website has its country set in **Settings > Users & Companies >
+Companies**.
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+The module has no settings of its own. It works on the address form of
+the website: the **Address** step of the checkout and the address forms
+of the customer portal.
+
+**1. Check the country of the website's company**
+
+In **Settings → Users & Companies → Companies**, open the company of the
+website and check that its country is set.
+
+|Company form of Demo Magazin SRL, General Information tab: the country
+Romania highlighted in the address|
+
+**2. The address form opens with the country selected**
+
+A customer without a country reaches the **Address** step: **Country**
+already shows the country of the website's company, and the **State /
+Province** list contains its states.
+
+|Address step of the checkout, Edit address form: Country already set to
+Romania and, next to it, the State / Province list, both highlighted|
+
+**3. The customer picks the state directly**
+
+There is no need to choose the country again. For an address in another
+country, the customer changes **Country** and the states are reloaded,
+as in standard Odoo.
+
+|The same form filled in: Cluj-Napoca, zip code 400001, country Romania
+and the state Cluj highlighted|
+
+The country of the address always comes first, and a new address takes
+the country of the customer. An existing address without a country gets
+the one of the website's company. For a visitor without an account, the
+country detected from the IP address, when available, is used before the
+one of the company.
+
+.. |Company form of Demo Magazin SRL, General Information tab: the country Romania highlighted in the address| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_country/static/description/en/01_tara_companiei.png
+.. |Address step of the checkout, Edit address form: Country already set to Romania and, next to it, the State / Province list, both highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_country/static/description/en/02_tara_preselectata.png
+.. |The same form filled in: Cluj-Napoca, zip code 400001, country Romania and the state Cluj highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_country/static/description/en/03_judet_ales.png
 
 Changelog
 =========
@@ -77,10 +115,12 @@ Changelog
 -----------------------
 
 - Fix: when the country of the website's company was preselected in the
-  checkout address form, the list of states stayed empty until the
-  customer chose the country again. The states and the order of the zip
-  and city fields now follow the preselected country
-  (dhongu/deltatech#3706).
+  checkout address form, the page was sent without its states and with
+  the default order of the zip and city fields, and the browser had to
+  load them afterwards. The page now contains the states and the address
+  layout of the preselected country (dhongu/deltatech#3706).
+- Added the consultant sheet and the usage guide with screenshots; the
+  description matches what the module does.
 
 19.0.1.0.1 (2026-09-29)
 -----------------------
