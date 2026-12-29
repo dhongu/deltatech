@@ -19,8 +19,11 @@ Website Searchbar Optimization
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_searchbar
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_searchbar/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 Website Searchbar Optimization
 ==============================
@@ -57,11 +60,12 @@ The module patches the standard ``SearchBar`` public interaction from
 - In ``setup()``, the ``t-on-input`` entry of ``dynamicContent`` is
   replaced with a debounced handler using the new 800ms delay.
 - In ``onInput()``, a length check is performed before calling
-  ``fetch()``. Terms shorter than 4 characters trigger only a local
-  ``render()`` call to clear the dropdown.
+  ``fetch()``. Terms shorter than 4 characters send no request: a
+  pending answer is discarded and a local ``render()`` call clears the
+  dropdown.
 
-Usage
-=====
+Configuration
+=============
 
 Install the module and the optimizations are applied automatically to
 all website search bars. No configuration is required. The constants
@@ -74,8 +78,47 @@ values are needed.
 .. contents::
    :local:
 
+Usage
+=====
+
+The module has no settings. After it is installed, its two rules apply
+to the search bars of the website: suggestions are requested 0.8 seconds
+after the visitor stops typing, and only for terms of at least 4
+characters.
+
+**1. A short term does not request suggestions**
+
+The visitor clicks the magnifying glass in the header and types ``ser``.
+With 3 characters, no request is sent and no suggestion is shown.
+**Enter** still opens the results page, whatever the length.
+
+|Search opened from the website header: the term ser in the highlighted
+search bar, with no suggestions below|
+
+**2. Suggestions from 4 characters**
+
+With ``servicii``, one request is sent after the pause and the
+suggestions are listed below the bar. When the term is deleted or
+shortened below 4 characters, the list closes after the same pause and
+stays closed, even if the answer for the old term arrives later.
+
+|The same search with the term servicii: the highlighted list below the
+bar shows three suggested pages|
+
+.. |Search opened from the website header: the term ser in the highlighted search bar, with no suggestions below| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_searchbar/static/description/en/01_termen_scurt.png
+.. |The same search with the term servicii: the highlighted list below the bar shows three suggested pages| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_searchbar/static/description/en/02_sugestii.png
+
 Changelog
 =========
+
+19.0.1.0.5 (2026-12-29)
+-----------------------
+
+- Fix: when the search term was deleted or shortened below 4 characters
+  while the results for the longer term were still loading, the results
+  menu opened again for the old term (dhongu/deltatech#3706).
+- Added the consultant sheet and the usage guide with screenshots; the
+  description matches what the module does.
 
 19.0.1.0.4 (2026-11-14)
 -----------------------

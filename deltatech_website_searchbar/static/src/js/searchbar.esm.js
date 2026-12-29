@@ -25,6 +25,8 @@ patch(SearchBar.prototype, {
             return;
         }
         if (this.inputEl.value.trim().length < MIN_SEARCH_TERM_LENGTH) {
+            // Anulează un răspuns încă în așteptare pentru un termen mai lung
+            this.keepLast.add(Promise.resolve());
             this.render();
         } else {
             const res = await this.keepLast.add(this.waitFor(this.fetch()));

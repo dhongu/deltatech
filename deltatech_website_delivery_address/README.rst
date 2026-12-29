@@ -19,8 +19,11 @@ eCommerce Delivery Address
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_website_delivery_address
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_delivery_address/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 Key Features
 ============
@@ -33,30 +36,75 @@ Features:
 
 - Allows administrators to set a default delivery address for specific
   website users.
-- Automatically pre-selects the preferred delivery address during the
-  checkout process.
+- Uses that address as the delivery address of every cart the user
+  starts after logging in, so a delivery address is already selected at
+  checkout.
 - Improves the speed and accuracy of online orders by reducing manual
   selection errors.
 - Integrates seamlessly with the standard Odoo website checkout
   workflow.
-
-Usage:
-------
-
-1. Go to Settings > Users & Companies > Users.
-2. Open a website user's profile.
-3. You will find a new section to configure the default delivery address
-   for this user.
-4. When the customer logs in and proceeds to checkout, this address will
-   be selected by default.
+- Proposes only the addresses of the user's own company or contact.
+- Leaves the customer free to choose another address at checkout.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+**1. Choose the default delivery address of the user**
+
+In **Settings → Users & Companies → Users**, open the website user
+(remove the internal users filter if a portal user is not listed) and go
+to the **Preferences** tab. In **Delivery Address**, choose the address.
+Only the user's own company and its contacts are proposed. Choose an
+address of type **Delivery**, with its e-mail, phone and address filled
+in: checkout does not list colleagues or invoice addresses under
+**Delivery address**. Addresses set before version 19.0.1.0.4 are not
+changed.
+
+|User form of the external user Andrei Ionescu, Preferences tab: the
+Delivery Address field highlighted, with the open list proposing only
+the company Construct Demo SRL and its contacts|
+
+**2. The address is already selected at checkout**
+
+The customer logs in, adds products to a new cart and reaches the
+**Address** step: the card of the default address is selected under
+**Delivery address**. The customer can still pick another card for this
+order.
+
+|Address step of the checkout: under Delivery address, the card
+Construct Demo SRL, Șantier Iași selected and highlighted, above two
+other addresses of the company|
+
+The default address is applied when the cart is created: a cart already
+open, or started before logging in, does not take it. Visitors without
+an account are not affected.
+
+.. |User form of the external user Andrei Ionescu, Preferences tab: the Delivery Address field highlighted, with the open list proposing only the company Construct Demo SRL and its contacts| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_delivery_address/static/description/en/01_adresa_implicita.png
+.. |Address step of the checkout: under Delivery address, the card Construct Demo SRL, Șantier Iași selected and highlighted, above two other addresses of the company| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_delivery_address/static/description/en/02_adresa_preselectata.png
+
 Changelog
 =========
+
+19.0.1.0.4 (2026-12-29)
+-----------------------
+
+- Fix: the default delivery address of a user could be any contact in
+  the database, so an order could be sent to another customer's address.
+  Only the contacts of the user's own company are now proposed
+  (dhongu/deltatech#3706).
+- Added the consultant sheet and the usage guide with screenshots; the
+  description matches what the module does.
+
+19.0.1.0.3 (2026-12-10)
+-----------------------
+
+- Added the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.0.2 (2026-10-09)
 -----------------------

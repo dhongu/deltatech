@@ -1,3 +1,8 @@
+## 19.0.0.3.3 (2026-12-29)
+
+- The tests use a valid Romanian tax code, so they also pass when the tax code format is checked. No
+  change in behavior (dhongu/deltatech#3706).
+
 ## 19.0.0.3.2 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

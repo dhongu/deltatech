@@ -8,4 +8,8 @@ from odoo import fields, models
 class ResUsers(models.Model):
     _inherit = "res.users"
 
-    delivery_address_id = fields.Many2one("res.partner", string="Delivery Address")
+    delivery_address_id = fields.Many2one(
+        "res.partner",
+        string="Delivery Address",
+        domain="[('commercial_partner_id', '=', commercial_partner_id)]",
+    )
