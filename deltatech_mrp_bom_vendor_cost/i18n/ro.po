@@ -1,0 +1,411 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_mrp_bom_vendor_cost
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 11:05+0000\n"
+"PO-Revision-Date: 2026-12-29 11:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.mrp_bom_form_view
+msgid "<span class=\"o_stat_text\">Vendor Cost</span>"
+msgstr "<span class=\"o_stat_text\">Cost furnizor</span>"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost__subassembly_mode__purchase
+msgid "Always purchased"
+msgstr "Achiziție în toate cazurile"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__total_cost model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__total_cost
+msgid "Batch Cost"
+msgstr "Costul lotului"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__quantity
+msgid "Batch Quantity"
+msgstr "Cantitatea lotului"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__below_min
+msgid "Below Min"
+msgstr "Sub minim"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__state__below_min
+msgid "Below the first price break"
+msgstr "Sub prima treaptă de preț"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model,name:deltatech_mrp_bom_vendor_cost.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Listă de materiale"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__bom_id
+msgid "Bill of Materials"
+msgstr "Listă de materiale"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model,name:deltatech_mrp_bom_vendor_cost.model_mrp_bom_vendor_cost
+msgid "BoM Cost at Vendor Prices"
+msgstr "Costul listei de materiale la prețurile furnizorilor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model,name:deltatech_mrp_bom_vendor_cost.model_mrp_bom_vendor_cost_line
+msgid "BoM Cost at Vendor Prices Line"
+msgstr "Linie cost la prețurile furnizorilor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model,name:deltatech_mrp_bom_vendor_cost.model_mrp_bom_vendor_cost_quantity
+msgid "BoM Cost at Vendor Prices by Quantity"
+msgstr "Cost la prețurile furnizorilor pe cantități"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__byproduct_cost
+msgid "By-products Share"
+msgstr "Partea produselor secundare"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__can_set_cost
+msgid "Can Set Cost"
+msgstr "Poate seta costul"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Close"
+msgstr "Închide"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__company_currency_id
+msgid "Company Currency"
+msgstr "Moneda companiei"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Compare Quantities"
+msgstr "Compară cantități"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__line_type__component
+msgid "Component"
+msgstr "Componentă"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__price_changes
+msgid "Components bought at another vendor price than for the previous quantity."
+msgstr "Componentele cumpărate la alt preț de furnizor decât la cantitatea anterioară."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__cost
+msgid "Cost"
+msgstr "Cost"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.actions.act_window,name:deltatech_mrp_bom_vendor_cost.action_mrp_bom_vendor_cost model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Cost at Vendor Prices"
+msgstr "Cost la prețurile furnizorilor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__unit_cost
+msgid "Cost of one unit of the bill of materials."
+msgstr "Costul unei unități din lista de materiale."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__line_ids model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Costs"
+msgstr "Costuri"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__create_uid model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__create_uid model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__create_date model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__create_date model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__currency_id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__standard_price
+msgid "Current Cost"
+msgstr "Cost curent"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__standard_price
+msgid "Current cost price of the product, in the unit of the bill of materials."
+msgstr "Prețul de cost curent al produsului, în unitatea listei de materiale."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__date
+msgid "Date"
+msgstr "Dată"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__date
+msgid "Date of the vendor prices and of the exchange rates."
+msgstr "Data prețurilor furnizorilor și a cursurilor valutare."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__name
+msgid "Description"
+msgstr "Descriere"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__discount
+msgid "Discount (%)"
+msgstr "Reducere (%)"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom__display_name model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__display_name model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__display_name model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__min_qty
+msgid "From Quantity"
+msgstr "De la cantitatea"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__subassembly_mode
+msgid "How the components with their own bill of materials are priced. Kits and subcontracted products always use their bill of materials."
+msgstr "Cum se calculează componentele care au propria listă de materiale. Seturile și produsele subcontractate folosesc mereu lista lor de materiale."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom__id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__bom_product_id
+msgid "If a product variant is defined the BOM is available only for this product."
+msgstr "Dacă este definită o variantă de produs, lista de materiale este disponibilă numai pentru acest produs."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__write_uid model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__write_uid model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__write_date model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__write_date model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__missing_vendor
+msgid "Missing Vendor"
+msgstr "Fără furnizor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Needed quantity below the minimum of the vendor, calculated at the first price break:"
+msgstr "Cantitatea necesară este sub minimul furnizorului, calculată la prima treaptă de preț:"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__state__no_vendor
+msgid "No vendor"
+msgstr "Fără furnizor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost/wizard/mrp_bom_vendor_cost.py:0
+msgid "Only a manufacturing administrator can set the cost price."
+msgstr "Numai un administrator de producție poate seta prețul de cost."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__line_type__operation
+msgid "Operation"
+msgstr "Operație"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__line_type__other
+msgid "Other Costs"
+msgstr "Alte costuri"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost__subassembly_mode__bom
+msgid "Own bill of materials"
+msgstr "Lista de materiale proprie"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__seller_price
+msgid "Price"
+msgstr "Preț"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__price_changes
+msgid "Price Changes"
+msgstr "Prețuri schimbate"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__state
+msgid "Price Source"
+msgstr "Sursa prețului"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__product_id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__product_id
+msgid "Product"
+msgstr "Produs"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__product_tmpl_id
+msgid "Product Template"
+msgstr "Șablon produs"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__bom_product_id
+msgid "Product Variant"
+msgstr "Variantă produs"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__quantity_ids
+msgid "Quantities"
+msgstr "Cantități"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__quantity model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__quantity
+msgid "Quantity"
+msgstr "Cantitate"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Set as Cost Price"
+msgstr "Setează ca preț de cost"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__weight
+msgid "Share"
+msgstr "Pondere"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__subassembly_mode
+msgid "Subassemblies"
+msgstr "Subansambluri"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__line_type__subcontract
+msgid "Subcontracting"
+msgstr "Subcontractare"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost/wizard/mrp_bom_vendor_cost.py:0
+msgid "The calculated cost is zero, so it cannot be set as cost price."
+msgstr "Costul calculat este zero, deci nu poate fi setat ca preț de cost."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost/wizard/mrp_bom_vendor_cost.py:0
+msgid "The cost price cannot be set: the product is valued by FIFO or you are not allowed to change products."
+msgstr "Prețul de cost nu poate fi setat: produsul este evaluat prin FIFO sau nu aveți drept de modificare a produselor."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__seller_price
+msgid "The price to purchase a product"
+msgstr "Prețul de achiziție al unui produs"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__min_qty
+msgid "The quantity to purchase from this vendor to benefit from the unit price. If a vendor unit is set, quantity should be specified in this unit, otherwise it should be specified in the default unit of the product."
+msgstr "Cantitatea de cumpărat de la acest furnizor pentru a beneficia de prețul unitar. Dacă este setată o unitate a furnizorului, cantitatea se exprimă în aceasta, altfel în unitatea implicită a produsului."
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "This is an estimated cost. As a standard cost it must also include the production overhead and be reviewed periodically; the differences from the actual cost are recorded separately. The change revalues the existing stock. Do you want to set it as the cost price of the product?"
+msgstr "Acesta este un cost estimat. Ca să fie cost standard, trebuie să includă și regia de producție și să fie revizuit periodic; diferențele față de costul efectiv se înregistrează separat. Modificarea reevaluează stocul existent. Doriți să îl setați ca preț de cost al produsului?"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Total"
+msgstr "Total"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__line_type
+msgid "Type"
+msgstr "Tip"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__uom_id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__uom_id
+msgid "Unit"
+msgstr "Unitate"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__unit_cost model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__unit_cost model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__unit_cost
+msgid "Unit Cost"
+msgstr "Cost unitar"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost__uom_id
+msgid "Unit of Measure (Unit of Measure) is the unit of measurement for the inventory control"
+msgstr "Unitatea de măsură este folosită pentru gestiunea stocului"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__partner_id
+msgid "Vendor"
+msgstr "Furnizor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__seller_currency_id
+msgid "Vendor Currency"
+msgstr "Moneda furnizorului"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__seller_id
+msgid "Vendor Price"
+msgstr "Preț furnizor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__seller_uom_id
+msgid "Vendor Unit"
+msgstr "Unitatea furnizorului"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__state__vendor
+msgid "Vendor price"
+msgstr "Preț furnizor"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost__subassembly_mode__vendor
+msgid "Vendor price, if there is one"
+msgstr "Prețul furnizorului, dacă există"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields.selection,name:deltatech_mrp_bom_vendor_cost.selection__mrp_bom_vendor_cost_line__state__no_price
+msgid "Vendor without price"
+msgstr "Furnizor fără preț"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model_terms:ir.ui.view,arch_db:deltatech_mrp_bom_vendor_cost.view_mrp_bom_vendor_cost_form
+msgid "Without a vendor price (components at the current cost, subcontracting at zero):"
+msgstr "Fără preț de la furnizor (componentele la costul curent, subcontractarea la zero):"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_line__wizard_id model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost.field_mrp_bom_vendor_cost_quantity__wizard_id
+msgid "Wizard"
+msgstr "Asistent"
+
+#. module: deltatech_mrp_bom_vendor_cost
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost/wizard/mrp_bom_vendor_cost.py:0
+msgid "You can compare at most %s quantities."
+msgstr "Se pot compara cel mult %s cantități."
