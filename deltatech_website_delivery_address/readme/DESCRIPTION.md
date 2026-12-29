@@ -16,5 +16,5 @@ Usage:
 
 1. Go to Settings > Users & Companies > Users.
 2. Open a website user's profile.
-3. You will find a new section to configure the default delivery address for this user.
+3. You will find a new section to configure the default delivery address for this user. Only the addresses of the user's own company or contact are proposed.
 4. When the customer logs in and proceeds to checkout, this address will be selected by default.

@@ -1,3 +1,9 @@
+## 19.0.1.0.5 (2026-12-29)
+
+- Fix: when the search term was deleted or shortened below 4 characters while the results for the
+  longer term were still loading, the results menu opened again for the old term
+  (dhongu/deltatech#3706).
+
 ## 19.0.1.0.4 (2026-11-14)
 
 - Apps Store banner: the "Odoo Online" badge shows that the module has no Python code and installs on
