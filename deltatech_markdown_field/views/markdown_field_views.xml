@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="markdown_field_view_list" model="ir.ui.view">
+        <field name="name">x_markdown_field.list</field>
+        <field name="model">x_markdown_field</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="x_field_id" options="{'no_create': True, 'no_open': True}" />
+                <field name="x_model_name" />
+                <field name="x_field_name" optional="show" />
+                <field name="x_min_height" width="150px" />
+                <field name="x_active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="markdown_field_view_search" model="ir.ui.view">
+        <field name="name">x_markdown_field.search</field>
+        <field name="model">x_markdown_field</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="x_model_name" />
+                <field name="x_field_name" />
+                <filter name="inactive" string="Archived" domain="[('x_active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_markdown_field" model="ir.actions.act_window">
+        <field name="name">Markdown Fields</field>
+        <field name="res_model">x_markdown_field</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Choose the text fields edited as Markdown</p>
+            <p>
+                The Markdown editor replaces the standard one in the forms, without changing the views.
+                Reload the page after a change.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_markdown_field" action="action_markdown_field" parent="base.next_id_2" sequence="50" />
+</odoo>

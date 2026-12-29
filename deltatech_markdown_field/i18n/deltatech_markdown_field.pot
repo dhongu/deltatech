@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:23+0000\n"
-"PO-Revision-Date: 2026-07-31 10:23+0000\n"
+"POT-Creation-Date: 2026-12-29 07:31+0000\n"
+"PO-Revision-Date: 2026-12-29 07:31+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,9 +16,13 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_markdown_field
-#. odoo-javascript
-#: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.esm.js:0
-msgid "Adresă link (URL):"
+#: model:ir.model.fields,field_description:deltatech_markdown_field.field_markdown_field_active
+msgid "Active"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model_terms:ir.ui.view,arch_db:deltatech_markdown_field.markdown_field_view_search
+msgid "Archived"
 msgstr ""
 
 #. module: deltatech_markdown_field
@@ -34,6 +38,11 @@ msgid "Bullet list"
 msgstr ""
 
 #. module: deltatech_markdown_field
+#: model_terms:ir.actions.act_window,help:deltatech_markdown_field.action_markdown_field
+msgid "Choose the text fields edited as Markdown"
+msgstr ""
+
+#. module: deltatech_markdown_field
 #. odoo-javascript
 #: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.xml:0
 msgid "Clear formatting"
@@ -43,6 +52,22 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.xml:0
 msgid "Code block"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#. odoo-javascript
+#: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.esm.js:0
+msgid "Column %s"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.model.fields,field_description:deltatech_markdown_field.field_markdown_field_field
+msgid "Field"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.model.fields,field_description:deltatech_markdown_field.field_markdown_field_field_name
+msgid "Field Name"
 msgstr ""
 
 #. module: deltatech_markdown_field
@@ -96,7 +121,30 @@ msgstr ""
 #. module: deltatech_markdown_field
 #. odoo-javascript
 #: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.esm.js:0
+msgid "Link address (URL):"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#. odoo-javascript
+#: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.esm.js:0
 msgid "Markdown"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.model,name:deltatech_markdown_field.model_markdown_field
+msgid "Markdown Field"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.actions.act_window,name:deltatech_markdown_field.action_markdown_field
+#: model:ir.ui.menu,name:deltatech_markdown_field.menu_markdown_field
+msgid "Markdown Fields"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#. odoo-javascript
+#: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.xml:0
+msgid "Markdown source"
 msgstr ""
 
 #. module: deltatech_markdown_field
@@ -106,9 +154,29 @@ msgid "Markdown toolbar"
 msgstr ""
 
 #. module: deltatech_markdown_field
+#: model:ir.model.fields,field_description:deltatech_markdown_field.field_markdown_field_min_height
+msgid "Minimum Height (px)"
+msgstr ""
+
+#. module: deltatech_markdown_field
 #. odoo-javascript
 #: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.esm.js:0
 msgid "Minimum height"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.model.fields,help:deltatech_markdown_field.field_markdown_field_min_height
+msgid "Minimum height of the editor, in pixels. Empty or 0: 160 pixels."
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.model.fields,field_description:deltatech_markdown_field.field_markdown_field_model_name
+msgid "Model"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model:ir.model.fields,help:deltatech_markdown_field.field_markdown_field_field
+msgid "Multiline text field edited as Markdown in the forms"
 msgstr ""
 
 #. module: deltatech_markdown_field
@@ -133,4 +201,23 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.xml:0
 msgid "Strikethrough"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#. odoo-javascript
+#: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.xml:0
+msgid "Table"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#. odoo-javascript
+#: code:addons/deltatech_markdown_field/static/src/fields/markdown_field.xml:0
+msgid "Task list"
+msgstr ""
+
+#. module: deltatech_markdown_field
+#: model_terms:ir.actions.act_window,help:deltatech_markdown_field.action_markdown_field
+msgid ""
+"The Markdown editor replaces the standard one in the forms, without changing the views.\n"
+"                Reload the page after a change."
 msgstr ""

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Data-only module (importable on Odoo Online): the model and its fields are manual, prefixed x_. -->
+<odoo>
+    <record id="model_markdown_field" model="ir.model">
+        <field name="name">Markdown Field</field>
+        <field name="model">x_markdown_field</field>
+        <field name="state">manual</field>
+    </record>
+
+    <record id="field_markdown_field_field" model="ir.model.fields">
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="name">x_field_id</field>
+        <field name="field_description">Field</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">ir.model.fields</field>
+        <field name="domain">[('ttype', '=', 'text'), ('model_id.transient', '=', False)]</field>
+        <field name="on_delete">cascade</field>
+        <field name="required" eval="True" />
+        <field name="help">Multiline text field edited as Markdown in the forms</field>
+    </record>
+
+    <!-- Stored names: the users who open the forms cannot read ir.model.fields -->
+    <record id="field_markdown_field_model_name" model="ir.model.fields">
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="name">x_model_name</field>
+        <field name="field_description">Model</field>
+        <field name="ttype">char</field>
+        <field name="related">x_field_id.model</field>
+        <field name="store" eval="True" />
+        <field name="readonly" eval="True" />
+        <field name="copied" eval="False" />
+    </record>
+    <record id="field_markdown_field_field_name" model="ir.model.fields">
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="name">x_field_name</field>
+        <field name="field_description">Field Name</field>
+        <field name="ttype">char</field>
+        <field name="related">x_field_id.name</field>
+        <field name="store" eval="True" />
+        <field name="readonly" eval="True" />
+        <field name="copied" eval="False" />
+    </record>
+
+    <record id="field_markdown_field_min_height" model="ir.model.fields">
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="name">x_min_height</field>
+        <field name="field_description">Minimum Height (px)</field>
+        <field name="ttype">integer</field>
+        <field name="help">Minimum height of the editor, in pixels. Empty or 0: 160 pixels.</field>
+    </record>
+    <record id="field_markdown_field_active" model="ir.model.fields">
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="name">x_active</field>
+        <field name="field_description">Active</field>
+        <field name="ttype">boolean</field>
+    </record>
+
+    <record id="default_markdown_field_active" model="ir.default">
+        <field name="field_id" ref="field_markdown_field_active" />
+        <field name="json_value">true</field>
+    </record>
+
+    <record id="access_markdown_field_user" model="ir.model.access">
+        <field name="name">x_markdown_field user</field>
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="group_id" ref="base.group_user" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="False" />
+        <field name="perm_create" eval="False" />
+        <field name="perm_unlink" eval="False" />
+    </record>
+    <record id="access_markdown_field_system" model="ir.model.access">
+        <field name="name">x_markdown_field system</field>
+        <field name="model_id" ref="model_markdown_field" />
+        <field name="group_id" ref="base.group_system" />
+        <field name="perm_read" eval="True" />
+        <field name="perm_write" eval="True" />
+        <field name="perm_create" eval="True" />
+        <field name="perm_unlink" eval="True" />
+    </record>
+</odoo>
