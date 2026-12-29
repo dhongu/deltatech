@@ -16,13 +16,17 @@ Product Warranty
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_warranty
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_warranty/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Customers often ask for the warranty terms of the products they buy.
 This module keeps the warranty period on each product and prints it on
-the sales quotation and order, so the warranty list does not have to be
-written by hand for every sale.
+the sales quotation and order and on a warranty certificate for the
+invoice, so the warranty list does not have to be written by hand for
+every sale.
 
 **Warranty period on products.** A **Warranty (months)** field is added
 on the product form, in the *General Information* tab.
@@ -33,6 +37,13 @@ sales quotation or order has a product with a warranty period, the
 of those lines: the line description and the warranty in months. Lines
 whose product has no warranty period, as well as section and note lines,
 are left out; when no line has a warranty, the PDF is unchanged.
+
+**Warranty certificate of the invoice.** A posted customer invoice or
+sales receipt gets a **Warranty Certificate** in the *Print* menu when
+at least one of its products has a warranty period. It lists those
+products with the quantity and the warranty in months, the details of
+the seller and the buyer, and has room for signatures. It is printed in
+the language of the customer.
 
 Configuration
 -------------
@@ -45,8 +56,46 @@ Set **Warranty (months)** on the products that have a warranty, in
 .. contents::
    :local:
 
+Usage
+=====
+
+Warranty period
+---------------
+
+1. Go to **Sales > Products > Products** and open the product.
+2. In the **General Information** tab, fill in **Warranty (months)**.
+   Leave 0 for the products without a warranty.
+
+Quotation and order
+-------------------
+
+Print the quotation or the order as usual. If at least one product has a
+warranty period, the PDF gets an extra page with the warranty list.
+
+Warranty certificate
+--------------------
+
+1. Open a posted customer invoice or sales receipt.
+2. Click the gear icon and choose **Print > Warranty Certificate**.
+
+The certificate lists only the products with a warranty period. The
+option does not appear on drafts, credit notes, vendor bills, or when no
+product has a warranty.
+
+You can also select several invoices or receipts in the list: a
+certificate is printed for each one that has products under warranty.
+
 Changelog
 =========
+
+19.0.1.1.0 (2026-12-29)
+-----------------------
+
+- New (#4092): *Warranty Certificate* in the *Print* menu of the posted
+  customer invoices and sales receipts with at least one product under
+  warranty.
+- Romanian translation completed, with diacritics; consultant sheet and
+  usage page.
 
 19.0.1.0.2 (2026-11-03)
 -----------------------

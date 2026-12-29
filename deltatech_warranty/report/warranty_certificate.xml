@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_report_warranty_certificate" model="ir.actions.report">
+        <field name="name">Warranty Certificate</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">deltatech_warranty.report_warranty_certificate</field>
+        <field name="report_file">deltatech_warranty.report_warranty_certificate</field>
+        <field name="print_report_name">'Warranty Certificate - %s' % (object.name or '')</field>
+        <field name="binding_model_id" ref="account.model_account_move" />
+        <field name="binding_type">report</field>
+        <field
+            name="domain"
+        >[('move_type', 'in', ('out_invoice', 'out_receipt')), ('state', '=', 'posted'), ('invoice_line_ids.product_id.warranty_months', '>', 0)]</field>
+    </record>
+
+    <template id="report_warranty_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="deltatech_warranty.report_warranty_certificate_document" t-lang="o.partner_id.lang" />
+            </t>
+        </t>
+    </template>
+
+    <template id="report_warranty_certificate_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)" />
+            <t t-set="seller" t-value="o.company_id.partner_id" />
+            <t t-set="registry" t-value="('nrc' in seller._fields and seller.nrc) or seller.company_registry" />
+            <div class="page" id="warranty_certificate">
+                <h2 class="text-center">Warranty Certificate</h2>
+                <p class="text-center">
+                    Annex to invoice <strong t-field="o.name" /> of <span t-field="o.invoice_date" />
+                </p>
+                <p class="mt-4">
+                    <span>We,</span>
+                    <strong t-field="seller.name" /><t t-if="seller.vat">,
+                        <span>tax ID</span> <span t-field="seller.vat" /></t><t t-if="registry">,
+                        <span>registration number</span> <span t-out="registry" /></t>,
+                    <span>as the seller, provide a warranty to</span>
+                    <strong t-field="o.partner_id.commercial_partner_id.name" />
+                    <span>for the following products:</span>
+                </p>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th name="th_product" class="text-start">Product</th>
+                            <th name="th_quantity" class="text-end">Quantity</th>
+                            <th name="th_warranty" class="text-center">Warranty (months)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="warranty_lines[o.id]" t-as="line">
+                            <t t-set="line" t-value="line.with_context(lang=o.partner_id.lang)" />
+                            <td name="td_product" class="text-start"><span t-field="line.name" /></td>
+                            <td name="td_quantity" class="text-end text-nowrap">
+                                <span t-field="line.quantity" />
+                                <span t-field="line.product_uom_id" groups="uom.group_uom" />
+                            </td>
+                            <td name="td_warranty" class="text-center">
+                                <span t-field="line.product_id.warranty_months" />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    The warranty period starts on the delivery date of the products. This warranty does not affect the
+                    rights the buyer has by law.
+                </p>
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">Seller (name, signature)</div>
+                    <div class="col-6">Buyer (name, signature)</div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
