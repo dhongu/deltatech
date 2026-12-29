@@ -70,7 +70,7 @@ Date minime pentru demo:
    tuturor companiilor. O găsiți în **Setări → Tehnic → Secvențe** (mod dezvoltator).
 6. Dacă firma are un cod de formular în sistemul de management al calității, completați-l în
    **Setări → Utilizatori și companii → Companii**, pe companie, în câmpul **Cod formular declarație de
-   conformitate**. Se tipărește la finalul declarației, după semnătură. Câmpul gol nu tipărește nimic.
+   conformitate** (Pasul 10). Se tipărește la finalul declarației, după semnătură. Câmpul gol nu tipărește nimic.
 
 ## 6. Flux de utilizare
 
@@ -91,7 +91,7 @@ lotului. La loturile cu dată de expirare, ea se tipărește și ca dată a plan
 calității. Dacă ștergeți data, ea revine la data creării lotului. Completați-o înainte de prima
 tipărire: declarația păstrează data de la crearea ei.
 
-![Formularul lotului L2026-0412 al produsului Vopsea lavabilă interior 15 L: câmpul Data producere 14 dec. evidențiat cu bulina 1; dedesubt, secțiunea Date cu Expirare 25 dec. 2028](../static/description/02_lot_data_producere.png)
+![Formularul lotului L2026-0412 al produsului Vopsea lavabilă interior 15 L: câmpul Data producere 17 dec. evidențiat cu bulina 1; dedesubt, secțiunea Date cu Expirare 28 dec. 2028](../static/description/02_lot_data_producere.png)
 
 ### Pasul 3 — Declarația tipărită din lot
 
@@ -108,10 +108,12 @@ lotului. Pentru un lot comun tuturor companiilor, se folosește compania curent�
 3. **Lista „este realizat în conformitate cu"** — exact referințele completate la Pasul 1.
 4. **Data planului de control al calității** — data producerii lotului (sau data declarației, dacă
    lotul nu are dată de producție).
+5. **Codul formularului**, la final, după semnătură — cel de pe compania emitentă (Pasul 10). Dacă pe
+   companie nu este completat, nu apare nimic.
 
 Abia apoi salvați PDF-ul sau trimiteți-l.
 
-![Declarația de conformitate DC/00001 din 14.12.2026 emisă de Demo Vopsele SRL pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, data expirării 25.12.2028, cu standardul de firmă SF 02/2025, fișa tehnică 14, specificația tehnică 3, standardele și planul de control din 14.12.2026](../static/description/03_declaratie_din_lot.png)
+![Declarația de conformitate DC/00001 din 17.12.2026 emisă de Demo Vopsele SRL pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, data expirării 28.12.2028, cu standardul de firmă SF 02/2025, fișa tehnică 14, specificația tehnică 3, standardele și planul de control din 17.12.2026; la final, codul de formular FC-01](../static/description/03_declaratie_din_lot.png)
 
 ### Pasul 4 — Tipărirea din livrare
 
@@ -136,7 +138,7 @@ Pasul 3.
 Verificați că apare câte o declarație pentru fiecare lot și pentru fiecare produs fără lot de pe
 livrare, cu datele corecte, apoi tipăriți.
 
-![Două declarații pe aceeași pagină, emise de Demo Vopsele SRL: prima pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, din 14.12.2026; a doua pentru Grund acrilic 5 L, fără lot, din 26.12.2026, cu standardul de firmă SF 05/2025, fișa tehnică 21 și standardele SR EN 1062-1:2004](../static/description/05_declaratie_din_livrare.png)
+![Două declarații pe aceeași pagină, emise de Demo Vopsele SRL: prima pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, din 17.12.2026; a doua pentru Grund acrilic 5 L, fără lot, din 29.12.2026, cu standardul de firmă SF 05/2025, fișa tehnică 21 și standardele SR EN 1062-1:2004; fiecare se încheie cu codul de formular FC-01](../static/description/05_declaratie_din_livrare.png)
 
 ### Pasul 6 — Declarația de conformitate 2 (formularul pe livrare)
 
@@ -149,7 +151,7 @@ declarații în listă și nu are număr din secvență.
 Verificați că tabelul are toate liniile livrării, cu lotul și data corecte, și că în coloana de
 condiții de păstrare apare textul din **Standarde**.
 
-![Declarația de conformitate 2 a Demo Vopsele SRL pentru livrarea DEP/OUT/00001, comanda CMD 118 a clientului Beta Construct SRL: Vopsea lavabilă interior 15 L, cantitate 10, lot L2026-0412, data 25.12.2028, și Grund acrilic 5 L, cantitate 4, fiecare cu condițiile de păstrare](../static/description/06_declaratie_formular_2.png)
+![Declarația de conformitate 2 a Demo Vopsele SRL pentru livrarea DEP/OUT/00001, comanda CMD 118 a clientului Beta Construct SRL: Vopsea lavabilă interior 15 L, cantitate 10, lot L2026-0412, data 28.12.2028, și Grund acrilic 5 L, cantitate 4, fiecare cu condițiile de păstrare](../static/description/06_declaratie_formular_2.png)
 
 ### Pasul 7 — Declarațiile din factură
 
@@ -165,7 +167,7 @@ grund). Lotul își reia mereu declarația. Un produs fără lot o reia doar dac
 cu data livrării; altfel primește o declarație nouă, cu alt număr. Verificați numerele față de
 livrare.
 
-![Declarațiile tipărite din factura postată: Vopsea lavabilă interior 15 L, lotul L2026-0412, din 14.12.2026, și Grund acrilic 5 L din 26.12.2026, emise de Demo Vopsele SRL](../static/description/07_declaratie_din_factura.png)
+![Declarațiile tipărite din factura postată: Vopsea lavabilă interior 15 L, lotul L2026-0412, din 17.12.2026, și Grund acrilic 5 L din 29.12.2026, emise de Demo Vopsele SRL](../static/description/07_declaratie_din_factura.png)
 
 ### Pasul 8 — Lista declarațiilor
 
@@ -174,7 +176,7 @@ sau manual: **Număr**, **Data Declarație**, **Produs**, **Lot** și referințe
 produsului. Pentru o declarație fără tipărire, apăsați **Nou(ă)** și introduceți numărul de mână.
 Numerotarea automată se aplică doar declarațiilor create la tipărire.
 
-![Lista Declarație de conformitate cu două înregistrări: DC/00002 din 26 dec. pentru Grund acrilic 5 L, fără lot, și DC/00001 din 14 dec. pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, cu standardele de firmă și numerele fișelor tehnice](../static/description/08_lista_declaratii.png)
+![Lista Declarație de conformitate cu două înregistrări: DC/00002 din 29 dec. pentru Grund acrilic 5 L, fără lot, și DC/00001 din 17 dec. pentru Vopsea lavabilă interior 15 L, lotul L2026-0412, cu standardele de firmă și numerele fișelor tehnice](../static/description/08_lista_declaratii.png)
 
 ### Pasul 9 — Formularul declarației
 
@@ -183,7 +185,20 @@ Referințele de calitate din dreapta și **Standardele** sunt doar afișate: se 
 produsului și se tipăresc la valoarea curentă. Pentru a retipări declarația:
 **⚙ (Acțiuni) → Tipăriți → Declarație de conformitate**.
 
-![Formularul declarației DC/00001: Produs Vopsea lavabilă interior 15 L, Lot L2026-0412, Data Declarație 14 dec., Standardul de firmă SF 02/2025, Fișa tehnică 14, Specificație tehnică 3 și Standarde](../static/description/09_declaratie_formular.png)
+![Formularul declarației DC/00001: Produs Vopsea lavabilă interior 15 L, Lot L2026-0412, Data Declarație 17 dec., Standardul de firmă SF 02/2025, Fișa tehnică 14, Specificație tehnică 3 și Standarde](../static/description/09_declaratie_formular.png)
+
+### Pasul 10 — Codul formularului pe companie
+
+Pasul este necesar doar dacă firma are un cod de formular în sistemul de management al calității și se
+face, de regulă, o singură dată, înainte de prima tipărire. **Setări → Utilizatori și companii →
+Companii** → deschideți compania → completați **Cod formular declarație de conformitate**, de exemplu
+„FC-01”. Fiecare companie are codul ei.
+
+Tipăriți din nou o declarație și verificați că sub semnătură apare codul completat. Declarația ia mereu
+codul curent al companiei emitente, deci o schimbare apare și la retipărirea declarațiilor mai vechi.
+Codul nu apare pe **Declarație de conformitate 2**.
+
+![Formularul companiei Demo Vopsele SRL, cu câmpul Cod formular declarație de conformitate completat cu FC-01 și evidențiat cu bulina 1](../static/description/10_companie_cod_formular.png)
 
 #### Note de monografie și raportare
 
@@ -258,6 +273,7 @@ Comandă de regenerare:
 - `07_declaratie_din_factura.png` — declarațiile tipărite din factură
 - `08_lista_declaratii.png` — lista declarațiilor
 - `09_declaratie_formular.png` — formularul unei declarații
+- `10_companie_cod_formular.png` — codul formularului pe companie
 
 ## 11. Observații pentru manual
 

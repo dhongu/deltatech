@@ -97,7 +97,8 @@ delivery with the two declarations highlighted| |Declarations printed
 from the delivery, one for the lot and one for the product without a
 lot| |Declaration of Conformity 2 for the whole delivery| |Declarations
 printed from the posted invoice| |List of declarations with number,
-date, product and lot| |Form of a declaration|
+date, product and lot| |Form of a declaration| |Company form with the
+Declaration of Conformity Form Code highlighted|
 
 Limits:
 
@@ -117,6 +118,7 @@ Limits:
 .. |Declarations printed from the posted invoice| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/07_declaratie_din_factura.png
 .. |List of declarations with number, date, product and lot| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/08_lista_declaratii.png
 .. |Form of a declaration| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/09_declaratie_formular.png
+.. |Company form with the Declaration of Conformity Form Code highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_dc/static/description/en/10_companie_cod_formular.png
 
 Changelog
 =========

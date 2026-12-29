@@ -21,6 +21,7 @@
 ![Declarations printed from the posted invoice](static/description/en/07_declaratie_din_factura.png)
 ![List of declarations with number, date, product and lot](static/description/en/08_lista_declaratii.png)
 ![Form of a declaration](static/description/en/09_declaratie_formular.png)
+![Company form with the Declaration of Conformity Form Code highlighted](static/description/en/10_companie_cod_formular.png)
 
 Limits:
 
