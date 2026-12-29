@@ -1,0 +1,68 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_mrp_bom_vendor_cost_overhead
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 11:05+0000\n"
+"PO-Revision-Date: 2026-12-29 11:05+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#: model:ir.model.fields,help:deltatech_mrp_bom_vendor_cost_overhead.field_mrp_bom_vendor_cost__include_overhead
+msgid ""
+"Add the overhead, utilities and salaries from the Costs tab of the bills of "
+"materials."
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#: model:ir.model,name:deltatech_mrp_bom_vendor_cost_overhead.model_mrp_bom
+msgid "Bill of Material"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#: model:ir.model,name:deltatech_mrp_bom_vendor_cost_overhead.model_mrp_bom_vendor_cost
+msgid "BoM Cost at Vendor Prices"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost_overhead.field_mrp_bom__display_name
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost_overhead.field_mrp_bom_vendor_cost__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost_overhead.field_mrp_bom__id
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost_overhead.field_mrp_bom_vendor_cost__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#: model:ir.model.fields,field_description:deltatech_mrp_bom_vendor_cost_overhead.field_mrp_bom_vendor_cost__include_overhead
+msgid "Include Overhead"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost_overhead/models/mrp_bom.py:0
+msgid "Overhead"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost_overhead/models/mrp_bom.py:0
+msgid "Salaries"
+msgstr ""
+
+#. module: deltatech_mrp_bom_vendor_cost_overhead
+#. odoo-python
+#: code:addons/deltatech_mrp_bom_vendor_cost_overhead/models/mrp_bom.py:0
+msgid "Utilities"
+msgstr ""
