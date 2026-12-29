@@ -1,3 +1,18 @@
+## 20.0.1.2.0 (2026-12-29)
+
+- Any `Text` field can be edited as Markdown without changing the views: **Settings > Technical >
+  User Interface > Markdown Fields** (developer mode), with a minimum height per field (#4021).
+  The configuration uses a manual model (`x_markdown_field`), so the module still has no Python
+  code and still imports on Odoo Online.
+- New toolbar buttons: table, with Enter going to the row below, and task list, with tasks that are
+  ticked in the editor (#4022).
+- Markdown source mode: edit the raw text and return to the formatted one (#4022).
+- The Save button is shown while typing, and a save from the keyboard no longer misses the text
+  written since the field was entered.
+- A field that is only visited, not changed, is no longer rewritten in the form of the converter.
+- Translation button for the translatable fields.
+- Romanian: the quote button is *Citat* (it was *Ofertă*).
+
 ## 20.0.1.1.2 (2026-12-08)
 
 - Contact address is now support@terrabit.ro in the manifest (`support`). No code change.

@@ -26,9 +26,10 @@ Markdown Field Widget
 — for any ``Text`` field in the Odoo backend.
 
 It gives users a familiar **WYSIWYG** editing experience (bold, italic,
-strikethrough, headings, lists, quotes, code blocks, links), while
-keeping the stored value as **raw Markdown**. The text in the database
-stays portable, easy to version and perfectly readable outside of Odoo.
+strikethrough, headings, lists, task lists, tables, quotes, code blocks,
+links), while keeping the stored value as **raw Markdown**. The text in
+the database stays portable, easy to version and perfectly readable
+outside of Odoo.
 
 Conversions happen entirely in the browser, with no server-side
 dependency at runtime:
@@ -43,8 +44,12 @@ offline and needs no external CDN.
 
 **✨ Key features**
 
-- WYSIWYG toolbar: bold, italic, headings, lists, quotes, code blocks
-  and links.
+- WYSIWYG toolbar: bold, italic, headings, lists, task lists, tables,
+  quotes, code blocks and links.
+- Any ``Text`` field can be switched to Markdown from **Settings >
+  Technical > User Interface > Markdown Fields**, without changing the
+  views.
+- Source mode: edit the raw Markdown and go back to the formatted text.
 - Stores raw Markdown — portable, diff-friendly and readable anywhere.
 - Instant MD ↔ HTML round-trip, fully client-side.
 - Honors ``readonly``: in read-only mode it renders the Markdown as
@@ -52,6 +57,8 @@ offline and needs no external CDN.
 - Configurable minimum editor height via the ``min_height`` option.
 
 **⚙️ Usage**
+
+Choose the field from Settings, or set the widget in the view:
 
 .. code:: xml
 
@@ -61,11 +68,11 @@ offline and needs no external CDN.
 Odoo Online
 ===========
 
-The module contains no Python code, only JavaScript, QWeb templates and
-a style sheet (the marked and turndown libraries are bundled with it).
-Besides Odoo.sh and on-premise installations, it can be used on Odoo
-Online (Custom plan): download the zip and load it from **Apps > Import
-Module**.
+The module contains no Python code, only JavaScript, QWeb templates, a
+style sheet and XML data (the marked and turndown libraries are bundled
+with it). Besides Odoo.sh and on-premise installations, it can be used
+on Odoo Online (Custom plan): download the zip and load it from **Apps >
+Import Module**.
 
 **Table of contents**
 
@@ -75,7 +82,18 @@ Module**.
 Usage
 =====
 
-Declare the field as ``Text`` on your model:
+**From Settings, without code.** In developer mode, open **Settings >
+Technical > User Interface > Markdown Fields** and add the multiline
+text field, for example *Description on Delivery Orders (Product)*.
+Optionally set the minimum height of the editor. Reload the page: the
+field is edited as Markdown in all the forms where it has no other
+widget. In lists it stays plain text. Archive or delete the line to go
+back to the standard editor; the text itself is not changed.
+
+|Markdown Fields list with the field, its model, its technical name, the
+minimum height and the active switch|
+
+**In the view.** Declare the field as ``Text`` on your model:
 
 .. code:: python
 
@@ -104,8 +122,25 @@ and press a button to format it. The value is saved as Markdown when you
 leave the field and save the record.
 
 |Form in edit mode: the Markdown toolbar (bold, italic, strikethrough,
-H1-H3, paragraph, lists, quote, code, link, clear formatting) above a
-text with a heading, a bulleted list, a link and a quote|
+H1-H3, paragraph, lists, task list, quote, code, table, link, clear
+formatting, Markdown source) above a text with a heading, a bulleted
+list, a link and a quote|
+
+**Tables and tasks.** The table button inserts a table with a header,
+three columns and two rows, under the paragraph of the cursor. Enter
+goes to the row below and adds a new row after the last one. The task
+button turns the lines of a list into tasks, or back; tick them directly
+in the editor. Enter adds a task, Enter on an empty task ends the list.
+
+|Form with a task list, one task ticked, and a table with a header and
+three rows in the Markdown editor|
+
+**Markdown source.** The last button of the toolbar shows the raw
+Markdown. What you write there is saved exactly as typed; press the
+button again to see it formatted.
+
+|The same text shown as raw Markdown in the source mode, with the
+formatting buttons disabled|
 
 **Read-only.** The text is shown formatted, without the toolbar.
 
@@ -120,20 +155,42 @@ handlers, ``javascript:`` links and embedded content (``<iframe>``,
 ``<object>``, ``<embed>``) are not displayed. Replace embedded videos or
 maps with a regular link.
 
-Strikethrough, inline HTML such as ``<kbd>`` or ``<mark>`` and tables
-are not kept when the text is edited and saved: only standard Markdown
-is stored.
+Strikethrough, tables and task lists are kept when the text is edited
+and saved. Inline HTML such as ``<kbd>`` or ``<mark>`` is not, unless
+the text is edited in the source mode.
 
 |Read-only Markdown field where the Ctrl and S keys are boxed and a word
 is highlighted, while the embedded frame placed between the two
 paragraphs is not displayed|
 
-.. |Form in edit mode: the Markdown toolbar (bold, italic, strikethrough, H1-H3, paragraph, lists, quote, code, link, clear formatting) above a text with a heading, a bulleted list, a link and a quote| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/01_editare_markdown.png
+.. |Markdown Fields list with the field, its model, its technical name, the minimum height and the active switch| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/04_campuri_configurate.png
+.. |Form in edit mode: the Markdown toolbar (bold, italic, strikethrough, H1-H3, paragraph, lists, task list, quote, code, table, link, clear formatting, Markdown source) above a text with a heading, a bulleted list, a link and a quote| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/01_editare_markdown.png
+.. |Form with a task list, one task ticked, and a table with a header and three rows in the Markdown editor| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/05_tabel_si_sarcini.png
+.. |The same text shown as raw Markdown in the source mode, with the formatting buttons disabled| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/06_sursa_markdown.png
 .. |Read-only Markdown field showing a heading, a numbered list with bold items, a paragraph and inline code, with no toolbar| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/02_afisare_doar_citire.png
 .. |Read-only Markdown field where the Ctrl and S keys are boxed and a word is highlighted, while the embedded frame placed between the two paragraphs is not displayed| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_markdown_field/static/description/en/03_html_filtrat.png
 
 Changelog
 =========
+
+20.0.1.2.0 (2026-12-29)
+-----------------------
+
+- Any ``Text`` field can be edited as Markdown without changing the
+  views: **Settings > Technical > User Interface > Markdown Fields**
+  (developer mode), with a minimum height per field (#4021). The
+  configuration uses a manual model (``x_markdown_field``), so the
+  module still has no Python code and still imports on Odoo Online.
+- New toolbar buttons: table, with Enter going to the row below, and
+  task list, with tasks that are ticked in the editor (#4022).
+- Markdown source mode: edit the raw text and return to the formatted
+  one (#4022).
+- The Save button is shown while typing, and a save from the keyboard no
+  longer misses the text written since the field was entered.
+- A field that is only visited, not changed, is no longer rewritten in
+  the form of the converter.
+- Translation button for the translatable fields.
+- Romanian: the quote button is *Citat* (it was *Ofertă*).
 
 20.0.1.1.2 (2026-12-08)
 -----------------------
