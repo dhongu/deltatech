@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_markdown_field_user,x_markdown_field user,x_markdown_field,base.group_user,r,
+access_markdown_field_system,x_markdown_field system,x_markdown_field,base.group_system,crud,

@@ -87,5 +87,28 @@
         a {
             text-decoration: underline;
         }
+
+        table {
+            margin-bottom: 0.5em;
+
+            th,
+            td {
+                min-width: 4em;
+                padding: 0.25em 0.6em;
+                border: 1px solid var(--border-color, #ccc);
+            }
+
+            th {
+                font-weight: 600;
+                background-color: rgba(0, 0, 0, 0.05);
+            }
+        }
+
+        // Sarcini: bifa ține locul bulinei
+        li:has(> input[type="checkbox"]),
+        li:has(> p:first-child > input[type="checkbox"]) {
+            list-style: none;
+            margin-left: -1.2em;
+        }
     }
 }
