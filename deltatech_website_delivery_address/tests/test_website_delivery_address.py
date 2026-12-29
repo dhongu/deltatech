@@ -2,6 +2,7 @@
 # See README.rst file on addons root folder for license details
 
 from odoo.tests import HttpCase, new_test_user, tagged
+from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.website_sale.tests.common import WebsiteSaleCommon
 
@@ -71,3 +72,34 @@ class TestWebsiteDeliveryAddress(HttpCase, WebsiteSaleCommon):
         )
         response = self.url_open("/shop/cart")
         self.assertEqual(response.status_code, 200)
+
+    def test_only_the_addresses_of_the_customer_can_be_chosen(self):
+        """The default delivery address is chosen among the contacts of the customer's company."""
+        customer, other = (
+            self.env["res.partner"]
+            .sudo()
+            .create([{"name": "Customer SRL", "is_company": True}, {"name": "Other SRL", "is_company": True}])
+        )
+        contact, address, other_address = (
+            self.env["res.partner"]
+            .sudo()
+            .create(
+                [
+                    {"name": "Buyer", "parent_id": customer.id},
+                    {"name": "Warehouse", "type": "delivery", "parent_id": customer.id},
+                    {"name": "Other Warehouse", "type": "delivery", "parent_id": other.id},
+                ]
+            )
+        )
+        user = new_test_user(
+            self.env, login="dt_delivery_buyer", groups="base.group_portal", partner_id=contact.id, name="Buyer"
+        )
+        domain = user._fields["delivery_address_id"].get_description(self.env)["domain"]
+        self.assertTrue(domain)
+        domain = safe_eval(domain, {"commercial_partner_id": user.commercial_partner_id.id})
+        allowed = self.env["res.partner"].sudo().search(domain)
+        self.assertEqual(allowed, customer | contact | address)
+        self.assertNotIn(other_address, allowed)
+        # the field of the domain is available to the form view
+        arch = self.env["res.users"].sudo().get_view(self.env.ref("base.view_users_form").id, "form")["arch"]
+        self.assertIn('name="commercial_partner_id"', arch)
