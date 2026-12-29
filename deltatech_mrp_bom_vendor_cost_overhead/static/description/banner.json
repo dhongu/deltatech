@@ -1,0 +1,7 @@
+{
+  "title": "BoM Vendor Cost: Overhead",
+  "summary": "Overhead, utilities and salaries in the batch cost",
+  "edition": "community",
+  "features": ["Fixed overhead per production", "Hourly rates by duration", "Same amounts as on the order"],
+  "screenshot": "abstract"
+}
