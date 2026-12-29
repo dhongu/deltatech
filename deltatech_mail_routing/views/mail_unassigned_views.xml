@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="mail_unassigned_view_list" model="ir.ui.view">
+        <field name="name">mail.unassigned.list</field>
+        <field name="model">mail.unassigned</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="state == 'ignored'">
+                <header>
+                    <button name="action_assign" type="object" string="Assign" />
+                    <button name="action_ignore" type="object" string="Ignore" />
+                    <button name="action_restore" type="object" string="Restore" />
+                </header>
+                <field name="date" />
+                <field name="email_from" />
+                <field name="subject" />
+                <field name="email_to" optional="show" />
+                <field name="partner_id" optional="show" />
+                <field name="reason" optional="show" />
+                <field name="company_id" groups="base.group_multi_company" optional="show" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'new'"
+                    decoration-success="state == 'assigned'"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="mail_unassigned_view_form" model="ir.ui.view">
+        <field name="name">mail.unassigned.form</field>
+        <field name="model">mail.unassigned</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button
+                        name="action_assign"
+                        type="object"
+                        string="Assign"
+                        class="btn-primary"
+                        invisible="state == 'assigned'"
+                    />
+                    <button name="action_ignore" type="object" string="Ignore" invisible="state != 'new'" />
+                    <button name="action_restore" type="object" string="Restore" invisible="state != 'ignored'" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_record"
+                            type="object"
+                            string="Assigned Record"
+                            class="oe_stat_button"
+                            icon="fa-external-link"
+                            invisible="state != 'assigned'"
+                        />
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="subject" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="email_from" />
+                            <field name="partner_id" invisible="not partner_id" />
+                            <field name="email_to" />
+                            <field name="email_cc" invisible="not email_cc" />
+                        </group>
+                        <group>
+                            <field name="date" />
+                            <field name="reason" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="source_name" invisible="1" />
+                            <field name="source" filename="source_name" />
+                        </group>
+                    </group>
+                    <field name="body" />
+                    <field name="attachment_ids" widget="many2many_binary" invisible="not attachment_ids" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="mail_unassigned_view_search" model="ir.ui.view">
+        <field name="name">mail.unassigned.search</field>
+        <field name="model">mail.unassigned</field>
+        <field name="arch" type="xml">
+            <search>
+                <field
+                    name="subject"
+                    string="Email"
+                    filter_domain="['|', '|', ('subject', 'ilike', self), ('email_from', 'ilike', self), ('body', 'ilike', self)]"
+                />
+                <field name="email_from" />
+                <field name="email_to" />
+                <field name="partner_id" />
+                <filter name="new" string="New" domain="[('state', '=', 'new')]" />
+                <filter name="assigned" string="Assigned" domain="[('state', '=', 'assigned')]" />
+                <filter name="ignored" string="Ignored" domain="[('state', '=', 'ignored')]" />
+                <separator />
+                <filter name="date" date="date" />
+                <group>
+                    <filter name="group_email_from" string="From" context="{'group_by': 'email_from'}" />
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason'}" />
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}" />
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="mail_unassigned_action" model="ir.actions.act_window">
+        <field name="name">Unassigned Emails</field>
+        <field name="res_model">mail.unassigned</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_new': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No unassigned emails</p>
+            <p>The incoming emails for which Odoo finds no destination are kept here.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mail_unassigned_user,mail.unassigned.user,model_mail_unassigned,group_mail_routing_user,1,0,0,1
+access_mail_unassigned_assign_user,mail.unassigned.assign.user,model_mail_unassigned_assign,group_mail_routing_user,1,1,1,1
+access_mail_message_move_user,mail.message.move.user,model_mail_message_move,group_mail_routing_user,1,1,1,1
