@@ -60,6 +60,10 @@ formular de probă pe atașamente, cu câmpul **Descriere** afișat ca Markdown 
    Setarea se aplică în toate formularele în care câmpul nu are alt widget. În liste, câmpul rămâne
    text simplu. Atenție la produse: **Produs** și **Variantă produs** sunt modele diferite și se
    configurează separat.
+
+   Rămân cu editorul standard, chiar dacă sunt configurate, câmpurile afișate pe un singur rând
+   (opțiunea `line_breaks` dezactivată în vizualizare) și cele cu substituenți dinamici (de exemplu în
+   șabloanele de mesaje).
 3. Alternativ, dezvoltatorul pune widgetul pe un câmp text, în vizualizarea formularului:
 
    ```xml
@@ -87,10 +91,16 @@ adresa (implicit `https://`).
 
 ![Formularul de probă Procedură recepție în modul de editare: bara de instrumente a câmpului Markdown, marcată cu 1, are butoanele de îngroșat, cursiv, tăiat, H1, H2, H3, paragraf, liste, sarcini, citat, cod, tabel, link, ștergere formatare și sursă; zona de scris de sub bară arată titlul Procedură de recepție, un rând cu cuvinte îngroșate și cursive, o listă cu trei puncte, un link și un citat](../static/description/01_editare_markdown.png)
 
-Textul se salvează ca Markdown când părăsiți câmpul și salvați înregistrarea. Se păstrează și
+Cât timp scrieți, formularul arată că există modificări nesalvate și afișează butonul de salvare.
+Textul se salvează ca Markdown odată cu înregistrarea, inclusiv la salvarea din tastatură (Alt+S),
+fără să ieșiți întâi din câmp. Se păstrează și
 textul tăiat (`~~text~~`), tabelele (cu alinierea coloanelor) și listele de sarcini (`- [x]` bifat,
 `- [ ]` nebifat) scrise în Markdown. Un tabel pe care Markdown nu-l poate scrie (celule îmbinate,
 liste sau paragrafe într-o celulă) rămâne salvat ca HTML, cu structura neschimbată.
+
+**Traducere.** La un câmp traductibil, pe o bază cu mai multe limbi active, în bara de instrumente
+apare și butonul de traducere, cu codul limbii curente. Deschide fereastra în care scrieți textul
+pentru fiecare limbă.
 
 **Tabel.** Butonul inserează sub paragraful curent un tabel cu antet, trei coloane și două rânduri.
 Enter trece pe rândul de dedesubt; pe ultimul rând adaugă unul nou.
@@ -155,6 +165,10 @@ conținutului încorporat cu link-uri acolo unde era folosit intenționat.
 - [ ] Un câmp adăugat în **Câmpuri Markdown** are bara de instrumente după reîncărcarea paginii, iar
       după arhivarea rândului revine la editorul simplu.
 - [ ] O sarcină bifată și un tabel completat se păstrează după salvare și redeschidere.
+- [ ] Cât timp se scrie în câmp, apare butonul de salvare; salvarea cu Alt+S, cu cursorul în câmp,
+      păstrează textul.
+- [ ] La un câmp traductibil, cu cel puțin două limbi active, bara de instrumente are butonul de
+      traducere.
 - [ ] În modul doar în citire, textul apare formatat, fără bara de instrumente.
 - [ ] La afișare, un text cu `<kbd>` sau `<mark>` își păstrează formatarea; un `<iframe>` din text nu
       se afișează.
@@ -165,7 +179,7 @@ conținutului încorporat cu link-uri acolo unde era folosit intenționat.
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| Câmpul apare ca text simplu, fără bara de instrumente și fără formatare | Câmpul nu e configurat, pagina n-a fost reîncărcată sau câmpul are alt widget în vizualizare | Adăugați câmpul în **Câmpuri Markdown** și reîncărcați pagina, sau puneți `widget="markdown"` |
+| Câmpul apare ca text simplu, fără bara de instrumente și fără formatare | Câmpul nu e configurat, pagina n-a fost reîncărcată, câmpul are alt widget în vizualizare, e afișat pe un singur rând sau are substituenți dinamici | Adăugați câmpul în **Câmpuri Markdown** și reîncărcați pagina, sau puneți `widget="markdown"`. Câmpurile pe un singur rând și cele cu substituenți dinamici rămân intenționat cu editorul standard |
 | Un video sau o hartă încorporată nu mai apare în text | Conținutul încorporat e eliminat de filtrul de siguranță din 19.0.1.0.5 | Înlocuiți-l cu un link către pagina respectivă |
 | Un link dintr-un text vechi nu mai poate fi apăsat | Link-ul rula cod în loc să deschidă o adresă și a fost eliminat de filtru | Refaceți link-ul cu o adresă `https://` |
 
