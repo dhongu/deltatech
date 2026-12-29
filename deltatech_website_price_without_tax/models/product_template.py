@@ -27,16 +27,17 @@ class ProductTemplate(models.Model):
             pricelist=pricelist,
             fiscal_position=fiscal_position,
         )
-        list_price = combination_info["list_price"]
+        # "price" is what the customer pays; "list_price" is the price before the pricelist discount
+        price = combination_info["price"]
         # tax_display: the website setting, overridden by the pricelist's one in Odoo 20
         if self.env.website.tax_display != "tax_excluded":
-            # list_price is the displayed gross price, whatever the tax price_include setting:
+            # price is the displayed gross price, whatever the tax price_include setting:
             # remove the taxes as if they were all included in the price.
             taxes = combination_info.get("taxes", self.taxes_id)
             res = taxes.with_context(force_price_include=True).compute_all(
-                list_price, currency=combination_info.get("currency"), product=self
+                price, currency=combination_info.get("currency"), product=self
             )
-            list_price = res["total_excluded"]
-        combination_info["list_price_without_tax"] = list_price
+            price = res["total_excluded"]
+        combination_info["list_price_without_tax"] = price
 
         return combination_info

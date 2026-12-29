@@ -19,11 +19,14 @@ eCommerce Delivery Address
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_delivery_address
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_delivery_address/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_delivery_address
     :alt: 3 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge3| |badge_tests|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 Key Features
 ============
@@ -36,8 +39,8 @@ Features:
 
 - Allows administrators to set a default delivery address for specific
   website users.
-- Automatically pre-selects the preferred delivery address during the
-  checkout process.
+- Automatically pre-selects that address at checkout, for the carts
+  created by the signed-in user.
 - Improves the speed and accuracy of online orders by reducing manual
   selection errors.
 - Integrates seamlessly with the standard Odoo website checkout
@@ -48,18 +51,68 @@ Usage:
 
 1. Go to Settings > Users & Companies > Users.
 2. Open a website user's profile.
-3. You will find a new section to configure the default delivery address
-   for this user.
-4. When the customer logs in and proceeds to checkout, this address will
-   be selected by default.
+3. On the *Preferences* tab, choose the *Delivery Address* of this user.
+   Only the addresses of the user's own company or contact are proposed.
+4. When the customer signs in, adds products to the cart and proceeds to
+   checkout, this address is selected by default. A cart started before
+   signing in keeps the standard Odoo address.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Setting the Default Delivery Address
+------------------------------------
+
+1. Go to **Settings > Users & Companies > Users** and open the user. To
+   find a portal user, remove the default filter from the search bar.
+2. On the **Preferences** tab, below the email signature, choose the
+   **Delivery Address**.
+
+|User form of Ana Ionescu, Preferences tab: the Delivery Address field,
+highlighted, is set to Magazin Iași|
+
+Only the contacts of the user's own company are proposed. Choose a
+contact of the type *Delivery*, so that the customer sees it among the
+addresses at checkout.
+
+|The open list of the Delivery Address field: Client Demo SRL and its
+contacts Ana Ionescu, Depozit Cluj and Magazin Iași|
+
+Ordering
+--------
+
+The customer signs in, adds a product to the cart and goes to checkout.
+The default delivery address is already selected. Another address can be
+chosen for the current order.
+
+|Checkout page: Magazin Iași is the selected card under Delivery
+address|
+
+The default address is set when the signed-in user creates the cart. A
+cart started before signing in gets the standard Odoo address, and a
+cart that is already open is not changed.
+
+.. |User form of Ana Ionescu, Preferences tab: the Delivery Address field, highlighted, is set to Magazin Iași| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_address/static/description/en/01_utilizator_adresa_implicita.png
+.. |The open list of the Delivery Address field: Client Demo SRL and its contacts Ana Ionescu, Depozit Cluj and Magazin Iași| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_address/static/description/en/02_adrese_propuse.png
+.. |Checkout page: Magazin Iași is the selected card under Delivery address| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_website_delivery_address/static/description/en/03_finalizare_comanda.png
+
 Changelog
 =========
+
+20.0.1.0.3 (2026-12-29)
+-----------------------
+
+- Fix: the default delivery address of a user could be any contact in
+  the database, so an order could be sent to another customer's address.
+  Only the contacts of the user's own company are now proposed
+  (dhongu/deltatech#3706).
+- Docs: consultant sheet, usage page and screenshots; the description
+  says that a cart started before signing in keeps the standard address.
 
 19.0.1.0.2 (2026-10-09)
 -----------------------

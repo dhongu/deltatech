@@ -57,6 +57,23 @@ class TestPriceWithoutTax(WebsiteSaleCommon):
         price = self._get_price_without_tax("tax_included", False, 100.0, website_sale_current_pl=pricelist.id)
         self.assertAlmostEqual(price, 100.0, places=2)
 
+    def test_pricelist_discount(self):
+        """The net price is computed from the discounted price, not from the one before the discount."""
+        self._enable_pricelists()
+        pricelist = self._create_pricelist(
+            name="Discount",
+            selectable=True,
+            item_ids=[Command.create({"compute_price": "discount", "price_discount": 10.0})],
+        )
+        self.website.sudo().show_line_subtotals_tax_selection = "tax_included"
+        product = self._create_taxed_product(False, 100.0)
+        env = self.env(user=self.public_user)
+        with MockRequest(env, website=self.website.with_env(env), website_sale_current_pl=pricelist.id) as request:
+            info = product.product_tmpl_id.with_env(request.env)._get_combination_info(product_id=product.id)
+        self.assertTrue(info["has_discounted_price"])
+        self.assertAlmostEqual(info["price"], 108.9, places=2)
+        self.assertAlmostEqual(info["list_price_without_tax"], 90.0, places=2)
+
 
 @tagged("post_install", "-at_install")
 class TestPriceWithoutTaxPage(HttpCase, WebsiteSaleCommon):
