@@ -39,7 +39,9 @@ rules from the capacity of the shelves of each product.
   maximum, kept on the warehouse (25% by default).
 - **Out of stock products keep their rule**: An emptied shelf still
   belongs to its product until another product takes it, so the rule is
-  not lost when the product has to be ordered.
+  not lost when the product has to be ordered. If the storage category
+  allows mixed products, a product with its own capacity in the category
+  keeps it even then.
 - **Rules without capacity are archived**: Only the rules made by this
   action are changed or archived. They are restored when the capacity is
   back.

@@ -46,7 +46,8 @@ Dacă un raft are ambele capacități, se folosește cea mai mică.
 
 ### Pasul 1 — Previzualizarea
 
-1. Deschideți depozitul și apăsați **Reguli din capacitate**.
+1. Mergeți la **Inventar > Configurare > Depozite**, deschideți depozitul și apăsați **Reguli din capacitate**. Butonul apare
+   doar pentru rolul Inventar: Administrator și doar pe depozitele active.
 2. Completați **Minim (% din maxim)**. Valoarea inițială este 25% și se păstrează pe depozit.
 3. Lăsați bifat **Preia regulile goale** dacă vreți să fie folosite și regulile cu Min și Max 0, create automat la fiecare
    produs nou.
@@ -101,7 +102,11 @@ Modulul nu generează note contabile.
       arată ambele rafturi.
 - [ ] Un raft cu două produse și fără capacitate pe produs nu contează pentru niciunul.
 - [ ] După golirea raftului, regula produsului rămâne activă, cu aceleași cantități.
-- [ ] Dacă raftul golit primește alt produs, regula celui vechi se arhivează, iar cel nou primește una.
+- [ ] Dacă raftul golit, dedicat unui singur produs, primește alt produs, regula celui vechi se arhivează, iar cel nou
+      primește una.
+- [ ] Excepție: raftul are o categorie de stocare cu **Permite produs nou** = **Permite mixt de produse** (valoarea inițială),
+      iar produsul vechi are capacitate în categorie. Atunci produsul vechi își păstrează capacitatea și regula, alături de
+      cel nou.
 - [ ] O regulă făcută de mână apare în listă ca **Făcută de mână** și nu se schimbă.
 - [ ] O regulă debifată la **Din capacitate** nu mai este modificată.
 
@@ -111,6 +116,7 @@ Modulul nu generează note contabile.
 |---|---|---|
 | „Niciun produs nu are un raft cu capacitate în acest depozit.” | Rafturile nu au capacitate sau nu au un produs alocat | Completați capacitățile; produsul trebuie să aibă stoc pe raft sau o regulă de plasare direct către raft |
 | Un produs lipsește din listă | Raftul are mai multe produse și nu are capacitate pe produs | Adăugați o categorie de stocare cu capacitatea fiecărui produs |
+| Un produs cu capacitate pe raft lipsește din listă | Produsul este arhivat sau nu are bifat **Urmărește stocul** | Reactivați produsul sau bifați **Urmărește stocul** pe fișa lui |
 | O regulă arhivată de mână a fost reactivată | Era marcată **Din capacitate** | Debifați marcajul înainte de arhivare |
 | „Minimul trebuie să fie între 0 și 100% din maxim.” | Procent greșit | Introduceți o valoare între 0 și 100 |
 
