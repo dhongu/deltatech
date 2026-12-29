@@ -1,0 +1,7 @@
+{
+  "title": "Purchase Variant OK",
+  "summary": "Retired variants stay off the purchase orders",
+  "edition": "community",
+  "features": ["Hidden from lines and catalog", "Unavailable in the purchase grid", "Checked at confirmation"],
+  "screenshot": "abstract"
+}
