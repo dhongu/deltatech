@@ -75,15 +75,15 @@ warranty period, the PDF gets an extra page with the warranty list.
 Warranty certificate
 --------------------
 
-1. Open a posted customer invoice.
+1. Open a posted customer invoice or sales receipt.
 2. Click the gear icon and choose **Print > Warranty Certificate**.
 
 The certificate lists only the products with a warranty period. The
 option does not appear on drafts, credit notes, vendor bills, or when no
 product has a warranty.
 
-You can also select several invoices in the list: a certificate is
-printed for each one that has products under warranty.
+You can also select several invoices or receipts in the list: a
+certificate is printed for each one that has products under warranty.
 
 Changelog
 =========

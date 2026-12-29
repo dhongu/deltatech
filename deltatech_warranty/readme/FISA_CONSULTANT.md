@@ -48,13 +48,13 @@ Tipăriți oferta sau comanda. Dacă cel puțin un produs are garanție, PDF-ul 
 
 ### Pasul 2 — Certificatul de garanție
 
-1. Deschideți o factură de client confirmată.
+1. Deschideți o factură de client sau un bon de vânzare, confirmate.
 2. Din meniul cu rotiță, alegeți **Tipăriți > Certificat de garanție**.
-3. Certificatul cuprinde: numărul și data facturii, datele vânzătorului, cumpărătorul, produsele cu garanție, cantitatea,
+3. Certificatul cuprinde: numărul și data documentului, datele vânzătorului, cumpărătorul, produsele cu garanție, cantitatea,
    garanția în luni și locul pentru semnături. Se tipărește în limba clientului.
 
-Opțiunea nu apare pe ciorne, note de credit, facturi de furnizor sau facturi fără produse cu garanție. Din lista de facturi se
-pot selecta mai multe: se tipărește câte un certificat pentru fiecare factură care are produse cu garanție.
+Opțiunea nu apare pe ciorne, note de credit, facturi de furnizor sau documente fără produse cu garanție. Din listă se pot
+selecta mai multe facturi sau bonuri: se tipărește câte un certificat pentru fiecare document care are produse cu garanție.
 
 ### Note de monografie și raportare
 
@@ -71,7 +71,8 @@ Modulul nu generează note contabile.
 ## 8. Verificări pentru consultant
 
 - [ ] Factura cu un produs cu garanție și unul fără: certificatul îl cuprinde doar pe primul.
-- [ ] Pe o factură fără produse cu garanție, opțiunea nu apare în meniul de tipărire.
+- [ ] Pe un bon de vânzare confirmat, cu un produs cu garanție, opțiunea apare și certificatul se tipărește.
+- [ ] Pe o factură sau un bon fără produse cu garanție, opțiunea nu apare în meniul de tipărire.
 - [ ] Pe o ciornă și pe o notă de credit, opțiunea nu apare.
 - [ ] Datele vânzătorului de pe certificat sunt complete.
 - [ ] La un client cu altă limbă, certificatul se tipărește în limba lui.
@@ -80,7 +81,7 @@ Modulul nu generează note contabile.
 
 | Mesaj sau simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| „Certificatul de garanție se emite doar pentru facturi de client confirmate…” | Niciuna dintre facturile selectate nu este confirmată și cu produse cu garanție | Confirmați factura sau completați **Garanție (luni)** pe produs |
+| „Certificatul de garanție se emite doar pentru facturi de client confirmate…” | Niciun document selectat nu este o factură de client sau un bon de vânzare, confirmat și cu produse cu garanție | Confirmați factura sau bonul ori completați **Garanție (luni)** pe produs |
 | Un produs lipsește din certificat | Produsul are garanția 0 sau linia are cantitate zero ori negativă | Completați garanția pe produs și verificați linia |
 | Lipsește numărul de înregistrare | Nu este completat pe companie | Completați datele companiei |
 
