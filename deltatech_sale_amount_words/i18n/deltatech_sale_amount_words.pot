@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_sale_amount_words
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28 14:01+0000\n"
+"PO-Revision-Date: 2026-12-28 14:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_sale_amount_words
+#: model:ir.model.fields,help:deltatech_sale_amount_words.field_company_hide_amount_words
+#: model:ir.model.fields,help:deltatech_sale_amount_words.field_config_hide_amount_words
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_amount_words.res_config_settings_view_form
+msgid ""
+"Do not print the total amount in words on quotations, orders and pro-forma "
+"invoices"
+msgstr ""
+
+#. module: deltatech_sale_amount_words
+#: model:ir.model.fields,field_description:deltatech_sale_amount_words.field_company_hide_amount_words
+#: model:ir.model.fields,field_description:deltatech_sale_amount_words.field_config_hide_amount_words
+msgid "Hide Amount in Words on Sales Orders"
+msgstr ""
+
+#. module: deltatech_sale_amount_words
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_amount_words.report_saleorder_document
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_amount_words.sale_order_portal_content
+msgid "Total amount in words:"
+msgstr ""
