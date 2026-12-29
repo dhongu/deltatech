@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem
+        id="menu_mail_routing"
+        name="Mail Routing"
+        parent="mail.menu_root_discuss"
+        groups="group_mail_routing_user"
+        sequence="25"
+    />
+    <menuitem
+        id="menu_mail_unassigned"
+        parent="menu_mail_routing"
+        action="mail_unassigned_action"
+        groups="group_mail_routing_user"
+        sequence="1"
+    />
+    <menuitem
+        id="menu_mail_message"
+        parent="menu_mail_routing"
+        action="mail_message_action"
+        groups="group_mail_routing_user"
+        sequence="2"
+    />
+</odoo>
