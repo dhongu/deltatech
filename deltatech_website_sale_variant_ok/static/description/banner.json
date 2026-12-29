@@ -1,0 +1,7 @@
+{
+  "title": "Website Sale Variant OK",
+  "summary": "Retired variants cannot be bought online",
+  "edition": "community",
+  "features": ["Greyed out on the product page", "Refused by the cart", "Opens on a sellable variant"],
+  "screenshot": "abstract"
+}

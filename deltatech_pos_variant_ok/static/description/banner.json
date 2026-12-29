@@ -1,0 +1,7 @@
+{
+  "title": "POS Variant OK",
+  "summary": "Choose the variants sold at the till",
+  "edition": "community",
+  "features": ["Available in POS per variant", "Unavailable in the selector", "Ignored by the barcode scanner"],
+  "screenshot": "abstract"
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_normal_form_view_variant_ok" model="ir.ui.view">
+        <field name="name">product.product.product_normal_form_view_variant_ok</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='options']" position="inside">
+                <field name="product_template_attribute_value_ids" invisible="1" />
+                <span class="d-inline-flex" invisible="not product_template_attribute_value_ids">
+                    <field name="variant_sale_ok" widget="boolean_checkbox" class="w-auto" />
+                    <label for="variant_sale_ok" />
+                </span>
+                <span class="d-inline-flex" invisible="not product_template_attribute_value_ids">
+                    <field name="variant_purchase_ok" widget="boolean_checkbox" class="w-auto" />
+                    <label for="variant_purchase_ok" />
+                </span>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_product_tree_view_variant_ok" model="ir.ui.view">
+        <field name="name">product.product.product_product_tree_view_variant_ok</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='uom_id']" position="after">
+                <field name="variant_sale_ok" optional="hide" />
+                <field name="variant_purchase_ok" optional="hide" />
+            </xpath>
+        </field>
+    </record>
+    <record id="product_search_form_view_variant_ok" model="ir.ui.view">
+        <field name="name">product.product.product_search_form_view_variant_ok</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_search_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Retired from Sales" name="retired_from_sales" domain="[('variant_sale_ok', '=', False), ('product_template_attribute_value_ids', '!=', False)]" />
+                <filter string="Retired from Purchases" name="retired_from_purchases" domain="[('variant_purchase_ok', '=', False), ('product_template_attribute_value_ids', '!=', False)]" />
+                <separator />
+            </xpath>
+        </field>
+    </record>
+</odoo>
