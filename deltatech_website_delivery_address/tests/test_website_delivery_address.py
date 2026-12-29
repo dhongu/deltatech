@@ -75,11 +75,7 @@ class TestWebsiteDeliveryAddress(HttpCase, WebsiteSaleCommon):
 
     def test_only_the_addresses_of_the_customer_can_be_chosen(self):
         """The default delivery address is chosen among the contacts of the customer's company."""
-        customer, other = (
-            self.env["res.partner"]
-            .sudo()
-            .create([{"name": "Customer SRL", "is_company": True}, {"name": "Other SRL", "is_company": True}])
-        )
+        customer, other = self.env["res.partner"].sudo().create([{"name": "Customer SRL"}, {"name": "Other SRL"}])
         contact, address, other_address = (
             self.env["res.partner"]
             .sudo()

@@ -65,7 +65,7 @@ portal nu apar în listă cât timp este activ filtrul pentru utilizatorii inter
 de căutare sau folosiți filtrul **Utilizatori Portal**. În tab-ul **Preferințe**, sub semnătura de e-mail, se află câmpul **Delivery Address**.
 Captura arată fișa după alegerea adresei.
 
-![Fișa utilizatorului extern Ana Ionescu, tab-ul Preferințe: sub Semnătură email, câmpul Delivery Address, evidențiat, are valoarea Client Demo SRL, Magazin Iași](../static/description/01_utilizator_adresa_implicita.png)
+![Fișa utilizatorului extern Ana Ionescu, tab-ul Preferințe: sub Semnătură email, câmpul Delivery Address, evidențiat, are valoarea Magazin Iași](../static/description/01_utilizator_adresa_implicita.png)
 
 **Ce verificați pe ecran:**
 - utilizatorul este cel care comandă din magazin, nu un coleg de la aceeași firmă;
@@ -77,7 +77,7 @@ Dați click pe **Delivery Address** și alegeți adresa, apoi salvați. Sunt pro
 firmei utilizatorului: firma, persoanele ei de contact și adresele ei. Adresele altor clienți nu
 apar.
 
-![Lista câmpului Delivery Address deschisă: Client Demo SRL, apoi Ana Ionescu, Depozit Cluj și Magazin Iași, toate ale firmei Client Demo SRL](../static/description/02_adrese_propuse.png)
+![Lista câmpului Delivery Address deschisă: Ana Ionescu, Client Demo SRL, Depozit Cluj și Magazin Iași, toate ale firmei Client Demo SRL](../static/description/02_adrese_propuse.png)
 
 **Ce verificați pe ecran:**
 - toate propunerile aparțin firmei client;
@@ -90,7 +90,7 @@ Cumpărătorul se autentifică, adaugă produsul în coș și merge la finalizar
 livrare** este deja selectată adresa implicită. În exemplu, fără modul ar fi fost selectat „Depozit
 Cluj”. Cumpărătorul poate alege altă adresă; schimbarea este valabilă doar pentru comanda curentă.
 
-![Pagina de finalizare a comenzii în magazin: la Adresă de livrare sunt patru carduri, iar primul, Client Demo SRL, Magazin Iași, este selectat și evidențiat](../static/description/03_finalizare_comanda.png)
+![Pagina de finalizare a comenzii în magazin: la Adresă de livrare sunt patru carduri, iar primul, Magazin Iași, este selectat și evidențiat](../static/description/03_finalizare_comanda.png)
 
 **Ce verificați pe ecran:**
 - cardul selectat este cel al adresei alese la Pasul 2;

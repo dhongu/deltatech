@@ -70,7 +70,7 @@ class TestWebsiteDeliveryAddressScreenshots(AccountTestInvoicingCommon, Screensh
 
         partners = env["res.partner"].sudo()
         cls.customer = partners.create(
-            address("Client Demo SRL", "Str. Sediului nr. 1", "București", "RO_B", "010101", is_company=True)
+            address("Client Demo SRL", "Str. Sediului nr. 1", "București", "RO_B", "010101", vat="RO1234567897")
         )
         buyer = partners.create(
             address("Ana Ionescu", "Str. Sediului nr. 1", "București", "RO_B", "010101", parent_id=cls.customer.id)
@@ -99,7 +99,7 @@ class TestWebsiteDeliveryAddressScreenshots(AccountTestInvoicingCommon, Screensh
             )
         )
         # adresa altui client: nu trebuie să apară printre cele propuse
-        other = partners.create({"name": "Alt Client SRL", "is_company": True})
+        other = partners.create({"name": "Alt Client SRL"})
         partners.create({"name": "Depozit Alt Client", "type": "delivery", "parent_id": other.id})
         cls.buyer_user = new_test_user(
             env, login=BUYER_LOGIN, groups="base.group_portal", partner_id=buyer.id, name="Ana Ionescu"
