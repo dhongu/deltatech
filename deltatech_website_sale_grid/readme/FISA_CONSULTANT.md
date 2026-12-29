@@ -107,6 +107,7 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 | „Completați cantitatea pentru cel puțin o variantă disponibilă.” | Nicio cantitate completată sau varianta nu mai este disponibilă | Completați cel puțin o celulă |
 | „… nu este disponibil.” (în coș) | Varianta a devenit indisponibilă după deschiderea paginii | Celelalte variante au fost adăugate; alegeți altă variantă |
 | „Unele variante nu mai sunt disponibile…” (în coș) | Variante arhivate sau șterse după deschiderea paginii | Celelalte variante au fost adăugate; reîncărcați pagina produsului |
+| „Se pare că există deja o plată în curs pentru comanda dumneavoastră; nu o mai puteți modifica.” (în coș) | Comanda din coș este plătită parțial | Nicio variantă nu a fost adăugată; clientul finalizează plata comenzii, apoi comandă din nou din grilă |
 
 ## 10. Capturi de ecran
 
