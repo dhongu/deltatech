@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Data-only module (importable on Odoo Online): the fields are manual, prefixed x_. -->
+<odoo>
+    <record id="field_company_hide_amount_words" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_company" />
+        <field name="name">x_hide_sale_amount_words</field>
+        <field name="field_description">Hide Amount in Words on Sales Orders</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the total amount in words on quotations, orders and pro-forma invoices</field>
+    </record>
+
+    <record id="field_config_hide_amount_words" model="ir.model.fields">
+        <field name="model_id" ref="base.model_res_config_settings" />
+        <field name="name">x_hide_sale_amount_words</field>
+        <field name="field_description">Hide Amount in Words on Sales Orders</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Do not print the total amount in words on quotations, orders and pro-forma invoices</field>
+        <field name="related">company_id.x_hide_sale_amount_words</field>
+        <field name="store" eval="False" />
+        <field name="readonly" eval="False" />
+        <field name="copied" eval="False" />
+    </record>
+</odoo>
