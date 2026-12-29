@@ -1,0 +1,7 @@
+{
+  "title": "Website Order Grid",
+  "summary": "Order many variants at once",
+  "edition": "community",
+  "features": ["Sizes and colours in one grid", "Price and stock per variant", "One click adds them all"],
+  "screenshot": "abstract"
+}

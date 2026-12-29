@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_template_only_form_view_order_grid" model="ir.ui.view">
+        <field name="name">product.template.product_template_only_form_view_order_grid</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='shop']" position="inside">
+                <field name="website_order_grid" placeholder="Website setting" invisible="not attribute_line_ids" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
