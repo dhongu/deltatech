@@ -112,7 +112,8 @@ Ce rămâne manual: adresele firmei și alegerea celei implicite pentru fiecare 
 - [ ] Clientul poate alege altă adresă pentru comanda curentă.
 - [ ] Un utilizator fără adresă implicită primește adresa propusă de Odoo standard.
 - [ ] Un vizitator fără cont poate comanda ca înainte.
-- [ ] După actualizare, utilizatorii care aveau deja o adresă au una a firmei lor.
+- [ ] După actualizare, verificați manual adresele alese anterior pe utilizatori și corectați-le pe cele
+  ale altei firme: actualizarea nu le modifică.
 
 ## 9. Mesaje de eroare frecvente
 
