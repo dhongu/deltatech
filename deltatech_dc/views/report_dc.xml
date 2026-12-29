@@ -87,7 +87,7 @@
                             <div id="signature">Signature,</div>
                             <br />
                             <br />
-                            <div>F(PP 7.5/4.4.6-01)03</div>
+                            <div t-if="o.company_id.dc_form_code" id="form_code" t-field="o.company_id.dc_form_code" />
                         </div>
                     </t>
                 </div>

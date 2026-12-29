@@ -68,6 +68,9 @@ Date minime pentru demo:
    producerii, bifați **Data expirării** în tab-ul **Inventar** al produsului.
 5. Numerotarea folosește secvența **Declaration of Conformity** (prefix `DC/`, 5 cifre), comună
    tuturor companiilor. O găsiți în **Setări → Tehnic → Secvențe** (mod dezvoltator).
+6. Dacă firma are un cod de formular în sistemul de management al calității, completați-l în
+   **Setări → Utilizatori și companii → Companii**, pe companie, în câmpul **Cod formular declarație de
+   conformitate**. Se tipărește la finalul declarației, după semnătură. Câmpul gol nu tipărește nimic.
 
 ## 6. Flux de utilizare
 
@@ -221,6 +224,8 @@ create direct din listă (cu număr introdus de mână), semnătura.
 - [ ] Într-o bază cu mai multe companii, documentul companiei B tipărește compania B ca emitent, chiar dacă
       utilizatorul lucrează în compania A, iar declarația primește număr `DC/…`, nu „New”.
 - [ ] Declarația tipărește doar referințele de calitate completate.
+- [ ] Codul de formular de la finalul declarației este cel de pe compania emitentă; fără cod pe companie, nu
+      apare nimic.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -273,6 +278,9 @@ Comandă de regenerare:
   cu clientul varianta potrivită.
 - Textul declarațiilor este fix în șabloane. Pentru formulare cerute de clienți sau impuse de
   legislația produsului (declarația UE de conformitate), e nevoie de un raport personalizat.
+- Până la versiunea 19.0.1.2.0, toate declarațiile tipăreau codul fix `F(PP 7.5/4.4.6-01)03`. La actualizare,
+  codul rămâne pe companiile existente. Verificați cu clientul dacă este al lui; dacă nu, corectați-l sau
+  ștergeți-l de pe companie. Codul nu apare pe **Declarație de conformitate 2**.
 - Semnătura nu este tipărită: declarația se semnează după tipărire.
 
 ---

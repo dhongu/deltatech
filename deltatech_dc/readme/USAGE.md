@@ -9,6 +9,8 @@
 4. On a delivery, **Declaration of Conformity 2** prints one document for all its lines, with the lot,
    the expiration date and the storage conditions, and creates no records.
 5. All declarations are listed in **Sales → Products → Declaration of Conformity**.
+6. To print the code of the form at the end of the declaration, go to **Settings → Users & Companies → Companies**,
+   open the company and fill in **Declaration of Conformity Form Code**. Leave it empty to print no code.
 
 ![Quality Control tab of the product with the four references highlighted](static/description/en/01_produs_control_calitate.png)
 ![Lot form with the Production Date highlighted](static/description/en/02_lot_data_producere.png)

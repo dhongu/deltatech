@@ -5,7 +5,7 @@
 {
     "name": "Declaration of Conformity",
     "summary": "Print Declaration of Conformity",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.2.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -23,6 +23,7 @@
     "data": [
         "views/product_view.xml",
         "views/production_lot_view.xml",
+        "views/res_company_view.xml",
         "views/deltatech_dc_view.xml",
         "views/deltatech_dc_report.xml",
         "views/report_dc_second_form.xml",
