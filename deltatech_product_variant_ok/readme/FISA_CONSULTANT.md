@@ -48,7 +48,8 @@ Nu se generează note contabile. Bifele sunt pe varianta de produs:
 
 ### Pasul 1 — Retragerea variantei
 
-Deschideți varianta și debifați **Variantă vandabilă**, **Variantă achiziționabilă** sau **Variantă disponibilă în POS**.
+Deschideți varianta din **Vânzări → Produse → Variante produs** (meniul apare când variantele sunt activate în setări)
+și debifați **Variantă vandabilă**, **Variantă achiziționabilă** sau **Variantă disponibilă în POS**.
 Pentru mai multe variante, afișați coloanele în lista de variante, selectați rândurile și schimbați valoarea.
 Filtrele **Retrase din vânzare**, **Retrase din achiziție** și **Retrase din POS** arată variantele debifate.
 
