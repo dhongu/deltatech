@@ -3,7 +3,7 @@ Shelves already have a capacity, but the reordering rules are filled in by hand,
 - **One action per warehouse**: The *Rules from Capacity* button of the warehouse shows, for each product, the current and the new minimum and maximum and what will happen to its rule. Nothing changes until you apply it.
 - **Maximum from capacity**: The maximum is the sum of the capacities of the product's shelves. The capacity comes from the storage category of the shelf, per product, or from *Max products (leaf)* when the shelf holds a single product. If a shelf has both, the smaller one is used.
 - **Minimum as a percentage**: The minimum is a percentage of the maximum, kept on the warehouse (25% by default).
-- **Out of stock products keep their rule**: An emptied shelf still belongs to its product until another product takes it, so the rule is not lost when the product has to be ordered.
+- **Out of stock products keep their rule**: An emptied shelf still belongs to its product until another product takes it (a shelf that allows mixed products keeps both), so the rule is not lost when the product has to be ordered.
 - **Rules without capacity are archived**: Only the rules made by this action are changed or archived. They are restored when the capacity is back.
 - **Rules made by hand are kept**: They are listed in the preview, but not changed. The empty rules (minimum and maximum 0) created with each new product by *Auto Reorder Rules* can be taken over; without capacity they go back to 0.
 
