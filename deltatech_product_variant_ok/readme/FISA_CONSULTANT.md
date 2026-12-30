@@ -46,28 +46,59 @@ Nu se generează note contabile. Bifele sunt pe varianta de produs:
 
 ## 6. Flux de utilizare
 
-### Pasul 1 — Retragerea variantei
+### Pasul 1 — Retrageți varianta
 
-Deschideți varianta din **Vânzări → Produse → Variante produs** (meniul apare când variantele sunt activate în setări)
-și debifați **Variantă vandabilă**, **Variantă achiziționabilă** sau **Variantă disponibilă în POS**.
-Pentru mai multe variante, afișați coloanele în lista de variante, selectați rândurile și schimbați valoarea.
-Filtrele **Retrase din vânzare**, **Retrase din achiziție** și **Retrase din POS** arată variantele debifate.
+Deschideți **Vânzări → Produse → Variante produs** și alegeți varianta. Meniul apare când variantele sunt activate în setări.
+Debifați **Variantă vandabilă**, **Variantă achiziționabilă** sau **Variantă disponibilă în POS**. Salvați.
 
-Când debifați ultima variantă, se debifează și produsul. Când bifați din nou produsul, se bifează toate variantele lui.
-Când debifați produsul, se debifează toate. Când bifați o singură variantă a unui produs debifat, se bifează și produsul,
-iar celelalte variante rămân debifate.
+![Varianta Tricou polo din bumbac, mărimea XL: bifele Vânzări și Achiziții ale produsului sunt active. Variantă vandabilă este debifată, iar Variantă achiziționabilă este bifată; ambele au contur portocaliu](../static/description/01_varianta_bife.png)
+
+### Pasul 2 — Schimbați mai multe variante din listă
+
+În lista de variante, deschideți meniul de coloane din capul tabelului. Afișați **Variantă vandabilă** și **Variantă achiziționabilă**.
+În listă, titlurile coloanelor pot apărea scurtate; în captură sunt pe două rânduri.
+Pentru mai multe variante, selectați rândurile și schimbați valoarea.
+
+![Lista Variante produs cu coloanele Variantă vandabilă și Variantă achiziționabilă: variantele TP-L, TP-M și TP-S au ambele bife, iar TP-XL are doar bifa de achiziție](../static/description/02_lista_variante.png)
+
+### Pasul 3 — Găsiți variantele retrase
+
+Lista pornește cu filtrul **Vânzări**, care ascunde produsele cu toate variantele retrase. Ștergeți-l din bara de căutare.
+Apoi deschideți meniul de căutare și alegeți filtrul **Retrase din vânzare**, **Retrase din achiziție** sau **Retrase din POS**.
+
+![Meniul de căutare cu filtrul Retrase din vânzare bifat; lista arată variantele retrase ale ambelor produse](../static/description/03_filtru_retrase.png)
+
+### Pasul 4 — Verificați produsul
+
+Bifele variantelor și ale produsului rămân sincronizate:
+
+| Ce faceți | Ce face Odoo |
+|---|---|
+| Debifați ultima variantă | Debifează și produsul |
+| Bifați din nou produsul | Bifează toate variantele lui |
+| Debifați produsul | Debifează toate variantele |
+| Bifați o singură variantă a unui produs debifat | Bifează produsul; celelalte variante rămân debifate |
 
 O variantă nouă pornește bifată. Dacă produsul are bifa de vânzări, achiziție sau POS debifată, varianta nouă pornește
 cu bifa corespunzătoare debifată.
 
-### Pasul 2 — Efectul în documente
+![Produsul Hanorac colecția de iarnă, cu toate cele 4 variante retrase din vânzare: bifa Vânzări este debifată automat, iar bifa Achiziții a rămas activă](../static/description/04_produs_debifat.png)
+
+### Pasul 5 — Pregătiți o ofertă
+
+Creați o ofertă din **Vânzări → Comenzi → Oferte**. În tabul **Linii comandă**, afișați coloana **Variantă produs**.
+Apăsați **Adăugați un produs** și căutați produsul în această coloană. Varianta retrasă lipsește din listă.
+
+![Ofertă pentru Magazin Exemplu SRL: în coloana Variantă produs, căutarea Tricou propune doar mărimile L, M și S; mărimea XL, retrasă din vânzare, lipsește](../static/description/05_cautare_in_comanda.png)
+
+Efectul în celelalte documente:
 
 | Unde | Ce se întâmplă cu varianta retrasă |
 |---|---|
 | Ofertă, comandă de vânzare | Lipsește din listă și din catalog; configuratorul și grila o arată indisponibilă; o linie nouă este refuzată, și din import sau API |
 | Cerere de ofertă | Lipsește din listă și din catalog; cererea care o conține nu se poate confirma |
 | Reguli de reaprovizionare | Creează în continuare cererea, care rămâne ciornă |
-| Magazin online | Combinația este gri; coșul o refuză; produsul fără variante vandabile dispare din magazin |
+| Magazin online | Combinația este gri; coșul o refuză; produsul fără variante vandabile dispare din magazin, cu excepția celor cu variante create dinamic |
 | POS | Selectorul o arată indisponibilă; codul de bare nu este găsit |
 
 În POS contează două bife: varianta trebuie să fie și vandabilă, și disponibilă în POS.
@@ -102,11 +133,29 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 | „Aceste variante de produs sunt retrase din achiziție…” | Cererea de ofertă conține o variantă retrasă | Scoateți linia sau rebifați varianta |
 | „… nu mai este de vânzare.” (coșul din magazinul online) | Clientul crește cantitatea unei variante retrase, aflată deja în coș | Cantitatea rămâne cea din coș; pentru a vinde mai mult, rebifați varianta |
 | Bifele nu apar pe produs | Produsul nu are atribute | Folosiți bifele produsului |
-| În POS varianta încă se vinde | Sesiunea a fost deschisă înainte de schimbare | Reîncărcați pagina POS |
+| În POS varianta încă se vinde | Sesiunea a fost deschisă înainte de schimbare | În meniul POS, alegeți **Reîncarcă datele** |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text** — nu are capturi de ecran (`consultant_sheet: simple`).
+Capturile sunt în `static/description/`, generate automat din `tests/test_screenshots.py` (mixinul
+`ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), în română, pe compania „Demo Textile SRL" în RON.
+Aceleași ecrane, în engleză, sunt în `static/description/en/` pentru `readme/USAGE.md`.
+
+| Nr. | Fișier | Ce arată |
+|---|---|---|
+| 1 | `01_varianta_bife.png` | Varianta, cu bifa de vânzare debifată |
+| 2 | `02_lista_variante.png` | Lista de variante, cu cele două coloane afișate |
+| 3 | `03_filtru_retrase.png` | Filtrul **Retrase din vânzare** |
+| 4 | `04_produs_debifat.png` | Produsul debifat automat după retragerea tuturor variantelor |
+| 5 | `05_cautare_in_comanda.png` | Căutarea variantei într-o ofertă, fără varianta retrasă |
+
+Regenerare (în monorepo-ul 19):
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> \
+    -i deltatech_product_variant_ok,sale_management,purchase,l10n_ro,deltatech_doc_screenshots \
+    --test-tags=/deltatech_product_variant_ok:TestProductVariantOkScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
