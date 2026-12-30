@@ -4,7 +4,7 @@
     "images": ["static/description/main_screenshot.png"],
     "name": "Payment Forecast",
     "summary": "Generates a report to estimate payments at a certain date",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "website": "https://www.terrabit.ro",
     "category": "Accounting",
