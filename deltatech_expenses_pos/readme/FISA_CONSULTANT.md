@@ -28,7 +28,8 @@ Cu acest modul, casierul spune direct din POS ce a plătit și atașează bonul.
 - **Legea 70/2015:** plafoanele zilnice de numerar, de exemplu 5.000 lei pe zi din avansuri spre decontare, pentru
   fiecare titular (art. 3 alin. (1) lit. e)). Modulul nu le verifică.
 - **Decretul 209/1976 art. 30:** avans nou peste unul nejustificat; se aplică regula aleasă în
-  `deltatech_expenses`.
+  `deltatech_expenses`. Plata unui bon deja adus nu e avans nou: nu se blochează și nu se numără la avansurile
+  nejustificate ale angajatului.
 
 ## 3. Utilizatori și roluri
 
@@ -77,7 +78,7 @@ Din meniul POS, **Cheltuială din sertar**.
 
 ### Pasul 2 — Plata unui bon
 
-Suma, categoria, descrierea și bonul (poză sau PDF, cel mult 10 MB). Dacă bonul are codul de TVA al firmei, se bifează
+Suma, categoria, descrierea și bonul (poză sau PDF, cel mult 10 MB). Când e cazul, se bifează
 **Bonul are codul de TVA al firmei noastre**. Angajatul se cere doar când e nevoie de decont.
 
 ![Plata unui bon de taxi: categoria, bifa pentru codul de TVA și angajatul, evidențiate](../static/description/04_plata_bon.png)
@@ -90,8 +91,9 @@ Se alege **Avans**, angajatul și suma. Decontul se creează singur, în starea 
 
 ### Pasul 4 — Contabilul validează decontul
 
-Decontul arată sesiunea POS din care s-au plătit banii și linia bonului, deja completată. Înainte de validare se
-verifică furnizorul, data bonului, cota de TVA și data decontului. La un avans se adaugă întâi bonurile.
+Decontul arată sesiunea POS din care s-au plătit banii și linia bonului, deja completată. Câmpul **Plătit pe bază de
+bon** apare doar la plata unui bon: banii nu sunt un avans nejustificat. Înainte de validare se verifică furnizorul,
+data bonului, cota de TVA și data decontului. La un avans se adaugă întâi bonurile.
 
 ![Decontul creat din POS, cu sesiunea și linia bonului evidențiate](../static/description/06_decont.png)
 
@@ -137,6 +139,11 @@ Ieșirea din casă se înregistrează o singură dată, prin linia sesiunii POS.
 | Angajatul … nu are un contact de serviciu | lipsește contactul din fișa angajatului | Completați contactul de serviciu |
 | Limita unei plăți din acest sertar este … | suma trece de limita internă | Plătiți din casieria centrală sau schimbați limita |
 | Un casier nu își poate da singur un avans | angajatul ales e chiar casierul | Avansul îl dă alt casier sau managerul |
+| Doar utilizatorul sesiunii sau un manager POS poate plăti cheltuieli din sertarul casei | altcineva decât cel care a deschis sesiunea, fără drept de manager POS | Plătește utilizatorul sesiunii sau un manager POS |
+| Alegeți o categorie de cheltuieli | categoria lipsește sau nu e permisă în acest punct de vânzare | Alegeți categoria; dacă lipsește din listă, adăugați-o în setări |
+| Atașați bonul cheltuielii | **Document obligatoriu** e bifat și lipsește bonul | Atașați poza sau PDF-ul bonului |
+| Documentul trebuie să fie o imagine sau un PDF | fișier de alt tip sau deteriorat | Atașați o poză (JPG, PNG, WEBP, GIF) sau un PDF |
+| Documentul are peste 10 MB | fișierul e prea mare | Atașați o poză mai mică sau un PDF comprimat |
 | Avansul decontului … a fost plătit din sesiunea POS … | un decont invalidat a fost schimbat | Puneți la loc suma, data și angajatul |
 | Mișcarea de numerar nu se poate șterge: decontul ei … este deja validat | se șterge din POS o plată validată | Invalidați întâi decontul |
 
