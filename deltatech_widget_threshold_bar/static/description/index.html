@@ -47,6 +47,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Threshold Bar Widget draws a progress bar split into colored zones by thresholds: hours included
 in a subscription, then a tolerance, then the part over the limit; a budget with a warning level;
 the capacity of a shelf. One look tells whether the value is still in the green zone or has crossed
@@ -68,41 +72,98 @@ and decides who sees the field.</p>
 <p>The module has no screens of its own: the bar appears on the fields of the modules that use it.</p>
 <p><strong>On a backend form</strong></p>
 <ol>
-<li>Add a computed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">fields.Json</code> to the model. Its value is a dictionary:</li>
+<li>Add <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_widget_threshold_bar</code> to the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">depends</code> of your module. Then add a computed <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">fields.Json</code> to the model. Its value is a dictionary:</li>
 </ol>
-<p>```python
-   usage = fields.Json(compute="_compute_usage")</p>
-<p>def _compute_usage(self):
-       for record in self:
-           record.usage = {
-               "value": 64.5,                     # current value
-               "thresholds": [                    # ascending
-                   {"value": 60, "label": "60:00"},
-                   {"value": 70, "label": "70:00"},
-               ],
-               "max": 84,                         # optional: end of the scale
-               "colors": ["#0e7a5f", "#f0b72f", "#e8661a"],  # optional: one per zone
-               "tooltip": "64:30 / 60:00 / 70:00",           # optional
-           }
-   ```</p>
-<p>Without <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">max</code>, the scale ends 20% past the last threshold, or just past the value when the value
-   is higher. A false value draws nothing.</p>
+<pre class="border rounded-3 p-3 my-3" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-x:auto;"><code class="language-python">usage = fields.Json(compute=&quot;_compute_usage&quot;)
+
+def _compute_usage(self):
+    for record in self:
+        record.usage = {
+            &quot;value&quot;: 64.5,                     # current value
+            &quot;thresholds&quot;: [                    # ascending
+                {&quot;value&quot;: 60, &quot;label&quot;: &quot;60:00&quot;},
+                {&quot;value&quot;: 70, &quot;label&quot;: &quot;70:00&quot;},
+            ],
+            &quot;max&quot;: 84,                         # optional: end of the scale
+            &quot;colors&quot;: [&quot;#0e7a5f&quot;, &quot;#f0b72f&quot;, &quot;#e8661a&quot;],  # optional: one per zone
+            &quot;tooltip&quot;: &quot;64:30 / 60:00 / 70:00&quot;,           # optional
+        }
+</code></pre>
+<p>Without <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">max</code>, the scale ends 20% past the last threshold or 5% past the value, whichever is higher. A false value draws nothing.</p>
 <ol start="2">
 <li>Show the field with the widget:</li>
 </ol>
-<p><code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">xml
-   &lt;field name="usage" widget="threshold_bar" nolabel="1" colspan="2"/&gt;</code></p>
-<p>Add <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">options="{'show_labels': false}"</code> to draw the thresholds as lines on the bar, without
-   labels.</p>
+<pre class="border rounded-3 p-3 my-3" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-x:auto;"><code class="language-xml">&lt;field name=&quot;usage&quot; widget=&quot;threshold_bar&quot; nolabel=&quot;1&quot; colspan=&quot;2&quot;/&gt;
+</code></pre>
+<p>Add <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">options="{'show_labels': false}"</code> to draw the thresholds as lines on the bar, without labels.</p>
+<p><strong>How to read the bar</strong></p>
+<p>The pictures show three demo fields on a contact.</p>
+<ul>
+<li>The value is below the first threshold: only the first zone is filled. The third bar has no
+  labels, only thin lines.</li>
+</ul>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Contact form with three bars, all filled only in the green zone: Support hours with the marks 60:00 and 70:00, Project budget with the marks 8000 and 10000, Storage places with thin lines and no labels" src="en/01_zona_verde.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Contact form with three bars, all filled only in the green zone: Support hours with the marks 60:00 and 70:00, Project budget with the marks 8000 and 10000, Storage places with thin lines and no labels</span>
+  </div>
+</div>
+<ul>
+<li>The value is between two thresholds: the second zone starts to fill. Here, 64:30 hours are used
+  and 60:00 are included.</li>
+</ul>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Support hours at 64:30: the green zone is full up to 60:00 and the yellow part starts after it" src="en/02_intre_praguri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Support hours at 64:30: the green zone is full up to 60:00 and the yellow part starts after it</span>
+  </div>
+</div>
+<ul>
+<li>The value is past the last threshold: the part over it is hatched.</li>
+</ul>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Support hours at 78:15: the green and yellow zones are full and the part after 70:00 is orange and hatched" src="en/03_peste_ultimul_prag.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Support hours at 78:15: the green and yellow zones are full and the part after 70:00 is orange and hatched</span>
+  </div>
+</div>
+<p>Point at the bar to read the exact figures, if the value has a <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tooltip</code>.</p>
 <p><strong>On a portal or website page</strong></p>
 <p>Call the QWeb template with the same dictionary in the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">bar_data</code> attribute (add
 <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">show_labels="False"</code> for the plain lines):</p>
 <pre class="border rounded-3 p-3 my-3" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;overflow-x:auto;"><code class="language-xml">&lt;t t-call=&quot;deltatech_widget_threshold_bar.threshold_bar&quot; bar_data=&quot;record.usage&quot;/&gt;
 </code></pre>
 <p>The stylesheet is loaded on the website as well, so the bar looks the same in both places.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="My account page on the portal with a card, Support hours this month, that shows the same bar at 64:30" src="en/04_pagina_portal.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">My account page on the portal with a card, Support hours this month, that shows the same bar at 64:30</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>Documentation: consultant sheet, screenshots in the usage guide, demo and a new 3D banner. No change in
+  how the bar works.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
 <ul>
 <li>Initial release: <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">threshold_bar</code> widget for Json fields and the matching QWeb template for portal

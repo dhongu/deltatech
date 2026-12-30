@@ -19,8 +19,11 @@ Threshold Bar Widget
 .. |badge3| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_widget_threshold_bar
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_widget_threshold_bar/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2| |badge3|
+|badge1| |badge2| |badge3| |badge_fisa|
 
 Threshold Bar Widget draws a progress bar split into colored zones by
 thresholds: hours included in a subscription, then a tolerance, then the
@@ -65,37 +68,63 @@ the modules that use it.
 
 **On a backend form**
 
-1. Add a computed ``fields.Json`` to the model. Its value is a
-   dictionary:
+1. Add ``deltatech_widget_threshold_bar`` to the ``depends`` of your
+   module. Then add a computed ``fields.Json`` to the model. Its value
+   is a dictionary:
 
-   .. code:: python
+.. code:: python
 
-      usage = fields.Json(compute="_compute_usage")
+   usage = fields.Json(compute="_compute_usage")
 
-      def _compute_usage(self):
-          for record in self:
-              record.usage = {
-                  "value": 64.5,                     # current value
-                  "thresholds": [                    # ascending
-                      {"value": 60, "label": "60:00"},
-                      {"value": 70, "label": "70:00"},
-                  ],
-                  "max": 84,                         # optional: end of the scale
-                  "colors": ["#0e7a5f", "#f0b72f", "#e8661a"],  # optional: one per zone
-                  "tooltip": "64:30 / 60:00 / 70:00",           # optional
-              }
+   def _compute_usage(self):
+       for record in self:
+           record.usage = {
+               "value": 64.5,                     # current value
+               "thresholds": [                    # ascending
+                   {"value": 60, "label": "60:00"},
+                   {"value": 70, "label": "70:00"},
+               ],
+               "max": 84,                         # optional: end of the scale
+               "colors": ["#0e7a5f", "#f0b72f", "#e8661a"],  # optional: one per zone
+               "tooltip": "64:30 / 60:00 / 70:00",           # optional
+           }
 
-   Without ``max``, the scale ends 20% past the last threshold, or just
-   past the value when the value is higher. A false value draws nothing.
+Without ``max``, the scale ends 20% past the last threshold or 5% past
+the value, whichever is higher. A false value draws nothing.
 
 2. Show the field with the widget:
 
-   .. code:: xml
+.. code:: xml
 
-      <field name="usage" widget="threshold_bar" nolabel="1" colspan="2"/>
+   <field name="usage" widget="threshold_bar" nolabel="1" colspan="2"/>
 
-   Add ``options="{'show_labels': false}"`` to draw the thresholds as
-   lines on the bar, without labels.
+Add ``options="{'show_labels': false}"`` to draw the thresholds as lines
+on the bar, without labels.
+
+**How to read the bar**
+
+The pictures show three demo fields on a contact.
+
+- The value is below the first threshold: only the first zone is filled.
+  The third bar has no labels, only thin lines.
+
+  |Contact form with three bars, all filled only in the green zone:
+  Support hours with the marks 60:00 and 70:00, Project budget with the
+  marks 8000 and 10000, Storage places with thin lines and no labels|
+
+- The value is between two thresholds: the second zone starts to fill.
+  Here, 64:30 hours are used and 60:00 are included.
+
+  |Support hours at 64:30: the green zone is full up to 60:00 and the
+  yellow part starts after it|
+
+- The value is past the last threshold: the part over it is hatched.
+
+  |Support hours at 78:15: the green and yellow zones are full and the
+  part after 70:00 is orange and hatched|
+
+Point at the bar to read the exact figures, if the value has a
+``tooltip``.
 
 **On a portal or website page**
 
@@ -109,8 +138,22 @@ attribute (add ``show_labels="False"`` for the plain lines):
 The stylesheet is loaded on the website as well, so the bar looks the
 same in both places.
 
+|My account page on the portal with a card, Support hours this month,
+that shows the same bar at 64:30|
+
+.. |Contact form with three bars, all filled only in the green zone: Support hours with the marks 60:00 and 70:00, Project budget with the marks 8000 and 10000, Storage places with thin lines and no labels| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_threshold_bar/static/description/en/01_zona_verde.png
+.. |Support hours at 64:30: the green zone is full up to 60:00 and the yellow part starts after it| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_threshold_bar/static/description/en/02_intre_praguri.png
+.. |Support hours at 78:15: the green and yellow zones are full and the part after 70:00 is orange and hatched| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_threshold_bar/static/description/en/03_peste_ultimul_prag.png
+.. |My account page on the portal with a card, Support hours this month, that shows the same bar at 64:30| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_widget_threshold_bar/static/description/en/04_pagina_portal.png
+
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-30)
+-----------------------
+
+- Documentation: consultant sheet, screenshots in the usage guide, demo
+  and a new 3D banner. No change in how the bar works.
 
 20.0.1.0.0 (2026-12-22)
 -----------------------
