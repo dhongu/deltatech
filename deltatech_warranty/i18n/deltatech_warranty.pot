@@ -1,0 +1,130 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_warranty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 13:25+0000\n"
+"PO-Revision-Date: 2026-12-29 13:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_warranty
+#: model:ir.actions.report,print_report_name:deltatech_warranty.action_report_warranty_certificate
+msgid "'Warranty Certificate - %s' % (object.name or '')"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid ""
+",\n"
+"                        <span>registration number</span>"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid ""
+",\n"
+"                        <span>tax ID</span>"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid ""
+",\n"
+"                    <span>as the seller, provide a warranty to</span>"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "<span>We,</span>"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "<span>for the following products:</span>"
+msgstr ""
+
+#. module: deltatech_warranty
+#. odoo-python
+#: code:addons/deltatech_warranty/report/warranty_certificate.py:0
+msgid ""
+"A warranty certificate is issued only for posted customer invoices with at "
+"least one product that has a warranty period."
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "Annex to invoice"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "Buyer (name, signature)"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model:ir.model.fields,field_description:deltatech_warranty.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_warranty.field_report_deltatech_warranty_report_warranty_certificate__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model:ir.model.fields,field_description:deltatech_warranty.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_warranty.field_report_deltatech_warranty_report_warranty_certificate__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model:ir.model,name:deltatech_warranty.model_product_template
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.sale_order_warranty_data
+msgid "Product"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "Quantity"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "Seller (name, signature)"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid ""
+"The warranty period starts on the delivery date of the products. This warranty does not affect the\n"
+"                    rights the buyer has by law."
+msgstr ""
+
+#. module: deltatech_warranty
+#: model:ir.model.fields,field_description:deltatech_warranty.field_product_product__warranty_months
+#: model:ir.model.fields,field_description:deltatech_warranty.field_product_template__warranty_months
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "Warranty (months)"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model:ir.actions.report,name:deltatech_warranty.action_report_warranty_certificate
+#: model:ir.model,name:deltatech_warranty.model_report_deltatech_warranty_report_warranty_certificate
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "Warranty Certificate"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.sale_order_warranty_data
+msgid "Warranty(Months)"
+msgstr ""
+
+#. module: deltatech_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_warranty.report_warranty_certificate_document
+msgid "of"
+msgstr ""

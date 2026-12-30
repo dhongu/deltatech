@@ -1,3 +1,9 @@
+## 20.0.1.1.0 (2026-12-30)
+
+- New (#4092): *Warranty Certificate* in the *Print* menu of the posted customer
+  invoices and sales receipts with at least one product under warranty.
+- Romanian translation completed, with diacritics; consultant sheet and usage page.
+
 ## 20.0.1.0.2 (2026-11-03)
 
 - Description, summary and banner rewritten from the code: the warranty page

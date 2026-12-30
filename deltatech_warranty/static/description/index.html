@@ -5,7 +5,7 @@
     <span class="d-inline-block rounded-4 p-2 flex-shrink-0 my-2" style="background-color:#ffffff;margin-right:24px;"><img src="icon.png" alt="Product Warranty" style="width:80px;height:80px;border:none;"/></span>
     <div class="flex-grow-1 my-2" style="width:320px;min-width:0;margin-right:24px;">
       <h1 class="fw-bold mb-2" style="color:#ffffff;font-size:36px;line-height:1.1;letter-spacing:-0.5px;border:none;">Product Warranty</h1>
-      <p class="mb-3" style="font-size:18px;color:#cdeccf;line-height:1.45;">Warranty months on products &amp; sales orders</p>
+      <p class="mb-3" style="font-size:18px;color:#cdeccf;line-height:1.45;">Warranty on orders and invoice certificate</p>
       <div>
         <span class="d-inline-block rounded-pill fw-bold me-2 mb-2" style="background-color:#ffffff;border:1px solid #ffffff;color:#006F42;padding:6px 14px;font-size:12px;"><span class="fa fa-check-circle" style="margin-right:6px;" aria-hidden="true"></span>Odoo 20.0</span>
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px solid #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-folder-open-o" style="margin-right:6px;" aria-hidden="true"></span>Sales</span>
@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -50,22 +55,50 @@
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Customers often ask for the warranty terms of the products they buy. This
 module keeps the warranty period on each product and prints it on the sales
-quotation and order, so the warranty list does not have to be written by hand
-for every sale.</p>
+quotation and order and on a warranty certificate for the invoice, so the
+warranty list does not have to be written by hand for every sale.</p>
 <p><strong>Warranty period on products.</strong> A <strong>Warranty (months)</strong> field is added on
 the product form, in the <em>General Information</em> tab.</p>
 <p><strong>Warranty page on quotations and orders.</strong> When at least one line of a sales
 quotation or order has a product with a warranty period, the <em>Quotation /
 Order</em> PDF gets an extra page, on a new sheet, with a table of those lines:
-the line label (product name and description) and the warranty in months. Lines whose product has no
+the line description and the warranty in months. Lines whose product has no
 warranty period, as well as section and note lines, are left out; when no
 line has a warranty, the PDF is unchanged.</p>
+<p><strong>Warranty certificate of the invoice.</strong> A posted customer invoice or sales
+receipt gets a <strong>Warranty Certificate</strong> in the <em>Print</em> menu when at least one
+of its products has a warranty period. It lists those products with the
+quantity and the warranty in months, the details of the seller and the buyer,
+and has room for signatures. It is printed in the language of the customer.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
 <p>Set <strong>Warranty (months)</strong> on the products that have a warranty, in <em>Sales &gt;
 Products &gt; Products</em>.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Warranty <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">period</span></h2>
+<ol>
+<li>Go to <strong>Sales &gt; Products &gt; Products</strong> and open the product.</li>
+<li>In the <strong>General Information</strong> tab, fill in <strong>Warranty (months)</strong>. Leave 0 for the products without a warranty.</li>
+</ol>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Quotation and <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">order</span></h2>
+<p>Print the quotation or the order as usual. If at least one product has a warranty period, the PDF gets an extra page with the warranty list.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Warranty <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">certificate</span></h2>
+<ol>
+<li>Open a posted customer invoice or sales receipt.</li>
+<li>Open the <strong>&#8942;</strong> action menu and choose <strong>Print &gt; Warranty Certificate</strong>.</li>
+</ol>
+<p>The certificate lists only the products with a warranty period. The option does not appear on drafts, credit notes, vendor bills, or when no product has a warranty.</p>
+<p>You can also select several invoices or receipts in the list: a certificate is printed for each one that has products under warranty.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>New (#4092): <em>Warranty Certificate</em> in the <em>Print</em> menu of the posted customer
+  invoices and sales receipts with at least one product under warranty.</li>
+<li>Romanian translation completed, with diacritics; consultant sheet and usage page.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-03)</span></h2>
 <ul>
 <li>Description, summary and banner rewritten from the code: the warranty page
