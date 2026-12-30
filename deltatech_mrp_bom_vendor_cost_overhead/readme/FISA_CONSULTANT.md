@@ -37,9 +37,9 @@ Calculul nu modifică nimic. Datele vin din fila **Costuri** a listei de materia
 |---|---|
 | **Indirecte** | Sumă fixă pentru o producție (regia) |
 | **Consum utilități** | Cost pe oră |
-| **Cotă calariu net** | Salariu net pe oră |
+| **Cotă salariu net** | Salariu net pe oră |
 | **Contribuții salariale** | Tot ce se adaugă pe oră la salariul net: contribuțiile, impozitul pe salariu și contribuția asiguratorie pentru muncă |
-| **Duration** (durata; eticheta nu este tradusă) | Ore necesare pentru cantitatea listei de materiale |
+| **Durată** | Ore necesare pentru cantitatea listei de materiale |
 
 ## 5. Configurare inițială
 
@@ -57,7 +57,7 @@ Sumele sunt ilustrative. Cei 60 lei pe oră ai centrului de lucru acoperă aici 
 
 Din **Producție → Produse → Liste de materiale**, deschideți lista și fila **Costuri**. Completați sumele și durata.
 
-![Fila Costuri a listei Birou Nord 140: Indirecte 500,00, Consum utilități 12,00, Cotă calariu net 35,00, Contribuții salariale 8,00 și Duration 0h 15m pentru o bucată.](../static/description/01_fila_costuri.png)
+![Fila Costuri a listei Birou Nord 140: Indirecte 500,00, Consum utilități 12,00, Cotă salariu net 35,00, Contribuții salariale 8,00 și Durată 0h 15m pentru o bucată.](../static/description/01_fila_costuri.png)
 
 ### Pasul 2 — Costul lotului cu regie
 
@@ -123,7 +123,7 @@ Modulul nu are note proprii.
 | Mesaj sau simptom | Cauză probabilă | Remediere |
 |---|---|---|
 | Liniile de regie lipsesc | Opțiunea este debifată, fila **Costuri** este goală sau lista este de tip set | Bifați opțiunea și completați fila |
-| Lipsesc utilitățile și salariile | Durata (**Duration**) sau tarifele pe oră sunt zero | Completați durata și tarifele |
+| Lipsesc utilitățile și salariile | **Durată** sau tarifele pe oră sunt zero | Completați durata și tarifele |
 
 ## 10. Capturi de ecran
 
