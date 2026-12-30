@@ -72,6 +72,9 @@ class TestDCScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
         # CUI cu cifra de control greșită: nu poate aparține unei firme reale, iar capturile
         # documentelor tipărite îl arată (în manual și pe Odoo Apps).
         company.partner_id.with_context(no_vat_validation=True).vat = "RO12345678"
+        # „ID Companie” se vede pe formularul companiei: același număr ca în CUI
+        company.company_registry = "12345678"
+        company.dc_form_code = "FC-01"
         env = cls.env
         admin = env.ref("base.user_admin")
         admin.write({"company_ids": [Command.link(company.id)], "company_id": company.id})
@@ -217,6 +220,15 @@ class TestDCScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
                 "name": "09_declaratie_formular.png",
                 "wait": ".o_form_view",
                 "settle": 1500,
+            },
+            {
+                "url": self._form("res.company", self.env.company.id),
+                "name": "10_companie_cod_formular.png",
+                "wait": ".o_form_view",
+                # loc pentru bulina evidențierii, care altfel acoperă prima literă a codului
+                "eval": "() => { document.querySelector(\"div[name='dc_form_code']\").style.paddingLeft = '16px'; }",
+                "highlight": ["div[name='dc_form_code']"],
+                "settle": 2000,
             },
         ]
 

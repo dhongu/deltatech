@@ -1,3 +1,11 @@
+## 19.0.1.2.0 (2026-12-29)
+
+- Change (#4092): the form code printed at the end of the *Declaration of
+  Conformity* is set on the company (*Declaration of Conformity Form Code*)
+  instead of being fixed in the report. A migration keeps the current code
+  `F(PP 7.5/4.4.6-01)03` on the existing companies; new companies print no code
+  until one is filled in.
+
 ## 19.0.1.1.1 (2026-12-26)
 
 - Documentation: screenshots refreshed; the demo company has an obviously fictitious tax ID on the printed documents.
