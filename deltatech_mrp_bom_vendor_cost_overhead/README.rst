@@ -89,6 +89,12 @@ order, so their amounts are not added.
 Changelog
 =========
 
+19.0.1.0.2 (2026-12-30)
+=======================
+
+- Consultant sheet: the *Costs* tab with the corrected Romanian labels
+  of ``deltatech_mrp_cost``.
+
 19.0.1.0.1 (2026-12-30)
 =======================
 
