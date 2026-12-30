@@ -3,5 +3,5 @@
   "summary": "Minimum and maximum from what fits on the shelves",
   "edition": "community",
   "features": ["Maximum from shelf capacity", "Preview before applying", "Rules made by hand are kept"],
-  "screenshot": "abstract"
+  "scene": "capacitate-raft"
 }
