@@ -1,4 +1,13 @@
-# 20.0.1.1.0 (2026-12-28)
+## 20.0.1.2.0 (2026-12-30)
+
+- Change (#4092): the form code printed at the end of the *Declaration of
+  Conformity* is set on the company (*Declaration of Conformity Form Code*)
+  instead of being fixed in the report. A migration keeps the current code
+  `F(PP 7.5/4.4.6-01)03` on the existing companies; new companies print no code
+  until one is filled in. Databases upgraded from 19.0 with the field keep
+  their values, including the empty ones.
+
+## 20.0.1.1.0 (2026-12-28)
 
 - Fix (#4928): declarations are issued only for deliveries to customers and for
   posted customer invoices and sales receipts. Receipts, returns, internal

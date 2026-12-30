@@ -47,6 +47,9 @@ lots, invoices and deliveries.
   the lot's declaration and, for lots with an expiration date, prints as
   the quality plan date. When it is empty, the declaration takes today's
   date.
+- **Form code**: The code of the form in your quality management system
+  is set on the company and printed at the end of the declaration. When
+  it is empty, nothing is printed.
 - **Second delivery form**: *Declaration of Conformity 2* on a delivery
   prints one declaration for all its lines, with product, quantity, lot,
   expiration date and storage conditions, and creates no records.
@@ -82,6 +85,10 @@ Usage
    conditions, and creates no records.
 5. All declarations are listed in **Sales → Products → Declaration of
    Conformity**.
+6. To print the code of the form at the end of the declaration, go to
+   **Settings → Users & Companies → Companies**, open the company and
+   fill in **Declaration of Conformity Form Code**. Leave it empty to
+   print no code.
 
 |Quality Control tab of the product with the four references
 highlighted| |Lot form with the Production Date highlighted|
@@ -90,7 +97,8 @@ delivery with the two declarations highlighted| |Declarations printed
 from the delivery, one for the lot and one for the product without a
 lot| |Declaration of Conformity 2 for the whole delivery| |Declarations
 printed from the posted invoice| |List of declarations with number,
-date, product and lot| |Form of a declaration|
+date, product and lot| |Form of a declaration| |Company form with the
+Declaration of Conformity Form Code highlighted|
 
 Limits:
 
@@ -110,12 +118,23 @@ Limits:
 .. |Declarations printed from the posted invoice| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_dc/static/description/en/07_declaratie_din_factura.png
 .. |List of declarations with number, date, product and lot| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_dc/static/description/en/08_lista_declaratii.png
 .. |Form of a declaration| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_dc/static/description/en/09_declaratie_formular.png
+.. |Company form with the Declaration of Conformity Form Code highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_dc/static/description/en/10_companie_cod_formular.png
 
 Changelog
 =========
 
+20.0.1.2.0 (2026-12-30)
+-----------------------
+
+- Change (#4092): the form code printed at the end of the *Declaration
+  of Conformity* is set on the company (*Declaration of Conformity Form
+  Code*) instead of being fixed in the report. A migration keeps the
+  current code ``F(PP 7.5/4.4.6-01)03`` on the existing companies; new
+  companies print no code until one is filled in. Databases upgraded
+  from 19.0 with the field keep their values, including the empty ones.
+
 20.0.1.1.0 (2026-12-28)
-=======================
+-----------------------
 
 - Fix (#4928): declarations are issued only for deliveries to customers
   and for posted customer invoices and sales receipts. Receipts,

@@ -198,11 +198,6 @@ msgid "Expiration Date"
 msgstr "Data expirării"
 
 #. module: deltatech_dc
-#: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
-msgid "F(PP 7.5/4.4.6-01)03"
-msgstr ""
-
-#. module: deltatech_dc
 #: model:ir.model.fields,field_description:deltatech_dc.field_deltatech_dc__id
 msgid "ID"
 msgstr ""
@@ -390,3 +385,23 @@ msgstr "Declarația de conformitate se emite doar pentru livrările către clien
 #: code:addons/deltatech_dc/report/report_dc.py:0
 msgid "A declaration of conformity is issued only for posted customer invoices. Vendor bills, credit notes and draft or cancelled invoices do not get one."
 msgstr "Declarația de conformitate se emite doar pentru facturile de client postate. Facturile de furnizor, notele de credit și facturile în ciornă sau anulate nu primesc declarație."
+
+#. module: deltatech_dc
+#: model:ir.model.fields,field_description:deltatech_dc.field_res_company__dc_form_code
+msgid "Declaration of Conformity Form Code"
+msgstr "Cod formular declarație de conformitate"
+
+#. module: deltatech_dc
+#: model:ir.model.fields,help:deltatech_dc.field_res_company__dc_form_code
+msgid ""
+"Code of the form in your quality management system, printed at the end of "
+"the Declaration of Conformity. Leave it empty to print no code."
+msgstr ""
+"Codul formularului din sistemul de management al calității, tipărit la "
+"finalul declarației de conformitate. Lăsați câmpul gol ca să nu se "
+"tipărească niciun cod."
+
+#. module: deltatech_dc
+#: model:ir.model,name:deltatech_dc.model_res_company
+msgid "Companies"
+msgstr "Companii"
