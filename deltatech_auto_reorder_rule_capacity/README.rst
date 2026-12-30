@@ -76,45 +76,99 @@ Limitations
 Usage
 =====
 
-Capacities
-----------
+The module calculates the minimum and the maximum of the reordering
+rules from the capacity of the shelves. You need the *Inventory /
+Administrator* access right and the **Storage Locations** setting. This
+setting also opens the storage categories, for a capacity per product.
+
+A shelf belongs to the products in stock on it and to those that a
+putaway rule sends directly to it.
+
+**Step 1 — Set the capacity of the shelves**
 
 1. Go to **Inventory > Configuration > Locations** and open a shelf.
-2. For a shelf dedicated to one product, fill in **Max products
-   (leaf)**.
-3. For a shelf with several products, choose a **Storage Category** and
-   enter the capacity of each product in its **Capacity by Product**
-   tab.
+2. If the shelf holds one product, fill in **Max products (leaf)**.
 
-A shelf belongs to the products in stock on it and to those sent
-directly to it by a putaway rule.
+|Location Raft A1 with Max products (leaf) set to 40 and highlighted|
 
-Rules from capacity
--------------------
+3. If the shelf holds several products, open its storage category.
+4. In the **Capacity by Product** tab, enter the quantity of each
+   product.
+5. Select this category in the **Storage Category** field of the shelf.
 
-1. Go to **Inventory > Configuration > Warehouses**, open the warehouse
-   and click **Rules from Capacity**.
-2. Enter the minimum as a percentage of the maximum.
-3. Leave **Take over the empty rules** ticked to also use the rules with
-   minimum and maximum 0.
-4. Check the list and click **Apply**. The rules made from capacity are
-   opened.
+|Storage category that allows mixed products, with a capacity of 60 and
+30 for its two products|
 
-The new rules get the route and the trigger set for *Auto Reorder
-Rules*. The existing ones keep their own.
+If a shelf has both capacities, the module uses the smaller one.
 
-Keeping a quantity entered by hand
-----------------------------------
+**Step 2 — Preview the rules**
 
-Open the rule, or show the **From Capacity** column in the list, and
-untick **From Capacity**. From then on the action no longer changes the
-rule.
+1. Go to **Inventory > Configuration > Warehouses** and open the
+   warehouse.
+2. Click **Rules from Capacity**.
 
-If you archive a rule made from capacity by hand, the next run restores
-it. Untick **From Capacity** before you archive it.
+|Warehouse form with the Rules from Capacity button highlighted at the
+top|
+
+3. Enter **Minimum (% of the maximum)**. The default value is 25%.
+4. If you do not want to use the rules with minimum and maximum 0, clear
+   **Take over the empty rules**.
+5. Read the **Operation** column. It tells you what happens to each
+   rule.
+
+|Rules from Capacity dialog with the minimum at 25%: one new rule, one
+taken over, one updated, one archived and one made by hand|
+
+The dialog can cut off a long operation name. The picture shows a wider
+dialog.
+
+For a **Made by hand** line, the new quantities are for information
+only. Odoo does not change that rule.
+
+**Step 3 — Apply the rules**
+
+1. Click **Apply**.
+
+Odoo calculates the values again and opens the rules made from capacity.
+New rules get the route and the trigger set for *Auto Reorder Rules*.
+Existing rules keep their own.
+
+|List of three rules with From Capacity ticked and their minimum and
+maximum|
+
+To see the **From Capacity** column, select it in the list options.
+
+**Keep a quantity entered by hand**
+
+1. Open the rule.
+2. Clear **From Capacity**.
+3. Enter the quantities and save.
+
+The action does not change this rule again, unless its minimum and
+maximum are 0 and **Take over the empty rules** is ticked.
+
+|Reordering rule with minimum 20, maximum 80, From Capacity ticked and
+two capacity locations|
+
+If you archive a rule made from capacity, the next run restores it when
+the product still has a capacity. Clear **From Capacity** before you
+archive it.
+
+.. |Location Raft A1 with Max products (leaf) set to 40 and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule_capacity/static/description/en/01_locatie_capacitate.png
+.. |Storage category that allows mixed products, with a capacity of 60 and 30 for its two products| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule_capacity/static/description/en/02_categorie_stocare.png
+.. |Warehouse form with the Rules from Capacity button highlighted at the top| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule_capacity/static/description/en/03_depozit_buton.png
+.. |Rules from Capacity dialog with the minimum at 25%: one new rule, one taken over, one updated, one archived and one made by hand| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule_capacity/static/description/en/04_previzualizare.png
+.. |List of three rules with From Capacity ticked and their minimum and maximum| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule_capacity/static/description/en/05_reguli_din_capacitate.png
+.. |Reordering rule with minimum 20, maximum 80, From Capacity ticked and two capacity locations| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_auto_reorder_rule_capacity/static/description/en/06_regula_din_capacitate.png
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-30)
+=======================
+
+- Screenshots (EN and RO), demo GIF, illustrated consultant sheet and 3D
+  banner.
 
 20.0.1.0.0 (2026-12-29)
 =======================

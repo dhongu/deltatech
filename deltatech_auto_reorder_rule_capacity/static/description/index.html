@@ -47,6 +47,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Shelves already have a capacity, but the reordering rules are filled in by hand, product by product, and are forgotten when the shelves are rearranged. This module calculates the minimum and the maximum of the rules from the capacity of the shelves of each product.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">One action per warehouse</span><div>The <em>Rules from Capacity</em> button of the warehouse shows, for each product, the current and the new minimum and maximum and what will happen to its rule. Nothing changes until you apply it.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Maximum from capacity</span><div>The maximum is the sum of the capacities of the product's shelves. The capacity comes from the storage category of the shelf, per product, or from <em>Max products (leaf)</em> when the shelf holds a single product. If a shelf has both, the smaller one is used.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Minimum as a percentage</span><div>The minimum is a percentage of the maximum, kept on the warehouse (25% by default).</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Out of stock products keep their rule</span><div>An emptied shelf still belongs to its product until another product takes it, so the rule is not lost when the product has to be ordered. If the storage category allows mixed products, a product with its own capacity in the category keeps it even then.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-archive" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Rules without capacity are archived</span><div>Only the rules made by this action are changed or archived. They are restored when the capacity is back.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Rules made by hand are kept</span><div>They are listed in the preview, but not changed. The empty rules (minimum and maximum 0) created with each new product by <em>Auto Reorder Rules</em> can be taken over; without capacity they go back to 0.</div></div></div></li></ul>
 <p>The module connects <em>Auto Reorder Rules</em> and <em>Putaway Strategy</em> and is installed automatically when both are present. It works on Community.</p>
@@ -55,27 +59,113 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Capacities</span></h2>
+<p>The module calculates the minimum and the maximum of the reordering rules from the capacity of the shelves. You need the <em>Inventory / Administrator</em> access right and the <strong>Storage Locations</strong> setting. This setting also opens the storage categories, for a capacity per product.</p>
+<p>A shelf belongs to the products in stock on it and to those that a putaway rule sends directly to it.</p>
+<p><strong>Step 1 &#8212; Set the capacity of the shelves</strong></p>
 <ol>
 <li>Go to <strong>Inventory &gt; Configuration &gt; Locations</strong> and open a shelf.</li>
-<li>For a shelf dedicated to one product, fill in <strong>Max products (leaf)</strong>.</li>
-<li>For a shelf with several products, choose a <strong>Storage Category</strong> and enter the capacity of each product in its <strong>Capacity by Product</strong> tab.</li>
+<li>If the shelf holds one product, fill in <strong>Max products (leaf)</strong>.</li>
 </ol>
-<p>A shelf belongs to the products in stock on it and to those sent directly to it by a putaway rule.</p>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Rules from <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">capacity</span></h2>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Location Raft A1 with Max products (leaf) set to 40 and highlighted" src="en/01_locatie_capacitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Location Raft A1 with Max products (leaf) set to 40 and highlighted</span>
+  </div>
+</div>
+<ol start="3">
+<li>If the shelf holds several products, open its storage category.</li>
+<li>In the <strong>Capacity by Product</strong> tab, enter the quantity of each product.</li>
+<li>Select this category in the <strong>Storage Category</strong> field of the shelf.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Storage category that allows mixed products, with a capacity of 60 and 30 for its two products" src="en/02_categorie_stocare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Storage category that allows mixed products, with a capacity of 60 and 30 for its two products</span>
+  </div>
+</div>
+<p>If a shelf has both capacities, the module uses the smaller one.</p>
+<p><strong>Step 2 &#8212; Preview the rules</strong></p>
 <ol>
-<li>Go to <strong>Inventory &gt; Configuration &gt; Warehouses</strong>, open the warehouse and click <strong>Rules from Capacity</strong>.</li>
-<li>Enter the minimum as a percentage of the maximum.</li>
-<li>Leave <strong>Take over the empty rules</strong> ticked to also use the rules with minimum and maximum 0.</li>
-<li>Check the list and click <strong>Apply</strong>. The rules made from capacity are opened.</li>
+<li>Go to <strong>Inventory &gt; Configuration &gt; Warehouses</strong> and open the warehouse.</li>
+<li>Click <strong>Rules from Capacity</strong>.</li>
 </ol>
-<p>The new rules get the route and the trigger set for <em>Auto Reorder Rules</em>. The existing ones keep their own.</p>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Keeping a quantity entered by <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">hand</span></h2>
-<p>Open the rule, or show the <strong>From Capacity</strong> column in the list, and untick <strong>From Capacity</strong>. From then on the action no longer changes the rule.</p>
-<p>If you archive a rule made from capacity by hand, the next run restores it. Untick <strong>From Capacity</strong> before you archive it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Warehouse form with the Rules from Capacity button highlighted at the top" src="en/03_depozit_buton.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Warehouse form with the Rules from Capacity button highlighted at the top</span>
+  </div>
+</div>
+<ol start="3">
+<li>Enter <strong>Minimum (% of the maximum)</strong>. The default value is 25%.</li>
+<li>If you do not want to use the rules with minimum and maximum 0, clear <strong>Take over the empty rules</strong>.</li>
+<li>Read the <strong>Operation</strong> column. It tells you what happens to each rule.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Rules from Capacity dialog with the minimum at 25%: one new rule, one taken over, one updated, one archived and one made by hand" src="en/04_previzualizare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Rules from Capacity dialog with the minimum at 25%: one new rule, one taken over, one updated, one archived and one made by hand</span>
+  </div>
+</div>
+<p>The dialog can cut off a long operation name. The picture shows a wider dialog.</p>
+<p>For a <strong>Made by hand</strong> line, the new quantities are for information only. Odoo does not change that rule.</p>
+<p><strong>Step 3 &#8212; Apply the rules</strong></p>
+<ol>
+<li>Click <strong>Apply</strong>.</li>
+</ol>
+<p>Odoo calculates the values again and opens the rules made from capacity. New rules get the route and the trigger set for <em>Auto Reorder Rules</em>. Existing rules keep their own.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="List of three rules with From Capacity ticked and their minimum and maximum" src="en/05_reguli_din_capacitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">List of three rules with From Capacity ticked and their minimum and maximum</span>
+  </div>
+</div>
+<p>To see the <strong>From Capacity</strong> column, select it in the list options.</p>
+<p><strong>Keep a quantity entered by hand</strong></p>
+<ol>
+<li>Open the rule.</li>
+<li>Clear <strong>From Capacity</strong>.</li>
+<li>Enter the quantities and save.</li>
+</ol>
+<p>The action does not change this rule again, unless its minimum and maximum are 0 and <strong>Take over the empty rules</strong> is
+ticked.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Reordering rule with minimum 20, maximum 80, From Capacity ticked and two capacity locations" src="en/06_regula_din_capacitate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Reordering rule with minimum 20, maximum 80, From Capacity ticked and two capacity locations</span>
+  </div>
+</div>
+<p>If you archive a rule made from capacity, the next run restores it when the product still has a capacity. Clear <strong>From Capacity</strong> before you archive it.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>Screenshots (EN and RO), demo GIF, illustrated consultant sheet and 3D banner.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
 <ul>
 <li>First version.</li>

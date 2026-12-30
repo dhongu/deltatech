@@ -4,7 +4,7 @@
 {
     "name": "Reordering Rules from Location Capacity",
     "summary": "Set the minimum and maximum of the reordering rules from the capacity of the product's shelves",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -19,6 +19,6 @@
     "images": ["static/description/main_screenshot.png"],
     "auto_install": True,
     "development_status": "Beta",
-    "consultant_sheet": "simple",
+    "consultant_sheet": "full",
     "maintainers": ["VoicuStefan2001"],
 }
