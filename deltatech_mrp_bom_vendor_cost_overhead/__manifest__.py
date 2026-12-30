@@ -4,7 +4,7 @@
 {
     "name": "BoM Cost at Vendor Prices - Overhead",
     "summary": "Adds the overhead, utilities and salaries of the bill of materials to the cost at vendor prices",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
@@ -14,6 +14,6 @@
     "images": ["static/description/main_screenshot.png"],
     "auto_install": True,
     "development_status": "Beta",
-    "consultant_sheet": "none",
+    "consultant_sheet": "full",
     "maintainers": ["VoicuStefan2001"],
 }
