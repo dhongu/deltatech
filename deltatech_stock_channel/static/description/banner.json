@@ -1,0 +1,6 @@
+{
+  "title": "Stock Channels",
+  "summary": "Each sales channel reserves only from its own locations",
+  "features": ["Ordered and exclusive locations", "Free stock of the channel on quotations", "Locked reservations"],
+  "screenshot": {"file": "static/description/en/03_oferta_stoc_canal.png", "crop": [0, 90, 760]}
+}
