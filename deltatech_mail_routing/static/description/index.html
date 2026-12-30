@@ -52,6 +52,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">An incoming email for which Odoo finds no destination is lost: when it is sent only to the catchall address it is
 returned to the customer, and when no alias matches it appears only in the server log. A message which arrived on the
 wrong record cannot be moved either.</p>
@@ -78,24 +82,167 @@ emails are visible to the users of all the companies.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
-<p><strong>Assign an email</strong></p>
+<p>Use this module to keep incoming emails that have no destination and to move messages between records.</p>
+<p>The <em>Mail Routing: User</em> access right and two settings control the module. The administrator has the access right
+from the installation.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="General Settings, Discuss section: Keep Emails without a Destination (1) and Keep Emails Sent to the Catchall (2) are ticked" src="en/01_setari.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">General Settings, Discuss section: Keep Emails without a Destination (1) and Keep Emails Sent to the Catchall (2) are ticked</span>
+  </div>
+</div>
+<p><strong>Step 1 &#8212; Open the list</strong></p>
 <ol>
 <li>Open <em>Discuss &gt; Mail Routing &gt; Unassigned Emails</em>.</li>
-<li>Open an email, or select several, and press <em>Assign</em>.</li>
-<li>Choose an existing record, or <em>New record</em> and what to create, and press <em>Assign</em>. The record is opened.</li>
 </ol>
-<p>You need write access to the record. A task is created without a project, assigned to you: choose the project on its form.</p>
-<p><em>Ignore</em> takes an email out of the list of new emails and <em>Restore</em> brings it back.</p>
-<p><strong>Move a message</strong></p>
+<p>The list shows the new emails. The <em>Reason</em> column tells why Odoo kept each email.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Unassigned Emails list with four new emails: From (1), Subject, To, Contact, Reason (2) with No destination or Sent to the catchall address, and Status" src="en/02_lista_neatribuite.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Unassigned Emails list with four new emails: From (1), Subject, To, Contact, Reason (2) with No destination or Sent to the catchall address, and Status</span>
+  </div>
+</div>
+<p><strong>Step 2 &#8212; Read an email</strong></p>
 <ol>
-<li>In the chatter, open the menu of the message and choose <em>Move to Another Record</em>. For several messages, select them in
-   <em>Discuss &gt; Mail Routing &gt; Messages</em> and press <em>Move</em>.</li>
-<li>Choose the record and press <em>Move</em>.</li>
+<li>Open an email.</li>
+<li>Check the sender, the content and the attachments.</li>
 </ol>
-<p>You need write access to both records. System notifications, field changes and Discuss messages cannot be moved.</p>
+<p><em>Ignore</em> takes the email out of the list of new emails. <em>Restore</em> brings it back. To see the ignored emails, remove
+the <em>New</em> filter.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="A new unassigned email with the Assign (1) and Ignore (2) buttons, the contact Atelier Verde SRL, the original email file and one attachment" src="en/03_email_neatribuit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">A new unassigned email with the Assign (1) and Ignore (2) buttons, the contact Atelier Verde SRL, the original email file and one attachment</span>
+  </div>
+</div>
+<p><strong>Step 3 &#8212; Assign the email to a record</strong></p>
+<ol>
+<li>Press <em>Assign</em>. To assign several emails, select them in the list first.</li>
+<li>Keep <em>Existing record</em> and choose the record. Odoo proposes the contact of the sender, if it exists.</li>
+<li>Press <em>Assign</em>.</li>
+</ol>
+<p>Odoo opens the record. You need write access to it.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Assign dialog with Existing record (1), the contact Atelier Verde SRL proposed in Record (2) and the Assign button (3)" src="en/04_asistent_atribuire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Assign dialog with Existing record (1), the contact Atelier Verde SRL proposed in Record (2) and the Assign button (3)</span>
+  </div>
+</div>
+<p><strong>Step 4 &#8212; Create a new record</strong></p>
+<ol>
+<li>In the same dialog, choose <em>New record</em>.</li>
+<li>In <em>Create</em>, choose a contact, lead, ticket or task.</li>
+<li>Press <em>Assign</em>.</li>
+</ol>
+<p>If you selected several emails, Odoo creates one record for each email. If the sender is already a contact, use
+<em>Existing record</em>, so that you do not create the contact twice.</p>
+<p>The list shows only the applications that are installed. Odoo creates a task without a project and assigns it to you.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Assign dialog with New record (1) and the Create list open (2), with Lead, Task and Contact" src="en/05_asistent_inregistrare_noua.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Assign dialog with New record (1) and the Create list open (2), with Lead, Task and Contact</span>
+  </div>
+</div>
+<p><strong>Step 5 &#8212; Check the chatter</strong></p>
+<p>The email is in the chatter of the record, with its attachments. The next answers of the customer arrive on the same
+record.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Contact Atelier Verde SRL with the assigned email and its attachment in the chatter (1)" src="en/06_email_in_chatter.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Contact Atelier Verde SRL with the assigned email and its attachment in the chatter (1)</span>
+  </div>
+</div>
+<p><strong>Step 6 &#8212; Move a message</strong></p>
+<ol>
+<li>In the chatter, open the menu of the message.</li>
+<li>Choose <em>Move to Another Record</em>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Message menu in the chatter with Forward, Move to Another Record (1) and Copy Link" src="en/07_meniu_mesaj.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Message menu in the chatter with Forward, Move to Another Record (1) and Copy Link</span>
+  </div>
+</div>
+<p><strong>Step 7 &#8212; Choose the destination</strong></p>
+<ol>
+<li>In <em>Move to</em>, choose the model and the record.</li>
+<li>Press <em>Move</em>.</li>
+</ol>
+<p>You need write access to both records.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Move Messages dialog with the contact Atelier Verde Showroom SRL in Move to (1) and the Move button (2)" src="en/08_asistent_mutare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Move Messages dialog with the contact Atelier Verde Showroom SRL in Move to (1) and the Move button (2)</span>
+  </div>
+</div>
+<p><strong>Step 8 &#8212; Check the original record</strong></p>
+<p>The message and its attachments leave the original record. A note with a link stays there.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Chatter of Atelier Verde SRL with a note that the message was moved, with a link to the new record (1)" src="en/09_nota_pe_origine.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Chatter of Atelier Verde SRL with a note that the message was moved, with a link to the new record (1)</span>
+  </div>
+</div>
+<p><strong>Move several messages</strong></p>
+<ol>
+<li>Open <em>Discuss &gt; Mail Routing &gt; Messages</em>.</li>
+<li>Select the messages.</li>
+<li>Press <em>Move</em>.</li>
+</ol>
+<p>You cannot move system notifications, field changes or Discuss messages.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Messages list with one message selected and the Move button (1)" src="en/10_lista_mesaje.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Messages list with one message selected and the Move button (1)</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>Screenshots, demo GIF, consultant sheet and 3D banner for the Apps Store page.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
 <ul>
 <li>First version.</li>

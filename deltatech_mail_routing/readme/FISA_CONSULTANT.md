@@ -24,10 +24,11 @@ dedicat.
 
 | Rol | Ce face |
 |---|---|
-| Utilizator **Rutare e-mail** | Atribuie, ignoră și restaurează e-mailuri; mută mesaje |
+| Utilizator **Rutare e-mail** | Atribuie, ignoră, restaurează și șterge e-mailuri; mută mesaje |
 | Administrator | Acordă dreptul și alege setările |
 
-Pentru atribuire este necesar dreptul de scriere pe înregistrarea aleasă. Pentru mutare este necesar pe ambele înregistrări.
+Pentru atribuire este necesar dreptul de scriere pe înregistrarea aleasă, iar pentru o înregistrare nouă, dreptul de creare.
+Pentru mutare este necesar dreptul de scriere pe ambele înregistrări.
 
 ## 4. Conturi și date implicate
 
@@ -37,34 +38,80 @@ Nu se generează note contabile. Modulul adaugă lista **E-mailuri neatribuite**
 
 1. Instalați `deltatech_mail_routing`.
 2. Pe fișa utilizatorului, acordați dreptul **Rutare e-mail: Utilizator**. Administratorul îl are de la instalare.
-3. În **Setări → Setări generale**, secțiunea Discuss, cele două opțiuni sunt active după instalare:
+3. În **Setări → Setări generale**, secțiunea **Mesagerie**, cele două opțiuni sunt active după instalare:
    - **Păstrează e-mailurile fără destinație**: dezactivată, e-mailurile apar numai în logul serverului;
    - **Păstrează e-mailurile trimise la catchall**: dezactivată, e-mailurile se întorc la expeditor.
+
+![Setări generale, secțiunea Mesagerie: opțiunile Păstrează e-mailurile fără destinație (1) și Păstrează e-mailurile trimise la catchall (2) sunt bifate](../static/description/01_setari.png)
 
 Domeniul de alias și serverul de intrare se configurează ca în Odoo standard.
 
 ## 6. Flux de utilizare
 
-### Pasul 1 — Atribuirea unui e-mail
+### Pasul 1 — Deschiderea listei
 
-1. Deschideți **Discuss → Rutare e-mail → E-mailuri neatribuite**.
-2. Deschideți un e-mail sau selectați mai multe și apăsați **Atribuie**.
-3. Alegeți **Înregistrare existentă** (orice document cu chatter) sau **Înregistrare nouă** (contact, oportunitate, tichet
-   sau sarcină, dacă aplicația este instalată).
-4. Apăsați **Atribuie**. Se deschide înregistrarea, cu e-mailul în chatter.
+Deschideți **Mesagerie → Rutare e-mail → E-mailuri neatribuite**. Lista arată implicit e-mailurile noi. Coloana
+**Motiv** spune de ce a fost păstrat fiecare e-mail.
 
-Dacă expeditorul este un contact existent, acesta este propus. Răspunsurile următoare ale clientului ajung pe aceeași
-înregistrare.
+![Lista E-mailuri neatribuite cu filtrul Nou și patru e-mailuri: coloanele Dată, De la (1), Subiect, Către, Contact, Motiv (2) cu valorile Fără destinație sau Trimis la adresa catchall și Stare Nou](../static/description/02_lista_neatribuite.png)
 
-Butonul **Ignoră** scoate e-mailul din lista celor noi, iar **Restaurează** îl readuce.
+### Pasul 2 — Citirea unui e-mail
 
-### Pasul 2 — Mutarea unui mesaj
+Deschideți un e-mail. Verificați expeditorul, conținutul și atașamentele. Câmpul **E-mail original** permite descărcarea
+fișierului `.eml`. Butonul **Ignoră** scoate e-mailul din lista celor noi, iar **Restaurează** îl readuce.
+Ca să vedeți e-mailurile ignorate, scoateți filtrul **Nou** din căutare. Modulul nu șterge automat e-mailurile din listă.
 
-1. În chatter, deschideți meniul mesajului și alegeți **Mută pe altă înregistrare**. Pentru mai multe mesaje, selectați-le
-   în **Discuss → Rutare e-mail → Mesaje** și apăsați **Mută**.
-2. Alegeți înregistrarea și apăsați **Mută**.
+![E-mailul Cerere de ofertă pentru mobilier de showroom în starea Nou: butoanele Atribuie (1) și Ignoră (2), contactul Atelier Verde SRL, motivul Fără destinație, e-mailul original și atașamentul lista_dimensiuni.txt](../static/description/03_email_neatribuit.png)
 
-Atașamentele urmează mesajul. Pe înregistrarea de origine rămâne o notă cu link.
+### Pasul 3 — Atribuirea la o înregistrare existentă
+
+1. Apăsați **Atribuie**. Puteți selecta și mai multe e-mailuri în listă.
+2. Lăsați **Înregistrare existentă** și alegeți modelul și înregistrarea. Contactul expeditorului este
+   propus dacă există, dacă îl puteți modifica și dacă toate e-mailurile selectate au același expeditor.
+3. Apăsați **Atribuie**. Se deschide înregistrarea aleasă.
+
+![Fereastra Atribuie: Atribuie la Înregistrare existentă (1), Înregistrare cu modelul Contact și Atelier Verde SRL propus (2), butonul Atribuie (3)](../static/description/04_asistent_atribuire.png)
+
+### Pasul 4 — Crearea unei înregistrări noi
+
+Dacă documentul nu există, alegeți **Înregistrare nouă**. În **Creează** alegeți contactul, pista, tichetul sau sarcina.
+Lista conține numai modelele aplicațiilor instalate pe care le puteți crea.
+
+Dacă ați selectat mai multe e-mailuri, se creează câte o înregistrare pentru fiecare. Dacă expeditorul are deja un
+contact, folosiți **Înregistrare existentă**, ca să nu creați un contact dublu.
+
+![Fereastra Atribuie cu Înregistrare nouă (1) și lista Creează deschisă (2), cu opțiunile Pistă, Sarcină și Contact](../static/description/05_asistent_inregistrare_noua.png)
+
+### Pasul 5 — Verificarea în chatter
+
+E-mailul apare în chatterul înregistrării, cu autorul și atașamentele. Răspunsurile următoare ale clientului ajung pe
+aceeași înregistrare.
+
+![Fișa contactului Atelier Verde SRL: în chatter apare e-mailul atribuit (1), cu subiectul, textul și atașamentul lista_dimensiuni.txt](../static/description/06_email_in_chatter.png)
+
+### Pasul 6 — Mutarea unui mesaj ajuns greșit
+
+În chatter, deschideți meniul mesajului și alegeți **Mută pe altă înregistrare**.
+
+![Meniul mesajului din chatter este deschis, cu acțiunile Redirecționare, Mută pe altă înregistrare (1) și Copiază link](../static/description/07_meniu_mesaj.png)
+
+### Pasul 7 — Alegerea destinației
+
+Alegeți în **Mută la** modelul și înregistrarea, apoi apăsați **Mută**.
+
+![Fereastra Mutare mesaje: mesajul ales, câmpul Mută la cu modelul Contact și Atelier Verde Showroom SRL (1), butonul Mută (2)](../static/description/08_asistent_mutare.png)
+
+### Pasul 8 — Verificarea notei de pe origine
+
+Mesajul și atașamentele lui dispar de pe înregistrarea de origine. În locul lor rămâne o notă cu link.
+
+![Chatterul contactului Atelier Verde SRL după mutare: o notă spune că mesajul a fost mutat pe Atelier Verde Showroom SRL, cu link (1)](../static/description/09_nota_pe_origine.png)
+
+### Pasul 9 — Mutarea mai multor mesaje
+
+Deschideți **Mesagerie → Rutare e-mail → Mesaje**. Selectați mesajele și apăsați **Mută**.
+
+![Lista Mesaje cu un mesaj selectat și butonul Mută (1): coloanele Dată, Autor, Subiect, Mesaj, Subtip, Modelul documentului și Înregistrare](../static/description/10_lista_mesaje.png)
 
 ### Note de monografie și raportare
 
@@ -75,7 +122,7 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 | Modul | Rol | Tip legătură |
 |---|---|---|
 | `mail` | Primirea e-mailurilor și chatter | dependență |
-| `crm`, `helpdesk`, `project` | Oportunitate, tichet sau sarcină create din e-mail | opțional |
+| `crm`, `helpdesk`, `project` | Pistă, tichet sau sarcină create din e-mail | opțional |
 
 ## 8. Verificări pentru consultant
 
@@ -92,11 +139,30 @@ Modulul nu generează note contabile și nu modifică declarațiile.
 | E-mailul nu apare în listă | Opțiunea este dezactivată sau e-mailul a ajuns pe un alias ori pe modelul implicit al serverului | Verificați setările și serverul de intrare |
 | „E-mailul … este deja în Odoo, pe altă înregistrare.” | Același e-mail a fost primit și pe altă cale | Căutați-l în **Mesaje** |
 | „Se pot muta numai e-mailuri, comentarii și note…” | Selecția conține notificări sau modificări de câmpuri | Selectați numai mesaje scrise de utilizatori sau clienți |
-| Modelul dorit nu apare la alegerea înregistrării | Utilizatorul nu are drept de scriere pe acel model | Acordați dreptul în aplicația respectivă |
+| Modelul dorit nu apare la alegerea înregistrării | Utilizatorul nu are drept de scriere pe acel model sau modelul nu are chatter | Acordați dreptul în aplicația respectivă; un model fără chatter nu poate primi mesaje |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text** — nu are capturi de ecran (`consultant_sheet: simple`).
+Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din `deltatech_doc_screenshots`),
+în română, pe compania „RO Company”, cu date fictive.
+
+- `../static/description/01_setari.png`: setările celor două opțiuni
+- `../static/description/02_lista_neatribuite.png`: lista e-mailurilor neatribuite
+- `../static/description/03_email_neatribuit.png`: un e-mail neatribuit
+- `../static/description/04_asistent_atribuire.png`: atribuirea la o înregistrare existentă
+- `../static/description/05_asistent_inregistrare_noua.png`: alegerea unei înregistrări noi
+- `../static/description/06_email_in_chatter.png`: e-mailul în chatter după atribuire
+- `../static/description/07_meniu_mesaj.png`: meniul mesajului
+- `../static/description/08_asistent_mutare.png`: fereastra de mutare
+- `../static/description/09_nota_pe_origine.png`: nota rămasă pe origine
+- `../static/description/10_lista_mesaje.png`: mutarea din lista Mesaje
+
+Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_mail_routing,crm,project,l10n_ro,deltatech_doc_screenshots \
+    --test-tags=/deltatech_mail_routing:TestMailRoutingScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
