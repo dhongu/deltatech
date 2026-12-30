@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_deltatech_expenses_deduction_form_pos" model="ir.ui.view">
+        <field name="name">deltatech.expenses.deduction.form.pos</field>
+        <field name="model">deltatech.expenses.deduction</field>
+        <field name="inherit_id" ref="deltatech_expenses.view_deltatech_expenses_deduction_form" />
+        <field name="arch" type="xml">
+            <field name="date_advance" position="after">
+                <field name="pos_session_name" invisible="not pos_session_name" />
+                <field name="pos_receipt" invisible="not pos_receipt" />
+            </field>
+        </field>
+    </record>
+</odoo>

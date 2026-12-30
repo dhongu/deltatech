@@ -1,0 +1,514 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_expenses_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 08:57+0000\n"
+"PO-Revision-Date: 2026-12-30 08:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "A cashier cannot give an advance to themselves."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__active
+msgid "Active"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Advance"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_journal_id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_journal_id
+msgid "Advances Journal (542)"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.res_config_settings_view_form
+msgid "All categories"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Amount"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_document_required
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_document_required
+msgid ""
+"An expense is paid only with its receipt attached. The document is optional "
+"for advances."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.expenses_pos_category_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Attach the receipt of the expense."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Attach the receipt to continue."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_account_bank_statement_line
+msgid "Bank Statement Line"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/account_bank_statement_line.py:0
+msgid "Cancelled: the cash move was deleted from the session %s."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_settlement_journal_id
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_settlement_journal_id
+msgid ""
+"Cash journal in which the accountant records what the employee returns or "
+"still receives when the expense report is validated. Choose the main cash "
+"register, because the journal of the point of sale is counted at the closing"
+" of its session. Empty = the cash journal of the point of sale."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_category_ids
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_category_ids
+msgid "Categories available in this point of sale. Empty = all of them."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Category"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Choose an expense category."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Choose the employee who receives the money."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__company_id
+msgid "Company"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.actions.act_window,help:deltatech_expenses_pos.action_expenses_pos_category
+msgid "Create an expense category"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Description"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Discard"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_session__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_document_required
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_document_required
+msgid "Document Required"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_cash_out_advance
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_advance
+msgid "Employee Advances"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Employee advances are not allowed in this point of sale."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Employee who receives the money"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Expense"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__expense_account_id
+msgid "Expense Account"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_category_ids
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_category_ids
+#: model:ir.ui.menu,name:deltatech_expenses_pos.menu_expenses_pos_category
+msgid "Expense Categories"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/navbar.xml:0
+msgid "Expense from Drawer"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Expense from the Cash Drawer"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_deltatech_expenses_deduction
+msgid "Expenses Deduction"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Expenses are paid only from a cash journal in %(currency)s."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_cash_out
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.res_config_settings_view_form
+msgid "Expenses from the Cash Drawer"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Fill in the description."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_session__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_cash_out_limit
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_limit
+msgid "Internal limit for one payment. 0 = no limit."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_settlement_journal_id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_settlement_journal_id
+msgid "Journal of the Differences"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_journal_id
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_journal_id
+msgid "Journal with the account 542. Empty = the first one of the company."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_cash_out_limit
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_limit
+msgid "Limit per Payment"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__name
+msgid "Name"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "No expense category is set up."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid ""
+"Only the user of the session or a POS manager can pay expenses from the cash"
+" drawer."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_cash_line_id
+msgid "POS Cash Move"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.actions.act_window,name:deltatech_expenses_pos.action_expenses_pos_category
+msgid "POS Expense Categories"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_deltatech_expenses_pos_category
+msgid "POS Expense Category"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_session_name
+msgid "Paid from the POS Session"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_receipt
+msgid "Paid on a Receipt"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Pay"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.res_config_settings_view_form
+msgid "Pay small expenses and employee advances from the cash drawer"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Receipt or document (image or PDF)"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_config.py:0
+msgid ""
+"Set the advances journal (542) in the settings of the point of sale %s."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_deltatech_expenses_pos_category__needs_deduction
+msgid ""
+"The accounts paid directly from the cash register (612, 613, 622-626, 628) "
+"are posted at once. The other ones, such as materials or repairs, go through"
+" an expense report of the employee (542), validated by the accountant."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/expenses_deduction.py:0
+msgid ""
+"The advance of the expense report %(number)s was paid from the POS session "
+"%(session)s. Its amount, date, employee and account must stay the same as on"
+" the cash move: %(amount)s, %(date)s, %(employee)s."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The amount must be greater than zero."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/account_bank_statement_line.py:0
+msgid ""
+"The cash move cannot be deleted: its expense report %s is already validated."
+" Invalidate the expense report first."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.actions.act_window,help:deltatech_expenses_pos.action_expenses_pos_category
+msgid ""
+"The cashier chooses the category, and the category gives the expense "
+"account."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.esm.js:0
+msgid "The document is larger than 10 MB."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The document must be an image or a PDF file."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The employee %s does not have a work contact."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The limit for one payment from this cash drawer is %s."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "The limit for one payment is"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_config.py:0
+msgid "The limit of a payment from the cash drawer cannot be negative."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_receipt
+msgid ""
+"The money was paid from the POS on a receipt already brought by the "
+"employee, so it is not an unjustified advance."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "The receipt has the VAT code of our company"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid ""
+"The receipt has the VAT code of the company, but the category %s has no VAT."
+" Check the VAT of the line before validating."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The session %s is not open."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_cash_out_advance
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_advance
+msgid ""
+"The user of the session can also give cash advances (542) to employees."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_cash_out
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out
+msgid "The user of the session can pay small expenses from the cash drawer."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "There is no cash payment method for this PoS Session"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__needs_deduction
+msgid "Through Expense Report"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_deltatech_expenses_pos_category__tax_ids
+msgid "Used only for the receipts with the VAT code of the company."
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__tax_ids
+msgid "VAT"
+msgstr ""
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.expenses_pos_category_view_list
+msgid "e.g. Taxi"
+msgstr ""
