@@ -12,4 +12,4 @@ the signature block is left out when the delivery was signed in Odoo.
 Each of the four parts can be switched off in the Inventory settings, per company.
 
 **Odoo Online**: the module contains no Python code. Besides Odoo.sh and on-premise installations, it can be
-used on Odoo Online (Custom plan): download the zip and load it from *Apps > Import Module*.
+used on Odoo Online (Custom plan): download the zip, turn on the developer mode and load it from *Apps > Import Module*.
