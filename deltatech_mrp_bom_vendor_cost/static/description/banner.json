@@ -3,5 +3,5 @@
   "summary": "What a batch costs at the prices for its quantity",
   "edition": "community",
   "features": ["Vendor price breaks per batch", "Compare up to 12 quantities", "Missing vendor prices listed"],
-  "screenshot": "abstract"
+  "scene": "pret-cantitate"
 }
