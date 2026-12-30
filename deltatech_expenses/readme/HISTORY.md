@@ -1,3 +1,8 @@
+## 19.0.3.13.1 (2026-12-30)
+
+- Technical: the journal entry of the advance is created in its own method, so that another module can link the
+  cash move which already paid it (`deltatech_expenses_pos`, #4016). No change in use.
+
 ## 19.0.3.13.0 (2026-12-28)
 
 - **Justification deadline** of the cash advance (Decree 209/1976 art. 29), from the new **Advance Type**: 4

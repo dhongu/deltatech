@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="expenses_pos_category_view_list" model="ir.ui.view">
+        <field name="name">deltatech.expenses.pos.category.list</field>
+        <field name="model">deltatech.expenses.pos.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle" />
+                <field name="name" placeholder="e.g. Taxi" />
+                <field name="company_id" column_invisible="True" />
+                <field name="expense_account_id" />
+                <field name="tax_ids" widget="many2many_tags" />
+                <field name="needs_deduction" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="active" widget="boolean_toggle" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="expenses_pos_category_view_search" model="ir.ui.view">
+        <field name="name">deltatech.expenses.pos.category.search</field>
+        <field name="model">deltatech.expenses.pos.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="expense_account_id" />
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_expenses_pos_category" model="ir.actions.act_window">
+        <field name="name">POS Expense Categories</field>
+        <field name="res_model">deltatech.expenses.pos.category</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an expense category</p>
+            <p>The cashier chooses the category, and the category gives the expense account.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_expenses_pos_category"
+        name="Expense Categories"
+        parent="point_of_sale.menu_point_config_product"
+        action="action_expenses_pos_category"
+        sequence="60"
+    />
+</odoo>
