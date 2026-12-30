@@ -29,6 +29,9 @@ Applies the *Variant Can Be Sold* checkbox of
 - a new line with a retired variant is refused by the server, also when
   it comes from an import or from the API.
 
+With the *Rental* application, a product that is only rented (*Rental*
+ticked, *Sales* unticked) can still be added to rental orders.
+
 Existing orders are not changed: they can still be edited and confirmed.
 
 The module installs itself when both the *Sales* application and
@@ -48,6 +51,15 @@ Usage
 
 Changelog
 =========
+
+19.0.1.0.2 (2026-12-30)
+=======================
+
+- Fixed: with *Rental* (``sale_renting``), the variants of a product
+  that is only rented (*Rental* ticked, *Sales* unticked) were refused
+  on rental orders as retired from sales. They can now be searched,
+  configured and added to rental orders. They are still refused on sales
+  orders.
 
 19.0.1.0.1 (2026-12-30)
 =======================
