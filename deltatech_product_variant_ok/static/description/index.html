@@ -47,6 +47,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Odoo has the <em>Sales</em> and <em>Purchase</em> checkboxes only on the product template: they apply to all sizes and colours
 or to none. To stop selling one variant you must archive it or exclude the combination, and both also block it on
 purchases and in the shop.</p>
@@ -64,16 +68,92 @@ and <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Reg
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Retire a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">variant</span></h2>
 <ol>
-<li>Open <em>Sales &gt; Products &gt; Product Variants</em> and choose the variant.</li>
-<li>Untick <em>Variant Can Be Sold</em> or <em>Variant Can Be Purchased</em>. For several variants at once, show the two columns in
-   the list, select the rows and change the value.</li>
-<li>The <em>Retired from Sales</em> and <em>Retired from Purchases</em> filters list the retired variants.</li>
+<li>Open <em>Sales &gt; Products &gt; Products</em> and open the product.</li>
+<li>Press the <em>Variants</em> button and choose the variant. The button is there when variants are enabled in the settings
+   and the product has two or more variants.</li>
+<li>Untick <em>Variant Can Be Sold</em> or <em>Variant Can Be Purchased</em>. Save.</li>
 </ol>
-<p>Products without attributes do not show the checkboxes: for them, use the checkboxes of the product.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Variant XL of the product Tricou polo din bumbac: Variant Can Be Sold is unticked and Variant Can Be Purchased is ticked, while the Sales and Purchase boxes of the product stay ticked" src="en/01_varianta_bife.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Variant XL of the product Tricou polo din bumbac: Variant Can Be Sold is unticked and Variant Can Be Purchased is ticked, while the Sales and Purchase boxes of the product stay ticked</span>
+  </div>
+</div>
+<p>Products without attributes do not show the checkboxes. For them, use the checkboxes of the product.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Change several variants at <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">once</span></h2>
+<ol>
+<li>In the variant list of the product, open the column menu in the list header and show the two columns.</li>
+<li>Select the rows and change the value.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Variants list with the columns Variant Can Be Sold and Variant Can Be Purchased: sizes L, M and S have both ticked, size XL only the purchase box" src="en/02_lista_variante.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Variants list with the columns Variant Can Be Sold and Variant Can Be Purchased: sizes L, M and S have both ticked, size XL only the purchase box</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Find the retired <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">variants</span></h2>
+<ol>
+<li>In the variant list, remove the <em>Product</em> filter from the search bar, to see the variants of all products.</li>
+<li>Use the <em>Retired from Sales</em> or <em>Retired from Purchases</em> filter.</li>
+</ol>
+<p>The <em>Products</em> list of Sales starts with the <em>Sales</em> filter, which hides the products with all variants retired.
+Remove it to open such a product.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Search menu with the Retired from Sales filter selected; the list shows the retired variants of both products" src="en/03_filtru_retrase.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Search menu with the Retired from Sales filter selected; the list shows the retired variants of both products</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">The product stays in <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">step</span></h2>
+<p>When you untick the last variant, Odoo unticks the product too. When you tick the product again, Odoo ticks all its
+variants.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product Hanorac colec&#539;ia de iarn&#259; with its four variants retired from sales: the Sales box is unticked automatically and the Purchase box is still ticked" src="en/04_produs_debifat.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product Hanorac colec&#539;ia de iarn&#259; with its four variants retired from sales: the Sales box is unticked automatically and the Purchase box is still ticked</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">The retired variant on a <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">quotation</span></h2>
+<ol>
+<li>Create a quotation. In the column menu of the order lines, tick <em>Product Variant</em>. The field is shown in the
+   <em>Description</em> column.</li>
+<li>Click <em>Add Line</em> and search in that field. The retired variant is not listed.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation: the search for Tricou in the Product Variant field offers only sizes L, M and S, not the retired XL" src="en/05_cautare_in_comanda.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation: the search for Tricou in the Product Variant field offers only sizes L, M and S, not the retired XL</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>Screenshots and animated demo, full consultant sheet and 3D banner.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
 <ul>
 <li>First version.</li>
