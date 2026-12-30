@@ -16,8 +16,11 @@ BoM Cost at Vendor Prices - Overhead
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_mrp_bom_vendor_cost_overhead
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_mrp_bom_vendor_cost_overhead/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Adds the costs from the *Costs* tab of the bill of materials
 (``deltatech_mrp_cost``) to the *Cost at Vendor Prices*:
@@ -38,8 +41,58 @@ It is installed automatically when both modules are installed.
 .. contents::
    :local:
 
+Usage
+=====
+
+The example uses a desk bill of materials on a demo company in RON.
+
+1. Open the bill of materials. In the *Costs* tab, enter the overhead,
+   the hourly rates and the duration.
+
+|Costs tab of the desk bill of materials: Overhead 500.00, Utility
+consumption 12.00, Net Salary Rate 35.00, Salary Contributions 8.00 and
+Duration 0h 15m|
+
+2. Press *Vendor Cost* and enter the *Batch Quantity*. *Include
+   Overhead* is active by default. The costs get the *Overhead*,
+   *Utilities* and *Salaries* lines.
+
+|Cost dialog for 50 desks with Include Overhead ticked: Overhead,
+Utilities and Salaries lines, Batch Cost 10,262.50 lei and Unit Cost
+205.25|
+
+3. Clear *Include Overhead* to see the cost of materials and operations
+   only.
+
+|The same dialog with Include Overhead cleared: only components and the
+assembly operation, Batch Cost 9,075.00 lei and Unit Cost 181.50|
+
+4. Open *Compare Quantities*. The fixed overhead is divided by more
+   units, so the unit cost goes down faster.
+
+|Compare Quantities tab with overhead: the unit cost goes down from
+714.25 for 1 unit to 181.75 for 500 units|
+
+If the hourly cost of the work center already includes salaries,
+utilities or overhead, do not enter them again in *Costs*: both amounts
+are added.
+
+The overhead is a fixed amount for each production. Utilities and
+salaries grow with the duration of the batch. Kits have no manufacturing
+order, so their amounts are not added.
+
+.. |Costs tab of the desk bill of materials: Overhead 500.00, Utility consumption 12.00, Net Salary Rate 35.00, Salary Contributions 8.00 and Duration 0h 15m| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_bom_vendor_cost_overhead/static/description/en/01_fila_costuri.png
+.. |Cost dialog for 50 desks with Include Overhead ticked: Overhead, Utilities and Salaries lines, Batch Cost 10,262.50 lei and Unit Cost 205.25| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_bom_vendor_cost_overhead/static/description/en/02_cost_cu_regie.png
+.. |The same dialog with Include Overhead cleared: only components and the assembly operation, Batch Cost 9,075.00 lei and Unit Cost 181.50| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_bom_vendor_cost_overhead/static/description/en/03_cost_fara_regie.png
+.. |Compare Quantities tab with overhead: the unit cost goes down from 714.25 for 1 unit to 181.75 for 500 units| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_mrp_bom_vendor_cost_overhead/static/description/en/04_comparare_cu_regie.png
+
 Changelog
 =========
+
+20.0.1.0.1 (2026-12-30)
+=======================
+
+- Screenshots, demo GIF, consultant sheet and 3D banner.
 
 20.0.1.0.0 (2026-12-29)
 =======================
