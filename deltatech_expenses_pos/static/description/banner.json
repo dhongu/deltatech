@@ -1,0 +1,10 @@
+{
+  "title": "POS Expenses and Advances",
+  "summary": "Small expenses and employee advances, paid from the cash drawer",
+  "features": [
+    "The receipt attached at the payment",
+    "Expense report ready for the accountant",
+    "A limit for each payment"
+  ],
+  "screenshot": {"file": "static/description/en/04_plata_bon.png", "crop": [150, 100, 980]}
+}
