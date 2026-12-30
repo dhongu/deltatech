@@ -4,5 +4,6 @@
   "summary": "Progress bar with thresholds and colored zones",
   "icon": "chart",
   "features": ["Colored zones between thresholds", "Same bar in backend and portal", "Over-limit part hatched"],
-  "screenshot": "abstract"
+  "edition": "community",
+  "scene": "praguri"
 }

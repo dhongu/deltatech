@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Threshold Bar Widget",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "Progress bar with thresholds and colored zones, for backend fields and portal pages",
     "author": "Terrabit, Voicu Stefan",
     "maintainers": ["VoicuStefan2001"],
@@ -12,7 +12,7 @@
     "depends": [
         "web",
     ],
-    "consultant_sheet": "none",
+    "consultant_sheet": "full",
     "data": [
         "views/threshold_bar_templates.xml",
     ],
