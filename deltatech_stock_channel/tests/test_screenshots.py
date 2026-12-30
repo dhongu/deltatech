@@ -173,6 +173,22 @@ class TestStockChannelScreenshots(ScreenshotCase or object):
                 "highlight": ["#stock_reservation_lock"],
                 "settle": 1000,
             },
+            {
+                # The administrator does not have the "Reservation administrator" role.
+                "url": form(self.confirmed.picking_ids, pickings, stock_menu),
+                "name": "07_anulare_blocata.png",
+                "wait": ".o_form_view .o_data_row",
+                "eval": _js(
+                    "(await waitFor('.o_cp_action_menus button')).click(); await sleep(600);"
+                    "const labels = ['Anulați rezervarea', 'Unreserve'];"
+                    "const item = [...document.querySelectorAll('.o-dropdown--menu .o-dropdown-item')]"
+                    ".find((e) => labels.includes(e.textContent.trim())); item.click();"
+                    "await waitFor('.modal .modal-body'); await sleep(600);"
+                ),
+                "eval_wait": 1000,
+                "highlight": [".modal .modal-body"],
+                "settle": 1000,
+            },
         ]
 
     def test_capture_fise(self):

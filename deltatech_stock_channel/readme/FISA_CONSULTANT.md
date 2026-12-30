@@ -41,7 +41,8 @@ Fără note contabile. Date pentru demo: locațiile *Raft online*, *Rezerva* și
 
 ![Canalul Magazin online: opțiunea Vinde doar stocul canalului și locațiile Raft online, exclusivă, și Rezerva, evidențiate](../static/description/01_canal_locatii.png)
 
-3. Alegeți **Canal de stoc** pe echipa de vânzări sau pe client (fila *Vânzări & Achiziții*). Clientul are prioritate.
+3. Alegeți **Canal de stoc** pe echipa de vânzări sau pe client (fila *Vânzări & Achiziții*). Ordinea este: clientul, apoi
+   partenerul lui comercial (compania-mamă), apoi echipa.
 
 ![Echipa Vânzări online cu Canal de stoc Magazin online, evidențiat](../static/description/02_echipa_canal.png)
 
@@ -54,17 +55,23 @@ Fără note contabile. Date pentru demo: locațiile *Raft online*, *Rezerva* și
 
 ### Pasul 1 — Oferta
 
-Canalul vine de pe client sau de pe echipă și se poate schimba până la confirmare. Coloana **Liber pe canal** arată
-stocul liber, iar banda galbenă enumeră produsele pentru care nu ajunge.
+Canalul vine de pe client, de pe partenerul lui comercial sau de pe echipă și se poate schimba până la confirmare.
+Coloana **Liber pe canal** arată stocul liber, iar banda galbenă enumeră produsele pentru care nu ajunge. Amândouă apar
+doar cât comanda este ofertă (ciornă sau trimisă).
 
 ![Oferta lui Dan Moldovan: avertizarea Stoc liber insuficient pe canal și coloana Liber pe canal, evidențiate](../static/description/03_oferta_stoc_canal.png)
 
 Stoc liber = stocul din locațiile canalului, minus ce e rezervat, plus transferurile interne rezervate către ele.
 
+Produsele nestocabile, kiturile și liniile aprovizionate la comandă (MTO) nu se verifică: nu au stoc liber pe canal,
+nu apar în avertizare și nu opresc confirmarea.
+
+Lista comenzilor se poate căuta și grupa după **Canal de stoc**.
+
 ### Pasul 2 — Confirmarea
 
 Dacă pe canal e bifat **Vinde doar stocul canalului**, confirmarea este refuzată când stocul nu ajunge. Altfel,
-comanda se confirmă și rămâne doar avertizarea.
+comanda se confirmă, iar avertizarea a apărut doar pe ofertă.
 
 ![Mesajul care refuză confirmarea, cu produsul, cantitatea comandată și cea liberă](../static/description/04_confirmare_refuzata.png)
 
@@ -73,12 +80,17 @@ comanda se confirmă și rămâne doar avertizarea.
 Transferul are canalul comenzii și rezervă doar din locațiile lui, în ordine. Ce lipsește rămâne nerezervat, chiar
 dacă există stoc în altă parte. La livrarea în mai mulți pași, canalul trece pe toate transferurile.
 
+Lista transferurilor se poate grupa după **Canal de stoc** și are o coloană opțională cu același nume, ascunsă implicit.
+
 ![Livrarea Anei Popescu cu Canal de stoc Magazin online, evidențiat](../static/description/05_livrare_canal.png)
 
 ### Pasul 4 — Anularea unei rezervări blocate
 
-Un utilizator fără rolul **Administrator rezervări** primește un mesaj la **Anulați rezervarea**. Când o anulează un
-administrator, pe transfer rămâne scris cine a făcut-o.
+Un utilizator fără rolul **Administrator rezervări** primește un mesaj la **Anulați rezervarea**, atât pe transfer (meniul
+⚙), cât și în raportul de prognoză al produsului. Când o anulează un administrator, pe transfer rămâne scris cine a
+făcut-o.
+
+![Mesajul care refuză anularea rezervării, cu numărul transferului, evidențiat](../static/description/07_anulare_blocata.png)
 
 ### Note de monografie și raportare
 
@@ -102,7 +114,10 @@ Modulul nu generează note contabile.
 - [ ] O comandă fără canal nu rezervă dintr-o locație exclusivă.
 - [ ] Canalul unei comenzi confirmate nu se mai poate schimba.
 - [ ] Coloana **Liber pe canal** scade după confirmarea altei comenzi.
-- [ ] Cu blocarea pornită, un gestionar obișnuit nu poate anula rezervarea; anularea transferului merge.
+- [ ] Cu blocarea pornită, un gestionar obișnuit nu poate anula rezervarea nici de pe transfer, nici din raportul de
+      prognoză; anularea transferului merge.
+- [ ] Un produs nestocabil, un kit sau o linie MTO nu apare în avertizare și nu oprește confirmarea.
+- [ ] Comenzile și transferurile se pot grupa după **Canal de stoc**.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -127,6 +142,7 @@ import defensiv), în română, pe „RO Company" cu planul de conturi RO. Varia
 | `04_confirmare_refuzata.png` | Confirmarea refuzată |
 | `05_livrare_canal.png` | Livrarea cu canalul ei |
 | `06_setare_blocare.png` | Setarea pentru blocarea rezervărilor |
+| `07_anulare_blocata.png` | Anularea refuzată a unei rezervări blocate |
 
 Regenerare:
 
@@ -140,8 +156,9 @@ Regenerare:
 - Un transfer pornit direct dintr-o locație exclusivă (de exemplu, tipul de operație al magazinului) nu este oprit.
 - În operațiunile detaliate, gestionarul poate alege manual altă locație.
 - Componentele unei comenzi de producție pornite din vânzare nu preiau canalul comenzii.
-- Blocarea oprește doar acțiunea de anulare a rezervării; anularea transferului sau micșorarea cantității eliberează
-  stocul.
+- Produsele nestocabile, kiturile și liniile MTO nu intră în verificarea stocului liber al canalului.
+- Blocarea oprește doar acțiunea de anulare a rezervării, de pe transfer și din raportul de prognoză; anularea
+  transferului sau micșorarea cantității eliberează stocul.
 
 ---
 

@@ -102,6 +102,11 @@ Usage
 
    |Delivery reserved from the channel|
 
+4. When the reservations are locked, only a *Reservation administrator*
+   can use *Unreserve*.
+
+   |Unreserve refused on a locked transfer|
+
 **Free stock** is the stock in the locations of the channel, minus what
 is reserved, plus the internal transfers already reserved towards them.
 
@@ -120,6 +125,7 @@ is reserved, plus the internal transfers already reserved towards them.
 .. |Quotation with the free stock of the channel and the warning| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_channel/static/description/en/03_oferta_stoc_canal.png
 .. |Confirmation refused| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_channel/static/description/en/04_confirmare_refuzata.png
 .. |Delivery reserved from the channel| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_channel/static/description/en/05_livrare_canal.png
+.. |Unreserve refused on a locked transfer| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_stock_channel/static/description/en/07_anulare_blocata.png
 
 Changelog
 =========

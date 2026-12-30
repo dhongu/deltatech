@@ -13,6 +13,10 @@
 
    ![Delivery reserved from the channel](static/description/en/05_livrare_canal.png)
 
+4. When the reservations are locked, only a *Reservation administrator* can use *Unreserve*.
+
+   ![Unreserve refused on a locked transfer](static/description/en/07_anulare_blocata.png)
+
 **Free stock** is the stock in the locations of the channel, minus what is reserved, plus the internal
 transfers already reserved towards them.
 
