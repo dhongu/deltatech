@@ -39,3 +39,19 @@ class TestProductCatalogReport(TransactionCase):
 
         # Check the docs field
         self.assertIn(self.product, values["docs"], "The docs field should contain the category's product")
+
+    def test_catalog_address_has_no_icons(self):
+        self.env.company.partner_id.write({"street": "Company Street 3", "phone": "0211000000"})
+
+        html = (
+            self.env["ir.actions.report"]
+            ._render_qweb_html("deltatech_product_catalog.report_product_catalog", self.product.ids)[0]
+            .decode()
+        )
+
+        self.assertIn("Company Street 3", html)
+        self.assertNotRegex(
+            html,
+            r'data-icon="(location_on|phone|smartphone|public|mail)"',
+            "the PDF engine prints the icon names as text",
+        )

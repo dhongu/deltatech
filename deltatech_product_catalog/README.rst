@@ -130,6 +130,12 @@ another category is left out|
 Changelog
 =========
 
+20.0.1.0.5 (2026-12-30)
+-----------------------
+
+- The text "location_on" no longer prints over the company address in
+  the PDF catalog.
+
 20.0.1.0.4 (2026-12-22)
 -----------------------
 
