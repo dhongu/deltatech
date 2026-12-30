@@ -4,3 +4,4 @@
 from . import deltatech_dc
 from . import product
 from . import production_lot
+from . import res_company

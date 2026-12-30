@@ -235,11 +235,6 @@ msgid "Expiration Date"
 msgstr ""
 
 #. module: deltatech_dc
-#: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
-msgid "F(PP 7.5/4.4.6-01)03"
-msgstr ""
-
-#. module: deltatech_dc
 #: model:ir.model.fields,field_description:deltatech_dc.field_deltatech_dc__id
 #: model:ir.model.fields,field_description:deltatech_dc.field_product_template__id
 #: model:ir.model.fields,field_description:deltatech_dc.field_report_deltatech_dc_report_dc__id
@@ -426,4 +421,21 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_dc/report/report_dc.py:0
 msgid "A declaration of conformity is issued only for posted customer invoices. Vendor bills, credit notes and draft or cancelled invoices do not get one."
+msgstr ""
+
+#. module: deltatech_dc
+#: model:ir.model.fields,field_description:deltatech_dc.field_res_company__dc_form_code
+msgid "Declaration of Conformity Form Code"
+msgstr ""
+
+#. module: deltatech_dc
+#: model:ir.model.fields,help:deltatech_dc.field_res_company__dc_form_code
+msgid ""
+"Code of the form in your quality management system, printed at the end of "
+"the Declaration of Conformity. Leave it empty to print no code."
+msgstr ""
+
+#. module: deltatech_dc
+#: model:ir.model,name:deltatech_dc.model_res_company
+msgid "Companies"
 msgstr ""
