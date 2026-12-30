@@ -1,0 +1,386 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_stock_channel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 08:27+0000\n"
+"PO-Revision-Date: 2026-12-30 08:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/sale_order.py:0
+msgid "%(product)s: %(needed)s %(uom)s ordered, %(free)s free in the channel"
+msgstr "%(product)s: %(needed)s %(uom)s comandate, %(free)s libere pe canal"
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.sale_order_view_form
+msgid "<strong>Not enough free stock in the channel</strong>"
+msgstr "<strong>Stoc liber insuficient pe canal</strong>"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.constraint,message:deltatech_stock_channel.constraint_stock_channel_line_location_unique
+msgid "A location can be only once in the same channel."
+msgstr "O locație poate apărea o singură dată în același canal."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_stock_channel__block_sale
+msgid ""
+"A quotation cannot be confirmed when the channel does not have enough free "
+"stock."
+msgstr "O ofertă nu se poate confirma când canalul nu are destul stoc liber."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields.selection,name:deltatech_stock_channel.selection__res_company__stock_reservation_lock__all
+msgid "All transfers"
+msgstr "Toate transferurile"
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_search
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: deltatech_stock_channel
+#: model:res.groups,comment:deltatech_stock_channel.group_reservation_manager
+msgid ""
+"Can cancel the reservation of a transfer when the reservations are locked."
+msgstr "Poate anula rezervarea unui transfer când rezervările sunt blocate."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__channel_id
+msgid "Channel"
+msgstr "Canal"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_res_partner__stock_channel_id
+#: model:ir.model.fields,help:deltatech_stock_channel.field_res_users__stock_channel_id
+msgid ""
+"Channel proposed on the orders of the customer, before the channel of the "
+"sales team."
+msgstr ""
+"Canalul propus pe comenzile clientului, înaintea canalului echipei de "
+"vânzări."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_crm_team__stock_channel_id
+msgid ""
+"Channel proposed on the orders of the team, when the customer does not have "
+"one."
+msgstr "Canalul propus pe comenzile echipei, când clientul nu are unul."
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.actions.act_window,help:deltatech_stock_channel.action_stock_channel
+msgid "Choose the locations each sales channel can reserve from, in order."
+msgstr ""
+"Alegeți locațiile din care poate rezerva fiecare canal de vânzare, în "
+"ordine."
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_res_company
+msgid "Companies"
+msgstr "Companii"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__company_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.actions.act_window,help:deltatech_stock_channel.action_stock_channel
+msgid "Create a stock channel"
+msgstr "Creați un canal de stoc"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__create_uid
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__create_date
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__create_date
+msgid "Created on"
+msgstr "Creat pe"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_crm_team__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_partner__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_forecasted_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_move__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_rule__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__exclusive
+msgid "Exclusive"
+msgstr "Exclusiv"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__stock_channel_free_qty
+msgid "Free in Channel"
+msgstr "Liber pe canal"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_sale_order_line__stock_channel_free_qty
+msgid ""
+"Free stock in the locations of the channel, in the unit of measure of the "
+"line."
+msgstr "Stocul liber din locațiile canalului, în unitatea de măsură a liniei."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_crm_team__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_product_product__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_partner__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_forecasted_product_product__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_move__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_picking__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_quant__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__write_uid
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__write_date
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__location_id
+msgid "Location"
+msgstr "Locație"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__line_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+msgid "Locations"
+msgstr "Locații"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_company__stock_reservation_lock
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_config_settings__stock_reservation_lock
+msgid "Lock Reservations"
+msgstr "Blocarea rezervărilor"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields.selection,name:deltatech_stock_channel.selection__res_company__stock_reservation_lock__none
+msgid "No"
+msgstr "Nu"
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.res_config_settings_view_form
+msgid ""
+"Only a reservation administrator can cancel the reservation of a transfer"
+msgstr ""
+"Doar un administrator de rezervări poate anula rezervarea unui transfer"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_product_product
+msgid "Product Variant"
+msgstr "Variantă produs"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_quant
+msgid "Quants"
+msgstr "Poziții de stoc"
+
+#. module: deltatech_stock_channel
+#: model:res.groups,name:deltatech_stock_channel.group_reservation_manager
+msgid "Reservation administrator"
+msgstr "Administrator rezervări"
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/stock_picking.py:0
+msgid "Reservation cancelled by %s"
+msgstr "Rezervare anulată de %s"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_sale_order
+msgid "Sales Order"
+msgstr "Comandă de vânzare"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Linie comandă de vânzare"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_crm_team
+msgid "Sales Team"
+msgstr "Echipă de vânzări"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__block_sale
+msgid "Sell Only the Channel Stock"
+msgstr "Vinde doar stocul canalului"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__sequence
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_crm_team__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_partner__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_users__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_move__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_picking__stock_channel_id
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.sale_order_view_search
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_picking_view_search
+msgid "Stock Channel"
+msgstr "Canal de stoc"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_channel_line
+msgid "Stock Channel Location"
+msgstr "Locație canal de stoc"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__stock_channel_short
+msgid "Stock Channel Short"
+msgstr "Stoc insuficient pe canal"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__stock_channel_shortage
+msgid "Stock Channel Shortage"
+msgstr "Lipsă de stoc pe canal"
+
+#. module: deltatech_stock_channel
+#: model:ir.actions.act_window,name:deltatech_stock_channel.action_stock_channel
+#: model:ir.ui.menu,name:deltatech_stock_channel.menu_stock_channel
+msgid "Stock Channels"
+msgstr "Canale de stoc"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_move
+msgid "Stock Move"
+msgstr "Mișcare de stoc"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_forecasted_product_product
+msgid "Stock Replenishment Report"
+msgstr "Raport de reaprovizionare a stocului"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_rule
+msgid "Stock Rule"
+msgstr "Regulă de stoc"
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/sale_order.py:0
+msgid ""
+"The channel %(channel)s does not have enough free stock for the order %(order)s:\n"
+"%(products)s"
+msgstr ""
+"Canalul %(channel)s nu are destul stoc liber pentru comanda %(order)s:\n"
+"%(products)s"
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+msgid ""
+"The deliveries of the channel reserve only from these locations, in this "
+"order."
+msgstr ""
+"Livrările canalului rezervă doar din aceste locații, în această ordine."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_sale_order__stock_channel_id
+msgid ""
+"The deliveries of the order reserve only from the locations of the channel."
+msgstr "Livrările comenzii rezervă doar din locațiile canalului."
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_stock_channel_line__exclusive
+msgid ""
+"The other channels and the transfers without a channel do not reserve from "
+"this location."
+msgstr ""
+"Celelalte canale și transferurile fără canal nu rezervă din această locație."
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/stock_picking.py:0
+msgid ""
+"The reservation is locked: %s. Ask a reservation administrator to cancel it."
+msgstr ""
+"Rezervarea este blocată: %s. Cereți anularea ei unui administrator de "
+"rezervări."
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/sale_order.py:0
+msgid "The stock channel of a confirmed order cannot be changed: %s"
+msgstr "Canalul de stoc al unei comenzi confirmate nu se poate schimba: %s"
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_picking
+msgid "Transfer"
+msgstr "Transfer"
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields.selection,name:deltatech_stock_channel.selection__res_company__stock_reservation_lock__channel
+msgid "Transfers with a stock channel"
+msgstr "Transferurile cu canal de stoc"
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+msgid "e.g. Online shop"
+msgstr "ex. Magazin online"

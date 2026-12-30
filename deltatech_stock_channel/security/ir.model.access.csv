@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_channel_user,stock.channel user,model_stock_channel,base.group_user,1,0,0,0
+access_stock_channel_manager,stock.channel manager,model_stock_channel,stock.group_stock_manager,1,1,1,1
+access_stock_channel_line_user,stock.channel.line user,model_stock_channel_line,base.group_user,1,0,0,0
+access_stock_channel_line_manager,stock.channel.line manager,model_stock_channel_line,stock.group_stock_manager,1,1,1,1
