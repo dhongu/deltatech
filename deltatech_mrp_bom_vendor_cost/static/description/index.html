@@ -47,23 +47,107 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">The <em>BoM Overview</em> chooses a vendor for the needed quantity, but calculates the components at their current cost. This module shows what a batch costs at the vendor prices for its quantity, for an estimate or a quotation.</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-cart" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Vendor prices</span><div>each component is priced from its vendor list, at the price break reached by the total quantity needed for the batch, with the discount, the vendor unit and the exchange rate of the chosen date.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Whole batch</span><div>subassemblies, operations, subcontracting services and by-product shares are included. Each line shows its share of the cost.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Subassemblies</span><div>priced from their own bill of materials, at the vendor price if there is one, or always as purchased.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-cart" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Last purchase</span><div>for a product without a vendor list, the price of its last confirmed purchase is used, as on the purchase orders.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Missing prices</span><div>components without a vendor price are calculated at their current cost and listed in a warning. Quantities below the vendor minimum use the first price break and are listed too.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Compare quantities</span><div>up to 12 batch quantities side by side, with the batch cost, the unit cost and the components whose vendor price changes.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-tag" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Cost price</span><div>the unit cost can be set as the cost price of the product, after a confirmation.</div></div></div></li></ul>
 <p>Nothing is saved until the cost price is set. With <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_mrp_cost</code>, the overhead, utilities and salaries can be included too.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The example uses a desk with four components and one assembly operation, on a demo company in RON.</p>
 <ol>
-<li>Open the bill of materials and press <em>Vendor Cost</em>.</li>
+<li>Enter the price breaks of each component in the <em>Purchase</em> tab of the product: vendor, minimum quantity and price.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Purchase tab of a table leg with three price breaks from one vendor: 22.00 from 1 unit, 19.00 from 100 and 17.00 from 400" src="en/01_preturi_furnizor.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Purchase tab of a table leg with three price breaks from one vendor: 22.00 from 1 unit, 19.00 from 100 and 17.00 from 400</span>
+  </div>
+</div>
+<ol start="2">
+<li>Open the bill of materials and press <em>Vendor Cost</em>. On a narrow screen, the button is in the <em>More</em> menu.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Bill of materials of a desk with four components and the Vendor Cost button highlighted at the top" src="en/02_lista_de_materiale.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Bill of materials of a desk with four components and the Vendor Cost button highlighted at the top</span>
+  </div>
+</div>
+<ol start="3">
 <li>Choose the <em>Batch Quantity</em>, the variant, the <em>Date</em> of the prices and how the <em>Subassemblies</em> are priced. The costs are recalculated at each change.</li>
-<li>In <em>Costs</em>, check the vendor, the price and the <em>Price Source</em> of each component.</li>
+<li>Read the warnings. They list the components without a vendor price and the quantities below the vendor minimum.</li>
+<li>Read the <em>Batch Cost</em> and the <em>Unit Cost</em>. In <em>Costs</em>, check the vendor, the price and the <em>Price Source</em> of each component.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Cost dialog for 50 desks: Batch Cost 9,075.00 lei, Unit Cost 181.50, one component without a vendor price and one below the vendor minimum" src="en/03_cost_lot.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Cost dialog for 50 desks: Batch Cost 9,075.00 lei, Unit Cost 181.50, one component without a vendor price and one below the vendor minimum</span>
+  </div>
+</div>
+<ol start="6">
 <li>In <em>Compare Quantities</em>, change, add or remove quantities. <em>Price Changes</em> lists the components bought at another vendor price than for the previous quantity.</li>
 </ol>
-<p><em>Set as Cost Price</em> writes the unit cost on the product. It is an estimate and it revalues the existing stock. The button is visible to manufacturing administrators who can change products, and not for products valued by FIFO with automatic valuation.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Compare Quantities tab from 1 to 500 units: the unit cost goes down from 200.50 to 167.00 and Price Changes lists the components with a new price" src="en/04_comparare_cantitati.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Compare Quantities tab from 1 to 500 units: the unit cost goes down from 200.50 to 167.00 and Price Changes lists the components with a new price</span>
+  </div>
+</div>
+<ol start="7">
+<li>To keep the result, press <em>Set as Cost Price</em> and confirm with <em>Ok</em>. The change revalues the existing stock.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Confirmation dialog: the cost is an estimate and the change revalues the existing stock, with the Ok and Discard buttons" src="en/05_confirmare_pret_cost.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Confirmation dialog: the cost is an estimate and the change revalues the existing stock, with the Ok and Discard buttons</span>
+  </div>
+</div>
+<p>The unit cost is written on the product.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Product form after the confirmation: the Cost field shows 181.50 lei" src="en/06_pret_cost_produs.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Product form after the confirmation: the Cost field shows 181.50 lei</span>
+  </div>
+</div>
+<p>Use <em>Set as Cost Price</em> for products valued at standard cost. With average cost, the estimate replaces the real average
+cost of the stock. With FIFO, only the <em>Cost</em> field changes; the stock is not revalued.</p>
+<p><em>Set as Cost Price</em> is an estimate. The button is visible to manufacturing administrators who can change products, and not for products valued by FIFO with automatic valuation.</p>
+<p>For a product without any vendor in the <em>Purchase</em> tab, the price of its last confirmed purchase is used.</p>
 <p>The quantity needed is not increased to the vendor minimum: the cost is the needed quantity multiplied by the first price.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>Screenshots, demo GIF, full consultant sheet and 3D banner.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
 <ul>
 <li>First version.</li>
