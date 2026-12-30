@@ -58,7 +58,8 @@ Date pentru demo: punctul de vânzare *Magazin Centru*, categoriile *Taxi* (624)
 
 ![Lista categoriilor de cheltuieli, cu coloana Prin decont evidențiată](../static/description/02_categorii.png)
 
-2. *Punct de vânzare → Configurare → Setări*, bifa **Cheltuieli din sertarul casei**, apoi:
+2. *Punct de vânzare → Configurare → Setări*, bifa **Cheltuieli din sertarul casei** (jurnalul de numerar al casei e în
+   moneda companiei), apoi:
    - **Avansuri către angajați**: dacă se pot da și avansuri;
    - **Limită pe plată**: limită internă, 0 = fără limită;
    - **Document obligatoriu**: cheltuiala se plătește doar cu bonul atașat;
@@ -136,11 +137,19 @@ Ieșirea din casă se înregistrează o singură dată, prin linia sesiunii POS.
 | Mesaj | Cauză | Remediere |
 |---|---|---|
 | Alegeți jurnalul de avansuri (542) în setările punctului de vânzare … | nu există un jurnal cu contul 542 | Creați jurnalul și alegeți-l în setări |
+| Cheltuielile se plătesc doar dintr-un jurnal de numerar în … | jurnalul de numerar al casei e în altă monedă decât compania | Folosiți un jurnal de numerar în moneda companiei |
+| Sesiunea POS nu are o metodă de plată în numerar | punctul de vânzare nu are numerar | Adăugați o metodă de plată în numerar, apoi deschideți o sesiune nouă |
+| Sesiunea … nu este deschisă | sesiunea e deja închisă sau încă nu e deschisă | Deschideți o sesiune și reluați plata |
+| Limita unei plăți din sertarul casei nu poate fi negativă | limită negativă în setări | Scrieți o limită pozitivă sau 0 = fără limită |
 | Angajatul … nu are un contact de serviciu | lipsește contactul din fișa angajatului | Completați contactul de serviciu |
 | Limita unei plăți din acest sertar este … | suma trece de limita internă | Plătiți din casieria centrală sau schimbați limita |
 | Un casier nu își poate da singur un avans | angajatul ales e chiar casierul | Avansul îl dă alt casier sau managerul |
 | Doar utilizatorul sesiunii sau un manager POS poate plăti cheltuieli din sertarul casei | altcineva decât cel care a deschis sesiunea, fără drept de manager POS | Plătește utilizatorul sesiunii sau un manager POS |
 | Alegeți o categorie de cheltuieli | categoria lipsește sau nu e permisă în acest punct de vânzare | Alegeți categoria; dacă lipsește din listă, adăugați-o în setări |
+| Avansurile către angajați nu sunt permise în acest punct de vânzare | bifa **Avansuri către angajați** e debifată | Bifați opțiunea în setări sau dați avansul din casieria centrală |
+| Alegeți angajatul care primește banii | la avans sau la o cheltuială prin decont lipsește angajatul | Alegeți angajatul |
+| Suma trebuie să fie mai mare decât zero | suma lipsește sau e negativă | Completați suma plătită |
+| Completați descrierea | descrierea lipsește | Scrieți pe scurt ce s-a plătit |
 | Atașați bonul cheltuielii | **Document obligatoriu** e bifat și lipsește bonul | Atașați poza sau PDF-ul bonului |
 | Documentul trebuie să fie o imagine sau un PDF | fișier de alt tip sau deteriorat | Atașați o poză (JPG, PNG, WEBP, GIF) sau un PDF |
 | Documentul are peste 10 MB | fișierul e prea mare | Atașați o poză mai mică sau un PDF comprimat |
