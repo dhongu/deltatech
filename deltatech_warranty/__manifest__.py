@@ -4,8 +4,8 @@
 
 {
     "name": "Product Warranty",
-    "summary": "Warranty period on products, printed on a warranty page of the sales quotation and order",
-    "version": "20.0.1.0.2",
+    "summary": "Warranty period on products, printed on the sales order and on a warranty certificate of the invoice",
+    "version": "20.0.1.1.0",
     "author": "Terrabit, Dorin Hongu, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Sales",
@@ -14,9 +14,11 @@
     "data": [
         "views/sale_order.xml",
         "views/product_template.xml",
+        "report/warranty_certificate.xml",
     ],
     "images": ["static/description/main_screenshot.png"],
     "installable": True,
     "development_status": "Beta",
+    "consultant_sheet": "simple",
     "maintainers": ["dhongu", "danila12"],
 }
