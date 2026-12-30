@@ -34,6 +34,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -42,6 +47,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Adds the costs from the <em>Costs</em> tab of the bill of materials (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_mrp_cost</code>) to the <em>Cost at Vendor Prices</em>:</p>
 <ul>
 <li><strong>Overhead</strong>: a fixed amount for each production, also for the subassemblies calculated from their own bill of materials.</li>
@@ -50,8 +59,71 @@
 <p>The amounts are the same as on a manufacturing order for that quantity. <em>Include Overhead</em> is active by default and can be turned off. Kits have no manufacturing order, so their amounts are not added.</p>
 <p>It is installed automatically when both modules are installed.</p>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p>The example uses a desk bill of materials on a demo company in RON.</p>
+<ol>
+<li>Open the bill of materials. In the <em>Costs</em> tab, enter the overhead, the hourly rates and the duration.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Costs tab of the desk bill of materials: Overhead 500.00, Utility consumption 12.00, Net Salary Rate 35.00, Salary Contributions 8.00 and Duration 00:15 hours" src="en/01_fila_costuri.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Costs tab of the desk bill of materials: Overhead 500.00, Utility consumption 12.00, Net Salary Rate 35.00, Salary Contributions 8.00 and Duration 00:15 hours</span>
+  </div>
+</div>
+<ol start="2">
+<li>Press <em>Vendor Cost</em> and enter the <em>Batch Quantity</em>. <em>Include Overhead</em> is active by default. The costs get the <em>Overhead</em>, <em>Utilities</em> and <em>Salaries</em> lines.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Cost dialog for 50 desks with Include Overhead ticked: Overhead, Utilities and Salaries lines, Batch Cost 10,262.50 lei and Unit Cost 205.25" src="en/02_cost_cu_regie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Cost dialog for 50 desks with Include Overhead ticked: Overhead, Utilities and Salaries lines, Batch Cost 10,262.50 lei and Unit Cost 205.25</span>
+  </div>
+</div>
+<ol start="3">
+<li>Clear <em>Include Overhead</em> to see the cost of materials and operations only.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="The same dialog with Include Overhead cleared: only components and the assembly operation, Batch Cost 9,075.00 lei and Unit Cost 181.50" src="en/03_cost_fara_regie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">The same dialog with Include Overhead cleared: only components and the assembly operation, Batch Cost 9,075.00 lei and Unit Cost 181.50</span>
+  </div>
+</div>
+<ol start="4">
+<li>Open <em>Compare Quantities</em>. The fixed overhead is divided by more units, so the unit cost goes down faster.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Compare Quantities tab with overhead: the unit cost goes down from 714.25 for 1 unit to 181.75 for 500 units" src="en/04_comparare_cu_regie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Compare Quantities tab with overhead: the unit cost goes down from 714.25 for 1 unit to 181.75 for 500 units</span>
+  </div>
+</div>
+<p>If the hourly cost of the work center already includes salaries, utilities or overhead, do not enter them again in <em>Costs</em>:
+both amounts are added.</p>
+<p>The overhead is a fixed amount for each production. Utilities and salaries grow with the duration of the batch. Kits have no manufacturing order, so their amounts are not added.</p>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-30)</span></h2>
+<ul>
+<li>Screenshots, demo GIF, consultant sheet and 3D banner.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-29)</span></h2>
 <ul>
 <li>First version.</li>
