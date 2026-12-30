@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_stock_channel_user,stock.channel user,stock.channel,base.group_user,r,
+access_stock_channel_manager,stock.channel manager,stock.channel,stock.group_stock_manager,crud,
+access_stock_channel_line_user,stock.channel.line user,stock.channel.line,base.group_user,r,
+access_stock_channel_line_manager,stock.channel.line manager,stock.channel.line,stock.group_stock_manager,crud,
+stock_channel_company_rule,Stock channel: multi-company,stock.channel,,crud,"[('company_id', 'in', company_ids)]"
+stock_channel_line_company_rule,Stock channel location: multi-company,stock.channel.line,,crud,"[('company_id', 'in', company_ids)]"

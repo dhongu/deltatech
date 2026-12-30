@@ -1,0 +1,374 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_stock_channel
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 08:27+0000\n"
+"PO-Revision-Date: 2026-12-30 08:27+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/sale_order.py:0
+msgid "%(product)s: %(needed)s %(uom)s ordered, %(free)s free in the channel"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.sale_order_view_form
+msgid "<strong>Not enough free stock in the channel</strong>"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.constraint,message:deltatech_stock_channel.constraint_stock_channel_line_location_unique
+msgid "A location can be only once in the same channel."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_stock_channel__block_sale
+msgid ""
+"A quotation cannot be confirmed when the channel does not have enough free "
+"stock."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__active
+msgid "Active"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields.selection,name:deltatech_stock_channel.selection__res_company__stock_reservation_lock__all
+msgid "All transfers"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_search
+msgid "Archived"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:res.groups,comment:deltatech_stock_channel.group_reservation_manager
+msgid ""
+"Can cancel the reservation of a transfer when the reservations are locked."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__channel_id
+msgid "Channel"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_res_partner__stock_channel_id
+#: model:ir.model.fields,help:deltatech_stock_channel.field_res_users__stock_channel_id
+msgid ""
+"Channel proposed on the orders of the customer, before the channel of the "
+"sales team."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_crm_team__stock_channel_id
+msgid ""
+"Channel proposed on the orders of the team, when the customer does not have "
+"one."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.actions.act_window,help:deltatech_stock_channel.action_stock_channel
+msgid "Choose the locations each sales channel can reserve from, in order."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__company_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.actions.act_window,help:deltatech_stock_channel.action_stock_channel
+msgid "Create a stock channel"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__create_uid
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__create_date
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_crm_team__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_company__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_partner__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_forecasted_product_product__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_move__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_quant__display_name
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_rule__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__exclusive
+msgid "Exclusive"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__stock_channel_free_qty
+msgid "Free in Channel"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_sale_order_line__stock_channel_free_qty
+msgid ""
+"Free stock in the locations of the channel, in the unit of measure of the "
+"line."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_crm_team__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_product_product__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_company__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_partner__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_forecasted_product_product__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_move__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_picking__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_quant__id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_rule__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__write_uid
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__write_date
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__location_id
+msgid "Location"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__line_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+msgid "Locations"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_company__stock_reservation_lock
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_config_settings__stock_reservation_lock
+msgid "Lock Reservations"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__name
+msgid "Name"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields.selection,name:deltatech_stock_channel.selection__res_company__stock_reservation_lock__none
+msgid "No"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.res_config_settings_view_form
+msgid ""
+"Only a reservation administrator can cancel the reservation of a transfer"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_product_product
+msgid "Product Variant"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:res.groups,name:deltatech_stock_channel.group_reservation_manager
+msgid "Reservation administrator"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/stock_picking.py:0
+msgid "Reservation cancelled by %s"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_crm_team
+msgid "Sales Team"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__block_sale
+msgid "Sell Only the Channel Stock"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel__sequence
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_channel_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_crm_team__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_partner__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_res_users__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_move__stock_channel_id
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_stock_picking__stock_channel_id
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.sale_order_view_search
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_picking_view_search
+msgid "Stock Channel"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_channel_line
+msgid "Stock Channel Location"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order_line__stock_channel_short
+msgid "Stock Channel Short"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,field_description:deltatech_stock_channel.field_sale_order__stock_channel_shortage
+msgid "Stock Channel Shortage"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.actions.act_window,name:deltatech_stock_channel.action_stock_channel
+#: model:ir.ui.menu,name:deltatech_stock_channel.menu_stock_channel
+msgid "Stock Channels"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_move
+msgid "Stock Move"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_forecasted_product_product
+msgid "Stock Replenishment Report"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_rule
+msgid "Stock Rule"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/sale_order.py:0
+msgid ""
+"The channel %(channel)s does not have enough free stock for the order %(order)s:\n"
+"%(products)s"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+msgid ""
+"The deliveries of the channel reserve only from these locations, in this "
+"order."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_sale_order__stock_channel_id
+msgid ""
+"The deliveries of the order reserve only from the locations of the channel."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields,help:deltatech_stock_channel.field_stock_channel_line__exclusive
+msgid ""
+"The other channels and the transfers without a channel do not reserve from "
+"this location."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/stock_picking.py:0
+msgid ""
+"The reservation is locked: %s. Ask a reservation administrator to cancel it."
+msgstr ""
+
+#. module: deltatech_stock_channel
+#. odoo-python
+#: code:addons/deltatech_stock_channel/models/sale_order.py:0
+msgid "The stock channel of a confirmed order cannot be changed: %s"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model,name:deltatech_stock_channel.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model:ir.model.fields.selection,name:deltatech_stock_channel.selection__res_company__stock_reservation_lock__channel
+msgid "Transfers with a stock channel"
+msgstr ""
+
+#. module: deltatech_stock_channel
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_channel.stock_channel_view_form
+msgid "e.g. Online shop"
+msgstr ""
