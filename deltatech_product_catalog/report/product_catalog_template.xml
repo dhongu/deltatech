@@ -67,7 +67,7 @@
                                     <strong>Address:</strong>
                                     <address
                                         t-field="res_company.partner_id"
-                                        t-options='{"widget": "contact", "fields": ["address","phone", "fax"], "no_marker": false, "no_tag_br": true}'
+                                        t-options='{"widget": "contact", "fields": ["address","phone", "fax"], "no_marker": true, "no_tag_br": true}'
                                     />
                                 </div>
                             </div>
