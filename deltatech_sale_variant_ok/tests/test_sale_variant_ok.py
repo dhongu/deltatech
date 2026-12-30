@@ -1,9 +1,12 @@
 # © 2026 Terrabit
 # See README.rst file on addons root folder for license details
 
+from unittest.mock import patch
+
 from odoo.exceptions import ValidationError
 from odoo.fields import Command
 from odoo.tests import tagged
+from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.deltatech_product_variant_ok.tests.test_product_variant_ok import VariantOkCommon
 
@@ -19,6 +22,16 @@ class TestSaleVariantOk(VariantOkCommon):
         return self.env["sale.order"].create(
             {"partner_id": self.partner.id, "order_line": [Command.create({"product_id": product.id})]}
         )
+
+    def _search_like_client(self, field_name, name="T-shirt"):
+        """Search on an order line field with the domain that the web client receives and evaluates"""
+        description = self.env["sale.order.line"].fields_get([field_name], ["domain", "relation"])[field_name]
+        domain = description["domain"]
+        if isinstance(domain, str):
+            # `order_is_rental` is used by the domain of sale_renting
+            domain = safe_eval(domain, {"company_id": self.env.company.id, "order_is_rental": False})
+        found = self.env[description["relation"]].name_search(name, domain, limit=None)
+        return self.env[description["relation"]].browse(record_id for record_id, _name in found)
 
     def test_new_line_refused(self):
         self.small.variant_sale_ok = False
@@ -44,10 +57,34 @@ class TestSaleVariantOk(VariantOkCommon):
         variants = self.template.product_variant_ids
         Product = self.env["product.product"]
         order = self._create_order(self.medium)
-        domain = order.order_line._fields["product_id"].domain(order.order_line)
-        self.assertEqual(variants.filtered_domain(domain), self.medium | self.large)
+        self.assertEqual(self._search_like_client("product_id") & variants, self.medium | self.large)
         found = Product.search(order._get_product_catalog_domain()) & variants
         self.assertEqual(found, self.medium | self.large)
+
+    def test_search_product_template(self):
+        """The Product column of the order searches templates, which do not have the checkbox of the variant"""
+        self.small.variant_sale_ok = False
+        self.assertIn(self.template, self._search_like_client("product_template_id"))
+        self.template.product_variant_ids.variant_sale_ok = False
+        self.assertNotIn(self.template, self._search_like_client("product_template_id"))
+        self.medium.variant_sale_ok = True
+        self.assertIn(self.template, self._search_like_client("product_template_id"))
+
+    def test_search_keeps_company_check(self):
+        other_company = self.env["res.company"].create({"name": "Other company"})
+        self.template.company_id = other_company
+        self.assertNotIn(self.template, self._search_like_client("product_template_id"))
+        self.assertFalse(self._search_like_client("product_id") & self.template.product_variant_ids)
+
+    def test_search_with_string_domain(self):
+        """Other modules, such as sale_renting, return the standard domain as a string"""
+        self.small.variant_sale_ok = False
+        with patch.object(
+            self.registry["sale.order.line"], "_domain_product_id", lambda self: "[('sale_ok', '=', True)]"
+        ):
+            variants = self._search_like_client("product_id") & self.template.product_variant_ids
+            self.assertEqual(variants, self.medium | self.large)
+            self.assertIn(self.template, self._search_like_client("product_template_id"))
 
     def test_configurator_starts_on_sellable_variant(self):
         combination = self.small.product_template_attribute_value_ids
