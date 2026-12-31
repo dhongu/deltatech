@@ -119,9 +119,10 @@ class TestProductChatterUnlink(TransactionCase):
         self.assertIn("Edited", str(message.body))
 
     def test_write_content_other_models_not_restricted(self):
-        self.user.group_ids = [(4, self.env.ref("base.group_partner_manager").id)]
-        partner = self.env["res.partner"].create({"name": "Chatter Partner"})
-        message = partner.with_user(self.user).message_post(body="Hello", message_type="comment")
+        # not a partner: with account installed, editing its messages runs the accounting audit-log
+        # check, which needs read access on the journal entries
+        category = self.env["product.category"].create({"name": "Chatter Category"})
+        message = category.with_user(self.user).message_post(body="Hello", message_type="comment")
         message.with_user(self.user).write({"body": "Edited"})
         self.assertIn("Edited", str(message.body))
 
