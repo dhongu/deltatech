@@ -6,7 +6,7 @@
     "name": "UoM UNECE Codes",
     "summary": "Editable UNECE Rec 20/21 code on each unit of measure",
     "version": "20.0.1.0.2",
-    "author": "Terrabit,Dorin Hongu",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Administration",
     "depends": ["account", "account_edi_ubl_cii"],

@@ -2,7 +2,7 @@
     "name": "Partner Merge in Bulk",
     "summary": "Find probably duplicated partners, and merge those on the same VAT number in bulk, in minutes",
     "version": "20.0.1.2.2",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "maintainers": ["dhongu"],

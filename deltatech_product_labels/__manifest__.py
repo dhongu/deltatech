@@ -5,7 +5,7 @@
     "name": "Product Labels",
     "version": "20.0.1.4.0",
     "category": "Stock",
-    "author": "Terrabit, Dorin Hongu",
+    "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "summary": "Print product and lot labels from products, sale orders and transfers",
