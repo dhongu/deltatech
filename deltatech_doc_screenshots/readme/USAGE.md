@@ -53,6 +53,18 @@ Framing: `capture_screenshots(..., viewport=(1920, 950))` by default, wide enoug
 options: `full`, `wait`, `click_btn`, `click_tab`, `unfold_report`, `eval` (custom JS), `settle`
 (pause in ms).
 
+**Product photos.** Give demo products a real photo, not a shape drawn with PIL:
+
+```python
+from odoo.addons.deltatech_doc_screenshots.tests.product_photos import product_photo
+
+cls.env["product.template"].create({"name": "Lampă de birou", "image_1920": product_photo("lamp")})
+```
+
+`product_photo_keys()` lists the available photos; pick one that matches the product name. When the
+test needs a defect (watermark, specks, off-centre product), get the PIL image with
+`product_image(key)`, draw the defect on it and encode it with `encode_image(image)`.
+
 **Animated demo (GIF).** `capture_gif(steps, name="demo.gif")` records a flow as an animated GIF
 for the Apps Store page: a simulated cursor glides to each target and shows a ring on click, text
 is typed letter by letter and captions run at the bottom like film subtitles. The GIF opens with a slide
