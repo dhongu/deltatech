@@ -69,7 +69,7 @@ def product_image(key, size=1000):
         raise ValueError(f"Unknown product photo {key!r}. Available: {', '.join(product_photo_keys())}")
     image = Image.open(io.BytesIO(data)).convert("RGBA")
     scale = size / max(image.size)
-    image = image.resize([max(1, round(side * scale)) for side in image.size], Image.Resampling.LANCZOS)
+    image = image.resize([max(1, round(side * scale)) for side in image.size], Image.LANCZOS)
     canvas = Image.new("RGB", (size, size), "white")
     canvas.paste(image, ((size - image.width) // 2, (size - image.height) // 2), image)
     return canvas
