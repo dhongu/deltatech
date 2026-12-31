@@ -138,6 +138,21 @@ Odoo creează o factură ciornă cu marfa livrată și cu serviciul.
 
 ![Asistentul de facturare deschis din comanda Terra Construct SRL: este selectată opțiunea Factură normală, iar butonul Creează ciornă este încadrat](../static/description/07_asistent_facturare.png)
 
+### Pasul 8 — Aplicați o reducere pe toate liniile (opțional)
+
+Reducerea se aplică de regulă pe ofertă, înainte de confirmare. Butonul **Reducere** apare doar dacă opțiunea
+**Reduceri** este activă în **Vânzări → Configurare → Setări**, secțiunea **Prețuri**.
+
+1. Deschideți oferta și apăsați **Reducere**, sub liniile ofertei.
+2. Completați procentul, de exemplu 10, și selectați **Pe toate liniile de comandă**. Apoi apăsați **Aplică**.
+
+![Asistentul Reducere deschis din oferta Agro Prod SRL: procentul este 10, este selectată opțiunea Pe toate liniile de comandă, iar butonul Aplică este încadrat](../static/description/08_reducere_toate_liniile.png)
+
+Odoo completează reducerea pe fiecare linie. Verificați că marfa și serviciul au același procent. Linia de
+transport nu primește reducerea, la fel ca în Odoo standard.
+
+![Oferta pentru Terra Construct SRL după reducere: Centrală termică 24 kW și Montaj centrală au ambele reducerea 10, iar totalul este 5.227,20 lei](../static/description/09_reducere_aplicata.png)
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile (Dr/Cr) și nu schimbă conținutul facturii. Notele facturii și ale
@@ -167,7 +182,7 @@ Modulul nu are legătură cu declarațiile fiscale.
 - [ ] Comanda doar cu marfă nelivrată este **Nimic de facturat**.
 - [ ] Comanda cu marfă cu politica **Cantități comandate** este **De facturat** înainte de livrare.
 - [ ] Factura creată după livrare conține marfa livrată și serviciul.
-- [ ] Reducerea **Pe toate liniile de comandă** apare pe marfă, dar nu și pe servicii (vezi secțiunea 9).
+- [ ] Reducerea **Pe toate liniile de comandă** apare și pe marfă, și pe servicii (Pasul 8).
 
 ## 9. Mesaje de eroare frecvente
 
@@ -180,7 +195,6 @@ Modulul nu afișează mesaje de eroare proprii. Situațiile întâlnite în prac
 | Livrarea a fost anulată, iar comanda rămâne **Nimic de facturat** | Marfa rămâne pe comandă cu cantitatea livrată 0 | Dacă marfa nu se mai livrează, puneți cantitatea ei pe 0 în comandă |
 | Restul mărfii este în așteptare, iar un serviciu adăugat ulterior nu trece comanda în **De facturat** | Marfa livrată este deja facturată, deci singura linie de facturat este serviciul | Așteptați livrarea restului sau creați factura din butonul gri |
 | Factura conține doar serviciul | Factura a fost creată din butonul gri, înainte de livrare | Dacă factura este ciornă, ștergeți factura și reluați facturarea după livrare. Dacă este confirmată, facturați separat marfa după livrare |
-| Reducerea **Pe toate liniile de comandă** nu se aplică la servicii | Modulul exclude serviciile din liniile care se pot factura singure, iar asistentul **Reducere** folosește aceeași regulă | Completați manual reducerea pe liniile de servicii |
 
 ## 10. Capturi de ecran
 
@@ -192,7 +206,9 @@ Capturile sunt în `static/description/`, în ordinea pașilor:
 4. `04_livrare_validata.png` — transferul validat;
 5. `05_comanda_marfa_livrata.png` — comanda mixtă după livrare;
 6. `06_comenzi_de_facturat.png` — lista **Comenzi de facturat**;
-7. `07_asistent_facturare.png` — asistentul de facturare.
+7. `07_asistent_facturare.png` — asistentul de facturare;
+8. `08_reducere_toate_liniile.png` — asistentul de reducere pe ofertă;
+9. `09_reducere_aplicata.png` — reducerea aplicată pe marfă și pe serviciu.
 
 Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
 `deltatech_doc_screenshots`), în română, pe compania „RO Company”. Folosiți o bază nouă, fără date demo:
@@ -208,7 +224,6 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
 - Păstrați tabelul din secțiunea 4: el arată exact unde diferă modulul de Odoo standard.
 - Explicați că modulul schimbă starea comenzii și nu blochează facturarea.
 - Precizați condiția **Cantități livrate** de pe marfă; fără ea, modulul nu are efect.
-- Menționați efectul asupra reducerii **Pe toate liniile de comandă**.
 
 ---
 

@@ -4,7 +4,8 @@
 # Capturi de ecran în RO pentru fișa consultant „Starea de facturare a comenzilor cu servicii".
 #
 # Seedează patru comenzi confirmate: două mixte (marfă + montaj), una cu marfa nelivrată și una cu
-# marfa livrată, o comandă doar cu servicii și una doar cu marfă nelivrată.
+# marfa livrată, o comandă doar cu servicii și una doar cu marfă nelivrată. Pentru reducere, două
+# oferte mixte: una fără reducere și una cu 10% pe toate liniile.
 #
 # Captura transferului cere aplicația Inventar, deci baza se pregătește cu `sale_stock`:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
@@ -19,6 +20,19 @@ try:
     from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
 except ImportError:
     ScreenshotCase = None
+
+# Deschide asistentul de reducere din ofertă și completează 10% pe toate liniile
+DISCOUNT_WIZARD_JS = """(async () => {
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    document.querySelector("button[name='action_open_discount_wizard']").click();
+    await sleep(2000);
+    document.querySelector(".modal input[data-value='sol_discount']").click();
+    await sleep(300);
+    const input = document.querySelector(".modal div[name='discount_percentage'] input");
+    input.value = "10";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+})()"""
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
@@ -64,17 +78,28 @@ class TestSaleInvoiceStatusScreenshots(ScreenshotCase or object):
         cls.pricelist = env["product.pricelist"].create(
             {"name": "Listă de prețuri RON", "currency_id": env.company.currency_id.id}
         )
+        # butonul Reducere de sub linii cere opțiunea de reduceri pe linie
+        env.ref("base.group_user")._apply_group(env.ref("sale.group_discount_per_so_line"))
         cls.order_waiting = cls._order(agro, cls.goods | cls.service)
         cls.order_delivered = cls._order(terra, cls.goods | cls.service)
         cls.order_service = cls._order(casa, cls.service)
         cls.order_goods = cls._order(casa, cls.goods)
+        cls.quotation = cls._order(agro, cls.goods | cls.service, confirm=False)
+        cls.quotation_discounted = cls._order(terra, cls.goods | cls.service, confirm=False)
+        env["sale.order.discount"].create(
+            {
+                "sale_order_id": cls.quotation_discounted.id,
+                "discount_type": "sol_discount",
+                "discount_percentage": 0.1,
+            }
+        ).action_apply_discount()
         cls.picking = cls.order_delivered.picking_ids
         cls.picking.move_ids.write({"quantity": 1, "picked": True})
         cls.picking.button_validate()
         env.flush_all()
 
     @classmethod
-    def _order(cls, partner, products):
+    def _order(cls, partner, products, confirm=True):
         order = cls.env["sale.order"].create(
             {
                 "partner_id": partner.id,
@@ -87,7 +112,8 @@ class TestSaleInvoiceStatusScreenshots(ScreenshotCase or object):
                 ],
             }
         )
-        order.action_confirm()
+        if confirm:
+            order.action_confirm()
         return order
 
     def _form_url(self, record):
@@ -140,6 +166,27 @@ class TestSaleInvoiceStatusScreenshots(ScreenshotCase or object):
                 "eval_wait": 2500,
                 "highlight": [".modal div[name='advance_payment_method']", ".modal button[name='create_invoices']"],
             },
+            {
+                "url": self._form_url(self.quotation),
+                "name": "08_reducere_toate_liniile.png",
+                "wait": ".o_form_view",
+                "eval": DISCOUNT_WIZARD_JS,
+                "eval_wait": 800,
+                "highlight": [
+                    ".modal div[name='discount_percentage']",
+                    ".modal div[name='discount_type']",
+                    ".modal button[name='action_apply_discount']",
+                ],
+            },
+            {
+                "url": self._form_url(self.quotation_discounted),
+                "name": "09_reducere_aplicata.png",
+                "wait": ".o_form_view",
+                "highlight": [
+                    ".o_data_row:nth-child(1) td[name='discount']",
+                    ".o_data_row:nth-child(2) td[name='discount']",
+                ],
+            },
         ]
 
     def test_capture_fise(self):
@@ -147,4 +194,5 @@ class TestSaleInvoiceStatusScreenshots(ScreenshotCase or object):
         self.assertEqual(self.order_delivered.invoice_status, "to invoice")
         self.assertEqual(self.order_service.invoice_status, "to invoice")
         self.assertEqual(self.order_goods.invoice_status, "no")
+        self.assertEqual(self.quotation_discounted.order_line.mapped("discount"), [10.0, 10.0])
         self.capture_screenshots(self._shots())

@@ -89,10 +89,9 @@ class TestSaleInvoiceStatus(TransactionCase):
         #     consu_line._can_be_invoiced_alone(), "Consumable line without delivery should not be invoiceable alone"
         # )
 
-        # Service line should be invoiceable alone (unless the custom logic changes it, but usually services are)
-        # However, if the user logic is "only when a delivered product exists, the invoice status will be to invoice"
-        # it might affect services too. But for now I'll stick to testing both existence.
-        self.assertFalse(service_line._can_be_invoiced_alone(), "Service line should be invoiceable alone by default")
+        # The module changes the order status only: the standard hook keeps its answer for services,
+        # because the discount wizard uses it too
+        self.assertTrue(service_line._can_be_invoiced_alone(), "Service line keeps the standard answer")
 
         # Now deliver consu
         consu_line.qty_delivered = 5.0
@@ -215,3 +214,50 @@ class TestSaleInvoiceStatus(TransactionCase):
         )
         self.assertEqual(service_line.invoice_status, "to invoice", "Service line should still be 'to invoice'")
         self.assertEqual(sale_order.invoice_status, "to invoice", "Order should be 'to invoice' after delivery")
+
+    def _create_order(self, *products, confirm=True):
+        order = self.env["sale.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "order_line": [(0, 0, {"product_id": product.id, "product_uom_qty": 10.0}) for product in products],
+            }
+        )
+        if confirm:
+            order.action_confirm()
+        return order
+
+    def test_mixed_order_waits_for_delivery(self):
+        order = self._create_order(self.product_consu, self.product_service)
+        self.assertEqual(order.invoice_status, "no")
+
+        order.order_line[0].qty_delivered = 4.0
+        self.assertEqual(order.invoice_status, "to invoice")
+
+    def test_mixed_order_goods_on_ordered_quantities(self):
+        self.product_consu.invoice_policy = "order"
+        order = self._create_order(self.product_consu, self.product_service)
+        self.assertEqual(order.invoice_status, "to invoice")
+
+    def test_services_only_one_waits_for_delivery(self):
+        service_delivery = self.env["product.product"].create(
+            {"name": "Service on delivery", "type": "service", "invoice_policy": "delivery"}
+        )
+        order = self._create_order(self.product_service, service_delivery)
+        self.assertEqual(order.invoice_status, "no")
+
+    def test_delivery_line_does_not_make_order_invoiceable(self):
+        """The native exclusion of the delivery line is still applied"""
+        order = self._create_order(self.product_consu, self.product_service)
+        order.order_line[1].is_delivery = True
+        self.assertEqual(order.invoice_status, "no")
+
+    def test_discount_on_all_lines_includes_services(self):
+        order = self._create_order(self.product_consu, self.product_service, confirm=False)
+        self.env["sale.order.discount"].create(
+            {
+                "sale_order_id": order.id,
+                "discount_type": "sol_discount",
+                "discount_percentage": 0.1,
+            }
+        ).action_apply_discount()
+        self.assertEqual(order.order_line.mapped("discount"), [10.0, 10.0])
