@@ -6,7 +6,7 @@
     "name": "Partner GLN",
     "summary": "Partner Global Location Number",
     "version": "19.0.1.2.0",
-    "author": "Terrabit,Dorin Hongu",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Administration",
     "depends": ["account_add_gln"],

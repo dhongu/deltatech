@@ -6,7 +6,7 @@
     "name": "Stock Orderpoint Qty Multiple",
     "summary": "Restore the 'Multiple Quantity' rounding on reordering rules removed in Odoo 19",
     "version": "19.0.1.0.6",
-    "author": "Terrabit",
+    "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Inventory",
     "license": "LGPL-3",

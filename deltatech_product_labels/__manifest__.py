@@ -5,7 +5,7 @@
     "name": "Product Labels",
     "version": "19.0.1.4.0",
     "category": "Stock",
-    "author": "Terrabit, Dorin Hongu",
+    "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "maintainers": ["dhongu", "danila12"],
