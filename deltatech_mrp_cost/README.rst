@@ -57,6 +57,13 @@ orders.
 Changelog
 =========
 
+20.0.2.0.10 (2026-12-30)
+------------------------
+
+- Fixed the Romanian translation: spelling of the labels *Net Salary
+  Rate* and *Utility Consumption*, the missing translation of *Duration*
+  and a broken tag in the label *Overhead Amount* of the printed order.
+
 20.0.2.0.9 (2026-12-05)
 -----------------------
 
