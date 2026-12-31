@@ -30,14 +30,13 @@ class WebsiteSaleAlternativeLink(WebsiteSale):
         ProductTemplate = self.env["product.template"]
         product = ProductTemplate.search([("default_code", "=", code)], limit=1)
         if product:
-            # In 20.0 `product()` redirects (301) to the canonical product URL whenever the
-            # requested path differs from `product.website_url`, so the code link ends on
-            # /shop/<slug>.
-            return self.product(product, **kwargs)
+            # `product()` redirects only the deprecated /shop/product/ and category paths, so
+            # the redirect to the canonical product URL is built here.
+            query = request.httprequest.args.to_dict(flat=False)
+            return request.redirect(product._get_product_url(query), code=301)
         # On a template with several variants the code is only set on the variants (the
         # template default_code is False): open the template with the variant carrying that
-        # code selected. `product()` would drop an `attribute_values` kwarg in its canonical
-        # redirect, so the redirect is built here with the 20.0 attribute query params.
+        # code selected, through the 20.0 attribute query params.
         product = ProductTemplate.search([("product_variant_ids.default_code", "=", code)], limit=1)
         if not product:
             raise request.not_found()

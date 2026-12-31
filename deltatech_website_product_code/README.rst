@@ -156,6 +156,16 @@ signed-in users.
 Changelog
 =========
 
+20.0.1.3.9 (2026-12-31)
+-----------------------
+
+- Fix: ``/shop/product-code/<code>`` showed the product under the code
+  link instead of redirecting to the product address, so the same page
+  answered at two addresses. Since a December 2026 Odoo update,
+  ``website_sale`` redirects only its own old ``/shop/product/...`` and
+  category links; the module now sends the 301 redirect itself and keeps
+  the query params of the link.
+
 20.0.1.3.8 (2026-12-10)
 -----------------------
 
