@@ -167,7 +167,7 @@ Modulul nu are legătură cu declarațiile fiscale.
 - [ ] Comanda doar cu marfă nelivrată este **Nimic de facturat**.
 - [ ] Comanda cu marfă cu politica **Cantități comandate** este **De facturat** înainte de livrare.
 - [ ] Factura creată după livrare conține marfa livrată și serviciul.
-- [ ] Reducerea **Pe toate liniile de comandă** apare pe marfă, dar nu și pe servicii (vezi secțiunea 9).
+- [ ] Reducerea **Pe toate liniile de comandă** apare și pe marfă, și pe servicii.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -180,7 +180,6 @@ Modulul nu afișează mesaje de eroare proprii. Situațiile întâlnite în prac
 | Livrarea a fost anulată, iar comanda rămâne **Nimic de facturat** | Marfa rămâne pe comandă cu cantitatea livrată 0 | Dacă marfa nu se mai livrează, puneți cantitatea ei pe 0 în comandă |
 | Restul mărfii este în așteptare, iar un serviciu adăugat ulterior nu trece comanda în **De facturat** | Marfa livrată este deja facturată, deci singura linie de facturat este serviciul | Așteptați livrarea restului sau creați factura din butonul gri |
 | Factura conține doar serviciul | Factura a fost creată din butonul gri, înainte de livrare | Dacă factura este ciornă, ștergeți factura și reluați facturarea după livrare. Dacă este confirmată, facturați separat marfa după livrare |
-| Reducerea **Pe toate liniile de comandă** nu se aplică la servicii | Modulul exclude serviciile din liniile care se pot factura singure, iar asistentul **Reducere** folosește aceeași regulă | Completați manual reducerea pe liniile de servicii |
 
 ## 10. Capturi de ecran
 
@@ -208,7 +207,6 @@ Capturile sunt generate automat din `tests/test_screenshots.py` (mixinul `Screen
 - Păstrați tabelul din secțiunea 4: el arată exact unde diferă modulul de Odoo standard.
 - Explicați că modulul schimbă starea comenzii și nu blochează facturarea.
 - Precizați condiția **Cantități livrate** de pe marfă; fără ea, modulul nu are efect.
-- Menționați efectul asupra reducerii **Pe toate liniile de comandă**.
 
 ---
 
