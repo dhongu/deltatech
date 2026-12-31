@@ -1,0 +1,539 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_expenses_pos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 08:57+0000\n"
+"PO-Revision-Date: 2026-12-30 08:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1?0:(((n%100>19)||((n%100==0)&&(n!=0)))?2:1));\n"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "A cashier cannot give an advance to themselves."
+msgstr "Un casier nu își poate da singur un avans."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Advance"
+msgstr "Avans"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_journal_id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_journal_id
+msgid "Advances Journal (542)"
+msgstr "Jurnal de avansuri (542)"
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.res_config_settings_view_form
+msgid "All categories"
+msgstr "Toate categoriile"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Amount"
+msgstr "Sumă"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_document_required
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_document_required
+msgid ""
+"An expense is paid only with its receipt attached. The document is optional "
+"for advances."
+msgstr ""
+"O cheltuială se plătește doar cu bonul atașat. La avansuri documentul este "
+"opțional."
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.expenses_pos_category_view_search
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Attach the receipt of the expense."
+msgstr "Atașați bonul cheltuielii."
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Attach the receipt to continue."
+msgstr "Atașați bonul ca să continuați."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Tranzacție bancară"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/account_bank_statement_line.py:0
+msgid "Cancelled: the cash move was deleted from the session %s."
+msgstr "Anulat: mișcarea de numerar a fost ștearsă din sesiunea %s."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_settlement_journal_id
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_settlement_journal_id
+msgid ""
+"Cash journal in which the accountant records what the employee returns or "
+"still receives when the expense report is validated. Choose the main cash "
+"register, because the journal of the point of sale is counted at the closing"
+" of its session. Empty = the cash journal of the point of sale."
+msgstr ""
+"Jurnalul de casă în care se înregistrează, la validarea decontului, ce "
+"restituie sau ce mai primește angajatul. Alegeți casieria centrală, pentru "
+"că jurnalul punctului de vânzare se numără la închiderea sesiunii. Gol = "
+"jurnalul de numerar al punctului de vânzare."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_category_ids
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_category_ids
+msgid "Categories available in this point of sale. Empty = all of them."
+msgstr "Categoriile disponibile în acest punct de vânzare. Gol = toate."
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Category"
+msgstr "Categorie"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Choose an expense category."
+msgstr "Alegeți o categorie de cheltuieli."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Choose the employee who receives the money."
+msgstr "Alegeți angajatul care primește banii."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.actions.act_window,help:deltatech_expenses_pos.action_expenses_pos_category
+msgid "Create an expense category"
+msgstr "Creați o categorie de cheltuieli"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__create_date
+msgid "Created on"
+msgstr "Creat pe"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Description"
+msgstr "Descriere"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Discard"
+msgstr "Renunță"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_session__display_name
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_document_required
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_document_required
+msgid "Document Required"
+msgstr "Document obligatoriu"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_cash_out_advance
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_advance
+msgid "Employee Advances"
+msgstr "Avansuri către angajați"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Employee advances are not allowed in this point of sale."
+msgstr "Avansurile către angajați nu sunt permise în acest punct de vânzare."
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Employee who receives the money"
+msgstr "Angajatul care primește banii"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Expense"
+msgstr "Cheltuială"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__expense_account_id
+msgid "Expense Account"
+msgstr "Cont de cheltuieli"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_category_ids
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_category_ids
+#: model:ir.ui.menu,name:deltatech_expenses_pos.menu_expenses_pos_category
+msgid "Expense Categories"
+msgstr "Categorii de cheltuieli"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/burger_menu.xml:0
+msgid "Expense from Drawer"
+msgstr "Cheltuială din sertar"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Expense from the Cash Drawer"
+msgstr "Cheltuială din sertarul casei"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_deltatech_expenses_deduction
+msgid "Expenses Deduction"
+msgstr "Decont de cheltuieli"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Expenses are paid only from a cash journal in %(currency)s."
+msgstr ""
+"Cheltuielile se plătesc doar dintr-un jurnal de numerar în %(currency)s."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_cash_out
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.res_config_settings_view_form
+msgid "Expenses from the Cash Drawer"
+msgstr "Cheltuieli din sertarul casei"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "Fill in the description."
+msgstr "Completați descrierea."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_session__id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_cash_out_limit
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_limit
+msgid "Internal limit for one payment. 0 = no limit."
+msgstr "Limită internă pentru o plată. 0 = fără limită."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_settlement_journal_id
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_settlement_journal_id
+msgid "Journal of the Differences"
+msgstr "Jurnalul diferențelor"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_journal_id
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_journal_id
+msgid "Journal with the account 542. Empty = the first one of the company."
+msgstr "Jurnalul cu contul 542. Gol = primul al companiei."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_pos_config__expenses_cash_out_limit
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_limit
+msgid "Limit per Payment"
+msgstr "Limită pe plată"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "No expense category is set up."
+msgstr "Nu este configurată nicio categorie de cheltuieli."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid ""
+"Only the user of the session or a POS manager can pay expenses from the cash"
+" drawer."
+msgstr ""
+"Doar utilizatorul sesiunii sau un manager POS poate plăti cheltuieli din "
+"sertarul casei."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_cash_line_id
+msgid "POS Cash Move"
+msgstr "Mișcare de numerar POS"
+
+#. module: deltatech_expenses_pos
+#: model:ir.actions.act_window,name:deltatech_expenses_pos.action_expenses_pos_category
+msgid "POS Expense Categories"
+msgstr "Categorii de cheltuieli POS"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_deltatech_expenses_pos_category
+msgid "POS Expense Category"
+msgstr "Categorie de cheltuieli POS"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_session_name
+msgid "Paid from the POS Session"
+msgstr "Plătit din sesiunea POS"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_receipt
+msgid "Paid on a Receipt"
+msgstr "Plătit pe bază de bon"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Pay"
+msgstr "Plătește"
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.res_config_settings_view_form
+msgid "Pay small expenses and employee advances from the cash drawer"
+msgstr ""
+"Plata cheltuielilor mici și a avansurilor către angajați din sertarul casei"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Configurare punct de vânzare"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model,name:deltatech_expenses_pos.model_pos_session
+msgid "Point of Sale Session"
+msgstr "Sesiune punct de vânzare"
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "Receipt or document (image or PDF)"
+msgstr "Bon sau document (imagine sau PDF)"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__sequence
+msgid "Sequence"
+msgstr "Secvență"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_config.py:0
+msgid ""
+"Set the advances journal (542) in the settings of the point of sale %s."
+msgstr ""
+"Alegeți jurnalul de avansuri (542) în setările punctului de vânzare %s."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_deltatech_expenses_pos_category__needs_deduction
+msgid ""
+"The accounts paid directly from the cash register (612, 613, 622-626, 628) "
+"are posted at once. The other ones, such as materials or repairs, go through"
+" an expense report of the employee (542), validated by the accountant."
+msgstr ""
+"Conturile plătite direct din casă (612, 613, 622-626, 628) se înregistrează "
+"imediat. Celelalte, de exemplu materialele sau reparațiile, trec printr-un "
+"decont al angajatului (542), validat de contabil."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/expenses_deduction.py:0
+msgid ""
+"The advance of the expense report %(number)s was paid from the POS session "
+"%(session)s. Its amount, date, employee and account must stay the same as on"
+" the cash move: %(amount)s, %(date)s, %(employee)s."
+msgstr ""
+"Avansul decontului %(number)s a fost plătit din sesiunea POS %(session)s. "
+"Suma, data, angajatul și contul trebuie să rămână ca pe mișcarea de numerar:"
+" %(amount)s, %(date)s, %(employee)s."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The amount must be greater than zero."
+msgstr "Suma trebuie să fie mai mare decât zero."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/account_bank_statement_line.py:0
+msgid ""
+"The cash move cannot be deleted: its expense report %s is already validated."
+" Invalidate the expense report first."
+msgstr ""
+"Mișcarea de numerar nu se poate șterge: decontul ei, %s, este deja validat. "
+"Invalidați întâi decontul."
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.actions.act_window,help:deltatech_expenses_pos.action_expenses_pos_category
+msgid ""
+"The cashier chooses the category, and the category gives the expense "
+"account."
+msgstr "Casierul alege categoria, iar categoria dă contul de cheltuieli."
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.esm.js:0
+msgid "The document is larger than 10 MB."
+msgstr "Documentul are peste 10 MB."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The document must be an image or a PDF file."
+msgstr "Documentul trebuie să fie o imagine sau un PDF."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The employee %s does not have a work contact."
+msgstr "Angajatul %s nu are un contact de serviciu."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The limit for one payment from this cash drawer is %s."
+msgstr "Limita unei plăți din acest sertar este %s."
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "The limit for one payment is"
+msgstr "Limita unei plăți este"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_config.py:0
+msgid "The limit of a payment from the cash drawer cannot be negative."
+msgstr "Limita unei plăți din sertarul casei nu poate fi negativă."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_deltatech_expenses_deduction__pos_receipt
+msgid ""
+"The money was paid from the POS on a receipt already brought by the "
+"employee, so it is not an unjustified advance."
+msgstr ""
+"Banii au fost plătiți din POS pentru un bon deja adus de angajat, deci nu "
+"sunt un avans nejustificat."
+
+#. module: deltatech_expenses_pos
+#. odoo-javascript
+#: code:addons/deltatech_expenses_pos/static/src/expense_cash_out_popup.xml:0
+msgid "The receipt has the VAT code of our company"
+msgstr "Bonul are codul de TVA al firmei noastre"
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid ""
+"The receipt has the VAT code of the company, but the category %s has no VAT."
+" Check the VAT of the line before validating."
+msgstr ""
+"Bonul are codul de TVA al firmei, dar categoria %s nu are TVA. Verificați "
+"TVA-ul liniei înainte de validare."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "The session %s is not open."
+msgstr "Sesiunea %s nu este deschisă."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_cash_out_advance
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out_advance
+msgid ""
+"The user of the session can also give cash advances (542) to employees."
+msgstr ""
+"Utilizatorul sesiunii poate da și avansuri de numerar (542) angajaților."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_pos_config__expenses_cash_out
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_res_config_settings__pos_expenses_cash_out
+msgid "The user of the session can pay small expenses from the cash drawer."
+msgstr "Utilizatorul sesiunii poate plăti cheltuieli mici din sertarul casei."
+
+#. module: deltatech_expenses_pos
+#. odoo-python
+#: code:addons/deltatech_expenses_pos/models/pos_session.py:0
+msgid "There is no cash payment method for this PoS Session"
+msgstr "Sesiunea POS nu are o metodă de plată în numerar"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__needs_deduction
+msgid "Through Expense Report"
+msgstr "Prin decont"
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,help:deltatech_expenses_pos.field_deltatech_expenses_pos_category__tax_ids
+msgid "Used only for the receipts with the VAT code of the company."
+msgstr "Se folosește doar la bonurile cu codul de TVA al firmei."
+
+#. module: deltatech_expenses_pos
+#: model:ir.model.fields,field_description:deltatech_expenses_pos.field_deltatech_expenses_pos_category__tax_ids
+msgid "VAT"
+msgstr "TVA"
+
+#. module: deltatech_expenses_pos
+#: model_terms:ir.ui.view,arch_db:deltatech_expenses_pos.expenses_pos_category_view_list
+msgid "e.g. Taxi"
+msgstr "ex. Taxi"

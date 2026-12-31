@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_expenses_pos_category_pos_user,expenses.pos.category pos user,deltatech.expenses.pos.category,point_of_sale.group_pos_user,r,
+access_expenses_pos_category_readonly,expenses.pos.category accounting readonly,deltatech.expenses.pos.category,account.group_account_readonly,r,
+access_expenses_pos_category_accountant,expenses.pos.category accountant,deltatech.expenses.pos.category,account.group_account_manager,crud,
+expenses_pos_category_company_rule,POS Expense Category: multi-company,deltatech.expenses.pos.category,,crud,"[('company_id', 'in', company_ids)]"

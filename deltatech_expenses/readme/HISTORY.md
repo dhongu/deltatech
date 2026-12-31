@@ -1,5 +1,12 @@
 # Changelog
 
+## 20.0.3.10.1 (2026-12-31)
+
+Forward-port of 19.0.3.13.1.
+
+- Technical: the journal entry of the advance is created in its own method, so that another module can link the
+  cash move which already paid it (`deltatech_expenses_pos`, #4016). No change in use.
+
 ## 20.0.3.10.0 (2026-12-28)
 
 Forward-port of 19.0.3.13.0.

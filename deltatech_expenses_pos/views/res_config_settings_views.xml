@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.expenses.pos</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="set_maximum_difference" position="after">
+                <setting
+                    id="pos_expenses_cash_out"
+                    string="Expenses from the Cash Drawer"
+                    help="Pay small expenses and employee advances from the cash drawer"
+                    invisible="use_kiosk_mode"
+                >
+                    <field name="pos_expenses_cash_out" />
+                    <div class="content-group mt16" invisible="not pos_expenses_cash_out">
+                        <div class="row">
+                            <label for="pos_expenses_cash_out_advance" class="col-lg-5 o_light_label" />
+                            <field name="pos_expenses_cash_out_advance" />
+                        </div>
+                        <div class="row">
+                            <label for="pos_expenses_cash_out_limit" class="col-lg-5 o_light_label" />
+                            <field name="pos_expenses_cash_out_limit" />
+                        </div>
+                        <div class="row">
+                            <label for="pos_expenses_document_required" class="col-lg-5 o_light_label" />
+                            <field name="pos_expenses_document_required" />
+                        </div>
+                        <div class="row">
+                            <label for="pos_expenses_category_ids" class="col-lg-5 o_light_label" />
+                            <field
+                                name="pos_expenses_category_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                                placeholder="All categories"
+                            />
+                        </div>
+                        <div class="row">
+                            <label for="pos_expenses_journal_id" class="col-lg-5 o_light_label" />
+                            <field name="pos_expenses_journal_id" options="{'no_create': True}" />
+                        </div>
+                        <div class="row">
+                            <label for="pos_expenses_settlement_journal_id" class="col-lg-5 o_light_label" />
+                            <field name="pos_expenses_settlement_journal_id" options="{'no_create': True}" />
+                        </div>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

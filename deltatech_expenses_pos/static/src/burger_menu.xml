@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.BurgerMenuDialog" t-inherit-mode="extension">
+        <xpath expr="//t[contains(@t-if, 'showCashMoveButton')]" position="after">
+            <t
+                t-if="this.showExpenseCashOutButton"
+                t-call="point_of_sale.BurgerDialogMenuButton"
+                t-name="expense_cash_out"
+                dataIcon="'receipt_long'"
+                onClick="() => this.openExpenseCashOut()"
+                btnLabel.translate="Expense from Drawer"
+            />
+        </xpath>
+    </t>
+</templates>

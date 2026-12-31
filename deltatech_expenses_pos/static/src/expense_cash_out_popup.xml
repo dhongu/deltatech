@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="deltatech_expenses_pos.ExpenseCashOutPopup">
+        <Dialog title.translate="Expense from the Cash Drawer">
+            <div class="o_expense_cash_out d-flex flex-column gap-3">
+                <div class="d-flex gap-2">
+                    <div t-if="this.props.data.allow_advance" class="input-group flex-grow-1">
+                        <button
+                            type="button"
+                            name="expense"
+                            class="btn btn-lg lh-lg"
+                            t-att-class="this.isAdvance ? 'btn-secondary' : 'highlight btn-primary'"
+                            t-on-click="() => this.state.expenseType = 'expense'"
+                        >Expense</button>
+                        <button
+                            type="button"
+                            name="advance"
+                            class="btn btn-lg lh-lg"
+                            t-att-class="this.isAdvance ? 'highlight btn-primary' : 'btn-secondary'"
+                            t-on-click="() => this.state.expenseType = 'advance'"
+                        >Advance</button>
+                    </div>
+                    <div class="input-amount flex-grow-1">
+                        <CashInput
+                            tModel="[this.state, 'amount']"
+                            currencySymbol="this.pos.currency.symbol"
+                            currencyPosition="this.pos.currency.position"
+                            isValid="(val) => this.pos.isValidFloat(val)"
+                            autofocus="true"
+                            placeholder.translate="Amount"
+                            readonly="this.ui.isSmall"
+                            onBlur="() => this.handleAmountBlur()"
+                            onClick="() => this.openNumpadDialog()"
+                            getRef="(ref) => this.inputRef = ref"
+                        />
+                    </div>
+                </div>
+                <div t-if="this.overLimit" class="text-danger" name="over_limit">
+                    The limit for one payment is <t t-out="this.pos.formatCurrency(this.props.data.limit)" />.
+                </div>
+                <t t-if="!this.isAdvance">
+                    <div>
+                        <label for="expense_category" class="form-label">Category</label>
+                        <select id="expense_category" class="form-select form-select-lg" t-model.proxy="this.state.categoryId">
+                            <option value="" />
+                            <option
+                                t-foreach="this.props.data.categories"
+                                t-as="category"
+                                t-key="category.id"
+                                t-att-value="category.id"
+                                t-out="category.name"
+                            />
+                        </select>
+                        <div t-if="!this.props.data.categories.length" class="text-danger">
+                            No expense category is set up.
+                        </div>
+                    </div>
+                    <div class="form-check">
+                        <input id="expense_with_vat" type="checkbox" class="form-check-input" t-model.proxy="this.state.withVat" />
+                        <label for="expense_with_vat" class="form-check-label">
+                            The receipt has the VAT code of our company
+                        </label>
+                    </div>
+                </t>
+                <div t-if="this.needsEmployee">
+                    <label for="expense_employee" class="form-label">Employee who receives the money</label>
+                    <select id="expense_employee" class="form-select form-select-lg" t-model.proxy="this.state.employeeId">
+                        <option value="" />
+                        <option
+                            t-foreach="this.props.data.employees"
+                            t-as="employee"
+                            t-key="employee.id"
+                            t-att-value="employee.id"
+                            t-out="employee.name"
+                        />
+                    </select>
+                </div>
+                <div>
+                    <label for="reason" class="form-label">Description</label>
+                    <input id="reason" type="text" class="form-control form-control-lg" t-model.proxy="this.state.reason" />
+                </div>
+                <div>
+                    <label for="expense_document" class="form-label">Receipt or document (image or PDF)</label>
+                    <input
+                        id="expense_document"
+                        type="file"
+                        class="form-control form-control-lg"
+                        accept="image/*,application/pdf"
+                        t-on-change="this.onDocumentChange"
+                    />
+                    <div t-if="this.documentRequired and !this.state.document" class="form-text">
+                        Attach the receipt to continue.
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    class="button confirm btn btn-lg lh-lg btn-primary"
+                    t-on-click="() => this.confirm()"
+                    t-att-disabled="!this.isValidCashMove()"
+                >Pay</button>
+                <button class="button cancel btn btn-lg lh-lg btn-secondary" t-on-click="() => this.cancel()">
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
