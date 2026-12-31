@@ -18,7 +18,32 @@ You can also start from **Invoicing → Vendors → Refunds → New**: choose th
 ![Purchase order after the credit note, with 7 units received and 7 billed](static/description/en/05_comanda_dupa_nota_credit.png)
 ![Journal items of a credit note in EUR, with the amounts in both currencies](static/description/en/06_nota_contabila_valuta.png)
 
-Notes:
+## Bill and credit note at once
+
+An order can have both goods received and not billed, and goods returned after they were billed. By default, Odoo
+puts both on one document, the returned quantities with minus. To get two documents instead:
+
+1. Go to **Purchase → Configuration → Settings**, section **Invoicing**, and enable **Separate Vendor Credit Note
+   for Returns**. The option is off by default and is set for each company.
+2. In the list of purchase orders, select the orders and click **Create Bills**.
+3. Odoo creates a draft **Vendor Bill** with the quantities to bill and a draft **Vendor Credit Note** with the
+   returned quantities, as positive numbers. The chatter of each document has a link to the other one.
+4. On each document, enter the number and the date of the vendor's document, check the total and click **Confirm**.
+
+![Purchase settings with the Separate Vendor Credit Note for Returns option](static/description/en/07_setare_documente_separate.png)
+![Purchase order with 12 units to bill on the first line and 3 units to refund on the second](static/description/en/08_comanda_mixta.png)
+![The vendor bill and the vendor credit note created together](static/description/en/09_factura_si_nota_de_credit.png)
+![The credit note: 3 units, a positive total and the link to the bill in the chatter](static/description/en/10_nota_credit_separata.png)
+
+Orders of the same vendor and currency, billed together, give one bill and one credit note. The result is a single
+document, as in standard Odoo, when:
+
+- the vendor file is loaded with **Upload Bill**: one file is one document of the vendor;
+- the advance to deduct is higher than the quantities to bill.
+
+If the vendor sends one invoice with plus and minus lines, disable the option before you create the bill.
+
+## Notes
 
 - The *Control Policy* of the product decides what is compared with the billed quantity: the received quantity or
   the ordered one.
@@ -27,3 +52,6 @@ Notes:
   bill date or the currency resets it.
 - Companies that use storno accounting, such as the Romanian ones, see negative amounts in the journal items. This
   is the expected posting.
+- The quantity to bill is computed for each order line. When the same line has both a new receipt and a return, only
+  the difference is billed or refunded.
+- An advance added on the order is deducted from the bill, not from the credit note.

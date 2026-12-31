@@ -18,6 +18,10 @@ este direct o **notă de credit**, nu o factură, iar la alegerea comenzii pe fo
 cantitățile de stornat, cu plus, la prețul din comandă. Contabilul nu mai calculează diferențele și
 nu mai scrie liniile de mână.
 
+Aceeași comandă poate avea și marfă recepționată și nefacturată, și marfă returnată. Opțional,
+modulul face atunci **două documente dintr-un singur clic**: factura pentru ce a intrat și nota de
+credit pentru ce s-a returnat, ambele cu cantități pozitive.
+
 ## 2. Bază legală și context
 
 - **Codul fiscal, art. 287 lit. b)**: baza de impozitare se reduce în cazul refuzurilor totale sau
@@ -32,6 +36,13 @@ nu mai scrie liniile de mână.
   sau în negru (pct. 69), după politica contabilă a firmei. Pe planul românesc din Odoo este activă
   opțiunea de storno, deci nota de credit se înregistrează **în roșu**: aceleași conturi și aceeași
   parte ca factura, cu semnul minus.
+- **Codul fiscal, art. 330 alin. (2)**: pentru retur, furnizorul emite o factură cu valorile cu semnul
+  minus.
+- **HG 1/2016, Titlul VII, pct. 95 alin. (2)**: avansul se stornează la factura livrării, pe aceeași
+  factură sau separat. De aceea linia de avans rămâne pe factură, nu trece pe nota de credit.
+
+În practică, documentele din Odoo urmează documentele furnizorului. Când el trimite două, unul pentru
+livrare și unul pentru retur, fiecare are numărul și data lui și se înregistrează separat.
 
 Modulul completează documentul. Nu înlocuiește nota de credit a furnizorului: numărul, data și
 sumele se verifică după documentul primit.
@@ -62,7 +73,7 @@ de control **Pe cantitățile primite** și o comandă de achiziție recepționa
 
 ## 5. Configurare inițială
 
-1. Instalați modulul `deltatech_purchase_refund`. Nu are setări proprii.
+1. Instalați modulul `deltatech_purchase_refund`.
 2. Pe produs, în tabul **Achiziții**, verificați câmpul **Politică control**. El stabilește ce se
    compară cu cantitatea facturată:
    - **Pe cantitățile primite**: cantitatea recepționată minus retururile. Este varianta potrivită
@@ -70,6 +81,13 @@ de control **Pe cantitățile primite** și o comandă de achiziție recepționa
    - **Pe cantitățile comandate**: cantitatea din linia comenzii. Pentru servicii, diferența apare
      când micșorați cantitatea comandată după facturare.
 3. Pentru comenzile în valută, verificați că sunt încărcate cursurile valutei.
+4. Dacă furnizorii trimit documente separate pentru livrare și pentru retur, activați în **Achiziții →
+   Configurare → Setări**, secțiunea **Facturare**, opțiunea **Notă de credit separată pentru
+   retururi**. Opțiunea este **dezactivată implicit** și se setează pe fiecare companie. Fără ea,
+   facturarea din comandă rămâne cea din Odoo standard. Setarea o face un administrator: meniul
+   **Setări** cere drepturi de configurare.
+
+![Setările de achiziții, secțiunea Facturare, cu opțiunea Notă de credit separată pentru retururi bifată](../static/description/07_setare_documente_separate.png)
 
 ## 6. Flux de utilizare
 
@@ -175,6 +193,57 @@ diferența de curs (665 sau 765).
 
 ![Nota de credit în EUR RBILL/2026/12/0002, la cursul 1 RON = 0,20 EUR, tabul Elemente jurnal: 604000 debit -450,00 lei și -90,00 EUR, 442600 debit -94,50 lei și -18,90 EUR, 401100 credit -544,50 lei și 108,90 EUR](../static/description/06_nota_contabila_valuta.png)
 
+### Pasul 7 — Factura și nota de credit, dintr-un singur clic
+
+Pasul se aplică numai cu opțiunea **Notă de credit separată pentru retururi** activă. Exemplul:
+comanda **P00003**, cu două linii:
+
+- hârtie: 20 de cutii primite, 8 facturate, deci **12 de facturat**, la 100 lei;
+- toner: 10 bucăți facturate, din care 3 returnate, deci **3 de stornat**, la 50 lei.
+
+![Comanda P00003: Hârtie copiator A4 cu Primit 20,00 și Facturat 8,00, Toner imprimantă cu Primit 7,00 și Facturat 10,00](../static/description/08_comanda_mixta.png)
+
+În lista **Comenzi de achiziție** bifați comanda și apăsați **Creați facturi**. Se deschide lista cu
+două ciorne:
+
+- **factura**: 12 cutii, 1.200,00 + TVA 252,00 = **1.452,00 lei**;
+- **nota de credit**: 3 tonere, 150,00 + TVA 31,50 = **181,50 lei**.
+
+În listă, Odoo arată facturile de furnizor cu minus și notele de credit cu plus. Pe documente, ambele
+totaluri sunt pozitive.
+
+![Lista cu cele două ciorne create din comanda P00003: nota de credit, cu totalul 181,50 lei, și factura, cu totalul -1.452,00 lei](../static/description/09_factura_si_nota_de_credit.png)
+
+Deschideți fiecare ciornă, completați **Referință factură** și **Data facturii** de pe documentul
+furnizorului, verificați totalul și apăsați **Confirmă**. Istoricul de mesaje al fiecărui document are
+legătura către celălalt.
+
+![Nota de credit în ciornă: linia Toner imprimantă cu cantitatea 3,00, total 181,50 lei, iar în istoricul de mesaje legătura către factura din aceeași comandă](../static/description/10_nota_credit_separata.png)
+
+După creare, **Facturat** este egal cu **Primit** pe ambele linii, chiar dacă documentele sunt în
+ciornă. Nu apăsați din nou **Creați facturi**: nu mai este nimic de facturat.
+
+Reguli de știut:
+
+- două documente rezultă numai când există și cantități de facturat, și cantități de stornat. Dacă
+  există doar retur, rezultă numai nota de credit; dacă există doar marfă de facturat, numai factura;
+- mai multe comenzi ale aceluiași furnizor, în aceeași monedă, facturate împreună, dau o factură și
+  o notă de credit;
+- **avansul** adăugat pe comandă se scade din factură. Dacă avansul este mai mare decât marfa de
+  facturat, rezultă un singur document, ca în Odoo standard;
+- **secțiunile și notele** merg pe documentul care are produsele lor. O notă din afara secțiunilor apare
+  pe ambele;
+- cu butonul **Încarcă factură** rezultă un singur document, pentru că fișierul este un document al
+  furnizorului;
+- cantitatea se calculează **pe linie**. Dacă pe aceeași linie s-au returnat 2 bucăți facturate și s-au
+  primit alte 5, se facturează diferența de 3, fără notă de credit. Dacă furnizorul a emis două
+  documente, corectați manual cantitățile;
+- dacă furnizorul trimite **o singură factură**, cu linii cu plus și cu minus, dezactivați opțiunea
+  înainte de facturare, ca să rezulte un singur document;
+- la valută, Odoo propune pe ambele documente cursul de la data lor. Pe nota de credit înlocuiți-l manual
+  cu cel al facturii inițiale, după ce completați data: vezi Pasul 6;
+- nota de credit păstrează cota de TVA din comandă. Verificați că este cota de pe factura inițială.
+
 ### Note de monografie și raportare
 
 | Operațiune | Notă contabilă | Exemplu |
@@ -182,6 +251,15 @@ diferența de curs (665 sau 765).
 | Factura inițială a furnizorului | **604 = 401** și **4426 = 401** | 1.000,00 și 210,00 lei |
 | Nota de credit, cu storno în roșu (planul RO) | **604 = 401** și **4426 = 401**, cu minus | −300,00 și −63,00 lei |
 | Aceeași notă, fără opțiunea de storno pe companie | **401 = 604** și **401 = 4426** | 300,00 și 63,00 lei |
+
+La Pasul 7, factura și nota de credit au fiecare nota ei: **604 = 401** 1.200,00 și **4426 = 401**
+252,00 lei, apoi **604 = 401** −150,00 și **4426 = 401** −31,50 lei. Nota de credit nu este legată de
+factura nouă prin câmpul de stornare: returul privește factura mai veche.
+
+La marfa ținută în stoc, recepționată și returnată pe **aviz** (cu localizarea de stoc pentru
+România), contul de pe linii este **408**: factura închide soldul recepției, iar nota de credit pe
+cel al returului. La avizele în valută, verificați soldul contului 408 după confirmarea notei de
+credit.
 
 Sumele sunt aceleași ca la o notă de credit introdusă manual. Linia de bază și cea de TVA păstrează
 grilele fiscale ale taxei din comandă, deci reduc achizițiile și TVA-ul deductibil în decontul
@@ -202,15 +280,15 @@ cont de perioadele deja declarate.
 | `account` | nota de credit, nota contabilă, compensarea cu factura |
 | `l10n_ro` | planul de conturi românesc, taxele și grilele decontului de TVA |
 
-**Ce e automat:** tipul documentului nou deschis de pe comandă, cantitățile de stornat, prețul,
-taxele, sumele în lei și în valută.
+**Ce e automat:** tipul documentului nou deschis de pe comandă, documentele separate (cu opțiunea
+activă), cantitățile de stornat, prețul, taxele, sumele în lei și în valută.
 
 **Ce rămâne manual:** returul fizic în stoc, data și numărul documentului furnizorului, verificarea
 cursului, confirmarea și compensarea cu o factură.
 
-Alternative din Odoo standard: **Creați facturi** din lista comenzilor de achiziție face singur o
-notă de credit când totalul de facturat al comenzii este negativ, iar butonul **Notă credit** de
-pe factura postată stornează factura, fără să țină cont de cantitățile returnate.
+Alternative din Odoo standard: fără opțiunea de documente separate, **Creați facturi** din lista
+comenzilor de achiziție face un singur document, care devine notă de credit când totalul este
+negativ, iar butonul **Notă credit** de pe factura postată stornează factura, fără să țină cont de cantitățile returnate.
 
 ## 8. Verificări pentru consultant
 
@@ -222,6 +300,11 @@ pe factura postată stornează factura, fără să țină cont de cantitățile 
 - [ ] După salvarea notei de credit, **Facturat** este 7 pe comandă.
 - [ ] Pe o comandă în EUR, liniile au sumă în EUR, iar suma în lei este cea în EUR înmulțită cu cursul
   facturii inițiale.
+- [ ] Cu opțiunea **Notă de credit separată pentru retururi** activă, **Creați facturi** pe o comandă cu
+  12 bucăți de facturat și 3 de stornat face o factură cu 12 și o notă de credit cu 3, ambele cu plus.
+- [ ] Istoricul de mesaje al fiecărui document are legătura către celălalt.
+- [ ] După creare, **Facturat** este egal cu **Primit** pe toate liniile comenzii.
+- [ ] Cu opțiunea dezactivată, aceeași comandă dă un singur document, cu linia returnată cu minus.
 - [ ] Pe o comandă fără diferențe, documentul nou deschis din **Facturi furnizor** este o factură.
 
 ## 9. Mesaje de eroare frecvente
@@ -232,6 +315,8 @@ Modulul nu are mesaje de eroare proprii. Situațiile întâlnite des:
 |---|---|---|
 | Documentul nou se deschide ca factură, nu ca notă de credit | returul nu este validat sau politica de control a produsului este **Pe cantitățile comandate** | validați returul; verificați **Politică control** pe produs |
 | **Primit** nu scade, deși returul este validat | la retur a fost debifată coloana **Actualizați cantitățile pe SO/PO** (opțională, vizibilă în modul dezvoltator) | refaceți returul cu coloana bifată |
+| **Creați facturi** face un singur document, deși există și retur | opțiunea este dezactivată pe compania comenzii, avansul este mai mare decât marfa de facturat sau s-a folosit **Încarcă factură** | verificați opțiunea în setările de achiziții, apoi linia de avans |
+| Nu apare nota de credit pentru un retur | pe aceeași linie s-a primit marfă nouă, iar diferența este pozitivă | corectați manual cantitățile după documentele furnizorului |
 | Liniile vin cu cantitatea 0 | pe comandă nu este nimic facturat în plus sau există deja o notă de credit în ciornă | verificați **Primit** și **Facturat** pe comandă, apoi documentele din **Facturi furnizor** |
 | Câmpul **Comandă de achiziție** arată și cereri de ofertă sau comenzi anulate | câmpul nu filtrează după stare | alegeți comanda confirmată |
 | Comanda nu apare în câmpul **Comandă de achiziție** | comanda este a altui furnizor sau a altei companii | alegeți întâi furnizorul corect pe nota de credit |
@@ -248,7 +333,11 @@ Fișierele sunt în `static/description/`, generate automat din `tests/test_scre
 3. `03_nota_credit_completata.png`: liniile și totalul completate din comandă;
 4. `04_nota_contabila.png`: nota contabilă în lei;
 5. `05_comanda_dupa_nota_credit.png`: comanda după nota de credit;
-6. `06_nota_contabila_valuta.png`: nota contabilă a unei comenzi în EUR.
+6. `06_nota_contabila_valuta.png`: nota contabilă a unei comenzi în EUR;
+7. `07_setare_documente_separate.png`: opțiunea din setările de achiziții;
+8. `08_comanda_mixta.png`: comanda cu marfă de facturat și marfă returnată;
+9. `09_factura_si_nota_de_credit.png`: cele două ciorne create împreună;
+10. `10_nota_credit_separata.png`: nota de credit, cu legătura către factură.
 
 Regenerare, pe o bază fără date demo:
 

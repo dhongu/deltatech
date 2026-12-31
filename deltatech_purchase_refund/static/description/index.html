@@ -14,7 +14,7 @@
       </div>
     </div>
     <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
-      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 13 automated tests</div>
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 40 automated tests</div>
       <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
         <div class="rounded-pill" style="height:8px;width:85%;background-color:#57B952;"></div>
       </div>
@@ -60,6 +60,8 @@
 <li>Detect negative quantities to invoice on the purchase order</li>
 <li>Open the bill as a vendor credit note instead of a regular bill</li>
 <li>Post positive quantities on the refund line, with the same amounts and signs as a credit note entered by hand</li>
+<li>Optionally, create a vendor bill and a vendor credit note at once, when the orders have both quantities to bill
+and returned quantities</li>
 <li>Select the originating purchase order directly on the vendor credit note form</li>
 </ul>
 </li>
@@ -86,7 +88,29 @@
 <img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Journal items of the posted credit note" src="en/04_nota_contabila.png" />
 <img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Purchase order after the credit note, with 7 units received and 7 billed" src="en/05_comanda_dupa_nota_credit.png" />
 <img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Journal items of a credit note in EUR, with the amounts in both currencies" src="en/06_nota_contabila_valuta.png" /></p>
-<p>Notes:</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Bill and credit note at <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">once</span></h2>
+<p>An order can have both goods received and not billed, and goods returned after they were billed. By default, Odoo
+puts both on one document, the returned quantities with minus. To get two documents instead:</p>
+<ol>
+<li>Go to <strong>Purchase &#8594; Configuration &#8594; Settings</strong>, section <strong>Invoicing</strong>, and enable <strong>Separate Vendor Credit Note
+   for Returns</strong>. The option is off by default and is set for each company.</li>
+<li>In the list of purchase orders, select the orders and click <strong>Create Bills</strong>.</li>
+<li>Odoo creates a draft <strong>Vendor Bill</strong> with the quantities to bill and a draft <strong>Vendor Credit Note</strong> with the
+   returned quantities, as positive numbers. The chatter of each document has a link to the other one.</li>
+<li>On each document, enter the number and the date of the vendor's document, check the total and click <strong>Confirm</strong>.</li>
+</ol>
+<p><img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Purchase settings with the Separate Vendor Credit Note for Returns option" src="en/07_setare_documente_separate.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="Purchase order with 12 units to bill on the first line and 3 units to refund on the second" src="en/08_comanda_mixta.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="The vendor bill and the vendor credit note created together" src="en/09_factura_si_nota_de_credit.png" />
+<img class="img-fluid d-block" style="max-width:100%;height:auto;" alt="The credit note: 3 units, a positive total and the link to the bill in the chatter" src="en/10_nota_credit_separata.png" /></p>
+<p>Orders of the same vendor and currency, billed together, give one bill and one credit note. The result is a single
+document, as in standard Odoo, when:</p>
+<ul>
+<li>the vendor file is loaded with <strong>Upload Bill</strong>: one file is one document of the vendor;</li>
+<li>the advance to deduct is higher than the quantities to bill.</li>
+</ul>
+<p>If the vendor sends one invoice with plus and minus lines, disable the option before you create the bill.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Notes</span></h2>
 <ul>
 <li>The <em>Control Policy</em> of the product decides what is compared with the billed quantity: the received quantity or
   the ordered one.</li>
@@ -95,10 +119,22 @@
   bill date or the currency resets it.</li>
 <li>Companies that use storno accounting, such as the Romanian ones, see negative amounts in the journal items. This
   is the expected posting.</li>
+<li>The quantity to bill is computed for each order line. When the same line has both a new receipt and a return, only
+  the difference is billed or refunded.</li>
+<li>An advance added on the order is deducted from the bill, not from the credit note.</li>
 </ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-27)</span></h2>
+<ul>
+<li>New option <em>Separate Vendor Credit Note for Returns</em>, for each company, in the purchase settings. When the
+  orders billed together have both quantities to bill and quantities to refund, <strong>Create Bills</strong> makes a vendor
+  bill and a vendor credit note, both with positive quantities and linked in the chatter. The option is off by
+  default: without it, <strong>Create Bills</strong> works as before (dhongu/deltatech#4038).</li>
+<li>An advance added on the purchase order is no longer taken for a return: a new document opened from
+  <strong>Vendor Bills</strong> on such an order is a bill, not a credit note.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.6 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-27)</span></h2>
 <ul>
 <li>New Apps Store banner with a 3D scene: goods returned to the vendor and the negative quantity turned

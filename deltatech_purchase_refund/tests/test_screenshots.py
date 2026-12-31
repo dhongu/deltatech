@@ -6,6 +6,8 @@
 # Seed: două comenzi de 10 bucăți, recepționate și facturate integral, din care 3 bucăți s-au
 # returnat furnizorului: una în lei (100 lei/buc), una în euro (30 EUR/buc). Factura în euro este de
 # acum 10 zile, la cursul 5,00; cursul zilei este 5,10, iar nota de credit îl folosește pe al facturii.
+# A treia comandă are și marfă nefacturată (12 cutii de hârtie), și marfă returnată (3 tonere), cu
+# opțiunea de documente separate activă: „Creați facturi” se apasă chiar în captura 09.
 #
 # Rulare (pe o bază nouă, fără date demo):
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_purchase_refund,deltatech_doc_screenshots \
@@ -64,6 +66,38 @@ def _new_credit_note(order_name=None):
     )
 
 
+CREATE_BILLS = """(async () => {
+    const find = async (get) => {
+        for (let i = 0; i < 50; i++) {
+            const element = get();
+            if (element) return element;
+            await new Promise((resolve) => setTimeout(resolve, 200));
+        }
+        throw new Error(get);
+    };
+    const row = await find(() =>
+        [...document.querySelectorAll(".o_data_row")].find((item) => item.textContent.includes("P00003"))
+    );
+    row.querySelector(".o_list_record_selector input").click();
+    // butonul apare după selecție, în bara de acțiuni sau direct pe listă
+    (await find(() => document.querySelector("button[name='action_create_invoice']"))).click();
+    await find(() => document.querySelector("th[data-name='invoice_date']"));
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+})()"""
+
+WAIT_FOR_CHATTER = """(async () => {
+    for (let i = 0; i < 50 && !document.querySelector(".o-mail-Message a[data-oe-model]"); i++) {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+    }
+})()"""
+
+SCROLL_TO_SETTING = """(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    document.querySelector("#purchase_split_refund").scrollIntoView({block: "center"});
+    await new Promise((resolve) => setTimeout(resolve, 500));
+})()"""
+
+
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestPurchaseRefundScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
     screenshots_module = "deltatech_purchase_refund"
@@ -88,6 +122,7 @@ class TestPurchaseRefundScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
                 "group_ids": [Command.link(group.id) for group in groups],
             }
         )
+        env.user.name = "Andrei Popescu"
         cls.today = fields.Date.context_today(env.user)
         cls.eur = env.ref("base.EUR")
         cls.eur.active = True
@@ -117,20 +152,24 @@ class TestPurchaseRefundScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
         cls.account_604 = env["account.account"].search(
             [("code", "=like", "604%"), ("company_ids", "in", company.ids)], order="code", limit=1
         )
-        cls.product = env["product.product"].create(
-            {
-                "name": "Hârtie copiator A4 (cutie)",
-                "type": "consu",
-                "purchase_method": "receive",
-                "supplier_taxes_id": [Command.set(cls.tax_21.ids)],
-                "property_account_expense_id": cls.account_604.id,
-            }
+        cls.product, cls.toner = env["product.product"].create(
+            [
+                {
+                    "name": name,
+                    "type": "consu",
+                    "purchase_method": "receive",
+                    "supplier_taxes_id": [Command.set(cls.tax_21.ids)],
+                    "property_account_expense_id": cls.account_604.id,
+                }
+                for name in ("Hârtie copiator A4 (cutie)", "Toner imprimantă")
+            ]
         )
         warehouse = env["stock.warehouse"].search([("company_id", "=", company.id)], limit=1)
         warehouse.name = "Depozit central"
         warehouse.in_type_id.with_context(lang="ro_RO").name = "Recepții"
         cls.order, cls.bill = cls._order_with_return("P00001", company.currency_id, 100.0, "FCT-1024")
         cls.order_eur, cls.bill_eur = cls._order_with_return("P00002", cls.eur, 30.0, "FCT-1025")
+        cls.order_mixed = cls._mixed_order("P00003", "FCT-1026")
         env.flush_all()
 
     @classmethod
@@ -162,6 +201,94 @@ class TestPurchaseRefundScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
         return_picking.move_ids.quantity = 3
         return_picking.button_validate()
         return order, bill
+
+    @classmethod
+    def _mixed_order(cls, name, reference):
+        """20 de cutii de hârtie, din care 8 facturate, și 10 tonere facturate, din care 3 returnate."""
+        order = cls.env["purchase.order"].create(
+            {
+                "name": name,
+                "partner_id": cls.vendor.id,
+                "order_line": [
+                    Command.create({"product_id": cls.product.id, "product_qty": 20, "price_unit": 100.0}),
+                    Command.create({"product_id": cls.toner.id, "product_qty": 10, "price_unit": 50.0}),
+                ],
+            }
+        )
+        order.button_confirm()
+        receipt = order.picking_ids
+        for move in receipt.move_ids:
+            move.quantity = 8 if move.product_id == cls.product else 10
+        receipt.with_context(skip_backorder=True).button_validate()
+        order.action_create_invoice()
+        bill = order.invoice_ids
+        bill.write({"invoice_date": cls.today - timedelta(days=10), "ref": reference})
+        bill.action_post()
+        backorder = order.picking_ids - receipt
+        backorder.move_ids.quantity = 12
+        backorder.button_validate()
+        return_wizard = (
+            cls.env["stock.return.picking"].with_context(active_id=receipt.id, active_model="stock.picking").create({})
+        )
+        for line in return_wizard.product_return_moves:
+            line.quantity = 3 if line.product_id == cls.toner else 0
+        return_picking = return_wizard._create_return()
+        return_picking.move_ids.quantity = 3
+        return_picking.button_validate()
+        return order
+
+    def _capture_split(self, lang):
+        """Factură și notă de credit separate, din „Creați facturi”."""
+        self.env.company.purchase_split_refund = True
+        self.env.flush_all()
+        order_action = self.env.ref("purchase.purchase_form_action").id
+        previous = self.order_mixed.invoice_ids
+        self.capture_screenshots(
+            [
+                {
+                    "url": f"action={self.env.ref('purchase.action_purchase_configuration').id}",
+                    "name": "07_setare_documente_separate.png",
+                    "wait": "#purchase_split_refund",
+                    "eval": SCROLL_TO_SETTING,
+                    "highlight": ["#purchase_split_refund"],
+                },
+                {
+                    "url": f"action={order_action}&id={self.order_mixed.id}&model=purchase.order&view_type=form",
+                    "name": "08_comanda_mixta.png",
+                    "wait": ".o_form_view",
+                    "highlight": [".o_data_row td[name='qty_received']", ".o_data_row td[name='qty_invoiced']"],
+                },
+                {
+                    "url": f"action={order_action}&view_type=list",
+                    "name": "09_factura_si_nota_de_credit.png",
+                    "wait": ".o_list_view",
+                    "eval": CREATE_BILLS,
+                },
+            ],
+            lang=lang,
+        )
+        self.env.invalidate_all()
+        documents = self.order_mixed.invoice_ids - previous
+        refund = documents.filtered(lambda move: move.move_type == "in_refund")
+        self.assertRecordValues(refund, [{"amount_total": 181.5}])
+        self.assertRecordValues(documents - refund, [{"move_type": "in_invoice", "amount_total": 1452.0}])
+        self.capture_screenshots(
+            [
+                {
+                    "url": f"action={self.env.ref('account.action_move_in_refund_type').id}&id={refund.id}"
+                    "&model=account.move&view_type=form",
+                    "name": "10_nota_credit_separata.png",
+                    "wait": ".o_form_view",
+                    "hide_chatter": False,
+                    "eval": WAIT_FOR_CHATTER,
+                    "highlight": [
+                        ".o_data_row td[name='quantity']",
+                        ".o-mail-Message:has(a[data-oe-model='account.move'])",
+                    ],
+                },
+            ],
+            lang=lang,
+        )
 
     def _create_refund(self, order, reference, bill=None):
         """Nota de credit făcută ca operatorul: document nou și comanda aleasă pe formular."""
@@ -236,5 +363,11 @@ class TestPurchaseRefundScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
     def test_capture_fise(self):  # RO -> static/description/, pentru fișă
         self._capture("ro_RO")
 
+    def test_capture_fise_split(self):
+        self._capture_split("ro_RO")
+
     def test_capture_usage(self):  # EN -> static/description/en/, pentru readme/USAGE.md
         self._capture("en_US")
+
+    def test_capture_usage_split(self):
+        self._capture_split("en_US")
