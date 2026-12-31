@@ -3,36 +3,32 @@
 # See README.rst file on addons root folder for license details
 #
 # Capturi de ecran pentru fișa consultant „Imaginile de produs — fundal eliminat, duplicate
-# șterse, spațiu recuperat" — generate în timpul testelor, cu interfața în RO.
+# șterse, spațiu recuperat" (interfața în RO) și pentru readme/USAGE.md (aceleași ecrane, în EN).
 #
-# Fotografiile de produs sunt desenate aici, iar modelul AI (rembg) e simulat: păstrează doar
+# Fotografiile de produs vin din `demo_photos.py`, iar modelul AI (rembg) e simulat: păstrează doar
 # flaconul, ca un model real care pierde pâlnia de lângă el. Așa capturile ies la fel la fiecare
 # rulare și nu au nevoie de rembg instalat.
 #
 # Rulare:
-#   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_image_optimize,l10n_ro_doc_screenshots \
+#   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_image_optimize,deltatech_doc_screenshots \
 #       --test-tags=/deltatech_image_optimize:TestImageOptimizeScreenshots --stop-after-init
-import base64
-import io
 import json
 import unittest
 from unittest.mock import patch
 from urllib.parse import quote
-
-from PIL import Image, ImageDraw, ImageFilter
 
 from odoo.tests import tagged
 
 from odoo.addons.deltatech_image_optimize.models import image_background, ir_attachment
 
 try:
-    from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
+
+    from . import demo_photos
 except ImportError:
     ScreenshotCase = None
 
-SIZE = 1200
-BOTTLE = (560, 200, 900, 1100)
-CAP = (620, 120, 840, 200)
+MENU_LABEL = {"ro_RO": "Elimină fundalul imaginii", "en_US": "Remove Image Background"}
 WIZARD_VIEWPORT = (1920, 1400)
 # tabla de șah pusă sub imaginea transparentă, ca în coloana „After" a asistentului
 CHECKER_JS = (
@@ -43,134 +39,87 @@ CHECKER_JS = (
 )
 
 
-def _jpeg(img):
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=88)
-    return base64.b64encode(buf.getvalue())
-
-
-def _bottle(draw, color, label):
-    draw.rounded_rectangle(BOTTLE, 40, fill=color)
-    draw.rectangle(CAP, fill=(30, 30, 30))
-    draw.rectangle((600, 450, 860, 620), fill=label)
-    draw.rectangle((600, 680, 860, 840), fill=(255, 255, 255))
-    draw.rectangle((640, 720, 820, 800), fill=(70, 70, 70))
-
-
-def _photo(background="white", funnel=False, specks=(), label=(25, 35, 130)):
-    if background == "white":
-        img = Image.new("RGB", (SIZE, SIZE), (255, 255, 255))
-    else:
-        # fundal neuniform: un preș cu dungi și textură, ca pozele făcute în magazin
-        img = Image.new("RGB", (SIZE, SIZE), (120, 160, 90))
-        mat = ImageDraw.Draw(img)
-        for x in range(0, SIZE, 60):
-            mat.rectangle((x, 0, x + 30, SIZE), fill=(200, 210, 80))
-        img = img.filter(ImageFilter.GaussianBlur(6))
-    draw = ImageDraw.Draw(img)
-    _bottle(draw, (236, 216, 40), label)
-    if funnel:
-        draw.ellipse((230, 210, 470, 290), fill=(20, 20, 20))
-        draw.polygon([(300, 290), (400, 290), (368, 720), (332, 720)], fill=(28, 28, 28))
-    for x, y in specks:
-        draw.rectangle((x, y, x + 6, y + 6), fill=(60, 60, 60))
-    return _jpeg(img)
-
-
-def _wide_photo():
-    """Fotografie lată, pe gri deschis, cu flaconul spre stânga și o siglă mică în colț."""
-    img = Image.new("RGB", (2000, SIZE), (236, 236, 236))
-    draw = ImageDraw.Draw(img)
-    _bottle(draw, (236, 216, 40), (25, 90, 160))
-    # sigla din colț: sub `bg_frame_min_island` procente din produs, nu lărgește pătratul
-    draw.rectangle((1820, 1100, 1940, 1150), fill=(150, 25, 25))
-    return _jpeg(img)
-
-
-def _fake_cutout(img, model_name):
-    """Modelul AI simulat: păstrează doar flaconul (pierde accesoriile de lângă el)."""
-    alpha = Image.new("L", img.size, 0)
-    draw = ImageDraw.Draw(alpha)
-    draw.rounded_rectangle(BOTTLE, 40, fill=255)
-    draw.rectangle(CAP, fill=255)
-    out = img.convert("RGBA")
-    out.putalpha(alpha)
-    return out
-
-
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestImageOptimizeScreenshots(ScreenshotCase or object):
     screenshots_module = "deltatech_image_optimize"
 
     @classmethod
     def setUpClass(cls):
-        # tooling-ul de capturi (l10n_ro_doc_screenshots) poate lipsi de pe disc (alt repo)
+        # tooling-ul de capturi (deltatech_doc_screenshots) poate lipsi de pe disc
         if ScreenshotCase is None:
-            raise unittest.SkipTest("l10n_ro_doc_screenshots indisponibil; capturile fișei se sar")
+            raise unittest.SkipTest("deltatech_doc_screenshots indisponibil; capturile fișei se sar")
         super().setUpClass()
         cls.prepare_ro_company(name="Demo Catalog SRL")
         env = cls.env
         # capturile folosesc limita implicită de previzualizare (bg_sync_limit = 5 imagini)
         cls._set_param("bg_sync_limit", "5")
 
-        Product = env["product.template"]
-        cls.injector = Product.create(
-            {
-                "name": "Aditiv curățare injectoare diesel 300ml",
-                "default_code": "AD-300-INJ",
-                "image_1920": _photo(funnel=True, specks=[(150, 900)]),
-                "is_published": True,
-            }
+        cls.injector = cls._create_product(
+            "AD-300-INJ",
+            "Diesel injector cleaner 300ml",
+            "Aditiv curățare injectoare diesel 300ml",
+            demo_photos.with_funnel("diesel_additive"),
         )
-        cls.oil = Product.create(
-            {
-                "name": "Tratament ulei motor 300ml",
-                "default_code": "AD-300-ULE",
-                "image_1920": _photo(label=(150, 25, 25)),
-                "is_published": True,
-            }
+        cls.oil = cls._create_product(
+            "AD-300-ULE",
+            "Engine oil treatment 300ml",
+            "Tratament ulei motor 300ml",
+            demo_photos.on_white("oil_treatment"),
         )
-        cls.diesel = Product.create(
-            {
-                "name": "Aditiv motorină 1L",
-                "default_code": "AD-1000-MOT",
-                "image_1920": _photo(background="mat", label=(20, 110, 60)),
-                "is_published": True,
-            }
+        cls.diesel = cls._create_product(
+            "AD-1000-MOT", "Diesel additive 1L", "Aditiv motorină 1L", demo_photos.on_shelf("engine_oil")
         )
         products = cls.injector | cls.oil | cls.diesel
 
         # galeria: aceeași poză de două ori pe un produs (duplicat de șters) și o poză comună
         # pe două produse (raportată, dar păstrată)
-        repeated = _photo(label=(150, 25, 25), specks=[(1000, 1100)])
-        shared = _photo(label=(90, 90, 90))
-        Image_ = env["product.image"]
-        for vals in (
-            {"name": cls.oil.name, "product_tmpl_id": cls.oil.id, "image_1920": repeated},
-            {"name": cls.oil.name, "product_tmpl_id": cls.oil.id, "image_1920": repeated},
-            {"name": "Etichetă gamă aditivi", "product_tmpl_id": cls.injector.id, "image_1920": shared},
-            {"name": "Etichetă gamă aditivi", "product_tmpl_id": cls.diesel.id, "image_1920": shared},
-        ):
-            Image_.create(vals)
+        repeated = demo_photos.on_white("oil_treatment", height=900)
+        shared = demo_photos.product_range(["fuel_additive", "diesel_additive", "oil_treatment"])
+        cls.gallery = env["product.image"].create(
+            [
+                {"name": cls.oil.name, "product_tmpl_id": cls.oil.id, "image_1920": repeated},
+                {"name": cls.oil.name, "product_tmpl_id": cls.oil.id, "image_1920": repeated},
+                {"name": "Additives range", "product_tmpl_id": cls.injector.id, "image_1920": shared},
+                {"name": "Additives range", "product_tmpl_id": cls.diesel.id, "image_1920": shared},
+            ]
+        )
 
         # lista produselor din capturi, fără produsele altor module
         cls.products_action = env["ir.actions.act_window"].create(
             {
-                "name": "Produse",
+                "name": "Products",
                 "res_model": "product.template",
                 "view_mode": "list,form",
                 "domain": [("id", "in", products.ids)],
             }
         )
+        cls.products_action.with_context(lang="ro_RO").name = "Produse"
         cls.params_action = env["ir.actions.act_window"].create(
             {
-                "name": "Parametri de sistem",
+                "name": "System Parameters",
                 "res_model": "ir.config_parameter",
                 "view_mode": "list,form",
                 "domain": [("key", "=like", "deltatech_image_optimize.bg%")],
             }
         )
+        cls.params_action.with_context(lang="ro_RO").name = "Parametri de sistem"
         env.flush_all()
+
+    @classmethod
+    def _create_product(cls, code, name_en, name_ro, photo):
+        product = cls.env["product.template"].create(
+            {"name": name_en, "default_code": code, "image_1920": photo, "is_published": True}
+        )
+        product.with_context(lang="en_US").name = name_en
+        product.with_context(lang="ro_RO").name = name_ro
+        return product
+
+    def _name_gallery(self, lang):
+        """Numele imaginilor din galerie nu se traduc: se scriu în limba capturilor."""
+        names = {"ro_RO": "Gamă aditivi", "en_US": "Additives range"}
+        self.gallery[:2].name = self.oil.with_context(lang=lang).name
+        self.gallery[2:].name = names[lang]
+        self.env.flush_all()
 
     @classmethod
     def _set_param(cls, key, value):
@@ -181,25 +130,25 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
         for target in (
             patch.object(ir_attachment, "_rembg_available", lambda: True),
             patch.object(image_background, "_rembg_available", lambda: True),
-            patch.object(ir_attachment, "_rembg_cutout", _fake_cutout),
+            patch.object(ir_attachment, "_rembg_cutout", demo_photos.fake_cutout),
         ):
             self.startPatcher(target)
 
     @staticmethod
-    def _open_action_js(names, open_wizard=True):
+    def _open_action_js(codes, label, open_wizard=True):
         """Bifează produsele, deschide meniul Acțiuni și, opțional, pornește acțiunea."""
         return f"""(async () => {{
             const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-            const names = {json.dumps(names)};
+            const codes = {json.dumps(codes)};
             const waitFor = async (test) => {{
                 for (let i = 0; i < 40 && !test(); i++) {{
                     await sleep(250);
                 }}
             }};
             // venind din alt ecran, lista se randează după ce selectorul de așteptare a apărut
-            await waitFor(() => document.querySelectorAll('.o_data_row').length >= names.length);
+            await waitFor(() => document.querySelectorAll('.o_data_row').length >= codes.length);
             for (const row of document.querySelectorAll('.o_data_row')) {{
-                if (names.some((n) => row.innerText.includes(n))) {{
+                if (codes.some((n) => row.innerText.includes(n))) {{
                     row.querySelector('.o_list_record_selector input').click();
                     await sleep(200);
                 }}
@@ -210,44 +159,54 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
             await sleep(600);
             if ({json.dumps(open_wizard)}) {{
                 [...document.querySelectorAll('.o-dropdown-item, .dropdown-item')]
-                    .find((e) => e.innerText.includes('Remove Image Background')).click();
+                    .find((e) => e.innerText.includes({json.dumps(label)})).click();
                 await waitFor(() => document.querySelector('.modal .o_form_view'));
                 await sleep(800);
             }}
         }})()"""
 
-    def _products_shot(self, name, names, open_wizard=True, action=None, **kw):
+    def _products_shot(self, name, products, open_wizard=True, action=None, **kw):
+        codes = products.mapped("default_code")
+        checker = ".then(() => " + CHECKER_JS % json.dumps(".o_dt_bg_checker img") + ")" if open_wizard else ""
         shot = {
             "url": f"action={(action or self.products_action).id}&view_type=list",
             "name": name,
             "wait": ".o_list_view",
-            "eval": self._open_action_js(names, open_wizard),
+            "eval": {
+                lang: self._open_action_js(codes, label, open_wizard) + checker for lang, label in MENU_LABEL.items()
+            },
             "eval_wait": 1500,
             "settle": 1500,
         }
-        if open_wizard:
-            shot["eval"] += ".then(() => " + CHECKER_JS % json.dumps(".o_dt_bg_checker img") + ")"
         shot.update(kw)
         return shot
 
     def test_capture_fise(self):
+        self._capture_flow("ro_RO")
+
+    def test_capture_usage(self):
+        self._capture_flow("en_US")
+
+    def _capture_flow(self, lang):
         self._patch_rembg()
-        all_names = [self.injector.name, self.oil.name, self.diesel.name]
+        self._name_gallery(lang)
+        all_products = self.injector | self.oil | self.diesel
         # 4 imagini (2 principale + 2 din galerie): încap în limita de previzualizare
-        preview_names = [self.injector.name, self.diesel.name]
+        preview_products = self.injector | self.diesel
 
         # Pasul 1 — acțiunea pe lista de produse; Pasul 2 — previzualizarea, metoda automată
         self.capture_screenshots(
             [
                 self._products_shot(
                     "01_produse_actiune.png",
-                    all_names,
+                    all_products,
                     open_wizard=False,
-                    highlight=[".o-dropdown-item:has-text('Remove Image Background')"],
+                    highlight={lang: f".o-dropdown-item:has-text('{label}')" for lang, label in MENU_LABEL.items()},
                 ),
-                self._products_shot("02_previzualizare_automat.png", preview_names, full=True),
+                self._products_shot("02_previzualizare_automat.png", preview_products, full=True),
             ],
             viewport=WIZARD_VIEWPORT,
+            lang=lang,
         )
 
         # Pasul 3 — modelul AI pierde pâlnia: rândul e semnalat și debifat
@@ -257,12 +216,13 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
             [
                 self._products_shot(
                     "03_avertisment_model_ai.png",
-                    [self.injector.name],
+                    self.injector,
                     full=True,
                     highlight=["button[name='action_refresh']", ".modal td[name='warning']"],
                 ),
             ],
             viewport=WIZARD_VIEWPORT,
+            lang=lang,
         )
 
         # Pasul 4 — rezultatul aplicat pe produs (metoda automată)
@@ -290,7 +250,9 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
                     "settle": 2000,
                 },
                 # Pasul 5 — toate cele 3 produse: 7 imagini, peste limită, deci coada
-                self._products_shot("05_coada.png", all_names, highlight=[".modal button:has-text('Queue')"]),
+                self._products_shot(
+                    "05_coada.png", all_products, highlight=[".modal footer button[name='action_apply']"]
+                ),
                 {
                     "url": f"action={self.params_action.id}&view_type=list",
                     "name": "06_parametri_sistem.png",
@@ -321,6 +283,7 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
                 },
             ],
             viewport=WIZARD_VIEWPORT,
+            lang=lang,
         )
 
     # JS: după selectarea pozei în editor, pornește „Remove Background" și așteaptă previzualizarea
@@ -338,30 +301,33 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
     })()"""
 
     def test_capture_fise_noutati(self):
+        self._capture_news("ro_RO")
+
+    def test_capture_usage_news(self):
+        self._capture_news("en_US")
+
+    def _capture_news(self, lang):
+        self._name_gallery(lang)
         # Pasul 6 — Frame only: fundalul rămâne, produsul e încadrat într-un pătrat
-        framed = self.env["product.template"].create(
-            {
-                "name": "Aditiv benzină 250ml",
-                "default_code": "AD-250-BEN",
-                "image_1920": _wide_photo(),
-                "is_published": True,
-            }
+        framed = self._create_product(
+            "AD-250-BEN", "Petrol additive 250ml", "Aditiv benzină 250ml", demo_photos.wide_with_logo("fuel_additive")
         )
         framed_action = self.env["ir.actions.act_window"].create(
             {
-                "name": "Produse",
+                "name": "Products",
                 "res_model": "product.template",
                 "view_mode": "list,form",
                 "domain": [("id", "=", framed.id)],
             }
         )
+        framed_action.with_context(lang="ro_RO").name = "Produse"
         self._set_param("bg_method", "frame")
         self.env.flush_all()
         self.capture_screenshots(
             [
                 self._products_shot(
                     "10_previzualizare_incadrare.png",
-                    [framed.name],
+                    framed,
                     action=framed_action,
                     full=True,
                     highlight=[
@@ -373,11 +339,16 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
                 ),
             ],
             viewport=WIZARD_VIEWPORT,
+            lang=lang,
         )
 
         # Pasul 7 — butonul „Remove Background" din editorul de website
         self._set_param("bg_method", "auto")
         self.align_website_company()
+        # editorul se deschide doar pe limba implicită a site-ului; în alta pornește traducerea
+        language = self.env["res.lang"].search([("code", "=", lang)], limit=1)
+        self.env["website"].search([]).write({"language_ids": [(4, language.id)], "default_lang_id": language.id})
+        self.env.flush_all()
         path = quote(self.oil.website_url, safe="")
         self.capture_screenshots(
             [
@@ -385,7 +356,7 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
                     "path": f"/odoo/action-website.website_preview?path={path}&enable_editor=1",
                     "name": "11_editor_eliminare_fundal.png",
                     "wait": ".o_builder_sidebar_open .o-snippets-tabs",
-                    "timeout": 40000,
+                    "timeout": 90000,
                     # click real în iframe: editorul selectează poza la evenimentele browserului
                     "click_btn": "iframe >> internal:control=enter-frame >> "
                     "#o-carousel-product .o_product_detail_img_wrapper img",
@@ -401,4 +372,5 @@ class TestImageOptimizeScreenshots(ScreenshotCase or object):
                 },
             ],
             viewport=(1920, 1080),
+            lang=lang,
         )

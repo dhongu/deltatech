@@ -471,7 +471,7 @@ SQL update; to refresh it later from the shell:
 
    env["product.image"]._dedup_backfill_checksums()
 
-.. |System parameters for background removal| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_system_parameters.png
+.. |System parameters for background removal| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/06_parametri_sistem.png
 
 Usage
 =====
@@ -533,6 +533,8 @@ method **Frame only (keep background)**: the product is centered in a
 square filled with the background color, and pieces smaller than
 **Ignore Pieces Under (%)** of the product (a logo in a corner) are left
 out of the square. It needs a photo on a plain background.
+
+|Preview with the Frame only method|
 
 With the *Automatic* method, the wizard cuts by color when the image
 border has a single color and uses the AI model otherwise.
@@ -597,6 +599,8 @@ image), not on the pictures of the page (banners, blocks), and the
 change needs the right to modify the product. A variant without its own
 picture shows the picture of its product: the background is then removed
 on the product.
+
+|Remove Background in the website editor|
 
 Remove a watermark
 ------------------
@@ -670,17 +674,33 @@ transparency becomes black permanently.
 
 |Scheduled action for recompression|
 
-.. |Remove Image Background action on the product list| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_product_action.png
-.. |Preview with the automatic method| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_preview_automatic.png
-.. |Warning: the AI model lost the funnel| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_ai_warning.png
-.. |Product after background removal| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_product_after.png
-.. |Queue for a large selection| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_queue.png
-.. |List of duplicated images| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_duplicates_list.png
-.. |Wizard for removing duplicates| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_duplicates_remove.png
-.. |Scheduled action for recompression| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_recompress_cron.png
+.. |Remove Image Background action on the product list| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/01_produse_actiune.png
+.. |Preview with the Frame only method| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/10_previzualizare_incadrare.png
+.. |Preview with the automatic method| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/02_previzualizare_automat.png
+.. |Warning: the AI model lost the funnel| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/03_avertisment_model_ai.png
+.. |Product after background removal| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/04_produs_dupa.png
+.. |Queue for a large selection| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/05_coada.png
+.. |Remove Background in the website editor| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/11_editor_eliminare_fundal.png
+.. |List of duplicated images| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/07_imagini_duplicate.png
+.. |Wizard for removing duplicates| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/08_eliminare_duplicate.png
+.. |Scheduled action for recompression| image:: https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/09_recomprimare_cron.png
 
 Changelog
 =========
+
+19.0.1.15.2 (2026-12-31)
+------------------------
+
+- New screenshots with real product photos instead of drawn shapes. The
+  Apps Store page now shows the English interface, including *Frame
+  only* and *Remove Background* in the website editor.
+- Consultant sheet: the labels follow the Romanian interface.
+
+19.0.1.15.1 (2026-12-10)
+------------------------
+
+- Added the Romanian translation (``i18n/ro.po``) and the ``.pot``
+  template.
 
 19.0.1.15.0 (2026-12-02)
 ------------------------
