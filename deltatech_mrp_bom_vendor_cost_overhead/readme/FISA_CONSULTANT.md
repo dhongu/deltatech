@@ -37,7 +37,7 @@ Calculul nu modifică nimic. Datele vin din fila **Costuri** a listei de materia
 |---|---|
 | **Indirecte** | Sumă fixă pentru o producție (regia) |
 | **Consum utilități** | Cost pe oră |
-| **Cotă calariu net** | Salariu net pe oră |
+| **Cotă salariu net** | Salariu net pe oră |
 | **Contribuții salariale** | Tot ce se adaugă pe oră la salariul net: contribuțiile, impozitul pe salariu și contribuția asiguratorie pentru muncă |
 | **Durată** | Ore necesare pentru cantitatea listei de materiale |
 
@@ -57,7 +57,7 @@ Sumele sunt ilustrative. Cei 60 lei pe oră ai centrului de lucru acoperă aici 
 
 Din **Producție → Produse → Liste de materiale**, deschideți lista și fila **Costuri**. Completați sumele și durata.
 
-![Fila Costuri a listei Birou Nord 140: Indirecte 500,00, Consum utilități 12,00, salariu net pe oră 35,00, Contribuții salariale 8,00 și Durată 00:15 ore pentru o bucată.](../static/description/01_fila_costuri.png)
+![Fila Costuri a listei Birou Nord 140: Indirecte 500,00, Consum utilități 12,00, Cotă salariu net 35,00, Contribuții salariale 8,00 și Durată 00:15 ore pentru o bucată.](../static/description/01_fila_costuri.png)
 
 ### Pasul 2 — Costul lotului cu regie
 
