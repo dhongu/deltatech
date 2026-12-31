@@ -1,4 +1,5 @@
 import {CashMovePopup} from "@point_of_sale/app/components/popups/cash_move_popup/cash_move_popup";
+import {t, useProps} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {getDataURLFromFile} from "@web/core/utils/urls";
 
@@ -8,7 +9,12 @@ const DOCUMENT_MAX_SIZE = 10 * 1024 * 1024;
 // the fiscal printer modules patched on CashMovePopup work here without any change.
 export class ExpenseCashOutPopup extends CashMovePopup {
     static template = "deltatech_expenses_pos.ExpenseCashOutPopup";
-    static props = [...CashMovePopup.props, "data"];
+    props = useProps({
+        confirmKey: t.string().optional(),
+        close: t.function(),
+        getPayLoad: t.function().optional(),
+        data: t.object(),
+    });
 
     setup() {
         super.setup();
@@ -45,8 +51,8 @@ export class ExpenseCashOutPopup extends CashMovePopup {
     }
 
     get amount() {
-        const {isValidFloat, parseValidFloat} = this.env.utils;
-        return isValidFloat(this.state.amount) ? parseValidFloat(this.state.amount) : 0;
+        const {amount} = this.state;
+        return this.pos.isValidFloat(amount) ? this.pos.parseCurrency(amount) : 0;
     }
 
     async onDocumentChange(ev) {
@@ -75,7 +81,7 @@ export class ExpenseCashOutPopup extends CashMovePopup {
         );
     }
 
-    _prepareTryCashInOutPayload(type, amount, reason, partnerId, extras) {
+    _getCashInOutExtraParams() {
         const expense = {
             type: this.state.expenseType,
             category_id: this.isAdvance ? false : Number(this.state.categoryId),
@@ -83,6 +89,6 @@ export class ExpenseCashOutPopup extends CashMovePopup {
             with_vat: !this.isAdvance && this.state.withVat,
             document: this.state.document,
         };
-        return super._prepareTryCashInOutPayload(type, amount, reason, partnerId, {...extras, expense});
+        return {...super._getCashInOutExtraParams(), expense};
     }
 }

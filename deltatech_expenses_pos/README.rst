@@ -14,10 +14,10 @@ POS Expenses and Cash Advances
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_expenses_pos
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_expenses_pos
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_expenses_pos/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_expenses_pos/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 
 |badge1| |badge2| |badge_fisa|
@@ -80,13 +80,14 @@ Configuration
 
 3. The employees need a work contact.
 
-.. |Expense categories| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_expenses_pos/static/description/en/02_categorii.png
-.. |Settings of the point of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_expenses_pos/static/description/en/01_setari_casa.png
+.. |Expense categories| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_expenses_pos/static/description/en/02_categorii.png
+.. |Settings of the point of sale| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_expenses_pos/static/description/en/01_setari_casa.png
 
 Usage
 =====
 
-1. In the POS menu, choose **Expense from Drawer**.
+1. In the POS menu (the button on the top right), choose **Expense from
+   Drawer**.
 
    |POS menu|
 
@@ -122,13 +123,21 @@ Usage
   create an expense report.
 - The slip printed by the POS is not the payment order (form 14-4-4).
 
-.. |POS menu| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_expenses_pos/static/description/en/03_meniu_pos.png
-.. |Expense paid on a receipt| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_expenses_pos/static/description/en/04_plata_bon.png
-.. |Advance to an employee| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_expenses_pos/static/description/en/05_avans_angajat.png
-.. |Expense report created from the POS| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_expenses_pos/static/description/en/06_decont.png
+.. |POS menu| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_expenses_pos/static/description/en/03_meniu_pos.png
+.. |Expense paid on a receipt| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_expenses_pos/static/description/en/04_plata_bon.png
+.. |Advance to an employee| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_expenses_pos/static/description/en/05_avans_angajat.png
+.. |Expense report created from the POS| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_expenses_pos/static/description/en/06_decont.png
 
 Changelog
 =========
+
+20.0.1.0.0 (2026-12-31)
+=======================
+
+- Migration to Odoo 20.0. The cash move is created through the cash
+  payment method of the point of sale, on the bank statement of the
+  session, and the button is in the new menu window of the POS. The
+  journal entries and the rules are the same as in 19.0.
 
 19.0.1.0.0 (2026-12-30)
 =======================
@@ -165,6 +174,6 @@ Current maintainer:
 
 |maintainer-VoicuStefan2001| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_expenses_pos>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_expenses_pos>`_ project on GitHub.
 
 You are welcome to contribute.

@@ -1,4 +1,4 @@
-1. In the POS menu, choose **Expense from Drawer**.
+1. In the POS menu (the button on the top right), choose **Expense from Drawer**.
 
    ![POS menu](static/description/en/03_meniu_pos.png)
 

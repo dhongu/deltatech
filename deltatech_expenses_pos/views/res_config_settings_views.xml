@@ -10,7 +10,7 @@
                     id="pos_expenses_cash_out"
                     string="Expenses from the Cash Drawer"
                     help="Pay small expenses and employee advances from the cash drawer"
-                    invisible="is_kiosk_mode"
+                    invisible="use_kiosk_mode"
                 >
                     <field name="pos_expenses_cash_out" />
                     <div class="content-group mt16" invisible="not pos_expenses_cash_out">

@@ -61,7 +61,7 @@ class TestExpensesPos(AccountTestInvoicingCommon):
             {
                 "name": "Shop",
                 "payment_method_ids": [
-                    Command.create({"name": "Cash Expense", "journal_id": cls.cash_journal.id}),
+                    Command.create({"name": "Cash Expense", "type": "cash", "journal_id": cls.cash_journal.id}),
                 ],
                 "expenses_cash_out": True,
                 "expenses_cash_out_advance": True,
@@ -80,13 +80,13 @@ class TestExpensesPos(AccountTestInvoicingCommon):
         )
 
     def _pay(self, amount, user=None, reason="Taxi to the bank", extra_employee=False, **expense):
-        extras = {"formattedAmount": str(amount), "translatedType": "out", "expense": expense}
+        extras = {"expense": expense}
         if extra_employee:
             extras["employee_id"] = extra_employee.id
-        lines = self.session.sudo().statement_line_ids
-        self.session.with_user(user or self.cashier).try_cash_in_out("out", amount, reason, False, extras)
-        self.session.invalidate_recordset(["statement_line_ids"])
-        return self.session.sudo().statement_line_ids - lines
+        lines = self.session.sudo().bank_statement_line_ids
+        self.session.with_user(user or self.cashier).try_cash_in_out("out", amount, reason, False, **extras)
+        self.session.invalidate_recordset(["bank_statement_line_ids"])
+        return self.session.sudo().bank_statement_line_ids - lines
 
     def _deduction(self, line):
         return self.env["deltatech.expenses.deduction"].search([("pos_cash_line_id", "=", line.id)])
@@ -111,7 +111,7 @@ class TestExpensesPos(AccountTestInvoicingCommon):
             [("res_model", "=", "account.move"), ("res_id", "=", line.move_id.id)]
         )
         self.assertEqual(document.mapped("name"), ["taxi.pdf"])
-        self.assertEqual(self.session.cash_register_balance_end, 455)
+        self.assertEqual(self.session.bank_statement_id.balance_end, 455)
 
     def test_material_goes_through_an_expense_report(self):
         self.assertFalse(self.taxi.needs_deduction)
@@ -264,7 +264,7 @@ class TestExpensesPos(AccountTestInvoicingCommon):
         self._pay(10, user=self.env.user, type="expense", category_id=self.taxi.id)
         # the standard cash out keeps its own rule
         with self.assertRaises(AccessError):
-            self.session.with_user(self.cashier).try_cash_in_out("out", 10, "x", False, {"translatedType": "out"})
+            self.session.with_user(self.cashier).try_cash_in_out("out", 10, "x", False)
         self.config.expenses_cash_out = False
         with self.assertRaises(AccessError):
             self._pay(10, type="expense", category_id=self.taxi.id)
@@ -276,6 +276,14 @@ class TestExpensesPos(AccountTestInvoicingCommon):
         self.employee.sudo().user_id = False
         with self.assertRaisesRegex(UserError, "to themselves"):
             self._pay(10, type="advance", employee_id=self.employee.id, extra_employee=self.employee)
+
+    def test_logged_employee_stays_on_the_cash_move(self):
+        if "employee_id" not in self.env["account.bank.statement.line"]._fields:
+            self.skipTest("pos_hr is not installed")
+        cashier_employee = self.env["hr.employee"].sudo().create({"name": "Ana Popescu"})
+        line = self._pay(10, type="expense", category_id=self.taxi.id, extra_employee=cashier_employee)
+        self.assertEqual(line.employee_id, cashier_employee)
+        self.assertEqual(self._balances(line.move_id), {"531": -10, "624": 10})
 
     def test_refused_payments(self):
         self.config.expenses_cash_out_limit = 100
@@ -319,7 +327,8 @@ class TestExpensesPos(AccountTestInvoicingCommon):
         session = self.session.with_user(self.cashier)
         data = session.get_closing_control_data()
         self.assertEqual(data["default_cash_details"]["amount"], 255)
-        session.post_closing_cash_details(255)
-        session.close_session_from_ui()
+        session.close_session_from_ui({data["default_cash_details"]["id"]: 255})
         self.assertEqual(self.session.state, "closed")
-        self.assertEqual(self.session.cash_register_difference, 0)
+        self.assertEqual(self.session.closing_balance, 255)
+        # the opening amount, the expense and the advance: no cash correction at the closing
+        self.assertEqual(self.session.bank_statement_line_ids.sorted("amount").mapped("amount"), [-200, -45, 500])

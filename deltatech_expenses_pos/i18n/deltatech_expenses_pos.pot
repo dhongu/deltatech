@@ -76,7 +76,7 @@ msgstr ""
 
 #. module: deltatech_expenses_pos
 #: model:ir.model,name:deltatech_expenses_pos.model_account_bank_statement_line
-msgid "Bank Statement Line"
+msgid "Bank Transaction"
 msgstr ""
 
 #. module: deltatech_expenses_pos
@@ -210,7 +210,7 @@ msgstr ""
 
 #. module: deltatech_expenses_pos
 #. odoo-javascript
-#: code:addons/deltatech_expenses_pos/static/src/navbar.xml:0
+#: code:addons/deltatech_expenses_pos/static/src/burger_menu.xml:0
 msgid "Expense from Drawer"
 msgstr ""
 

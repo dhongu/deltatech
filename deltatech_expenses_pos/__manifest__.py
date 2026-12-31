@@ -4,15 +4,14 @@
 {
     "name": "POS Expenses and Cash Advances",
     "summary": "Pay small expenses and employee advances (542) from the POS cash drawer, with the receipt attached",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "license": "OPL-1",
     "category": "Accounting & Finance",
     "depends": ["deltatech_expenses", "point_of_sale"],
     "data": [
-        "security/ir.model.access.csv",
-        "security/security.xml",
+        "security/ir.access.csv",
         "views/expenses_pos_category_views.xml",
         "views/expenses_deduction_views.xml",
         "views/res_config_settings_views.xml",

@@ -4,79 +4,80 @@
         <Dialog title.translate="Expense from the Cash Drawer">
             <div class="o_expense_cash_out d-flex flex-column gap-3">
                 <div class="d-flex gap-2">
-                    <div t-if="props.data.allow_advance" class="input-group flex-grow-1">
+                    <div t-if="this.props.data.allow_advance" class="input-group flex-grow-1">
                         <button
                             type="button"
                             name="expense"
                             class="btn btn-lg lh-lg"
-                            t-att-class="isAdvance ? 'btn-secondary' : 'highlight btn-primary'"
-                            t-on-click="() => state.expenseType = 'expense'"
+                            t-att-class="this.isAdvance ? 'btn-secondary' : 'highlight btn-primary'"
+                            t-on-click="() => this.state.expenseType = 'expense'"
                         >Expense</button>
                         <button
                             type="button"
                             name="advance"
                             class="btn btn-lg lh-lg"
-                            t-att-class="isAdvance ? 'highlight btn-primary' : 'btn-secondary'"
-                            t-on-click="() => state.expenseType = 'advance'"
+                            t-att-class="this.isAdvance ? 'highlight btn-primary' : 'btn-secondary'"
+                            t-on-click="() => this.state.expenseType = 'advance'"
                         >Advance</button>
                     </div>
                     <div class="input-amount flex-grow-1">
-                        <Input
-                            tModel="[state, 'amount']"
-                            icon="{type: 'string', value: pos.currency.symbol}"
-                            iconOnLeftSide="pos.currency.position === 'before'"
-                            isValid.bind="env.utils.isValidFloat"
+                        <CashInput
+                            tModel="[this.state, 'amount']"
+                            currencySymbol="this.pos.currency.symbol"
+                            currencyPosition="this.pos.currency.position"
+                            isValid="(val) => this.pos.isValidFloat(val)"
                             autofocus="true"
                             placeholder.translate="Amount"
+                            readonly="this.ui.isSmall"
+                            onBlur="() => this.handleAmountBlur()"
+                            onClick="() => this.openNumpadDialog()"
                             getRef="(ref) => this.inputRef = ref"
-                            t-on-click="openNumpadDialog"
-                            readonly="ui.isSmall"
                         />
                     </div>
                 </div>
-                <div t-if="overLimit" class="text-danger" name="over_limit">
-                    The limit for one payment is <t t-esc="env.utils.formatCurrency(props.data.limit)" />.
+                <div t-if="this.overLimit" class="text-danger" name="over_limit">
+                    The limit for one payment is <t t-out="this.pos.formatCurrency(this.props.data.limit)" />.
                 </div>
-                <t t-if="!isAdvance">
+                <t t-if="!this.isAdvance">
                     <div>
                         <label for="expense_category" class="form-label">Category</label>
-                        <select id="expense_category" class="form-select form-select-lg" t-model="state.categoryId">
+                        <select id="expense_category" class="form-select form-select-lg" t-model.proxy="this.state.categoryId">
                             <option value="" />
                             <option
-                                t-foreach="props.data.categories"
+                                t-foreach="this.props.data.categories"
                                 t-as="category"
                                 t-key="category.id"
                                 t-att-value="category.id"
-                                t-esc="category.name"
+                                t-out="category.name"
                             />
                         </select>
-                        <div t-if="!props.data.categories.length" class="text-danger">
+                        <div t-if="!this.props.data.categories.length" class="text-danger">
                             No expense category is set up.
                         </div>
                     </div>
                     <div class="form-check">
-                        <input id="expense_with_vat" type="checkbox" class="form-check-input" t-model="state.withVat" />
+                        <input id="expense_with_vat" type="checkbox" class="form-check-input" t-model.proxy="this.state.withVat" />
                         <label for="expense_with_vat" class="form-check-label">
                             The receipt has the VAT code of our company
                         </label>
                     </div>
                 </t>
-                <div t-if="needsEmployee">
+                <div t-if="this.needsEmployee">
                     <label for="expense_employee" class="form-label">Employee who receives the money</label>
-                    <select id="expense_employee" class="form-select form-select-lg" t-model="state.employeeId">
+                    <select id="expense_employee" class="form-select form-select-lg" t-model.proxy="this.state.employeeId">
                         <option value="" />
                         <option
-                            t-foreach="props.data.employees"
+                            t-foreach="this.props.data.employees"
                             t-as="employee"
                             t-key="employee.id"
                             t-att-value="employee.id"
-                            t-esc="employee.name"
+                            t-out="employee.name"
                         />
                     </select>
                 </div>
                 <div>
                     <label for="reason" class="form-label">Description</label>
-                    <input id="reason" type="text" class="form-control form-control-lg" t-model="state.reason" />
+                    <input id="reason" type="text" class="form-control form-control-lg" t-model.proxy="this.state.reason" />
                 </div>
                 <div>
                     <label for="expense_document" class="form-label">Receipt or document (image or PDF)</label>
@@ -85,9 +86,9 @@
                         type="file"
                         class="form-control form-control-lg"
                         accept="image/*,application/pdf"
-                        t-on-change="onDocumentChange"
+                        t-on-change="this.onDocumentChange"
                     />
-                    <div t-if="documentRequired and !state.document" class="form-text">
+                    <div t-if="this.documentRequired and !this.state.document" class="form-text">
                         Attach the receipt to continue.
                     </div>
                 </div>
@@ -96,7 +97,7 @@
                 <button
                     class="button confirm btn btn-lg lh-lg btn-primary"
                     t-on-click="() => this.confirm()"
-                    t-att-disabled="!isValidCashMove()"
+                    t-att-disabled="!this.isValidCashMove()"
                 >Pay</button>
                 <button class="button cancel btn btn-lg lh-lg btn-secondary" t-on-click="() => this.cancel()">
                     Discard

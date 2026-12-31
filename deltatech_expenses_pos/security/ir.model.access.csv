@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_expenses_pos_category_pos_user,expenses.pos.category pos user,model_deltatech_expenses_pos_category,point_of_sale.group_pos_user,1,0,0,0
-access_expenses_pos_category_readonly,expenses.pos.category accounting readonly,model_deltatech_expenses_pos_category,account.group_account_readonly,1,0,0,0
-access_expenses_pos_category_accountant,expenses.pos.category accountant,model_deltatech_expenses_pos_category,account.group_account_manager,1,1,1,1

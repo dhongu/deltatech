@@ -5,7 +5,7 @@
 # static/description/en/).
 #
 # Run:
-#   ./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_expenses_pos,deltatech_doc_screenshots \
+#   .venv/bin/python odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_expenses_pos,deltatech_doc_screenshots \
 #       --test-tags=/deltatech_expenses_pos:TestExpensesPosScreenshots --stop-after-init
 import base64
 import unittest
@@ -47,7 +47,7 @@ JS_HELPERS = """
 OPEN_POPUP = """
     const openBtn = document.querySelector('.open-register-btn');
     if (openBtn) { openBtn.click(); }
-    await wait('.pos-topheader .fa-bars, .pos-topheader .oi-menu, .pos-rightheader button', 40000);
+    await wait('.pos-rightheader button:last-child', 40000);
     await sleep(1500);
     const set = async (sel, value, event = 'input') => {
         const el = await wait(sel);
@@ -59,12 +59,13 @@ OPEN_POPUP = """
         const el = await wait(sel);
         await set(sel, [...el.options].find((o) => text.test(o.textContent)).value, 'change');
     };
-    [...document.querySelectorAll('.pos-topheader button')].at(-1).click();
+    [...document.querySelectorAll('.pos-rightheader button')].at(-1).click();
+    await wait('.o_pos_burger_menu_buttons');
     await sleep(600);
 """
 
 CLICK_MENU = """
-    await clickText('.o-dropdown--menu .o-dropdown-item', /Cheltuială din sertar|Expense from Drawer/);
+    await clickText('.o_pos_burger_menu_buttons button', /Cheltuială din sertar|Expense from Drawer/);
     await wait('.o_expense_cash_out');
     await sleep(500);
 """
@@ -167,7 +168,7 @@ class TestExpensesPosScreenshots(AccountTestInvoicingCommon, ScreenshotCase or o
         cls.config = env["pos.config"].create(
             {
                 "name": "Magazin Centru",
-                "payment_method_ids": [Command.create({"name": "Numerar", "journal_id": pos_cash.id})],
+                "payment_method_ids": [Command.create({"name": "Numerar", "type": "cash", "journal_id": pos_cash.id})],
                 "expenses_cash_out": True,
                 "expenses_cash_out_advance": True,
                 "expenses_cash_out_limit": 300,
@@ -178,7 +179,6 @@ class TestExpensesPosScreenshots(AccountTestInvoicingCommon, ScreenshotCase or o
         cls.config.open_ui()
         session = cls.config.current_session_id
         session.set_opening_control(500, "")
-        extras = {"formattedAmount": "121,00 lei", "translatedType": "out"}
         document = {"name": "bon_taxi.pdf", "data": base64.b64encode(b"%PDF-1.4\n%%EOF\n").decode()}
         expense = {
             "type": "expense",
@@ -187,9 +187,9 @@ class TestExpensesPosScreenshots(AccountTestInvoicingCommon, ScreenshotCase or o
             "with_vat": True,
             "document": document,
         }
-        session.try_cash_in_out("out", 121, "Taxi la bancă", False, {**extras, "expense": expense})
+        session.try_cash_in_out("out", 121, "Taxi la bancă", False, expense=expense)
         cls.deduction = env["deltatech.expenses.deduction"].search(
-            [("pos_cash_line_id", "in", session.statement_line_ids.ids)]
+            [("pos_cash_line_id", "in", session.bank_statement_line_ids.ids)]
         )
         env.flush_all()
 
@@ -231,7 +231,7 @@ class TestExpensesPosScreenshots(AccountTestInvoicingCommon, ScreenshotCase or o
             },
             self._pos(
                 "03_meniu_pos.png",
-                "[...document.querySelectorAll('.o-dropdown--menu .o-dropdown-item')]"
+                "[...document.querySelectorAll('.o_pos_burger_menu_buttons button')]"
                 ".find((e) => /Cheltuială din sertar|Expense from Drawer/.test(e.textContent)).id = 'expense_menu';",
                 ["#expense_menu"],
             ),
@@ -253,7 +253,7 @@ class TestExpensesPosScreenshots(AccountTestInvoicingCommon, ScreenshotCase or o
         ]
 
     def test_capture_fise(self):
-        self.capture_screenshots(self._shots(), viewport=(1280, 800), hide_systray=True)
+        self.capture_screenshots(self._shots(), viewport=(1280, 880), hide_systray=True)
 
     def test_capture_usage(self):
-        self.capture_screenshots(self._shots(), viewport=(1280, 800), hide_systray=True, lang="en_US")
+        self.capture_screenshots(self._shots(), viewport=(1280, 880), hide_systray=True, lang="en_US")

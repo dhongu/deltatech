@@ -50,15 +50,15 @@ class PosSession(models.Model):
             "document_required": session.config_id.expenses_document_required,
         }
 
-    def try_cash_in_out(self, _type, amount, reason, partner_id, extras):
+    def try_cash_in_out(self, _type, amount, reason, partner_id, **kwargs):
         # aceeași metodă ca „Cash Out”: modulele care trimit mișcarea la casa de marcat continuă să meargă
-        expense = extras.get("expense")
+        expense = kwargs.pop("expense", None)
         if not expense:
-            return super().try_cash_in_out(_type, amount, reason, partner_id, extras)
+            return super().try_cash_in_out(_type, amount, reason, partner_id, **kwargs)
         self._check_expense_cash_out_access()
-        return self.sudo()._expense_cash_out(amount, (reason or "").strip(), extras, expense)
+        return self.sudo()._expense_cash_out(amount, (reason or "").strip(), expense, kwargs.get("employee_id"))
 
-    def _expense_cash_out(self, amount, reason, extras, expense):
+    def _expense_cash_out(self, amount, reason, expense, cashier_employee_id=False):
         """Pay an expense or an advance from the drawer. The cash move of the session is the only cash entry:
         its counterpart is the expense account (services) or 542, with an expense report of the employee."""
         self.ensure_one()
@@ -84,19 +84,17 @@ class PosSession(models.Model):
             employee = self._get_expense_employee(expense.get("employee_id"))
             partner = employee.work_contact_id
             if advance:
-                self._check_expense_own_advance(employee, extras)
+                self._check_expense_own_advance(employee, cashier_employee_id)
             journal = config._get_expenses_journal()
             account = journal.default_account_id
         else:
             account = category.expense_account_id
 
-        vals = self._prepare_account_bank_statement_line_vals(self, -1, amount, reason, partner.id, extras)
-        line = (
-            self.env["account.bank.statement.line"]
-            .with_company(self.company_id)
-            .with_context(no_retrieve_partner=True)
-            .create({**vals, "partner_id": partner.id, "counterpart_account_id": account.id})
-        )
+        cash_pm = self.config_id._get_cash_payment_method().with_company(self.company_id)
+        payment_ref = f"{self.name}-out-{reason}"
+        line = cash_pm._create_payment_line(self, -amount, account, payment_ref, partner).move_id.statement_line_id
+        if cashier_employee_id and "employee_id" in line._fields:
+            line.employee_id = cashier_employee_id  # pos_hr
         documented = line.move_id
         if needs_deduction:
             deduction = self._create_expense_deduction(line, employee, journal, category, reason, with_vat)
@@ -108,7 +106,7 @@ class PosSession(models.Model):
 
     def _check_expense_cash_out_amount(self, amount, reason):
         currency = self.company_id.currency_id
-        journal = self.cash_journal_id
+        journal = self.config_id._get_cash_payment_method().journal_id
         if not journal:
             raise UserError(self.env._("There is no cash payment method for this PoS Session"))
         if (journal.currency_id or currency) != currency:
@@ -135,9 +133,9 @@ class PosSession(models.Model):
             raise UserError(self.env._("The employee %s does not have a work contact.", employee.name))
         return employee
 
-    def _check_expense_own_advance(self, employee, extras):
+    def _check_expense_own_advance(self, employee, cashier_employee_id):
         # cu autentificare pe angajați (pos_hr), casierul e angajatul curent, nu doar utilizatorul Odoo
-        if employee.user_id == self.env.user or employee.id == extras.get("employee_id"):
+        if employee.user_id == self.env.user or employee.id == cashier_employee_id:
             raise UserError(self.env._("A cashier cannot give an advance to themselves."))
 
     def _read_expense_document(self, expense):
@@ -159,7 +157,9 @@ class PosSession(models.Model):
     def _create_expense_deduction(self, line, employee, journal, category, reason, with_vat):
         """The expense report of the money paid. A receipt already brought is added on it, so the accountant
         only has to check and validate it."""
-        cash_journal = self.config_id.expenses_settlement_journal_id or self.cash_journal_id
+        cash_journal = (
+            self.config_id.expenses_settlement_journal_id or self.config_id._get_cash_payment_method().journal_id
+        )
         # casa înregistrează singură avansurile pe 542 (bifa de pe jurnal): soldul se urmărește pe angajat
         no_payment_moves = cash_journal.expenses_no_payment_moves
         if no_payment_moves and not category:

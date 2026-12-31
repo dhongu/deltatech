@@ -73,7 +73,7 @@ Date pentru demo: punctul de vânzare *Magazin Centru*, categoriile *Taxi* (624)
 
 ### Pasul 1 — Casierul deschide fereastra
 
-Din meniul POS, **Cheltuială din sertar**.
+Din meniul POS (butonul din dreapta sus), **Cheltuială din sertar**.
 
 ![Meniul POS cu opțiunea Cheltuială din sertar evidențiată](../static/description/03_meniu_pos.png)
 
@@ -173,7 +173,7 @@ import defensiv), în română. Varianta în engleză este în `static/descripti
 Regenerare:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_expenses_pos,deltatech_doc_screenshots \
+.venv/bin/python odoo/odoo-bin -c odoo.conf -d <db> -i l10n_ro,deltatech_expenses_pos,deltatech_doc_screenshots \
     --test-tags=/deltatech_expenses_pos:TestExpensesPosScreenshots --stop-after-init
 ```
 
