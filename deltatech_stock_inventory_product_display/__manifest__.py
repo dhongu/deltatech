@@ -6,7 +6,7 @@
     "name": "Stock Inventory Product Display",
     "summary": "Adds product display button on sales and invoices to see the stock of the products in the order",
     "version": "19.0.0.0.2",
-    "author": "Terrabit, VoicuStefan2001",
+    "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",
     "depends": [

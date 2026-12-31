@@ -1,3 +1,7 @@
+## 19.0.2.0.13 (2026-12-30)
+
+- Fixed the Romanian translation: spelling of the labels *Net Salary Rate* and *Utility Consumption*.
+
 ## 19.0.2.0.12 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.

@@ -5,7 +5,7 @@
     "name": "Sale Report Additional Info",
     "summary": "Customer email in the sales analysis report",
     "version": "19.0.0.0.5",
-    "author": "Terrabit, Voicu Stefa",
+    "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "depends": ["sale"],
     "license": "OPL-1",
