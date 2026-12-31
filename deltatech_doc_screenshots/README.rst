@@ -154,6 +154,21 @@ wide enough for ``account.report`` tables with many columns;
 per-shot options: ``full``, ``wait``, ``click_btn``, ``click_tab``,
 ``unfold_report``, ``eval`` (custom JS), ``settle`` (pause in ms).
 
+**Product photos.** Give demo products a real photo, not a shape drawn
+with PIL:
+
+.. code:: python
+
+   from odoo.addons.deltatech_doc_screenshots.tests.product_photos import product_photo
+
+   cls.env["product.template"].create({"name": "Lampă de birou", "image_1920": product_photo("lamp")})
+
+``product_photo_keys()`` lists the available photos; pick one that
+matches the product name. When the test needs a defect (watermark,
+specks, off-centre product), get the PIL image with
+``product_image(key)``, draw the defect on it and encode it with
+``encode_image(image)``.
+
 **Animated demo (GIF).** ``capture_gif(steps, name="demo.gif")`` records
 a flow as an animated GIF for the Apps Store page: a simulated cursor
 glides to each target and shows a ring on click, text is typed letter by
@@ -195,6 +210,19 @@ Overview tab of the Apps Store page, so do not reference it from
 
 Changelog
 =========
+
+20.0.1.4.0 (2026-12-31)
+-----------------------
+
+- New ``product_photos`` helper: ``product_photo("lamp")`` returns a
+  real product photo, ready for ``image_1920`` (a ``BinaryValue``, as
+  Odoo 20 expects), instead of a shape drawn by each test. The photos
+  are the ones shipped with Odoo Community, read from disk;
+  ``product_image`` returns the PIL image, for tests that need to add a
+  watermark or another defect.
+- 12 photos that Odoo does not have (engine oil, additives, oil filter,
+  brake parts, car battery, mugs), AI-generated without brands or text,
+  in ``static/product_photos/``.
 
 20.0.1.3.2 (2026-12-17)
 -----------------------

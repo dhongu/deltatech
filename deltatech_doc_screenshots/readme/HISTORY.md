@@ -1,3 +1,12 @@
+## 20.0.1.4.0 (2026-12-31)
+
+- New `product_photos` helper: `product_photo("lamp")` returns a real product photo, ready for
+  `image_1920` (a `BinaryValue`, as Odoo 20 expects), instead of a shape drawn by each test. The photos are the ones shipped with Odoo
+  Community, read from disk; `product_image` returns the PIL image, for tests that need to add a
+  watermark or another defect.
+- 12 photos that Odoo does not have (engine oil, additives, oil filter, brake parts, car battery, mugs),
+  AI-generated without brands or text, in `static/product_photos/`.
+
 ## 20.0.1.3.2 (2026-12-17)
 
 - `activate_lang`: the language install runs with `sudo()`. In Odoo 20 tests run as a regular
