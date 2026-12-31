@@ -33,14 +33,16 @@ professional designs.
 Key Features
 ============
 
-1. **Eight Predefined Layouts**:
+1. **Nine Predefined Layouts**:
 
-   - Adds eight report layouts to the system: Grid, Inline, Band,
-     Modern, Title Box, Dense, Minimal and Accent.
+   - Adds nine report layouts to the system: Grid, Inline, Band, Modern,
+     Title Box, Dense, Minimal, Accent and Card.
    - Each one has its own header, footer and table design: a full-width
      colored header band, a boxed title, a compact one-line header for
      long documents, a black-and-white minimal design or a colored
-     accent bar along the left edge of the content.
+     accent bar along the left edge of the content, or Card: a large
+     colored title, the recipient address in a box with rounded corners
+     and toner-friendly tables without filled areas.
    - Colors follow the primary and secondary colors of the company
      (except Minimal, which is black and white).
 
@@ -75,13 +77,14 @@ Usage
 1. Go to **Settings > General Settings** and, in the **Companies**
    section, click **Configure Document Layout**.
 
-2. Under **Layout**, the eight new layouts (**Grid**, **Inline**,
-   **Band**, **Modern**, **Title Box**, **Dense**, **Minimal** and
-   **Accent**) are listed after the standard ones. Select **Grid**: the
-   preview shows a sample invoice with the logo on the left and the
-   company address aligned to the right. The **Tables** row (Light,
-   Boxed, Bold...) does not change Grid and Inline: each of them has its
-   own table style, so that choice only applies to the standard layouts.
+2. Under **Layout**, the nine new layouts (**Grid**, **Inline**,
+   **Band**, **Modern**, **Title Box**, **Dense**, **Minimal**,
+   **Accent** and **Card**) are listed after the standard ones. Select
+   **Grid**: the preview shows a sample invoice with the logo on the
+   left and the company address aligned to the right. The **Tables** row
+   (Light, Boxed, Bold...) does not change Grid and Inline: each of them
+   has its own table style, so that choice only applies to the standard
+   layouts.
 
    |Configure your document layout dialog with Grid selected under
    Layout, next to the standard layouts and the other new layouts, and
@@ -123,6 +126,11 @@ Usage
    | **Accent**    | Colored vertical bar along the left edge of the      |
    |               | content, colored title                               |
    +---------------+------------------------------------------------------+
+   | **Card**      | Large colored title on the right, the recipient      |
+   |               | address in a box with rounded corners, tables        |
+   |               | without filled areas (toner friendly), document      |
+   |               | number and page in the footer                        |
+   +---------------+------------------------------------------------------+
 
    |Invoice preview with Modern: logo on the left, title and company
    address on the right, teal table header|
@@ -138,6 +146,10 @@ Usage
 
    |Invoice preview with Accent: teal vertical bar along the left edge
    of the content|
+
+   |Invoice preview with Card: logo and company details on the left,
+   large teal title on the right, recipient address in a box with
+   rounded corners, no filled areas|
 
 6. Print any document of the company (quotation, invoice, delivery
    slip). It uses the selected layout:
@@ -156,11 +168,24 @@ Usage
 .. |Invoice preview with Dense: one-line header, small font and tight margins| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/09_document_style6.png
 .. |Invoice preview with Minimal: black and white, company address on the left, logo and title on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/10_document_style7.png
 .. |Invoice preview with Accent: teal vertical bar along the left edge of the content| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/11_document_style8.png
+.. |Invoice preview with Card: logo and company details on the left, large teal title on the right, recipient address in a box with rounded corners, no filled areas| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/12_document_style9.png
 .. |Header and footer of a document printed with Grid: logo on the left, company address on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/03_document_style1.png
 .. |Header and footer of a document printed with Inline: company address next to the logo, centered footer| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_report_layout/static/description/en/04_document_style2.png
 
 Changelog
 =========
+
+20.0.1.4.0 (2026-12-26)
+-----------------------
+
+- New Card layout: logo and company details on the left, a large title
+  in the primary color on the right, a rule under the header, the
+  recipient address in a box with rounded corners, tables without filled
+  areas (toner friendly) and the document number with the page in the
+  footer. Like the other layouts, it shows the sales team logo when
+  **Sales Team Logo** (``deltatech_team_logo``) is installed.
+- Consultant sheet and USAGE: screenshots for Card and for the sales
+  team logo.
 
 20.0.1.3.3 (2026-12-03)
 -----------------------
