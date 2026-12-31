@@ -1,3 +1,9 @@
+## 19.0.1.15.2 (2026-12-31)
+
+- New screenshots with real product photos instead of drawn shapes. The Apps Store page now shows
+  the English interface, including *Frame only* and *Remove Background* in the website editor.
+- Consultant sheet: the labels follow the Romanian interface.
+
 ## 19.0.1.15.1 (2026-12-10)
 
 - Added the Romanian translation (`i18n/ro.po`) and the `.pot` template.

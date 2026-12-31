@@ -25,7 +25,7 @@ The model is downloaded on first use (ISNet: 180 MB, under ``~/.rembg/models`` o
 and kept loaded per worker process; on CPU an image takes about one second. Only one model is kept
 loaded at a time.
 
-![System parameters for background removal](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_system_parameters.png)
+![System parameters for background removal](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/06_parametri_sistem.png)
 
 | Key | Default | Meaning |
 | --- | --- | --- |

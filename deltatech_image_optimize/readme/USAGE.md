@@ -18,7 +18,7 @@ Access rights: the action needs the **Products: Create** right. To modify galler
 need **Sales: Administrator** or **Website: Restricted Editor**; without them **Apply** stops with an
 access error.
 
-![Remove Image Background action on the product list](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_product_action.png)
+![Remove Image Background action on the product list](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/01_produse_actiune.png)
 
 **Step 2 — Check the preview**
 
@@ -42,10 +42,12 @@ background)**: the product is centered in a square filled with the background co
 smaller than **Ignore Pieces Under (%)** of the product (a logo in a corner) are left out of the
 square. It needs a photo on a plain background.
 
+![Preview with the Frame only method](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/10_previzualizare_incadrare.png)
+
 With the *Automatic* method, the wizard cuts by color when the image border has a single color and
 uses the AI model otherwise.
 
-![Preview with the automatic method](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_preview_automatic.png)
+![Preview with the automatic method](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/02_previzualizare_automat.png)
 
 **Step 3 — When the AI model loses part of the product**
 
@@ -57,7 +59,7 @@ Choose another *Method* or *AI Model* and press **Refresh Preview**. Refresh reb
 **and also the ticks**. So first choose the method and press **Refresh Preview**, and only then
 untick what is not good, right before **Apply**.
 
-![Warning: the AI model lost the funnel](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_ai_warning.png)
+![Warning: the AI model lost the funnel](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/03_avertisment_model_ai.png)
 
 **Step 4 — The result on the product**
 
@@ -65,7 +67,7 @@ After **Apply**, the product image (and its resized variants) is saved on a tran
 in WebP format (PNG if the server cannot encode WebP; JPEG if a solid `bg_color` is set). The
 *Background Removal* status becomes *Removed*. On the shop, the product appears on the page background.
 
-![Product after background removal](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_product_after.png)
+![Product after background removal](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/04_produs_dupa.png)
 
 **Step 5 — Many images: the queue**
 
@@ -80,7 +82,7 @@ To find pending or failed images, use *Filters → Add a custom filter* on the p
 
 Tip: try a few images with the preview first, to see the result on your own catalog photos.
 
-![Queue for a large selection](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_queue.png)
+![Queue for a large selection](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/05_coada.png)
 
 **From the website editor — one picture**
 
@@ -96,6 +98,8 @@ The button appears only on product pictures (product, variant, gallery image), n
 of the page (banners, blocks), and the change needs the right to modify the product. A variant
 without its own picture shows the picture of its product: the background is then removed on the
 product.
+
+![Remove Background in the website editor](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/11_editor_eliminare_fundal.png)
 
 ## Remove a watermark
 
@@ -126,7 +130,7 @@ on the groups that can be cleaned (*Removable*).
   **never deleted**.
 - The **Images** button opens the images of the group.
 
-![List of duplicated images](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_duplicates_list.png)
+![List of duplicated images](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/07_imagini_duplicate.png)
 
 **Step 8 — Delete the duplicates**
 
@@ -135,7 +139,7 @@ copies to delete, how many images will be deleted and kept, and the exact list. 
 (same content, same product) the image that appears first in the gallery stays; images with a video
 always stay. **Remove Duplicates** asks for confirmation and deletes permanently.
 
-![Wizard for removing duplicates](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_duplicates_remove.png)
+![Wizard for removing duplicates](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/08_eliminare_duplicate.png)
 
 ## Recompression
 
@@ -153,4 +157,4 @@ The parameters are in *Settings → Technical → Parameters → System Paramete
 keys starting with `deltatech_image_optimize.`. Do not change `force_jpeg`: at 1, transparency
 becomes black permanently.
 
-![Scheduled action for recompression](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/image_optimize_recompress_cron.png)
+![Scheduled action for recompression](https://apps.odoocdn.com/apps/assets/19.0/deltatech_image_optimize/en/09_recomprimare_cron.png)
