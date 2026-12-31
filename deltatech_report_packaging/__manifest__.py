@@ -4,7 +4,7 @@
     "summary": "Report packaging materials used for invoiced products",
     "version": "20.0.1.3.5",
     "category": "Product",
-    "author": "Terrabit",
+    "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "license": "LGPL-3",
     "depends": ["account", "product"],

@@ -5,7 +5,7 @@
 {
     "name": "Download File",
     "version": "20.0.0.1.5",
-    "author": "Terrabit,Dorin Hongu",
+    "author": "Terrabit, Dorin Hongu",
     "summary": "Open PDF reports directly in a new browser tab",
     "website": "https://www.terrabit.ro",
     "support": "support@terrabit.ro",

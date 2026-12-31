@@ -6,7 +6,7 @@
     "name": "Document Weight",
     "summary": "Net and gross weight and volume per line and in total on quotations and invoices",
     "version": "20.0.1.1.0",
-    "author": "Terrabit, Dorin Hongu",
+    "author": "Terrabit, Dan Stoica",
     "license": "OPL-1",
     "consultant_sheet": "simple",
     "website": "https://www.terrabit.ro",
