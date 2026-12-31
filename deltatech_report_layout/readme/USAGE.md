@@ -40,6 +40,8 @@
 
    ![Invoice preview with Accent: teal vertical bar along the left edge of the content](static/description/en/11_document_style8.png)
 
+   ![Invoice preview with Card: logo and company details on the left, large teal title on the right, recipient address in a box with rounded corners, no filled areas](static/description/en/12_document_style9.png)
+
 6. Print any document of the company (quotation, invoice, delivery slip). It uses the selected
    layout:
 

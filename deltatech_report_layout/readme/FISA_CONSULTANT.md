@@ -127,7 +127,7 @@ deschideți previzualizarea raportului. Diferențele dintre machete:
 | **Dense** | Pe un singur rând: sigla mică, titlul, datele companiei | Font mic, margini strânse | Documente cu multe linii, care trebuie să încapă pe puține pagini |
 | **Minimal** | Alb-negru: datele companiei în stânga, sigla și titlul cu litere mari în dreapta | Linii negre la capul tabelului și la total, linii gri fine între rânduri, fără fundaluri; ignoră culorile companiei, cu excepția siglei | Imprimare economică, documente sobre |
 | **Accent** | Sigla și datele companiei sus, titlul colorat dedesubt | O bandă verticală în culoarea principală pe marginea din stânga a conținutului | Aspect „corporate”, fără bandă de antet |
-| **Card** | Sigla și datele companiei în stânga, titlul mare și colorat în dreapta, o linie în culoarea principală sub antet | Fără fundaluri colorate: linii subțiri, capul tabelului cu majuscule rărite, linia totalului în culoarea principală; adresa clientului într-un chenar cu colțuri rotunjite | Documente tipărite des, cu consum mic de toner |
+| **Card** | Sigla și datele companiei în stânga, titlul mare și colorat în dreapta, o linie în culoarea principală sub antet | Fără fundaluri colorate: linii subțiri, capul tabelului cu majuscule rărite, linia totalului în culoarea principală; adresa clientului într-un chenar cu colțuri rotunjite; subsol sub o linie fină, cu textul din **Subsol** în stânga, iar în PDF cu numărul documentului și pagina în dreapta | Documente tipărite des, cu consum mic de toner |
 
 ![Previzualizarea facturii cu macheta Band: bandă teal cu titlul Factură INV/2023/00003 și denumirea companiei, urmată de siglă, adresă, tabelul liniilor cu capul în culoarea principală și rândul Total pe fundal deschis](../static/description/06_document_style3.png)
 
@@ -141,6 +141,8 @@ deschideți previzualizarea raportului. Diferențele dintre machete:
 
 ![Previzualizarea facturii cu macheta Accent: sigla și adresa sus, titlul colorat dedesubt, o bandă verticală teal pe marginea din stânga a conținutului, rândul Total pe fundal deschis](../static/description/11_document_style8.png)
 
+![Previzualizarea facturii cu macheta Card: sigla și datele companiei în stânga, titlul Factură INV/2023/00003 mare și teal în dreapta, o linie teal sub antet, adresa clientului în chenar cu colțuri rotunjite, tabelul fără fundaluri colorate](../static/description/12_document_style9.png)
+
 Capturile arată previzualizarea facturii exemplu din fereastra de configurare, cu datele de test din
 bază (sigla și culorile companiei), nu o factură reală; pe o factură reală, antetul și subsolul sunt
 aceleași, iar conținutul vine din raportul tipărit.
@@ -153,6 +155,8 @@ alegeți echipa și încărcați imaginea în câmpul **Sigla**. Creați o ofert
 cele nouă machete, antetul are sigla echipei în locul siglei companiei. Factura, avizul și celelalte
 documente care au echipa de vânzări primesc aceeași siglă. Documentele fără echipă, sau cu o echipă
 fără siglă proprie, păstrează sigla companiei.
+
+![Oferta echipei Casa Verde cu macheta Card: sigla verde Casa Verde stă în locul siglei companiei, deasupra datelor companiei](../static/description/13_team_logo_card.png)
 
 ### Note de monografie și raportare
 
@@ -181,8 +185,9 @@ vine de la echipa de vânzări a documentului, dacă echipa are siglă proprie.
 - [ ] **Band**: titlul stă pe o bandă în culoarea principală, iar subsolul e tot pe bandă.
 - [ ] **Minimal** rămâne alb-negru, oricare ar fi culorile companiei.
 - [ ] **Accent**: banda verticală apare pe marginea stângă a conținutului, pe fiecare pagină a unei facturi cu mai multe pagini.
+- [ ] **Card**: tabelul nu are fundaluri colorate, adresa clientului stă într-un chenar cu colțuri rotunjite, iar în PDF numărul documentului și pagina apar în dreapta subsolului.
 - [ ] După **Continuați**, o factură tipărită are antetul și subsolul machetei alese.
-- [ ] Culoarea principală aleasă la **Culori** apare în capul tabelului și la total (Grid, Inline, Modern, Title Box), în antet (Band, Dense), în bara laterală (Accent) sau în titlu, linia de sub antet și linia totalului (Card).
+- [ ] Culoarea principală aleasă la **Culori** apare în capul tabelului și la total (Grid, Inline, Modern, Title Box), în antet (Band, Dense), în bara laterală (Accent) sau în titlu, linia de sub antet și linia totalului (Card). La **Card**, culoarea secundară apare în capul tabelului și la etichetele din blocul de informații.
 - [ ] Textul din **Subsol** apare în subsolul documentului; în PDF apare și numărul paginii.
 - [ ] Pe Odoo Online, după importul arhivei zip (modul dezvoltator, **Aplicații → Importați
   Modulul**), modulul apare în **Aplicații** și cele nouă machete
@@ -218,12 +223,14 @@ Capturile sunt în `static/description/` (cele în engleză, pentru `readme/USAG
 | `09_document_style6.png` | Factura exemplu cu macheta Dense |
 | `10_document_style7.png` | Factura exemplu cu macheta Minimal |
 | `11_document_style8.png` | Factura exemplu cu macheta Accent |
+| `12_document_style9.png` | Factura exemplu cu macheta Card |
+| `13_team_logo_card.png` | Oferta unei echipe cu siglă proprie, cu macheta Card și modulul `deltatech_team_logo` |
 | `demo.gif` | Animație cu fereastra de configurare, care trece prin machetele Light, Grid, Inline, Band, Modern, Title Box, Dense, Minimal, Accent (se afișează pe pagina Apps, sub imaginea principală) |
 
 Modulul nu are `tests/test_screenshots.py`: un test Python ar contrazice varianta fără cod Python
 pentru Odoo Online. Capturile s-au făcut cu Playwright, din fereastra de configurare și din
 previzualizarea raportului (`/report/html/web.preview_externalreport/<id_companie>` pentru Grid și Inline și
-`/report/html/web.preview_layout_report/<id_companie>` pentru celelalte șase machete, cu factura exemplu standard Odoo).
+`/report/html/web.preview_layout_report/<id_companie>` pentru celelalte șapte machete, cu factura exemplu standard Odoo; `/report/html/sale.report_saleorder/<id_ofertă>` pentru sigla echipei).
 
 ## 11. Observații pentru manual
 
