@@ -31,7 +31,10 @@ class TestStockAnalyticCompany(TransactionCase):
                 {"name": "Dst B", "usage": "internal", "company_id": company_b.id, "analytic_id": accounts[1].id},
             ]
         )
-        product = self.env["product.product"].create({"name": "Company B product", "type": "consu"})
+        # shared product: other modules (deltatech_product_category) default it to the current company
+        product = self.env["product.product"].create(
+            {"name": "Company B product", "type": "consu", "company_id": False}
+        )
         if standard_prices:
             product.with_company(company_a).standard_price = standard_prices[0]
             product.with_company(company_b).standard_price = standard_prices[1]
