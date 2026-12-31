@@ -58,7 +58,7 @@ msgstr "<strong>Contribuții salariale:</strong><br/>"
 #. module: deltatech_mrp_cost
 #: model_terms:ir.ui.view,arch_db:deltatech_mrp_cost.report_mrporder
 msgid "<strong>Utility Consumption:</strong><br/>"
-msgstr "<strong>Consum utilităși:</strong><br/>"
+msgstr "<strong>Consum utilități:</strong><br/>"
 
 #. module: deltatech_mrp_cost
 #: model:ir.model.fields,field_description:deltatech_mrp_cost.field_mrp_production__calculate_price
@@ -83,7 +83,7 @@ msgstr "Produse finite"
 #. module: deltatech_mrp_cost
 #: model:ir.model.fields,field_description:deltatech_mrp_cost.field_mrp_production__net_salary_rate
 msgid "Net Salary Rate"
-msgstr "Cotă calariu net"
+msgstr "Cotă salariu net"
 
 #. module: deltatech_mrp_cost
 #: model:ir.model.fields,field_description:deltatech_mrp_cost.field_mrp_production__overhead_amount
