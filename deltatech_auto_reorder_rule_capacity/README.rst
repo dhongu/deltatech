@@ -116,6 +116,10 @@ top|
 5. Read the **Operation** column. It tells you what happens to each
    rule.
 
+**Update the shelves** means that the quantities stay the same, but the
+product is now on other shelves. Apply it, so that the product keeps its
+rule when it runs out of stock.
+
 |Rules from Capacity dialog with the minimum at 25%: one new rule, one
 taken over, one updated, one archived and one made by hand|
 
@@ -163,6 +167,14 @@ archive it.
 
 Changelog
 =========
+
+20.0.1.0.2 (2026-12-31)
+=======================
+
+- Fixed: **Rules from Capacity** hid the **Apply** button when products
+  changed only their shelves, with the same capacity. The rules kept the
+  old shelves, so a product out of stock could lose its rule. These
+  rules now appear with the operation **Update the shelves**.
 
 20.0.1.0.1 (2026-12-30)
 =======================
