@@ -1,3 +1,12 @@
+## 19.0.1.6.0 (2026-12-31)
+
+- New `product_photos` helper: `product_photo("lamp")` returns a real product photo, ready for
+  `image_1920`, instead of a shape drawn by each test. The photos are the ones shipped with Odoo
+  Community, read from disk; `product_image` returns the PIL image, for tests that need to add a
+  watermark or another defect.
+- 12 photos that Odoo does not have (engine oil, additives, oil filter, brake parts, car battery, mugs),
+  AI-generated without brands or text, in `static/product_photos/`.
+
 ## 19.0.1.5.3 (2026-12-11)
 
 - Refreshed the Romanian translation (`i18n/ro.po`) and the `.pot` template.
