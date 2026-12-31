@@ -782,51 +782,58 @@ class DeltatechExpensesDeduction(models.Model):
                 name = expenses.number
 
             if expenses.advance:
-                account = expenses.expense_journal_id.default_account_id
-                # statement = self.get_statement(expenses.date_advance)
-                # values = {
-                #     "amount": -expenses.advance,
-                #     "date": expenses.date_advance,
-                #     "partner_id": expenses.partner_id.id,
-                #     "statement_id": statement.id,
-                #     "journal_id": expenses.journal_id.id,
-                #     "ref": expenses.number,
-                #     "expenses_deduction_id": expenses.id,
-                #     "payment_ref": "Avans",
-                #     "counterpart_account_id": account.id,
-                #     "backup_counterpart_account_id": account.id,
-                # }
-                # self.env["account.bank.statement.line"].with_context(counterpart_account_id=account.id).create(values)
-                value = {
-                    "journal_id": expenses.journal_id.id,
-                    "date": expenses.date_advance,
-                    "ref": expenses.number,
-                    "expenses_deduction_id": expenses.id,
-                }
-                advance_balance = expenses._to_company_currency(expenses.advance, expenses.date_advance)
-                value_lines = [
-                    expenses._move_line_vals(
-                        expenses.advance,
-                        expenses.date_advance,
-                        advance_balance,
-                        partner_id=expenses.partner_id.id,
-                        account_id=account.id,
-                        name=self.env._("Avans"),
-                    ),
-                    expenses._move_line_vals(
-                        -expenses.advance,
-                        expenses.date_advance,
-                        -advance_balance,
-                        partner_id=expenses.partner_id.id,
-                        account_id=expenses._get_liquidity_account(expenses.journal_id).id,
-                        name=self.env._("Avans"),
-                    ),
-                ]
-                value["line_ids"] = [(0, 0, x) for x in value_lines]
-                move = self.env["account.move"].create(value)
-                move._post()
+                expenses._post_advance_move()
 
             expenses.write({"state": "advance", "number": name, "approved_by_id": self.env.user.id})
+
+    def _post_advance_move(self):
+        """Nota avansului: Dr 542 = Cr casă / bancă. Hook de extensie: un modul în care banii au ieșit deja
+        printr-o altă operațiune (ex. sesiunea POS) o leagă pe aceea în locul notei."""
+        self.ensure_one()
+        account = self.expense_journal_id.default_account_id
+        # statement = self.get_statement(self.date_advance)
+        # values = {
+        #     "amount": -self.advance,
+        #     "date": self.date_advance,
+        #     "partner_id": self.partner_id.id,
+        #     "statement_id": statement.id,
+        #     "journal_id": self.journal_id.id,
+        #     "ref": self.number,
+        #     "expenses_deduction_id": self.id,
+        #     "payment_ref": "Avans",
+        #     "counterpart_account_id": account.id,
+        #     "backup_counterpart_account_id": account.id,
+        # }
+        # self.env["account.bank.statement.line"].with_context(counterpart_account_id=account.id).create(values)
+        value = {
+            "journal_id": self.journal_id.id,
+            "date": self.date_advance,
+            "ref": self.number,
+            "expenses_deduction_id": self.id,
+        }
+        advance_balance = self._to_company_currency(self.advance, self.date_advance)
+        value_lines = [
+            self._move_line_vals(
+                self.advance,
+                self.date_advance,
+                advance_balance,
+                partner_id=self.partner_id.id,
+                account_id=account.id,
+                name=self.env._("Avans"),
+            ),
+            self._move_line_vals(
+                -self.advance,
+                self.date_advance,
+                -advance_balance,
+                partner_id=self.partner_id.id,
+                account_id=self._get_liquidity_account(self.journal_id).id,
+                name=self.env._("Avans"),
+            ),
+        ]
+        value["line_ids"] = [(0, 0, x) for x in value_lines]
+        move = self.env["account.move"].create(value)
+        move._post()
+        return move
 
     def _create_advance_settlement(
         self, expenses, partner, amount, date, ref, payable_account=None, balance=None, allocations=None
