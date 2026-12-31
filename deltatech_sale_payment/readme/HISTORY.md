@@ -1,3 +1,15 @@
+## 20.0.1.3.7 (2026-12-25)
+
+- Documentation: a fully paid quotation is confirmed even when it asks for an online signature and is not signed; the
+  consultant sheet said it stayed a quotation. Screenshots refreshed.
+
+## 20.0.1.3.6 (2026-12-05)
+
+- Fixed SALEPAY-009: *Confirm* or *Add* with the amount 0 closed the wizard without any message
+  and without recording anything; on a transaction waiting for the payment it also replaced its
+  amount with 0. The wizard now asks for the amount (#4553).
+- Corrected message: "The amount must be positive".
+
 ## 20.0.1.3.5 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.

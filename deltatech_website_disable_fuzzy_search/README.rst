@@ -16,15 +16,27 @@ Website Disable Fuzzy Search
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_disable_fuzzy_search
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_disable_fuzzy_search/tests
-    :alt: 2 automated tests
+.. |badge_tests| image:: https://img.shields.io/badge/-2%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_disable_fuzzy_search
+    :alt: 2 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_tests|
 
-- Features:
+When fuzzy matching is on, the website search can find words that are
+close to the one typed. This module turns fuzzy matching off in the
+website search bar and in the product search of the online shop.
 
-  - Disable fuzzy search for the search bar
+- **Search bar**: The search bar of the website no longer uses fuzzy
+  matching, whatever the page asks for.
+- **Shop search**: The product search of the online shop does not use it
+  either.
+- **Always on**: There is no setting or menu. Once installed, the change
+  applies to every website, visitor and language of the database.
+
+The module depends on eCommerce (``website_sale``) and adds no views,
+data, menus or access rules: it only changes how those two searches are
+started. Because there is no setting, it cannot be switched off for one
+website; uninstall the module to get fuzzy matching back.
 
 **Table of contents**
 
@@ -33,6 +45,13 @@ Website Disable Fuzzy Search
 
 Changelog
 =========
+
+20.0.1.0.3 (2026-11-11)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
 
 19.0.1.0.2 (2026-09-29)
 -----------------------

@@ -4,8 +4,8 @@ from odoo import fields, models
 class SaleReport(models.Model):
     _inherit = "sale.report"
 
-    # Add the new field to the report
-    partner_email = fields.Char(string="Partner Email", readonly=True)
+    # Personal data: readable only by sales managers (personal data protection)
+    partner_email = fields.Char(string="Partner Email", readonly=True, groups="sales_team.group_sale_manager")
 
     def _select_dict(self, table):
         return super()._select_dict(table) | {

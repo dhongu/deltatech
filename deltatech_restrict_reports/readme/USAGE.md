@@ -39,14 +39,16 @@ too; the user's own row keeps the same amount.
 
 ## User without a group
 
-A user in neither group still sees the menus, but both reports open empty, without an access error.
+A user in neither group does not see the Sales Analysis and Invoice Analysis menus. When all four
+entries under Sales → Reporting are hidden, the Reporting menu disappears too. If the user reaches a
+report another way (for example, a direct link), it opens empty, without an access error.
 
 ![Invoices Analysis for a user without any report group: no data, Odoo's faded sample chart in the background and its help text for an empty report](static/description/en/06_analiza_facturi_fara_grup.png)
 
 ## Notes
 
-- The Sales → Reporting menu requires the **Sales: Administrator** right in standard Odoo; the
-  module does not change menu access.
+- The Sales → Reporting menu requires the **Sales: Administrator** right in standard Odoo. The
+  module adds one more condition to the report menus: one of the two report groups.
 - These two analysis reports, and the **Sold** button on products (computed from Sales Analysis),
   are filtered; orders, invoices, the **Invoiced** button on customers and accounting reports are
   not.

@@ -59,7 +59,12 @@ class AccountMove(models.Model):
         return self.invoice_date or self.date or fields.Date.context_today(self)
 
     def _get_purchase_odoo_rate(self):
-        """Odoo rate of the bill date: bill currency for 1 unit of the order currency."""
+        """Rate filled in automatically in *Vendor Rate*: bill currency for 1 unit of the order currency.
+
+        By default the Odoo rate of the bill date. Extension point for another default rate (e.g.
+        the BNR rate plus a percentage agreed with the supplier): the order prices are converted
+        at the rate this method returns, and a rate typed by hand still wins.
+        """
         self.ensure_one()
         source = self.purchase_source_currency_id
         if not source:

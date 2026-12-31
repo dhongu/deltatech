@@ -1,3 +1,29 @@
+## 20.0.0.1.13 (2026-12-18)
+
+- **Fix: the system parameter `use_auto_instead_of_manual_rules` works again.**
+  The port dropped it, so every generated rule was *Manual* even when the
+  parameter was enabled; the scheduler skipped them and the products sold
+  without stock never reached a request for quotation. With the parameter set
+  to `True`, the rules created on product save and by *Create rule* are
+  *Automatic* again. Existing rules are not changed and the Rules Wizard keeps
+  the trigger chosen in it.
+
+## 20.0.0.1.12 (2026-12-03)
+
+- **Fix (#3364): a rule in one warehouse no longer blocks the others.** Create
+  rule skipped the product entirely when it already had a rule in any
+  warehouse of the company, so a warehouse enabled later never got its rule.
+  Each warehouse is now checked separately: missing rules are created, the
+  existing ones are kept and no duplicates are added.
+- **Fix (#3366): the Rules Wizard creates the rules in the company of each
+  location.** Selecting a location of another allowed company failed with a
+  company inconsistency error; the rule now gets the company of its location
+  and an auto-rule route of that company (or without company).
+- **Fix (#3830): the Rules Wizard skips non-stocked variants**, like *Create rule* does since 20.0.0.1.11; a kit bill
+  of materials is no longer refused because the wizard added a reordering rule on the product.
+- Consultant sheet and usage guide describe the per-warehouse rules and the wizard (company of the location,
+  non-stocked variants skipped).
+
 ## 20.0.0.1.11 (2026-10-27)
 
 - Reordering rules are created only for storable products. Non-stocked goods no longer get a

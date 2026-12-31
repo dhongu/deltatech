@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="eudr_statement_view_list" model="ir.ui.view">
+        <field name="name">eudr.statement.list</field>
+        <field name="model">eudr.statement</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'draft'" decoration-danger="verify_result in ('NON_EXISTENT', 'EXISTING_NON_USABLE')">
+                <field name="reference" />
+                <field name="verification" />
+                <field name="statement_type" optional="hide" />
+                <field name="source" />
+                <field name="activity" optional="show" />
+                <field name="partner_id" />
+                <field name="hs_code_id" optional="show" />
+                <field name="species_common" optional="hide" />
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'filed'" />
+                <field
+                    name="verify_result"
+                    widget="badge"
+                    decoration-success="verify_result == 'EXISTING_USABLE'"
+                    decoration-danger="verify_result in ('NON_EXISTENT', 'EXISTING_NON_USABLE')"
+                    optional="show"
+                />
+                <field name="verify_date" optional="hide" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+            </list>
+        </field>
+    </record>
+    <record id="eudr_statement_view_form" model="ir.ui.view">
+        <field name="name">eudr.statement.form</field>
+        <field name="model">eudr.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_mark_filed"
+                        type="object"
+                        string="Mark as filed"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                        groups="deltatech_eudr.group_eudr_manager"
+                    />
+                    <button
+                        name="action_verify_traces"
+                        type="object"
+                        string="Verify in TRACES"
+                        invisible="not reference or not verification"
+                        groups="deltatech_eudr.group_eudr_manager"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <widget
+                        name="web_ribbon"
+                        title="Not found in TRACES"
+                        bg_color="text-bg-danger"
+                        invisible="verify_result != 'NON_EXISTENT'"
+                    />
+                    <widget
+                        name="web_ribbon"
+                        title="Not usable"
+                        bg_color="text-bg-warning"
+                        invisible="verify_result != 'EXISTING_NON_USABLE'"
+                    />
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1" /></h1>
+                    </div>
+                    <group>
+                        <group string="Statement">
+                            <field name="reference" />
+                            <field name="verification" />
+                            <field name="statement_type" />
+                            <field name="source" />
+                            <field name="activity" />
+                            <field name="internal_reference" />
+                        </group>
+                        <group string="Goods">
+                            <field name="partner_id" />
+                            <field name="hs_code_id" />
+                            <field name="species_common" />
+                            <field name="species_scientific" />
+                            <field name="net_mass_kg" />
+                            <label for="supplementary_qty" />
+                            <div class="o_row">
+                                <field name="supplementary_qty" />
+                                <field name="supplementary_unit" nolabel="1" />
+                            </div>
+                            <field name="picking_id" invisible="not picking_id" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group string="TRACES check" invisible="not verify_date">
+                            <field name="verify_result" />
+                            <field name="verify_status" />
+                            <field name="verify_date" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Production places" name="places">
+                            <field name="production_place_ids" />
+                        </page>
+                        <page string="Lots" name="lots">
+                            <field name="lot_ids" />
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="eudr_statement_view_search" model="ir.ui.view">
+        <field name="name">eudr.statement.search</field>
+        <field name="model">eudr.statement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="reference" />
+                <field name="verification" />
+                <field name="partner_id" />
+                <field name="lot_ids" />
+                <filter name="to_file" string="To be filed" domain="[('state', '=', 'draft')]" />
+                <filter name="received" string="Received" domain="[('source', '=', 'received')]" />
+                <filter name="own" string="Filed by us" domain="[('source', '=', 'own')]" />
+                <separator />
+                <filter
+                    name="not_usable"
+                    string="TRACES problem"
+                    domain="[('verify_result', 'in', ('NON_EXISTENT', 'EXISTING_NON_USABLE'))]"
+                />
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+                <filter name="group_partner" string="Supplier" context="{'group_by': 'partner_id'}" />
+            </search>
+        </field>
+    </record>
+    <record id="eudr_statement_action" model="ir.actions.act_window">
+        <field name="name">EUDR statements</field>
+        <field name="res_model">eudr.statement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

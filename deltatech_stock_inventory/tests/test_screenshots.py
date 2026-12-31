@@ -12,7 +12,7 @@
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
-#       -i deltatech_stock_inventory,l10n_ro,l10n_ro_doc_screenshots \
+#       -i deltatech_stock_inventory,l10n_ro,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
 import unittest
 
@@ -22,7 +22,7 @@ from odoo.tests import tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 try:
-    from odoo.addons.l10n_ro_doc_screenshots.tests.screenshot_case import ScreenshotCase
+    from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
 except ImportError:
     ScreenshotCase = None
 
@@ -64,7 +64,7 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
     @AccountTestInvoicingCommon.setup_country("ro")
     def setUpClass(cls):
         if ScreenshotCase is None:
-            raise unittest.SkipTest("l10n_ro_doc_screenshots indisponibil")
+            raise unittest.SkipTest("deltatech_doc_screenshots indisponibil")
         super().setUpClass()
         cls.prepare_ro_company(name="Demo Inventar SRL")
         company = cls.company = cls.env.company
@@ -83,6 +83,7 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
             "stock.group_stock_multi_warehouses",
             "deltatech_stock_inventory.group_view_inventory_button",
             "deltatech_stock_inventory.group_merge_inventory",
+            "deltatech_stock_inventory.group_show_manual_location_fields",
         ):
             group = env.ref(xmlid)
             admin.group_ids = [Command.link(group.id)]
@@ -295,8 +296,27 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
                 "inventory_note": "2 buc deteriorate la descărcare",
             }
         )
+        # amplasamentul manual al produsului, pe fiecare depozit
+        self.env["product.warehouse.location"].create(
+            {
+                "product_id": self.vopsea.product_tmpl_id.id,
+                "warehouse_id": self.wh.id,
+                "loc_rack": "R2",
+                "loc_row": "3",
+                "loc_shelf": "B",
+                "loc_case": "12",
+            }
+        )
         self._capture(
             [
+                {
+                    "url": f"action={self.act_wh_products.id}&id={self.vopsea.product_tmpl_id.id}"
+                    "&model=product.template&view_type=form",
+                    "name": "17_produs_din_depozit.png",
+                    "wait": ".o_form_view",
+                    "settle": 2500,
+                    "highlight": ["button[name='action_open_quants']", "div[name='warehouse_loc_ids']"],
+                },
                 {
                     "url": f"action={self.act_inventory.id}&view_type=list",
                     "name": "11_unire_inventare.png",
@@ -337,6 +357,22 @@ class TestStockInventoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase o
                     "settle": 2000,
                     "highlight": [".modal div[name='reference_id']"],
                 },
+            ]
+        )
+
+        # Faza 5b — anularea unui inventar în desfășurare: documentul „Not ok” (Diblu) din faza 4.
+        # Butonul doar se evidențiază, fără click, ca documentul să rămână în lista din faza 6.
+        inv_not_ok = self.env["stock.inventory"].search(
+            [("state", "=", "confirm"), ("line_ids.product_id", "=", self.diblu.id)], limit=1
+        )
+        self.assertTrue(inv_not_ok, "Inventarul pentru liniile Not ok trebuia să fie În desfășurare")
+        self._capture(
+            [
+                self._form(
+                    inv_not_ok,
+                    "16_anulare_inventar.png",
+                    highlight=["button[name='action_cancel_draft']:visible"],
+                ),
             ]
         )
 

@@ -43,9 +43,9 @@ msgstr ""
 msgid ""
 "Match the search term as a single string instead of splitting it on spaces. "
 "Enable it when product codes contain spaces, so that searching '352 030 15 "
-"97' returns the product having that code instead of every product containing"
-" '352', '030', '15' or '97'. When no product matches the whole term, the "
-"regular search is used."
+"97' returns the product having that code, without the products that only "
+"hold its groups in other places. When no product matches the whole term, "
+"the regular search is used."
 msgstr ""
 
 #. module: deltatech_website_product_code

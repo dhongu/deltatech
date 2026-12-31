@@ -26,7 +26,7 @@ msgstr ""
 #. module: deltatech_fast_purchase
 #: model_terms:ir.ui.view,arch_db:deltatech_fast_purchase.purchase_order_form
 msgid "Confirm, Receipt and Bill"
-msgstr "Confimă, Recepție și Factură"
+msgstr "Confirmă, Recepție și Factură"
 
 #. module: deltatech_fast_purchase
 #: model_terms:ir.ui.view,arch_db:deltatech_fast_purchase.purchase_order_form
@@ -56,4 +56,37 @@ msgstr "Recepție și Factură"
 #. module: deltatech_fast_purchase
 #: model:ir.model,name:deltatech_fast_purchase.model_stock_picking
 msgid "Transfer"
+msgstr "Transfer"
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid ""
+"The purchase order %(name)s could not be confirmed (status: %(state)s). It "
+"may need approval by a manager before it can be received and billed."
 msgstr ""
+"Comanda de achiziție %(name)s nu a putut fi confirmată (stare: %(state)s). "
+"Este posibil să necesite aprobarea unui manager înainte de recepție și "
+"facturare."
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid ""
+"The receipts %(pickings)s of the purchase order %(name)s could not be "
+"validated."
+msgstr ""
+"Recepțiile %(pickings)s ale comenzii de achiziție %(name)s nu au putut fi "
+"validate."
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid "The stock transfer cannot be validated!"
+msgstr "Transferul de stoc nu poate fi validat!"
+
+#. module: deltatech_fast_purchase
+#. odoo-python
+#: code:addons/deltatech_fast_purchase/models/purchase.py:0
+msgid "There is nothing to bill on the purchase order %s."
+msgstr "Nu există nimic de facturat pe comanda de achiziție %s."

@@ -1,3 +1,22 @@
+## 20.0.1.1.6 (2026-12-14)
+
+- Reserving several deliveries in one call (mass reservation, scheduler) no longer
+  excludes the warehouse root for deliveries whose operation type has *Avoid root location
+  on reservation* disabled. The exclusion applies only to the moves of flagged operation
+  types, per source location, and the moves keep their reservation order (priority,
+  date), so with insufficient stock the first move in the batch is still served first
+  (#3984).
+
+## 20.0.1.1.5 (2026-12-07)
+
+- Port of 19.0.1.1.6: consultant sheet with screenshots and a demo GIF; usage in English
+  for Odoo Apps. The description names the menu *Operations Types* and says that the unit
+  conversion is made for the split of a line. No code changes.
+
+## 20.0.1.1.4 (2026-12-07)
+
+- Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code changes.
+
 ## 20.0.1.1.3 (2026-11-06)
 
 - Port of 19.0.1.1.3: a shelf filled exactly to its capacity no longer keeps a reserved

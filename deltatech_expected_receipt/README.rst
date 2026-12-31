@@ -19,8 +19,11 @@ Expected Card Receipts
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_expected_receipt/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-61%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_expected_receipt
+    :alt: 61 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Card payments taken on a bank terminal reach the bank account days
 later, as one grouped transfer per day with no detail. Until then the
@@ -167,6 +170,13 @@ Follow-up
 
 Changelog
 =========
+
+20.0.1.0.4 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Expected Card Receipts* (was *Expected
+  Receipts*). The technical name ``deltatech_expected_receipt`` does not
+  change.
 
 19.0.1.0.3 (2026-10-12)
 -----------------------

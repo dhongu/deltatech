@@ -3,5 +3,6 @@
   "summary": "Payment tracking for card transactions",
   "icon": "clipboard",
   "features": ["Dedicated card payment method", "Simplifies bank reconciliation", "Ready for journal configuration"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

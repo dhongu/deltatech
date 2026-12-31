@@ -13,6 +13,14 @@
                     help="This setting is used to determine if the database is a test or production system."
                 >
                     <field name="database_is_neutralized" />
+                    <div class="mt-2" invisible="not database_is_neutralized">
+                        <field name="confirm_neutralization" />
+                        <label for="confirm_neutralization" />
+                        <div class="text-warning">
+                            Neutralization runs the neutralization scripts of the installed modules
+                            and is not undone by unchecking the setting.
+                        </div>
+                    </div>
 
                     <div class="text-muted" invisible="not database_is_neutralized">
                         It is a test system

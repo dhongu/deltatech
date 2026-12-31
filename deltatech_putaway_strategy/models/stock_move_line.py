@@ -24,16 +24,21 @@ class StockMove(models.Model):
         """
         start_time = time.time()
 
-        # Excluderea se calculează per livrare, nu global pe recordset: dacă
-        # `_action_assign` primește mișcări din mai multe tipuri de operație, doar
-        # locațiile tipurilor care au flagul activ trebuie excluse.
-        exclude_location_ids = self.picking_id.filtered(
-            lambda p: p.picking_type_id.code == "outgoing" and p.picking_type_id.avoid_root_location_on_reservation
-        ).location_id.ids
-        if exclude_location_ids:
-            self = self.with_context(exclude_location_ids=exclude_location_ids)
-
-        res = super()._action_assign(force_qty=force_qty)
+        # Excluderea se aplică per livrare, nu global pe recordset: `_action_assign` poate
+        # primi într-un singur apel mișcări din mai multe tipuri de operație (rezervare în
+        # masă, planificator). Contextul se pune doar pe mișcările livrărilor cu flag activ,
+        # fiecare excluzându-și doar propria locație sursă; mișcările fără flag se rezervă
+        # fără excludere (issue #3984).
+        # Ordinea din recordset este ordinea de rezervare (planificatorul trimite mișcările
+        # sortate după prioritate și dată), iar la stoc insuficient ea decide cine primește
+        # marfa. De aceea recordset-ul se împarte în secvențe *consecutive* cu aceeași
+        # excludere, nu în grupuri globale: ordinea se păstrează exact, iar cazul uzual
+        # (o singură politică) rămâne un singur apel.
+        res = None
+        for moves, exclude_location_ids in self._split_by_root_exclusion():
+            if exclude_location_ids:
+                moves = moves.with_context(exclude_location_ids=exclude_location_ids)
+            res = super(StockMove, moves)._action_assign(force_qty=force_qty)
         # Apelăm splitarea pe toate liniile de mișcare implicate
         # Facem o buclă până când nu mai sunt necesare splitări
 
@@ -60,6 +65,28 @@ class StockMove(models.Model):
 
         _logger.debug("_action_assign executed in %.3f seconds", time.time() - start_time)
         return res
+
+    def _split_by_root_exclusion(self):
+        """Împarte mișcările, în ordinea din recordset, în secvențe consecutive cu aceeași
+        excludere de locație. Întoarce o listă de perechi `(mișcări, exclude_location_ids)`;
+        lista de excludere e goală pentru mișcările al căror tip de operație nu are activ
+        `avoid_root_location_on_reservation`. Un recordset gol dă o singură secvență goală,
+        ca apelul părinte să se facă la fel ca în standard."""
+        chunks = []
+        current_key = None
+        for move in self:
+            picking = move.picking_id
+            picking_type = picking.picking_type_id
+            avoid_root = picking_type.code == "outgoing" and picking_type.avoid_root_location_on_reservation
+            key = tuple(picking.location_id.ids) if avoid_root else ()
+            if chunks and key == current_key:
+                chunks[-1][0].append(move.id)
+            else:
+                chunks.append(([move.id], key))
+                current_key = key
+        if not chunks:
+            return [(self, [])]
+        return [(self.browse(ids), list(key)) for ids, key in chunks]
 
     def _action_done(self, cancel_backorder=False):
         """La finalizarea mișcării, verificăm încă o dată dacă nu s-a depășit capacitatea.

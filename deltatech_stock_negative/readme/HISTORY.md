@@ -1,3 +1,13 @@
+## 20.0.2.1.3 (2026-12-26)
+
+- Translations in German, French, Italian, Dutch, Polish, Portuguese, Bulgarian, Hungarian and
+  Czech added, AI-assisted.
+- Spanish translation redone: the error message and the Point of Sale and serial number settings
+  were shown in English.
+- Translation template: the model names follow Odoo 20, where they are singular (*Company*,
+  *Inventory Location*, *Quant*).
+- New Apps Store banner with a 3D scene: stock on the zero level, the transfer below it blocked.
+
 ## 20.0.2.1.2
 
 - *Allow negative stock from Point of Sale* now actually lets Point of Sale receipts

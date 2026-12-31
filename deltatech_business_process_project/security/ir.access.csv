@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_business_project_generate_tasks,access_business_project_generate_tasks,business.project.generate.tasks,deltatech_business_process.group_business_process_manager,crud,

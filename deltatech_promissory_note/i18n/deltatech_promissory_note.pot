@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:24+0000\n"
-"PO-Revision-Date: 2026-07-31 10:24+0000\n"
+"POT-Creation-Date: 2026-11-30 14:07+0000\n"
+"PO-Revision-Date: 2026-11-30 14:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -42,17 +42,27 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__agreement
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
 msgid "Agreement"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__amount
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
 msgid "Amount"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__message_attachment_count
 msgid "Attachment Count"
+msgstr ""
+
+#. module: deltatech_promissory_note
+#. odoo-python
+#: code:addons/deltatech_promissory_note/models/promissory_note.py:0
+msgid "BO - the last - %(name)s for %(issuer_name)s has been cashed"
 msgstr ""
 
 #. module: deltatech_promissory_note
@@ -63,11 +73,13 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__acc_beneficiary
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
 msgid "Bank Account Beneficiary"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__acc_issuer
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
 msgid "Bank Account Issuer"
 msgstr ""
 
@@ -83,6 +95,9 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__beneficiary_id
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Beneficiary"
 msgstr ""
 
@@ -93,27 +108,36 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields.selection,name:deltatech_promissory_note.selection__promissory_note__state__cancel
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Cancelled"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields.selection,name:deltatech_promissory_note.selection__promissory_note__state__cashed
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Cashed"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__cashed_amount
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
 msgid "Cashed Amount"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__cashed_date
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
 msgid "Cashed Date"
 msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__note
 msgid "Comments"
+msgstr ""
+
+#. module: deltatech_promissory_note
+#: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__company_id
+msgid "Company"
 msgstr ""
 
 #. module: deltatech_promissory_note
@@ -133,6 +157,7 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields.selection,name:deltatech_promissory_note.selection__promissory_note__type__customer
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Customer"
 msgstr ""
 
@@ -143,6 +168,9 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__date_due
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Due Date"
 msgstr ""
 
@@ -194,6 +222,7 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__invoice_id
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
 msgid "Invoice"
 msgstr ""
 
@@ -204,6 +233,9 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__issuer_id
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Issuer"
 msgstr ""
 
@@ -238,6 +270,11 @@ msgid "My Activity Deadline"
 msgstr ""
 
 #. module: deltatech_promissory_note
+#: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
@@ -254,6 +291,7 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields.selection,name:deltatech_promissory_note.selection__promissory_note__state__not_cashed
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Not Cashed"
 msgstr ""
 
@@ -278,12 +316,8 @@ msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: deltatech_promissory_note
-#: model:res.groups,name:deltatech_promissory_note.bo_notifications
-msgid "Primeste atentionari BO"
-msgstr ""
-
-#. module: deltatech_promissory_note
 #: model:ir.model,name:deltatech_promissory_note.model_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
 #: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_form
 msgid "Promissory Note"
 msgstr ""
@@ -305,8 +339,13 @@ msgid "Promissory Notes"
 msgstr ""
 
 #. module: deltatech_promissory_note
-#: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__rating_ids
-msgid "Ratings"
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
+msgid "Promissory Notes Inventory"
+msgstr ""
+
+#. module: deltatech_promissory_note
+#: model:res.groups,name:deltatech_promissory_note.bo_notifications
+msgid "Receives BO notifications"
 msgstr ""
 
 #. module: deltatech_promissory_note
@@ -326,6 +365,7 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__name
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
 msgid "Series and number"
 msgstr ""
 
@@ -341,6 +381,9 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__state
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Status"
 msgstr ""
 
@@ -360,7 +403,22 @@ msgid "The <Value> field must be greater than 0!"
 msgstr ""
 
 #. module: deltatech_promissory_note
+#. odoo-python
+#: code:addons/deltatech_promissory_note/models/promissory_note.py:0
+msgid ""
+"The last promissory note cashed: %(name)s, due date: %(date)s. Issuer: "
+"%(issuer_name)s, amount: %(cashed_amount)s, agreement: %(agreement)s"
+msgstr ""
+
+#. module: deltatech_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note_content
+msgid "Total"
+msgstr ""
+
+#. module: deltatech_promissory_note
 #: model:ir.model.fields,field_description:deltatech_promissory_note.field_promissory_note__type
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.report_promissory_note
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Type"
 msgstr ""
 
@@ -371,6 +429,7 @@ msgstr ""
 
 #. module: deltatech_promissory_note
 #: model:ir.model.fields.selection,name:deltatech_promissory_note.selection__promissory_note__type__vendor
+#: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_filter
 msgid "Vendor"
 msgstr ""
 
@@ -392,16 +451,4 @@ msgstr ""
 #. module: deltatech_promissory_note
 #: model_terms:ir.ui.view,arch_db:deltatech_promissory_note.view_promissory_note_list
 msgid "cashed_amount"
-msgstr ""
-
-#. module: deltatech_promissory_note
-#. odoo-python
-#: code:addons/deltatech_promissory_note/models/promissory_note.py:0
-msgid "BO - the last - %(name)s for %(issuer_name)s has been cashed"
-msgstr ""
-
-#. module: deltatech_promissory_note
-#. odoo-python
-#: code:addons/deltatech_promissory_note/models/promissory_note.py:0
-msgid "The last promissory note cashed: %(name)s, date: %(date)s. Issuer: %(issuer_name)s, amount: %(cashed_amount)s, agreement: %(agreement)s"
 msgstr ""

@@ -1,2 +1,3 @@
 id,name,model_id,group_id/id,operation,domain
 access_promissory_note,access_promissory_note,promissory.note,base.group_user,crud,
+promissory_note_company_rule,Promissory Note: multi-company,promissory.note,,crud,"[('company_id', 'in', company_ids)]"

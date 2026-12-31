@@ -6,5 +6,6 @@
     "Display price excl. tax on product page",
     "Follows website/pricelist tax display",
     "Works with all tax configurations"
-  ]
+  ],
+  "screenshot": "abstract"
 }

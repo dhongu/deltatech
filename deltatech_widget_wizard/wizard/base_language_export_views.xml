@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Demo: Settings > Translations > Export Translation as a step wizard -->
+    <record id="wizard_lang_export_step_wizard" model="ir.ui.view">
+        <field name="name">base.language.export.form.step_wizard</field>
+        <field name="model">base.language.export</field>
+        <field name="inherit_id" ref="base.wizard_lang_export" />
+        <field name="arch" type="xml">
+            <xpath expr="/form" position="attributes">
+                <attribute name="js_class">step_wizard</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='lang']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='lang']]" position="after">
+                <notebook invisible="state != 'choose'">
+                    <page string="Language &amp; format" name="step_language">
+                        <group name="step_language_fields" />
+                    </page>
+                    <page string="What to export" name="step_scope" step_validate="_step_validate_export_scope">
+                        <group name="step_scope_fields" />
+                    </page>
+                </notebook>
+            </xpath>
+            <xpath expr="//group[@name='step_language_fields']" position="inside">
+                <xpath expr="//field[@name='lang']" position="move" />
+                <xpath expr="//field[@name='format']" position="move" />
+            </xpath>
+            <xpath expr="//group[@name='step_scope_fields']" position="inside">
+                <xpath expr="//field[@name='export_type']" position="move" />
+                <xpath expr="//field[@name='modules']" position="move" />
+                <xpath expr="//field[@name='model_id']" position="move" />
+                <xpath expr="//field[@name='model_name']" position="move" />
+                <xpath expr="//field[@name='domain']" position="move" />
+            </xpath>
+            <xpath expr="//group[@name='step_scope_fields']/field[@name='export_type']" position="attributes">
+                <attribute name="widget">radio</attribute>
+            </xpath>
+            <xpath expr="//group[@name='step_scope_fields']/field[@name='modules']" position="attributes">
+                <attribute name="placeholder">All modules</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

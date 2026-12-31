@@ -13,16 +13,24 @@
         <span class="d-inline-block rounded-pill fw-semibold me-2 mb-2" style="border:1px dashed #8fd1ad;color:#ffffff;padding:6px 14px;font-size:12px;"><span class="fa fa-balance-scale" style="margin-right:6px;" aria-hidden="true"></span>LGPL-3</span>
       </div>
     </div>
-    
+    <div class="flex-shrink-0 rounded-3 px-3 py-3 my-2" style="width:240px;background-color:#00432a;">
+      <div class="fw-semibold" style="font-size:15px;color:#ffffff;">&#10003; 12 automated tests</div>
+      <div class="rounded-pill mt-2" style="height:8px;background-color:#2a6b4d;overflow:hidden;">
+        <div class="rounded-pill" style="height:8px;width:100%;background-color:#57B952;"></div>
+      </div>
+      <div class="mt-1" style="font-size:13px;color:#cdeccf;">100% code coverage</div>
+    </div>
   </div>
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
-  <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+<div class="rounded-4 px-4 py-3 mb-4 d-flex flex-wrap align-items-center justify-content-between" style="background-color:#DEF1DD;color:#212529;gap:12px 24px;">
+  <div class="text-start" style="font-size:16px;line-height:1.55;flex:1 1 420px;">
+    <span style="font-size:22px;line-height:1;color:#006F42;vertical-align:-2px;">&#9733;</span>
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block fw-bold text-decoration-none"
+     style="background-color:#FBB945;color:#4A3000;padding:8px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(138,84,16,0.2);">&#9733; Leave a rating &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -46,8 +54,10 @@
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Extends sale quantity multiples to eCommerce. Product minimum and multiple
-quantities can be enforced only for website carts or globally, and the active
+quantities are enforced on all sales orders, backend and website, and the active
 restrictions are displayed on product and cart pages.</p>
+<p><strong>Website Check Quantity</strong> (unticked by default) limits the rules of a product to
+website orders: quotations entered in the backend then keep the typed quantity.</p>
 <p>Cart quantities are normalized before Odoo checks stock. If stock availability
 caps a request, the cart falls back to the greatest available quantity that still
 satisfies both rules. Variant changes refresh the displayed restrictions.</p>
@@ -56,9 +66,9 @@ satisfies both rules. Variant changes refresh the displayed restrictions.</p>
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
 <li>Open the product (<em>Website &gt; eCommerce &gt; Products &gt; Products</em>), tab <strong>Sales</strong>. In the <strong>Quantity</strong> group, set
-   <strong>Qty Multiple</strong> (for example 50) and <strong>Qty Minim</strong> (for example 100). Keep <strong>Website Check Quantity</strong>
-   ticked to apply the rules only to website orders, or untick it to apply them to backend quotations
-   too. Save the product.</li>
+   <strong>Qty Multiple</strong> (for example 50) and <strong>Qty Minim</strong> (for example 100). Leave <strong>Website Check Quantity</strong>
+   unticked to apply the rules to all orders, or tick it to apply them only to website orders.
+   Save the product.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -103,7 +113,7 @@ satisfies both rules. Variant changes refresh the displayed restrictions.</p>
    and still respects both rules; below the minimum, the product is not added.</p>
 <ol start="4">
 <li>With <strong>Website Check Quantity</strong> ticked, a quotation entered in the backend keeps the typed quantity
-   (130 stays 130). Untick it to round backend quotations as well. Orders coming from the website keep
+   (130 stays 130). Unticked, backend quotations are rounded as well. Orders coming from the website keep
    the rules when edited in the backend.</li>
 </ol>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
@@ -116,11 +126,24 @@ satisfies both rules. Variant changes refresh the displayed restrictions.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">A backend quotation: the line keeps Quantity 130.00, because the rule applies only to the website</span>
   </div>
 </div>
-<p><strong>Website Check Quantity</strong> is ticked by default, so after installation every product applies its rules
-only on the website. For products with several variants, set the rules on each variant.</p>
+<p><strong>Website Check Quantity</strong> is unticked by default, so installing the module does not change the
+backend behaviour. Databases that installed an earlier version keep the box ticked on existing
+products; untick it through an export and import of the product list. For products with several
+variants, set the quantities on each variant.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.4 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-26)</span></h2>
+<ul>
+<li><strong>Website Check Quantity</strong> is now unticked by default: installing the module no longer disables
+  the minimum and multiple quantity rules on backend orders.</li>
+<li>Existing databases are not changed: the box stays ticked on the products where it already is,
+  because a user choice cannot be told apart from the old default. To untick it in bulk: open the
+  product list, select the products, <em>Actions &gt; Export</em>, tick <strong>I want to update data
+  (import-compatible export)</strong>, add the field <strong>Website Check Quantity</strong>, export, set the column to
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">False</code> in the file, then import the file back.</li>
+<li>Port of 19.0.1.1.5.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-04)</span></h2>
 <ul>
 <li>Migration to Odoo 20.0: the product page restrictions follow the new <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">ProductPage</code>
@@ -148,31 +171,32 @@ only on the website. For products with several variants, set the rules on each v
 <div class="row text-center mt-4 mb-1 g-3">
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">600+</div>
+      <img src="https://www.terrabit.ro/theme_terrabit/apps-count.svg" width="140" height="44" alt="800+" loading="lazy" style="display:block;margin:-4px auto;border:none;"/>
       <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Modules published on Odoo Apps</div>
     </div>
   </div>
   <div class="col-md-6">
     <div class="border rounded-3 px-4 py-2 h-100">
-      <div class="fw-bold" style="font-size:2.2rem;color:#006F42;line-height:1;">Silver</div>
-      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;">Odoo Partner &mdash; implementation &amp; support</div>
+      <div class="d-flex justify-content-center" style="margin:-25px 0;"><img src="https://odoocdn.com/openerp_website/static/src/img/assets/svg/odoo_logo.svg" width="160" height="86" alt="Odoo" loading="lazy" style="display:block;flex-shrink:0;border:none;"/></div>
+      <div class="mt-2" style="font-size:0.9rem;color:#3d4752;"><span class="d-block fw-bold" style="color:#5B899E;">Silver Partner</span>Implementation &amp; Support</div>
     </div>
   </div>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 600+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
@@ -243,6 +267,26 @@ only on the website. For products with several variants, set the rules on each v
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_document_weight" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">DW</span>
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_document_weight/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Document Weight</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Net and gross weight and volume per line and in total on quotations and invoices</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
       <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_fast_sale" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
@@ -259,6 +303,26 @@ only on the website. For products with several variants, set the rules on each v
             </span>
           </div>
           <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Confirm, deliver and invoice a sale order in one click</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_import_lines_sale" target="_blank" rel="noopener"
+         class="card h-100 text-decoration-none border" style="color:#212529;">
+        <div class="card-body p-3">
+          <div class="d-flex align-items-center mb-2">
+            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
+              <span class="d-inline-block text-center fw-bold rounded"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">IL</span>
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_import_lines_sale/icon.png" alt="" loading="lazy"
+                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
+            </span>
+            <span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Import Lines in Sale Orders</span>
+              <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
+            </span>
+          </div>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Load sale order lines from an XLSX, XLS, CSV or TXT file</p>
         </div>
       </a>
     </div>
@@ -283,62 +347,22 @@ only on the website. For products with several variants, set the rules on each v
       </a>
     </div>
     <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_price_change_label" target="_blank" rel="noopener"
+      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_invoice_picking_automatically" target="_blank" rel="noopener"
          class="card h-100 text-decoration-none border" style="color:#212529;">
         <div class="card-body p-3">
           <div class="d-flex align-items-center mb-2">
             <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
               <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">PC</span>
-              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_price_change_label/icon.png" alt="" loading="lazy"
+                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">AI</span>
+              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_invoice_picking_automatically/icon.png" alt="" loading="lazy"
                    class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
             </span>
             <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Price Change Labels</span>
+              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Auto-Invoice from Delivery</span>
               <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
             </span>
           </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Print product labels for the products of a price change document</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_pricelist" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">PC</span>
-              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_pricelist/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Pricelist Currency Extension</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Keep product sales prices in a company-wide currency other than the accounting currency</p>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-3 col-sm-6">
-      <a href="https://apps.odoo.com/apps/modules/20.0/deltatech_pricelist_bulk" target="_blank" rel="noopener"
-         class="card h-100 text-decoration-none border" style="color:#212529;">
-        <div class="card-body p-3">
-          <div class="d-flex align-items-center mb-2">
-            <span class="d-inline-block position-relative me-2 flex-shrink-0" style="width:40px;height:40px;">
-              <span class="d-inline-block text-center fw-bold rounded"
-                    style="width:40px;height:40px;line-height:40px;font-size:14px;color:#ffffff;background-color:#006F42;">PB</span>
-              <img src="https://apps.odoocdn.com/apps/assets/20.0/deltatech_pricelist_bulk/icon.png" alt="" loading="lazy"
-                   class="position-absolute top-0 start-0 rounded" style="width:40px;height:40px;border:none;background-color:#ffffff;"/>
-            </span>
-            <span>
-              <span class="d-block fw-semibold" style="font-size:16px;line-height:1.25;">Pricelist Bulk Rules</span>
-              <span class="d-block" style="font-size:13px;color:#3d4752;">Sales</span>
-            </span>
-          </div>
-          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Add pricelist rules for many products at once and apply the same formula to many rules</p>
+          <p class="mb-0" style="font-size:15px;line-height:1.45;color:#3d4752;">Generate invoice automatically from picking after validation</p>
         </div>
       </a>
     </div>

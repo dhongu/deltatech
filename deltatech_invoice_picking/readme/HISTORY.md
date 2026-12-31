@@ -1,3 +1,39 @@
+## 20.0.1.0.24 (2026-12-25)
+
+- Documentation: the vendor bill screenshot shows the bill reference filled in from the receipt; the menu of the batch
+  transfers has its Romanian name.
+
+## 20.0.1.0.23 (2026-12-24)
+
+- Fixed: a down payment invoice created from a delivery closed it; the transfer now stays *To invoice*.
+  The invoice created with the transfer context links the transfer and derives the *To invoice* flag
+  from the cumulative invoiced quantities, so a partial invoice does not close the delivery (#3390).
+  Port of 19.0.1.0.24.
+
+## 20.0.1.0.22 (2026-12-21)
+
+- Fixed: invoicing a sale order from a return already credited, while a replacement delivery was still
+  to invoice, prepared a second credit note instead of nothing. A transfer is now never invoiced in the
+  opposite direction of the quantity still to invoice; when the selected transfers have nothing left to
+  invoice, the invoice is refused with a message (#4200).
+- Consultant sheet and usage page: step 11 describes a return already credited with a replacement
+  delivery to invoice; new check and error message entry.
+
+## 20.0.1.0.21 (2026-12-21)
+
+- Fixed: validating again a done transfer set the To invoice flag back, even when its invoice already
+  covered it; the flag is now set only on the transfers that the validation completes (#4202).
+
+## 20.0.1.0.20 (2026-12-11)
+
+- Fixed: the Bill Reference of the vendor bill created from a receipt stayed empty; it is now filled
+  with the Supplier Invoice No of the billed receipts, several numbers separated by commas (#3916).
+
+## 20.0.1.0.19 (2026-12-03)
+
+- Fixed: the To invoice flag was set before a partial delivery was validated (backorder wizard) and copied onto the backorder; it is now set only on done transfers and is not copied (#3915).
+- Consultant sheet: step 12 (partial delivery with a backorder, 6 of 10 chairs), a check and a manual note that To invoice is set only after the actual validation, not when the backorder wizard opens; RO and EN screenshots.
+
 ## 20.0.1.0.18 (2026-11-03)
 
 - Description aligned with the code: the to-invoice flag is set when the picking is validated, and storable lines of invoices created from pickings are locked.

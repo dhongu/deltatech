@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_import_lines_account_wizard,import.lines.account.wizard,import.lines.account.wizard,account.group_account_user,crud,
+access_import_lines_account_wizard_column,import.lines.account.wizard.column,import.lines.account.wizard.column,account.group_account_user,crud,
+access_import_lines_account_wizard_row,import.lines.account.wizard.row,import.lines.account.wizard.row,account.group_account_user,crud,

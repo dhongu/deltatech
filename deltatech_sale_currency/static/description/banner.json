@@ -6,5 +6,6 @@
     "Invoice currency taken from the sales journal",
     "Unit prices converted at the exchange rate",
     "Down payments deducted in the order currency"
-  ]
+  ],
+  "screenshot": "abstract"
 }

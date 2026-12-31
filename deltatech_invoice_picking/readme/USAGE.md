@@ -42,8 +42,9 @@
    ![Done receipt of order P00101 with Supplier Invoice No BM-2026-0457 and the Bill button](static/description/en/07_receptie_numar_factura.png)
 
 2. A draft vendor bill is created with the received quantities. The supplier invoice number is copied
-   to the purchase order as **Vendor Reference** and shown on the **Purchases** button of the bill; fill
-   in **Bill Reference** and **Bill Date** before **Confirm**. A receipt that is already fully billed
+   to the purchase order as **Vendor Reference** and shown on the **Purchases** button of the bill; **Bill Reference** is
+   filled with the Supplier Invoice No of the billed receipts (several numbers separated by commas).
+   Fill in **Bill Date** before **Confirm**. A receipt that is already fully billed
    cannot be billed again.
 
    ![Draft vendor bill created from the receipt: the Purchases button shows P00101 (BM-2026-0457) and the line has 5 Birou reglabil Flex](static/description/en/08_factura_furnizor.png)
@@ -57,12 +58,24 @@ Batches need **Inventory → Configuration → Settings → Batch, Wave & Cluste
 
 ![Done batch BATCH/00101 with the Invoice button](static/description/en/09_lot_buton_factura.png)
 
+**Partial delivery with a backorder**
+
+When you validate a partial delivery (for example 6 of 10 chairs) and create a backorder, the **To invoice**
+flag is set only on the delivery that was actually validated (**Done**), not when the backorder wizard
+opens. The backorder (state **Ready**) does not inherit the flag: it gets **To invoice** when it is
+validated in turn, and is then invoiced on its own quantity.
+
+![Backorder DC/OUT/00002 of order S00101, state Ready: no Invoice button, and on the Additional Info tab the invoice is empty and To invoice is not set](static/description/en/13_comanda_restanta.png)
+
 **Refund a return**
 
 A validated return of an invoiced delivery is **To invoice**, with no invoice linked. Click **Invoice**
 on the return and **Create Draft**: Odoo creates the customer credit note with the returned quantity
 and links it to the return. A credit note made from the invoice with **Credit Note** does not update the
 return.
+A return already credited is not invoiced again: if the order has a replacement delivery to invoice,
+invoicing the old return is refused with "The selected transfers have nothing left to invoice", and the
+replacement delivery is invoiced normally.
 
 ![Return of delivery DC/OUT/00001, done: no invoice, To invoice set and the Invoice button](static/description/en/11_retur_de_facturat.png)
 

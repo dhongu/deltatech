@@ -3,5 +3,6 @@
   "summary": "Disassembly report without bill of materials",
   "icon": "scissors",
   "features": ["Actual cost of the source", "Cost allocation with rounding", "One journal entry per report"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

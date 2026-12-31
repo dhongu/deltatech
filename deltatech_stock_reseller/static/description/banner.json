@@ -3,5 +3,6 @@
   "summary": "Stock levels with reseller prices, in one report",
   "icon": "box",
   "lang": "en",
-  "features": ["Stock report by location", "Prices from partner or pricelist", "Low / limited stock thresholds"]
+  "features": ["Stock report by location", "Prices from partner or pricelist", "Low / limited stock thresholds"],
+  "screenshot": "abstract"
 }

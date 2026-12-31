@@ -19,9 +19,9 @@ Terrabit Connect - Base
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_tc/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-62%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-70%20automated%20tests%20%C2%B7%2088%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_tc
-    :alt: 62 automated tests · 84% code coverage
+    :alt: 70 automated tests · 88% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -238,10 +238,29 @@ optional:
 +----------------------------------------+---------+-----------------------------+
 | ``deltatech_tc.done_ttl_days``         | 30      | Finished jobs older than    |
 |                                        |         | this are deleted by the     |
-|                                        |         | daily cleanup (``0`` =      |
+|                                        |         | hourly cleanup (``0`` =     |
 |                                        |         | keep)                       |
 +----------------------------------------+---------+-----------------------------+
-| ``deltatech_tc.error_ttl_days``        | 90      | Same for jobs in error      |
+| ``deltatech_tc.done_ttl_hours``        | 0       | When set, finished jobs go  |
+|                                        |         | after this many hours       |
+|                                        |         | instead (``0`` = use the    |
+|                                        |         | days)                       |
++----------------------------------------+---------+-----------------------------+
+| ``deltatech_tc.pg_done_ttl_hours``     | 6       | Finished ``pg_query`` pages |
+|                                        |         | go after this many hours    |
+|                                        |         | (``0`` = like the other     |
+|                                        |         | jobs)                       |
++----------------------------------------+---------+-----------------------------+
+| ``deltatech_tc.error_ttl_days``        | 7       | Same for jobs in error (90  |
+|                                        |         | before 20.0.1.6.0)          |
++----------------------------------------+---------+-----------------------------+
+| ``deltatech_tc.group_errors``          | 1       | A repeated error (same      |
+|                                        |         | station, job type, callback |
+|                                        |         | and error code) keeps only  |
+|                                        |         | its latest job, with        |
+|                                        |         | **Repeats** and **First     |
+|                                        |         | error**. ``0`` keeps every  |
+|                                        |         | job                         |
 +----------------------------------------+---------+-----------------------------+
 | ``deltatech_tc.pending_ttl_hours``     | 0       | Pending jobs no station     |
 |                                        |         | picked up expire after this |
@@ -294,8 +313,12 @@ connection. The station form then shows **Agent** ``tc-postgresql``, the
 features ``postgresql,pg:<profile>`` and the installed queries. The
 agent updates itself from signed releases.
 
-On the Odoo side, ``deltatech_tc.pg_done_ttl_days`` (default 3) sets how
-long finished ``pg_query`` pages are kept.
+On the Odoo side, ``deltatech_tc.pg_done_ttl_hours`` (default 6) sets
+how long finished ``pg_query`` pages are kept: their data is already in
+the records of the calling module, and a synchronization reads thousands
+of them. The former ``deltatech_tc.pg_done_ttl_days`` still counts (in
+days) when only it is set; ``0`` there, as before, keeps the pages like
+the other jobs.
 
 The server applies a 60-second throttle on ``last_seen`` writes to
 reduce database load when many stations are polling frequently; online
@@ -341,7 +364,8 @@ Registering a station
 
    |Station form PC Contabilitate: Ping and Download config in the
    header, Last Seen, TC Version 1.8.2, Operating System Windows 11,
-   Features and Fiscal Driver fiscalwire|
+   Features and Fiscal Driver fiscalwire; below, the Printers tab with
+   HP LaserJet M404, ZDesigner GK420t and Zebra Depozit|
 
 Verifying connectivity
 ----------------------
@@ -373,6 +397,22 @@ devices.
 
 |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with
 the simulated devices fiscal,terminal:demo and Fiscal Driver simulated|
+
+Printers of a station
+---------------------
+
+With the **Labels** feature on, Terrabit Connect (releases after 1.6.26)
+reports the printers it can use at heartbeat. The **Printers** tab of
+the station form lists them: the name, the connection (installed on the
+station or network), the identifier used in print jobs and what each one
+accepts (ZPL labels, PDF documents). The tab is hidden while the station
+has reported no printer. The list is read-only: to change it, change the
+printers on the workstation and wait for the next heartbeat. Turning the
+**Labels** feature off keeps the last reported list.
+
+|Station form PC Contabilitate, Printers tab: Zebra Depozit on the
+network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t
+installed on the station|
 
 Monitoring jobs
 ---------------
@@ -554,8 +594,9 @@ They appear automatically in the **Job Type** column of the job list
 once the feature module is installed.
 
 .. |Terrabit Connect Stations list: Casa 1 Magazin (test) highlighted with Simulation ticked, PC Contabilitate and Server ERP (the PostgreSQL agent, version 0.1.0)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/01_lista_statii.png
-.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/02_formular_statie.png
+.. |Station form PC Contabilitate: Ping and Download config in the header, Last Seen, TC Version 1.8.2, Operating System Windows 11, Features and Fiscal Driver fiscalwire; below, the Printers tab with HP LaserJet M404, ZDesigner GK420t and Zebra Depozit| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/02_formular_statie.png
 .. |Station form Casa 1 Magazin (test): Simulation ribbon, the warning with the simulated devices fiscal,terminal:demo and Fiscal Driver simulated| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/03_statie_simulata.png
+.. |Station form PC Contabilitate, Printers tab: Zebra Depozit on the network accepting ZPL labels, HP LaserJet M404 and ZDesigner GK420t installed on the station| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/08_imprimante_statie.png
 .. |Terrabit Connect Jobs list: a Ping Done (green), an HTTP request (LAN) in Error (red), one Claimed (muted), a Ping Pending and three PostgreSQL query (LAN) pages on Server ERP, two Done and the third Pending| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/04_lista_joburi.png
 .. |An HTTP request (LAN) job in Error, Error tab open with the message returned by the station, Retry button in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/05_job_eroare.png
 .. |Station Server ERP: Agent tc-postgresql (1), Features postgresql,pg:erp and PostgreSQL queries erp: articles, offers_since, orders_since (2)| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_tc/static/description/en/07_statie_postgresql.png
@@ -563,6 +604,51 @@ once the feature module is installed.
 
 Changelog
 =========
+
+20.0.1.7.0 (2026-12-24)
+-----------------------
+
+- **The station's printers are known in Odoo**: Terrabit Connect with
+  the **Labels** feature on sends the printers it can use at heartbeat
+  (key ``printers``); the station form lists them in the **Printers**
+  tab. The list is read-only and follows the station: no key keeps the
+  previous list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200
+  printers): unusable entries are skipped with a warning in the log, and
+  the heartbeat still succeeds.
+- Feature modules read the list from ``station.printer_ids``
+  (``deltatech_print_queue`` offers it when a printer is defined).
+
+20.0.1.6.0 (2026-12-02)
+-----------------------
+
+- **A repeated error keeps one job**: when a job fails with the same
+  error as an earlier job in error (same station, job type, callback and
+  error code — ``connect_failed``, ``query_failed``... for ``pg_query``,
+  the error text otherwise), the earlier jobs are deleted and the latest
+  one shows **Repeats** and **First error**. A station without access to
+  its database (VPN down) no longer leaves one job in error per minute.
+  A different error code stays a separate job.
+  ``deltatech_tc.group_errors = 0`` turns grouping off.
+- **Jobs in error are kept 7 days** (was 90): a repeated error now lives
+  on in its latest job, so the history is short. Set
+  ``deltatech_tc.error_ttl_days`` to keep them longer.
+- The migration groups the jobs already in error the same way.
+
+20.0.1.5.0 (2026-11-26)
+-----------------------
+
+- **Finished ``pg_query`` pages go after 6 hours**
+  (``deltatech_tc.pg_done_ttl_hours``), not 3 days: their data is
+  already in the records of the calling module, and a synchronization
+  reads thousands of them (on a trial odoo.sh database, one day of
+  Winarhi pages took 300 MB of the 1 GB).
+  ``deltatech_tc.pg_done_ttl_days`` still counts when only it is set
+  (``0`` = no early deletion, as before).
+- ``deltatech_tc.done_ttl_hours``: finished jobs of any type can go
+  after a number of hours.
+- The queue cleanup runs every hour (was daily); the migration moves the
+  existing cron.
 
 20.0.1.4.1 (2026-11-19)
 -----------------------

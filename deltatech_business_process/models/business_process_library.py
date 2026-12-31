@@ -35,6 +35,7 @@ Private HTTPS repos are supported via two optional parameters:
 """
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -71,6 +72,13 @@ class BusinessProcessLibrary(models.AbstractModel):
         if name.endswith(".git"):
             name = name[:-4]
         return name
+
+    @api.model
+    def _repo_cache_name(self, url):
+        """Checkout folder of a git URL: the repo name plus a hash of the full URL, so two
+        repositories with the same name (other owner or host) never share a checkout."""
+        digest = hashlib.sha1(self._safe_url(url).rstrip("/").encode()).hexdigest()[:10]
+        return f"{self._repo_local_name(url)}-{digest}"
 
     @api.model
     def _safe_url(self, url):
@@ -119,8 +127,7 @@ class BusinessProcessLibrary(models.AbstractModel):
     @api.model
     def _sync_git_repo(self, url, cache_dir):
         """Clone or pull a single git repo; return local path or None on error."""
-        local_name = self._repo_local_name(url)
-        local_path = os.path.join(cache_dir, local_name)
+        local_path = os.path.join(cache_dir, self._repo_cache_name(url))
         env = self._git_env()
         auth = self._git_auth_args(url)
         safe_url = self._safe_url(url)
@@ -166,10 +173,15 @@ class BusinessProcessLibrary(models.AbstractModel):
         ]
         cache_dir = self._git_repos_cache_dir()
         synced = []
+        labels = set()
         for url in urls:
             local_path = self._sync_git_repo(url, cache_dir)
             if local_path:
                 label = self._repo_local_name(url)
+                if label in labels:
+                    # same repo name as an earlier source: label it by its checkout folder
+                    label = os.path.basename(local_path)
+                labels.add(label)
                 synced.append((label, local_path))
                 _logger.info("Process library: synced git repo %s → %s", self._safe_url(url), local_path)
         return synced
@@ -408,8 +420,13 @@ class BusinessProcessLibrary(models.AbstractModel):
             if module:
                 process.module_ids = [(4, module.id)]
 
+        Step = self.env["business.process.step"]
+        # The step codes are regenerated on create, so keep the source code -> new step
+        # mapping: the test evaluations reference their step by this source code.
+        steps = Step
+        step_by_source_code = {}
         for step in data.get("steps") or []:
-            self.env["business.process.step"].create(
+            new_step = Step.create(
                 {
                     "process_id": process.id,
                     "name": step.get("name"),
@@ -418,6 +435,9 @@ class BusinessProcessLibrary(models.AbstractModel):
                     "details": step.get("details") or "",
                 }
             )
+            steps |= new_step
+            if step.get("code"):
+                step_by_source_code[step["code"]] = new_step
 
         raw_tests = data.get("tests") or []
         # JSON-urile mai vechi pot stoca un singur test ca dict, nu ca lista
@@ -433,8 +453,8 @@ class BusinessProcessLibrary(models.AbstractModel):
                 }
             )
             for st in test.get("test_steps") or []:
-                step = self.env["business.process.step"].search(
-                    [("process_id", "=", process.id), ("name", "=", st.get("step"))], limit=1
+                step = step_by_source_code.get(st.get("step_code")) or Step._find_for_import(
+                    steps, name=st.get("step"), test_name=test.get("name")
                 )
                 if not step:
                     _logger.warning(

@@ -4,3 +4,4 @@
 
 
 from . import test_receipt
+from . import test_screenshots

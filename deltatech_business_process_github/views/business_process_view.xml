@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_process_form_github" model="ir.ui.view">
+        <field name="name">Business process: GitHub</field>
+        <field name="model">business.process</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="alert" invisible="not github_readonly">
+                    This process is synchronized from GitHub: its description and steps are read-only.
+                </div>
+            </xpath>
+            <xpath expr="//sheet//field[@name='name']" position="attributes">
+                <attribute name="readonly">state != 'draft' or github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='code']" position="attributes">
+                <attribute name="readonly">state != 'draft' or github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='area_id']" position="attributes">
+                <attribute name="readonly">state != 'draft' or github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='process_group_id']" position="attributes">
+                <attribute name="readonly">state != 'draft' or github_readonly</attribute>
+            </xpath>
+            <xpath expr="//field[@name='step_ids']" position="attributes">
+                <attribute name="readonly">github_readonly</attribute>
+            </xpath>
+            <xpath expr="//page[@name='description']/field[@name='description']" position="attributes">
+                <attribute name="readonly">github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='code']" position="after">
+                <field name="github_readonly" invisible="1" />
+                <field name="github_path" invisible="not github_path" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_business_process_step_form_github" model="ir.ui.view">
+        <field name="name">Business process step: GitHub</field>
+        <field name="model">business.process.step</field>
+        <field name="inherit_id" ref="deltatech_business_process.view_business_process_step_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//field[@name='name']" position="attributes">
+                <attribute name="readonly">github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='code']" position="attributes">
+                <attribute name="readonly">state not in ('draft','design') or github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='process_id']" position="attributes">
+                <attribute name="readonly">state not in ('draft','design') or github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='details']" position="attributes">
+                <attribute name="readonly">github_readonly</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='code']" position="after">
+                <field name="github_readonly" invisible="1" />
+                <field name="github_key" invisible="not github_key" />
+                <field name="active" invisible="1" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

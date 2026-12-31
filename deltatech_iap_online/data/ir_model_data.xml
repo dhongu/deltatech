@@ -143,6 +143,13 @@
         <field name="ttype">selection</field>
         <field name="selection">[('sent', 'Sent'), ('done', 'Done'), ('error', 'Error')]</field>
     </record>
+    <record id="field_x_iap_online_request_x_prepared" model="ir.model.fields">
+        <field name="model_id" ref="model_x_iap_online_request" />
+        <field name="name">x_prepared</field>
+        <field name="field_description">Prepared</field>
+        <field name="ttype">boolean</field>
+        <field name="help">Set when the request is prepared to be sent; only such a request is sent again.</field>
+    </record>
     <record id="field_x_iap_online_request_x_error" model="ir.model.fields">
         <field name="model_id" ref="model_x_iap_online_request" />
         <field name="name">x_error</field>

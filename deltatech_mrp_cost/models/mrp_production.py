@@ -20,6 +20,18 @@ class MrpProduction(models.Model):
     net_salary_rate = fields.Float(string="Net Salary Rate")
     salary_contributions = fields.Float(string="Salary Contributions")
 
+    @api.depends(
+        "qty_produced",
+        "product_qty",
+        "move_raw_ids.product_id",
+        "move_raw_ids.product_qty",
+        "move_finished_ids.value",
+        "overhead_amount",
+        "utility_consumption",
+        "net_salary_rate",
+        "salary_contributions",
+        "duration_cost",
+    )
     def _compute_amount(self):
         for production in self:
             amount = 0.0
@@ -35,7 +47,7 @@ class MrpProduction(models.Model):
                     + production.salary_contributions * production.duration_cost
                 )
 
-                calculate_price = amount / product_qty
+                calculate_price = amount / product_qty if product_qty else 0.0
                 production.calculate_price = calculate_price
                 production.amount = amount
             else:
@@ -63,18 +75,17 @@ class MrpProduction(models.Model):
             bom_id = vals.get("bom_id")
             if bom_id:
                 bom = self.env["mrp.bom"].browse(bom_id)
-                vals["overhead_amount"] = bom.overhead_amount
-                vals["utility_consumption"] = bom.utility_consumption
-                vals["net_salary_rate"] = bom.net_salary_rate
-                vals["salary_contributions"] = bom.salary_contributions
-                if bom.product_qty:
+                # the BoM only fills what was not given: a form sends 0 for the untouched costs,
+                # an import or another module may send its own values
+                for field in ("overhead_amount", "utility_consumption", "net_salary_rate", "salary_contributions"):
+                    if not vals.get(field):
+                        vals[field] = bom[field]
+                if bom.product_qty and not vals.get("duration_cost"):
                     product_qty = vals.get("product_qty")
                     if product_qty is None:
                         # try to get from product_uom_qty (sometimes used in MO)
                         product_qty = vals.get("product_uom_qty", 0.0)
                     vals["duration_cost"] = product_qty / bom.product_qty * bom.duration
-
-                # print(f"DEBUG: bom_id={bom_id}, product_qty={vals.get('product_qty')}, duration={vals.get('duration_cost')}")
 
         return super().create(vals_list)
 

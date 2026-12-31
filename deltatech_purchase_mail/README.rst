@@ -22,8 +22,11 @@ Purchase Orders Bulk Email with XLSX
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_purchase_mail/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-8%20automated%20tests%20%C2%B7%2093%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_purchase_mail
+    :alt: 8 automated tests · 93% code coverage
 
-|badge1| |badge2| |badge3| |badge_fisa|
+|badge1| |badge2| |badge3| |badge_fisa| |badge_tests|
 
 When several requests for quotation or purchase orders go to the same
 vendor, sending them one by one means one email per order. This module
@@ -69,6 +72,19 @@ Limitations
 
 Changelog
 =========
+
+20.0.1.1.8 (2026-12-07)
+-----------------------
+
+- Consultant sheet: the manifest declares
+  ``"consultant_sheet": "simple"`` (a sheet without screenshots), as on
+  19.0. No code changes.
+
+20.0.1.1.7 (2026-12-07)
+-----------------------
+
+- Odoo Apps: the module author is "Terrabit, Dorin Hongu". No code
+  changes.
 
 20.0.1.1.6 (2026-11-06)
 -----------------------
@@ -138,8 +154,8 @@ Credits
 Authors
 -------
 
-* Deltatech
 * Terrabit
+* Dorin Hongu
 
 Maintainers
 -----------

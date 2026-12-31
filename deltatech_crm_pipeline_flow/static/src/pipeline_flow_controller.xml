@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="deltatech_crm_pipeline_flow.PipelineFlowButtons">
+        <div class="btn-group o_pipeline_flow_measures" role="group" aria-label="Measure">
+            <button type="button" class="btn btn-secondary o_pipeline_flow_measure_count"
+                    t-att-class="{ active: this.model.measure === 'count' }"
+                    t-on-click="() => this.setMeasure('count')">
+                <i class="oi me-1" data-icon="tag"/>Count
+            </button>
+            <button type="button" class="btn btn-secondary o_pipeline_flow_measure_value"
+                    t-att-class="{ active: this.model.measure === 'value' }"
+                    t-on-click="() => this.setMeasure('value')">
+                <i class="oi me-1" data-icon="payments"/>Value
+            </button>
+        </div>
+    </t>
+
+    <t t-name="deltatech_crm_pipeline_flow.PipelineFlowView">
+        <div t-att-class="'o_pipeline_flow_view ' + (this.props.className or '')" t-ref="this.rootRef">
+            <Layout className="'o_pipeline_flow_layout'" display="this.props.display">
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu/>
+                </t>
+                <t t-set-slot="control-panel-buttons">
+                    <t t-call="{{ this.props.buttonTemplate }}"/>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+                <t t-if="this.displayNoContent">
+                    <ActionHelper noContentHelp="this.props.info.noContentHelp"/>
+                </t>
+                <t t-else="">
+                    <t t-component="this.props.Renderer" model="this.model"/>
+                </t>
+            </Layout>
+        </div>
+    </t>
+</templates>

@@ -112,6 +112,13 @@ Limitations and extensions
 Changelog
 =========
 
+20.0.1.2.8 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Purchase Order Phases* (was *Purchase Order
+  Stage*). The technical name ``deltatech_purchase_phase`` does not
+  change.
+
 20.0.1.2.7 (2026-10-01)
 -----------------------
 

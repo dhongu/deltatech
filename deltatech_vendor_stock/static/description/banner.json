@@ -7,5 +7,6 @@
     "Vendor stock on vendor pricelists",
     "Vendor and per-warehouse stock on lines",
     "Availability icon with set colours"
-  ]
+  ],
+  "screenshot": "abstract"
 }

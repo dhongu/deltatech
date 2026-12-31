@@ -6,5 +6,6 @@
     "Sort by Best Sellers & Most Visited",
     "Sort by Rating & Availability",
     "Stats updated automatically via cron"
-  ]
+  ],
+  "screenshot": "abstract"
 }

@@ -1,5 +1,11 @@
 id,name,model_id,group_id/id,operation,domain
-access_record_type,access_record_type,record.type,base.group_user,crud,
+access_record_type,access_record_type,record.type,base.group_user,r,
+access_record_type_sale_manager,access_record_type_sale_manager,record.type,sales_team.group_sale_manager,crud,
+access_record_type_purchase_manager,access_record_type_purchase_manager,record.type,purchase.group_purchase_manager,crud,
+access_record_type_account_manager,access_record_type_account_manager,record.type,account.group_account_manager,crud,
 record_type_comp_rule,Record type multi-company,record.type,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
-access_record_type_default_values,access_record_type_default_values,record.type.default.values,base.group_user,crud,
+access_record_type_default_values,access_record_type_default_values,record.type.default.values,base.group_user,r,
+access_record_type_default_values_sale_manager,access_record_type_default_values_sale_manager,record.type.default.values,sales_team.group_sale_manager,crud,
+access_record_type_default_values_purchase_manager,access_record_type_default_values_purchase_manager,record.type.default.values,purchase.group_purchase_manager,crud,
+access_record_type_default_values_account_manager,access_record_type_default_values_account_manager,record.type.default.values,account.group_account_manager,crud,
 record_type_default_values_comp_rule,Record type default values multi-company,record.type.default.values,,crud,"['|', '|', ('record_type_id', '=', False), ('record_type_id.company_id', '=', False), ('record_type_id.company_id', 'in', company_ids)]"

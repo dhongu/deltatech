@@ -1,0 +1,11 @@
+{
+  "title": "Processes to Project Tasks",
+  "summary": "Turn documented business processes into an Odoo project",
+  "icon": "clipboard",
+  "features": [
+    "Process = task, steps = sub-tasks",
+    "New runs add only what is missing",
+    "Task progress on each process"
+  ],
+  "screenshot": {"file": "static/description/en/06_progres_lista.png", "crop": [690, 62, 555]}
+}

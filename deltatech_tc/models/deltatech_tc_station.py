@@ -69,6 +69,13 @@ class DeltatechTcStation(models.Model):
         "{profile: [installed queries]}.",
     )
     capabilities_display = fields.Text(string="PostgreSQL queries", compute="_compute_capabilities_display")
+    printer_ids = fields.One2many(
+        "deltatech.tc.station.printer",
+        "station_id",
+        string="Printers",
+        readonly=True,
+        help="Printers the station can print on (reported at heartbeat).",
+    )
     note = fields.Text()
     job_ids = fields.One2many("deltatech.tc.job", "station_id")
     job_count = fields.Integer(compute="_compute_job_count")
@@ -124,9 +131,11 @@ class DeltatechTcStation(models.Model):
         """Mark the station as "seen now"; optionally store reported metadata.
 
         ``info`` is the JSON body sent by Terrabit Connect at heartbeat and may
-        carry ``version``, ``os``, ``features``, ``fiscal_driver`` and ``simulated`` describing the
-        workstation. Terrabit Connect PostgreSQL also sends ``agent`` and ``pg_profiles``
-        (``{profile: [installed queries]}``), stored in ``capabilities``.
+        carry ``version``, ``os``, ``features``, ``fiscal_driver``, ``simulated`` and ``printers``
+        describing the workstation. A missing ``printers`` key means "no news" (the previous list
+        is kept), an empty list means the station has no printer. Terrabit Connect PostgreSQL also
+        sends ``agent`` and ``pg_profiles`` (``{profile: [installed queries]}``), stored in
+        ``capabilities``.
         """
         self.ensure_one()
         info = info or {}
@@ -166,12 +175,28 @@ class DeltatechTcStation(models.Model):
                 features = ",".join(str(f) for f in features)
             if features != self.features:
                 vals["features"] = features
+        printers = None
+        if "printers" in info:
+            Printer = self.env["deltatech.tc.station.printer"].sudo()
+            printers = Printer._clean_reported(info["printers"])
+            if printers is not None and not self.sudo().printer_ids._differs_from(printers):
+                printers = None
         # Throttle last_seen: skip the write if it was refreshed recently and nothing else changed.
         now = fields.Datetime.now()
-        if vals or not self.last_seen or (now - self.last_seen).total_seconds() >= self._LAST_SEEN_THROTTLE:
+        if (
+            vals
+            or printers is not None
+            or not self.last_seen
+            or (now - self.last_seen).total_seconds() >= self._LAST_SEEN_THROTTLE
+        ):
             vals["last_seen"] = now
         if vals:
             self.sudo().write(vals)
+        if printers is not None:
+            # After the write above: it locks the station, so two heartbeats sent at the same
+            # time are serialized (and retried) instead of creating the same printer twice.
+            self.flush_recordset()
+            Printer._sync_from_heartbeat(self.sudo(), printers)
 
     def features_list(self):
         """The features the station announced, as a list of whole names."""

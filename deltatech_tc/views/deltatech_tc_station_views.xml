@@ -68,6 +68,19 @@
                         </group>
                     </group>
                     <field name="note" placeholder="Notes (location, responsible, token...)"/>
+                    <notebook invisible="not printer_ids">
+                        <page string="Printers" name="printers">
+                            <field name="printer_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="connection"/>
+                                    <field name="uid"/>
+                                    <field name="zpl" width="130px"/>
+                                    <field name="pdf" width="160px"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

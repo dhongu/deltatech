@@ -6,5 +6,6 @@
     "Auto-generate lot on receipt validation",
     "Filter lot selection by stock location",
     "Location field on lot for quick traceability"
-  ]
+  ],
+  "screenshot": "abstract"
 }

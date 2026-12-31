@@ -6,7 +6,7 @@
     "name": "Purchase XLS Import / Export",
     "summary": "Import purchase order lines from Excel and export them to Excel",
     "author": "Terrabit, Dorin Hongu",
-    "version": "20.0.1.0.4",
+    "version": "20.0.1.0.5",
     "license": "AGPL-3",
     "website": "https://www.terrabit.ro",
     "category": "Purchase",

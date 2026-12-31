@@ -193,6 +193,62 @@ class TestBomFormula(TransactionCase):
         # The kit line carries no formula, the nested line reads the width of the root variant.
         self.assertAlmostEqual(quantities[self.zinc], 2.5)
 
+    def _create_frame_kit(self, qty_formula):
+        """Return a semi-finished product without attributes, with a kit bill of the given formula."""
+        frame = self.env["product.product"].create({"name": "Frame", "is_storable": True})
+        self.env["stock.warehouse.orderpoint"].search([("product_id", "=", frame.id)]).unlink()
+        self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": frame.product_tmpl_id.id,
+                "product_qty": 1.0,
+                "type": "phantom",
+                "bom_line_ids": [
+                    Command.create({"product_id": self.zinc.id, "product_qty": 1.0, "qty_formula": qty_formula})
+                ],
+            }
+        )
+        self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.zinc).unlink()
+        self.env["mrp.bom.line"].create({"bom_id": self.bom.id, "product_id": frame.id, "product_qty": 1.0})
+        return frame
+
+    def test_inherited_reciprocal_formula_is_saved(self):
+        # The frame carries no width: on save the root width is unknown and stands at 0, which
+        # must not reject a formula dividing by it (#3983).
+        self._create_frame_kit("ceil(2500 / num['width'])")
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+        self.assertAlmostEqual(quantities[self.zinc], 2.0)
+
+    def test_inherited_value_read_with_get_is_saved(self):
+        self._create_frame_kit("1250 / num.get('width', 0)")
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+        self.assertAlmostEqual(quantities[self.zinc], 1.0)
+
+    def test_non_literal_key_is_treated_as_inherited(self):
+        # The code cannot be resolved without evaluating the formula, so it may be inherited.
+        self._create_frame_kit("[1250 / num[code] for code in ['width']][0]")
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+        self.assertAlmostEqual(quantities[self.zinc], 1.0)
+
+    def test_own_attribute_read_with_get_is_checked_on_save(self):
+        line = self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.sheet)
+        with self.assertRaisesRegex(ValidationError, "division by zero"):
+            line.qty_formula = "1 / (num.get('width', 0) - 1000)"
+
+    def test_inherited_formula_with_unknown_code_is_rejected(self):
+        with self.assertRaisesRegex(ValidationError, "thickness"):
+            self._create_frame_kit("num['width'] / num['thickness']")
+
+    def test_inherited_formula_invalid_for_a_variant_is_reported_on_explosion(self):
+        self._create_frame_kit("num['width'] - 2000")
+        with self.assertRaisesRegex(ValidationError, "negative"):
+            self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"))
+
+    def test_division_by_zero_on_own_attribute_is_rejected_on_save(self):
+        # The width is a characteristic of the product of the bill, so its sample value is real.
+        line = self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.sheet)
+        with self.assertRaisesRegex(ValidationError, "division by zero"):
+            line.qty_formula = "1 / (num['width'] - 1000)"
+
     def test_manufacturing_order_uses_the_formula(self):
         variant = self._get_variant("Galvanized", "1250 mm")
         production = self.env["mrp.production"].create(
@@ -205,3 +261,58 @@ class TestBomFormula(TransactionCase):
         quantities = {move.product_id: move.product_uom_qty for move in production.move_raw_ids}
         self.assertAlmostEqual(quantities[self.sheet], 2.5)
         self.assertAlmostEqual(quantities[self.zinc], 1.6)
+
+    def test_formula_only_on_nested_kit_is_applied(self):
+        # Issues #3399 and #3982: no line of the root bill carries a formula, only the nested kit does.
+        kit = self.env["product.product"].create({"name": "Kit", "is_storable": True})
+        sub_kit = self.env["product.product"].create({"name": "Sub Kit", "is_storable": True})
+        self.env["stock.warehouse.orderpoint"].search([("product_id", "in", (kit | sub_kit).ids)]).unlink()
+        self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": sub_kit.product_tmpl_id.id,
+                "product_qty": 1.0,
+                "type": "phantom",
+                "bom_line_ids": [
+                    Command.create({"product_id": self.zinc.id, "product_qty": 1.0, "qty_formula": "qty * 2"})
+                ],
+            }
+        )
+        self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": kit.product_tmpl_id.id,
+                "product_qty": 1.0,
+                "type": "phantom",
+                "bom_line_ids": [Command.create({"product_id": sub_kit.id, "product_qty": 1.0})],
+            }
+        )
+        self.bom.bom_line_ids.unlink()
+        self.env["mrp.bom.line"].create({"bom_id": self.bom.id, "product_id": kit.id, "product_qty": 1.0})
+        quantities = self._exploded_quantities(self._get_variant("Galvanized", "1250 mm"), quantity=3.0)
+        # Two kit levels without formula, then qty * 2 on the component: 3 * 1 * 1 * 2.
+        self.assertAlmostEqual(quantities[self.zinc], 6.0)
+
+    def test_identity_formula_on_root_line_changes_nothing(self):
+        # Issue #3982: an identity formula on the root kit line must not change the nested
+        # component, so both explosions read the formula of the nested kit bill.
+        kit = self.env["product.product"].create({"name": "Kit", "is_storable": True})
+        self.env["stock.warehouse.orderpoint"].search([("product_id", "=", kit.id)]).unlink()
+        self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": kit.product_tmpl_id.id,
+                "product_qty": 1.0,
+                "type": "phantom",
+                "bom_line_ids": [
+                    Command.create(
+                        {"product_id": self.zinc.id, "product_qty": 1.0, "qty_formula": "num['width'] / 500"}
+                    )
+                ],
+            }
+        )
+        self.bom.bom_line_ids.unlink()
+        root_line = self.env["mrp.bom.line"].create({"bom_id": self.bom.id, "product_id": kit.id, "product_qty": 1.0})
+        variant = self._get_variant("Galvanized", "1250 mm")
+        without_formula = self._exploded_quantities(variant)
+        root_line.qty_formula = "qty"
+        with_identity_formula = self._exploded_quantities(variant)
+        self.assertAlmostEqual(without_formula[self.zinc], 2.5)
+        self.assertAlmostEqual(with_identity_formula[self.zinc], without_formula[self.zinc])

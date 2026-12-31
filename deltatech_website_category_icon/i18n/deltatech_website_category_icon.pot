@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-17 07:31+0000\n"
-"PO-Revision-Date: 2026-10-17 07:31+0000\n"
+"POT-Creation-Date: 2026-10-22 04:21+0000\n"
+"PO-Revision-Date: 2026-10-22 04:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,12 +16,78 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.s_category_icon_grid
+msgid "<span class=\"s_category_icon_grid_name\">Category</span>"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_levels__all
+msgid "All categories"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_levels__inherit
+msgid "All categories, inherit from parent"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Categories"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.snippets
+msgid "Category Icon Grid"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_res_config_settings__category_icon_order
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_website__category_icon_order
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.res_config_settings_view_form
+msgid "Category Icon Order"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_res_config_settings__category_icon_levels
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_website__category_icon_levels
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.res_config_settings_view_form
+msgid "Category Icons in List"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Choose"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.s_category_icon_grid
+msgid "Choose the categories to show in the options of the block."
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Chosen categories"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model,name:deltatech_website_category_icon.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: deltatech_website_category_icon
 #: model:ir.model.fields,field_description:deltatech_website_category_icon.field_product_public_category__display_name
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_website__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: deltatech_website_category_icon
 #: model:ir.model.fields,field_description:deltatech_website_category_icon.field_product_public_category__id
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_website__id
 msgid "ID"
 msgstr ""
 
@@ -41,10 +107,88 @@ msgid "Icon Preview"
 msgstr ""
 
 #. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Icon Size"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields,help:deltatech_website_category_icon.field_product_public_category__icon_inherited_html
+msgid ""
+"Icon of the closest parent category that has one, for the website option "
+"Category Icons in List."
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_order__image_svg_product
+msgid "Image, SVG, first product image"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_order__image_svg
+msgid "Image, SVG, none"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields,field_description:deltatech_website_category_icon.field_product_public_category__icon_inherited_html
+msgid "Inherited Icon"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Large"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Main categories"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_levels__root
+msgid "Main categories only"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Max. Number"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Medium"
+msgstr ""
+
+#. module: deltatech_website_category_icon
 #: model:ir.model.fields,help:deltatech_website_category_icon.field_product_public_category__icon_svg
 msgid ""
 "SVG markup of the category icon, square viewBox. Only flat shapes are kept: "
 "path, rect, circle, ellipse, line, polyline, polygon and g."
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_order__svg_image_product
+msgid "SVG, image, first product image"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields.selection,name:deltatech_website_category_icon.selection__website__category_icon_order__svg_image
+msgid "SVG, image, none"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.s_category_icon_grid
+msgid "Shop by category"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#. odoo-javascript
+#: code:addons/deltatech_website_category_icon/static/src/website_builder/category_icon_grid_option.xml:0
+msgid "Small"
 msgstr ""
 
 #. module: deltatech_website_category_icon
@@ -96,6 +240,47 @@ msgid "The icon needs a viewBox, so it can scale to any size."
 msgstr ""
 
 #. module: deltatech_website_category_icon
+#: model:ir.model,name:deltatech_website_category_icon.model_website
+msgid "Website"
+msgstr ""
+
+#. module: deltatech_website_category_icon
 #: model:ir.model,name:deltatech_website_category_icon.model_product_public_category
 msgid "Website Product Category"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields,help:deltatech_website_category_icon.field_res_config_settings__category_icon_order
+#: model:ir.model.fields,help:deltatech_website_category_icon.field_website__category_icon_order
+msgid ""
+"What the shop shows for a category, in this order, the first one found:\n"
+"SVG: the category's own icon, else the icon of its closest parent that has one.\n"
+"Image: the category's own image.\n"
+"First product image: the picture of the first published product of the category or of its subcategories.\n"
+"None: nothing, the name alone."
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.res_config_settings_view_form
+msgid "What the shop shows for a category: the first one found, in this order"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.res_config_settings_view_form
+msgid "Which categories of the shop's category list show an icon"
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model:ir.model.fields,help:deltatech_website_category_icon.field_res_config_settings__category_icon_levels
+#: model:ir.model.fields,help:deltatech_website_category_icon.field_website__category_icon_levels
+msgid ""
+"Which categories of the shop's category list show an icon.\n"
+"Main categories only: the opened branch shows its subcategories as text, which keeps the list light and easy to read.\n"
+"All categories: every category with its own icon shows it.\n"
+"All categories, inherit from parent: a subcategory without its own icon shows the icon of its closest parent that has one."
+msgstr ""
+
+#. module: deltatech_website_category_icon
+#: model_terms:ir.ui.view,arch_db:deltatech_website_category_icon.snippets
+msgid "shop, categories, ecommerce, e-commerce, icons, grid, catalog"
 msgstr ""

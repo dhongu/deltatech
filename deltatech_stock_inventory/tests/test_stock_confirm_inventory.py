@@ -77,3 +77,28 @@ class TestStockConfirmInventory(TransactionCase):
         wiz._onchange_product_tmpl_id()
         self.assertEqual(wiz.product_tmpl_id, self.product.product_tmpl_id)
         wiz.confirm_actual_inventory()
+
+    def test_confirm_inventory_keeps_lots(self):
+        # issue #3673: two lots in the same location must not become duplicate lines
+        product = self.env["product.product"].create(
+            {"name": "Lot Product", "is_storable": True, "tracking": "lot", "standard_price": 3.0}
+        )
+        quants = self.env["stock.quant"]
+        for name, qty in (("LOT-A", 2.0), ("LOT-B", 4.0)):
+            lot = self.env["stock.lot"].create({"name": name, "product_id": product.id})
+            quants |= self.env["stock.quant"].create(
+                {"product_id": product.id, "location_id": self.location.id, "lot_id": lot.id, "quantity": qty}
+            )
+        quants.action_confirm_inventory()
+        lines = self.env["stock.inventory.line"].search([("product_id", "=", product.id)])
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(set(lines.mapped("prod_lot_id.name")), {"LOT-A", "LOT-B"})
+
+    def test_inverse_loc_without_context(self):
+        # issue #3581: the position is saved without the warehouse context
+        warehouse = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1)
+        self.product.product_tmpl_id.loc_rack = "R9"
+        pos = self.env["product.warehouse.location"].search(
+            [("product_id", "=", self.product.product_tmpl_id.id), ("warehouse_id", "=", warehouse.id)]
+        )
+        self.assertEqual(pos.loc_rack, "R9")

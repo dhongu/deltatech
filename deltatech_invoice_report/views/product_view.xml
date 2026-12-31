@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.invoice</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    class="oe_stat_button"
+                    name="action_view_invoice"
+                    type="object"
+                    icon="show_chart"
+                    string="Invoiced"
+                    help="Invoice analysis of the sales invoices for this product, by year"
+                />
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="History" name="invoice_history">
+
+                    <field name="invoice_history" nolabel="1" readonly="1">
+                        <list>
+                            <field name="year" />
+                            <field name="qty_in" width="150px" />
+                            <field name="qty_out" width="150px" />
+                        </list>
+                    </field>
+
+
+                    <div class="o_row">
+                        <button
+                            name="refresh_invoice_history"
+                            string="Refresh"
+                            type="object"
+                            class="btn-link mb-1 px-0"
+                            icon="refresh"
+                        />
+                    </div>
+
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

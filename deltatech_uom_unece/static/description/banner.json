@@ -1,5 +1,5 @@
 {
-  "title": "UoM UNECE Codes",
+  "title": "UNECE Codes for Units",
   "summary": "Correct units in electronic documents",
   "features": [
     "Give your own units a real UNECE code",
@@ -7,5 +7,6 @@
     "Codes editable from the interface"
   ],
   "icon": "box",
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

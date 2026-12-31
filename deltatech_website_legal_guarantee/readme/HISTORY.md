@@ -1,3 +1,7 @@
+## 20.0.1.0.1 (2026-12-08)
+
+- Contact address is now support@terrabit.ro in the manifest (`support`). No code change.
+
 ## 20.0.1.0.0 (2026-11-13)
 
 - Migration to 20.0: `_display_address(without_name=True)`, `base.default_website` in tests, `additional_title.translate` on the page layout.

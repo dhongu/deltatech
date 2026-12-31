@@ -134,7 +134,9 @@ sunt precompletate cu datele ei. Altfel, **Valoare** propune **restul de încasa
 minus **Încasare**) și completați procesatorul.
 
 Fereastra nu modifică niciodată o tranzacție deja **confirmată**: pe o comandă încasată parțial adaugă o
-tranzacție nouă pentru rest, iar pe una încasată integral propune 0 și nu face nimic. O comandă cu o
+tranzacție nouă pentru rest, iar pe una încasată integral propune 0. Cu **Valoare** 0, **Confirmă** și
+**Adaugă** sunt refuzate cu mesajul „Introduceți suma încasată.”: nu se înregistrează nimic, iar o
+tranzacție **În așteptare** își păstrează suma și starea. O comandă cu o
 plată cu cardul **autorizată** este refuzată: autorizarea se capturează sau se anulează din procesator.
 
 Verificați înainte de a confirma:
@@ -161,10 +163,9 @@ După **Confirmă**, aceeași comandă (S00002) arată **Încasare 1.210,00 lei*
 bancar** și **Stare încasare: Efectuată** (verde).
 
 Tranzacția se procesează imediat, ca la procesatorii electronici:
-- oferta încasată integral se **confirmă automat** dacă nu cere semnătură online. Odoo cere implicit
-  semnătura (**Vânzări → Configurare → Setări → Semnătură online**), iar o ofertă nesemnată rămâne
-  **Ofertă**: o confirmați cu **Confirmă** din antetul comenzii. Pe captură, compania de demo cere
-  semnătura, deci comanda a rămas ofertă;
+- oferta încasată integral se **confirmă automat** și devine **Comandă de vânzare**, ca pe captură. Se
+  confirmă și oferta care cere semnătură online (**Vânzări → Configurare → Setări → Semnătură online**)
+  și nu este semnată: la încasare, Odoo verifică doar suma, nu și semnătura;
 - cu facturarea automată bifată (secțiunea 5), comanda confirmată se facturează;
 - la **Transfer bancar**, Odoo 20 creează **plata** pe jurnalul de bancă al procesatorului, cu data din
   **Dată încasare** (metoda de plată **Wire Transfer**, din modulul standard `account_payment_custom`,
@@ -231,12 +232,13 @@ pe factură intră în **Încasare** (secțiunea 4), fără să se adune cu tran
 tranzacțiilor sau facturilor). Pentru procesatorii **electronici**, Odoo standard confirmă oferta
 încasată integral, creează plata și, opțional, factura.
 
-După **Confirmă încasarea** pe **Transfer bancar**, la fel: oferta se confirmă (dacă nu cere
-semnătură online), se creează plata și, opțional, factura. Un transfer bancar a cărui referință apare pe
+După **Confirmă încasarea** pe **Transfer bancar**, la fel: oferta se confirmă (chiar dacă cere
+semnătură online și nu este semnată), se creează plata și, opțional, factura. Un transfer bancar a cărui referință apare pe
 extras se confirmă singur.
 
 **Ce rămâne manual:** confirmarea încasărilor fără referință pe extras și a celor la livrare (ramburs);
-confirmarea ofertelor care cer semnătură online; încasările în numerar; reconcilierea extrasului cu
+confirmarea ofertelor încasate sub
+suma cerută (totalul sau, cu **Plată online**, avansul procentual); încasările în numerar; reconcilierea extrasului cu
 plata.
 
 ## 8. Verificări pentru consultant
@@ -253,14 +255,16 @@ plata.
 - [ ] **Adaugă** (fără confirmare): tranzacția rămâne **În așteptare**, starea comenzii nu devine
       Efectuată.
 - [ ] O valoare negativă în fereastră e refuzată („Valoarea trebuie să fie pozitivă").
+- [ ] **Valoare** 0 e refuzată la **Confirmă** și la **Adaugă** („Introduceți suma încasată.”); o
+      tranzacție **În așteptare** își păstrează suma și starea.
 - [ ] Un vânzător cu **Numai documente proprii**, **fără** drept de Facturare, confirmă încasarea pe
       comanda lui; pe comanda altui vânzător primește eroare de acces.
 - [ ] **Dată încasare** completată în fereastră apare în nota din istoricul comenzii.
 - [ ] Pe o comandă încasată parțial, fereastra propune restul și adaugă o tranzacție nouă; tranzacția
       confirmată anterior rămâne neschimbată. Pe o comandă **Efectuată** propune 0.
 - [ ] O comandă cu plată **Autorizată** este refuzată de fereastră.
-- [ ] După **Confirmă** pe **Transfer bancar**: oferta se confirmă dacă nu cere semnătură online (altfel
-      rămâne **Ofertă**), există o plată pe jurnalul de bancă, cu data din **Dată încasare**; la
+- [ ] După **Confirmă** pe **Transfer bancar**: oferta încasată integral devine **Comandă de vânzare**,
+      chiar dacă cere semnătură online și nu este semnată; există o plată pe jurnalul de bancă, cu data din **Dată încasare**; la
       reconcilierea extrasului cu ea rezultă Dr 5121 / Cr 4111. În jurnalul serverului **nu** apare
       „Please define a payment method line on your payment.".
 - [ ] Pe un procesator electronic, linia metodei din jurnalul de bancă are **5125**, nu 581; plata
@@ -279,9 +283,8 @@ plata.
 | „Nu aveți dreptul…" (eroare de acces) la **Confirmă** / **Adaugă** | Vânzătorul are **Numai documente proprii**, iar comanda e a altui vânzător | Confirmarea o face vânzătorul comenzii sau un utilizator cu **Toate documentele** |
 | Comanda e **Efectuată**, dar nu există plată contabilă | Procesatorul nu are linie de metodă de plată pe jurnal (ex. tip **none**, sau `account_payment_custom` dezinstalat) | Contabilul înregistrează plata din extras sau pe factură |
 | Transferul bancar apare încasat de două ori pe 4111 | Contabilul a înregistrat o plată nouă pe factură, deși Odoo crease deja plata la confirmarea din fereastră | Anulați plata în plus; reconciliați extrasul cu plata creată de Odoo |
-| Comanda e **Efectuată**, dar a rămas **Ofertă** | Oferta cere semnătură online și nu e semnată | Confirmați comanda din antetul ei |
 | Plata cardului debitează **581** | Linia metodei procesatorului are contul implicit | Setați **5125** pe linia metodei (secțiunea 5) |
-| Pe o comandă **Efectuată**, fereastra propune **Valoare 0** | Comanda e încasată integral; fereastra propune doar restul de încasat | Nimic de confirmat. O încasare suplimentară se completează manual și se adaugă ca tranzacție nouă |
+| „Introduceți suma încasată." | **Confirmă** sau **Adaugă** cu **Valoare** 0 (de exemplu pe o comandă **Efectuată**, unde fereastra propune 0, fiindcă nu mai e nimic de încasat) | Completați suma primită; dacă comanda e deja încasată integral, închideți fereastra. O încasare suplimentară se completează manual și se adaugă ca tranzacție nouă |
 | „Comanda are o plată autorizată (…). Capturați-o sau anulați-o din procesatorul de plată." | Comanda are o plată cu cardul **Autorizată**, încă necapturată | Capturați sau anulați plata din procesator; fereastra nu o înlocuiește |
 | „Tranzacția … nu mai așteaptă plata." | Tranzacția preluată de fereastră a fost confirmată sau anulată între timp (de procesator sau de alt utilizator) | Închideți și redeschideți fereastra: propune restul de încasat |
 | **Încasare** pare prea mică la o comandă plătită cu cardul și completată cu plată pe factură | Se ia maximul dintre facturi și tranzacții, nu suma lor, cât timp decontarea cardului nu e reconciliată | Reconciliați decontarea procesatorului pe factură |
@@ -313,8 +316,8 @@ Prezentați **Stare încasare** ca instrumentul zilnic al operatorului: lista co
 semnalul că o comandă cu plată în avans poate pleca. Insistați pe patru lucruri: (1) **Încasare** e în
 **moneda comenzii** și nu adună de două ori aceiași bani (tranzacție + plată pe factură); (2)
 **Confirmă încasarea** marchează **starea** și, la transfer bancar, creează plata cu data încasării;
-contabilitatea o reconciliază cu extrasul, fără să înregistreze alta, iar oferta se confirmă singură
-doar dacă nu cere semnătură online; (3)
+contabilitatea o reconciliază cu extrasul, fără să înregistreze alta, iar oferta încasată integral se confirmă singură,
+chiar dacă nu este semnată online; (3)
 fereastra propune restul de încasat, nu atinge tranzacțiile confirmate și refuză plățile cu cardul
 autorizate; (4) confirmarea o poate face oricine are drept de modificare pe comandă, fără Facturare.
 

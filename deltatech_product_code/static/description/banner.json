@@ -3,5 +3,6 @@
   "summary": "Structured internal references and barcodes",
   "icon": "box",
   "features": ["Automatic internal references", "GTIN-13 from GS1 prefix", "Duplicate code checks"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/04_actiuni_produs.png", "crop": [0, 0, 689]}
 }

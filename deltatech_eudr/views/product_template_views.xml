@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_template_form_view_eudr" model="ir.ui.view">
+        <field name="name">product.template.form.eudr</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="EUDR" name="eudr" invisible="type != 'consu'">
+                    <group>
+                        <group>
+                            <field name="eudr_relevant" />
+                            <field name="eudr_hs_code_id" invisible="not eudr_relevant" required="eudr_relevant" />
+                            <field name="eudr_used_exempt" invisible="not eudr_relevant" />
+                        </group>
+                        <group invisible="not eudr_relevant">
+                            <field name="eudr_species_common" />
+                            <field name="eudr_species_scientific" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_template_search_view_eudr" model="ir.ui.view">
+        <field name="name">product.template.search.eudr</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="eudr_relevant" string="EUDR relevant" domain="[('eudr_relevant', '=', True)]" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

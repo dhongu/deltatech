@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<odoo>
+    <!-- Odoo 19: res.groups.category_id was removed. This technical group is left
+         without privilege_id, so that it only shows up in the "Extra Rights"
+         section of the user form (debug mode) - the equivalent of
+         base.module_category_hidden in 18.0. -->
+    <record id="group_payment_term" model="res.groups">
+        <field name="name">Can modify payment terms</field>
+    </record>
+
+</odoo>

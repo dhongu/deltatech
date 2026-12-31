@@ -18,3 +18,9 @@ from . import test_inventory_conflict
 from . import test_company_rules
 from . import test_product_loc_new_record
 from . import test_quant_clear
+from . import test_inventory_cancel_quants
+from . import test_inventory_reset_done
+from . import test_inventory_company_price
+from . import test_inventory_merge_company
+from . import test_audit_p2_issues
+from . import test_reserved_pickings

@@ -1,0 +1,141 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_stock_negative
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 10:00+0000\n"
+"PO-Revision-Date: 2026-12-26 10:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_stock_location__allow_negative_stock
+msgid "Allow Negative Stock"
+msgstr "Autoriser le stock négatif"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_company__no_negative_stock_pos_bypass
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_config_settings__no_negative_stock_pos_bypass
+msgid "Allow negative stock from Point of Sale"
+msgstr "Autoriser le stock négatif depuis le Point de Vente"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_company__no_negative_stock
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_config_settings__no_negative_stock
+msgid "Allows you to prohibit negative stock quantities."
+msgstr "Permet d'interdire les quantités en stock négatives."
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_company__no_negative_stock_pos_bypass
+msgid ""
+"At a cash register the goods leave the shop as the receipt is paid, so "
+"refusing to validate its delivery does not keep the stock on the shelf - it "
+"only stops the system from recording what already happened. Leave this on to"
+" let a Point of Sale receipt go through even when it takes the location "
+"below zero; the bypass is logged, and the deviation stays visible as "
+"negative stock to be corrected. Turn it off to apply the no-negative-stock "
+"rule to Point of Sale as well."
+msgstr ""
+"En caisse, la marchandise quitte le magasin dès que le ticket est payé : "
+"refuser de valider sa livraison ne garde donc pas le stock en rayon, cela "
+"empêche seulement le système d'enregistrer ce qui s'est déjà passé. Laissez "
+"cette option activée pour qu'un ticket du Point de Vente soit accepté même "
+"s'il fait passer l'emplacement sous zéro ; l'exception est journalisée et "
+"l'écart reste visible sous forme de stock négatif à corriger. Désactivez-la "
+"pour appliquer également la règle d'interdiction du stock négatif au Point "
+"de Vente."
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_stock_location__check_serial_no
+msgid "Check Serial No."
+msgstr "Vérifier le n° de série"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_res_company
+msgid "Company"
+msgstr "Société"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_stock_location__check_serial_no
+msgid ""
+"If checked, the no-negative-stock check of serial-tracked products is done "
+"per serial number. If unchecked, it is done on the total of all serial "
+"numbers in the location, and reservation ignores the serial number."
+msgstr ""
+"Si cette option est cochée, le contrôle du stock négatif des produits suivis"
+" par numéro de série est effectué par numéro de série. Si elle est décochée,"
+" il est effectué sur le total de tous les numéros de série de l'emplacement,"
+" et la réservation ignore le numéro de série."
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_stock_location
+msgid "Inventory Location"
+msgstr "Emplacement d'inventaire"
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,help:deltatech_stock_negative.field_res_config_settings__no_negative_stock_pos_bypass
+msgid ""
+"Let a Point of Sale receipt validate its delivery even when it takes the "
+"location below zero. The goods have already left the shop."
+msgstr ""
+"Permet à un ticket du Point de Vente de valider sa livraison même si elle "
+"fait passer l'emplacement sous zéro. La marchandise a déjà quitté le "
+"magasin."
+
+#. module: deltatech_stock_negative
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_company__no_negative_stock
+#: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_config_settings__no_negative_stock
+msgid "No negative stock"
+msgstr "Pas de stock négatif"
+
+#. module: deltatech_stock_negative
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_negative.res_config_settings_view_form
+msgid "No negative stocks are allowed"
+msgstr "Les stocks négatifs ne sont pas autorisés"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Mouvements de produit (Ligne de mouvement de stock)"
+
+#. module: deltatech_stock_negative
+#: model:ir.model,name:deltatech_stock_negative.model_stock_quant
+msgid "Quant"
+msgstr "Quantité"
+
+#. module: deltatech_stock_negative
+#: model_terms:ir.ui.view,arch_db:deltatech_stock_negative.res_config_settings_view_form
+msgid ""
+"The goods leave the shop as the receipt is paid, so a Point of Sale delivery"
+" is validated even when it takes the location below zero. The bypass is "
+"logged and the deviation stays visible as negative stock."
+msgstr ""
+"La marchandise quitte le magasin dès que le ticket est payé : une livraison "
+"du Point de Vente est donc validée même si elle fait passer l'emplacement "
+"sous zéro. L'exception est journalisée et l'écart reste visible sous forme "
+"de stock négatif."
+
+#. module: deltatech_stock_negative
+#. odoo-python
+#: code:addons/deltatech_stock_negative/models/stock.py:0
+msgid ""
+"You have chosen to avoid negative stock. %(lot_qty)s pieces of "
+"%(product_name)s are remaining in location %(location_name)s. Please adjust "
+"your quantities or correct your stock with an inventory adjustment."
+msgstr ""
+"Vous avez choisi d'éviter le stock négatif. Il resterait %(lot_qty)s unités "
+"de %(product_name)s dans l'emplacement %(location_name)s. Veuillez adapter "
+"vos quantités ou corriger votre stock par un ajustement d'inventaire."

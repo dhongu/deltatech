@@ -64,3 +64,8 @@ class TestMailSubstitution(TransactionCase):
         # Empty body should not trigger substitution logic
         msg = self.partner.message_post(body="")
         self.assertFalse(msg.body)
+
+    def test_message_post_plain_text_without_match_stays_text(self):
+        self.env["mail.body.substitution"].create({"name": "Other", "body_part": "NOT_PRESENT", "substitution": "X"})
+        msg = self.partner.message_post(body="Text <b>literal</b>")
+        self.assertIn("&lt;b&gt;", msg.body)

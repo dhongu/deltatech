@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.tools import format_date
 
 
 class StockPickingActivityRecord(models.Model):
@@ -39,6 +40,13 @@ class StockPickingActivityRecord(models.Model):
     entry_product_number = fields.Float(string="Entry Product Number")
     internal_product_number = fields.Float(string="Internal Product Number")
     activity_log = fields.Text(string="Activity Log")
+
+    @api.depends("picking_id.name", "user_id.name", "change_date")
+    def _compute_display_name(self):
+        # „WH/OUT/00003 – Ana Popescu – <data>", în loc de numele tehnic al înregistrării
+        for rec in self:
+            parts = [rec.picking_id.name, rec.user_id.name, format_date(self.env, rec.change_date)]
+            rec.display_name = " – ".join(part for part in parts if part)
 
     @api.depends("has_validated")
     def _compute_has_validated_count(self):

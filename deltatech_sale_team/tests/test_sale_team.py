@@ -1,4 +1,22 @@
+import importlib.util
+import os
+
+from odoo.fields import Command
+from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
+
+OLD_FOLLOWER_LEAF = "('message_follower_ids', 'in', user.partner_id.ids)"
+NEW_FOLLOWER_LEAF = "('message_partner_ids', 'in', user.partner_id.ids)"
+
+
+def _run_migration(env):
+    path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "migrations", "20.0.1.0.6", "post-migration.py")
+    spec = importlib.util.spec_from_file_location("dt_sale_team_post_migration", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    env.flush_all()
+    module.migrate(env.cr, "20.0.1.0.5")
+    env.invalidate_all()
 
 
 class TestCrmTeamAndSaleOrder(TransactionCase):
@@ -74,3 +92,40 @@ class TestCrmTeamAndSaleOrder(TransactionCase):
         self.assertEqual(
             action["context"]["default_team_id"], self.crm_team.id, "The context should set the default team ID"
         )
+
+
+@tagged("post_install", "-at_install")
+class TestAllLeadsImpliedGroups(TransactionCase):
+    def test_all_leads_keeps_standard_implied_groups(self):
+        all_leads = self.env.ref("sales_team.group_sale_salesman_all_leads")
+        self.assertIn(self.env.ref("sales_team.group_sale_salesman"), all_leads.implied_ids)
+        self.assertIn(self.env.ref("deltatech_sale_team.group_sale_team_manager"), all_leads.implied_ids)
+
+    def test_migration_restores_implied_group(self):
+        all_leads = self.env.ref("sales_team.group_sale_salesman_all_leads")
+        salesman = self.env.ref("sales_team.group_sale_salesman")
+        all_leads.implied_ids = [Command.unlink(salesman.id)]
+        _run_migration(self.env)
+        self.assertIn(salesman, all_leads.implied_ids)
+
+
+@tagged("post_install", "-at_install")
+class TestPersonalPartnerRule(TransactionCase):
+    def test_salesman_sees_followed_partner(self):
+        salesman = new_test_user(self.env, "dt_follower_salesman", "base.group_user,sales_team.group_sale_salesman")
+        other = new_test_user(self.env, "dt_other_salesman", "base.group_user,sales_team.group_sale_salesman")
+        partners = self.env["res.partner"].create(
+            [{"name": "Followed", "user_id": other.id}, {"name": "Not followed", "user_id": other.id}]
+        )
+        partners[0].message_subscribe(partner_ids=salesman.partner_id.ids)
+        visible = self.env["res.partner"].with_user(salesman).search([("id", "in", partners.ids)])
+        self.assertEqual(visible, partners[0])
+
+    def test_migration_rewrites_customized_access(self):
+        """The Customize button archives the standard access and edits a copy without external id."""
+        access = self.env.ref("deltatech_sale_team.res_partner_personal_rule")
+        copy = access.copy({"domain": access.domain.replace(NEW_FOLLOWER_LEAF, OLD_FOLLOWER_LEAF)})
+        self.assertIn(OLD_FOLLOWER_LEAF, copy.domain)
+        _run_migration(self.env)
+        self.assertEqual(copy.domain, access.domain)
+        self.assertIn(NEW_FOLLOWER_LEAF, copy.domain)

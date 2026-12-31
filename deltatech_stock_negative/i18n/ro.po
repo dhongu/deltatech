@@ -30,8 +30,8 @@ msgstr ""
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_res_company
-msgid "Companies"
-msgstr "Companii"
+msgid "Company"
+msgstr "Companie"
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_res_config_settings
@@ -40,8 +40,8 @@ msgstr "Setări de configurare"
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_stock_location
-msgid "Inventory Locations"
-msgstr "Locații stoc"
+msgid "Inventory Location"
+msgstr "Locație stoc"
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_stock_move_line
@@ -50,8 +50,8 @@ msgstr "Mișcări produse (Linie mișcare stoc)"
 
 #. module: deltatech_stock_negative
 #: model:ir.model,name:deltatech_stock_negative.model_stock_quant
-msgid "Quants"
-msgstr "Poziții de stoc"
+msgid "Quant"
+msgstr "Poziție de stoc"
 
 #. module: deltatech_stock_negative
 #: model:ir.model.fields,field_description:deltatech_stock_negative.field_res_company__no_negative_stock

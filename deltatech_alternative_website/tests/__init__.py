@@ -4,3 +4,4 @@
 
 from . import test_controller
 from . import test_search_get_detail
+from . import test_migration

@@ -1,8 +1,8 @@
 Odoo a eliminat câmpul `qty_multiple` de pe `stock.warehouse.orderpoint` la trecerea
 la versiunea 19.0 (commit `09d6c79f0e4`, "replace `qty_multiple` by replenishment
 unit in orderpoints"), înlocuindu-l cu `replenishment_uom_id` - o unitate de măsură
-alternativă legată explicit de produs sau de furnizor. Matematic mecanismul e
-echivalent, dar necesită UoM-uri configurate per produs/furnizor - infrastructură
+alternativă legată explicit de produs sau de furnizor. Mecanismul nou rotunjește
+mereu în sus și necesită UoM-uri configurate per produs/furnizor - infrastructură
 care de regulă nu există deja pentru clienții care doar aveau un multiplu simplu
 (ex. "100 buc/cutie") completat pe regula de aprovizionare.
 

@@ -6,5 +6,6 @@
     "Supports 4Pay & Wapi providers",
     "Configure gateway & secret in IAP",
     "Integrates with all Odoo SMS flows"
-  ]
+  ],
+  "screenshot": "abstract"
 }

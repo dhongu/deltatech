@@ -133,12 +133,30 @@ efectuată**: „S-au șters N înregistrări (X MB).” Ștergerea este definit
 
 ![Curățarea activată, cu Următoarea execuție, rularea de test debifată și notificarea Curățare efectuată](../static/description/04_activare_rulare.png)
 
+La curățările PDF-urilor de factură, de comandă și a etichetelor AWB, ștergerea se face pe bucăți de
+câte 200 de atașamente. În rularea programată, fiecare bucată se salvează imediat, iar curățarea se
+oprește când timpul acțiunii programate nu mai ajunge pentru încă o bucată. O rulare programată poate
+deci șterge mai puțin decât **Atașamente pe rulare**; restul lotului rămâne pentru rularea următoare,
+iar ce s-a șters până la oprire rămâne șters. **Rulează acum** prelucrează tot lotul.
+
+Dacă ștergerea este refuzată (de exemplu de regula altui modul), rezultatul nu se raportează ca
+șters:
+
+- la curățarea XML, factura cu problema este sărită, celelalte se curăță, iar notificarea
+  **Curățare efectuată parțial** adaugă „N înregistrări nu au putut fi șterse (vezi jurnalul serverului).”;
+- la celelalte curățări, notificarea roșie **Curățare eșuată** („Nu s-a șters nimic: <eroare>”) rămâne
+  pe ecran până la închidere; curățarea este anulată în întregime, dar setările salvate se păstrează.
+
 ### Pasul 5 — Copii restaurate (staging)
 
 Pe o copie restaurată din producție toate acțiunile programate sunt oprite, cu excepția curățării
 automate a Odoo (*auto-vacuum*). Setarea **Run cleanups from the auto-vacuum job** (fără traducere)
 face ca PDF-urile de factură, de comandă și etichetele AWB să fie curățate și de această acțiune, cu
 aceleași praguri și aceeași rulare de test. Pe baza de producție, setarea rămâne debifată.
+
+Pe copie, păstrați **Atașamente pe rulare** mic (de exemplu 500). Odoo.sh oprește copia la câteva
+minute după ultima accesare; dacă tocmai rulează curățarea, ea se oprește, dar bucățile deja șterse
+rămân șterse și curățarea continuă la următoarea pornire.
 
 ![Setarea Run cleanups from the auto-vacuum job, pentru copiile restaurate](../static/description/05_copie_staging.png)
 
@@ -191,14 +209,20 @@ crearea acțiunii de anulare forțată; confirmarea cu curierul a perioadei de p
 - [ ] Mesajele de pe modelele din **Modele excluse** rămân neatinse.
 - [ ] Etichetele AWB de pe livrările în curs nu se șterg; pe o livrare curățată, eticheta se regenerează
   la cerere.
+- [ ] O ștergere refuzată dă **Curățare eșuată** (sau **Curățare efectuată parțial** la XML) și nu e numărată
+  ca ștearsă.
 - [ ] **Următoarea execuție** apare doar după activarea curățării și poate fi modificată.
+- [ ] O rulare programată a curățării PDF-urilor sau a etichetelor AWB, oprită înainte de final,
+  păstrează ștergerile deja făcute; restul lotului se șterge la rularea următoare.
 - [ ] Unirea companiilor după CUI lasă un singur partener pe fiecare CUI.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj | Cauză | Remediere |
 |---|---|---|
-| `Only administrators can run the database cleanup.` | Curățarea a fost pornită de un utilizator fără drept de administrator | Rulați din contul unui administrator |
+| „Doar administratorii pot rula curățarea bazei de date.” | Curățarea a fost pornită de un utilizator fără drept de administrator | Rulați din contul unui administrator |
+| **Curățare eșuată** — „Nu s-a șters nimic: ...” | Ștergerea a fost refuzată (regulă de acces sau constrângere a altui modul); nu s-a șters nimic | Citiți eroarea și jurnalul serverului, remediați cauza, rulați din nou |
+| **Curățare efectuată parțial** — „N înregistrări nu au putut fi șterse (vezi jurnalul serverului).” | La curățarea XML, atașamentele unor facturi nu s-au putut șterge | Verificați facturile din jurnalul serverului; celelalte au fost curățate |
 | „S-ar șterge 0 înregistrări” | Pragul de zile sau modelul de nume exclud tot | Verificați pragul și modelul; un model de nume îngust (ex. `Label%`) prinde doar o parte din etichetele AWB |
 | Eticheta AWB nu se mai poate regenera | Curierul nu mai păstrează eticheta pentru expedierile vechi | Măriți pragul de zile; confirmați perioada de păstrare cu curierul |
 | Curățarea nu rulează pe copia de test | Copia restaurată are acțiunile programate oprite | Bifați **Run cleanups from the auto-vacuum job** pe copie |

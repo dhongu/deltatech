@@ -26,8 +26,9 @@ whole report.
   they must get a value and are booked as an expense, with a reminder in the chatter and on the PDF
   about the non-deductible expense and the input VAT adjustment.
 - **One journal entry per report** in the stock journal, at the date of the report, instead of one
-  entry per stock move. The lines carry the product and the quantity, and every stock move of the
-  report is linked to the entry.
+  entry per stock move. The lines carry the product and the quantity. The stock moves of the
+  disassembled product and of the resulting products are linked to the entry; the loss moves, between
+  virtual locations, are not.
 - **Romanian chart of accounts** (fiscal country Romania), by synthetic account:
   - stock to stock entry on the same synthetic account (371 → 371, 302 → 302) and where the chart
     provides the correspondence: own products used as materials or sold as goods (341 → 301/302,

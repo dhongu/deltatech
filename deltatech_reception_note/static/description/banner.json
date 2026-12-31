@@ -6,5 +6,6 @@
     "Open quantities moved to RFQ-only orders",
     "Reception note consumes them on confirm",
     "Forced quantities logged in chatter"
-  ]
+  ],
+  "screenshot": "abstract"
 }

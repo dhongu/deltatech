@@ -1,7 +1,7 @@
 {
     "images": ["static/description/main_screenshot.png"],
     "name": "Stock Auto Transfer",
-    "version": "20.0.0.0.16",
+    "version": "20.0.0.0.18",
     "author": "Terrabit, Voicu Stefan",
     "website": "https://www.terrabit.ro",
     "category": "Warehouse",
@@ -16,4 +16,5 @@
     ],
     "development_status": "Beta",
     "maintainers": ["VoicuStefan2001"],
+    "consultant_sheet": "full",
 }

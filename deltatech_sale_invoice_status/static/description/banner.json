@@ -6,5 +6,6 @@
     "Block invoicing until products are delivered",
     "Services-only orders stay billable",
     "Correct status for mixed order lines"
-  ]
+  ],
+  "screenshot": "abstract"
 }

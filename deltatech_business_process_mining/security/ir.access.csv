@@ -1,0 +1,22 @@
+id,name,model_id,group_id/id,operation,domain
+access_event_rule_user,event rule user,business.transaction.event.rule,deltatech_business_process.group_business_end_user,r,
+access_event_rule_manager,event rule manager,business.transaction.event.rule,deltatech_business_process.group_business_process_manager,crud,
+access_attribute_user,attribute user,business.process.attribute,deltatech_business_process.group_business_end_user,r,
+access_attribute_manager,attribute manager,business.process.attribute,deltatech_business_process.group_business_process_manager,crud,
+access_sla_user,sla user,business.process.sla,deltatech_business_process.group_business_end_user,r,
+access_sla_manager,sla manager,business.process.sla,deltatech_business_process.group_business_process_manager,crud,
+access_variant_user,variant user,business.process.variant,deltatech_business_process.group_business_end_user,r,
+access_variant_manager,variant manager,business.process.variant,deltatech_business_process.group_business_process_manager,crud,
+business_process_variant_comp_rule,Process mining variant multi-company,business.process.variant,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+access_case_user,case user,business.process.case,deltatech_business_process.group_business_end_user,r,
+access_case_manager,case manager,business.process.case,deltatech_business_process.group_business_process_manager,crud,
+business_process_case_comp_rule,Process mining case multi-company,business.process.case,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+access_case_attribute_user,case attribute user,business.process.case.attribute,deltatech_business_process.group_business_end_user,r,
+access_case_attribute_manager,case attribute manager,business.process.case.attribute,deltatech_business_process.group_business_process_manager,crud,
+business_process_case_attribute_comp_rule,Process mining case attribute multi-company,business.process.case.attribute,,crud,"['|',('case_id.company_id','=',False),('case_id.company_id', 'in', company_ids)]"
+access_case_sla_user,case sla user,business.process.case.sla,deltatech_business_process.group_business_end_user,r,
+access_case_sla_manager,case sla manager,business.process.case.sla,deltatech_business_process.group_business_process_manager,crud,
+business_process_case_sla_comp_rule,Process mining case SLA multi-company,business.process.case.sla,,crud,"['|',('case_id.company_id','=',False),('case_id.company_id', 'in', company_ids)]"
+access_event_user,event user,business.process.event,deltatech_business_process.group_business_end_user,r,
+access_event_manager,event manager,business.process.event,deltatech_business_process.group_business_process_manager,crud,
+business_process_event_comp_rule,Process mining event multi-company,business.process.event,,crud,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"

@@ -1,0 +1,118 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_widget_grid_table
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 07:35+0000\n"
+"PO-Revision-Date: 2026-12-10 07:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__frozen_columns
+msgid "Frozen Columns"
+msgstr "Coloane înghețate"
+
+#. module: deltatech_widget_grid_table
+#. odoo-javascript
+#: code:addons/deltatech_widget_grid_table/static/src/grid_table/grid_table.xml:0
+msgid "Frozen columns"
+msgstr "Coloane înghețate"
+
+#. module: deltatech_widget_grid_table
+#. odoo-javascript
+#: code:addons/deltatech_widget_grid_table/static/src/grid_table/grid_table.xml:0
+msgid "Grid"
+msgstr "Grilă"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__grid_enabled
+msgid "Grid Enabled"
+msgstr "Grilă activă"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.module.module,shortdesc:base.module_deltatech_widget_grid_table
+msgid "Grid Table"
+msgstr "Tabel grilă"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model,name:deltatech_widget_grid_table.model_deltatech_grid_table_preference
+msgid "Grid Table Preference"
+msgstr "Preferință tabel grilă"
+
+#. module: deltatech_widget_grid_table
+#. odoo-javascript
+#: code:addons/deltatech_widget_grid_table/static/src/grid_table/grid_table.xml:0
+msgid "Grid: scroll the whole list"
+msgstr "Grilă: derulează toată lista"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare de"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare la"
+
+#. module: deltatech_widget_grid_table
+#. odoo-javascript
+#: code:addons/deltatech_widget_grid_table/static/src/grid_table/grid_table.xml:0
+msgid "None"
+msgstr "Niciuna"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,help:deltatech_widget_grid_table.field_deltatech_grid_table_preference__view_key
+msgid "The model and the list view: `model,view_id`."
+msgstr "Modelul și vizualizarea listă: `model,view_id`."
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.constraint,message:deltatech_widget_grid_table.constraint_deltatech_grid_table_preference_user_view_key_uniq
+msgid "There is already a preference of this user for this view."
+msgstr "Există deja o preferință a acestui utilizator pentru această vizualizare."
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__user_id
+msgid "User"
+msgstr "Utilizator"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.model.fields,field_description:deltatech_widget_grid_table.field_deltatech_grid_table_preference__view_key
+msgid "View Key"
+msgstr "Cheie vizualizare"
+
+#. module: deltatech_widget_grid_table
+#: model:ir.module.module,summary:base.module_deltatech_widget_grid_table
+msgid ""
+"Virtual scrolling through tens of thousands of list rows, totals over the "
+"whole search and frozen left columns remembered per user"
+msgstr ""

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-29 03:48+0000\n"
-"PO-Revision-Date: 2026-09-29 03:48+0000\n"
+"POT-Creation-Date: 2026-12-10 16:25+0000\n"
+"PO-Revision-Date: 2026-12-10 16:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,11 @@ msgid "Available State"
 msgstr ""
 
 #. module: deltatech_delivery_status
+#: model:ir.module.module,summary:base.module_deltatech_delivery_status
+msgid "Carrier status on picking"
+msgstr ""
+
+#. module: deltatech_delivery_status
 #: model:ir.model.fields.selection,name:deltatech_delivery_status.selection__stock_picking__delivery_state__delivered
 msgid "Delivered"
 msgstr ""
@@ -37,6 +42,7 @@ msgid "Delivery State"
 msgstr ""
 
 #. module: deltatech_delivery_status
+#: model:ir.module.module,shortdesc:base.module_deltatech_delivery_status
 #: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_picking_internal_search
 msgid "Delivery Status"
 msgstr ""
@@ -47,7 +53,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_payment_transaction__display_name
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_sale_order__display_name
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_stock_picking__display_name
-#: model:ir.model.fields,field_description:deltatech_delivery_status.field_stock_picking_type__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -62,7 +67,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_payment_transaction__id
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_sale_order__id
 #: model:ir.model.fields,field_description:deltatech_delivery_status.field_stock_picking__id
-#: model:ir.model.fields,field_description:deltatech_delivery_status.field_stock_picking_type__id
 msgid "ID"
 msgstr ""
 
@@ -104,11 +108,6 @@ msgid "Payment Transaction"
 msgstr ""
 
 #. module: deltatech_delivery_status
-#: model:ir.model,name:deltatech_delivery_status.model_stock_picking_type
-msgid "Picking Type"
-msgstr ""
-
-#. module: deltatech_delivery_status
 #: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_order_form
 msgid "Postpone"
 msgstr ""
@@ -126,14 +125,6 @@ msgstr ""
 #. module: deltatech_delivery_status
 #: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_order_form
 msgid "Postpone the delivery of the products"
-msgstr ""
-
-#. module: deltatech_delivery_status
-#: model:ir.model.fields,field_description:deltatech_delivery_status.field_stock_picking__postponed
-#: model:ir.model.fields,field_description:deltatech_delivery_status.field_stock_picking_type__postponed
-#: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_picking_form
-#: model_terms:ir.ui.view,arch_db:deltatech_delivery_status.view_picking_internal_search
-msgid "Postponed"
 msgstr ""
 
 #. module: deltatech_delivery_status
@@ -185,12 +176,6 @@ msgstr ""
 #. module: deltatech_delivery_status
 #: model:ir.model,name:deltatech_delivery_status.model_crm_team
 msgid "Sales Team"
-msgstr ""
-
-#. module: deltatech_delivery_status
-#. odoo-python
-#: code:addons/deltatech_delivery_status/models/stock_picking.py:0
-msgid "The transfer %s is postponed"
 msgstr ""
 
 #. module: deltatech_delivery_status

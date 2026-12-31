@@ -21,8 +21,12 @@ class ProductReplenish(models.TransientModel):
         # depozit, primesc aceeași referință, ca să ajungă pe un singur
         # stock.picking în loc de câte unul per produs (comportamentul
         # câmpului "Grupare" din 18.0, portat pe stock.reference).
+        # stock.reference nu are companie, iar codul depozitului e unic doar în
+        # cadrul companiei, deci numele include și compania: altfel două companii
+        # cu depozite cu același cod ar împărți aceeași referință zilnică.
         name = self.env._(
-            "Reaprovizionare %(warehouse)s %(date)s",
+            "Reaprovizionare %(company)s %(warehouse)s %(date)s",
+            company=warehouse.company_id.name,
             warehouse=warehouse.code or warehouse.name,
             date=fields.Date.context_today(self),
         )
@@ -47,6 +51,10 @@ class ProductReplenish(models.TransientModel):
             ("reference_ids", "in", self.reference_id.ids),
             ("product_id", "=", self.product_id.id),
             ("state", "=", "done"),
+            # O referință aleasă manual poate conține mutări din alt depozit sau
+            # din altă companie; ele nu înseamnă că acest depozit a fost reaprovizionat.
+            ("company_id", "=", self.warehouse_id.company_id.id),
+            ("location_dest_id.warehouse_id", "=", self.warehouse_id.id),
         ]
         if self.env["stock.move"].search(domain, limit=1):
             raise UserError(self.env._("Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit."))

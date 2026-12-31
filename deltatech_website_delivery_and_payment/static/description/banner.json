@@ -7,5 +7,6 @@
     "Payment options by delivery method",
     "Payment providers by partner label",
     "Delivery methods by partner label"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/02_livrare_limite_greutate.png", "crop": [0, 0, 520]}
 }

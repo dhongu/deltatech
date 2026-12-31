@@ -7,5 +7,6 @@
     "Password masked, admin-only access",
     "Shared by integration modules"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

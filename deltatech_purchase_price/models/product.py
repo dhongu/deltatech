@@ -16,6 +16,25 @@ class ProductProduct(models.Model):
     def onchange_last_purchase_price(self):
         self.product_tmpl_id.onchange_last_purchase_price()
 
+    def _get_seller_to_force_price(self, partner, quantity, date, uom):
+        """Vendor pricing row to update when the purchase price is forced.
+
+        Only one row is returned: the one of this vendor that applies to this
+        variant, company and date (sibling variants, other companies and
+        expired rows are never touched). Among them, a variant-specific row is
+        preferred over a template-level one, then the highest quantity tier
+        reached by ``quantity``. When the quantity reaches no tier (e.g. one
+        unit bought against a row of one dozen), the base tier is updated.
+        """
+        self.ensure_one()
+        sellers = self._get_filtered_sellers(partner_id=partner, quantity=None, date=date, uom_id=uom)
+        if not sellers:
+            return sellers
+        reached = self._get_filtered_sellers(partner_id=partner, quantity=quantity, date=date, uom_id=uom) & sellers
+        if reached:
+            return reached.sorted(lambda s: (bool(s.product_id), s.min_qty, -s.sequence, -s.id), reverse=True)[:1]
+        return sellers.sorted(lambda s: (not s.product_id, s.min_qty, s.sequence, s.id))[:1]
+
 
 class ProductTemplate(models.Model):
     _inherit = "product.template"

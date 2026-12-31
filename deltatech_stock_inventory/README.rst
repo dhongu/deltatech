@@ -19,9 +19,9 @@ Stock Inventory
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_stock_inventory/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-71%20automated%20tests%20%C2%B7%2082%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-73%20automated%20tests%20%C2%B7%2083%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_stock_inventory
-    :alt: 71 automated tests · 82% code coverage
+    :alt: 73 automated tests · 83% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -157,11 +157,142 @@ Usage
    (Rack/Row/Shelf/Case) from settings if you are not using "putaway"
    rules.
 8. View stock broken down by warehouse directly in the product Kanban
-   view.
+   view. The warehouses are listed alphabetically by name, or in the
+   order of the Warehouses list when *Kanban stock by warehouse
+   sequence* is checked in the settings.
 9. Use barcode scanning for faster operation.
 
 Changelog
 =========
+
+20.0.2.10.18 (2026-12-25)
+-------------------------
+
+Port of 19.0 changes that were missing on 20.0 (#3673, #3581).
+
+- *Confirm inventory* from the stock list keeps the lot, owner and
+  package, so two lots in the same location no longer become duplicate
+  lines.
+- The shelf position is saved without a warehouse in the context, and a
+  sublocation gives the position of its own warehouse. Without either,
+  reading and saving use the same warehouse of the current company.
+- New setting *Kanban stock by warehouse sequence*: the stock per
+  warehouse on the product card follows the order of the Warehouses
+  list.
+
+20.0.2.10.17 (2026-12-25)
+-------------------------
+
+- Port of 19.0.2.10.8: searching inventory lines by *Difference* now
+  compares with the requested value (``=``, ``!=``, ``in``, ``not in``,
+  ``<``, ``<=``, ``>``, ``>=``).
+- Creating a product from *Warehouse Products* or from the product
+  fields of an inventory no longer sends the removed product type
+  ``product``: the new product is storable goods. The *On Hand* button
+  of the *Warehouse Products* form is shown again for storable products.
+- The *Show manual location fields* setting now controls the
+  Rack/Row/Shelf/Case fields on the product forms. On upgrade the
+  setting is turned on, so the fields stay visible until it is disabled.
+
+20.0.2.10.16 (2026-12-25)
+-------------------------
+
+- Port from 19.0: the product form has the *Reserved Transfers* smart
+  button. It counts the transfers that currently hold a reservation on
+  the product (on the template, all its variants) and opens their list.
+  The button is shown for the products tracked in stock and to inventory
+  users.
+- Fix the upgrade from 19.0, which stopped at the product form: the view
+  of the button was in the database, but its method was missing on 20.0.
+
+20.0.2.10.15 (2026-12-22)
+-------------------------
+
+- Tests: aligned with the standard move reference, which names the user
+  assigned to the count; the multi-company tests use products shared by
+  all companies.
+
+20.0.2.10.14 (2026-12-17)
+-------------------------
+
+- The *Merge inventories* wizard now refuses inventories from different
+  companies, a merge company that differs from the company of the
+  selected inventories, and a location of another company. It merged
+  them into one document of the wizard company, so lines of another
+  company took the wizard company while their locations stayed in the
+  other company, and the original documents were deleted. The wizard now
+  proposes the company of the selected inventories (#4134).
+
+20.0.2.10.13 (2026-12-17)
+-------------------------
+
+- The daily replenishment grouping (*Grupare*) of *Product Replenish*
+  now includes the company in its name. Warehouse codes are unique only
+  within a company, so two companies with a warehouse coded the same
+  shared one daily reference, and a done replenishment in one company
+  blocked the first replenishment of the same product in the other. The
+  "already replenished today" check now looks only at moves of the
+  wizard's company and warehouse (#4119).
+
+20.0.2.10.12 (2026-12-17)
+-------------------------
+
+- The inventory line *Price* is read from the product cost of the
+  inventory company, not of the active company. Generated lines,
+  manually added lines and the price onchange read the cost of the
+  company selected in the user's switcher, so an inventory for another
+  company started at that company's cost and, on validation, a
+  standard-cost product with no stock in the inventory company got its
+  cost overwritten and the adjustment valued at the wrong cost (#4117).
+
+20.0.2.10.11 (2026-12-17)
+-------------------------
+
+- *Cancel Inventory* on an in-progress inventory now also discards its
+  pending count on the stock quants (counted quantity, *counted* flag,
+  assigned user and the link to the document). Before, the canceled
+  quantity stayed on the quant and a later *Apply* from the standard
+  adjustment screen posted it into a new validated inventory. Quants
+  also counted by another inventory in progress are left untouched
+  (#4115).
+
+20.0.2.10.10 (2026-12-16)
+-------------------------
+
+- *Cancel Inventory* / *Set to Draft* (``action_cancel_draft``) now
+  refuses a validated inventory adjustment. Called through RPC on a done
+  document, it deleted the count lines and set the document to draft,
+  which then allowed deleting it while its done stock moves stayed in
+  place, without any link to the inventory document. Correct a validated
+  inventory with a new one (#4114).
+
+20.0.2.10.9 (2026-12-11)
+------------------------
+
+- The *Production Lot* and *Package* columns of the inventory reports
+  (*Inventory Diff* and *Inventory Position*) are hidden, per location
+  table, when none of its lines has a value.
+
+20.0.2.10.8 (2026-11-19)
+------------------------
+
+- Button icons use Odoo 20 Material Symbols names instead of Font
+  Awesome classes, which Odoo 20 no longer styles: the buttons showed
+  fragments of the icon name instead of the icon.
+
+20.0.2.10.7 (2026-10-14)
+------------------------
+
+- The *Clear* button on a counted quant now detaches it from its
+  inventory document and line again. The override still used the
+  pre-19.0 method name ``action_set_inventory_quantity_to_zero``, which
+  no longer exists, so it never ran: after *Clear*, a new count was
+  applied into the old document.
+- Removed dead code: the ``stock.picking`` override of
+  ``action_view_stock_valuation_layers`` (the parent method no longer
+  exists, stock valuation layers were removed) and the unused
+  ``stock.request.count`` extension (``wizard/stock_request_count.py``,
+  never imported). No functional change.
 
 20.0.2.10.6 (2026-10-12)
 ------------------------

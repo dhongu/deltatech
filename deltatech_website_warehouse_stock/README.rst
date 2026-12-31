@@ -16,11 +16,14 @@ eCommerce Warehouse Stock
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_warehouse_stock
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_website_warehouse_stock/tests
-    :alt: 4 automated tests
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_website_warehouse_stock/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests%20%C2%B7%2098%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_website_warehouse_stock
+    :alt: 22 automated tests · 98% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This module enhances the eCommerce experience by providing real-time
 stock availability for each warehouse directly on the product page.
@@ -53,6 +56,32 @@ Features:
   name in the warehouse form.
 - There is a check in the warehouse to choose if the stock is displayed
   in the product template page.
+
+Design options (per website, in Website > Configuration > Settings,
+Warehouse Stock Design, or in the website editor: click the block on the
+product page):
+
+- **Position**: in the product details (default) or right after the
+  price.
+- **Style**:
+
+  - *Badges* (default): a colored badge per warehouse.
+  - *List with icons*: one line per warehouse, with a check for in
+    stock, a clock for on order and the quantity.
+  - *Card*: a bordered box with a map-marker title and one row per
+    warehouse.
+  - *Warehouse selector*: the customer picks a warehouse and presses
+    "Check stock" to read "In stock at X: N pcs. Ready for delivery." or
+    "Currently not on the shelf at X. Brought in on order." The
+    quantities are already in the page, no extra request is made.
+
+- **Message at zero stock**: "Out of stock" (default) or the softer "On
+  order", optionally followed by a short note (for example the delivery
+  time).
+- **Quantity display**: the exact quantity below the threshold (default)
+  or only "In stock".
+- **Theme colors**: badges tinted on the colors of the page instead of
+  solid green, grey and red, readable on dark themes.
 
 Future Development & Integration: This module is specifically designed
 to function as an **informative addon** that complements the standard
@@ -97,6 +126,54 @@ standards and best practices:
 
 Changelog
 =========
+
+20.0.0.0.8 (2026-11-19)
+-----------------------
+
+- The stock icons (in stock, on order, out of stock), the warehouse
+  marker of the card style and the result of the selector are drawn with
+  Material Symbols (``check_circle``, ``schedule``, ``cancel``,
+  ``location_on``); the Font Awesome classes no longer have a style in
+  Odoo 20.
+
+20.0.0.0.7 (2026-10-22)
+-----------------------
+
+- After the price also with the boxed call to action: the block goes
+  right under the box that holds the price, instead of falling back to
+  the end of the product details.
+- A wrong option sent by the website editor gets a clear error message
+  instead of a server error.
+
+20.0.0.0.6 (2026-10-22)
+-----------------------
+
+- Position of the block per website: in the product details (default, as
+  before) or right after the price. After the price falls back to the
+  details when the price is not above the Add to Cart button (boxed call
+  to action, product that cannot be added to the cart).
+- The design options are also in the website editor: click the block on
+  the product page and change Position, Style, At zero stock, Quantity
+  and Theme colors. They are the settings of the website, the same as in
+  Website > Configuration > Settings.
+- The block is its own template (Warehouse Stock Block), called from the
+  product page.
+
+20.0.0.0.5 (2026-10-21)
+-----------------------
+
+- Design options per website (Website > Configuration > Settings,
+  Warehouse Stock Design): style (badges as before, list with icons,
+  card, warehouse selector with a "Check stock" button), message at zero
+  stock ("Out of stock" or "On order" with an optional note), quantity
+  display (exact below the threshold or status only) and theme colors
+  (badges tinted on the page colors, readable on dark themes). The
+  defaults keep the previous look.
+- The block is no longer shown when no warehouse is displayed on the
+  website; the template is named "Warehouse Stock" in the Customize menu
+  (was "Alternative code").
+- The quantity below the threshold is shown without decimals when whole
+  (4, not 4.0).
 
 19.0.0.0.4 (2026-10-09)
 -----------------------

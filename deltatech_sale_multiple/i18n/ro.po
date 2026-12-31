@@ -54,7 +54,6 @@ msgstr "Cantitate multiplă"
 
 #. module: deltatech_sale_multiple
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_multiple.product_template_form_view
-#: model_terms:ir.ui.view,arch_db:deltatech_sale_multiple.product_variant_easy_edit_view
 msgid "Quantity"
 msgstr "Cantitate"
 

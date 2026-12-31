@@ -3,5 +3,6 @@
   "summary": "Create backorders manually, on your terms",
   "icon": "truck",
   "features": ["Manual backorder generation", "Choose the quantity to keep", "Validated on the server side"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/03_livrare_dupa_impartire.png", "crop": [0, 0, 520]}
 }

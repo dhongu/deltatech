@@ -7,7 +7,7 @@
             <field name="inherit_id" ref="account.view_move_line_form" />
             <field name="arch" type="xml">
                 <field name="date_maturity" position="after">
-                    <field name="payment_date" />
+                    <field name="full_payment_date" />
                     <field name="payment_days" />
                 </field>
             </field>

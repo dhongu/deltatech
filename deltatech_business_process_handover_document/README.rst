@@ -19,8 +19,11 @@ Business Process Handover Document
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_business_process_handover_document/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-6%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_business_process_handover_document
+    :alt: 6 automated tests · 100% code coverage
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Extends the **deltatech_business_process** module to generate a formal
 **Handover Document** (proces-verbal de predare-primire) in PDF format
@@ -79,6 +82,32 @@ handover.
 
 Changelog
 =========
+
+20.0.0.0.10 (2026-12-24)
+------------------------
+
+- **Fix (HANDOVER-001): printing several projects at once.** The
+  *Handover Document* printed for two or more selected projects had an
+  introduction for every project, but Annex 1 and Custom Developments
+  only for the last one. Each project is now a complete document
+  (introduction, Annex 1, Custom Developments) and starts on a new page.
+- Consultant sheet: printing several projects at once (step 4 and a
+  check in section 8).
+
+20.0.0.0.9 (2026-12-14)
+-----------------------
+
+- New *Hide Development Duration* checkbox in the project's Handover
+  Options: when checked, the Duration column is left out of the Custom
+  Developments table in the handover document.
+
+20.0.0.0.8 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Business Process Handover Document* (was
+  *Business process handover document*), with the same title on the Apps
+  banner. The technical name
+  ``deltatech_business_process_handover_document`` does not change.
 
 20.0.0.0.7 (2026-10-16)
 -----------------------

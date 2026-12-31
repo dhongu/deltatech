@@ -4,5 +4,6 @@
   "summary": "Copy text from lists, also on Odoo Online",
   "icon": "grid",
   "features": ["Select and copy text in lists", "No accidental record opening", "No Python: importable on Odoo Online"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/01_selectare_text_lista.png", "crop": [0, 0, 998]}
 }

@@ -214,9 +214,47 @@ class Inventory(models.Model):
             inventory.line_ids._generate_moves()
 
     def action_cancel_draft(self):
-        # self.mapped('move_ids')._action_cancel()
+        # A validated inventory has done stock moves: resetting it would delete its count
+        # lines and make the document deletable, without reversing the stock adjustment.
+        done_inventories = self.filtered(lambda inv: inv.state == "done")
+        if done_inventories:
+            raise UserError(
+                self.env._(
+                    "You cannot cancel or reset to draft the validated inventory adjustment(s): %s. "
+                    "Their stock moves are already done; create a new inventory adjustment "
+                    "to correct the quantities.",
+                    ", ".join(done_inventories.mapped("display_name")),
+                )
+            )
+        self._clear_pending_quant_counts()
         self.line_ids.unlink()
         self.write({"state": "draft"})
+
+    def _clear_pending_quant_counts(self):
+        """Renuntarea la un inventar in lucru renunta si la numararea lui de pe quant-uri.
+
+        Pornirea si editarea liniilor scriu cantitatea numarata pe quant (inventory_quantity,
+        inventory_quantity_set, user_id). Daca raman acolo dupa anulare, o aplicare ulterioara din
+        ecranul standard de ajustari ar posta cantitatea abandonata intr-un document nou.
+        Quant-urile numarate si de un alt inventar in lucru raman neatinse.
+        """
+        inventories = self.filtered(lambda inv: inv.state == "confirm")
+        if not inventories:
+            return
+        quants = inventories.line_ids.get_quants()
+        quants |= self.env["stock.quant"].search([("inventory_id", "in", inventories.ids)])
+        if not quants:
+            return
+        other_lines = self.env["stock.inventory.line"].search(
+            [
+                ("inventory_id", "not in", inventories.ids),
+                ("inventory_id.state", "=", "confirm"),
+                ("product_id", "in", quants.product_id.ids),
+                ("location_id", "in", quants.location_id.ids),
+            ]
+        )
+        quants -= other_lines.get_quants()
+        quants.action_clear_inventory_quantity()
 
     def action_start(self):
         self.ensure_one()
@@ -824,8 +862,11 @@ class InventoryLine(models.Model):
         impacted_lines.write({"product_qty": 0})
 
     def _search_difference_qty(self, operator, value):
-        # This helper is used in tests mainly to exercise the search hook.
-        # For '=' we simply return all lines of the active inventory context.
+        """Compare the difference of the lines of the active inventory with the requested value.
+
+        The difference is not stored, so it is compared in Python, with the rounding of the
+        product unit (``value`` False/None means zero).
+        """
         if not self.env.context.get("default_inventory_id"):
             raise NotImplementedError(
                 self.env._(
@@ -833,16 +874,25 @@ class InventoryLine(models.Model):
                     "difference_qty",
                 )
             )
-        inventory_id = self.env.context.get("default_inventory_id")
-        if operator == "=":
-            return [("inventory_id", "=", inventory_id)]
-        elif operator == "!=":
-            # Return only lines where the difference is not zero
-            lines = self.search([("inventory_id", "=", inventory_id)])
-            line_ids = lines.filtered(lambda line: not line.product_id.uom_id.is_zero(line.difference_qty)).ids
-            return [("id", "in", line_ids)]
-        else:
+        if operator in ("=", "!="):
+            operator, value = ("in" if operator == "=" else "not in"), [value]
+        checks = {
+            "in": lambda cmps: any(c == 0 for c in cmps),
+            "not in": lambda cmps: all(c != 0 for c in cmps),
+            "<": lambda cmps: cmps[0] < 0,
+            "<=": lambda cmps: cmps[0] <= 0,
+            ">": lambda cmps: cmps[0] > 0,
+            ">=": lambda cmps: cmps[0] >= 0,
+        }
+        if operator not in checks:
             raise NotImplementedError()
+        values = [float(v or 0.0) for v in (value if operator in ("in", "not in") else [value])]
+        inventory_id = self.env.context.get("default_inventory_id")
+        lines = self.search([("inventory_id", "=", inventory_id)])
+        line_ids = lines.filtered(
+            lambda line: checks[operator]([line.product_id.uom_id.compare(line.difference_qty, v) for v in values])
+        ).ids
+        return [("id", "in", line_ids)]
 
     def _search_outdated(self, operator, value):
         if operator != "=":

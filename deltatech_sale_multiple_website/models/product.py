@@ -6,8 +6,12 @@ class ProductTemplate(models.Model):
 
     check_min_website = fields.Boolean(
         string="Website Check Quantity",
-        default=True,
-        help="Apply minimum and multiple quantity rules only on the website.",
+        default=False,
+        help=(
+            "If ticked, the minimum and multiple quantity rules apply only to website orders; "
+            "orders entered in the backend keep the typed quantity. "
+            "If unticked (default), the rules apply to all sales orders."
+        ),
     )
 
     def _get_additional_combination_info(

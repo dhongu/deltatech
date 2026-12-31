@@ -15,14 +15,16 @@ class StockPicking(models.Model):
 
     # a return or a copy of the transfer is not invoiced by the invoice of the original
     account_move_id = fields.Many2one("account.move", copy=False)
-    to_invoice = fields.Boolean("To invoice")
+    # the backorder of a partial delivery must not inherit the flag of the delivered part
+    to_invoice = fields.Boolean("To invoice", copy=False)
     supplier_invoice_number = fields.Char("Supplier Invoice No")
 
     def button_validate(self):
+        not_done = self.filtered(lambda p: p.state != "done")
         res = super().button_validate()
-        for picking in self:
-            if picking.sale_id or picking.purchase_id:
-                picking.write({"to_invoice": True})
+        # flag only the transfers this call completed: not the ones left open by the backorder wizard,
+        # and not the ones already done, whose flag may have been cleared by their invoice (#4202)
+        not_done.filtered(lambda p: p.state == "done" and (p.sale_id or p.purchase_id)).write({"to_invoice": True})
         return res
 
     def action_create_invoice(self):

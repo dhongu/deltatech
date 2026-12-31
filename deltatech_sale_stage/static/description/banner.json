@@ -7,5 +7,6 @@
     "Custom colored phases per order",
     "Auto-advance on invoice and delivery",
     "Server actions on phase change"
-  ]
+  ],
+  "screenshot": "abstract"
 }

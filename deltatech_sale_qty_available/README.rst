@@ -16,16 +16,40 @@ Sale Qty Available
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sale_qty_available
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%2073%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_qty_available/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2073%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_qty_available
-    :alt: 7 automated tests · 73% code coverage
+    :alt: 10 automated tests · 73% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
-Features:
+Salespeople and warehouse staff need to see at a glance which orders can
+ship. This module computes an *Is ready* flag for open quotations and
+sales orders and shows the ready ones in green in their lists.
 
-   - In the sales order list the orders that are ready for delivery are
-     displayed in green color.
+- **Green rows**: The quotation and sales order lists show a ready order
+  in green. An *Is Ready* filter in the order search returns the ready
+  ones.
+- **Quotations**: A draft or sent quotation is ready when stock on hand
+  minus outgoing quantity covers the quantity left to deliver (converted
+  to the stock unit of measure, with lines of the same product added up)
+  on every line, or on at least one line when the ``picking_policy`` is
+  ``direct``.
+- **Confirmed orders**: A confirmed order is ready when its transfers
+  have reserved stock: any reserved move under ``direct``, every move of
+  the transfers not yet done otherwise. Orders stay ready after delivery
+  until fully invoiced; cancelled ones never are.
+- **Available column**: An optional *Available* column on the order
+  lines, hidden by default and shown to Inventory users, gives the
+  forecast with its on hand, outgoing and incoming parts, or *N/A* when
+  all are zero. It reads the source location of the line's route, when
+  it has one.
+
+It depends on ``sale_stock``. The flag is stored on the order and can be
+searched. The module also sets the context key ``all_warehouses`` when
+the quantity at date of an order line is computed.
 
 **Table of contents**
 
@@ -34,6 +58,24 @@ Features:
 
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-16)
+-----------------------
+
+- Fix the "Is ready" check on draft/sent quotations: the quantity of the
+  line is now converted to the stock unit of measure of the product
+  before comparing it with the available stock (Refs #3530).
+- Fix the same stock being reused by several lines with the same
+  product: the demand of the lines is cumulated per product (Refs
+  #3531). For the "direct" policy the result is unchanged (one ready
+  line is enough); for "one" every line must fit in what is left.
+
+20.0.1.0.4 (2026-11-11)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
 
 20.0.1.0.3 (2026-10-02)
 -----------------------

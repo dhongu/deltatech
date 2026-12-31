@@ -1,9 +1,17 @@
-## 20.0.1.4.0 (2026-11-20)
+## 20.0.1.4.0 (2026-12-26)
 
 - New Card layout: logo and company details on the left, a large title in the primary color on
   the right, a rule under the header, the recipient address in a box with rounded corners,
   tables without filled areas (toner friendly) and the document number with the page in the
-  footer.
+  footer. Like the other layouts, it shows the sales team logo when **Sales Team Logo**
+  (`deltatech_team_logo`) is installed.
+
+## 20.0.1.3.3 (2026-12-03)
+
+- The eight layouts (Grid, Inline, Band, Modern, Title Box, Dense, Minimal, Accent) show the
+  sales team logo when **Sales Team Logo** (`deltatech_team_logo`) is installed and the document
+  has a team with its own logo, like the standard Odoo layouts. Without that module, or when the
+  team has no logo, they keep showing the company logo.
 
 ## 20.0.1.3.2 (2026-11-20)
 

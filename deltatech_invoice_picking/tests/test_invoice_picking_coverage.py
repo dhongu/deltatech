@@ -120,11 +120,18 @@ class TestInvoicePickingCoverage(TransactionCase):
         self.assertEqual(action["context"]["picking_ids"], picking.ids)
 
     def _return(self, picking, qty):
+        """Return qty of the delivery, as the return wizard does: the demand of the return is qty (#4199).
+
+        _create_return copies the whole delivered demand; validating less than that would ask for a backorder.
+        """
         return_picking = picking._create_return()
+        return_picking.move_ids.product_uom_qty = qty
         return_picking.move_ids.quantity = qty
         return_picking.move_ids.picked = True
-        return_picking.button_validate()
+        action = return_picking.button_validate()
+        self.assertNotIsInstance(action, dict, "A return of its whole demand needs no backorder confirmation")
         self.assertEqual(return_picking.state, "done")
+        self.assertEqual(return_picking.move_ids.quantity, qty)
         return return_picking
 
     def test_return_before_invoice(self):
@@ -190,3 +197,52 @@ class TestInvoicePickingCoverage(TransactionCase):
             bill.update_pickings()
             self.assertEqual(receipt.account_move_id, bill)
             self.assertEqual(receipt.to_invoice, still_to_bill)
+
+    def test_backorder_does_not_inherit_to_invoice(self):
+        """A partial delivery with backorder: the backorder is not flagged to invoice (#3915)."""
+        order = self._sale_order(self.product_a)
+        picking = order.picking_ids
+        picking.move_ids.quantity = 6.0
+        picking.move_ids.picked = True
+        action = picking.button_validate()
+        # the backorder wizard is returned, nothing validated yet
+        self.assertEqual(picking.state, "assigned")
+        self.assertFalse(picking.to_invoice)
+        wizard = (
+            self.env["stock.backorder.confirmation"]
+            .with_context(**action["context"])
+            .create({"pick_ids": [(6, 0, picking.ids)]})
+        )
+        wizard.process()
+        self.assertEqual(picking.state, "done")
+        self.assertTrue(picking.to_invoice)
+        backorder = order.picking_ids - picking
+        self.assertEqual(len(backorder), 1)
+        self.assertFalse(backorder.to_invoice)
+
+    def test_return_backorder_wizard_does_not_flag(self):
+        """A partial return left in the backorder wizard is not flagged to invoice (#4202)."""
+        order = self._sale_order(self.product_a)
+        picking = order.picking_ids
+        self._validate(picking)
+        return_picking = picking._create_return()
+        return_picking.move_ids.product_uom_qty = 3.0
+        return_picking.move_ids.quantity = 2.0
+        return_picking.move_ids.picked = True
+        action = return_picking.button_validate()
+        self.assertEqual(action["res_model"], "stock.backorder.confirmation")
+        self.assertNotEqual(return_picking.state, "done")
+        self.assertFalse(return_picking.to_invoice)
+
+    def test_revalidate_done_keeps_invoiced_flag(self):
+        """Validating again an invoiced done transfer does not flag it to invoice again (#4202)."""
+        order = self._sale_order(self.product_a)
+        picking = order.picking_ids
+        self._validate(picking)
+        invoice = self._invoice(order, [(self.product_a, 10.0)])
+        self.assertEqual(picking.account_move_id, invoice)
+        self.assertFalse(picking.to_invoice)
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertFalse(picking.to_invoice)
+        self.assertEqual(picking.account_move_id, invoice)

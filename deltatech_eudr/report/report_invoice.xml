@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="report_invoice_document_eudr" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='comment']" position="before">
+            <div name="eudr_statements" class="mb-3" t-if="o.eudr_statement_ids.filtered('reference')">
+                <t t-foreach="o.eudr_statement_ids.filtered('reference')" t-as="statement">
+                    <div>EUDR DDS: <span t-out="statement._eudr_print_label()" /></div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

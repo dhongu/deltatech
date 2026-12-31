@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_deltatech_recent_record_user,Recent records: internal users,deltatech.recent.record,base.group_user,crud,
+recent_record_rule_own,"Recent records: own history only, administrators included",deltatech.recent.record,,crud,"[('user_id', '=', user.id)]"

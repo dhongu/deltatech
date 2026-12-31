@@ -2,5 +2,6 @@
   "title": "Invoice Pickings",
   "summary": "Create invoices directly from stock pickings or batch transfers",
   "icon": "clipboard",
-  "features": ["Invoice from picking or batch", "Filter by 'to invoice' status", "Link invoice to picking"]
+  "features": ["Invoice from picking or batch", "Filter by 'to invoice' status", "Link invoice to picking"],
+  "screenshot": {"file": "static/description/en/04_factura_din_livrare.png", "crop": [0, 0, 520]}
 }

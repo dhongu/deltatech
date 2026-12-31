@@ -30,11 +30,13 @@ the forced quantities are listed in the chatter.
 - *To arrive*: incoming transfers in the *Ready* state;
 - *To invoice*: incoming transfers in the *Done* state.
 
-The purchase lists show the *Type* and *Date sent* as optional columns, and the search has the *Not
-empty* and *Empty* filters for *RFQ Only* orders.
+The purchase lists show the *Type* and *Date sent* as optional columns, and the search of *Requests for
+Quotation* has the *Not empty* and *Empty* filters for *RFQ Only* orders.
 
 ## Limitations
 
+- *Create reception note* is available on the purchase order form only, not on the list, and it does
+  not open the new *RFQ Only* order.
 - The module adds no printed document of its own: a reception note is printed with the standard
   purchase order reports.
 - *To invoice* lists every done incoming transfer, whether it was invoiced or not.

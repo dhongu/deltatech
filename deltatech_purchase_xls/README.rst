@@ -33,29 +33,29 @@ exports the lines of purchase orders to Excel, so that long vendor lists
 do not have to be typed by hand.
 
 **Import of lines from Excel.** On a purchase order in the *RFQ* state,
-the Actions menu (gear icon) offers **Import Purchase Line**. The wizard
-reads the first sheet of an ``.xlsx`` file and adds one order line per
-row. Its options:
+the Actions menu (⋮ next to the order number) offers **Import Purchase
+Line**. The wizard reads the first sheet of an ``.xlsx`` file and adds
+one order line per row. Its options:
 
 - **Fields**: the columns of the file, in order. The default,
   ``product_code,default_code,product_name,quantity,price,uom_name``,
   matches the file produced by the export;
 - **Header row**: skips the first row;
-- **Search by internal code**: when the vendor code is not found, the
-  same code is also searched as an internal reference;
+- **Search by internal code**: when the vendor code is not found, it is
+  also searched as an internal reference;
 - **Create missing product**: a product that is not found is created as
   a storable product, with a vendor price for the order vendor;
   otherwise the import stops with a message;
 - **Is amount**: the price column holds the line amount, and the unit
   price is the amount divided by the quantity.
 
-Products are found by the code in the ``product_code`` column, on the
-vendor prices of the order vendor (for the order company or without
-company), then, with **Search by internal code**, as an internal
+Products are found by the vendor code on the vendor prices of the order
+vendor (for the order company or without company), then by the internal
 reference. A vendor code that matches several products stops the import.
 When the file has no price column, the price comes from the vendor
-pricelist. A unit of measure different from the product's unit stops the
-import.
+pricelist. A unit of measure that exists in Odoo but differs from the
+product's unit stops the import; an unknown unit name is ignored and the
+product unit is kept.
 
 **Export of lines to Excel.** On one or more purchase orders, the Print
 menu offers **Export Purchase Lines**, which produces
@@ -65,33 +65,133 @@ Code*, *Name* (vendor product name when it exists), *Qty*, *Price* and
 
 **Order lines list.** The **Order lines** smart button on the purchase
 order opens the list of its lines. Importing a file there with the
-standard **Import records** function updates the existing lines, matched
-by product; rows whose product is not on the order are dropped. When the
-order has no lines yet, the rows are created as new lines of that order.
+standard **Import** function (⋮ menu of the list) updates the existing
+lines, matched by product (in order, when the same product appears on
+several lines); rows whose product is not on the order are dropped. When
+the order has no lines yet, the rows are created as new lines of that
+order.
 
 Limitations
 -----------
 
-- In the Excel import wizard, a row without a vendor code
-  (``product_code`` column) is skipped without a message, even when it
-  has an internal code: the ``default_code`` column is read but not used
-  to find the product. A row with a price that is not a number is
-  skipped the same way.
-- A quantity that is not a number, or a file without rows, makes the
-  wizard fail with a technical error instead of a message.
+- In the Excel import wizard, a row without a vendor code and without an
+  internal code, or with a price that is not a number, is skipped
+  without a message.
 - The wizard always adds new lines; it does not update the lines already
   on the order.
-- In the **Order lines** list, an import fails when the same product is
-  on several lines of the order, and works only from the list opened
-  with the smart button.
 
 **Table of contents**
 
 .. contents::
    :local:
 
+Usage
+=====
+
+Import lines from Excel
+~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Prepare the ``.xlsx`` file on its first sheet. The default columns
+   are, in order: vendor code, internal code, name, quantity, price,
+   unit of measure (the format produced by the export). A row needs a
+   vendor code or an internal code; rows without any code are skipped.
+
+   |Vendor Excel file with the columns Vendor code, Internal code, Name,
+   Qty, Price and UoM; the last row has only the internal code BAL-35|
+
+2. Open a request for quotation in the *RFQ* state and choose **Import
+   Purchase Line** from the Actions menu (⋮ next to the order number).
+
+   |Request for quotation in the RFQ state with the Actions menu open
+   and Import Purchase Line highlighted|
+
+3. In the wizard, select the **File**, keep or adjust **Fields** (the
+   column order of the file), tick **Header row** if the first row holds
+   titles, and choose the options: **Create missing product**, **Is
+   amount** (the price column holds the line amount) and **Search by
+   internal code**. Click **Apply**.
+
+   |Import Purchase Line wizard with the file loaded, the default
+   Fields, Header row ticked and the Apply button highlighted|
+
+4. The lines are added to the **Products** tab. Rows without a vendor
+   code are found by the internal code column. An empty or text
+   quantity, a zero quantity with an amount, or an empty file stop the
+   import with a message.
+
+   |Products tab of the request for quotation with the three imported
+   lines, their quantities, unit prices and 21% VAT|
+
+Export lines to Excel
+~~~~~~~~~~~~~~~~~~~~~
+
+5. On one or more purchase orders, open the **Print** menu and choose
+   **Export Purchase Lines**, then click **Apply** and download
+   ``purchase_order.xlsx``. The file can be imported back with the
+   default fields, including the products without a vendor code.
+
+   |Export Purchase Line wizard in the Export Complete state with the
+   purchase_order.xlsx download link|
+
+   |Exported file with the columns Code, Internal Code, Name, Qty, Price
+   and Unit of Measure; the product without a vendor code has an empty
+   Code|
+
+Update existing lines
+~~~~~~~~~~~~~~~~~~~~~
+
+6. The **Order lines** smart button opens the list of the order lines.
+   Use **Import** from the ⋮ menu of the list: each row is matched by
+   product to a line of the order (in order when the same product is on
+   several lines), and rows whose product is not on the order are
+   dropped. Opened without an order, the import takes the order from the
+   order column of the file when all rows point to the same order.
+
+   |Purchase Order Lines list of the order with the ⋮ menu open and
+   Import highlighted|
+
+.. |Vendor Excel file with the columns Vendor code, Internal code, Name, Qty, Price and UoM; the last row has only the internal code BAL-35| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/01_fisier_excel.png
+.. |Request for quotation in the RFQ state with the Actions menu open and Import Purchase Line highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/02_cerere_oferta_actiuni.png
+.. |Import Purchase Line wizard with the file loaded, the default Fields, Header row ticked and the Apply button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/03_fereastra_import.png
+.. |Products tab of the request for quotation with the three imported lines, their quantities, unit prices and 21% VAT| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/04_linii_importate.png
+.. |Export Purchase Line wizard in the Export Complete state with the purchase_order.xlsx download link| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/05_export_complet.png
+.. |Exported file with the columns Code, Internal Code, Name, Qty, Price and Unit of Measure; the product without a vendor code has an empty Code| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/06_fisier_exportat.png
+.. |Purchase Order Lines list of the order with the ⋮ menu open and Import highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_purchase_xls/static/description/en/07_lista_linii_comanda.png
+
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-11)
+-----------------------
+
+- **Fix (PURCHASEXLS-002): importing order lines without an order in the
+  context.** The import crashed before reading the file. The order is
+  now taken from the order column (name, external id or database id,
+  also when it is the first column) when all the rows point to the same
+  order; otherwise the rows go to the standard import.
+- **Fix (PURCHASEXLS-004): every row is checked when updating the lines
+  of an order.** The row after a dropped row was not checked and could
+  reach the standard import without an order. When several lines have
+  the same product, the rows are matched in order to the first line not
+  used yet; a row without a free line is dropped. A product cell that is
+  not text (number, empty) no longer stops the import. The rows and
+  columns passed by the caller are no longer changed.
+- **Fix: clear messages in the Excel import wizard.** An empty or text
+  quantity stops the import with the row number; with amounts, a row
+  with quantity zero and a non-zero amount is reported, and a price that
+  is not a number skips the row, as without amounts. An empty file (or a
+  header only) is reported instead of failing with a technical error.
+- **Fix: a new product created without a unit of measure gets the Units
+  record** (``uom.product_uom_unit``) instead of the record with id 1.
+- **Fix (PURCHASEXLS-003): rows without a supplier code are imported by
+  their internal code.** A file exported from an order lists products
+  without a vendor code with an empty first column; on reimport these
+  rows were dropped without a message. The Internal Code column is now
+  used when the supplier code is empty or not found for the order
+  vendor, so an exported order can be imported back with the default
+  columns. A product created by the import from such a row gets the
+  internal code of the row.
+- Port of 19.0.1.0.4 and 19.0.1.0.5 (dhongu/deltatech#3819).
 
 20.0.1.0.4 (2026-11-03)
 -----------------------

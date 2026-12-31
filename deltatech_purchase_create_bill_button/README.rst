@@ -48,6 +48,12 @@ This module restores it there as well, so several purchase orders can be
 selected and billed in one go — including returns, which Odoo converts
 automatically into a vendor credit note when the total is negative.
 
+Bills created this way contain only the lines that still have a quantity
+to bill: a product left in backorder after a partial receipt is no
+longer copied to the bill with quantity 0, and sections left without
+lines are removed. If nothing is left to bill, a clear message is shown
+instead of an empty bill.
+
 **Table of contents**
 
 .. contents::
@@ -55,6 +61,17 @@ automatically into a vendor credit note when the total is negative.
 
 Changelog
 =========
+
+20.0.1.1.3 (2026-12-25)
+-----------------------
+
+Port of 19.0.1.1.4 and 19.0.1.1.5 (#4159).
+
+- Lines with nothing to bill are no longer added to the bill with
+  quantity 0, and orders with nothing to bill are left out; if none is
+  left, an error is shown instead of creating empty bills.
+- A bill grouping several orders keeps the vendor references of all of
+  them.
 
 19.0.1.1.2 (2026-09-30)
 -----------------------

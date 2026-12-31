@@ -19,9 +19,9 @@ Business Process Management
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_business_process/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-128%20automated%20tests%20%C2%B7%2091%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-135%20automated%20tests%20%C2%B7%2092%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_business_process
-    :alt: 128 automated tests · 91% code coverage
+    :alt: 135 automated tests · 92% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -180,6 +180,87 @@ License
 
 Changelog
 =========
+
+20.0.1.9.17 (2026-12-25)
+------------------------
+
+Port of the 19.0 changes (19.0.1.9.17 – 19.0.1.9.22) that were missing
+on 20.0.
+
+- The "Start Internal Test" and "Start Integration Test" actions run
+  with the user's own access rights, no longer with ``sudo``.
+- Importing test steps matches the process steps by step code, so steps
+  with the same name are no longer mixed up.
+- Approving several developments at once no longer fails; each approved
+  development of a project with a project manager gets its own approval
+  note and notification mail.
+- Git sources of the process library with the same repository name
+  (other owner or host) keep separate checkouts and both appear in the
+  library. Existing checkouts are cloned again once, in a folder named
+  after the full URL.
+- Re-importing a process exported with durations updates the durations
+  of the existing process; the total duration is recomputed when its
+  components change.
+- The "Rejected" filter on developments shows the developments whose
+  approval is rejected.
+- Open Issues get their own code (prefix OI); existing ones without a
+  code receive one on update.
+- "Abandon" is refused for non-administrators and for processes in
+  production or already abandoned, also when called directly.
+- The Open Issue submission mail and the title of the "Import from
+  library" dialog are translated into Romanian.
+
+20.0.1.9.16 (2026-10-22)
+------------------------
+
+- Listed on Odoo Apps as *Business Process Management* (was *Business
+  process*). The technical name ``deltatech_business_process`` does not
+  change.
+
+20.0.1.9.15 (2026-10-16)
+------------------------
+
+- Module icon restored from 18.0 (flat checklist in the Odoo palette,
+  transparent background); Apps Store main image regenerated with it.
+
+20.0.1.9.14 (2026-10-15)
+------------------------
+
+- The **Start Test** smart button on the process form now always creates
+  a new user acceptance test and opens it. Before, it opened the
+  existing acceptance test (or the list of them), creating one only when
+  the process had none.
+
+20.0.1.9.13 (2026-10-15)
+------------------------
+
+- Module icon redrawn in the Terrabit house style (clean vector, 100x100
+  viewBox) and Apps Store main image regenerated with it.
+
+20.0.1.9.12 (2026-10-14)
+------------------------
+
+- Creating several business projects in one call (``create`` with a list
+  of values) created only the last one, because the values of the last
+  iteration were passed to ``super().create`` instead of the whole list.
+  All projects are now created, each with its own sequence code. Port of
+  19.0.1.9.7.
+- In the many2one dropdowns, projects, processes, steps, developments,
+  issues, migrations and transactions now show the code in a second,
+  muted column (a step also shows the code of its process, because step
+  codes repeat between imported processes). The display name elsewhere
+  (``[code] name``) is unchanged. Typing the code in the dropdown now
+  finds projects, steps, developments, issues, migrations and
+  transactions. A process is now found by its name as well as by its
+  code: its own search looked only at the code, so typing the process
+  name in the dropdown found nothing. Port of 19.0.1.9.8; in 20
+  ``_rec_names_search`` is a tuple.
+- JSON export/import: the process *Description* lost its formatting
+  (lists, bold, paragraphs) on import, because the import stripped every
+  HTML tag. The HTML written by the export is now kept (the Html field
+  still sanitizes it), and a plain-text description (e.g. from a
+  hand-written ``process.json``) is converted to HTML so its line breaks
+  are preserved. Port of 19.0.1.9.12.
 
 20.0.1.9.7 (2026-10-10)
 -----------------------

@@ -9,7 +9,7 @@
                 <block title="Product Search" id="deltatech_product_search_settings">
                     <setting
                         string="Search The Whole Term"
-                        help="Match the search term as a single string instead of splitting it on spaces. Enable it when product codes contain spaces, so that searching '352 030 15 97' returns the product having that code instead of every product containing '352', '030', '15' or '97'. When no product matches the whole term, the regular search is used."
+                        help="Match the search term as a single string instead of splitting it on spaces. Enable it when product codes contain spaces, so that searching '352 030 15 97' returns the product having that code, without the products that only hold its groups in other places. When no product matches the whole term, the regular search is used."
                     >
                         <field name="website_search_exact_phrase" />
                         <div class="content-group mt-2" invisible="not website_search_exact_phrase">

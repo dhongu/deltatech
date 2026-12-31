@@ -1,0 +1,10 @@
+{
+  "title": "Recent Records",
+  "summary": "Back to what you just had open",
+  "features": [
+    "Last records of any model, one click",
+    "Pin the ones you need all week",
+    "Search the history with Ctrl+K"
+  ],
+  "screenshot": {"file": "static/description/en/banner_history.png"}
+}

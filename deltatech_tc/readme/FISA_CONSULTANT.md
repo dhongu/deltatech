@@ -19,7 +19,7 @@ Modulul este baza comună a tuturor funcțiilor Terrabit Connect:
 
 - **registrul stațiilor**: câte o înregistrare pentru fiecare calculator pe care rulează Terrabit
   Connect, cu o cheie API proprie, data ultimei legături și datele raportate de stație (versiunea,
-  sistemul de operare, funcționalitățile, driverul casei de marcat);
+  sistemul de operare, funcționalitățile, driverul casei de marcat, imprimantele);
 - **coada de joburi**: Odoo pune în coadă lucrările, stația le preia, le execută local și trimite
   rezultatul înapoi;
 - **descărcarea configurației**: fișierul `station.conf`, gata completat cu adresa Odoo și cheia
@@ -93,8 +93,16 @@ Nu se folosesc conturi contabile. Date minime pentru demo:
    utilizatorul bazei de date trebuie să aibă atunci drept de citire **doar** pe tabelele de care
    are nevoie Odoo. Comanda `tc-postgresql check` verifică totul.
    Detaliile sunt în `readme/CONFIGURE.md`.
-6. Parametrul de sistem `deltatech_tc.pg_done_ttl_days` (implicit 3) spune câte zile se păstrează
-   paginile de interogare PostgreSQL finalizate; celelalte joburi finalizate se păstrează 30 de zile.
+6. Parametrul de sistem `deltatech_tc.pg_done_ttl_hours` (implicit 6) spune câte ore se păstrează
+   paginile de interogare PostgreSQL finalizate; celelalte joburi finalizate se păstrează 30 de zile
+   (`deltatech_tc.done_ttl_days`) sau, dacă e completat, `deltatech_tc.done_ttl_hours` ore. Curățarea
+   rulează din oră în oră. Pe o bază mai veche poate exista parametrul
+   `deltatech_tc.pg_done_ttl_days`: dacă e completat doar el, el decide (în zile; `0` = paginile
+   urmează regula celorlalte joburi), nu implicitul de 6 ore.
+7. Joburile în **Eroare** se păstrează 7 zile (parametrul `deltatech_tc.error_ttl_days`; înainte de
+   versiunea 20.0.1.6.0 erau 90). O eroare repetată rămâne oricum în ultimul ei job, cu numărul de
+   repetări și data primei apariții. Parametrul `deltatech_tc.group_errors` (implicit `1`) grupează
+   erorile repetate; cu `0` fiecare job în eroare rămâne separat.
 
 ## 6. Flux de utilizare
 
@@ -136,7 +144,17 @@ pentru profilurile care acceptă SQL trimis din Odoo.
 
 ![Formularul stației Server ERP: Versiune TC 0.1.0, Sistem de operare windows, câmpul Agent tc-postgresql evidențiat 1, Funcționalități postgresql,pg:erp și câmpul Interogări PostgreSQL erp: articles, offers_since, orders_since evidențiat 2](../static/description/07_statie_postgresql.png) Butonul **Joburi** de deasupra formularului deschide joburile stației.
 
-![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat](../static/description/02_formular_statie.png)
+![Formularul stației PC Contabilitate: butoanele Ping și Descarcă config din antet (evidențiate 1 și 2), câmpurile Văzut ultima dată și Driver fiscal fiscalwire (evidențiate 3 și 4), alături de Versiune TC 1.8.2, Sistem de operare Windows 11 și Funcționalități anaf,fiscal,zebra; cheia API este afișată mascat; dedesubt, tabul Imprimante cu HP LaserJet M404, ZDesigner GK420t și Zebra Depozit](../static/description/02_formular_statie.png)
+
+**Imprimantele stației.** Cu funcția **Etichete** activă, Terrabit Connect (versiunile de după 1.6.26)
+trimite la heartbeat și imprimantele pe care le poate folosi. Ele apar în tabul **Imprimante** al
+stației: numele, conexiunea (*Imprimantă instalată pe stație* sau *Rețea*), identificatorul folosit
+în lucrările de tipărire și ce acceptă fiecare (**Etichete (ZPL)**, **Documente (PDF)**). Lista este
+doar pentru citire și se schimbă la heartbeat, odată cu imprimantele stației. Dacă opriți funcția
+**Etichete**, rămâne ultima listă primită. Tabul nu apare cât timp stația nu a raportat nicio imprimantă.
+Modulul `deltatech_print_queue` propune aceste imprimante la definirea unei imprimante în Odoo.
+
+![Formularul stației PC Contabilitate, tabul Imprimante: Zebra Depozit în rețea, pentru etichete ZPL, și imprimantele instalate pe stație HP LaserJet M404 și ZDesigner GK420t](../static/description/08_imprimante_statie.png)
 
 ### Pasul 3 — Stația simulată
 
@@ -166,6 +184,10 @@ stația, **Tip job** și **Stare**:
 - **Finalizat** (rând verde) — executat cu succes;
 - **Eroare** (rând roșu) — stația a raportat o eroare.
 
+La joburile în **Eroare**, coloana **Repetări** arată de câte ori a apărut aceeași eroare, iar
+coloana **Prima eroare** (ascunsă implicit, se afișează din meniul coloanelor opționale) data primei
+apariții.
+
 Tipurile de job din coloana **Tip job** sunt **Ping**, **Cerere HTTP (rețea locală)** și **Interogare
 PostgreSQL (LAN)**, plus cele adăugate de modulele specializate.
 
@@ -191,6 +213,14 @@ preluare (15 minute implicit): joburile care nu schimbă nimic dacă se repetă 
 executat deja. Înainte de **Reîncearcă** pe un astfel de job, verificați pe aparat sau la ANAF dacă
 operația a avut loc.
 
+**Erorile repetate.** Când un job pică la fel ca un job anterior aflat încă în **Eroare** (aceeași
+stație, același tip de job, același modul care l-a cerut și același cod de eroare — de exemplu
+`connect_failed` la PostgreSQL — sau, pentru celelalte joburi, același mesaj), jobul nou preia
+contorul celor vechi, iar acestea se șterg. În listă rămâne un singur job, cu **Repetări** = de câte
+ori a apărut eroarea și **Prima eroare** = când a început. Tab-ul **Eroare** al formularului arată
+ambele câmpuri deasupra mesajului. O eroare cu alt cod sau pe altă stație rămâne job separat.
+**Reîncearcă** readuce **Repetări** la 1 și golește **Prima eroare**.
+
 ![Formularul unui job HTTP request (LAN), de tip Cerere HTTP (rețea locală), în starea Eroare, cu tab-ul Eroare deschis și mesajul host 192.168.1.60 is not in TERRABIT_HTTP_ALLOW; butonul Reîncearcă din antet este evidențiat 1](../static/description/05_job_eroare.png)
 
 ### Pasul 6 — Citirea unei baze PostgreSQL în pagini
@@ -212,7 +242,7 @@ rulează doar instrucțiuni `SELECT`, într-o tranzacție doar de citire. Fiecar
 
 ![Formularul unui job PostgreSQL query (LAN) pe stația Server ERP, Tip job Interogare PostgreSQL (LAN) evidențiat 1, în starea Finalizat, cu tab-ul Rezultat deschis și evidențiat 2: coloanele code, name, price și rândurile ALU-4512 Profil toc 70 mm, ALU-4518 Profil cercevea 70 mm; prețurile vin ca text (41.2500)](../static/description/06_pg_query_pagina.png)
 
-Paginile finalizate se șterg după 3 zile (parametrul `deltatech_tc.pg_done_ttl_days`): datele au
+Paginile finalizate se șterg după 6 ore (parametrul `deltatech_tc.pg_done_ttl_hours`): datele au
 ajuns deja în documentele create de modulul de integrare.
 
 ### Note de monografie și raportare
@@ -226,12 +256,13 @@ este `station.conf`, prezentat la pasul 2.
 |---|---|
 | `bus` | Notificarea managerilor la heartbeat-ul manual trimis din Terrabit Connect |
 | Modulele Terrabit Connect specializate (mesaje ANAF, casa de marcat, etichete Zebra, DUKIntegrator) | Adaugă tipuri de joburi proprii și transformă rezultatul stației în documente Odoo |
+| `deltatech_print_queue` | Propune imprimantele raportate de stație la definirea unei imprimante |
 | `deltatech_ecr_fiscal` | Câmpurile de pe documente cu rezultatul casei de marcat, inclusiv câmpul **Simulated receipt** (bon simulat) |
 
 **Ce e automat:** generarea cheii API, actualizarea datelor stației la fiecare heartbeat (inclusiv
-marcajul de simulare și interogările PostgreSQL instalate), preluarea joburilor de către stație,
+marcajul de simulare, interogările PostgreSQL instalate și lista de imprimante), preluarea joburilor de către stație,
 reluarea joburilor care se pot repeta, înlănțuirea paginilor unei interogări PostgreSQL,
-curățarea zilnică a joburilor vechi (acțiunea planificată „Terrabit Connect: queue cleanup”).
+curățarea orară a joburilor vechi (acțiunea planificată „Terrabit Connect: queue cleanup”).
 
 **Ce rămâne manual:** înregistrarea stației, importul `station.conf` pe calculator, activarea
 preluării joburilor pe stație, lista aparatelor din rețea pe care stația le poate apela
@@ -247,17 +278,26 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
   `TERRABIT_POLL_JOBS=1` pe stație).
 - [ ] O stație cu Terrabit Connect în mod simulat are panglica **Simulare**, avertismentul galben cu
   aparatele simulate, **Driver fiscal** = `simulated` și textul rândului colorat în listă.
+- [ ] Cu funcția **Etichete** activă pe stație, după un heartbeat, tabul **Imprimante** arată imprimantele
+  calculatorului; o imprimantă scoasă de pe stație dispare la un heartbeat următor.
 - [ ] După scoaterea stației din simulare și un heartbeat nou, panglica și avertismentul dispar.
 - [ ] Un utilizator cu rolul **Operator** nu vede meniul **Setări → Terrabit Connect**.
 - [ ] După **Regenerează cheia**, stația nu se mai conectează până la importul noului `station.conf`.
 - [ ] Un job în **Eroare** are mesajul în tab-ul **Eroare**, iar **Reîncearcă** îl readuce **În
-  așteptare**.
+  așteptare**, cu **Repetări** = 1 și **Prima eroare** goală.
+- [ ] Aceeași eroare repetată (de exemplu o stație PostgreSQL fără acces la baza de date) lasă un
+  singur job în **Eroare**, cu **Repetări** egal cu numărul de apariții și **Prima eroare** = prima;
+  o eroare cu alt cod rămâne job separat.
 - [ ] O stație cu agentul PostgreSQL are, după heartbeat, **Agent** = `tc-postgresql`,
   **Funcționalități** = `postgresql,pg:<profil>` (plus `pg_sql:<profil>` pentru profilurile care
   acceptă SQL trimis din modul, `allow_sql`) și, la **Interogări PostgreSQL**, interogările
   instalate pe server; un profil fără fișiere `.sql` apare doar cu numele lui.
 - [ ] O interogare cu mai multe pagini lasă în coadă joburi succesive (pagina 0, 1, ...), toate
   **Finalizat**, iar ultimul nu mai are pagină după el.
+- [ ] Acțiunea planificată **Terrabit Connect: queue cleanup** rulează din oră în oră; paginile
+  PostgreSQL **Finalizat** de peste 6 ore dispar la următoarea rulare, iar cu
+  `deltatech_tc.done_ttl_hours` completat dispar și celelalte joburi finalizate mai vechi de atâtea ore.
+  Joburile în **Eroare** mai vechi de 7 zile (`deltatech_tc.error_ttl_days`) dispar și ele.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -266,6 +306,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 | Joburile rămân **În așteptare** | Preluarea joburilor nu e activată pe stație | Setați `TERRABIT_POLL_JOBS=1` în profilul stației |
 | **Văzut ultima dată** nu se actualizează | Cheie greșită sau regenerată, stație arhivată, adresă Odoo greșită | Descărcați din nou `station.conf` și importați-l; verificați că stația e activă |
 | Pe staging nicio stație nu răspunde, joburile copiate sunt în **Eroare** („the database was neutralized”) | La copierea bazei (staging / dezvoltare pe odoo.sh) fiecare stație primește o cheie nouă, iar joburile rămase în așteptare se închid, ca să nu ruleze a doua oară | Comportament intenționat: pentru teste descărcați `station.conf` din staging și folosiți-l pe o stație de test |
+| Un job în **Eroare** are **Repetări** mai mare de 1, iar joburile anterioare cu aceeași eroare nu mai apar în listă | Aceeași eroare s-a repetat (de exemplu `connect_failed`: stația nu ajunge la baza de date, VPN căzut); se păstrează doar ultimul job, cu contorul și **Prima eroare** | Comportament intenționat: remediați cauza (VPN, rețea, baza de date); **Prima eroare** arată de când durează problema |
 | Jobul HTTP în **Eroare**: aparatul nu e în lista permisă | Aparatul nu e în `TERRABIT_HTTP_ALLOW` pe calculatorul stației | Adăugați adresa aparatului în profilul stației |
 | „Un job HTTP are nevoie de „url” în parametri.” (*An HTTP job needs a 'url' in its payload.*) | Jobul HTTP nu are adresă | Corectați modulul sau parametrii jobului |
 | „Un job PostgreSQL are nevoie de 'profile'/'query' format din litere, cifre și liniuțe de subliniere.” (*A PostgreSQL job needs a '%(key)s' made of letters, digits and underscores.*) | Modulul de integrare a cerut un profil, o interogare sau o coloană de paginare (`key`, la SQL trimis din modul) cu nume invalid | Corectați modulul; profilul vine din configurarea stației, interogarea din fișierele `.sql` instalate pe server, iar `key` e o coloană din SQL-ul modulului |
@@ -277,6 +318,7 @@ preluării joburilor pe stație, lista aparatelor din rețea pe care stația le 
 | „Un job PostgreSQL are nevoie fie de numele unei interogări, fie de SQL, nu de amândouă.” | Modulul de integrare a cerut ambele sau niciuna | Corectați modulul de integrare |
 | Jobul PostgreSQL în **Eroare** cu `unknown_query` / `undefined_table` / `timeout` | Interogarea nu e instalată pe server, tabela anului nu există, sau interogarea a durat prea mult | Copiați fișierul `.sql` pe server; verificați anul cerut; măriți `statement_timeout_sec` în `config.toml` |
 | Pagină negăsită la **Descarcă config** | Utilizatorul nu este Manager Terrabit Connect sau stația este a altei companii | Dați rolul de Manager sau lucrați în compania stației |
+| Tabul **Imprimante** nu apare pe stație | Funcția **Etichete** nu e activă, versiunea Terrabit Connect nu raportează imprimantele (1.6.26 sau mai veche) sau stația nu are imprimante | Activați **Etichete** și actualizați Terrabit Connect, apoi așteptați următorul heartbeat |
 | Panglica **Simulare** pe o stație de producție | Terrabit Connect a rămas în mod simulat pe calculator | Opriți simularea în Terrabit Connect; marcajul dispare la următorul heartbeat |
 | Panglica **Simulare** nu dispare după ieșirea din simulare | Versiunea Terrabit Connect nu raportează aparatele simulate la heartbeat, deci marcajul vechi rămâne | Actualizați Terrabit Connect la o versiune care raportează aparatele simulate |
 
@@ -297,6 +339,7 @@ engleză, pentru `readme/USAGE.md`, sunt în `static/description/en/`.
 | `05_job_eroare.png` | Un job în Eroare, cu mesajul stației și butonul Reîncearcă |
 | `06_pg_query_pagina.png` | O pagină de interogare PostgreSQL finalizată, cu rândurile în tab-ul Rezultat |
 | `07_statie_postgresql.png` | Stația agentului PostgreSQL: Agent `tc-postgresql` și interogările instalate |
+| `08_imprimante_statie.png` | Tabul Imprimante al stației, cu imprimantele raportate la heartbeat |
 
 Regenerare:
 

@@ -16,38 +16,45 @@ Average Payment Period
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_average_payment_period
     :alt: dhongu/deltatech
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_average_payment_period/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-12%20automated%20tests%20%C2%B7%2081%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_average_payment_period
-    :alt: 5 automated tests · 75% code coverage
+    :alt: 12 automated tests · 81% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Tracks how long customers and suppliers actually take to pay, giving
 finance teams a concrete measure of cash-collection and payment
 efficiency.
 
-For each reconciled journal entry the module records the exact payment
-date and computes the number of days elapsed since the invoice date. An
-aggregated pivot/graph report — **Average Payment Period** — is added
-directly to the Accounting Reports menu so managers can slice the data
-by partner, journal, or period at a glance.
+For each fully reconciled line of a customer invoice or vendor bill, the
+module stores the date of the payment that closed it and the number of
+days elapsed since the accounting date of the invoice. An **Average
+Payment Period** report (pivot and graph) is added to the
+Accounting/Invoicing **Reporting** menu, so managers can compare
+partners at a glance. Unpaid and partially paid invoices are not
+included.
 
 **✨ Key features:**
 
-- **Payment Date** — automatically derived from the reconciliation
-  partner line and stored on each ``account.move.line``.
-- **Payment Days** — difference (in days) between the invoice date and
-  the payment date, weighted by the line amount for accurate averages
-  across grouped data.
-- **Plain Payment Days** — simplified variant limited to customer
-  invoices (``out_invoice``) and vendor bills (``in_invoice``),
-  excluding credit notes, for cleaner KPI reporting.
-- **Average Payment Period report** — a dedicated pivot and graph view
-  (menu: Accounting > Reporting > Average Payment Period) grouped by
-  partner by default; filterable by date, partner, journal, and account.
-- **Weighted average calculation** — when grouping rows, the average is
-  computed as ``sum(amount × days) / sum(amount)`` rather than a plain
-  arithmetic mean, preventing distortion from small-amount outliers.
+- **Payment Date** — the date of the reconciliation counterpart line
+  (the payment, or the credit note) that fully settled the invoice line,
+  stored on each ``account.move.line`` and shown on the journal item
+  form.
+- **Payment Days** — difference in days between the accounting date of
+  the invoice and the payment date.
+- **Plain Payment Days** — the same value, limited to posted customer
+  invoices and vendor bills (credit notes excluded), averaged without
+  weighting.
+- **Average Payment Period report** — pivot and graph views (menu:
+  Accounting > Reporting > Average Payment Period), grouped by partner
+  by default; searchable by partner, reference and date, with groupings
+  by partner and date (journal or account through a custom group).
+- **Amount-weighted average** — in both the pivot and the graph, Payment
+  Days is averaged as ``sum(amount × days) / sum(amount)``, so a large
+  invoice weighs more than a small one.
 
 **Table of contents**
 
@@ -60,44 +67,110 @@ Usage
 Viewing the Average Payment Period report
 -----------------------------------------
 
-1. Open **Accounting** and navigate to **Reporting > Average Payment
-   Period**.
-2. The pivot view opens pre-grouped by **Partner**, showing for each
-   partner:
+1. Open **Invoicing > Reporting > Average Payment Period** (with the
+   Enterprise Accounting app: **Accounting > Reporting > Average Payment
+   Period**). The pivot view opens grouped by **Partner**.
 
-   - **Balance** — total reconciled amount.
-   - **Payment Days** — weighted-average days to payment across all
-     reconciled lines.
-   - **Plain payment days** — average days for customer invoices and
-     vendor bills only (credit notes excluded).
+2. Keep customers and suppliers apart: click the **Total** row header,
+   choose **Journal** under **Custom Group**, then expand each journal
+   by **Partner**. The **Sales** journal gives the collection period of
+   your customers, the **Purchases** journal the payment period towards
+   your suppliers. For each row the pivot shows:
 
-3. Use the **search bar** to filter by partner name, reference, or date
-   range. The **Date** filter supports month/quarter/year buckets.
-4. Switch to the **Graph** view for a visual comparison across partners
-   or time periods.
-5. Add or remove groupings (e.g. **Date**, **Journal**) via the **Group
-   By** menu to break down the average by period or by journal type.
+   - **Balance** — the reconciled invoice amount, tax included (positive
+     for customers, negative for suppliers);
+   - **Payment Days** — the effective collection (customers) or payment
+     (suppliers) period, weighted by the invoice amount:
+     ``sum(amount × days) / sum(amount)``;
+   - **Plain payment days** — the plain average of the days over the
+     invoices, credit notes excluded. A customer who pays a large
+     invoice in 10 days and a small one in 40 days shows about 13
+     weighted days and 25 plain days.
 
-How Payment Days are populated
+   |Average Payment Period pivot grouped by Sales and Purchases journals
+   and by partner: Alfa Construct 13 weighted Payment Days and 25.00
+   plain payment days, Sales 37 days, Purchases 40 days|
+
+3. Switch to the **Graph** view and pick **Payment Days** under
+   **Measures** (the graph starts on **Count**) to compare partners at a
+   glance.
+
+   |Bar graph of Payment Days by partner: Alfa Construct about 13 days,
+   Beta Retail 75, Delta Materiale 45, Epsilon Logistic 20 and Gamma
+   Design 30|
+
+4. Use the search bar to filter by partner, reference or date (the
+   **Date** filter offers month, quarter and year), and the **Group By**
+   menu to break the figures down by **Date**.
+
+How Payment Days are filled in
 ------------------------------
 
-Payment Days are computed automatically whenever a journal entry line is
-fully reconciled:
+No manual action is needed. When an invoice line of a **Sales** or
+**Purchases** journal is fully reconciled, the module stores the date of
+the counterpart line that closed it (the payment, or the credit note) as
+**Payment Date**, and the number of days since the accounting date of
+the invoice as **Payment Days**. Both are shown on the journal item form
+(**Review > Control > Journal Items**).
 
-- The module looks at the ``full_reconcile_id`` of each
-  ``account.move.line`` and finds the date of the matching counter line
-  (credit side for debit lines and vice versa).
-- This date is stored as **Payment Date** on the journal entry line
-  (visible in the Journal Items form under the **Due Date** field
-  group).
-- The difference ``payment_date - invoice_date`` (in days) is stored as
-  **Payment Days**.
+|Journal item form of a customer invoice receivable line: Date, Due Date
+30 days later, Payment Date 10 days after the invoice and Payment Days
+10|
 
-No manual action is required; values update automatically on
-reconciliation and de-reconciliation.
+Only fully reconciled lines are counted: unpaid and partially paid
+invoices are left out. If a reconciliation is undone, the line drops out
+of the report and its Payment Date and Payment Days are cleared until
+the next full reconciliation.
+
+.. |Average Payment Period pivot grouped by Sales and Purchases journals and by partner: Alfa Construct 13 weighted Payment Days and 25.00 plain payment days, Sales 37 days, Purchases 40 days| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_average_payment_period/static/description/en/01_pivot_parteneri.png
+.. |Bar graph of Payment Days by partner: Alfa Construct about 13 days, Beta Retail 75, Delta Materiale 45, Epsilon Logistic 20 and Gamma Design 30| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_average_payment_period/static/description/en/02_grafic_parteneri.png
+.. |Journal item form of a customer invoice receivable line: Date, Due Date 30 days later, Payment Date 10 days after the invoice and Payment Days 10| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_average_payment_period/static/description/en/03_element_jurnal.png
 
 Changelog
 =========
+
+20.0.1.0.9 (2026-12-01)
+-----------------------
+
+- Docs: consultant sheet (FISA_CONSULTANT.md, Romanian) with screenshots
+  generated by tests/test_screenshots.py (RO for the sheet, EN for
+  USAGE.md) and the demo GIF for the Apps page.
+- Docs: DESCRIPTION.md and USAGE.md aligned with the code: days counted
+  from the accounting date of the invoice, only fully reconciled
+  invoices, weighted and plain averages, journal and account groupings
+  through a custom group. No code change.
+
+20.0.1.0.8 (2026-12-01)
+-----------------------
+
+- Payment Date and Payment Days are always recomputed when a full
+  reconciliation is created or removed. Odoo sets and clears
+  ``full_reconcile_id`` on the lines with raw SQL, without triggering
+  the recompute, so new reconciliations could leave the days empty and
+  an undone reconciliation kept the old values. A line that is no longer
+  fully reconciled now has no payment date and 0 days. Moved from the
+  customer module ``terrabit_rsy``, which patched it locally.
+
+20.0.1.0.7 (2026-12-01)
+-----------------------
+
+- The payment date of a fully reconciled line is now stored in
+  ``full_payment_date``. Since Odoo 19,
+  ``account.move.line.payment_date`` is a standard field ("Next Payment
+  Date") and the module used to override it: the journal item form
+  showed the due date instead of the payment date. The migration renames
+  the column, so the stored dates are kept; the Average Payment Period
+  report is unchanged (AVGPAY-004). The migration does nothing on
+  databases upgraded from 19.0 that already have ``full_payment_date``.
+
+20.0.1.0.6 (2026-12-01)
+-----------------------
+
+- Average Payment Period report: the pivot view now shows Payment Days
+  weighted by amount, like the graph. Since Odoo 19 the pivot reads
+  through ``_read_grouping_sets``, which bypassed the weighting done in
+  ``_read_group`` and showed the plain average of the lines
+  (AVGPAY-003).
 
 20.0.1.0.5 (2026-10-11)
 -----------------------

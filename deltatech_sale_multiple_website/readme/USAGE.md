@@ -1,7 +1,7 @@
 1. Open the product (*Website > eCommerce > Products > Products*), tab **Sales**. In the **Quantity** group, set
-   **Qty Multiple** (for example 50) and **Qty Minim** (for example 100). Keep **Website Check Quantity**
-   ticked to apply the rules only to website orders, or untick it to apply them to backend quotations
-   too. Save the product.
+   **Qty Multiple** (for example 50) and **Qty Minim** (for example 100). Leave **Website Check Quantity**
+   unticked to apply the rules to all orders, or tick it to apply them only to website orders.
+   Save the product.
 
    ![Product form, Sales tab: Qty Multiple 50.00 (1), Qty Minim 100.00 (2) and Website Check Quantity (3)](static/description/en/01_reguli_cantitate_produs.png)
 
@@ -20,10 +20,12 @@
    and still respects both rules; below the minimum, the product is not added.
 
 4. With **Website Check Quantity** ticked, a quotation entered in the backend keeps the typed quantity
-   (130 stays 130). Untick it to round backend quotations as well. Orders coming from the website keep
+   (130 stays 130). Unticked, backend quotations are rounded as well. Orders coming from the website keep
    the rules when edited in the backend.
 
    ![A backend quotation: the line keeps Quantity 130.00, because the rule applies only to the website](static/description/en/04_oferta_backend_fara_regula.png)
 
-**Website Check Quantity** is ticked by default, so after installation every product applies its rules
-only on the website. For products with several variants, set the rules on each variant.
+**Website Check Quantity** is unticked by default, so installing the module does not change the
+backend behaviour. Databases that installed an earlier version keep the box ticked on existing
+products; untick it through an export and import of the product list. For products with several
+variants, set the quantities on each variant.

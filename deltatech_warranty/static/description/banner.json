@@ -6,5 +6,6 @@
     "Warranty period field on products",
     "Warranty page in the quotation PDF",
     "Skips products without a warranty"
-  ]
+  ],
+  "screenshot": "abstract"
 }

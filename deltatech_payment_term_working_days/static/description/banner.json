@@ -7,5 +7,6 @@
     "Move due dates to the next working day",
     "Company schedule and public holidays"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/01_sarbatori_legale.png", "crop": [0, 0, 918]}
 }

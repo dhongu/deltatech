@@ -7,5 +7,6 @@
     "Merge duplicate contacts and companies",
     "Safe dry mode, disabled by default"
   ],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

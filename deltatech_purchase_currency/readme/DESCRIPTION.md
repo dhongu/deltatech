@@ -20,5 +20,7 @@ bill in RON at the exchange rate of the bill date.
 - **Auto-Complete** on a new vendor bill takes the order journal and currency.
 - **Price matching flag** on the bill lines compares the bill price with the order price
   converted to the bill currency, so converted lines are not reported as price differences.
-- **One extension point**, `purchase.order.line._get_invoice_price_unit()`, for another rate
-  (for example the BNR rate plus a percentage agreed with the supplier).
+- **Extension points**: `account.move._get_purchase_odoo_rate()` gives the rate filled in
+  *Vendor Rate* (override it for another default rate, for example the BNR rate plus a percentage
+  agreed with the supplier); `purchase.order.line._get_invoice_price_unit()` converts the order
+  price (unit of measure and rate) and always applies the rate it receives.

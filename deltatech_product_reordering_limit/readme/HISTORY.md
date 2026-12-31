@@ -1,3 +1,12 @@
+## 20.0.1.0.6 (2026-12-03)
+
+- Fix: the "Below Minimum" filter counted stock from all companies, warehouses
+  and locations, so a product could show as below minimum on its form but be
+  missing from the filter. The filter now uses the same stock quantity as the
+  product (allowed companies and the selected warehouse/location).
+- Consultant sheet: the "Below Minimum" steps and the troubleshooting table describe the new behaviour (no
+  more known limitation for several companies or warehouses).
+
 ## 20.0.1.0.5 (2026-10-22)
 
 - Listed on Odoo Apps as *Product Reordering Limits* (was *Product Reordering Limit*). The technical name `deltatech_product_reordering_limit` does not change.

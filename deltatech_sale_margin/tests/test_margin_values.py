@@ -128,6 +128,16 @@ class TestMarginValues(TransactionCase):
         self.assertIn("margin -25.0%", notes[0])
         self.assertIn("unit price 40.0", notes[0])
 
+    def test_note_is_formatted_and_product_name_escaped(self):
+        self.product.name = "Pipe <b>3/4</b>"
+        order, _line = self._order(40.0)
+        order.action_confirm()
+        note = order.message_ids.filtered(lambda m: m.body and "below cost" in m.body.lower())
+        self.assertEqual(len(note), 1)
+        self.assertIn("<b>Sold below cost - confirmed.</b>", note.body)
+        self.assertIn("<li>Pipe &lt;b&gt;3/4&lt;/b&gt; - unit price 40.0", note.body)
+        self.assertNotIn("&lt;p&gt;", note.body)
+
     def test_margin_limit_boundary(self):
         """`margin < limit`, strictly: exactly on the limit is not flagged."""
         self.env["ir.config_parameter"].sudo().set_float("sale.margin_limit", 37.5)

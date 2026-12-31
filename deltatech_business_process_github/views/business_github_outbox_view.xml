@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_github_outbox_list" model="ir.ui.view">
+        <field name="name">GitHub outbox</field>
+        <field name="model">business.github.outbox</field>
+        <field name="arch" type="xml">
+            <list create="false" decoration-danger="state == 'error'" decoration-muted="state == 'done'">
+                <field name="create_date" />
+                <field name="project_id" />
+                <field name="operation" />
+                <field name="res_model" optional="hide" />
+                <field name="res_id" optional="hide" />
+                <field name="attempts" />
+                <field name="last_error" />
+                <field name="state" />
+                <button name="action_retry" type="object" string="Retry" icon="fa-refresh" invisible="state == 'done'" />
+            </list>
+        </field>
+    </record>
+</odoo>

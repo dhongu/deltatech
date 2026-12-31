@@ -3,5 +3,6 @@
   "summary": "Turnover by VAT rate in reports",
   "icon": "trend",
   "features": ["VAT rate filter and group by", "Flags invoices for fiscal receipts", "Turnover without duplication"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

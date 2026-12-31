@@ -7,26 +7,35 @@ from odoo import api, fields, models
 class PurchaseOrder(models.Model):
     _inherit = "purchase.order"
 
-    weight_gross = fields.Float("Gross Weight", digits="Stock Weight", help="The gross weight in Kg.")
-    weight_net = fields.Float("Net Weight", digits="Stock Weight", help="The net weight in Kg.")
+    weight_gross = fields.Float(
+        "Gross Weight",
+        digits="Stock Weight",
+        help="The gross weight in Kg.",
+        compute="_compute_weights",
+        store=True,
+        readonly=False,
+        precompute=True,
+    )
+    weight_net = fields.Float(
+        "Net Weight",
+        digits="Stock Weight",
+        help="The net weight in Kg.",
+        compute="_compute_weights",
+        store=True,
+        readonly=False,
+        precompute=True,
+    )
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        # Create the purchase orders using the default implementation
-        purchase_orders = super().create(vals_list)
-
-        for purchase_order in purchase_orders:
+    # The product weight is not a dependency on purpose: changing it on the
+    # product must not rewrite the weights of existing documents.
+    @api.depends("order_line.product_id", "order_line.product_qty", "order_line.uom_id")
+    def _compute_weights(self):
+        for order in self:
             gross_weight = 0.0
             net_weight = 0.0
-            # Extract the products from the order lines
-            for line in purchase_order.order_line:
-                # Calculate the new weight
-                if not line.product_id:
-                    continue
+            for line in order.order_line.filtered("product_id"):
                 line_gross, line_net = line.product_id._get_line_weights(line.product_qty, line.uom_id)
                 gross_weight += line_gross
                 net_weight += line_net
-            # Update the weight fields
-            purchase_order.weight_gross = gross_weight
-            purchase_order.weight_net = net_weight
-        return purchase_orders
+            order.weight_gross = gross_weight
+            order.weight_net = net_weight

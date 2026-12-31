@@ -6,5 +6,6 @@
     "Auto-numbered DC per product/lot",
     "Print DC report from sales & billing",
     "Warranty Certificate as invoice annex"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/05_declaratie_din_livrare.png", "crop": [0, 0, 1000]}
 }

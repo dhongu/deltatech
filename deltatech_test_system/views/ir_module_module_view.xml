@@ -10,7 +10,7 @@
                     <field name="database_is_neutralized" />
                 </xpath>
                 <xpath expr="//a[@name='button_uninstall_wizard']" position="attributes">
-                    <attribute name="invisible">not database_is_neutralized</attribute>
+                    <attribute name="invisible">state != 'installed' or not database_is_neutralized</attribute>
                 </xpath>
 
                 <xpath expr="//button[@name='button_immediate_install']" position="attributes">

@@ -1,3 +1,25 @@
+## 20.0.1.0.10 (2026-12-25)
+
+Port of 19.0.1.0.10 and 19.0.1.0.11 (dhongu/deltatech#4384):
+
+- New field *Company* and multi-company restriction: a user sees only the notes of the allowed companies. The
+  upgrade fills the company of the existing notes from the linked invoice, else from the company that is the
+  beneficiary (customer note) or the issuer (vendor note), else with the main company. Check the notes
+  without an invoice if you have several companies.
+- The *Promissory Note Bill* and *Promissory Notes Inventory* reports no longer print an empty
+  page: the bill shows the data of each selected note, the inventory lists the selected notes
+  with totals per currency.
+- The search view has the *Not Cashed* filter set by default by the menu action, plus *Cashed*,
+  *Cancelled*, type filters and grouping.
+- *Set Cashed* fills *Cashed Amount* (the note amount) and *Cashed Date* (today) when they are empty.
+  In the notification, the due date and the amount are formatted with the user's language and the
+  currency; only the group users with access to the company of the note receive it.
+- A cancelled note can be set back to *Not Cashed* (the cashed amount and date are cleared).
+  *Type* and *Agreement* are read-only once the note is no longer *Not Cashed*.
+- The check on the amount (greater than 0) raises a validation error instead of a user error.
+- The group is now named *Receives BO notifications* (translatable); Romanian translation for the *BO
+  Cashed* subtype; *Cashed Amount* is no longer labelled "RON" in Romanian.
+
 ## 20.0.1.0.9 (2026-11-04)
 
 - Migration to Odoo 20.0: `res.bank` is gone, so the issuer and beneficiary banks become text fields

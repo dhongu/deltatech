@@ -1,5 +1,30 @@
 # Changelog
 
+## 20.0.1.4.2 (2026-12-26)
+
+- **Fix: the note left on the order at a confirmation below cost showed its HTML tags** (`<p><b>...`) instead of the formatted text and the list of lines. Product names stay escaped.
+
+## 20.0.1.4.1 (2026-12-26)
+
+- **Fix: on the policy *Block the sale*, a new order below cost could be confirmed by a user without the right to sell below cost** (dhongu/deltatech#4925). Only the change of an existing line was refused. The new order is still saved as a quotation, but its confirmation is refused; a line below cost added to a confirmed order is refused when it is saved. A free line of a product that has a cost counts as below cost.
+- Not affected: prices entered or accepted by a user with the right, website and marketplace orders (also when a salesperson confirms them), orders confirmed by the customer (signature or online payment) or settled in the Point of Sale, and the quotations created before this update. A cost that went up after the quotation does not stop the confirmation, as before. Port of 19.0.1.4.1.
+
+## 20.0.1.4.0 (2026-12-25)
+
+- New setting per company, off by default: **Today's cost on undelivered lines**. The cost of the lines not entirely delivered or invoiced is updated when the order is confirmed, with the **Update Cost** button and by a scheduled action (installed inactive, with age limits for quotations and orders). A cost typed by hand is kept until the delivery.
+- With the setting on and the policy *Block the sale*, the price is checked against the cost of today when the order is confirmed.
+
+## 20.0.1.3.7 (2026-12-25)
+
+- The below-cost check skips a line whose amounts are being recomputed. If a module writes the discount or the cost of the line from the price computation, the check read `price_reduce_taxexcl` too early and stored it as old subtotal / new quantity, which could then block a sale above cost. The standard flow of 20.0 was not affected, because only a change of price, discount, product, unit, taxes or cost starts the check.
+- Fix: a seller without access to the cost field (`groups` added on `purchase_price` by another module) can open, change and confirm an order; the check reads the cost as superuser and still applies the rights of the seller.
+- Documentation: *Block the sale* does not check the cost again on confirmation, and the cost group hides the cost on the screen only.
+
+## 20.0.1.3.6 (2026-12-25)
+
+- The daily cost refresh and *Update Purchase Price* with *Price from delivery* no longer overwrite the cost of an invoice line that has no delivery with the current product cost: a cost corrected by hand is kept (dhongu/deltatech#3743).
+- *Update Purchase Price* without *Price from delivery* no longer writes the product cost on credit notes: they take the credit note rule (reversal: cost of the invoice line, price reduction: 0) (dhongu/deltatech#3742).
+
 ## 20.0.1.3.5 (2026-11-19)
 
 - Port of the 19.0 series 1.3.0-1.3.4 (below): cost price on the customer invoices and the profit report moved here from `deltatech_sale_commission`, no-change-price enforced on the server, below-cost check only when the price changes, profit report fixes. Adapted to Odoo 20 (`ir.access`, `uom_id` on stock moves, `get_str`, `_read_group_select`).

@@ -15,7 +15,13 @@ Key Features
     *   If the percentage is set to zero, the standard price computation applies, so the extra line gets the vendor price of its own product, in the currency and unit of measure of the order.
     *   A unit price typed in on the extra line is kept and no longer recomputed from the main line. The quantity keeps following the main line. To go back to the computed price, delete the extra line — it is regenerated automatically.
 
-3.  **Procurement Efficiency**:
+3.  **Quantity in the Unit of the Product**:
+    *   The quantity of the extra line is the quantity of the main line converted into the unit of measure of its product (20 boxes of 12 give 240 extra units), multiplied by the configured multiplier.
+
+4.  **Received and Billed with the Main Line**:
+    *   A service extra line (a deposit, a fee, a stamp) has no receipt of its own: it is received and billed together with its main line, whatever its own control policy. A partial receipt bills only the extra quantity of the received products.
+
+5.  **Procurement Efficiency**:
     *   Reduces manual entry errors and ensures that all mandatory supplementary costs or items are included in every relevant Purchase Order.
 
 Usage

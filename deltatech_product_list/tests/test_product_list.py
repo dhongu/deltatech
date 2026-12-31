@@ -1,9 +1,9 @@
 # ©  2008-2021 Deltatech
 #              Dorin Hongu <dhongu(@)gmail(.)com
 # See README.rst file on addons root folder for license details
-import json
-
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
+from odoo.tools.safe_eval import safe_eval
 
 
 class TestProductList(TransactionCase):
@@ -13,7 +13,7 @@ class TestProductList(TransactionCase):
         self.product_list = self.env["product.list"].create(
             {
                 "name": "Test Product List",
-                "products_domain": json.dumps([["sale_ok", "=", True]]),
+                "products_domain": str([["sale_ok", "=", True]]),
                 "active": True,
                 "limit": 80,
                 "company_id": self.company.id,
@@ -22,7 +22,16 @@ class TestProductList(TransactionCase):
 
     def test_product_list_creation(self):
         self.assertEqual(self.product_list.name, "Test Product List")
-        self.assertEqual(json.loads(self.product_list.products_domain), [["sale_ok", "=", True]])
+        self.assertEqual(safe_eval(self.product_list.products_domain), [["sale_ok", "=", True]])
         self.assertTrue(self.product_list.active)
         self.assertEqual(self.product_list.limit, 80)
         self.assertEqual(self.product_list.company_id, self.company)
+
+    def test_json_domain_is_rejected(self):
+        """JSON booleans (``true``) cannot be read by safe_eval: the domain is refused."""
+        with self.assertRaises(ValidationError):
+            self.product_list.products_domain = '[["sale_ok", "=", true]]'
+
+    def test_default_domain_is_valid(self):
+        product_list = self.env["product.list"].create({"name": "Default"})
+        self.assertEqual(safe_eval(product_list.products_domain), [["sale_ok", "=", True]])

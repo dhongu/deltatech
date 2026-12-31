@@ -60,7 +60,8 @@ class StockQuantReport(models.TransientModel):
                     "qty": product.free_qty,
                     "qty_text": qty_text,
                     "categ_id": product.categ_id.id,
-                    "list_price": product.list_price,
+                    # variant sales price (template price + attribute extra), the base of the pricelist
+                    "list_price": product.lst_price,
                     "list_currency_id": product.currency_id.id,
                     "price_reseller": price_reseller,
                     "reseller_currency_id": reseller_currency.id,

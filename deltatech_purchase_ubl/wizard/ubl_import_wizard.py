@@ -41,6 +41,12 @@ class UblXmlBinary(fields.Binary):
     def convert_to_cache(self, value, records, validate=True):
         return super().convert_to_cache(ubl_binary_value(value), records, validate)
 
+    def create(self, record_values):
+        # Binary.create gives the value as it was written to ``ir.attachment.raw``, which keeps
+        # bytes as they are: base64 bytes would be stored as base64 text and read back as such
+        # after an invalidation. Store the same value as the cache.
+        return super().create([(record, ubl_binary_value(value)) for record, value in record_values])
+
 
 class PurchaseUblImportWizard(models.TransientModel):
     _name = "purchase.ubl.import.wizard"

@@ -135,15 +135,22 @@ paragraphs is not displayed|
 Changelog
 =========
 
+20.0.1.1.2 (2026-12-08)
+-----------------------
+
+- Contact address is now support@terrabit.ro in the manifest
+  (``support``). No code change.
+
 20.0.1.1.1 (2026-11-17)
 -----------------------
 
 - Migration to 20.0 (Owl 3). The component props and the default minimum
   height are declared with ``useProps``, and the editor reference uses
   ``signal.ref()``. The Font Awesome icons of the toolbar are replaced
-  by Odoo icons (``oi`` with ``data-icon``). The ``placeholder``
-  attribute is read from the field description, as the standard text
-  field does in 20.0.
+  by Odoo icons (``oi`` with ``data-icon``). The placeholder is taken
+  from the field info prepared by the view (``placeholder`` attribute or
+  ``placeholder_field`` option), as the standard text field does in
+  20.0.
 - The module stays data-only and importable on Odoo Online (Apps >
   Import Module).
 

@@ -21,7 +21,8 @@ its own fields, buttons and the way it writes the answer.
   request still waiting, identified by its token.
 - **Secrets kept for administrators**: the account token and the callback URL are read by
   administrators only; other users can create requests of the services, not read them, and only
-  administrators can activate a service. A service module gives
+  administrators can activate a service. A user who creates a request cannot set its status, token,
+  callback URL, company data or credits: the module fills them in. A service module gives
   its users read access to the service when its buttons need the token.
 - **What leaves your database**: the input of the request, its token, the address and the UUID of
   your database (for the answer) and, at activation, the name and the Tax ID of the company.
@@ -30,4 +31,5 @@ For developers: a service module creates an `x_iap_online_service` record (`x_co
 optionally, an *apply* server action (`x_apply_action_id`) that receives the answer in the context
 key `iap_answer`; its documents create `x_iap_online_request` records with `x_kind = 'request'`.
 A record created with `x_state = 'done'` is not sent: it records a charge the server reported
-otherwise (`x_cost`, `x_balance_after`), shown in **Credit Usage**.
+otherwise (`x_cost`, `x_balance_after`), shown in **Credit Usage**. Only server code with superuser
+rights (an automation, `sudo()`) or an administrator can create it.

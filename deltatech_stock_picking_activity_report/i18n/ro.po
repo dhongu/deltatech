@@ -136,12 +136,12 @@ msgstr "Jurnal"
 #. module: deltatech_stock_picking_activity_report
 #: model:ir.model.fields,field_description:deltatech_stock_picking_activity_report.field_stock_picking_activity_record__picking_id
 msgid "Picking"
-msgstr "Ridicare"
+msgstr "Transfer"
 
 #. module: deltatech_stock_picking_activity_report
 #: model:ir.actions.act_window,name:deltatech_stock_picking_activity_report.action_stock_picking_activity_record
 msgid "Picking Activity Records"
-msgstr "Înregistrări activitate ridicare"
+msgstr "Înregistrări activitate transferuri"
 
 #. module: deltatech_stock_picking_activity_report
 #: model:ir.model.fields.selection,name:deltatech_stock_picking_activity_report.selection__stock_picking_activity_record__state__assigned
@@ -157,7 +157,7 @@ msgstr "Stare"
 #. module: deltatech_stock_picking_activity_report
 #: model:ir.model,name:deltatech_stock_picking_activity_report.model_stock_picking_activity_record
 msgid "Stock Picking Activity Record"
-msgstr "Înregistrare activitate ridicare stoc"
+msgstr "Înregistrare activitate transfer"
 
 #. module: deltatech_stock_picking_activity_report
 #: model_terms:ir.ui.view,arch_db:deltatech_stock_picking_activity_report.view_stock_picking_activity_record_search

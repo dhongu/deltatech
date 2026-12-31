@@ -211,6 +211,64 @@ class TestUblImportFlow(TransactionCase):
         # two different rates for B: left as on the order
         self.assertEqual(lines.filtered(lambda line: line.product_id == self.product_b).tax_ids, self.tax_21)
 
+    def _reverse_charge_tax(self, sequence):
+        repartition = [
+            (0, 0, {"document_type": document, "repartition_type": kind, "factor_percent": factor})
+            for document in ("invoice", "refund")
+            for kind, factor in (("base", 100), ("tax", 100), ("tax", -100))
+        ]
+        return self.tax_21.copy(
+            {
+                "name": "Flow 21% reverse charge",
+                "sequence": sequence,
+                "repartition_line_ids": [(5, 0, 0), *repartition],
+            }
+        )
+
+    def test_bill_standard_rate_replaces_reverse_charge_tax(self):
+        """The order has a reverse charge tax, the supplier charges the VAT (S, 21%): the bill
+        takes the standard tax, not the first 21% one, so the VAT of the supplier is recorded."""
+        reverse = self._reverse_charge_tax(sequence=-1)
+        order = self._order([(self.product_a, 1.0)])
+        order.order_line.tax_ids = reverse
+        wizard = self._import(
+            order,
+            [{"code": "FLOW-A", "name": self.product_a.name, "qty": "1", "tax": "21", "tax_category": "S"}],
+            invoice_id="FLOW-BILL-RC",
+        )
+        bill = order.invoice_ids
+        taxes = bill.invoice_line_ids.tax_ids
+        self.assertEqual(taxes.amount, 21.0)
+        self.assertFalse(self.Wizard._has_reverse_charge_tax(taxes))
+        self.assertAlmostEqual(bill.amount_tax, bill.amount_untaxed * 0.21, places=2)
+        self.assertIn("reverse charge", wizard.log, "The order still has the reverse charge tax: reported")
+
+    def test_apply_xml_taxes_standard_rate_by_product(self):
+        """Without a purchase line the category counts too; without a category nothing changes."""
+        reverse = self._reverse_charge_tax(sequence=-1)
+        order = self._order([(self.product_a, 1.0)])
+        order.action_create_invoice()
+        line = order.invoice_ids.invoice_line_ids.filtered("product_id")
+        for category, kept in (("", True), ("AE", True), ("S", False)):
+            with self.subTest(category=category):
+                line.tax_ids = reverse
+                self.Wizard._apply_xml_taxes_to_bill(
+                    order.invoice_ids, [{"product": self.product_a, "tax_percent": 21.0, "tax_category": category}]
+                )
+                self.assertEqual(line.tax_ids == reverse, kept)
+                self.assertEqual(line.tax_ids.amount, 21.0)
+
+    def test_apply_xml_taxes_no_standard_tax_keeps_the_line(self):
+        """Only a reverse charge tax exists for the rate: the line keeps its tax."""
+        reverse = self._reverse_charge_tax(sequence=-1)
+        reverse.amount = 23.0
+        order = self._order([(self.product_a, 1.0)])
+        order.action_create_invoice()
+        self.Wizard._apply_xml_taxes_to_bill(
+            order.invoice_ids, [{"product": self.product_a, "tax_percent": 23.0, "tax_category": "S"}]
+        )
+        self.assertEqual(order.invoice_ids.invoice_line_ids.filtered("product_id").tax_ids, self.tax_21)
+
     def test_source_tax_percent(self):
         self.assertIsNone(self.Wizard._source_tax_percent({}))
         self.assertIsNone(self.Wizard._source_tax_percent({"tax_percent": 0.0, "tax_category": "AE"}))

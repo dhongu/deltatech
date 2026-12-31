@@ -6,5 +6,6 @@
     "Links pickings to UBL invoice",
     "Adds DespatchDocumentReference node",
     "Works with sales & stock modules"
-  ]
+  ],
+  "screenshot": "abstract"
 }

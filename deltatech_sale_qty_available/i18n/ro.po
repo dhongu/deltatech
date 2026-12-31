@@ -84,6 +84,11 @@ msgid "Forecasted Stock"
 msgstr "Stoc viitor"
 
 #. module: deltatech_sale_qty_available
+#: model_terms:ir.ui.view,arch_db:deltatech_sale_qty_available.view_sales_order_filter
+msgid "Is Ready"
+msgstr "Este gata"
+
+#. module: deltatech_sale_qty_available
 #: model:ir.model.fields,field_description:deltatech_sale_qty_available.field_sale_order__is_ready
 msgid "Is ready"
 msgstr "Este gata"

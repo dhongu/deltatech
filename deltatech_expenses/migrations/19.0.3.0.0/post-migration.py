@@ -28,40 +28,47 @@ def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     Employee = env["hr.employee"]
 
+    # Atribuirea se face pe perechea (partener, companie a decontului): angajatul se caută
+    # și se creează în compania decontului, iar UPDATE-ul atinge doar deconturile ei.
     cr.execute(
         """
-        SELECT DISTINCT x_old_partner_id
+        SELECT DISTINCT x_old_partner_id, company_id
         FROM deltatech_expenses_deduction
         WHERE x_old_partner_id IS NOT NULL
         """
     )
-    partner_ids = [row[0] for row in cr.fetchall()]
+    pairs = cr.fetchall()
 
-    for partner in env["res.partner"].browse(partner_ids).exists():
-        employee = Employee.search([("work_contact_id", "=", partner.id)], limit=1)
+    Partner = env["res.partner"]
+    for partner_id, company_id in pairs:
+        partner = Partner.browse(partner_id).exists()
+        if not partner:
+            continue
+        employee = Employee.with_context(active_test=False).search(
+            [("work_contact_id", "=", partner.id), ("company_id", "=", company_id)], limit=1
+        )
         if not employee:
-            employee = Employee.with_company(partner.company_id or env.company).create(
+            employee = Employee.with_company(company_id).create(
                 {
                     "name": partner.name or "Angajat",
                     "work_contact_id": partner.id,
-                    "company_id": (partner.company_id or env.company).id,
+                    "company_id": company_id,
                 }
             )
             _logger.info(
-                "deltatech_expenses: creat hr.employee %s pentru partenerul %s",
+                "deltatech_expenses: creat hr.employee %s pentru partenerul %s în compania %s",
                 employee.id,
                 partner.id,
+                company_id,
             )
-        elif not employee.work_contact_id:
-            employee.work_contact_id = partner.id
 
         cr.execute(
             """
             UPDATE deltatech_expenses_deduction
             SET employee_id = %s
-            WHERE x_old_partner_id = %s
+            WHERE x_old_partner_id = %s AND company_id = %s
             """,
-            (employee.id, partner.id),
+            (employee.id, partner.id, company_id),
         )
 
     # partner_id este related stored la employee_id.work_contact_id, deci

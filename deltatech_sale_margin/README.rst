@@ -19,9 +19,9 @@ Sale Margin & Profit
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_margin/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-57%20automated%20tests%20%C2%B7%2082%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-57%20automated%20tests%20%C2%B7%2084%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_margin
-    :alt: 57 automated tests · 82% code coverage
+    :alt: 57 automated tests · 84% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -47,6 +47,9 @@ Sale Margin & Profit
   - Cost price on the customer invoice lines, from the delivery (or the
     product cost), and a warning/error on the invoice when the price is
     below it
+  - Optional, per company: the cost of the undelivered lines follows the
+    cost of the product, on confirmation, with a button and every night.
+    A cost typed by hand is kept
   - Profit report on the posted customer invoices (Sales > Reporting),
     with the cost, the profit, the markup and the margin; other sources
     can be added (POS orders, with ``deltatech_sale_margin_pos``)
@@ -78,8 +81,14 @@ choosing the policy is a commercial decision, not a technical detail.
 
 Go to **Settings → Sales → Pricing → Selling below cost**. Pick one of:
 
-- **Block the sale** (default): the price cannot be saved and the order
-  cannot be confirmed below cost.
+- **Block the sale** (default): an existing line cannot be changed to a
+  price below cost. A new order below cost is saved as a quotation, but
+  a user outside the exception groups cannot confirm it. The check uses
+  the cost of the quotation, so an order can be confirmed below cost if
+  the cost went up after the line was entered. To check against the cost
+  of today, use Step 4; Step 3 alone does it only for products at FIFO
+  or average cost, because at standard cost the line keeps the cost of
+  the quotation.
 - **Warn only**: the line is flagged and the order can still be
   confirmed.
 - **No check**: nothing is flagged or blocked.
@@ -99,22 +108,49 @@ and the check runs when the order is confirmed.
 |Selling below cost policy and margin limit in Settings → Sales →
 Pricing|
 
-**Step 4 — Repeat for every company**
+**Step 4 — Optional: today's cost on undelivered lines**
 
-The policy is stored per company. A newly created company starts on
-**Block the sale**.
+By default the cost of a quotation stays the one of the day the line was
+added. Tick **Today's cost on undelivered lines**, in **Settings → Sales
+→ Pricing**, to make it follow the cost of the product:
 
-**Step 5 — Check user groups**
+- when the order is confirmed; on the **Block the sale** policy the
+  price is then checked against the new cost;
+- with the **Update Cost** button on the order, for the users who can
+  see the cost;
+- every day, through the scheduled action *Sale: update the cost of the
+  undelivered lines*. It is installed inactive: activate it in
+  **Settings → Technical → Automation → Scheduled Actions** (developer
+  mode).
+
+The scheduled action updates the quotations of the last 90 days and the
+confirmed orders of the last 365 days. Change the limits under the same
+setting; 0 leaves out that kind of document.
+
+Lines entirely delivered or entirely invoiced are not touched. A cost
+typed by hand, after the setting is on, is kept until the delivery; the
+**Update Cost** button or a change of product, unit or currency replaces
+it.
+
+**Step 5 — Repeat for every company**
+
+The policy and the cost setting are stored per company. A newly created
+company starts on **Block the sale**.
+
+**Step 6 — Check user groups**
 
 - *Show purchase price on sale order lines and customer invoice*: users
-  without it do not see cost and margin, nor the **Profit Analysis**
-  report. Keep regular salespeople out of this group. The Sales
-  administrators also see the report and can recompute the cost.
+  without it do not see cost and margin on the order and invoice forms,
+  nor the **Profit Analysis** report. The columns are hidden on the
+  screen only: these users can still read the figures through an export,
+  the API or the margin measure in Sales Analysis. Keep regular
+  salespeople out of this group. The Sales administrators also see the
+  report and can recompute the cost.
 - *Sell below the purchase price* and *Sell below margin limit*: members
   can go past the block (a note remains in the chatter).
 - *No change price on sale order*: price and discount become read-only.
 
-**Step 6 — Fill in the purchase cost on products**
+**Step 7 — Fill in the purchase cost on products**
 
 Without a cost (or with cost 0) there is nothing to compare and no
 warning is shown.
@@ -141,8 +177,9 @@ confirmation, when it is too late.
 
 On the **Warn only** policy the banner states that the order can be
 confirmed, so nobody waits for an approval that does not exist. On the
-**Block the sale** policy, a user outside the exception group gets an
-error and cannot save the price.
+**Block the sale** policy, a user outside the exception groups gets an
+error when changing an existing line to a price below cost. A new order
+can be saved as a quotation, but not confirmed.
 
 The comparison is made in the unit of the line. Example: at a cost of 3
 per kg, a 12 kg box costs 36, so a price of 30 per box is below cost.
@@ -169,18 +206,32 @@ the Confirm button active|
 
 **Step 3 — Confirm the order**
 
-Click **Confirm**. On the **Warn only** policy, the order chatter
-receives one note listing the lines sold below cost and the margin of
-each. The note is written once, at confirmation, not on every price
-correction.
+Click **Confirm**. On the **Block the sale** policy, a new order with a
+line below cost is refused with the message *You can not sell below the
+purchase price*. Correct the price, or ask a user from the exception
+groups to confirm the order. A line below cost added to a confirmed
+order is refused when you save it.
+
+On the **Warn only** policy, the order chatter receives one note listing
+the lines sold below cost and the margin of each. The note is written
+once, at confirmation, not on every price correction.
+
+If **Today's cost on undelivered lines** is on, the lines take the cost
+of today before the check, so the margin and the note show the current
+cost. To update the cost earlier or later, click **Update Cost** on the
+order. This button also replaces the costs typed by hand; the optional
+column **Manual cost** shows which lines have one.
 
 **Step 4 — Invoice**
 
 The same policy applies on the customer invoice line, so an invoice for
 an order sold below cost is created without error on **Warn only**.
 
-Delivery lines, services, loyalty rewards and website orders are not
-checked.
+Delivery lines, services, and loyalty rewards are not checked. New
+website and marketplace orders are not checked either, even when a
+salesperson confirms them: their price comes from the shop. Orders
+confirmed by the customer, by signature or online payment, are not
+stopped.
 
 **Step 5 — Check the cost on the customer invoice**
 
@@ -247,6 +298,71 @@ Changelog
 
 Changelog
 =========
+
+20.0.1.4.2 (2026-12-26)
+-----------------------
+
+- **Fix: the note left on the order at a confirmation below cost showed
+  its HTML tags** (``<p><b>...``) instead of the formatted text and the
+  list of lines. Product names stay escaped.
+
+20.0.1.4.1 (2026-12-26)
+-----------------------
+
+- **Fix: on the policy Block the sale, a new order below cost could be
+  confirmed by a user without the right to sell below cost**
+  (dhongu/deltatech#4925). Only the change of an existing line was
+  refused. The new order is still saved as a quotation, but its
+  confirmation is refused; a line below cost added to a confirmed order
+  is refused when it is saved. A free line of a product that has a cost
+  counts as below cost.
+- Not affected: prices entered or accepted by a user with the right,
+  website and marketplace orders (also when a salesperson confirms
+  them), orders confirmed by the customer (signature or online payment)
+  or settled in the Point of Sale, and the quotations created before
+  this update. A cost that went up after the quotation does not stop the
+  confirmation, as before. Port of 19.0.1.4.1.
+
+20.0.1.4.0 (2026-12-25)
+-----------------------
+
+- New setting per company, off by default: **Today's cost on undelivered
+  lines**. The cost of the lines not entirely delivered or invoiced is
+  updated when the order is confirmed, with the **Update Cost** button
+  and by a scheduled action (installed inactive, with age limits for
+  quotations and orders). A cost typed by hand is kept until the
+  delivery.
+- With the setting on and the policy *Block the sale*, the price is
+  checked against the cost of today when the order is confirmed.
+
+20.0.1.3.7 (2026-12-25)
+-----------------------
+
+- The below-cost check skips a line whose amounts are being recomputed.
+  If a module writes the discount or the cost of the line from the price
+  computation, the check read ``price_reduce_taxexcl`` too early and
+  stored it as old subtotal / new quantity, which could then block a
+  sale above cost. The standard flow of 20.0 was not affected, because
+  only a change of price, discount, product, unit, taxes or cost starts
+  the check.
+- Fix: a seller without access to the cost field (``groups`` added on
+  ``purchase_price`` by another module) can open, change and confirm an
+  order; the check reads the cost as superuser and still applies the
+  rights of the seller.
+- Documentation: *Block the sale* does not check the cost again on
+  confirmation, and the cost group hides the cost on the screen only.
+
+20.0.1.3.6 (2026-12-25)
+-----------------------
+
+- The daily cost refresh and *Update Purchase Price* with *Price from
+  delivery* no longer overwrite the cost of an invoice line that has no
+  delivery with the current product cost: a cost corrected by hand is
+  kept (dhongu/deltatech#3743).
+- *Update Purchase Price* without *Price from delivery* no longer writes
+  the product cost on credit notes: they take the credit note rule
+  (reversal: cost of the invoice line, price reduction: 0)
+  (dhongu/deltatech#3742).
 
 20.0.1.3.5 (2026-11-19)
 -----------------------

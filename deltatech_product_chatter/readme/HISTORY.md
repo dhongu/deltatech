@@ -1,3 +1,10 @@
+## 20.0.1.0.4 (2026-12-25)
+
+- Direct edits of the content (body, attachments) of product chatter messages
+  through the ORM/RPC are now restricted to the security group, like deletion
+  and the chatter "Edit"/"Delete" actions. Sudo is not restricted. Tests added.
+- Port of 19.0.1.0.5 (dhongu/deltatech#3420).
+
 ## 20.0.1.0.3 (2026-10-22)
 
 - Listed on Odoo Apps as *Product Chatter Protection* (was *Product Chatter*), with the same title on the Apps banner.

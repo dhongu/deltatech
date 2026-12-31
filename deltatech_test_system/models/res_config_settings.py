@@ -6,6 +6,7 @@ import logging
 
 import odoo
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -14,6 +15,11 @@ class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
     database_is_neutralized = fields.Boolean(config_parameter="database.is_neutralized")
+    confirm_neutralization = fields.Boolean(
+        string="Confirm Neutralization",
+        help="Required to neutralize the database: the neutralization scripts of the installed modules are run "
+        "and unchecking the setting afterwards does not undo them.",
+    )
 
     def get_installed_modules(self):
         self.env.cr.execute(
@@ -46,6 +52,14 @@ class ResConfigSettings(models.TransientModel):
     def set_values(self):
         # Odoo 20: typed config parameters; the core reads this one with `get_bool`
         is_neutralized = self.env["ir.config_parameter"].sudo().get_bool("database.is_neutralized")
+        if not is_neutralized and self.database_is_neutralized and not self.confirm_neutralization:
+            raise UserError(
+                self.env._(
+                    "Neutralizing the database runs the neutralization scripts of the installed modules "
+                    "and cannot be undone by unchecking the setting. "
+                    "Check «Confirm Neutralization» to proceed."
+                )
+            )
         res = super().set_values()
 
         if not is_neutralized and self.database_is_neutralized:

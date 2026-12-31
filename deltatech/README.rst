@@ -16,8 +16,11 @@ Deltatech
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech
+    :alt: 3 automated tests · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 The ``deltatech`` module is the foundational technical dependency for
 the entire Deltatech suite of Odoo addons. It provides shared base
@@ -26,11 +29,13 @@ Deltatech modules rely on for consistent behaviour.
 
 **✨ Key features:**
 
-- Adds a ``model_name`` convenience field on ``ir.rule`` records, making
-  record rule configuration easier by displaying the technical model
-  name directly on the form alongside the domain widget.
-- Enhances the record rule domain editor to use the interactive domain
-  widget, reducing configuration errors when writing access rules.
+- Adds a ``model_name`` convenience field on access records
+  (``ir.access``, which replaces record rules in Odoo 20), displaying
+  the technical model name directly on the form alongside the domain
+  widget.
+- Enhances the access domain editor to use the interactive domain
+  widget, reducing configuration errors when writing access restrictions
+  and permissions.
 - Removes the external link from the module form view to keep the Apps
   interface clean in private Odoo instances.
 - Acts as a single installation point — installing any other Deltatech

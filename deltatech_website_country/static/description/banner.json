@@ -6,5 +6,6 @@
     "Pre-fills company country on address form",
     "Reduces checkout friction for customers",
     "Foundation for region-specific address modules"
-  ]
+  ],
+  "screenshot": "abstract"
 }

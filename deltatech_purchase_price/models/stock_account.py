@@ -43,9 +43,19 @@ class StockMove(models.Model):
                             company,
                             self.date,
                         )
-                        # seller_price_unit = price_unit
-                        if update_product_price:
-                            seller.write({"price": seller_price_unit})
+                        # the price is expressed in the product UoM, the vendor price in its own UoM
+                        seller_uom = seller.uom_id or self.product_id.uom_id
+                        seller_price_unit = self.product_id.uom_id._compute_price(seller_price_unit, seller_uom)
+                        # the receipt price is net of the line discount: the vendor price is the gross
+                        # price and keeps the discount of the line, otherwise it is applied twice (#4104)
+                        discount = self.purchase_line_id.discount
+                        if update_product_price and discount < 100:
+                            seller.write(
+                                {
+                                    "price": seller_price_unit / (1 - discount / 100),
+                                    "discount": discount,
+                                }
+                            )
 
             if update_list_price:
                 self.product_id.product_tmpl_id.with_company(company).onchange_last_purchase_price()

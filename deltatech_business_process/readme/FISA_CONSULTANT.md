@@ -72,7 +72,7 @@ Ce poate fiecare, efectiv:
 la utilizatorii din listă: procesul, pașii, testele, problemele și rândurile din rapoarte dispar
 pentru ceilalți. Gol (implicit) înseamnă vizibil tuturor. Administratorii de procese văd tot.
 
-Butonul **Abandonează** și acțiunea **Instalare module pentru procesele selectate** sunt doar pentru
+Butonul **Abandonează** (indisponibil pentru procesele în *Producție* sau deja abandonate) și acțiunea **Instalare module pentru procesele selectate** sunt doar pentru
 administratorul Odoo (*Setări*).
 
 Roluri recomandate la testare: un utilizator **Admin procese** pentru fluxul complet și un
@@ -90,6 +90,7 @@ Modulul **nu folosește conturi contabile**. Datele lui:
 | Test proces (`business.process.test`) | un test al procesului: implementator / integrare / acceptanță | „Test intern VZ02” (implementator), „Test VZ02 #1” (celelalte) |
 | Pas de test (`business.process.step.test`) | rezultatul testului pe fiecare pas | — |
 | Problemă (`business.issue`) | defect, îmbunătățire, cerere de schimbare găsite la test | `I00001` |
+| Problemă deschisă (`business.open.issue`) | înregistrare separată de probleme, fără meniu propriu | `OI00001` (la actualizare primesc cod și cele vechi) |
 | Dezvoltare (`business.development`) | personalizare cerută de proces, cu aprobare și efort | `D…` |
 | Arie, Grup procese, Etapă de implementare, Rol, Tranzacție, Tip dezvoltare | nomenclatoare | — |
 
@@ -127,7 +128,9 @@ aprobare, deci nu intră în total.
      dosar `processes/` devine sursă, ex. `l10n_ro_process_library`;
    - **Limitează la module**: listă de module separate prin virgulă; când e completată, doar
      acestea sunt surse;
-   - **Depozite git**: URL-uri separate prin virgulă, apoi **Sincronizează acum**;
+   - **Depozite git**: URL-uri separate prin virgulă, apoi **Sincronizează acum**. Fiecare URL are
+     dosarul lui, deci două depozite cu același nume (alt proprietar sau altă gazdă) nu se amestecă.
+     După actualizarea modulului, depozitele existente se clonează din nou, o singură dată;
    - **Credențiale depozit privat**: utilizator (implicit `x-access-token` la GitHub, `oauth2` la
      GitLab) și token, pentru depozite HTTPS private.
 
@@ -186,6 +189,8 @@ creează un test de acceptanță.
 Butoanele de stare cer grupul **Responsabil proces** (sau **Admin procese**). Utilizatorul final nu
 le vede.
 
+![Procesul în Proiectare, cu butonul de stare Pornire test](screenshots/17_proces_proiectare.png)
+
 ### Pasul 4 — Pornirea testelor
 
 Din lista proceselor, **Acțiuni** (⚙) oferă:
@@ -194,6 +199,10 @@ Din lista proceselor, **Acțiuni** (⚙) oferă:
 - **Pornire test acceptanță utilizator** — testul clientului.
 
 ![Acțiunile din lista proceselor](screenshots/07_pornire_teste.png)
+
+Testul implementatorului și cel de integrare se pornesc cu drepturile utilizatorului curent: dacă
+acesta nu are acces la proces (de exemplu din cauza câmpului *Vizibil doar pentru*), primește o
+eroare de acces.
 
 Fiecare test se creează cu toți pașii procesului. Pe o selecție de mai multe procese se creează
 câte un test pentru fiecare proces; la testul implementatorului, testerul e responsabilul de
@@ -253,9 +262,10 @@ Fluxul ei:
 | **Redeschide** | Redeschis | oricine | din *În testare la client* |
 | **Setează ciornă** | Ciornă | Admin procese | din orice stare, în afară de *Ciornă* și *Redeschis* |
 
-La creare, problema trimite managerului de proiect un e-mail „Issue Submitted” (șablonul e în
-engleză). La aprobarea unei dezvoltări pleacă, tot către managerul de proiect, e-mailul „Development
-Approved”.
+La creare, problema trimite managerului de proiect e-mailul „Problema semnalată” (*Issue
+Submitted*), iar o *problemă deschisă* (`business.open.issue`) e-mailul „Problemă deschisă
+semnalată” (*Open Issue Submitted*). La aprobarea unei dezvoltări pleacă, tot către managerul de
+proiect, e-mailul „Aprobare dezvoltare” (*Development Approved*).
 
 ![O problemă deschisă pe pasul eșuat](screenshots/09_issue.png)
 
@@ -266,7 +276,10 @@ butonul **Finalizare testare**. Acesta refuză trecerea cât procesul are teste 
 numește în mesaj. Problemele deschise nu sunt verificate: urmăriți-le în testul respectiv.
 
 Când procesul e **Gata**, **Trecere producție** îl trece în *Producție*. **Resetează la ciornă**
-(din orice stare, în afară de *Ciornă*) și **Abandonează** sunt disponibile pentru corecturi.
+(din orice stare, în afară de *Ciornă*) e disponibil pentru corecturi. **Abandonează** (doar
+administratorul Odoo) se aplică proceselor care nu sunt în *Producție* și nu sunt deja abandonate.
+
+![Procesul Gata, cu butonul Trecere producție](screenshots/18_proces_gata_productie.png)
 
 ### Pasul 8 — Rapoarte
 
@@ -300,8 +313,15 @@ Procesele unui proiect se pot refolosi la alt client:
 ![Exportul proceselor în JSON](screenshots/14_export_json.png)
 
 - **Import**: din formularul proiectului țintă, **Acțiuni → Import din fișier (JSON)**. Procesele
-  existente în proiect (același cod) se actualizează, fără durate; cele noi se creează. Responsabilii
+  existente în proiect (același cod) se actualizează; cele noi se creează. Duratele se actualizează
+  doar dacă fișierul le conține (bifa **Includere durate?** la export), altfel rămân cele din proiect. Responsabilii
   se caută după nume: un nume care nu există în baza țintă creează un contact nou.
+- **Pași cu același nume**: un proces poate avea mai mulți pași cu același nume (de exemplu două
+  *Verificare*). Exportul scrie la fiecare evaluare de test și codul pasului, iar importul găsește
+  pasul după acest cod, deci fiecare evaluare rămâne pe pasul ei. La re-import, evaluările existente
+  se actualizează, nu se contopesc. Un fișier exportat cu o versiune mai veche a modulului nu are
+  codul pasului: dacă în procesul lui se repetă numele unui pas, importul se oprește cu un mesaj
+  (vezi secțiunea 9). Re-exportați procesul din baza sursă sau redenumiți pașii cu nume unice.
 
 ### Pasul 10 — Import din biblioteca de procese
 
@@ -313,7 +333,10 @@ afișează procesele disponibile, grupate pe arie, cu modulele legate și sursa.
 
 Bifați procesele și apăsați **Importă selectate**. Fiecare proces vine cu pașii și testele lui. Ca
 atașamente PDF vin fișa procesului și fișele consultant ale modulelor legate. Un proces al cărui cod
-există deja în proiect este sărit.
+există deja în proiect este sărit. Evaluările testelor se leagă de pași după codul pasului din
+bibliotecă, deci și pașii cu același nume își păstrează fiecare rezultatul. Un proces din bibliotecă
+fără codul pasului la evaluări, cu nume de pași repetate, oprește importul cu același mesaj ca la
+importul JSON.
 
 ## 7. Legături cu alte module / declarații
 
@@ -339,12 +362,18 @@ există deja în proiect este sărit.
 - [ ] După **Efectuat** pe testul de acceptanță, procesul trece în *Gata* dacă nu mai are teste
       nefinalizate. Un proces deja în *Producție* rămâne în *Producție*.
 - [ ] **Finalizare testare** refuză un proces cu teste nefinalizate.
+- [ ] **Abandonează** nu apare pe un proces în *Producție* sau deja abandonat.
+- [ ] La **Dezvoltări**, filtrul **Respins** arată dezvoltările cu aprobarea respinsă.
 - [ ] Butonul inteligent **Pornire test** apăsat de două ori deschide același test de acceptanță.
 - [ ] Pe demo, **Calculează durata** dă 40:30 pe proiect.
 - [ ] Un proces cu *Vizibil doar pentru* completat nu apare unui utilizator din afara listei, nici în
       rapoarte.
 - [ ] **Import din bibliotecă** arată procesele din `l10n_ro_process_library` când modulul e
       instalat.
+- [ ] Un proces cu doi pași cu același nume (de exemplu *Verificare* la secvențele 10 și 20), unul
+      *Trecut* și unul *Eșuat* în același test, exportat și importat într-un alt proiect, păstrează
+      fiecare rezultat pe pasul lui. Un al doilea import actualizează cele două evaluări, nu le
+      contopește.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -354,10 +383,13 @@ există deja în proiect este sărit.
 | „Procesul … are încă teste nefinalizate: …” la **Finalizare testare** | Procesul are teste care nu sunt *Efectuate* | Închideți testele numite în mesaj (**Efectuat**), apoi reluați |
 | „The field Solution Date is required, please complete it to change status to Solved” | Lipsește *Data soluției* sau *Soluția* | Completați ambele câmpuri, apoi **Rezolvat** |
 | „The field Closed Date is required, please complete it to change status to Closed” | Lipsește *Data închiderii* | Completați-o în starea *În testare la client* |
+| „Doar administratorii pot abandona un proces de business.” | Abandonare cerută (de exemplu prin API) de un utilizator fără drepturi de *Setări* | Operația o face administratorul Odoo |
+| „Procesele în producție sau deja abandonate nu pot fi abandonate: …” | Selecția conține procese în *Producție* sau abandonate | Scoateți-le din selecție |
 | „This test is completed.” | Problema a fost legată de un pas al unui test deja *Efectuat* | Alegeți un pas dintr-un test în rulare |
 | „No project selected!” la import | Asistentul de import a fost deschis fără un proiect sau proces curent | Deschideți-l din formularul proiectului țintă |
 | „Only local projects can install modules” | **Instalare module** pe un proiect *La distanță* | Comportament voit; instalați modulele în baza clientului |
 | Eroare de acces la **Calculează durata** sau la schimbarea stării proiectului | Doar *Admin procese* poate modifica proiectul | Comportament voit; operația se face de managerul de proiect |
+| „Procesul … are N pași numiți „…”, iar evaluarea din testul „…” nu spune căruia îi aparține (lipsește codul pasului). …” la import | Fișierul (sau procesul din bibliotecă) e exportat cu o versiune mai veche, fără codul pasului, iar procesul are pași cu același nume | Re-exportați procesul cu versiunea curentă a modulului sau redenumiți pașii cu nume unice, apoi importați din nou |
 | Pașii procesului nu se pot modifica | Procesul e în *Test* sau mai departe | **Resetează la ciornă**, modificați, apoi reluați |
 
 ## 10. Capturi de ecran
@@ -384,6 +416,8 @@ compania **Demo Consultanță SRL**, cu datele demo din secțiunea 4.
 | 14 | `14_export_json.png` | Asistentul **Export proces afaceri** |
 | 15 | `15_biblioteca_procese.png` | Biblioteca de procese RO, grupată pe arie |
 | 16 | `16_setari_biblioteca.png` | Setările bibliotecii de procese |
+| 17 | `17_proces_proiectare.png` | Procesul AC01 în *Proiectare*, cu butonul de stare **Pornire test** |
+| 18 | `18_proces_gata_productie.png` | Procesul CT01 *Gata*, cu butonul **Trecere producție** |
 
 Regenerare (captura 15 cere și `l10n_ro_process_library`; fără el se sare doar ea):
 

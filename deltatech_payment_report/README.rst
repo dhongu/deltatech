@@ -16,8 +16,11 @@ Payment Report
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_payment_report
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2096%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_payment_report
+    :alt: 4 automated tests · 96% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 The accountant often needs to see how the money collected from customers
 in a period splits between the cash and bank journals and the invoice

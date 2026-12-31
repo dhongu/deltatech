@@ -1,0 +1,122 @@
+{
+  "code": "PM-BILL",
+  "name": "Vendor Bill Processing (process mining)",
+  "area": "Accounting",
+  "process_group": "Process Mining",
+  "state": "draft",
+  "description": "<p>Vendor bill from registration to payment. Ships the process-mining configuration.</p>",
+  "modules": ["account"],
+  "steps": [
+    {
+      "name": "Bill Created",
+      "sequence": 10
+    },
+    {
+      "name": "Bill Posted",
+      "sequence": 20
+    },
+    {
+      "name": "Bill Paid",
+      "sequence": 30
+    }
+  ],
+  "mining": {
+    "case_model": "account.move",
+    "case_domain": "[('move_type', '=', 'in_invoice')]",
+    "end_transactions": ["BILL-PAY", "BILL-CAN"],
+    "transactions": [
+      {
+        "code": "BILL-CRE",
+        "name": "Bill Created",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "create",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "BILL-PST",
+        "name": "Bill Posted",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "posted",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "BILL-PAY",
+        "name": "Bill Paid",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "payment_state",
+            "new_value": "in_payment,paid",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      },
+      {
+        "code": "BILL-CAN",
+        "name": "Bill Cancelled",
+        "rules": [
+          {
+            "model": "account.move",
+            "rule_type": "tracking",
+            "field": "state",
+            "new_value": "cancel",
+            "domain": "[('move_type', '=', 'in_invoice')]"
+          }
+        ]
+      }
+    ],
+    "steps": {
+      "Bill Created": {
+        "transaction": "BILL-CRE"
+      },
+      "Bill Posted": {
+        "transaction": "BILL-PST"
+      },
+      "Bill Paid": {
+        "transaction": "BILL-PAY"
+      }
+    },
+    "attributes": [
+      {
+        "name": "Vendor",
+        "field_path": "partner_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Journal",
+        "field_path": "journal_id",
+        "type": "categorical"
+      },
+      {
+        "name": "Amount",
+        "field_path": "amount_total",
+        "type": "numeric"
+      }
+    ],
+    "slas": [
+      {
+        "name": "Registration to posting",
+        "from": "BILL-CRE",
+        "to": "BILL-PST",
+        "limit_days": 3
+      },
+      {
+        "name": "Posting to payment",
+        "from": "BILL-PST",
+        "to": "BILL-PAY",
+        "limit_days": 30
+      }
+    ]
+  }
+}

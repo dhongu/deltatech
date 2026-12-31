@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="deltatech_kanban_swimlanes.Renderer">
+        <t t-if="this.isSwimlaneMode">
+            <KanbanSwimlanes list="this.props.list" Renderer="this.Renderer" rendererProps="this.laneProps" sumField="this.sumField"/>
+        </t>
+        <t t-else="" t-component="this.Renderer" t-props="this.props"/>
+    </t>
+
+    <t t-name="deltatech_kanban_swimlanes.Board">
+        <div class="o_kanban_swimlanes o_renderer">
+            <section t-foreach="this.props.list.groups" t-as="lane" t-key="lane.id"
+                     class="o_swimlane"
+                     t-att-class="{ 'o_swimlane_folded': lane.isFolded }"
+                     t-att-data-id="lane.id"
+                     t-attf-style="--Swimlane-color: {{ this.laneColor(lane_index) }};">
+                <header class="o_swimlane_header" t-on-click="() => this.toggleLane(lane)">
+                    <i class="oi oi-fw o_swimlane_caret" t-attf-data-icon="{{ lane.isFolded ? 'arrow_right' : 'arrow_drop_down' }}"/>
+                    <t t-set="avatar" t-value="this.laneAvatar(lane)"/>
+                    <img t-if="avatar" class="o_swimlane_avatar" t-att-src="avatar" alt=""/>
+                    <span t-else="" class="o_swimlane_initial" t-out="this.laneInitial(lane)"/>
+                    <span class="o_swimlane_title" t-out="this.laneName(lane)"/>
+                    <span class="o_swimlane_count badge rounded-pill" t-out="lane.count"/>
+                    <t t-set="total" t-value="this.laneTotal(lane)"/>
+                    <span t-if="total" class="o_swimlane_total">
+                        <i class="oi me-1" data-icon="payments" role="img" aria-label="Total"/>
+                        <t t-out="total"/>
+                    </span>
+                    <span t-if="lane.isFolded" class="o_swimlane_hint text-muted">Click to unfold</span>
+                </header>
+                <div t-if="!lane.isFolded" class="o_swimlane_body">
+                    <t t-component="this.props.Renderer" t-props="this.rendererPropsFor(lane)"/>
+                </div>
+            </section>
+        </div>
+    </t>
+
+</templates>

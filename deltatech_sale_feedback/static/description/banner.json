@@ -3,5 +3,6 @@
   "summary": "Ask customers to rate the products they bought",
   "icon": "user",
   "features": ["Rating links per invoice line", "Delay set by system parameter", "Daily scheduled action"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": {"file": "static/description/en/03_email_feedback.png", "crop": [0, 0, 747]}
 }

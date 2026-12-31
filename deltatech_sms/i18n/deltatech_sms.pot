@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_sms
+#. odoo-python
+#: code:addons/deltatech_sms/models/iap.py:0
+msgid "Connection to the SMS provider %(host)s failed (%(error)s)"
+msgstr ""
+
+#. module: deltatech_sms
 #: model:ir.model.fields,field_description:deltatech_sms.field_iap_account__display_name
 #: model:ir.model.fields,field_description:deltatech_sms.field_sms_sms__display_name
 msgid "Display Name"

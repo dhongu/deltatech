@@ -19,9 +19,9 @@
 
    ![The product page in the shop: the first thumbnail is the main image and the second one, selected (1), is the extra image shown large](static/description/en/04_produs_magazin_imagine.png)
 
-Updating existing products by import (with their ID column) loads the images too, when the
-**Image File Name** column holds web addresses. Products created by the import keep the address as
-text, without image.
+Import loads the images too, when the **Image File Name** column holds web addresses: both when
+updating existing products (with their ID column) and when creating new ones (without ID). A row whose
+address is invalid is imported without image and keeps the address in the field.
 
 Only public `http`/`https` addresses are fetched, the answer must be an image of at most 10 MB and only
 users allowed to edit products can trigger the download.

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_business_process_case_list" model="ir.ui.view">
+        <field name="name">Process mining cases</field>
+        <field name="model">business.process.case</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="name" />
+                <field name="process_id" optional="hide" />
+                <field name="date_start" />
+                <field name="date_last" />
+                <field name="duration_days" />
+                <field name="last_transaction_id" />
+                <field name="user_id" optional="show" />
+                <field name="event_count" optional="hide" />
+                <field name="conformant" optional="show" />
+                <field name="sla_breached" optional="show" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'open'"
+                    decoration-success="state == 'closed'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_business_process_case_form" model="ir.ui.view">
+        <field name="name">Process mining case</field>
+        <field name="model">business.process.case</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_open_record" type="object" string="Open Document" class="oe_highlight" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="process_id" />
+                            <field name="variant_id" />
+                            <field name="last_transaction_id" />
+                            <field name="user_id" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                        <group>
+                            <field name="date_start" />
+                            <field name="date_last" />
+                            <field name="duration_days" />
+                            <field name="conformant" />
+                            <field name="sla_breached" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Events" name="events">
+                            <field name="event_ids">
+                                <list>
+                                    <field name="sequence" />
+                                    <field name="date" />
+                                    <field name="transaction_id" />
+                                    <field name="source_name" />
+                                    <field name="source_model" optional="hide" />
+                                    <button name="action_open_source" type="object" icon="open_in_new" title="Open source document" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Deviations" name="deviations">
+                            <group>
+                                <field name="dev_skipped" />
+                                <field name="dev_wrong_order" />
+                                <field name="dev_rework" />
+                                <field name="dev_unexpected_end" />
+                            </group>
+                            <field name="deviation" />
+                        </page>
+                        <page string="Attributes" name="attributes">
+                            <field name="attribute_value_ids">
+                                <list>
+                                    <field name="attribute_id" />
+                                    <field name="value_char" />
+                                    <field name="value_float" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="SLA" name="sla">
+                            <field name="sla_line_ids">
+                                <list decoration-danger="breached">
+                                    <field name="sla_id" />
+                                    <field name="date_from" />
+                                    <field name="date_to" />
+                                    <field name="elapsed_days" />
+                                    <field name="completed" />
+                                    <field name="breached" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_business_process_case_search" model="ir.ui.view">
+        <field name="name">Process mining cases</field>
+        <field name="model">business.process.case</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="process_id" />
+                <field name="last_transaction_id" />
+                <field name="user_id" />
+                <filter string="Open" name="open" domain="[('state', '=', 'open')]" />
+                <filter string="Closed" name="closed" domain="[('state', '=', 'closed')]" />
+                <separator />
+                <filter string="Conformant" name="conformant" domain="[('conformant', '=', True)]" />
+                <filter string="Not Conformant" name="not_conformant" domain="[('conformant', '=', False)]" />
+                <filter string="SLA Breached" name="sla_breached" domain="[('sla_breached', '=', True)]" />
+                <group>
+                    <filter string="Process" name="group_process" context="{'group_by': 'process_id'}" />
+                    <filter string="Last Activity" name="group_last" context="{'group_by': 'last_transaction_id'}" />
+                    <filter string="Variant" name="group_variant" context="{'group_by': 'variant_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_business_process_case_pivot" model="ir.ui.view">
+        <field name="name">Process mining cases</field>
+        <field name="model">business.process.case</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="last_transaction_id" type="row" />
+                <field name="state" type="col" />
+                <field name="duration_days" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_business_process_case_graph" model="ir.ui.view">
+        <field name="name">Process mining cases</field>
+        <field name="model">business.process.case</field>
+        <field name="arch" type="xml">
+            <graph>
+                <field name="date_last" interval="week" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_business_process_case" model="ir.actions.act_window">
+        <field name="name">Cases</field>
+        <field name="res_model">business.process.case</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+    </record>
+
+    <record id="view_business_process_event_list" model="ir.ui.view">
+        <field name="name">Process mining events</field>
+        <field name="model">business.process.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="case_id" />
+                <field name="sequence" />
+                <field name="date" />
+                <field name="transaction_id" />
+                <field name="source_name" />
+                <field name="source_model" optional="hide" />
+                <field name="rule_id" optional="hide" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_business_process_event_search" model="ir.ui.view">
+        <field name="name">Process mining events</field>
+        <field name="model">business.process.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="case_id" />
+                <field name="transaction_id" />
+                <field name="source_name" />
+                <group>
+                    <filter string="Activity" name="group_transaction" context="{'group_by': 'transaction_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_business_process_event" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">business.process.event</field>
+        <field name="view_mode">list,pivot</field>
+    </record>
+</odoo>

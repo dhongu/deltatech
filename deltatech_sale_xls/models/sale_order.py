@@ -52,7 +52,18 @@ class SaleOrderLine(models.Model):
     #     return super()._load_records(data_list, update)
 
     @api.model
+    def _get_import_order(self, value):
+        """Find the order from the ``order_id`` column: database id or order number."""
+        order = self.env["sale.order"]
+        if isinstance(value, int) or (isinstance(value, str) and value.strip().isdigit()):
+            return order.browse(int(value))
+        if value and isinstance(value, str):
+            return order.search([("name", "=", value.strip())], limit=1)
+        return order
+
+    @api.model
     def load(self, fields, data):
+        skipped = []
         order = self.env["sale.order"]
         order_id = self.env.context.get("default_order_id", False) or self.env.context.get("active_id", False)
         if order_id:
@@ -61,8 +72,7 @@ class SaleOrderLine(models.Model):
         if not order:
             order_index = fields.index("order_id") if "order_id" in fields else False
             if order_index is not False:
-                order_id = data[0][order_index]
-                order = self.env["sale.order"].browse(order_id)
+                order = self._get_import_order(data[0][order_index] if data else False)
 
         if order:
             if order.order_line:
@@ -85,14 +95,16 @@ class SaleOrderLine(models.Model):
                             product = self.env["product.product"].search([("name", "=", product_name)], limit=1)
 
                         if not product:
+                            skipped.append(self.env._("Product not found: %s", record[product_index]))
                             data.remove(record)
                             continue
-                        if product:
-                            line = order.order_line.filtered(lambda l: l.product_id.id == product.id)
-                            if line:
-                                record[index_id] = str(line.id)
-                            else:
-                                data.remove(record)
+                        line = order.order_line.filtered(lambda l: l.product_id.id == product.id)
+                        if line:
+                            # several lines with the same product: update the first one
+                            record[index_id] = str(line[0].id)
+                        else:
+                            skipped.append(self.env._("Product not on the order: %s", record[product_index]))
+                            data.remove(record)
             else:
                 # product_index = fields.index("product_id") if "product_id" in fields else -1
                 # for record in data:
@@ -115,7 +127,10 @@ class SaleOrderLine(models.Model):
                 for record in data:
                     record.append(order.name)
 
-        return super().load(fields, data)
+        result = super().load(fields, data)
+        for message in skipped:
+            result.setdefault("messages", []).append({"type": "warning", "message": message})
+        return result
 
     def use_specific_price_formula(self, data, price_index):
         """Some clients may use this import with different price formulas, and it would be easier to make the formula on their database specific modules instead of trying to incorporate it in the general module."""

@@ -1,3 +1,35 @@
+## 20.0.1.7.0 (2026-12-24)
+
+- **The station's printers are known in Odoo**: Terrabit Connect with the **Labels** feature on sends
+  the printers it can use at heartbeat (key `printers`); the station form lists them in the
+  **Printers** tab. The list is read-only and follows the station: no key keeps the previous
+  list, an empty list clears it. Older agents do not send it.
+- The reported data is checked (types, lengths, address, at most 200 printers): unusable entries are
+  skipped with a warning in the log, and the heartbeat still succeeds.
+- Feature modules read the list from `station.printer_ids` (`deltatech_print_queue` offers it when a
+  printer is defined).
+
+## 20.0.1.6.0 (2026-12-02)
+
+- **A repeated error keeps one job**: when a job fails with the same error as an earlier job in
+  error (same station, job type, callback and error code — `connect_failed`, `query_failed`... for
+  `pg_query`, the error text otherwise), the earlier jobs are deleted and the latest one shows
+  **Repeats** and **First error**. A station without access to its database (VPN down) no longer
+  leaves one job in error per minute. A different error code stays a separate job.
+  `deltatech_tc.group_errors = 0` turns grouping off.
+- **Jobs in error are kept 7 days** (was 90): a repeated error now lives on in its latest job,
+  so the history is short. Set `deltatech_tc.error_ttl_days` to keep them longer.
+- The migration groups the jobs already in error the same way.
+
+## 20.0.1.5.0 (2026-11-26)
+
+- **Finished `pg_query` pages go after 6 hours** (`deltatech_tc.pg_done_ttl_hours`), not 3 days:
+  their data is already in the records of the calling module, and a synchronization reads thousands
+  of them (on a trial odoo.sh database, one day of Winarhi pages took 300 MB of the 1 GB).
+  `deltatech_tc.pg_done_ttl_days` still counts when only it is set (`0` = no early deletion, as before).
+- `deltatech_tc.done_ttl_hours`: finished jobs of any type can go after a number of hours.
+- The queue cleanup runs every hour (was daily); the migration moves the existing cron.
+
 ## 20.0.1.4.1 (2026-11-19)
 
 - Documentation, examples, tests and screenshots use a neutral `erp` profile and a `Server ERP`

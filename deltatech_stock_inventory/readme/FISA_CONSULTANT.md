@@ -26,7 +26,7 @@ validare, valoarea efectiv înregistrată. Totalurile apar pe document. Manageru
 câți lei înseamnă plusurile și minusurile înainte de a le înregistra, nu doar după.
 
 În jurul inventarului, modulul mai adaugă:
-- amplasamente manuale pe produs (raft / rând / etaj / casetă), pe fiecare depozit;
+- amplasamente manuale pe produs (raft / rând / poliță / cutie), pe fiecare depozit;
 - afișarea stocului pe depozite în kanban-ul de produse;
 - un drept separat pentru cine poate modifica cantitățile;
 - confirmarea rapidă a stocului unui produs;
@@ -119,19 +119,34 @@ Date minime pentru demo (folosite și în capturi):
    - grupul „Unire documente inventar" celor care unesc inventare.
 4. **Amplasamente manuale** (opțional, recomandat când **nu** folosiți reguli de depozitare): în
    **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**, bifați **Afișează câmpurile de
-   amplasare manuală**. Pe produs apar câmpurile Raft / Rând / Etaj / Casetă, pe fiecare depozit.
+   amplasare manuală**. Pe produs apar câmpurile **Raft / Rând / Poliță / Cutie**, pe fiecare depozit
+   (captura de la pasul 12). Cu setarea debifată, câmpurile nu apar pe niciun formular de produs.
+   - Tabelul pe depozite apare doar cu cel puțin două depozite în companie.
+   - **Pe ce depozit se citește și se salvează poziția:** pe depozitul din care ați deschis produsul;
+     dintr-o locație sau sublocație, pe depozitul acelei locații. Altfel, pe depozitul principal, dacă
+     aparține companiei active, sau pe primul depozit al companiei active.
+   - **La actualizare** de la o versiune mai veche (înainte de 20.0.2.10.16), setarea se bifează
+     automat: câmpurile erau vizibile mereu și rămân vizibile. O bază care vine de la 19.0.2.10.8 sau
+     mai nou își păstrează setarea. La o instalare nouă, setarea este debifată.
 5. **Afișarea stocului în kanban** (doar cu cel puțin două depozite în companie): pe fiecare depozit
    (**Inventar → Configurare → Depozite**), câmpul **Afișare stoc în kanban** are trei valori:
    - *Toate* — stocul întregului depozit;
    - *Locație principală* — doar locația principală de stoc;
    - *Detaliat* — total, plus rezervat (R), blocat (B), în tranzit (T), așteptat de la furnizor (E)
      și un rând final **STOC LIBER**.
+
+   Implicit, depozitele apar pe card în ordinea alfabetică a **numelui** (nu a codului afișat).
+   Pentru altă ordine, bifați în **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**,
+   **Stoc în kanban după secvența depozitelor** și ordonați depozitele prin tragere în
+   **Inventar → Configurare → Depozite**.
 6. **Locații blocate** (opțional): pe o locație internă, bifați **Gestiune restricționată**. În
-   afișarea *Detailed*, cantitățile din această locație apar ca blocate (B) și nu intră în stocul
+   afișarea *Detaliat*, cantitățile din această locație apar ca blocate (B) și nu intră în stocul
    liber.
 7. **Prețul de inventar**: parametrul de sistem `stock.use_inventory_price` decide dacă **Prețul**
    de pe linie valorizează plusurile de inventar. E considerat **adevărat** și atunci când lipsește.
-   Cu parametrul activ:
+   **Prețul** propus pe linie este costul produsului **în compania inventarului**, nu în compania
+   activă din selectorul de companii: la un produs comun, cu cost diferit pe companii, contează
+   compania documentului. Cu parametrul activ:
    - la **FIFO** și **cost mediu**, plusul intră în stoc la **Prețul** liniei (valoarea mișcării =
      cantitatea în plus × Preț). Costul mediu se recalculează ponderat, iar stocul existent **nu** se
      reevaluează;
@@ -163,7 +178,7 @@ Apăsați **Nou** și completați:
 - **Include produsele epuizate** — adaugă și produsele fără stoc, cu stoc scriptic 0: produsele din
   câmpul **Produse** sau, dacă e gol, toate produsele stocabile ale companiei, pe fiecare locație
   aleasă (fără locații: pe locația principală de stoc a fiecărui depozit).
-- **Data inventarului** — data la care se face numărarea. Ea datează documentul și mișcările de stoc.
+- **Data inventar** — data la care se face numărarea. Ea datează documentul și mișcările de stoc.
 - **Cantitate Fizică** — alegeți:
   - *Implicit stocul disponibil*: numărătorul corectează doar ce diferă;
   - *Implicit zero*: numărătorul trebuie să completeze tot, iar ce nu e numărat rămâne 0.
@@ -176,7 +191,8 @@ Apăsați **Pornire inventar**. Documentul trece **În desfășurare** și se ge
 fiecare combinație produs / locație / lot / pachet / proprietar care are stoc. Fiecare linie are:
 - **Disponibil** — stocul scriptic la momentul pornirii;
 - **Cantitate Fizică** — precompletată conform alegerii de la pasul 2;
-- **Preț** — costul produsului, editabil; valorizează plusul de inventar (secțiunea 5, punctul 7);
+- **Preț** — costul produsului în compania inventarului, editabil; valorizează plusul de inventar
+  (secțiunea 5, punctul 7);
 - **E Ok** — nebifat pe liniile generate.
 
 Se deschide direct lista de linii, editabilă.
@@ -213,8 +229,16 @@ Alte acțiuni utile:
   (↻), care recitește stocul scriptic și costul unitar;
 - din meniul **Acțiuni** al liniilor selectate: **Setează cantitățile numărate la 0** și
   **Recalculează cantitatea în stoc** (recitește stocul scriptic);
-- un produs găsit fizic, dar lipsă din listă, se adaugă ca linie nouă. Modulul respinge a doua linie
-  pentru aceeași combinație produs / locație / lot / pachet / proprietar.
+- un produs găsit fizic, dar lipsă din listă, se adaugă ca linie nouă; **Prețul** ei se propune tot
+  din costul produsului în compania inventarului. Modulul respinge a doua linie pentru aceeași
+  combinație produs / locație / lot / pachet / proprietar.
+
+**Căutarea după Diferență.** Câmpul **Diferență** se compară cu valoarea cerută (egal, diferit, mai mic,
+mai mare, în listă), cu rotunjirea unității de măsură a produsului; o valoare goală înseamnă 0. Căutarea
+funcționează doar în liniile unui document de inventar, dintr-un filtru definit de un modul sau de o
+integrare care transmite documentul. Din **Filtru personalizat...**, Odoo refuză regula cu mesajul
+„Operator neacceptat pe Diferență…” (secțiunea 9). În listă, liniile cu diferență se recunosc după
+culoarea roșie, iar lista completă a diferențelor este în raportul de la pasul 8.
 
 ![Liniile după numărare: minus pe Șurub M8, plus pe Vopsea albă 5L](screenshots/05_linii_numarate.png)
 
@@ -293,7 +317,7 @@ Din meniul **Tipăriți** al documentului, alegeți **Diferențe inventar**.
 ### Pasul 9 — Nota contabilă a diferențelor
 
 Deschideți **Contabilitate → Contabilitate → Note contabile** (în Community aplicația se numește
-**Facturare**), filtrați jurnalul **Evaluarea stocurilor** și
+**Facturare**), filtrați jurnalul **Evaluare stocuri** și
 data validării. Referința notei este numele documentului de inventar (pe demo, „Inventar anual depozit
 central"), deci nota se regăsește direct după document. Liniile notei poartă și numele produsului. Nota există doar dacă sunt
 îndeplinite condițiile din secțiunea 4.
@@ -307,11 +331,22 @@ Când inventarierea s-a făcut pe mai multe documente parțiale (de exemplu cât
 2. Alegeți **Acțiuni → Unește...** și completați:
    - **Nume** — lăsați „/” ca documentul rezultat să primească numărul din secvența `INV`;
    - **Data** documentului rezultat;
-   - **Locație** — precompletată cu stocul primului depozit al companiei. Când e completată,
+   - **Companie** — precompletată cu compania documentelor selectate. Trebuie să fie aceeași cu
+     compania documentelor;
+   - **Locație** — precompletată cu stocul primului depozit al companiei documentelor selectate.
+     Locația trebuie să fie a aceleiași companii. Când e completată,
      **înlocuiește** locațiile documentelor unite. Goliți câmpul ca să se preia locațiile
      documentelor. Captura arată valoarea **implicită** (WH/Stock), care la rafturile din WH2 trebuie
      ștearsă înainte de **Unește**.
 3. Apăsați **Unește**.
+
+Asistentul unește doar documente ale aceleiași companii. Refuză unirea, înainte să creeze documentul
+nou, dacă:
+- documentele selectate sunt din companii diferite;
+- **Companie** din asistent diferă de compania documentelor;
+- **Locație** aparține altei companii.
+
+În aceste cazuri documentele inițiale rămân neschimbate.
 
 Liniile și mișcările trec pe documentul nou, iar documentele inițiale se șterg. În chatter rămâne
 mesajul cu numele lor. Acțiunea e vizibilă doar grupului „Unire documente inventar".
@@ -346,29 +381,84 @@ Accesați **Inventar → Produse → Produse din depozit**, deschideți produsul
 
 **Confirmă** creează și validează un inventar fără diferențe, adică o confirmare că stocul faptic e
 egal cu cel scriptic. Pentru cantitățile deja inventariate în ziua curentă nu se mai creează linii.
+Liniile păstrează **lotul**, **proprietarul** și **pachetul** cantității din stoc: două loturi din
+aceeași locație dau două linii distincte.
 
 ![Asistentul de confirmare a stocului](screenshots/13_confirmare_stoc.png)
+
+Tot pe formularul din **Produse din depozit**:
+- butonul **Disponibil** (*On Hand*) arată stocul și deschide cantitățile pe locații. Apare la orice
+  produs cu **Urmărește stocul** bifat;
+- un produs creat de aici sau din câmpurile de produs ale inventarului este un bun cu stoc urmărit:
+  **Tip produs** = **Bunuri**, cu **Urmărește stocul** bifat;
+- tabelul **Stoc** arată amplasamentul manual pe depozite, dacă setarea de la secțiunea 5, punctul 4
+  este bifată. Depozitul pe care se salvează poziția este descris la secțiunea 5, punctul 4.
+
+![Formularul Produse din depozit pentru Vopsea albă 5L: butonul Disponibil cu 22,00 Unități și tabelul Stoc cu Raft R2, Rând 3, Poliță B, Cutie 12 marcate; Urmărește stocul bifat](screenshots/17_produs_din_depozit.png)
 
 ### Pasul 13 — Stocul pe depozite în kanban-ul de produse
 
 În **Inventar → Produse → Produse** (vizualizare kanban), fiecare card afișează stocul pe coduri de
-depozit (de exemplu `WH: 95.0`, `WH2: 30.0`). Pe depozitele setate *Detailed*, cardul detaliază R / B /
-T / E și rândul **STOC LIBER**. **STOC LIBER** însumează **numai** depozitele setate *Detailed*.
-În captură, la Șurub M8, `WH2: 30.0` nu intră în stocul liber de 95.0, pentru că WH2 e pe *All*. Cu
+depozit (de exemplu `WH: 95.0`, `WH2: 30.0`). Pe depozitele setate *Detaliat*, cardul detaliază R / B /
+T / E și rândul **STOC LIBER**. **STOC LIBER** însumează **numai** depozitele setate *Detaliat*.
+În captură, la Șurub M8, `WH2: 30.0` nu intră în stocul liber de 95.0, pentru că WH2 e pe *Toate*. Cu
 un singur depozit în companie, defalcarea nu se afișează.
 
+Rândurile urmează ordinea alfabetică a numelor depozitelor; cu **Stoc în kanban după secvența
+depozitelor** bifată, urmează ordinea din lista **Depozite**. **STOC LIBER** rămâne mereu ultimul.
+
 ![Kanban de produse cu stocul pe depozite](screenshots/14_kanban_stoc_depozite.png)
+
+#### Transferurile care rezervă produsul
+
+1. Deschideți **Inventar → Produse → Produse** și alegeți produsul.
+2. Apăsați butonul **Transferuri rezervate** din bara de sus a formularului.
+
+Butonul arată câte transferuri țin acum o rezervare pe produs. Pe formularul de produs numără
+transferurile tuturor variantelor. Lista deschisă conține numai aceste transferuri. Nu se numără
+transferurile executate, cele anulate și cele fără rezervare. Butonul apare numai la produsele urmărite în stoc și numai pentru
+utilizatorii de stoc.
 
 ### Pasul 14 — Reaprovizionare grupată pe zi
 
 Pe formularul produsului, **⚙ Acțiuni → Reaprovizionare** deschide asistentul standard, completat
-cu câmpul **Grupare**. Câmpul primește automat o referință „Reaprovizionare <cod depozit> <data>", comună
-tuturor reaprovizionărilor din aceeași zi și din același depozit. Astfel, reaprovizionările ajung
-pe un singur transfer, în loc de câte unul pe produs. Câmpul se poate schimba manual.
+cu câmpul **Grupare**. Câmpul primește automat o referință „Reaprovizionare <companie> <cod depozit>
+<data>", comună tuturor reaprovizionărilor din aceeași zi, din același depozit al aceleiași companii.
+Astfel, reaprovizionările ajung pe un singur transfer, în loc de câte unul pe produs. Câmpul se poate
+schimba manual.
 
-O a doua reaprovizionare pentru același produs, pe aceeași referință deja executată, e respinsă.
+Numele companiei face parte din referință pentru că codul depozitului e unic doar în cadrul companiei:
+două companii care au fiecare un depozit cu codul `WH` primesc referințe diferite și nu se blochează
+una pe alta.
+
+O a doua reaprovizionare pentru același produs, în același depozit și aceeași zi, e respinsă dacă
+mutarea primei reaprovizionări e deja executată. Se iau în calcul doar mutările făcute în compania și
+în depozitul din asistent: pe o **Grupare** aleasă manual, o mutare executată în alt depozit sau în
+altă companie nu blochează reaprovizionarea.
 
 ![Asistentul de reaprovizionare cu Grupare](screenshots/15_reaprovizionare_grupare.png)
+
+### Pasul 15 — Anularea unui inventar în desfășurare
+
+Când o numărare trebuie abandonată (comisie greșită, locație numărată din nou de la zero):
+1. Accesați **Inventar → Operații → Ajustări → Documente inventariere** și deschideți documentul
+   **În desfășurare**.
+2. Apăsați **Anulează inventar** și confirmați mesajul de avertizare.
+
+Documentul revine în **Ciornă** și liniile lui se șterg. Odată cu ele, modulul renunță și la
+numărarea scrisă pe cantitățile din stoc (quant-uri) la pornire și la completarea liniilor:
+cantitatea numărată, indicatorul „numărat”, utilizatorul alocat și legătura cu documentul. Stocul
+nu se modifică.
+
+Efectul pe **Inventar → Operații → Ajustări → Inventariere fizică**: produsele din documentul anulat
+nu mai apar în filtrul **Pentru Aplicare** și nu mai au valoare în coloana **Faptic**, deci cantitatea abandonată nu
+mai poate fi aplicată din greșeală de acolo. Pentru o numărare nouă, porniți din nou documentul sau
+completați cantitatea direct în **Inventariere fizică**.
+
+Excepție: dacă același produs, în aceeași locație, este numărat și pe un alt document **În
+desfășurare**, numărarea de pe quant rămâne, pentru că aparține celuilalt document.
+
+![Inventar în desfășurare, cu butonul Anulează inventar](screenshots/16_anulare_inventar.png)
 
 ### Note de monografie și raportare
 
@@ -430,6 +520,8 @@ referă.
 - [ ] Modulul se instalează fără erori; meniul **Documente inventariere** apare sub **Inventar →
       Operații → Ajustări**.
 - [ ] **Pornire inventar** generează linii doar pentru locațiile și produsele filtrate.
+- [ ] **Confirmă stoc** pe un produs cu două loturi în aceeași locație creează un document validat cu
+      două linii, câte una pe lot, fără diferențe.
 - [ ] **Include produsele epuizate** adaugă produsele fără stoc, și cu **Produse** gol (toate
       produsele stocabile ale companiei).
 - [ ] *Implicit zero* pune cantitatea numărată pe 0 pe toate liniile. *Implicit stocul disponibil* o
@@ -451,25 +543,57 @@ referă.
 - [ ] Data notei contabile este data validării. Verificați că inventarul a fost validat în perioada
       corectă.
 - [ ] Un document **În desfășurare** sau **Validat** nu poate fi șters, doar unul în ciornă.
-      **Anulează inventar** readuce documentul în *Ciornă* și îi șterge liniile.
+      **Anulează inventar** (pe un document *În desfășurare*) îl readuce în *Ciornă* și îi șterge
+      liniile. Un document **Validat** nu se anulează și nu se readuce în ciornă: diferențele lui se
+      corectează cu un inventar nou.
+- [ ] După **Anulează inventar** pe un document În desfășurare cu o cantitate numărată (de exemplu
+      12 față de stocul de 10), produsul nu mai apare în filtrul **Pentru Aplicare** din **Inventariere
+      fizică**, coloana **Faptic** e goală și stocul rămâne 10. Pe un produs numărat și pe alt
+      document În desfășurare, numărarea celuilalt document rămâne.
 - [ ] Un utilizator fără grupul „Poate actualiza cantitățile" primește eroare la **Aplică** pe
       **Inventariere fizică**, dacă ajustarea are diferență.
 - [ ] **Notă inventar** apare ca referință pe mișcarea generată și se golește după aplicare.
 - [ ] Unirea refuză documentele nevalidate și cere cel puțin două documente. Cu **Locație** golită,
       documentul rezultat preia locațiile documentelor unite.
+- [ ] Unirea refuză documente din companii diferite, o **Companie** în asistent diferită de compania
+      documentelor și o **Locație** din altă companie. Documentele inițiale rămân. La deschiderea
+      asistentului, **Companie** e compania documentelor selectate.
 - [ ] Pe un produs pe cost mediu, un plus cu **Preț** modificat pe linie intră la acest preț, iar
       costul mediu se recalculează ponderat. Stocul existent nu se reevaluează, iar validarea nu
       creează nicio înregistrare de reevaluare.
+- [ ] Pe un inventar al companiei B, creat cu compania A activă, **Prețul** liniilor (generate sau
+      adăugate manual) este costul produsului din B; la validare, costul produsului din B nu preia
+      costul din A.
 - [ ] Referința notei contabile și a mișcărilor este numele documentului de inventar.
 - [ ] Pe un inventar cu mai multe locații, raportul **Diferențe inventar** arată fiecare minus o
       singură dată, sub locația lui.
+- [ ] Verificare tehnică (din cod sau integrare; modulul nu are un filtru gata făcut): într-o căutare care
+      transmite documentul de inventar, **Diferență** diferită de 0 dă doar liniile cu
+      plus sau minus (pe demo: Șurub M8 și Vopsea albă 5L), iar **Diferență** = 0 doar Diblu 8 mm.
+- [ ] Butonul **Disponibil** apare pe formularul din **Produse din depozit** la un produs cu **Urmărește
+      stocul** bifat și lipsește la un serviciu. Un produs nou creat de acolo are **Tip produs** =
+      **Bunuri** și **Urmărește stocul** bifat.
+- [ ] Cu **Afișează câmpurile de amplasare manuală** bifată, produsul arată **Raft / Rând / Poliță /
+      Cutie**; cu setarea debifată, câmpurile dispar. După actualizarea de la o versiune mai veche de
+      20.0.2.10.16, setarea este bifată; o bază venită de la 19.0.2.10.8 sau mai nou își păstrează setarea.
 - [ ] Kanban-ul de produse arată stocul pe depozite doar cu cel puțin două depozite în companie.
+- [ ] Pe un produs cu stoc, **Transferuri rezervate** crește cu 1 când o livrare rezervă produsul și
+      scade după validarea livrării sau după anularea rezervării. La un serviciu, butonul nu apare.
+- [ ] **Reaprovizionare**: **Grupare** conține numele companiei, codul depozitului și data. Două
+      reaprovizionări din aceeași zi și din același depozit ajung pe același transfer. După ce
+      mutarea e executată, o nouă reaprovizionare a aceluiași produs în același depozit e respinsă.
+      Într-o a doua companie cu un depozit cu același cod, prima reaprovizionare a produsului trece
+      și primește altă **Grupare**.
+- [ ] Cu **Stoc în kanban după secvența depozitelor** bifată, mutarea unui depozit pe primul loc în
+      lista **Depozite** îl aduce primul pe cardul de produs.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare sau Validat | **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge; un document validat nu se șterge |
+| „You can only delete a draft inventory adjustment…" | Ștergere pe un document În desfășurare sau Validat | Un document În desfășurare: **Anulează inventar** îl readuce în Ciornă (liniile se pierd), apoi îl puteți șterge. Un document Validat nu se șterge |
+| „You cannot cancel or reset to draft the validated inventory adjustment(s)…" | Anulare sau readucere în ciornă pe un inventar Validat (de exemplu, printr-o integrare sau prin API) | Inventarul validat rămâne așa; corectați cantitățile cu un inventar nou |
+| După anularea unui inventar, produsul încă apare în **Pentru Aplicare** în Inventariere fizică, cu cantitatea numărată pe documentul anulat | Versiune a modulului mai veche de 20.0.2.10.11, la care anularea nu golea numărarea de pe quant-uri; sau produsul e numărat și pe un alt document În desfășurare | Actualizați modulul; pe quant-urile rămase apăsați **Golește** în Inventariere fizică, nu **Aplică**. Dacă există alt document În desfășurare, numărarea îi aparține acestuia |
 | „There is already one inventory adjustment line for this product…" | Linie duplicată pentru aceeași combinație produs / locație / lot / pachet / proprietar | Corectați cantitatea pe linia existentă |
 | „You can only adjust storable products." | Produs consumabil sau serviciu adăugat pe inventar | Marcați produsul ca stocabil sau scoateți-l din inventar |
 | „You cannot set a negative product quantity in an inventory line…" | Cantitate numărată negativă pe o linie | Corectați cantitatea la 0 sau la valoarea numărată |
@@ -477,13 +601,19 @@ referă.
 | „Utilizatorul dumneavoastră nu poate actualiza cantitățile produselor" | Utilizatorul nu are grupul „Poate actualiza cantitățile" | Adăugați grupul din **Setări → Utilizatori** |
 | „All inventories must be in done state to be merged" | La unire au fost selectate documente nevalidate | Selectați doar documente validate |
 | „You must select at least two inventory documents" | Unire pe un singur document | Selectați cel puțin două documente |
-| „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | A doua reaprovizionare pe aceeași referință zilnică, deja executată | Schimbați **Grupare** sau așteptați ziua următoare |
+| „You can only merge inventories that belong to the same company." | La unire au fost selectate documente din companii diferite | Uniți separat documentele fiecărei companii |
+| „The company of the merged inventory must match the company of the selected inventories." | **Companie** din asistentul de unire diferă de compania documentelor | Alegeți în asistent compania documentelor selectate |
+| „The selected location belongs to a different company." | **Locație** din asistentul de unire aparține altei companii | Alegeți o locație a companiei documentelor sau goliți câmpul |
+| „Reaprovizionarea a fost deja făcută astăzi pentru acest produs și depozit." | Pe referința din **Grupare** există deja o mutare executată pentru același produs, în același depozit și aceeași companie. Mutările altor depozite sau companii nu declanșează mesajul | Schimbați **Grupare** sau așteptați ziua următoare |
+| „Operator neacceptat pe Diferență 'Linie Inventar'…" la **Filtru personalizat...** | Odoo verifică regula fără să transmită documentul de inventar, iar **Diferență** se poate căuta doar într-un document | Folosiți raportul **Diferențe inventar** sau culoarea roșie a liniilor. Filtrul se poate adăuga printr-un modul |
+| „Depozitul pentru poziția Raft / Rând / Poliță / Cutie nu poate fi determinat." | Se salvează o poziție într-o companie care nu are niciun depozit | Creați un depozit pentru companie sau alegeți în selector compania corectă |
+| Câmpurile Raft / Rând / Poliță / Cutie nu apar pe produs | Setarea **Afișează câmpurile de amplasare manuală** este debifată sau firma are un singur depozit | Bifați setarea în **Inventar → Configurare → Setări**, secțiunea **Trasabilitate**. Cu un singur depozit, tabelul pe depozite nu se afișează |
 | Validarea nu produce notă contabilă | Evaluare manuală pe categorie sau lipsa contului de pierderi pe locația de ajustare | Setați evaluarea automatizată și **Cont pierderi** pe **Inventory adjustment** |
 
 ## 10. Capturi de ecran
 
 Capturile (`readme/screenshots/`) se generează automat din `tests/test_screenshots.py`, cu mixinul
-`ScreenshotCase` din `l10n_ro_doc_screenshots` (import defensiv). Sunt în **limba română**, pe
+`ScreenshotCase` din `deltatech_doc_screenshots` (import defensiv). Sunt în **limba română**, pe
 compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din secțiunea 4.
 
 | # | Fișier | Conținut |
@@ -503,6 +633,8 @@ compania **Demo Inventar SRL**, cu planul de conturi RO și datele demo din sec�
 | 13 | `13_confirmare_stoc.png` | Asistentul **Confirmă inventar** |
 | 14 | `14_kanban_stoc_depozite.png` | Kanban de produse cu stocul pe `WH` / `WH2` |
 | 15 | `15_reaprovizionare_grupare.png` | Asistentul de reaprovizionare, cu **Grupare** |
+| 16 | `16_anulare_inventar.png` | Inventarul **Not ok** În desfășurare, cu butonul **Anulează inventar** |
+| 17 | `17_produs_din_depozit.png` | Pasul 12: formularul din **Produse din depozit**, cu butonul **Disponibil** și amplasamentul manual |
 
 Orele din interfață și din PDF pot diferi între capturi: browserul care le generează rulează pe alt
 fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al utilizatorului.
@@ -510,7 +642,7 @@ fus orar decât utilizatorul. Pe o bază reală, ambele apar pe fusul orar al ut
 Regenerare:
 
 ```bash
-./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_stock_inventory,l10n_ro,l10n_ro_doc_screenshots \
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_stock_inventory,l10n_ro,deltatech_doc_screenshots \
     --test-tags=fise_screenshots --stop-after-init --http-port=8987 --gevent-port=8988
 ```
 

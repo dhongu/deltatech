@@ -58,18 +58,20 @@ class TestPrnHttp(HttpCase):
         # Create a dedicated test user to avoid admin MFA/password issues
         Users = self.env["res.users"].with_context(no_reset_password=True)
         group_user = self.env.ref("base.group_user")
+        # Long enough for auth_password_policy, when it is installed in the same database
+        password = "Prn-Test-User-2026"
         Users.create(
             {
                 "name": "PRN Test User",
                 "login": "prn_test",
-                "password": "test",
+                "password": password,
                 "email": "prn_test@example.com",
                 "group_ids": [(6, 0, [group_user.id])],
             }
         )
 
         # Authenticate as the test user to access protected report routes
-        self.authenticate("prn_test", "test")
+        self.authenticate("prn_test", password)
         # Setup similar to TransactionCase
         self.view = self.env["ir.ui.view"].create(
             {

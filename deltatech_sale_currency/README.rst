@@ -16,11 +16,14 @@ Sale Invoice Currency
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sale_currency
     :alt: dhongu/deltatech
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_currency/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2075%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_currency
     :alt: 4 automated tests · 75% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Sale Currency Extension
 =======================
@@ -45,11 +48,35 @@ Key Features
 
    - Converts unit prices from the sales order's currency to the
      invoice's currency during the invoicing process.
-   - Uses the exchange rate valid on the date of the conversion.
+   - Uses the rate of the date the VAT becomes due: the invoice date, or
+     the delivery date when the completed deliveries of all the goods
+     lines are on one earlier day (with ``sale_stock``; the delivered
+     quantity is not compared with the invoiced one). The prices are
+     converted again when the invoice is posted if that date changed,
+     and posting is refused when the rate is missing or too old, unless
+     a rate was typed by hand.
    - Ensures that financial records in the accounting journal reflect
      the correct values in the desired currency.
 
-3. **Cross-Module Integration**:
+3. **Customer Rate on the Invoice**:
+
+   - When the invoice lines come from orders in another currency, the
+     invoice shows a **Customer Rate** row (e.g.
+     ``5.3491 RON per 1 EUR``), filled in with the Odoo rate of the
+     invoice date.
+   - Type another rate (e.g. the one agreed with the customer) and the
+     prices are recomputed at once; changing the invoice date brings
+     back the Odoo rate, with a warning when a typed rate is replaced.
+
+4. **Down Payments**:
+
+   - The final invoice deducts the down payment at the amount of its
+     invoice, without converting it again, and adds a base adjustment
+     line for the difference between the two rates. Post the down
+     payment invoice first: a draft one is deducted too, but without the
+     adjustment line.
+
+5. **Cross-Module Integration**:
 
    - Seamlessly integrates with both the **Sales** and **Accounting**
      modules to ensure a consistent data flow.
@@ -60,7 +87,9 @@ Usage
 1. Create a **Sales Order** using a pricelist in a specific currency
    (e.g., USD).
 2. Ensure a **Sales Journal** with a different currency (e.g., EUR) is
-   associated with the sales order or configured as the default.
+   selected in the **Journal** field of the sales order (Other Info tab,
+   developer mode). When the field is empty, the invoice is in the
+   company currency.
 3. Confirm the sales order and click **Create Invoice**.
 4. The system will automatically convert the product prices from USD to
    EUR based on the current exchange rate and set the invoice's currency
@@ -73,6 +102,46 @@ Usage
 
 Changelog
 =========
+
+20.0.0.1.0 (2026-12-25)
+-----------------------
+
+- Port from 19.0 (19.0.0.1.0 and 19.0.0.2.0). **Customer Rate** on the
+  customer invoices created from orders in another currency: filled in
+  with the Odoo rate, editable while the invoice is a draft; a typed
+  rate reprices the lines from the order.
+- Posting converts the order prices again when the date of the rate
+  changed since the draft; the old and new rate are written in the
+  chatter. A draft shows a warning and a button *Convert again at the
+  current rate*.
+- The rate date is the date the tax becomes due: the invoice date, or
+  the delivery date when all the goods were delivered on one day before
+  the invoice date (needs ``sale_stock``).
+- Posting is refused when no rate applies at that date, or when the
+  latest one is too old (system parameter
+  ``deltatech_sale_currency.max_rate_age_days``, 4 days by default, 0 to
+  disable). In Odoo 20 a rate applies from the day after its date, so
+  the age counts from that day.
+- Final invoice with down payments: the down payment is reversed with
+  the amount of the down payment invoices, not converted again, and a
+  *Base adjustment* line brings the part covered by the down payment to
+  its rate (HG 1/2016, Title VII, point 35 para. (2)), so the down
+  payment account ends at zero. Down payments in another currency than
+  the final invoice are refused. A down payment invoice still in draft
+  is deducted with its current amount.
+- When only a part of the down payment is deducted on an invoice, only
+  that part is adjusted.
+- Drafts made before this version get their prices and down payment line
+  computed again at posting.
+- Prices typed by hand are kept at posting; credit notes keep the prices
+  of the invoice they reverse.
+
+20.0.0.0.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Sale Invoice Currency* (was *Sale Currency*),
+  with the same title on the Apps banner. The technical name
+  ``deltatech_sale_currency`` does not change.
 
 20.0.0.0.2 (2026-10-10)
 -----------------------

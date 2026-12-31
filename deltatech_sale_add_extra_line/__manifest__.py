@@ -4,7 +4,7 @@
 {
     "name": "Sale Add Extra Line",
     "summary": "Add extra lines to sale orders automatically, per product",
-    "version": "20.0.1.6.0",
+    "version": "20.0.1.7.0",
     "category": "Sales",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",

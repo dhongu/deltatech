@@ -3,5 +3,6 @@
   "summary": "SVG icons for your shop categories",
   "icon": "grid",
   "features": ["SVG icon field with live preview", "Icons in the shop top filmstrip", "Icons in the category list"],
-  "lang": "en"
+  "lang": "en",
+  "screenshot": "abstract"
 }

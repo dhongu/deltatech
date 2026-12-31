@@ -35,6 +35,35 @@ class ProductTemplate(models.Model):
     warehouse_loc_ids = fields.One2many("product.warehouse.location", "product_id")
     is_inventory_ok = fields.Boolean("Inventory OK", tracking=True)  # nu are senes daca sunt mai multe locatii
     warehouse_stock = fields.Text(string="Stock/WH", compute="_compute_warehouse_stocks")
+    reserved_picking_count = fields.Integer(string="Reserved Transfers", compute="_compute_reserved_picking_count")
+
+    @api.model
+    def _reserved_move_line_domain(self):
+        # Move lines belonging to a transfer that currently hold a reservation
+        return [
+            ("picking_id", "!=", False),
+            ("state", "in", ("assigned", "partially_available")),
+            ("quantity_product_uom", ">", 0),
+        ]
+
+    def _get_reserved_pickings(self):
+        self.ensure_one()
+        move_lines = self.env["stock.move.line"].search(
+            [("product_id", "in", self.product_variant_ids.ids)] + self._reserved_move_line_domain()
+        )
+        return move_lines.picking_id
+
+    def _compute_reserved_picking_count(self):
+        for template in self:
+            template.reserved_picking_count = len(template._get_reserved_pickings())
+
+    def action_view_reserved_pickings(self):
+        self.ensure_one()
+        pickings = self._get_reserved_pickings()
+        action = self.env["ir.actions.actions"]._for_xml_id("stock.action_picking_tree_all")
+        action["domain"] = [("id", "in", pickings.ids)]
+        action["context"] = {"create": False}
+        return action
 
     def _get_detailed_warehouse_stocks(self, warehouses):
         """Batched stock details for warehouses displayed in 'detailed' mode.
@@ -130,7 +159,12 @@ class ProductTemplate(models.Model):
     def _compute_warehouse_stocks(self):
         display_free_quantity = self.env.context.get("display_free_quantity", False)
         # Consider only warehouses belonging to the current company to avoid multi-company leakage
-        warehouses = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], order="name")
+        by_sequence = (
+            self.env["ir.config_parameter"].sudo().get_bool("deltatech_stock_inventory.kanban_stock_warehouse_sequence")
+        )
+        warehouses = self.env["stock.warehouse"].search(
+            [("company_id", "=", self.env.company.id)], order="sequence, name" if by_sequence else "name"
+        )
         if len(warehouses) == 1:
             # With a single warehouse in the current company, do not display the breakdown
             self.warehouse_stock = False
@@ -196,19 +230,27 @@ class ProductTemplate(models.Model):
                 warehouse_stock_lines.append(self.env._("FREE STOCK") + f": {free_stock}")
             product.warehouse_stock = "\n".join(warehouse_stock_lines)
 
-    @api.depends_context("warehouse", "location")
+    def _get_default_loc_warehouse_id(self):
+        """Warehouse of the shelf position when the context gives none: the same for reading and saving.
+
+        The main warehouse is kept while it belongs to the current company, so that reordering the
+        warehouses does not hide the positions already saved.
+        """
+        main = self.env.ref("stock.warehouse0", raise_if_not_found=False)
+        if main and main.active and main.company_id == self.env.company:
+            return main.id
+        return self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1).id
+
+    @api.depends_context("warehouse", "location", "company")
     def _compute_loc(self):
         warehouse_id = self.env.context.get("warehouse", False)
         location_id = self.env.context.get("location", False)
         if not warehouse_id and location_id:
             if isinstance(location_id, int):
-                # location = self.env["stock.location"].browse(location_id)
-                # warehouse_id = location.warehouse_id.id
-                warehouse = self.env["stock.warehouse"].search([("lot_stock_id", "=", location_id)], limit=1)
-                if warehouse:
-                    warehouse_id = warehouse.id
+                # the warehouse of any sublocation (B02/Stoc/1A/1), not only of the stock location itself
+                warehouse_id = self.env["stock.location"].browse(location_id).warehouse_id.id
         if not warehouse_id:
-            warehouse_id = self.env.ref("stock.warehouse0").id
+            warehouse_id = self._get_default_loc_warehouse_id()
 
         Location = self.env["product.warehouse.location"].sudo()
         for product in self:
@@ -227,25 +269,31 @@ class ProductTemplate(models.Model):
 
     def _inverse_loc(self):
         warehouse_id = self.env.context.get("warehouse", False)
-        if warehouse_id:
-            for product in self:
-                domain = [
-                    ("product_id", "=", product.id),
-                    ("warehouse_id", "=", warehouse_id),
-                ]
-                loc = self.env["product.warehouse.location"].sudo().search(domain)
-                values = {
-                    "loc_rack": product.loc_rack,
-                    "loc_row": product.loc_row,
-                    "loc_shelf": product.loc_shelf,
-                    "loc_case": product.loc_case,
-                    "product_id": product.id,
-                    "warehouse_id": warehouse_id,
-                }
-                if loc:
-                    loc.write(values)
-                else:
-                    self.env["product.warehouse.location"].sudo().create(values)
+        location_id = self.env.context.get("location", False)
+        if not warehouse_id and location_id and isinstance(location_id, int):
+            warehouse_id = self.env["stock.location"].browse(location_id).warehouse_id.id
+        if not warehouse_id:
+            warehouse_id = self._get_default_loc_warehouse_id()
+        if not warehouse_id:
+            raise UserError(self.env._("The warehouse for the Rack/Row/Shelf/Case position cannot be determined."))
+        for product in self:
+            domain = [
+                ("product_id", "=", product.id),
+                ("warehouse_id", "=", warehouse_id),
+            ]
+            loc = self.env["product.warehouse.location"].sudo().search(domain)
+            values = {
+                "loc_rack": product.loc_rack,
+                "loc_row": product.loc_row,
+                "loc_shelf": product.loc_shelf,
+                "loc_case": product.loc_case,
+                "product_id": product.id,
+                "warehouse_id": warehouse_id,
+            }
+            if loc:
+                loc.write(values)
+            else:
+                self.env["product.warehouse.location"].sudo().create(values)
 
     # def write(self, vals):
     #     res = super().write(vals)
@@ -396,6 +444,26 @@ class ProductProduct(models.Model):
     _inherit = "product.product"
 
     is_inventory_ok = fields.Boolean("Inventory OK")
+    reserved_picking_count = fields.Integer(string="Reserved Transfers", compute="_compute_reserved_picking_count")
+
+    def _get_reserved_pickings(self):
+        self.ensure_one()
+        move_lines = self.env["stock.move.line"].search(
+            [("product_id", "=", self.id)] + self.env["product.template"]._reserved_move_line_domain()
+        )
+        return move_lines.picking_id
+
+    def _compute_reserved_picking_count(self):
+        for product in self:
+            product.reserved_picking_count = len(product._get_reserved_pickings())
+
+    def action_view_reserved_pickings(self):
+        self.ensure_one()
+        pickings = self._get_reserved_pickings()
+        action = self.env["ir.actions.actions"]._for_xml_id("stock.action_picking_tree_all")
+        action["domain"] = [("id", "in", pickings.ids)]
+        action["context"] = {"create": False}
+        return action
 
     @api.model
     def get_theoretical_quantity(

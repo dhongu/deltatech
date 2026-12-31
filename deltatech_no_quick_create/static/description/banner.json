@@ -7,5 +7,6 @@
     "Blocks quick-create on every many2one",
     "Create and edit stays available",
     "No Python: importable on Odoo Online"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/02_formular_creare_si_editare.png", "crop": [0, 0, 998]}
 }

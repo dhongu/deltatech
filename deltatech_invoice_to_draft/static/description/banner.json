@@ -1,0 +1,11 @@
+{
+  "title": "Invoice to Draft",
+  "summary": "Restricted reset of journal entries to draft",
+  "icon": "file",
+  "features": [
+    "\"Reset To Draft\" only for an allowed group",
+    "New \"Cancel Entry\" button",
+    "Works on any account move"
+  ],
+  "screenshot": {"file": "static/description/en/04_factura_in_ciorna.png", "crop": [0, 0, 722]}
+}

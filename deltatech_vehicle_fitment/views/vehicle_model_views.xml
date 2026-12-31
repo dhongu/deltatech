@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_vehicle_model_list" model="ir.ui.view">
+        <field name="name">vehicle.model.list</field>
+        <field name="model">vehicle.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="brand_id" />
+                <field name="series_id" optional="show" />
+                <field name="name" />
+                <field name="type_id" optional="show" />
+                <field name="year_from" optional="show" options="{'enable_formatting': false}" />
+                <field name="year_to" optional="show" options="{'enable_formatting': false}" />
+                <field name="attribute_value_ids" widget="many2many_tags" optional="show" />
+            </list>
+        </field>
+    </record>
+    <record id="view_vehicle_model_form" model="ir.ui.view">
+        <field name="name">vehicle.model.form</field>
+        <field name="model">vehicle.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_products" type="object" class="oe_stat_button" icon="inventory_2">
+                            <field name="product_count" widget="statinfo" string="Parts" />
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. Axial-Flow 7120" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="brand_id" />
+                            <field name="series_id" />
+                            <field name="type_id" />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group>
+                            <field name="year_from" options="{'enable_formatting': false}" />
+                            <field name="year_to" options="{'enable_formatting': false}" />
+                            <field name="attribute_value_ids" widget="many2many_tags" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_vehicle_model_search" model="ir.ui.view">
+        <field name="name">vehicle.model.search</field>
+        <field name="model">vehicle.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="complete_name" string="Model" />
+                <field name="brand_id" />
+                <field name="series_id" />
+                <field name="type_id" />
+                <field name="attribute_value_ids" />
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]" />
+                <group>
+                    <filter string="Brand" name="group_brand" context="{'group_by': 'brand_id'}" />
+                    <filter string="Series" name="group_series" context="{'group_by': 'series_id'}" />
+                    <filter string="Vehicle Type" name="group_type" context="{'group_by': 'type_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_vehicle_model" model="ir.actions.act_window">
+        <field name="name">Vehicle Models</field>
+        <field name="res_model">vehicle.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a vehicle model</p>
+            <p>Models are what the customer selects in the shop, e.g. Case IH Axial-Flow 7120 (2008–2013).</p>
+        </field>
+    </record>
+</odoo>

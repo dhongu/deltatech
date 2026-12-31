@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_picking_form_eudr" model="ir.ui.view">
+        <field name="name">stock.picking.form.eudr</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_eudr_statements"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="eco"
+                    invisible="not eudr_required"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">EUDR</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <span
+                    class="badge text-bg-danger"
+                    invisible="eudr_status != 'missing'"
+                >EUDR data missing</span>
+                <span
+                    class="badge text-bg-danger"
+                    invisible="eudr_status != 'problem'"
+                >TRACES problem</span>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="EUDR" name="eudr" invisible="not eudr_required">
+                    <field name="eudr_required" invisible="1" />
+                    <group invisible="picking_type_code != 'incoming'">
+                        <group string="Supplier is the operator">
+                            <field
+                                name="eudr_statement_ids"
+                                nolabel="1"
+                                colspan="2"
+                                readonly="state == 'done'"
+                                context="{'default_partner_id': partner_id, 'default_source': 'received'}"
+                            >
+                                <list editable="bottom">
+                                    <field name="reference" required="1" />
+                                    <field name="verification" />
+                                    <field name="statement_type" optional="hide" />
+                                    <field name="source" column_invisible="True" />
+                                    <field name="partner_id" column_invisible="True" />
+                                    <field name="state" />
+                                    <field name="verify_result" optional="show" />
+                                </list>
+                            </field>
+                        </group>
+                        <group string="We are the operator (production places)">
+                            <field
+                                name="eudr_production_place_ids"
+                                nolabel="1"
+                                colspan="2"
+                                widget="many2many_tags"
+                                readonly="state == 'done'"
+                            />
+                        </group>
+                    </group>
+                    <group string="Statements of the lots">
+                        <field name="eudr_lot_statement_ids" nolabel="1" colspan="2" widget="many2many_tags" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="vpicktree_eudr" model="ir.ui.view">
+        <field name="name">stock.picking.list.eudr</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field
+                    name="eudr_status"
+                    widget="badge"
+                    optional="show"
+                    decoration-danger="eudr_status in ('missing', 'problem')"
+                    decoration-success="eudr_status == 'ok'"
+                    invisible="eudr_status == 'na'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

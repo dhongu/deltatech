@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_task_form2" model="ir.ui.view">
+        <field name="name">project.task.form.business.process</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="business_process_id" invisible="not business_process_id" />
+                <field name="business_process_step_id" invisible="not business_process_step_id" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

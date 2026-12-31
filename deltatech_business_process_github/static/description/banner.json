@@ -1,0 +1,14 @@
+{
+  "title": "Business Process GitHub Sync",
+  "summary": "Share the implementation project with your customer through GitHub",
+  "icon": "clipboard",
+  "features": [
+    "Processes read-only at the customer",
+    "UAT results sent as test files",
+    "Issues and comments as GitHub issues"
+  ],
+  "lang": "en",
+  "edition": "community",
+  "theme": "integrare",
+  "screenshot": "abstract"
+}

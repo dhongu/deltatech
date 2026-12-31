@@ -138,3 +138,15 @@ class TestProductMethods(TransactionCase):
         # Set the single variant to True
         self.product.is_inventory_ok = True
         self.assertTrue(tmpl.variants_is_ok())
+
+    def test_loc_from_sublocation_context(self):
+        # a shelf under the stock location of a second warehouse gives that warehouse's position,
+        # not the one of the default warehouse
+        wh2 = self.env["stock.warehouse"].create({"name": "Cov sub", "code": "CVS"})
+        shelf = self.env["stock.location"].create(
+            {"name": "1A", "usage": "internal", "location_id": wh2.lot_stock_id.id}
+        )
+        template = self.product.product_tmpl_id
+        template.with_context(warehouse=self.warehouse.id).write({"loc_rack": "R1"})
+        template.with_context(warehouse=wh2.id).write({"loc_rack": "R2"})
+        self.assertEqual(template.with_context(location=shelf.id).loc_rack, "R2")

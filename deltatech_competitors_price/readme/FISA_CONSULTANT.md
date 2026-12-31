@@ -61,15 +61,33 @@ produsul și mergeți în tabul **Prețuri concurenți**. Adăugați câte o lin
 
 Salvați produsul.
 
+![Produsul Imprimantă laser monocrom A4, tabul Prețuri concurenți evidențiat, cu coloanele Concurent și URL produs marcate; cinci linii, de la Magazin Alfa la Magazin Omega, ultima încă nepreluată](../static/description/01_produs_tab_preturi_concurenti.png)
+
 ### Pasul 2 — Preluarea prețului
 
 Pe linia concurentului apăsați **Preia**. Odoo descarcă pagina și caută prețul, mai întâi în datele
 structurate ale paginii (informațiile de produs pe care site-urile le publică pentru motoarele de
 căutare), apoi în elementele de preț din pagină. Pe linie se completează:
 - **Ultimul preț** — prețul găsit;
-- **Moneda** — moneda găsită pe pagină, dacă există în Odoo (coloană opțională, ascunsă implicit);
+- **Moneda** — moneda declarată de pagină lângă preț (coloană opțională, ascunsă implicit);
 - **Ultima preluare** — data și ora preluării;
 - **Preluare stare** — „OK” la succes sau motivul eșecului (ex. „Prețul nu a fost găsit pe pagină”).
+
+Regula pentru monedă:
+- moneda se ia doar din aceeași sursă ca prețul: datele structurate ale paginii, metadatele de produs
+  (`product:price:currency` / `og:price:currency`) sau marcajul schema.org (`priceCurrency`);
+- dacă pagina declară o monedă, linia primește acea monedă, chiar dacă înainte avea alta
+  (ex. o linie în RON pe o pagină în EUR trece pe EUR); moneda este găsită și dacă e arhivată în Odoo;
+- dacă pagina declară o monedă care nu există în Odoo, nici arhivată, preluarea este respinsă:
+  **Preluare stare** arată „Monedă necunoscută pe pagină: COD”, iar prețul și moneda anterioare
+  rămân neschimbate;
+- dacă prețul a fost ghicit din elementele paginii (fără metadate) sau pagina nu declară moneda,
+  linia își păstrează moneda pe care o avea.
+
+Coloanele opționale (**Moneda**, **Preluare automată**) se afișează din pictograma de la capătul
+din dreapta al antetului tabelului.
+
+![Tabul Prețuri concurenți cu coloana Moneda afișată: Magazin Alfa 1.149,99 lei în RON cu stare OK, Magazin Beta 229,90 € în EUR cu stare OK și butonul Preia evidențiat, Magazin Delta cu Prețul nu a fost găsit pe pagină, Magazin Gama cu Monedă necunoscută pe pagină: XYZ, păstrând RON; antetele Moneda și Preluare stare sunt evidențiate](../static/description/02_preluare_pret.png)
 
 ### Pasul 3 — Compararea cu prețul propriu
 
@@ -78,8 +96,10 @@ căutare), apoi în elementele de preț din pagină. Pe linie se completează:
 2. **Verificați** că **Preluare stare** este „OK” și că data preluării este recentă; deschideți
    adresa concurentului și confirmați că prețul preluat este prețul real de vânzare (nu un preț vechi,
    un preț redus de pe altă variantă sau rata lunară).
-3. **Treceți mai departe** — comparați cu **Prețul de vânzare** al produsului din tabul
+3. **Treceți mai departe** — comparați cu **Preț vânzare** al produsului din tabul
    **Informații generale** și decideți ajustarea prețului propriu (modulul nu schimbă prețul automat).
+
+![Tabul Informații generale al produsului, cu câmpul Preț vânzare 1.199,00 lei evidențiat, de comparat cu prețurile concurenților](../static/description/03_comparare_pret_propriu.png)
 
 ### Pasul 4 — Marcarea liniilor pentru preluare programată
 
@@ -87,6 +107,8 @@ Bifați **Preluare automată** (coloană opțională, ascunsă implicit) pe lini
 actualizate periodic. Atenție: modulul **nu** include o acțiune programată; bifa doar marchează
 liniile pentru o automatizare care poate fi adăugată ulterior. Până atunci, preluarea se face manual,
 cu **Preia**, linie cu linie.
+
+![Tabul Prețuri concurenți cu coloanele Moneda și Preluare automată afișate; antetul Preluare automată este evidențiat, iar bifa e pusă pe liniile Magazin Alfa și Magazin Beta](../static/description/04_preluare_automata.png)
 
 ### Note de monografie și raportare
 
@@ -99,8 +121,10 @@ Prețurile concurenței sunt doar informative.
 |---|---|---|
 | `product` | fișa produsului (șablon), unde se afișează tabul **Prețuri concurenți** | dependență (manifest) |
 
-Ce este automat: descărcarea paginii, extragerea prețului și a monedei, completarea datei și a
-stării preluării, refuzarea adreselor interne/nepublice.
+Ce este automat: descărcarea paginii, extragerea prețului și a monedei (moneda doar din metadatele
+aceleiași surse ca prețul — date structurate, Open Graph `og:price` / `product:price`, schema.org
+`itemprop`; la prețul ghicit din elementele paginii moneda liniei nu se schimbă), completarea datei
+și a stării preluării, refuzarea adreselor interne/nepublice.
 Ce rămâne manual: introducerea concurenților și a adreselor, lansarea preluării (**Preia**),
 verificarea prețului găsit și decizia de preț.
 
@@ -115,7 +139,12 @@ verificarea prețului găsit și decizia de preț.
 - [ ] O adresă internă (ex. `http://localhost` sau o adresă IP privată) este refuzată, cu motivul
       în **Preluare stare**.
 - [ ] O adresă care nu începe cu `http`/`https` este refuzată.
-- [ ] Moneda liniei se actualizează când pagina publică moneda (ex. RON, EUR).
+- [ ] Moneda liniei se aliniază cu moneda declarată de pagină: o linie în RON preluată de pe o
+      pagină în EUR trece pe EUR (și invers), inclusiv când moneda e arhivată în Odoo.
+- [ ] O pagină care declară o monedă inexistentă în Odoo dă **Preluare stare** = „Monedă
+      necunoscută pe pagină: COD”, iar **Ultimul preț** și **Moneda** anterioare rămân neschimbate.
+- [ ] O pagină fără monedă declarată (sau cu prețul ghicit din elementele paginii) păstrează moneda
+      liniei.
 - [ ] Prețul de vânzare al produsului nu este modificat de preluare.
 
 ## 9. Mesaje de eroare frecvente
@@ -127,15 +156,24 @@ verificarea prețului găsit și decizia de preț.
 | „The product URL must be an http(s) address: …” | Adresa nu începe cu `http://` sau `https://` | Copiați adresa completă din browser |
 | „The product URL points to a non-public address …” / „Cannot resolve the host …” | Adresă internă, privată sau domeniu inexistent | Folosiți adresa publică a site-ului concurentului |
 | Mesaj de eroare HTTP (ex. 403, 404) în **Preluare stare** | Pagina nu mai există sau site-ul blochează cererile automate | Actualizați adresa sau verificați manual prețul |
+| „Monedă necunoscută pe pagină: COD” (în **Preluare stare**) | Pagina declară o monedă care nu există în Odoo, nici arhivată | Activați sau adăugați moneda în lista **Monede** din Odoo, ori verificați manual pagina |
 | „Missing requests/lxml libraries; cannot fetch.” | Bibliotecile Python lipsesc pe server | Instalarea bibliotecilor de către administratorul serverului |
 | Preț greșit (ex. rata lunară sau prețul altui produs) | Pagina nu are date structurate, iar prețul a fost ghicit din elementele paginii | Verificați manual; folosiți adresa exactă a variantei produsului |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text** — nu are capturi de ecran. Pașii din secțiunea 6 descriu ecranele prin
-etichetele lor reale din interfață. Dacă se decide ulterior completarea cu capturi, se rulează
-skill-ul `fisa-screenshots`, care generează imaginile din `tests/test_screenshots.py` (mixinul
-`ScreenshotCase`), în română, iar secțiunile 6 și 10 se actualizează în consecință.
+Capturile (`static/description/`) se generează automat din `tests/test_screenshots.py`, cu mixinul
+`ScreenshotCase` din `deltatech_doc_screenshots` (import defensiv). Sunt în **limba română**, pe
+compania demo „Demo Tehnică de Birou SRL” în RON; aceleași ecrane în engleză stau în
+`static/description/en/`. Prețurile de pe capturi sunt preluate cu metoda reală a modulului, pe
+pagini de test servite fără rețea (adrese `.example`, concurenți fictivi).
+
+| Nr. | Fișier | Ce arată |
+|-----|--------|----------|
+| 1 | `01_produs_tab_preturi_concurenti.png` | Tabul **Prețuri concurenți**, cu coloanele **Concurent** și **URL produs** |
+| 2 | `02_preluare_pret.png` | Rezultatul preluării: preț în RON, preț în EUR, preț negăsit, monedă necunoscută |
+| 3 | `03_comparare_pret_propriu.png` | **Preț vânzare** al produsului, pentru comparație |
+| 4 | `04_preluare_automata.png` | Coloana **Preluare automată**, bifată pe două linii |
 
 ## 11. Observații pentru manual
 

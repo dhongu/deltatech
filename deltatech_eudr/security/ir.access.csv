@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_eudr_hs_code_user,eudr.hs.code user,eudr.hs.code,base.group_user,r,
+access_eudr_hs_code_manager,eudr.hs.code manager,eudr.hs.code,deltatech_eudr.group_eudr_manager,crud,
+access_eudr_production_place_stock,eudr.production.place stock user,eudr.production.place,stock.group_stock_user,cr,
+access_eudr_production_place_manager,eudr.production.place manager,eudr.production.place,deltatech_eudr.group_eudr_manager,crud,
+access_eudr_statement_user,eudr.statement user,eudr.statement,base.group_user,r,
+access_eudr_statement_stock,eudr.statement stock user,eudr.statement,stock.group_stock_user,cr,
+access_eudr_statement_manager,eudr.statement manager,eudr.statement,deltatech_eudr.group_eudr_manager,crud,
+eudr_production_place_company,EUDR production place multi-company,eudr.production.place,,crud,"[('company_id', 'in', company_ids)]"
+eudr_statement_company,EUDR statement multi-company,eudr.statement,,crud,"[('company_id', 'in', company_ids)]"

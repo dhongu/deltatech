@@ -184,6 +184,15 @@ class BusinessProcessImport(models.TransientModel):
                         "module_type": process_data["module_type"],
                     }
                 )
+                if process_data.get("include_durations"):
+                    process.write(
+                        {
+                            "configuration_duration": configuration_duration,
+                            "instructing_duration": instructing_duration,
+                            "data_migration_duration": data_migration_duration,
+                            "testing_duration": testing_duration,
+                        }
+                    )
             self.import_modules(process_data, process)
             self.import_steps(process_data, process)
             self.import_test(process_data, process)
@@ -431,6 +440,10 @@ class BusinessProcessImport(models.TransientModel):
                             "state": test_data["state"],
                         }
                     )
+                process_steps = process.step_ids
+                # existing evaluations already matched in this import, per (test, step): a test may
+                # evaluate the same step more than once, so the n-th occurrence maps to the n-th record
+                matched_step_tests = {}
                 for step_test_data in test_data.get("test_steps") or []:
                     transaction = self.env["business.transaction"]
                     if step_test_data.get("transaction"):
@@ -441,11 +454,12 @@ class BusinessProcessImport(models.TransientModel):
                             transaction = self.env["business.transaction"].create(
                                 {"name": step_test_data["transaction"]}
                             )
-                    step_in_test = self.env["business.transaction"]
-                    if step_test_data["step"]:
-                        step_in_test = self.env["business.process.step"].search(
-                            [("name", "=", step_test_data["step"]), ("process_id", "=", process.id)], limit=1
-                        )
+                    step_in_test = self.env["business.process.step"]._find_for_import(
+                        process_steps,
+                        code=step_test_data.get("step_code"),
+                        name=step_test_data.get("step"),
+                        test_name=step_test_data.get("test") or test_data["name"],
+                    )
                     test_of_step = self.env["business.process.test"]
                     if step_test_data["test"]:
                         test_of_step = self.env["business.process.test"].search(
@@ -458,10 +472,21 @@ class BusinessProcessImport(models.TransientModel):
                         )
                         if not responsible:
                             responsible = self.env["res.partner"].create({"name": step_test_data["responsible"]})
-                    domain = [("name", "=", step_test_data["name"]), ("process_test_id", "=", test_of_step.id)]
-                    step_test = self.env["business.process.step.test"].search(domain, limit=1)
+                    # Identify the existing evaluation by its step, not by its name: the name is
+                    # the step name, so two evaluations of homonymous steps would share it.
+                    key = (test_of_step.id, step_in_test.id)
+                    already_matched = matched_step_tests.setdefault(key, self.env["business.process.step.test"])
+                    step_test = self.env["business.process.step.test"].search(
+                        [
+                            ("process_test_id", "=", test_of_step.id),
+                            ("step_id", "=", step_in_test.id),
+                            ("id", "not in", already_matched.ids),
+                        ],
+                        order="id",
+                        limit=1,
+                    )
                     if not step_test:
-                        self.env["business.process.step.test"].create(
+                        step_test = self.env["business.process.step.test"].create(
                             {
                                 "name": step_test_data["name"],
                                 "process_id": process.id,
@@ -490,6 +515,7 @@ class BusinessProcessImport(models.TransientModel):
                                 "responsible_id": responsible.id,
                             }
                         )
+                    matched_step_tests[key] |= step_test
 
     def do_back(self):
         self.write({"state": "get"})

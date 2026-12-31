@@ -6,5 +6,6 @@
     "Update standard cost on reception",
     "Sync vendor pricelist automatically",
     "Compute sale price via trade markup"
-  ]
+  ],
+  "screenshot": "abstract"
 }

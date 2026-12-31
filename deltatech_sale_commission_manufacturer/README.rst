@@ -16,8 +16,11 @@ Sale Margin Report by Manufacturer
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_sale_commission_manufacturer
     :alt: dhongu/deltatech
+.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_commission_manufacturer
+    :alt: 1 automated test · 100% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 Adds the product manufacturer to the **Sale margin report** (profit
 analysis) of *Sale Commission*: search by manufacturer and **Group By >
@@ -36,6 +39,12 @@ install it from Apps.
 
 Changelog
 =========
+
+20.0.1.0.1 (2026-11-08)
+-----------------------
+
+- Own main image for the Odoo Apps Store (banner), instead of the common
+  Deltatech one.
 
 20.0.1.0.0 (2026-10-22)
 -----------------------

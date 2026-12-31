@@ -386,10 +386,12 @@ Regenerare:
 - De explicat sensul **Cursului furnizor**: lei pentru 1 EUR, exact ca pe factura furnizorului (nu
   cursul invers, EUR pentru 1 leu, pe care Odoo îl afișează pe facturile în EUR). Câmpul arată mereu
   cursul aplicat: cel din Odoo până când se scrie altul.
-- Modulul pune la dispoziție un singur punct de extindere pentru alt curs (de ex. cursul BNR plus un
-  procent convenit cu furnizorul), folosit de module de client; **Cursul furnizor** completat pe
-  factură are prioritate, cu condiția ca modulul de client care extinde metoda să respecte cursul
-  primit.
+- Pentru alt curs implicit (de ex. cursul BNR plus un procent convenit cu furnizorul), un modul de
+  client extinde metoda care calculează cursul pus automat în **Curs furnizor**
+  (`account.move._get_purchase_odoo_rate()`); prețurile se convertesc apoi la cursul din câmp.
+  Conversia prețului (unitatea de măsură și cursul) se face într-o singură metodă,
+  `purchase.order.line._get_invoice_price_unit()`, care aplică întotdeauna cursul primit din
+  **Curs furnizor**.
 
 ---
 

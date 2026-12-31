@@ -60,7 +60,7 @@ Confirmed with real ORM records and a dozen UoM whose relative factor is 12: act
 
 ## [P2] Removing the final goods line leaves its automatic pallet line
 
-**Status:** Open — documented, not fixed.
+**Status:** Fixed in 20.0.1.0.14 (forward-port of #3556). Generated pallet lines are flagged `is_pallet_line`; `_drop_obsolete_pallet_line()` removes them (quantity 0 on a confirmed order), manual pallet lines are kept. Covered by `test_pallet_line_removed_with_last_main_product` and `test_manual_pallet_line_kept`.
 
 **Location:** `models/sale.py:12–23`. Line numbers refer to the reviewed source.
 
@@ -86,7 +86,7 @@ Confirmed on real Odoo new-record onchange objects. The initial pallet was autom
 
 ## [P2] Pallet price cache is not invalidated when its inputs change
 
-**Status:** Open — documented, not fixed.
+**Status:** Fixed in 20.0.1.0.14 (forward-port of #3556). `_compute_pallet_price` declares `@api.depends` on the product price, the pallet product, its price and the minimum quantity. Covered by `test_pallet_price_dependencies`.
 
 **Location:** `models/product_template.py:14–24`. Line numbers refer to the reviewed source.
 

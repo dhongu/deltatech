@@ -1,14 +1,14 @@
 ## Alternative Search Settings
 
-Navigate to **Settings > Inventory** (the setting is injected after the *Units of Measure*
-section) to configure the alternative-code search behaviour:
+Navigate to **Inventory > Configuration > Settings**, section **Products** (the settings are added
+after *Units of Measure & Packagings*), to configure the alternative-code search and the product
+selection list:
 
 | Setting | System Parameter | Default | Effect |
 |---|---|---|---|
 | **Alternative Search** (checkbox) | `alternative.search_name` | disabled | When enabled, product name-search queries also scan alternative codes. |
-| **Alternative Limit** | `alternative.limit` | 10 | Maximum number of extra results returned from the alternative-code search. |
-| **Minimum Length** | `alternative.length_min` | 3 | Minimum number of characters the user must type before the alternative search is triggered. |
-
+| **Alternative Limit** (shown when *Alternative Search* is ticked) | `alternative.limit` | 10 | Maximum number of products added to a selection list by alternative code; 0 means no limit. |
+| **Minimum Length** (shown when *Alternative Search* is ticked) | `alternative.length_min` | 3 | Minimum number of characters typed before the alternative codes are searched. A shorter text cannot use the trigram index and would scan the whole table. |
 | **Code Before Name** | `alternative.dropdown_code_first` | disabled | The product selection list shows `[code] name` instead of the name with the code muted on the right. |
 | **Show Stock in Dropdown** | `alternative.dropdown_show_qty` | disabled | The product selection list shows, muted on the right, the quantity on hand of storable products. |
 

@@ -20,12 +20,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__200_warranty
 #: model:sale.return.cause,name:deltatech_sale_return_cause.cause_200_warranty
 msgid "200% warranty"
-msgstr "Garantia 200%"
+msgstr "Garanția 200%"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_return_cause__active
 msgid "Active"
-msgstr ""
+msgstr "Activ"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_order__return_cause__b2b_return
@@ -37,12 +37,12 @@ msgstr "Retur B2B"
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_return_cause__name
 msgid "Cause"
-msgstr "Cauza"
+msgstr "Cauză"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.actions.server,name:deltatech_sale_return_cause.ir_cron_check_and_update_return_amount_ir_actions_server
 msgid "Check and Update Return Amount"
-msgstr "Verifica si actualizeaza suma returnata"
+msgstr "Verifică și actualizează suma returnată"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_return_cause__create_uid
@@ -64,21 +64,21 @@ msgstr "Nume afișat"
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__does_not_expect
 #: model:sale.return.cause,name:deltatech_sale_return_cause.cause_does_not_expect
 msgid "Does not expect the order"
-msgstr "Nu asteapta comanda"
+msgstr "Nu așteaptă comanda"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_order__return_cause__does_not_fit
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__does_not_fit
 #: model:sale.return.cause,name:deltatech_sale_return_cause.cause_does_not_fit
 msgid "Does not fit"
-msgstr "Nu se potrivesc desi sunt dedicate"
+msgstr "Nu se potrivesc deși sunt dedicate"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_order__return_cause__duplicate_order
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__duplicate_order
 #: model:sale.return.cause,name:deltatech_sale_return_cause.cause_duplicate_order
 msgid "Duplicate order"
-msgstr "Comanda dublata"
+msgstr "Comandă dublată"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__exchange
@@ -102,7 +102,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__sale_team_mistake
 #: model:sale.return.cause,name:deltatech_sale_return_cause.cause_sale_team_mistake
 msgid "Incorrectly advised by Sales"
-msgstr "Consiliat gresit de CC"
+msgstr "Consiliat greșit de CC"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_order__is_return_amount_readonly
@@ -162,7 +162,7 @@ msgstr "Motiv retur"
 #. module: deltatech_sale_return_cause
 #: model_terms:ir.ui.view,arch_db:deltatech_sale_return_cause.view_order_product_search
 msgid "Return Cause (Legacy)"
-msgstr "Motiv retur (Legacy)"
+msgstr "Motiv retur (vechi)"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_order__return_cause_date
@@ -175,7 +175,7 @@ msgstr "Data motiv retur"
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_order__return_cause
 #: model:ir.model.fields,field_description:deltatech_sale_return_cause.field_sale_report__return_cause
 msgid "Return Cause(Legacy)"
-msgstr "Motiv retur"
+msgstr "Motiv retur (vechi)"
 
 #. module: deltatech_sale_return_cause
 #: model:ir.actions.act_window,name:deltatech_sale_return_cause.action_sale_return_cause
@@ -208,4 +208,4 @@ msgstr "Secvență"
 #: model:ir.model.fields.selection,name:deltatech_sale_return_cause.selection__sale_report__return_cause__wrong_shipped
 #: model:sale.return.cause,name:deltatech_sale_return_cause.cause_wrong_shipped
 msgid "Wrongly shipped warehouse"
-msgstr "Expediat gresit depozit"
+msgstr "Expediat greșit depozit"

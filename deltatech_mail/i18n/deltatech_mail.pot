@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:23+0000\n"
-"PO-Revision-Date: 2026-07-31 10:23+0000\n"
+"POT-Creation-Date: 2026-12-25 16:21+0000\n"
+"PO-Revision-Date: 2026-12-25 16:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,7 +23,13 @@ msgstr ""
 #. module: deltatech_mail
 #: model:ir.actions.act_window,name:deltatech_mail.action_mail_body_substitution
 #: model:ir.ui.menu,name:deltatech_mail.menu_email_body_substitution
+#: model_terms:ir.ui.view,arch_db:deltatech_mail.mail_body_substitution_form
 msgid "Body Substitution"
+msgstr ""
+
+#. module: deltatech_mail
+#: model:ir.model,name:deltatech_mail.model_res_config_settings
+msgid "Config Settings"
 msgstr ""
 
 #. module: deltatech_mail
@@ -41,9 +47,9 @@ msgstr ""
 #. module: deltatech_mail
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_body_substitution__display_name
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_mail__display_name
-#: model:ir.model.fields,field_description:deltatech_mail.field_mail_message__display_name
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_substitution__display_name
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:deltatech_mail.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -55,9 +61,9 @@ msgstr ""
 #. module: deltatech_mail
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_body_substitution__id
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_mail__id
-#: model:ir.model.fields,field_description:deltatech_mail.field_mail_message__id
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_substitution__id
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_thread__id
+#: model:ir.model.fields,field_description:deltatech_mail.field_res_config_settings__id
 msgid "ID"
 msgstr ""
 
@@ -79,23 +85,13 @@ msgid "Mail Body Substitution"
 msgstr ""
 
 #. module: deltatech_mail
-#: model:ir.model,name:deltatech_mail.model_mail_substitution
-msgid "Mail Substitution"
-msgstr ""
-
-#. module: deltatech_mail
-#: model:ir.model,name:deltatech_mail.model_mail_message
-msgid "Message"
-msgstr ""
-
-#. module: deltatech_mail
 #: model:ir.model.fields,field_description:deltatech_mail.field_mail_body_substitution__name
 msgid "Name"
 msgstr ""
 
 #. module: deltatech_mail
 #: model:ir.model,name:deltatech_mail.model_mail_mail
-msgid "Outgoing Mails"
+msgid "Outgoing Mail"
 msgstr ""
 
 #. module: deltatech_mail
@@ -109,8 +105,10 @@ msgid "Related Document Model"
 msgstr ""
 
 #. module: deltatech_mail
-#: model:ir.model,website_form_label:deltatech_mail.model_mail_mail
-msgid "Send an E-mail"
+#: model_terms:ir.ui.view,arch_db:deltatech_mail.res_config_settings_view_form_deltatech_mail
+msgid ""
+"Send the messages and the queued emails from the email address of the "
+"author's company."
 msgstr ""
 
 #. module: deltatech_mail
@@ -139,7 +137,12 @@ msgstr ""
 
 #. module: deltatech_mail
 #. odoo-python
-#: code:addons/deltatech_mail/models/mail_mail.py:0
-#: code:addons/deltatech_mail/models/mail_message.py:0
+#: code:addons/deltatech_mail/models/mail_thread.py:0
 msgid "Unable to post message, please configure the company's email address."
+msgstr ""
+
+#. module: deltatech_mail
+#: model:ir.model.fields,field_description:deltatech_mail.field_res_config_settings__use_company_email
+#: model_terms:ir.ui.view,arch_db:deltatech_mail.res_config_settings_view_form_deltatech_mail
+msgid "Use Company Email"
 msgstr ""

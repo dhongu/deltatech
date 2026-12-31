@@ -4,13 +4,15 @@
         <field name="name">payment.forecast.tree</field>
         <field name="model">payment.forecast</field>
         <field name="arch" type="xml">
-            <list edit="1" create="1" import="1">
-                <field name="partner_id" />
-                <field name="move_id" />
-                <field name="move_date" />
-                <field name="move_due_date" />
-                <field name="move_amount" />
-                <field name="move_amount_residual" />
+            <list create="0" edit="0">
+                <field name="partner_id" width="180px" />
+                <field name="move_id" width="150px" />
+                <field name="move_type" width="140px" />
+                <field name="move_date" width="110px" />
+                <field name="move_due_date" width="130px" />
+                <field name="move_amount" width="130px" />
+                <field name="move_amount_residual" width="150px" />
+                <field name="payment_amount_forecasted" width="150px" />
             </list>
         </field>
     </record>
@@ -20,8 +22,8 @@
         <field name="arch" type="xml">
             <search string="Forecast">
                 <field name="days" string="Days" />
-                <filter name="move_type_out" string="Outgoinig" domain="[('move_type', '=', 'outgoing')]" />
-                <filter name="move_type_in" string="Incoming" domain="[('move_type', '=', 'incoming')]" />
+                <filter name="move_type_out" string="Customer receipts" domain="[('move_type', '=', 'outgoing')]" />
+                <filter name="move_type_in" string="Vendor payments" domain="[('move_type', '=', 'incoming')]" />
                 <group>
                     <filter string="Days" name="group_by_days" context="{'group_by':'days'}" />
                     <filter string="Move type" name="group_by_move_type" context="{'group_by':'move_type'}" />

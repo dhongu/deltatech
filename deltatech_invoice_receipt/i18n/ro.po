@@ -62,6 +62,19 @@ msgid "The stock transfer cannot be validated!"
 msgstr "Solicitarea de transfer nu poate fi validată!"
 
 #. module: deltatech_invoice_receipt
+#. odoo-python
+#: code:addons/deltatech_invoice_receipt/models/account_invoice.py:0
+#, python-format
+msgid ""
+"Products already on a linked purchase order: %(products)s. Match the bill "
+"lines to the existing order lines before posting. For additional quantities, "
+"update the purchase order first."
+msgstr ""
+"Produse aflate deja pe o comandă de achiziție asociată: %(products)s. "
+"Asociați liniile facturii cu liniile existente ale comenzii înainte de postare. "
+"Pentru cantități suplimentare, actualizați mai întâi comanda."
+
+#. module: deltatech_invoice_receipt
 #: model:ir.model,name:deltatech_invoice_receipt.model_stock_picking
 msgid "Transfer"
 msgstr ""

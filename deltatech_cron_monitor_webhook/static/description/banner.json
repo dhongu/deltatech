@@ -2,5 +2,6 @@
   "title": "Cron Monitor Webhook",
   "summary": "Trigger Odoo cron jobs via secure webhooks",
   "icon": "gear",
-  "features": ["Per-cron webhook activation", "Secure global access token", "Trigger & status endpoints"]
+  "features": ["Per-cron webhook activation", "Secure global access token", "Trigger & status endpoints"],
+  "screenshot": "abstract"
 }

@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0+e\n"
+"Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-31 10:25+0000\n"
-"PO-Revision-Date: 2026-07-31 10:25+0000\n"
+"POT-Creation-Date: 2026-12-10 16:25+0000\n"
+"PO-Revision-Date: 2026-12-10 16:25+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,14 +16,23 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_website_city
-#: model_terms:ir.ui.view,arch_db:deltatech_website_city.address_form_fields
-msgid "<option value=\"\">City...</option>"
+#: model:ir.module.module,summary:base.module_deltatech_website_city
+msgid "Choose the city from a list in eCommerce and portal addresses"
 msgstr ""
 
 #. module: deltatech_website_city
 #: model:ir.model.fields,field_description:deltatech_website_city.field_res_country_state__city_ids
-#: model_terms:ir.ui.view,arch_db:deltatech_website_city.address_form_fields
 msgid "City"
+msgstr ""
+
+#. module: deltatech_website_city
+#: model:ir.model,name:deltatech_website_city.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: deltatech_website_city
+#: model:ir.model,name:deltatech_website_city.model_res_country
+msgid "Country"
 msgstr ""
 
 #. module: deltatech_website_city
@@ -32,12 +41,21 @@ msgid "Country state"
 msgstr ""
 
 #. module: deltatech_website_city
+#: model:ir.model,website_form_label:deltatech_website_city.model_res_partner
+msgid "Create a Customer"
+msgstr ""
+
+#. module: deltatech_website_city
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country__display_name
 #: model:ir.model.fields,field_description:deltatech_website_city.field_res_country_state__display_name
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_partner__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: deltatech_website_city
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_country__id
 #: model:ir.model.fields,field_description:deltatech_website_city.field_res_country_state__id
+#: model:ir.model.fields,field_description:deltatech_website_city.field_res_partner__id
 msgid "ID"
 msgstr ""
 
@@ -45,4 +63,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/deltatech_website_city/controller/portal.py:0
 msgid "The selected city is not served by the chosen delivery method."
+msgstr ""
+
+#. module: deltatech_website_city
+#: model:ir.module.module,shortdesc:base.module_deltatech_website_city
+msgid "Website City"
 msgstr ""

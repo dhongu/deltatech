@@ -92,3 +92,12 @@ class TestStockOrderpointQtyMultiple(TransactionCase):
             12,
             "Native replenishment_uom_id must be respected when qty_multiple is unset",
         )
+
+    def test_to_order_recomputed_when_multiple_changes(self):
+        """#3855: changing only the multiple recomputes the stored "To Order"."""
+        orderpoint = self._make_orderpoint(qty_multiple=0, product_max_qty=7, product_min_qty=7)
+        self.assertEqual(orderpoint.qty_to_order_computed, 7)
+        orderpoint.qty_multiple = 5
+        self.assertEqual(orderpoint.qty_to_order_computed, 5)
+        orderpoint.qty_multiple = 4
+        self.assertEqual(orderpoint.qty_to_order_computed, 4)

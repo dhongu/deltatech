@@ -19,9 +19,9 @@ Sale Team Access Control
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_sale_team/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_sale_team
-    :alt: 9 automated tests · 100% code coverage
+    :alt: 10 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -60,6 +60,18 @@ the same user still applies.
 
 Changelog
 =========
+
+20.0.1.0.6 (2026-12-25)
+-----------------------
+
+- Fix: the *User: All Documents* group no longer replaces its implied
+  groups with *Team Manager*; it only adds *Team Manager* to them. On
+  existing databases, the update restores the standard implied group
+  *User: Own Documents Only*.
+- Fix: the *Personal Partners* access now lets a salesperson see the
+  contacts they follow. It used to compare follower subscription ids
+  with the partner id of the user. The update also corrects the
+  customized copies of this access.
 
 20.0.1.0.5 (2026-11-11)
 -----------------------

@@ -1,3 +1,17 @@
+## 20.0.0.0.10 (2026-12-24)
+
+- **Fix: an unprocessed transfer no longer blocks the validation of the whole batch.**
+  If a transfer had reserved quantities that were not picked, plus a line with zero
+  quantity still marked as picked, **Validate** stopped with the zero quantity error,
+  even if the other transfers were processed. Now the processed transfers are validated.
+  The unprocessed transfer is removed from the batch and stays open with its reserved
+  quantities. A batch with no processed transfer is still blocked, as before.
+
+## 20.0.0.0.9 (2026-12-11)
+
+- The **Add to batch** button on the transfer form is now hidden when the transfer is already in a
+  batch or is Done/Cancelled (the visibility condition was inverted) (#3831).
+
 ## 20.0.0.0.8 (2026-10-22)
 
 - Listed on Odoo Apps as *Batch Transfer Extension* (was *Batch Transfer*). The technical name `deltatech_batch_transfer` does not change.

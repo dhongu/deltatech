@@ -1,0 +1,250 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_website_floating_widgets
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 05:29+0000\n"
+"PO-Revision-Date: 2026-12-03 05:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__active
+msgid "Active"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__alternate_email
+msgid "At"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__background_color
+msgid "Background Color"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__button_shape
+msgid "Button Shape"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__button_shape__circle
+msgid "Circle"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__chat_bubble
+msgid "Comment"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__forum
+msgid "Comments"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model_terms:ir.actions.act_window,help:deltatech_website_floating_widgets.website_floating_widget_action
+msgid "Create a new floating widget"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__display_on_desktop
+msgid "Display on Desktop"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__display_on_mobile
+msgid "Display on Mobile"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__mail
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__email
+msgid "Email"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__priority_high
+msgid "Exclamation"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__open_in_new
+msgid "External Link"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_facebook
+msgid "Facebook"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.actions.act_window,name:deltatech_website_floating_widgets.website_floating_widget_action
+#: model:ir.ui.menu,name:deltatech_website_floating_widgets.menu_website_floating_widget
+msgid "Floating Widgets"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__public
+msgid "Globe"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__id
+msgid "ID"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__icon
+msgid "Icon"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__info
+msgid "Info"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_instagram
+msgid "Instagram"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__link
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__link
+msgid "Link"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_linkedin
+msgid "LinkedIn"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__location_on
+msgid "Map Marker"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__name
+msgid "Name"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__new_tab
+msgid "Open in new tab"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__phone
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__phone
+msgid "Phone"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__icon_preview
+msgid "Preview"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__question_mark
+msgid "Question"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__button_shape__rounded
+msgid "Rounded"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__search
+msgid "Search"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__share
+msgid "Share"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__button_shape__square
+msgid "Square"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__text_color
+msgid "Text Color"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_tiktok
+msgid "TikTok"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_x
+msgid "X (Twitter)"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields,field_description:deltatech_website_floating_widgets.field_website_floating_widget__type
+msgid "Type"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__type__url
+msgid "URL"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__person
+msgid "User"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model,name:deltatech_website_floating_widgets.model_website_floating_widget
+msgid "Website Floating Widget"
+msgstr ""
+
+#. module: deltatech_website_floating_widgets
+#: model:ir.model.fields.selection,name:deltatech_website_floating_widgets.selection__website_floating_widget__icon__oi_whatsapp
+msgid "WhatsApp"
+msgstr ""

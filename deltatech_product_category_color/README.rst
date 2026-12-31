@@ -19,15 +19,34 @@ Product Category Colors
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_product_category_color/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_product_category_color
-    :alt: 3 automated tests · 100% code coverage
+    :alt: 4 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
-- Features:
+In a busy warehouse, operators want to see at a glance what kind of
+goods a transfer holds. This module gives every product category a color
+and shows the categories of each transfer as colored tags on its Kanban
+card.
 
-  - Add color in product category
+- **Category color**: The product category form gets a color picker,
+  labeled *Color Index*. A new category starts with a random color index
+  between 1 and 11.
+- **Colored tags on transfers**: Each card of the transfers Kanban view
+  shows, after the state, one tag for each category of the products in
+  the transfer, in the color of the category.
+- **Taken from the moves**: The categories come from the stock moves of
+  the transfer, not from its move lines, so a transfer that is not
+  reserved yet shows them too. Cancelled moves are ignored.
+- **Always current**: The tags are computed, not stored. They follow
+  changes to the moves, their states and the category of a product, and
+  a changed color applies to every card.
+
+The module depends on ``product`` and ``stock``. It changes only the
+Kanban view of transfers: the list and the form of a transfer stay as
+they are. The color is a display setting and has no effect on stock or
+accounting.
 
 **Table of contents**
 
@@ -36,6 +55,34 @@ Product Category Colors
 
 Changelog
 =========
+
+20.0.1.0.5 (2026-12-17)
+-----------------------
+
+- Apps Store page: a fuller description (what the module does, the
+  problem it solves, its main functions, dependencies and limits). No
+  change in behavior.
+- Docs: screenshots of the flow in the consultant sheet.
+
+20.0.1.0.4 (2026-12-04)
+-----------------------
+
+- Test: the view arch is read as text even when another installed module
+  (e.g. ``l10n_ro_config``) returns it as bytes.
+
+20.0.1.0.3 (2026-10-22)
+-----------------------
+
+- Listed on Odoo Apps as *Product Category Colors* (was *Products
+  Category Color*). The technical name
+  ``deltatech_product_category_color`` does not change.
+
+20.0.1.0.2 (2026-10-15)
+-----------------------
+
+- ``stock.picking.categ_ids`` is computed from the moves (not cancelled)
+  instead of the move lines: transfers that are not reserved yet have no
+  move lines, so they showed no category. Tests added.
 
 20.0.1.0.1 (2026-10-02)
 -----------------------

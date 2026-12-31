@@ -369,3 +369,9 @@ msgstr ""
 #: code:addons/deltatech_mrp_simple/models/mrp_simple.py:0
 msgid "You need at least one final product"
 msgstr ""
+
+#. module: deltatech_mrp_simple
+#. odoo-python
+#: code:addons/deltatech_mrp_simple/models/sale_order.py:0
+msgid "There is no simple production linked to this sale order."
+msgstr ""

@@ -7,5 +7,6 @@
     "Convertible units on purchase documents",
     "Safe vendor unit on pricelist lines",
     "No per-product reconfiguration"
-  ]
+  ],
+  "screenshot": "abstract"
 }

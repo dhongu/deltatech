@@ -92,6 +92,11 @@ def load_manifests():
                 # selection: report it and treat the addon as dependency-less.
                 print(f"::warning file={path}::unreadable manifest: {err}", file=sys.stderr)
                 manifests[entry] = {}
+        if not manifests[entry].get("installable", True):
+            # Retired addon: manifestoo (oca_* scripts) skips uninstallable
+            # addons and aborts when one is passed in INCLUDE.
+            print(f"Uninstallable addon {entry} left out of the test selection.")
+            del manifests[entry]
     return manifests
 
 

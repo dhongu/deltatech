@@ -20,13 +20,12 @@ class ProductImage(models.Model):
                 self.name = self.name.split("/")[-1]
                 self.image_1920 = data
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        vals_list = [self.env["product.template"]._url_image_vals(dict(vals), "name") for vals in vals_list]
+        return super().create(vals_list)
+
     def write(self, vals):
         if "name" in vals:
-            image_file_name = vals["name"]
-            parsed_url = urlparse(image_file_name or "")
-            if parsed_url.scheme:
-                data = self.product_tmpl_id._load_image_from_url(image_file_name)
-                if data:
-                    vals["name"] = image_file_name.split("/")[-1]
-                    vals["image_1920"] = data
+            vals = self.env["product.template"]._url_image_vals(dict(vals), "name")
         return super().write(vals)

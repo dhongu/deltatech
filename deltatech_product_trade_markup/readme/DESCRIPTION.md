@@ -9,10 +9,11 @@ and *Cost*. It is shared by all the variants of a product, and its changes
 are logged in the product chatter.
 
 **Base for other modules.** The field is used by the Terrabit module
-`deltatech_purchase_price`, which recomputes the sales price from the last
-purchase price and the trade markup and offers a wizard to set the markup on
-several products at once. Install that module if you want the sales price to
-follow the markup automatically.
+`deltatech_purchase_price`, which offers a wizard to set the markup on several
+products at once. When its *Update list price* setting is enabled (Purchase →
+Configuration → Settings), it also recomputes the sales price from the last
+purchase price and the trade markup. Install that module and enable the setting
+if you want the sales price to follow the markup automatically.
 
 ## Limitations
 

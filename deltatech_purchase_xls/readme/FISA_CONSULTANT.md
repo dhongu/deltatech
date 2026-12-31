@@ -61,38 +61,60 @@ Date minime pentru demo:
 Pregătiți fișierul `.xlsx` cu datele pe prima foaie. Ordinea coloanelor trebuie să corespundă
 câmpului **Campuri** din fereastra de import; implicit:
 `product_code,default_code,product_name,quantity,price,uom_name` (cod furnizor, cod intern,
-denumire, cantitate, preț, unitate de măsură). Rândurile fără cod furnizor (prima coloană) sunt
-ignorate. Cel mai simplu este să porniți de la un fișier exportat de modul (pasul 5).
+denumire, cantitate, preț, unitate de măsură). Un rând are nevoie de cel puțin un cod: codul
+furnizorului sau codul intern; rândurile fără niciun cod sunt ignorate. Cel mai simplu este să porniți de la un fișier exportat de modul (pasul 5).
+
+![Fișierul Excel al furnizorului, cu antetul Cod furnizor, Cod intern, Denumire, Cantitate, Preț, UM și trei rânduri; ultimul rând, Balama aparentă, are doar codul intern BAL-35 și se importă după el](../static/description/01_fisier_excel.png)
 
 ### Pasul 2 — Deschiderea importului pe cererea de ofertă
 
 Accesați **Achiziții → Comenzi → Cereri de ofertă** și deschideți o cerere de ofertă în starea
-„CdO”. Din meniul **Acțiuni** (rotița din antetul formularului) alegeți **Import linie achizitie**.
-Se deschide fereastra **Import linii achizitie**. Dacă cererea a fost deja trimisă sau confirmată,
-apare mesajul „Comanda este in starea …” și importul nu este permis.
+„CdO”. Din meniul **Acțiuni** (butonul ⋮ de lângă numărul cererii de ofertă) alegeți
+**Import linie achizitie**. Se deschide fereastra cu același nume. Dacă cererea a fost deja trimisă sau confirmată,
+apare mesajul „Comanda este in starea …” (cu codul tehnic al stării, de exemplu `sent` sau
+`purchase`) și importul nu este permis.
+
+![Cererea de ofertă în starea CdO, cu meniul Acțiuni (⋮) deschis și opțiunea Import linie achizitie evidențiată, sub Tipăriți, Duplicare și Șterge](../static/description/02_cerere_oferta_actiuni.png)
 
 ### Pasul 3 — Alegerea fișierului și a opțiunilor
 
 În fereastră completați:
 - **File** — fișierul `.xlsx`;
 - **Campuri** — lista coloanelor, în ordinea din fișier (lăsați valoarea implicită pentru un fișier
-  exportat de modul; scoateți `default_code` dacă fișierul are 5 coloane);
+  exportat de modul; scoateți `default_code` dacă fișierul are 5 coloane). Textul afișat deasupra în
+  fereastră enumeră doar 5 coloane, fără `default_code`: contează valoarea din **Campuri**;
 - **Rand antet** — bifați dacă primul rând conține titlurile coloanelor (se sare peste el);
 - **Creare produs lipsa** — bifați pentru a crea automat produsele care nu se găsesc (produs
-  stocabil, cu prețul de furnizor și codul furnizorului din fișier); nebifat, un cod negăsit oprește
-  importul;
+  stocabil, cu prețul de furnizor și codul furnizorului din fișier, plus codul intern al rândului ca
+  **Referință internă** dacă fișierul are coloana de cod intern; fără unitate de măsură în fișier sau
+  cu o unitate necunoscută, produsul primește unitatea „Units”); nebifat, un cod negăsit oprește importul;
 - **Is amount** — bifați dacă coloana de preț conține **valoarea totală** a liniei; prețul unitar se
-  calculează ca valoare / cantitate;
-- **Cauta dupa cod intern** — bifați pentru a căuta și după **Referința internă** a produsului când
-  codul furnizorului nu e găsit.
+  calculează ca valoare / cantitate; un rând cu cantitate zero și valoare nenulă oprește importul;
+- **Cauta dupa cod intern** — bifați pentru a căuta valoarea din coloana codului furnizorului și
+  printre **Referințele interne** ale produselor, când nu e găsită ca cod de furnizor.
+
+Dacă fișierul are coloana de cod intern (`default_code`), produsul se caută automat și după ea când
+codul furnizorului lipsește sau nu e găsit, indiferent de bifa **Cauta dupa cod intern**. Astfel,
+un fișier exportat se reimportă complet, inclusiv rândurile produselor fără cod de furnizor.
+
+Un rând cu prețul gol sau text este sărit fără mesaj, cu sau fără **Is amount**; ca prețul să vină
+din lista de prețuri a furnizorului, scoateți `price` din **Campuri**; o cantitate
+goală sau text oprește importul cu numărul rândului.
 
 Apăsați **Aplica**.
+
+![Fereastra Import linie achizitie peste cererea de ofertă: fișierul oferta_furnizor.xlsx încărcat în File, lista implicită de coloane în Campuri, Rand antet bifat, celelalte opțiuni nebifate și butonul Aplica evidențiat](../static/description/03_fereastra_import.png)
 
 ### Pasul 4 — Verificarea liniilor importate
 
 Fereastra se închide, iar liniile apar pe cererea de ofertă, cu produsul, cantitatea, prețul unitar,
 unitatea de măsură și taxele de achiziție ale produsului. Dacă denumirea din fișier diferă de numele
-produsului, ea apare ca descriere a liniei.
+afișat al produsului (cu referința internă între paranteze drepte), ea apare ca descriere sub produs;
+altfel linia arată doar produsul. Pentru că numele afișat include referința internă, denumirea
+apare de obicei și sub produs, ca în captură.
+
+![Tabul Produse al cererii de ofertă cu cele trei linii importate: Dulap arhivă 5,00 la 815,00, Placă PAL 18 mm 40,00 la 92,50 și Balama aparentă 120,00 la 3,20, toate cu TVA 21%; denumirea din fișier apare sub produs, iar totalul este 9.872,39 lei](../static/description/04_linii_importate.png)
+
 1. **Găsiți** liniile noi în tabul **Produse** al cererii de ofertă.
 2. **Verificați** numărul de linii față de numărul de rânduri cu cod din fișier, prețul unitar (mai
    ales dacă ați folosit **Is amount**) și unitatea de măsură; verificați produsele create automat
@@ -102,14 +124,19 @@ produsului, ea apare ca descriere a liniei.
 ### Pasul 5 — Exportul liniilor în Excel
 
 Pe formularul comenzii (sau în lista de comenzi, după ce bifați una sau mai multe comenzi) deschideți
-meniul **Tipăriți** și alegeți **Export linii achizitie**. În fereastra **Export linie achizitie**
+meniul **Tipăriți** și alegeți **Export linii achizitie**. În fereastra **Export linii achizitie**
 apăsați **Aplica**. Apare mesajul „Export complet” cu fișierul `purchase_order.xlsx`, pe care îl
 descărcați din link; închideți fereastra cu **Exit**.
+
+![Fereastra Export linii achizitie în starea Export complet, cu linkul de descărcare purchase_order.xlsx evidențiat și butonul Exit](../static/description/05_export_complet.png)
 
 Fișierul are foaia „Order Lines” cu coloanele **Code** (codul furnizorului), **Internal Code**
 (referința internă), **Name** (denumirea de la furnizor, dacă există, altfel numele produsului),
 **Qty**, **Price** și **Unit of Measure**, câte un rând pentru fiecare linie a fiecărei comenzi
 selectate.
+
+![Fișierul purchase_order.xlsx exportat: coloanele Code, Internal Code, Name, Qty, Price și Unit of Measure; Balama aparentă are coloana Code goală, pentru că furnizorul nu are cod propriu pentru ea, iar unitatea este Unități](../static/description/06_fisier_exportat.png)
+
 1. **Găsiți** în fișier rândurile fiecărei comenzi exportate.
 2. **Verificați** că numărul de rânduri este egal cu numărul de linii al comenzilor și că acolo unde
    furnizorul are cod propriu, coloana **Code** este completată.
@@ -118,16 +145,24 @@ selectate.
 ### Pasul 6 — Actualizarea liniilor existente din lista „Order lines”
 
 Pe formularul comenzii apăsați butonul inteligent **Order lines**. Se deschide lista liniilor comenzii
-(**Comandă de achiziție**, **Produs**, cantitate, **Preț unitar**). Din această listă puteți folosi
-importul standard Odoo (din rotița listei) pentru a actualiza liniile:
+(**Referință comandă**, **Produs**, cantitate, **Preț unitar**). Din această listă puteți folosi
+importul standard Odoo (meniul ⋮ de lângă titlul listei → **Importă**) pentru a actualiza liniile:
 - dacă comanda are deja linii, fiecare rând din fișier este asociat liniei existente cu același
   produs (produsul se recunoaște după codul dintre paranteze drepte `[COD]` sau după nume), iar
-  rândurile cu produse care nu sunt pe comandă sunt ignorate;
+  rândurile cu produse care nu sunt pe comandă sunt ignorate; când mai multe linii au același
+  produs, rândurile se asociază în ordine, câte unul pe fiecare linie, iar un rând rămas fără linie
+  liberă este ignorat;
 - dacă comanda nu are linii, rândurile se adaugă ca linii noi pe comandă.
 
-Atenție: în versiunea curentă, un rând cu produs necunoscut poate face ca rândul următor să fie
-sărit (vezi [dhongu/deltatech#3819](https://github.com/dhongu/deltatech/issues/3819)); verificați
-liniile după import.
+Comanda se ia din butonul **Order lines** sau, dacă lista a fost deschisă altfel (de exemplu o listă
+de linii de achiziție fără comandă în context), din coloana de comandă a fișierului: numărul comenzii
+(coloana **Referință comandă**), ID-ul extern sau ID-ul din baza de date. Coloana se folosește
+numai când toate rândurile indică aceeași comandă existentă; altfel rândurile trec prin importul
+standard, fără asocierea pe produs. Coloana **Produs** trebuie mapată pe numele sau codul
+produsului (nu pe ID-ul extern), altfel rândurile nu se asociază liniilor existente. Fiecare rând al fișierului este verificat, inclusiv cel aflat
+după un rând ignorat.
+
+![Lista Purchase Order Lines a comenzii, cu coloanele Referință comandă, Produs, Cantitatea totală și Preț unitar pentru cele trei linii, și meniul ⋮ deschis cu opțiunea Importă evidențiată](../static/description/07_lista_linii_comanda.png)
 
 ### Note de monografie și raportare
 
@@ -151,35 +186,65 @@ create.
 
 - [ ] **Import linie achizitie** apare în meniul **Acțiuni** al cererii de ofertă.
 - [ ] Pe o comandă trimisă sau confirmată, importul este refuzat cu „Comanda este in starea …”.
-- [ ] Un fișier exportat de modul se poate reimporta cu valoarea implicită a câmpului **Campuri**.
+- [ ] Un fișier exportat de modul se poate reimporta cu valoarea implicită a câmpului **Campuri**,
+      inclusiv rândurile produselor fără cod de furnizor (coloana **Code** goală).
 - [ ] Cu **Rand antet** bifat, primul rând nu devine linie de comandă.
 - [ ] Produsele se găsesc după codul furnizorului comenzii; cu **Cauta dupa cod intern**, și după
-      referința internă.
+      referința internă; un rând doar cu cod intern (coloana `default_code`) este importat.
 - [ ] Un cod negăsit oprește importul cu „Produsul … nu a fost gasit”; cu **Creare produs lipsa**,
-      produsul se creează, cu preț de furnizor.
-- [ ] Cu **Is amount**, prețul unitar = valoare / cantitate.
+      produsul se creează, cu preț de furnizor, cu codul intern al rândului ca referință internă și,
+      fără unitate în fișier sau cu o unitate necunoscută, cu unitatea „Units”.
+- [ ] Cu **Is amount**, prețul unitar = valoare / cantitate; o cantitate zero cu valoare nenulă
+      oprește importul cu numărul rândului.
+- [ ] O cantitate care nu e număr oprește importul cu mesajul „Rândul …: cantitatea … nu este un
+      număr.”
 - [ ] **Export linii achizitie** (meniul **Tipăriți**) produce `purchase_order.xlsx` cu cele 6
       coloane, pentru una sau mai multe comenzi.
-- [ ] Butonul **Order lines** deschide lista liniilor comenzii.
+- [ ] Un rând cu prețul gol sau text este sărit (și cu **Is amount**); fără `price` în **Campuri**,
+      prețul vine din lista de prețuri a furnizorului.
+- [ ] Butonul **Order lines** deschide lista liniilor comenzii; un import cu un rând necunoscut urmat
+      de un produs al comenzii actualizează linia acelui produs.
+- [ ] Două linii cu același produs primesc, în ordine, câte un rând din fișier.
 
 ## 9. Mesaje de eroare frecvente
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |-----------------|-----------------|-----------|
+| „Fișierul nu conține rânduri de importat.” | Fișierul e gol sau are doar rândul de antet | Verificați foaia (se citește doar prima foaie) |
+| „Rândul …: cantitatea „…” nu este un număr.” | Celula de cantitate conține text | Corectați rândul indicat |
+| „Rândul …: prețul unitar nu poate fi calculat din valoarea … deoarece cantitatea este zero.” | **Is amount** bifat și un rând cu cantitate 0 | Corectați cantitatea sau eliminați rândul |
 | „Comanda este in starea …” | Importul se face doar pe cereri de ofertă în starea „CdO” | Importați înainte de trimitere/confirmare sau duplicați comanda |
 | „Produsul … nu a fost gasit” | Codul nu există pe prețurile furnizorului comenzii (nici ca referință internă, dacă e bifată căutarea) | Completați **Cod produs furnizor** sau bifați **Creare produs lipsa** / **Cauta dupa cod intern** |
 | „The supplier code … matches several products …” | Același cod de furnizor e pe prețuri de furnizor ale mai multor variante | Setați varianta de produs pe prețul furnizorului |
-| „Produsul … nu are UM …” | Unitatea de măsură din fișier există, dar diferă de unitatea produsului | Corectați unitatea în fișier sau lăsați coloana goală |
-| „Invalid format fisier” | Coloanele din fișier nu corespund câmpului **Campuri** | Aliniați lista de câmpuri cu ordinea coloanelor |
+| „Produsul … nu are UM …” | Unitatea de măsură din fișier există în Odoo, dar diferă de unitatea produsului | Corectați unitatea în fișier sau lăsați coloana goală |
+| „Invalid format fisier” | Câmpul **Campuri** este gol | Completați lista coloanelor, în ordinea din fișier |
+| Cantități/prețuri absurde sau „Rândul …: cantitatea … nu este un număr” chiar la primele rânduri de date | Coloanele din fișier nu corespund listei **Campuri** | Aliniați lista de câmpuri cu ordinea coloanelor |
 | Prețuri unitare prea mari/mici | Coloana de preț conține valoarea liniei, dar **Is amount** nu e bifat (sau invers) | Reimportați cu opțiunea corectă |
 | Fișier `.xls` (format vechi) nu se citește | Se citesc doar fișiere `.xlsx` | Salvați fișierul ca `.xlsx` |
 
 ## 10. Capturi de ecran
 
-Fișa este **doar text** — nu are capturi de ecran. Pașii din secțiunea 6 descriu ecranele prin
-etichetele lor reale din interfață. Dacă se decide ulterior completarea cu capturi, se rulează
-skill-ul `fisa-screenshots`, care generează imaginile din `tests/test_screenshots.py` (mixinul
-`ScreenshotCase`), în română, iar secțiunile 6 și 10 se actualizează în consecință.
+Capturile sunt în `static/description/`, generate automat din `tests/test_screenshots.py`
+(mixinul `ScreenshotCase` din `deltatech_doc_screenshots`, import defensiv), pe compania
+„Demo Achiziții SRL” în RON, cu interfața în română; aceleași ecrane în engleză sunt în
+`static/description/en/`, pentru `readme/USAGE.md`.
+
+| Fișier | Ce arată |
+|---|---|
+| `01_fisier_excel.png` | fișierul Excel al furnizorului, în formatul implicit (pasul 1) |
+| `02_cerere_oferta_actiuni.png` | meniul **Acțiuni** al cererii de ofertă cu **Import linie achizitie** (pasul 2) |
+| `03_fereastra_import.png` | fereastra **Import linie achizitie** cu fișierul și opțiunile (pasul 3) |
+| `04_linii_importate.png` | liniile importate în tabul **Produse** (pasul 4) |
+| `05_export_complet.png` | fereastra **Export complet** cu fișierul `purchase_order.xlsx` (pasul 5) |
+| `06_fisier_exportat.png` | conținutul fișierului exportat (pasul 5) |
+| `07_lista_linii_comanda.png` | lista **Order lines** cu meniul de import standard (pasul 6) |
+
+Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_purchase_xls,deltatech_doc_screenshots \
+    --test-tags=fise_screenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
@@ -188,7 +253,8 @@ că importul se face doar pe cereri de ofertă netrimise și că asocierea sigur
 produsului furnizor**. Explicați opțiunea **Is amount** pentru ofertele care dau doar valoarea pe
 linie. Etichetele ferestrelor apar în interfață fără diacritice („Import linie achizitie”, „Campuri”,
 „Rand antet”), iar câteva sunt netraduse („File”, „Is amount”, „Order lines”, „Exit”) — păstrați-le
-așa în manual până la corectarea traducerilor.
+așa în manual până la corectarea traducerilor. Textul de ajutor din fereastra de import enumeră 5
+coloane, deși valoarea implicită din **Campuri** are 6; în manual urmați câmpul **Campuri**.
 
 ---
 

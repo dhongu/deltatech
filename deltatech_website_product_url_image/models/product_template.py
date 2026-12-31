@@ -112,13 +112,22 @@ class ProductTemplate(models.Model):
                     self.image_file_name = self.image_file_name.split("/")[-1]
                     self.image_1920 = data
 
+    def _url_image_vals(self, vals, name_field):
+        """Replace a URL in ``vals[name_field]`` by the file name and the downloaded image."""
+        url = vals.get(name_field)
+        if url and urlparse(url).scheme:
+            data = self.env["product.template"]._load_image_from_url(url)
+            if data:
+                vals[name_field] = url.split("/")[-1]
+                vals["image_1920"] = data
+        return vals
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        vals_list = [self._url_image_vals(dict(vals), "image_file_name") for vals in vals_list]
+        return super().create(vals_list)
+
     def write(self, vals):
         if "image_file_name" in vals:
-            image_file_name = vals["image_file_name"]
-            parsed_url = urlparse(image_file_name or "")
-            if parsed_url.scheme:
-                data = self._load_image_from_url(image_file_name)
-                if data:
-                    vals["image_file_name"] = image_file_name.split("/")[-1]
-                    vals["image_1920"] = data
+            vals = self._url_image_vals(dict(vals), "image_file_name")
         return super().write(vals)

@@ -18,7 +18,7 @@ msgstr ""
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid ", NRC:"
-msgstr ", CIF:"
+msgstr ", Nr. Reg. Com.:"
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
@@ -73,7 +73,7 @@ msgstr ""
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
 msgid "<span>, declare that the product:</span>"
-msgstr "<span>, declaram că produsul:</span>"
+msgstr "<span>, declarăm că produsul:</span>"
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
@@ -109,7 +109,7 @@ msgstr "<span>Fișa tehnică nr.:</span>"
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
 msgid "<span>Technical Specification #:</span>"
-msgstr "<span>Speciticație tehnică nr.:</span>"
+msgstr "<span>Specificație tehnică nr.:</span>"
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
@@ -195,7 +195,7 @@ msgstr "Nume afișat"
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid "Expiration Date"
-msgstr "Data expirarii"
+msgstr "Data expirării"
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
@@ -230,7 +230,7 @@ msgstr ""
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid "Lot Number"
-msgstr "Numar lot"
+msgstr "Număr lot"
 
 #. module: deltatech_dc
 #: model:ir.model,name:deltatech_dc.model_stock_lot
@@ -240,7 +240,7 @@ msgstr ""
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid "Name of products and services"
-msgstr "Denumirea produselor si serviciilor"
+msgstr "Denumirea produselor și serviciilor"
 
 #. module: deltatech_dc
 #. odoo-python
@@ -287,10 +287,6 @@ msgstr "Control calitate"
 msgid "Quantity"
 msgstr "Cantitate"
 
-#. module: deltatech_dc
-#: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
-msgid "Registration Nr."
-msgstr "Nr. Inreg"
 
 #. module: deltatech_dc
 #: model:ir.model,name:deltatech_dc.model_report_deltatech_dc_report_dc
@@ -308,7 +304,7 @@ msgstr "Comanda:"
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc
 msgid "Signature,"
-msgstr "Semnatură"
+msgstr "Semnătură"
 
 #. module: deltatech_dc
 #: model:ir.model.fields,field_description:deltatech_dc.field_deltatech_dc__company_standard
@@ -327,7 +323,7 @@ msgstr "Standarde"
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid "Storage Conditions"
-msgstr "Conditii de pastrare si transport"
+msgstr "Condiții de păstrare și transport"
 
 #. module: deltatech_dc
 #: model:ir.model.fields,field_description:deltatech_dc.field_deltatech_dc__technical_specification
@@ -339,7 +335,7 @@ msgstr "Specificație tehnică"
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc_form_2
 msgid "The document belongs to the"
-msgstr "Documentul apartine"
+msgstr "Documentul aparține"
 
 #. module: deltatech_dc
 #: model_terms:ir.ui.view,arch_db:deltatech_dc.report_dc

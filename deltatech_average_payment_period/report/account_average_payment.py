@@ -33,6 +33,33 @@ class AccountAveragePaymentReport(models.Model):
     payment_days_simple = fields.Float("Plain payment days", readonly=True, aggregator="avg")
 
     @api.model
+    def _weighted_days_aggregates(self, aggregates):
+        """Aggregates to read for an amount-weighted Payment Days: (payment_days specs, new list)."""
+        payment_days_aggs = [agg for agg in aggregates if agg.split(":")[0] == "payment_days"]
+        new_aggregates = list(aggregates)
+        if payment_days_aggs:
+            for extra in ("weight:sum", "amount:sum"):
+                if extra not in new_aggregates:
+                    new_aggregates.append(extra)
+        return payment_days_aggs, new_aggregates
+
+    @api.model
+    def _apply_weighted_days(self, rows, groupby_count, aggregates, new_aggregates, payment_days_aggs):
+        """Replace Payment Days in each row by sum(amount x days) / sum(amount) and drop the extra aggregates."""
+        days_idx = [groupby_count + i for i, agg in enumerate(aggregates) if agg in payment_days_aggs]
+        weight_idx = groupby_count + new_aggregates.index("weight:sum")
+        amount_idx = groupby_count + new_aggregates.index("amount:sum")
+        result = []
+        for row in rows:
+            row_list = list(row)
+            amount = row_list[amount_idx] or 0.0
+            days = abs((row_list[weight_idx] or 0.0) / amount) if amount else 0.0
+            for idx in days_idx:
+                row_list[idx] = days
+            result.append(tuple(row_list[: groupby_count + len(aggregates)]))
+        return result
+
+    @api.model
     def _read_group(
         self,
         domain: list,
@@ -43,54 +70,31 @@ class AccountAveragePaymentReport(models.Model):
         limit: int | None = None,
         order: str | None = None,
     ) -> list[tuple]:
-        new_aggregates = list(aggregates)
-
-        # Check if 'payment_days' is in aggregates (either as 'payment_days' or 'payment_days:avg')
-        payment_days_agg = [agg for agg in aggregates if agg.split(":")[0] == "payment_days"]
-
-        if payment_days_agg:
-            if "weight:sum" not in new_aggregates:
-                new_aggregates.append("weight:sum")
-            if "amount:sum" not in new_aggregates:
-                new_aggregates.append("amount:sum")
-
+        # list and graph views
+        payment_days_aggs, new_aggregates = self._weighted_days_aggregates(aggregates)
         res = super()._read_group(domain, groupby, new_aggregates, having, offset, limit, order)
+        if not payment_days_aggs:
+            return res
+        return self._apply_weighted_days(res, len(groupby), aggregates, new_aggregates, payment_days_aggs)
 
-        if payment_days_agg:
-            # res is a list of tuples: (group_values..., aggregate_values...)
-            # We need to find the indices of payment_days, weight, and amount in the result tuples.
-
-            # Result tuple structure: groupby values followed by aggregate values
-            offset_agg = len(groupby)
-            try:
-                pd_idx = offset_agg + aggregates.index(payment_days_agg[0])
-                weight_idx = offset_agg + new_aggregates.index("weight:sum")
-                amount_idx = offset_agg + new_aggregates.index("amount:sum")
-
-                new_res = []
-                for row in res:
-                    row_list = list(row)
-                    weight = row_list[weight_idx] or 0.0
-                    amount = row_list[amount_idx] or 0.0
-                    if amount != 0.0:
-                        payment_days = weight / amount
-                    else:
-                        payment_days = 0.0
-                    row_list[pd_idx] = abs(payment_days)
-                    # Omit the extra aggregates we added if they weren't requested
-                    new_res.append(tuple(row_list[: offset_agg + len(aggregates)]))
-                return new_res
-            except (ValueError, IndexError):
-                return res
-
-        return res
+    @api.model
+    def _read_grouping_sets(self, domain, grouping_sets, aggregates=(), order=None):
+        # pivot view: it reads all its groupings at once and does not go through _read_group
+        payment_days_aggs, new_aggregates = self._weighted_days_aggregates(aggregates)
+        res = super()._read_grouping_sets(domain, grouping_sets, new_aggregates, order)
+        if not payment_days_aggs:
+            return res
+        return [
+            self._apply_weighted_days(rows, len(groupby), aggregates, new_aggregates, payment_days_aggs)
+            for groupby, rows in zip(grouping_sets, res, strict=True)
+        ]
 
     def _select(self):
         sql = """
          select l.id,
             l.partner_id,
             l.date,
-            l.payment_date,
+            l.full_payment_date as payment_date,
             l.payment_days,
 
             l.journal_id,

@@ -3,3 +3,4 @@
 
 from . import test_payment_forecast
 from . import test_payment_forecast_bugs
+from . import test_screenshots

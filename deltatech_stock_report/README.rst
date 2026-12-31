@@ -19,9 +19,9 @@ Stock Picking Report
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_stock_report/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-7%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/20.0/deltatech_stock_report
-    :alt: 7 automated tests · 100% code coverage
+    :alt: 9 automated tests · 100% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -32,13 +32,12 @@ Analysis* report on done transfers, as a pivot table and as a list.
 - **Done moves only**: Each row is one transfer, product, source
   location and destination location, built from done stock moves. Moves
   outside a transfer are left out.
-- **Signed quantity and positive amount**: *Quantity* is the demand of
-  the move, not the quantity processed, in the unit of measure of the
-  product. It is positive when the destination is an internal location
+- **Signed quantity and amount**: *Quantity* is the processed quantity
+  in the unit of measure of the product. *Amount* is the value stored on
+  the stock move, or quantity times the move's unit price when none is
+  stored. Both are positive when the destination is an internal location
   (also for moves between two internal locations) and negative
-  otherwise. *Amount* is the value stored on the stock move, or quantity
-  times the move's unit price when none is stored. Receipts and
-  deliveries both show a positive amount.
+  otherwise.
 - **Pivot and list**: The pivot opens grouped by *Picking Type*, then
   *Commercial Entity*. The list shows the *Partner* of the transfer,
   totals quantity and amount, and has *Date*, *Location*, *Location
@@ -59,6 +58,18 @@ transfers of their active companies.
 
 Changelog
 =========
+
+20.0.1.0.9 (2026-12-11)
+-----------------------
+
+- Picking Analysis report uses the processed quantity (converted into
+  the product unit) instead of the demand, for quantity, weight and unit
+  price (STOCKREPORT-001, ported from 19.0).
+- Outgoing amounts are negative, like outgoing quantities
+  (STOCKREPORT-002, ported from 19.0). Until now 20.0 showed them as
+  positive values.
+- Groups with zero quantity no longer raise a division by zero
+  (STOCKREPORT-004, ported from 19.0).
 
 20.0.1.0.8 (2026-11-11)
 -----------------------
