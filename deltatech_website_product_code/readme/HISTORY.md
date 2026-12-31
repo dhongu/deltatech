@@ -1,3 +1,7 @@
+## 20.0.1.3.9 (2026-12-31)
+
+- Fix: `/shop/product-code/<code>` showed the product under the code link instead of redirecting to the product address, so the same page answered at two addresses. Since a December 2026 Odoo update, `website_sale` redirects only its own old `/shop/product/...` and category links; the module now sends the 301 redirect itself and keeps the query params of the link.
+
 ## 20.0.1.3.8 (2026-12-10)
 
 - Fix (#3493): `/shop/product-code/<code>` gave 404 for the code of a variant, because it searched only the template code, which is empty on a template with several variants. When no template has the code, the template is now found through its variants (still under the public record rules) and the link redirects to the product page with that variant selected (`?<attribute>=<value>` query params).
