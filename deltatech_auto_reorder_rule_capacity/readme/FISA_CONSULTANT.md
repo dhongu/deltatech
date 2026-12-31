@@ -77,6 +77,7 @@ Numele unei operații poate apărea trunchiat în fereastră. În captură, fere
 | Regulă nouă | Creează regula, cu ruta și declanșatorul stabilite pentru regulile automate |
 | Preluarea regulii goale | Completează o regulă cu Min și Max 0 și o marchează |
 | Actualizare | Schimbă Min și Max pe o regulă făcută din capacitate |
+| Actualizare rafturi | Min și Max rămân la fel; se schimbă doar rafturile din **Locații cu capacitate** |
 | Restabilire | Reactivează o regulă arhivată, pentru că produsul are din nou capacitate |
 | Arhivare | Arhivează o regulă rămasă fără capacitate |
 | Revine la 0 | O regulă preluată, rămasă fără capacitate, revine la Min și Max 0 |
@@ -133,6 +134,8 @@ Modulul nu generează note contabile.
 - [ ] După golirea raftului, regula produsului rămâne activă, cu aceleași cantități.
 - [ ] Dacă un raft golit, care nu permite mixt de produse, primește alt produs, cel nou primește o regulă. Dacă produsul vechi
       nu mai are alt raft, regula lui se arhivează; o regulă preluată revine la 0.
+- [ ] Două produse cu reguli din capacitate își schimbă între ele rafturile dedicate, de aceeași capacitate. Ambele apar cu
+      **Actualizare rafturi**, iar **Aplică** este vizibil. După aplicare, un produs epuizat își păstrează regula.
 - [ ] O regulă făcută de mână apare în listă ca **Făcută de mână** și nu se schimbă.
 - [ ] O regulă debifată la **Din capacitate** nu mai este modificată, dacă are cantități diferite de 0.
 

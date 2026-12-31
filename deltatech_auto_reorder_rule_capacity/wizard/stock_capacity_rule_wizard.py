@@ -8,6 +8,7 @@ OPERATIONS = [
     ("create", "New rule"),
     ("take_over", "Take over the empty rule"),
     ("update", "Update"),
+    ("shelves", "Update the shelves"),
     ("restore", "Restore"),
     ("archive", "Archive"),
     ("reset", "Back to 0"),
