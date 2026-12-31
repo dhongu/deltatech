@@ -294,7 +294,12 @@ class TestPurchaseOrderReceptionType(TransactionCase):
         rfq_order = self._order("rfq_only", 5, self.product.uom_id, state="sent")
         note = self._order("note", 5, self.product.uom_id)
         note.button_confirm()
-        note.picking_ids.write({"state": "done"})
+        # a real validation: the picking state is computed from its moves
+        for move in note.picking_ids.move_ids:
+            move.quantity = move.product_uom_qty
+        note.picking_ids.move_ids.picked = True
+        note.picking_ids.button_validate()
+        self.assertEqual(note.picking_ids.mapped("state"), ["done"])
         with self.assertRaises(UserError):
             note.button_cancel()
         self.assertEqual(rfq_order.order_line.product_qty, 0)
