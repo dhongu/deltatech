@@ -114,6 +114,9 @@ class StockWarehouse(models.Model):
                 operation = "restore"
             elif uom.compare(rule.product_min_qty, min_qty) or uom.compare(rule.product_max_qty, max_qty):
                 operation = "update"
+            elif rule.capacity_location_ids != locations:
+                # the remembered shelves decide who owns an empty shelf: they must follow the product
+                operation = "shelves"
             else:
                 operation = "unchanged"
             plan.append(
@@ -150,7 +153,7 @@ class StockWarehouse(models.Model):
         for item in plan:
             rule = item["rule"]
             operation = item["operation"]
-            if operation == "manual":
+            if operation in ("manual", "unchanged"):
                 continue
             if operation == "archive":
                 rule.active = False
@@ -167,9 +170,8 @@ class StockWarehouse(models.Model):
                 )
                 continue
             values = {"capacity_location_ids": [Command.set(item["locations"].ids)]}
-            if operation == "unchanged":
-                if rule.capacity_location_ids != item["locations"]:
-                    rule.write(values)
+            if operation == "shelves":
+                rule.write(values)
                 continue
             values.update(product_min_qty=item["min_qty"], product_max_qty=item["max_qty"], capacity_rule=True)
             if operation == "create":
