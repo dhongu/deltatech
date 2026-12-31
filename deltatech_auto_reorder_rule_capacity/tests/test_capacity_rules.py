@@ -173,8 +173,31 @@ class TestCapacityRules(TransactionCase):
         self._apply()
         (self.shelf_a | self.shelf_b).max_products_leaf = 20
         self._stock(self.product, self.shelf_b, 5)
-        self.assertEqual(self._apply(), {self.product: "unchanged"})
+        wizard = self._wizard()
+        self.assertEqual(wizard.line_ids.operation, "shelves")
+        self.assertTrue(wizard.has_changes, "the Apply button must be available")
+        wizard.action_apply()
+        self.assertRule(self.product, 10, 40)
         self.assertEqual(self._rule(self.product).capacity_location_ids, self.shelf_a | self.shelf_b)
+        self.assertFalse(self._wizard().has_changes)
+
+    def test_products_that_swap_their_shelves(self):
+        """After a swap, a product out of stock keeps its rule and the other one does not get its shelf."""
+        (self.shelf_a | self.shelf_b).max_products_leaf = 40
+        self._stock(self.product, self.shelf_a, 5)
+        self._stock(self.other, self.shelf_b, 5)
+        self._apply()
+        self._stock(self.product, self.shelf_a, -5)
+        self._stock(self.other, self.shelf_b, -5)
+        self._stock(self.product, self.shelf_b, 5)
+        self._stock(self.other, self.shelf_a, 5)
+        self.assertEqual(self._apply(), {self.product: "shelves", self.other: "shelves"})
+        self.assertEqual(self._rule(self.product).capacity_location_ids, self.shelf_b)
+        self.assertEqual(self._rule(self.other).capacity_location_ids, self.shelf_a)
+        self._stock(self.product, self.shelf_b, -5)
+        self.assertEqual(self._apply(), {self.product: "unchanged", self.other: "unchanged"})
+        self.assertRule(self.product, 10, 40)
+        self.assertRule(self.other, 10, 40)
 
     # ------------------------------------------------------------------ existing rules
     def _existing_rule(self, min_qty, max_qty, **values):

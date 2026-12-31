@@ -28,6 +28,8 @@ If a shelf has both capacities, the module uses the smaller one.
 4. If you do not want to use the rules with minimum and maximum 0, clear **Take over the empty rules**.
 5. Read the **Operation** column. It tells you what happens to each rule.
 
+**Update the shelves** means that the quantities stay the same, but the product is now on other shelves. Apply it, so that the product keeps its rule when it runs out of stock.
+
 ![Rules from Capacity dialog with the minimum at 25%: one new rule, one taken over, one updated, one archived and one made by hand](static/description/en/04_previzualizare.png)
 
 The dialog can cut off a long operation name. The picture shows a wider dialog.

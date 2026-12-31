@@ -272,6 +272,11 @@ msgid "Update"
 msgstr ""
 
 #. module: deltatech_auto_reorder_rule_capacity
+#: model:ir.model.fields.selection,name:deltatech_auto_reorder_rule_capacity.selection__stock_capacity_rule_wizard_line__operation__shelves
+msgid "Update the shelves"
+msgstr ""
+
+#. module: deltatech_auto_reorder_rule_capacity
 #: model:ir.model,name:deltatech_auto_reorder_rule_capacity.model_stock_warehouse
 #: model:ir.model.fields,field_description:deltatech_auto_reorder_rule_capacity.field_stock_capacity_rule_wizard__warehouse_id
 msgid "Warehouse"
