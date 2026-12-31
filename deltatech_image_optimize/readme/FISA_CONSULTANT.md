@@ -47,8 +47,8 @@ Context operațional de reținut:
 | Responsabil site | elimină fundalul unei poze direct din editorul de website (Pasul 7) | **Pagină web: Editor restricționat** (sau **Editor și designer**) — pentru editor; plus dreptul de a modifica produsul (**Produse: Creează**) |
 | Administrator Odoo | găsește și șterge imaginile duplicate, configurează parametrii, pornește recomprimarea | **Setări** (administrare); are implicit și **Produse: Creează** |
 
-Fără drept de scriere pe galerie, **Aplică** se oprește cu o eroare de acces pe rândurile *gallery
-image*, chiar dacă imaginea principală s-ar putea scrie.
+Fără drept de scriere pe galerie, **Aplică** se oprește cu o eroare de acces pe rândurile *imagine
+din galerie*, chiar dacă imaginea principală s-ar putea scrie.
 
 Roluri recomandate la testare: un utilizator cu **Produse: Creează** + **Vânzări: Administrator**
 pentru eliminarea fundalului și **administratorul** pentru restul.
@@ -123,7 +123,7 @@ parametrii de sistem.
 ### Pasul 1 — Selectați produsele și porniți acțiunea
 
 *Pagină web → eCommerce → Produse → Produse*, vizualizarea listă. Bifați produsele ale căror
-fotografii le curățați, apoi **Acțiuni → Remove Image Background** ①. Pe un produs, acțiunea cuprinde
+fotografii le curățați, apoi **Acțiuni → Elimină fundalul imaginii** ①. Pe un produs, acțiunea cuprinde
 și imaginile din galeria lui eCommerce.
 
 ![Acțiunea pe lista de produse](screenshots/01_produse_actiune.png)
@@ -242,11 +242,11 @@ poza nouă apare și în backend. Originalul nu se păstrează nici aici.
 Pe o variantă cu poză proprie se modifică poza variantei; pe o variantă fără poză proprie, pagina
 arată poza produsului, deci se modifică aceea (și se vede la toate variantele care o folosesc).
 
-![Dialogul Remove Background din editorul de website](screenshots/11_editor_eliminare_fundal.png)
+![Dialogul Elimină fundalul din editorul de website](screenshots/11_editor_eliminare_fundal.png)
 
 ### Pasul 8 — Imaginile duplicate
 
-*Pagină web → eCommerce → Produse → Duplicated Images* (doar administratorul). Lista se deschide
+*Pagină web → eCommerce → Produse → Imagini duplicate* (doar administratorul). Lista se deschide
 filtrată pe grupurile care se pot curăța (*Se pot elimina*); în captură filtrul e scos, ca să se vadă și
 poza comună mai multor produse.
 
@@ -260,13 +260,13 @@ poza comună mai multor produse.
    imagini ale produsului (sau variantei) căutat, pe toate imaginile grupului, nu doar pe cele
    câteva afișate în coloana *Folosită la*.
 4. **Treceți mai departe** — butonul *Imagini* deschide imaginile grupului. Ștergerea se face din
-   *Pagină web → eCommerce → Produse → Remove Duplicated Images* (Pasul 9).
+   *Pagină web → eCommerce → Produse → Elimină imaginile duplicate* (Pasul 9).
 
 ![Lista imaginilor duplicate](screenshots/07_imagini_duplicate.png)
 
 ### Pasul 9 — Ștergerea duplicatelor
 
-*Pagină web → eCommerce → Produse → Remove Duplicated Images*. Asistentul arată câte conținuturi au
+*Pagină web → eCommerce → Produse → Elimină imaginile duplicate*. Asistentul arată câte conținuturi au
 copii de șters, câte imagini se șterg și câte se păstrează, și lista exactă a ce se șterge. Din fiecare grup
 (același conținut, același produs) rămâne imaginea care apare prima în galerie; imaginile cu video
 rămân mereu. **Elimină duplicatele** ① cere confirmare și șterge definitiv.
@@ -363,7 +363,7 @@ e marcată *Eșuat* și mesajul ajunge doar în jurnalul serverului.
 | *Modelul AI a lăsat pe dinafară aproximativ N% din produs …* | rândul din asistent (debifat) | modelul AI a pierdut accesorii sau părți subțiri | verificați imaginea; de regulă *Automat* o decupează corect |
 | *Nu a fost găsit niciun produs în imagine.* | rândul din asistent | imaginea nu are un obiect distinct de fundal | imaginea rămâne neschimbată; verificați fotografia |
 | *Fundalul nu este de o singură culoare; încadrarea necesită un fundal uni.* | rândul din asistent | *Doar încadrare* pe o fotografie cu fundal real | folosiți *Automat* sau *Model AI*; încadrarea cere fundal de o singură culoare |
-| *N images were changed after the preview and were skipped: … Run the action again to preview the current image.* | notificare, după **Aplică** | poza produsului a fost înlocuită între previzualizare și **Aplică**, iar rezultatul calculat nu mai corespunde | rulați din nou acțiunea sau apăsați **Reîmprospătează previzualizarea**, apoi **Aplică** |
+| *N imagini au fost modificate după previzualizare și au fost omise: … Rulați din nou acțiunea pentru a previzualiza imaginea curentă.* | notificare, după **Aplică** | poza produsului a fost înlocuită între previzualizare și **Aplică**, iar rezultatul calculat nu mai corespunde | rulați din nou acțiunea sau apăsați **Reîmprospătează previzualizarea**, apoi **Aplică** |
 | *Acest produs nu are imagine.* | fereastră, în editorul de website | produsul (sau varianta) nu are poză | adăugați poza pe produs |
 | *Produsul acestei imagini nu mai există.* | fereastră, în editorul de website | produsul a fost șters între timp | reîncărcați pagina |
 | *Eliminarea fundalului cu modelul AI necesită biblioteca Python rembg.* | fereastră, la pornirea acțiunii | `bg_method` = `rembg` în parametri, fără bibliotecă | instalați `rembg[cpu]` sau puneți `bg_method` = `auto` |
