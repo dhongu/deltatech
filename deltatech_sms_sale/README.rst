@@ -141,6 +141,16 @@ Insufficient Credit, SMS Status Error, with Retry and Cancel|
 Changelog
 =========
 
+20.0.1.0.6 (2027-01-01)
+-----------------------
+
+- At installation, the existing companies get the default SMS templates.
+  The options were on without a template, which is required, so the
+  **Settings** could not be saved.
+- Existing databases: an SMS option that is on without a template is
+  turned off. It sent nothing, and the settings can be saved again. To
+  send the SMS, turn the option on and choose its template.
+
 20.0.1.0.5 (2026-12-24)
 -----------------------
 

@@ -80,6 +80,9 @@ pentru compania curentă:
 Fiecare opțiune bifată cere un **Șablon SMS** (câmp obligatoriu cât timp opțiunea e bifată); lista arată doar șabloanele
 pentru **Comandă de vânzare**. Debifați opțiunea pe care nu o doriți și apăsați **Salvează**.
 
+La actualizarea de la o versiune mai veche de 20.0.1.0.6, opțiunile rămase bifate fără șablon se debifează: nu
+trimiteau niciun SMS. Ca să trimiteți SMS-uri, bifați opțiunea și alegeți șablonul.
+
 ![Setările Vânzări, secțiunea Oferte și Comenzi: opțiunile SMS plasare comandă vânzare și SMS Confirmare comandă vânzare, ambele bifate și evidențiate, fiecare cu câmpul Șablon SMS completat](../static/description/01_setari_sms_comanda.png)
 
 ### Pasul 2 — Textul șablonului SMS
@@ -160,7 +163,10 @@ Limitări:
 
 ## 8. Verificări pentru consultant
 
-- [ ] Pagina **Vânzări → Configurare → Setări** arată cele două opțiuni SMS, bifate, cu șabloanele completate.
+- [ ] După instalare, pagina **Vânzări → Configurare → Setări** arată cele două opțiuni SMS, bifate, cu șabloanele
+      implicite completate.
+- [ ] După actualizarea de la o versiune mai veche de 20.0.1.0.6, **Setările** se salvează, iar opțiunile SMS fără
+      șablon sunt debifate.
 - [ ] Fără `sale_management`, cele două opțiuni SMS apar în aplicația **Setări**, fila **Vânzări**.
 - [ ] Debifarea unei opțiuni ascunde câmpul ei de șablon; cu opțiunea bifată, șablonul e obligatoriu la salvare.
 - [ ] Textul șabloanelor e adaptat la limba clienților și se previzualizează corect (butonul **Previzualizare**).
