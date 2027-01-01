@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="stock_picking_view_form" model="ir.ui.view">
+        <field name="name">stock.picking.stock.channel</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="stock_channel_id" invisible="not stock_channel_id" />
+            </field>
+        </field>
+    </record>
+    <record id="stock_picking_view_list" model="ir.ui.view">
+        <field name="name">stock.picking.stock.channel</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree" />
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="stock_channel_id" optional="hide" />
+            </field>
+        </field>
+    </record>
+    <record id="stock_picking_view_search" model="ir.ui.view">
+        <field name="name">stock.picking.stock.channel</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <filter name="group_stock_channel" string="Stock Channel" context="{'group_by': 'stock_channel_id'}" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

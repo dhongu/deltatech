@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_reservation_manager" model="res.groups">
+        <field name="name">Reservation administrator</field>
+        <field name="comment">Can cancel the reservation of a transfer when the reservations are locked.</field>
+    </record>
+</odoo>

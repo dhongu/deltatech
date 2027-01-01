@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="stock_channel_view_list" model="ir.ui.view">
+        <field name="name">stock.channel.list</field>
+        <field name="model">stock.channel</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle" />
+                <field name="name" />
+                <field name="block_sale" optional="show" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_channel_view_form" model="ir.ui.view">
+        <field name="name">stock.channel.form</field>
+        <field name="model">stock.channel</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <field name="active" invisible="1" />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" placeholder="e.g. Online shop" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="block_sale" />
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Locations" name="locations">
+                            <p class="text-muted">
+                                The deliveries of the channel reserve only from these locations, in this order.
+                            </p>
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="company_id" column_invisible="True" />
+                                    <field name="location_id" options="{'no_create': True}" />
+                                    <field name="exclusive" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="stock_channel_view_search" model="ir.ui.view">
+        <field name="name">stock.channel.search</field>
+        <field name="model">stock.channel</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stock_channel" model="ir.actions.act_window">
+        <field name="name">Stock Channels</field>
+        <field name="res_model">stock.channel</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a stock channel</p>
+            <p>Choose the locations each sales channel can reserve from, in order.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_stock_channel"
+        action="action_stock_channel"
+        parent="stock.menu_warehouse_config"
+        sequence="20"
+        groups="stock.group_stock_manager"
+    />
+</odoo>
