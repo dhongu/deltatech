@@ -6,7 +6,8 @@
 #
 # Fluxul: atributul Culoare cu toate valorile lui (inclusiv una nefolosită), apoi magazinul:
 # toate produsele, o categorie și o căutare, unde filtrele din stânga arată doar valorile
-# produselor găsite, apoi o culoare bifată, cu celelalte culori păstrate.
+# produselor găsite, apoi o culoare bifată, cu celelalte culori păstrate; la final, setarea
+# „Filtrare fără reîncărcarea paginii" și o listă filtrată după culoare și etichetă, fără reîncărcare.
 #
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> \
@@ -24,6 +25,7 @@ except ImportError:
     ScreenshotCase = None
 
 FILTERS = "#wsale_products_attributes_collapse"
+SETTING = "#shop_filter_no_reload_setting"
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
@@ -79,14 +81,17 @@ class TestAttributeFilterScreenshots(ScreenshotCase or object):
         cls.red = red
         s, m, size_l, xl = (cls._value(cls.size, n) for n in ("S", "M", "L", "XL"))
         cls._product("Tricou bumbac", "Cotton T-shirt", 59.0, cls.tshirts, [(cls.color, red | blue), (cls.size, s | m)])
-        cls._product("Tricou sport", "Sports T-shirt", 79.0, cls.tshirts, [(cls.color, red), (cls.size, m)])
-        cls._product(
+        sport = cls._product("Tricou sport", "Sports T-shirt", 79.0, cls.tshirts, [(cls.color, red), (cls.size, m)])
+        hoodie = cls._product(
             "Hanorac cu glugă",
             "Hooded sweatshirt",
             149.0,
             cls.hoodies,
             [(cls.color, black | white), (cls.size, size_l | xl)],
         )
+        cls.tag = cls.env["product.tag"].create({"name": "Ofertă"})
+        cls.tag.update_field_translations("name", {"ro_RO": "Ofertă", "en_US": "On sale"})
+        cls.tagged_products = sport | hoodie
 
     @classmethod
     def _attribute(cls, name_ro, name_en, display_type, values):
@@ -188,11 +193,58 @@ class TestAttributeFilterScreenshots(ScreenshotCase or object):
             },
         ]
 
+    def _shots_no_reload(self):
+        action = self.env.ref("website.action_website_configuration")
+        menu = self.env.ref("website.menu_website_configuration")
+        # aceleași filtre există și în panoul mobil, ascuns pe desktop
+        sidebar = "#products_grid_before"
+        tag = f"{sidebar} input[name='tags'][value='{self.tag.id}']"
+        return [
+            # 6. setarea site-ului
+            {
+                "url": f"action={action.id}&menu_id={menu.id}&model=res.config.settings&view_type=form",
+                "name": "06_setare_fara_reincarcare.png",
+                "wait": SETTING,
+                "timeout": 60000,
+                "eval": f"document.querySelector('{SETTING}').scrollIntoView({{block: 'center'}})",
+                "highlight": [SETTING],
+            },
+            # 7. Roșu este ales, apoi se bifează eticheta Ofertă: lista se schimbă pe loc
+            {
+                "path": self._shop_path(f"/shop?attribute_values={self.color.id}-{self.red.id}"),
+                "name": "07_filtrare_fara_reincarcare.png",
+                # un clic dat înainte de pornirea interacțiunilor bifează eticheta fără să filtreze
+                "wait": f"body[is-ready='true'] {FILTERS}",
+                "click_btn": tag,
+                # Tricou bumbac nu are eticheta: dispare când lista este cea filtrată
+                "wait_after": {
+                    "ro_RO": "#products_grid:not(:has-text('Tricou bumbac'))",
+                    "en_US": "#products_grid:not(:has-text('Cotton T-shirt'))",
+                },
+                "settle": 2500,
+                "highlight": [
+                    FILTERS,
+                    f"{sidebar} #o_wsale_tags_option_inner",
+                    f"{sidebar} #o_wsale_price_range_option",
+                ],
+            },
+        ]
+
+    def _capture(self, **kwargs):
+        kwargs.update(viewport=(1920, 1000), hide_systray=True)
+        self.capture_screenshots(self._shots(), **kwargs)
+        # eticheta, prețul și opțiunea apar doar pe ultimele ecrane
+        self.website.shop_filter_no_reload = True
+        self.tagged_products.product_tag_ids = self.tag
+        for name in ("filter_products_price", "filter_products_tags"):
+            self.env.ref(f"website_sale.{name}").active = True
+        self.capture_screenshots(self._shots_no_reload(), **kwargs)
+
     def test_capture_fise(self):
-        self.capture_screenshots(self._shots(), viewport=(1920, 1000), hide_systray=True)
+        self._capture()
 
     def test_capture_usage(self):
-        self.capture_screenshots(self._shots(), viewport=(1920, 1000), hide_systray=True, lang="en_US")
+        self._capture(lang="en_US")
 
     def _gif_steps(self):
         tshirts = self._category_path(self.tshirts)

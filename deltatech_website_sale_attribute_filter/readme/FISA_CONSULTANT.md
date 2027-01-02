@@ -146,12 +146,23 @@ Modulul adaugă o singură setare, pe site: **Filtrare fără reîncărcarea pag
 
 **Condiție:** setarea **Filtrare fără reîncărcarea paginii** este activă pe site (secțiunea 5, pasul 5).
 
-1. În magazin, bifați *Roșu* în filtrul **Culoare**. Lista de produse și filtrele se schimbă, iar restul
-   paginii rămâne pe loc.
-2. **Verificați** că adresa din browser conține filtrul ales. Adresa se poate trimite altcuiva și
+![Setările site-ului: opțiunea Filtrare fără reîncărcarea paginii (1), bifată, în secțiunea magazinului](../static/description/06_setare_fara_reincarcare.png)
+
+1. În magazin, bifați *Roșu* în filtrul **Culoare** (1). Lista de produse și filtrele se schimbă, iar
+   restul paginii rămâne pe loc.
+2. Bifați eticheta *Ofertă* în filtrul **Etichete** (2). Lista arată doar produsele roșii care au această
+   etichetă, aici *Tricou sport*.
+3. Trageți un capăt al filtrului **Gamă de prețuri** (3). Lista arată doar produsele din intervalul
+   ales, iar culoarea și eticheta rămân bifate.
+4. **Verificați** că adresa din browser conține filtrele alese. Adresa se poate trimite altcuiva și
    deschide aceeași listă.
-3. Apăsați *Înapoi* în browser: apare lista dinaintea selecției.
-4. Pe mobil, deschideți panoul de filtre și alegeți mai multe valori: panoul rămâne deschis.
+5. Apăsați *Înapoi* în browser: apare lista dinaintea ultimei selecții.
+6. Pe mobil, deschideți panoul de filtre și alegeți mai multe valori: panoul rămâne deschis.
+
+Filtrele **Etichete** și **Gamă de prețuri** sunt opțiuni standard ale paginii **Magazin** și apar doar
+dacă sunt activate din editorul site-ului.
+
+![Toate produsele, filtrate fără reîncărcare: Roșu ales în filtrul Culoare (1), eticheta Ofertă bifată (2) și filtrul Gamă de prețuri (3); în dreapta rămâne doar Tricou sport](../static/description/07_filtrare_fara_reincarcare.png)
 
 Sortarea, numerele de pagină, categoriile și căutarea reîncarcă pagina, ca în Odoo standard. Dacă
 serverul nu răspunde cu lista de produse, pagina se reîncarcă automat.
@@ -224,6 +235,8 @@ arată la fel pentru un vizitator. Regenerare:
 | `03_categorie_valori_filtrate.png` | Categoria Tricouri: doar culorile și mărimile tricourilor |
 | `04_cautare_valori_filtrate.png` | Căutarea `hanorac`: doar valorile hanoracului |
 | `05_doua_valori_acelasi_atribut.png` | Roșu bifat: Culoare păstrează toate culorile, Mărime doar S și M |
+| `06_setare_fara_reincarcare.png` | Setarea **Filtrare fără reîncărcarea paginii**, activă pe site |
+| `07_filtrare_fara_reincarcare.png` | Roșu și eticheta Ofertă, alese fără reîncărcare: rămâne doar Tricou sport |
 
 Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din aceleași shot-uri, în
 `static/description/en/`, împreună cu GIF-ul demo `en/demo.gif`.

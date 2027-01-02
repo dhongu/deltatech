@@ -31,8 +31,14 @@ values used by the products found.
 
 1. Open *Website > Configuration > Settings* and select the website.
 2. In the shop section, enable *Filter Without Page Reload* and save.
+
+   ![Website settings: the option Filter Without Page Reload (1), enabled](static/description/en/06_setare_fara_reincarcare.png)
+
 3. In the shop, select an attribute value, a tag or a price range. The product list and the filters change,
    and the rest of the page stays in place. On mobile, the filters panel stays open.
+
+   ![Shop filtered in place: Red selected in the Colour filter (1), the tag On sale ticked (2) and the Price Range filter (3); only the Sports T-shirt is listed](static/description/en/07_filtrare_fara_reincarcare.png)
+
 4. Press *Back* in the browser to return to the previous selection.
 
 Sorting, page numbers, categories and the search box load the page as in standard Odoo.
