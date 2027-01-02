@@ -19,11 +19,8 @@ Backend Theme
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_backend_theme/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_backend_theme/tests
-    :alt: 21 automated tests
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Give each company its own backend colors. Users who work in several
 companies see at a glance which company is active.
@@ -37,6 +34,9 @@ companies see at a glance which company is active.
 - Light and dark mode on Odoo Enterprise, light mode on Odoo Community.
 - Texts, links, buttons and the menu keep a contrast of at least 4.5:1
   (WCAG AA), whatever the logo color is.
+- On the home screen of Odoo Enterprise, the top bar keeps the palette
+  color and the standard background picture is removed. A background
+  picture that you choose stays.
 - Success, information, warning and error colors stay the ones of Odoo.
 - The installation changes nothing: every company starts with the
   standard colors.
@@ -143,6 +143,12 @@ red colors of the palette Rosewood|
 If several companies are active, the colors are those of the main
 company. The menu bar shows the name of this company.
 
+**Home screen of Odoo Enterprise**
+
+With a palette, the top bar of the home screen has the palette color.
+The module removes the standard background picture. A background picture
+that you selected stays.
+
 **Dark mode**
 
 On Odoo Enterprise, each palette also has a dark version. Odoo uses it
@@ -175,6 +181,13 @@ In **Backend Colors**, select **Odoo Standard** and click **Save**.
 
 Changelog
 =========
+
+19.0.1.0.1 (2027-01-02)
+-----------------------
+
+- The uninstall removes the stylesheets and the asset records of the
+  logo palettes.
+- The documentation describes the home screen of Odoo Enterprise.
 
 19.0.1.0.0 (2027-01-02)
 -----------------------

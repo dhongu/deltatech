@@ -44,6 +44,10 @@ The page reloads in the colors of that company.
 
 If several companies are active, the colors are those of the main company. The menu bar shows the name of this company.
 
+**Home screen of Odoo Enterprise**
+
+With a palette, the top bar of the home screen has the palette color. The module removes the standard background picture. A background picture that you selected stays.
+
 **Dark mode**
 
 On Odoo Enterprise, each palette also has a dark version. Odoo uses it for the users who select the theme **Dark** in **My Preferences**. Odoo Community has no dark mode.
