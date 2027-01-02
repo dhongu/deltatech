@@ -165,6 +165,7 @@ class TestBackendThemeScreenshots(ScreenshotCase or object):
         shoot({"url": self.partners_url, "wait": ".o_list_view, .o_kanban_view", "name": "05_alta_companie.png"})
         self.admin.company_id = self.company
         if "web_enterprise" in self.env.registry._init_modules:
+            shoot({"path": "/odoo", "wait": ".o_home_menu", "name": "07_ecran_start.png"})
             settings = self.env["res.users.settings"]._find_or_create_for_user(self.admin)
             settings.color_scheme = "dark"
             shoot({"url": self.partners_url, "wait": ".o_list_view, .o_kanban_view", "name": "06_mod_intunecat.png"})
