@@ -68,17 +68,6 @@ class TestImportLinesSaleScreenshots(ScreenshotCase or object):
         admin.group_ids = [Command.link(group.id) for group in groups]
 
         # baza fără plan de conturi RO: moneda RON pe lista de prețuri, TVA 21% pe produse
-        # GIF-ul apasă Următorul/Previzualizare în browser, ca utilizator obișnuit: cititorul de fișiere al
-        # asistentului șterge înregistrarea base_import.import, pe care niciun grup nu are voie s-o șteargă
-        # (AccessError în interfață). Până la corectarea în deltatech_import_lines, dreptul se dă doar în test.
-        env["ir.access"].create(
-            {
-                "name": "fise_screenshots: base_import.import unlink",
-                "model_id": env.ref("base_import.model_base_import_import").id,
-                "group_id": env.ref("base.group_user").id,
-                "operation": "crud",
-            }
-        )
         cls.ron = env.ref("base.RON")
         cls.ron.active = True
         env["res.currency.rate"].search([("currency_id", "=", cls.ron.id)]).unlink()
