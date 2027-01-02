@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -54,8 +59,9 @@ reported by the vendor and shows it, together with the free stock per warehouse,
 <p><strong>Vendor stock on the vendor pricelist</strong>: adds <strong>Quantity Available</strong> on the vendor pricelist line
 (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">product.supplierinfo</code>), on the form and as an optional column of the list, for example in the
 <strong>Vendors</strong> list of the product. The vendor stock of a product is the sum of these quantities over
-its vendor lines of the current company, of its parent companies and the lines without a company;
-a line set on a specific variant counts only for that variant.</p>
+its vendor lines of the company of the order (outside an order, the current company), of its parent
+companies and the lines without a company; a line set on a specific variant counts only for that
+variant.</p>
 <p><strong>Vendor stock on the sales order line</strong>: the availability popover of the order line (the chart icon
 next to the quantity) shows a <strong>Vendor Stock</strong> row when the vendor has stock, converted to the unit of measure of the line.
 <strong>Vendor Quantity Available</strong> is also available as an optional column of the order lines.</p>
@@ -64,9 +70,9 @@ green when the demand will be fulfilled, cyan when it will be fulfilled but ther
 quantity today, red when it will not be fulfilled, yellow when it will not be fulfilled but the
 vendor has stock.</p>
 <p><strong>Free stock per warehouse</strong>: when the company has more than one warehouse, the popover lists the
-free stock in each warehouse with stock, the warehouse of the order first, and opens the forecast
-report of that warehouse on click. The same information is available in the optional
-<strong>Stock/WH</strong> column of the order lines.</p>
+free stock in each warehouse with stock, the warehouse of the order first (even without stock), and
+opens the forecast report of that warehouse on click. The optional <strong>Stock/WH</strong> column of the order
+lines lists the warehouses with free stock.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>Fill in <strong>Quantity Available</strong> on the vendor lines of the products, by hand or by import.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>The colours of the icon are set in <strong>Sales &gt; Configuration &gt; Settings</strong>, in the
   <strong>Quotations &amp; Orders</strong> section.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>The system parameter <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">deltatech_vendor_stock.use_only_main_location</code> set to <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">1</code> limits the free
@@ -77,8 +83,105 @@ report of that warehouse on click. The same information is available in the opti
   module; it stays 0 unless another module computes it.</li>
 </ul>
 </div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Record the vendor <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">stock</span></h2>
+<ol>
+<li>Open the product, go to the <strong>Purchase</strong> tab and open the vendor line in the <strong>Vendors</strong> list
+   (the list is shown when the Purchase app is installed).</li>
+<li>Fill in <strong>Quantity Available</strong> with the stock reported by the vendor, in the unit of measure of
+   the product. The field is also an optional column of the <strong>Vendors</strong> list.</li>
+</ol>
+<p>The vendor stock of a product is the sum of these quantities over its vendor lines without a
+company, of the company of the order and of its parent companies; a line set on a variant counts
+only for that variant. Enter the quantity in the unit of measure of the product, even when the vendor
+line has another unit.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Vendor line form of Electro Distribu&#539;ie SRL: Vendor Product Code C16-1P, Quantity 10.00, Unit Price 14.50 RON and the Quantity Available field, 200.00, highlighted" src="en/01_furnizor_cantitate_disponibila.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Vendor line form of Electro Distribu&#539;ie SRL: Vendor Product Code C16-1P, Quantity 10.00, Unit Price 14.50 RON and the Quantity Available field, 200.00, highlighted</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Choose the colours of the availability <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">icon</span></h2>
+<p>Open <strong>Sales &#8594; Configuration &#8594; Settings</strong>, section <strong>Quotations &amp; Orders</strong>, and pick a colour for
+each case: stock will be fulfilled (green), fulfilled but no free quantity today (cyan), not
+fulfilled (red), vendor quantity available (yellow).</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Sales settings, Quotations &amp; Orders section: the four colours of the icon, highlighted and numbered, each with its label" src="en/02_setari_culori.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Sales settings, Quotations &amp; Orders section: the four colours of the icon, highlighted and numbered, each with its label</span>
+  </div>
+</div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">Read the availability on the sales <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">order</span></h2>
+<p>On a quotation, the chart icon next to the quantity of each line is coloured:</p>
+<ul>
+<li><strong>green</strong>: the demand will be fulfilled and there is free stock today;</li>
+<li><strong>cyan</strong>: the demand will be fulfilled by planned receipts, but there is no free stock today;</li>
+<li><strong>red</strong>: the demand will not be fulfilled and the vendor has no stock;</li>
+<li><strong>yellow</strong>: the demand will not be fulfilled from the warehouse of the order, but the vendor has stock.</li>
+</ul>
+<p>The optional columns <strong>Vendor Quantity Available</strong> (vendor stock in the unit of measure of the line)
+and <strong>Stock/WH</strong> (free stock per warehouse, when the company has more than one warehouse) can be
+shown from the optional columns menu of the order lines.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation for Instal Construct SRL in RON with four lines: green availability icon on Cablu, cyan on Priz&#259;, red on Tablou and yellow on Disjunctor; the highlighted Vendor Quantity Available column, header shortened, shows 200.00 on Disjunctor and Stock/WH shows BUC 120 and CLJ 40 on Cablu, CLJ 30 on Disjunctor" src="en/03_comanda_iconite_colorate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation for Instal Construct SRL in RON with four lines: green availability icon on Cablu, cyan on Priz&#259;, red on Tablou and yellow on Disjunctor; the highlighted Vendor Quantity Available column, header shortened, shows 200.00 on Disjunctor and Stock/WH shows BUC 120 and CLJ 40 on Cablu, CLJ 30 on Disjunctor</span>
+  </div>
+</div>
+<p>Click the icon to open the availability popover. Besides the standard forecast it shows:</p>
+<ul>
+<li><strong>Free Stock per Warehouse</strong>: the free stock in each warehouse, the warehouse of the order first
+  (badge <strong>Order</strong>, listed even without stock), the other warehouses only when they have stock;</li>
+<li><strong>Vendor Stock</strong>: the stock reported by the vendor, when there is any.</li>
+</ul>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Availability popover of the Disjunctor C16 1P line: BUC with the Order badge and 0 in red, CLJ with 30 in green, and the Vendor Stock row with 200" src="en/04_popover_stoc_furnizor_depozite.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Availability popover of the Disjunctor C16 1P line: BUC with the Order badge and 0 in red, CLJ with 30 in green, and the Vendor Stock row with 200</span>
+  </div>
+</div>
+<p>Click a warehouse code to open the forecast report of the product in that warehouse.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Forecasted report of Disjunctor C16 1P filtered on Warehouse: Depozit Cluj: 30.00 on hand, no incoming or outgoing, 30.00 Units forecasted; below, Free Stock 30.00 Units" src="en/05_prognoza_depozit.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Forecasted report of Disjunctor C16 1P filtered on Warehouse: Depozit Cluj: 30.00 on hand, no incoming or outgoing, 30.00 Units forecasted; below, Free Stock 30.00 Units</span>
+  </div>
+</div>
+</div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.2.3 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-21)</span></h2>
+<ul>
+<li>Port of 19.0.1.2.3: the availability popover of the sale order line opens again after the Odoo
+  update of 2026-12-16 (odoo/odoo@2666ab6cd3, forward port of odoo/odoo@1330c20007), which shows
+  the unit of measure of the line itself: the inheritance now finds the quantities on both the old
+  and the new Odoo popover, instead of failing with "cannot be located in element tree".</li>
+<li>Consultant sheet (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/FISA_CONSULTANT.md</code>) and usage (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">readme/USAGE.md</code>) added, with screenshots
+  generated by <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">tests/test_screenshots.py</code> in Romanian and English; the description now says that the
+  vendor stock is counted for the company of the order and that the warehouse of the order is listed
+  in the popover even without stock.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.2.2 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-11-06)</span></h2>
 <ul>
 <li>Port of 19.0.1.2.1: the vendor stock counts only the vendor rows of the current
