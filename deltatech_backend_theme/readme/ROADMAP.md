@@ -1,0 +1,4 @@
+- Palette choice per user, on top of the one of the company.
+- Palette colors in the views loaded on demand, such as graph and pivot.
+- Dark mode on Odoo Community.
+- Login page in the colors of the company.

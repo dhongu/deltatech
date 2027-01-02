@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- "backend_theme_urls" comes from ir.http; without it the standard stylesheet is loaded. -->
+    <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap">
+        <xpath expr="//t[@t-if=&quot;color_scheme == 'dark'&quot;]" position="before">
+            <t t-foreach="backend_theme_urls or []" t-as="backend_theme_url">
+                <link rel="stylesheet" type="text/css" t-att-href="backend_theme_url" media="screen" />
+            </t>
+        </xpath>
+        <xpath expr="//t[@t-if=&quot;color_scheme == 'dark'&quot;]/following-sibling::t[1]" position="attributes">
+            <attribute name="t-else" />
+            <attribute name="t-elif">not backend_theme_urls</attribute>
+        </xpath>
+        <xpath expr="//t[@t-if=&quot;color_scheme == 'dark'&quot;]" position="attributes">
+            <attribute name="t-if">not backend_theme_urls and color_scheme == 'dark'</attribute>
+        </xpath>
+    </template>
+</odoo>
