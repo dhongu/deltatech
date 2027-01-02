@@ -1,7 +1,7 @@
 import {Interaction} from "@web/public/interaction";
 import {registry} from "@web/core/registry";
 
-const STORAGE_KEY = "deltatech_wsale_attribute_filter_state";
+export const STORAGE_KEY = "deltatech_wsale_attribute_filter_state";
 
 /**
  * Selecting an attribute filter triggers a full page redirect (core

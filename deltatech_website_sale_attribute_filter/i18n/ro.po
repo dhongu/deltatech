@@ -1,0 +1,65 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_website_sale_attribute_filter
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 10:35+0000\n"
+"PO-Revision-Date: 2027-01-02 10:35+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model:ir.model.fields,help:deltatech_website_sale_attribute_filter.field_res_config_settings__shop_filter_no_reload
+#: model:ir.model.fields,help:deltatech_website_sale_attribute_filter.field_website__shop_filter_no_reload
+msgid ""
+"Attribute, tag and price filters of the shop update the product list in "
+"place, without loading the whole page again."
+msgstr ""
+"Filtrele magazinului după atribute, etichete și preț actualizează pe loc "
+"lista de produse, fără reîncărcarea întregii pagini."
+
+#. module: deltatech_website_sale_attribute_filter
+#: model:ir.model,name:deltatech_website_sale_attribute_filter.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model:ir.model.fields,field_description:deltatech_website_sale_attribute_filter.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_website_sale_attribute_filter.field_website__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model:ir.model.fields,field_description:deltatech_website_sale_attribute_filter.field_res_config_settings__shop_filter_no_reload
+#: model:ir.model.fields,field_description:deltatech_website_sale_attribute_filter.field_website__shop_filter_no_reload
+msgid "Filter Without Page Reload"
+msgstr "Filtrare fără reîncărcarea paginii"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model:ir.model.fields,field_description:deltatech_website_sale_attribute_filter.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_website_sale_attribute_filter.field_website__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_attribute_filter.products
+msgid "Products found:"
+msgstr "Produse găsite:"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_website_sale_attribute_filter.res_config_settings_view_form
+msgid "Update the product list in place when a shop filter is selected"
+msgstr "Actualizează pe loc lista de produse la alegerea unui filtru din magazin"
+
+#. module: deltatech_website_sale_attribute_filter
+#: model:ir.model,name:deltatech_website_sale_attribute_filter.model_website
+msgid "Website"
+msgstr "Site web"

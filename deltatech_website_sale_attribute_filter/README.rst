@@ -19,9 +19,9 @@ Shop Attribute Filters
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_website_sale_attribute_filter/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-9%20automated%20tests%20%C2%B7%2087%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech/tree/19.0/deltatech_website_sale_attribute_filter
-    :alt: 5 automated tests · 87% code coverage
+    :alt: 9 automated tests · 87% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -47,11 +47,17 @@ Features:
   - Color attributes
   - Image attributes
 
+- Optional filtering without page reload, per website: after an
+  attribute, a tag or a price is selected, the product list and the
+  filters are updated in place. The page address and the *Back* button
+  keep working, the mobile panel stays open, and screen readers announce
+  the number of products found. If the update fails, the page is loaded
+  as usual.
 - Automatically updates filters when searching or navigating categories.
 - Preserves the filter UI state (expanded attribute accordions, open
   mobile off-canvas panel, scroll position) across the page reload
-  triggered on each selection, so the customer does not have to reopen
-  the filters every time.
+  triggered on each selection (when filtering without page reload is
+  off), so the customer does not have to reopen the filters every time.
 - Optimized for performance by efficiently identifying active attribute
   values from the product template attribute lines.
 - Compatible with Odoo's standard eCommerce layout and responsive
@@ -65,8 +71,8 @@ Features:
 Usage
 =====
 
-The module needs no configuration: once installed, the attribute filters
-of the shop show only the values used by the products found.
+The module works without configuration: once installed, the attribute
+filters of the shop show only the values used by the products found.
 
 1. An attribute can carry values that no published product uses, such as
    *Green* here (*Website > eCommerce > Products > Attributes*).
@@ -104,6 +110,36 @@ of the shop show only the values used by the products found.
    |All products with Red ticked: the filters (1) with all four colours,
    red ticked, and sizes S and M only|
 
+Filter without page reload
+--------------------------
+
+1. Open *Website > Configuration > Settings* and select the website.
+
+2. In the shop section, enable *Filter Without Page Reload* and save.
+
+   |Website settings: the option Filter Without Page Reload (1),
+   enabled|
+
+3. In the shop, select an attribute value, a tag or a price range. The
+   product list and the filters change, and the rest of the page stays
+   in place. On mobile, the filters panel stays open.
+
+   |Shop filtered in place: Red selected in the Colour filter (1), the
+   tag On sale ticked (2) and the Price Range filter (3); only the
+   Sports T-shirt is listed|
+
+4. Press *Back* in the browser to return to the previous selection.
+
+Sorting, page numbers, categories and the search box load the page as in
+standard Odoo.
+
+If the website uses Google Analytics 4 with the enhanced measurement
+option for *browser history events*, each selection can also be counted
+as a page view. This option is set in Google Analytics.
+
+How the values are computed
+---------------------------
+
 The values are computed from all the products found (every result page),
 after the filters already selected. For an attribute that has a selected
 value, its own values are computed without that selection, and a ticked
@@ -114,9 +150,26 @@ value always stays listed so it can be unticked.
 .. |Category T-shirts: the active category (1) and the filters (2) with only red and blue, sizes S and M| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/03_categorie_valori_filtrate.png
 .. |Search results for hooded: the search box (1) and the filters (2) with only black and white, sizes L and XL| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/04_cautare_valori_filtrate.png
 .. |All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/05_doua_valori_acelasi_atribut.png
+.. |Website settings: the option Filter Without Page Reload (1), enabled| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/06_setare_fara_reincarcare.png
+.. |Shop filtered in place: Red selected in the Colour filter (1), the tag On sale ticked (2) and the Price Range filter (3); only the Sports T-shirt is listed| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_website_sale_attribute_filter/static/description/en/07_filtrare_fara_reincarcare.png
 
 Changelog
 =========
+
+19.0.0.2.0 (2027-01-02)
+-----------------------
+
+- New website option *Filter Without Page Reload*: after an attribute, a
+  tag or a price is selected, the product list and the filters are
+  updated in place, without loading the whole page again. The option is
+  off by default, so the existing shops work as before.
+- The address of the page follows the selected filters, and the *Back*
+  and *Forward* buttons of the browser show the previous and the next
+  selection.
+- On mobile, the filters panel stays open while the products are
+  updated.
+- If the server does not answer with the product list, the page is
+  loaded as in standard Odoo.
 
 19.0.0.1.4 (2026-12-09)
 -----------------------

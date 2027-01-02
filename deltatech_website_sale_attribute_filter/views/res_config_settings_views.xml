@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.shop.attribute.filter</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='cart_redirect_setting']" position="after">
+                <setting
+                    id="shop_filter_no_reload_setting"
+                    help="Update the product list in place when a shop filter is selected"
+                >
+                    <field name="shop_filter_no_reload" />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

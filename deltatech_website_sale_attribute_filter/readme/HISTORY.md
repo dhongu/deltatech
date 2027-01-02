@@ -1,3 +1,13 @@
+## 19.0.0.2.0 (2027-01-02)
+
+- New website option *Filter Without Page Reload*: after an attribute, a tag or a price is selected, the
+  product list and the filters are updated in place, without loading the whole page again. The option is
+  off by default, so the existing shops work as before.
+- The address of the page follows the selected filters, and the *Back* and *Forward* buttons of the
+  browser show the previous and the next selection.
+- On mobile, the filters panel stays open while the products are updated.
+- If the server does not answer with the product list, the page is loaded as in standard Odoo.
+
 ## 19.0.0.1.4 (2026-12-09)
 
 - Several values of the same attribute can be selected again (#4536). The values of an attribute

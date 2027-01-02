@@ -14,7 +14,10 @@ Features:
     - Multi-select (Checkboxes)
     - Color attributes
     - Image attributes
+- Optional filtering without page reload, per website: after an attribute, a tag or a price is selected, the product
+  list and the filters are updated in place. The page address and the *Back* button keep working, the mobile panel stays
+  open, and screen readers announce the number of products found. If the update fails, the page is loaded as usual.
 - Automatically updates filters when searching or navigating categories.
-- Preserves the filter UI state (expanded attribute accordions, open mobile off-canvas panel, scroll position) across the page reload triggered on each selection, so the customer does not have to reopen the filters every time.
+- Preserves the filter UI state (expanded attribute accordions, open mobile off-canvas panel, scroll position) across the page reload triggered on each selection (when filtering without page reload is off), so the customer does not have to reopen the filters every time.
 - Optimized for performance by efficiently identifying active attribute values from the product template attribute lines.
 - Compatible with Odoo's standard eCommerce layout and responsive off-canvas filters.
