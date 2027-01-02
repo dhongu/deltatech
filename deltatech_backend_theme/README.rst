@@ -14,13 +14,13 @@ Backend Theme
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_backend_theme
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_backend_theme
     :alt: dhongu/deltatech
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/blob/19.0/deltatech_backend_theme/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech/blob/20.0/deltatech_backend_theme/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-21%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech/tree/19.0/deltatech_backend_theme/tests
+    :target: https://github.com/dhongu/deltatech/tree/20.0/deltatech_backend_theme/tests
     :alt: 21 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
@@ -48,7 +48,7 @@ of Sale or the PDF reports.
 |The customer list in the four palettes: Midnight Blue, Rosewood, Sage &
 Sand and Mocha Earth|
 
-.. |The customer list in the four palettes: Midnight Blue, Rosewood, Sage & Sand and Mocha Earth| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/palettes.png
+.. |The customer list in the four palettes: Midnight Blue, Rosewood, Sage & Sand and Mocha Earth| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/palettes.png
 
 **Table of contents**
 
@@ -166,15 +166,22 @@ Color** yourself, then click **Save**.
 
 In **Backend Colors**, select **Odoo Standard** and click **Save**.
 
-.. |General Settings, setting Backend Colors with the palette Midnight Blue selected, its strip of six colors and the Save button| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/01_alegere_paleta.png
-.. |The same settings page after the save: the menu bar, the main button and the links are dark blue| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/02_paleta_salvata.png
-.. |Backend Colors with the option Company Logo: the starting color is teal, as the logo, and the buttons Use Main Logo Color and Use Second Logo Color are below it| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/03_paleta_din_logo.png
-.. |The customer list in the teal colors of RO Company, with the company menu open and the companies RO Company and RO Servicii| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/04_meniu_companii.png
-.. |The same customer list after the switch to RO Servicii, now in the dark red colors of the palette Rosewood| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/05_alta_companie.png
-.. |The customer list of RO Company in dark mode: dark teal background, light text| image:: https://raw.githubusercontent.com/dhongu/deltatech/19.0/deltatech_backend_theme/static/description/en/06_mod_intunecat.png
+.. |General Settings, setting Backend Colors with the palette Midnight Blue selected, its strip of six colors and the Save button| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/01_alegere_paleta.png
+.. |The same settings page after the save: the menu bar, the main button and the links are dark blue| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/02_paleta_salvata.png
+.. |Backend Colors with the option Company Logo: the starting color is teal, as the logo, and the buttons Use Main Logo Color and Use Second Logo Color are below it| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/03_paleta_din_logo.png
+.. |The customer list in the teal colors of RO Company, with the company menu open and the companies RO Company and RO Servicii| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/04_meniu_companii.png
+.. |The same customer list after the switch to RO Servicii, now in the dark red colors of the palette Rosewood| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/05_alta_companie.png
+.. |The customer list of RO Company in dark mode: dark teal background, light text| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/06_mod_intunecat.png
 
 Changelog
 =========
+
+20.0.1.0.0 (2027-01-02)
+-----------------------
+
+- Migration to 20.0.
+- Dark mode: the success, info, warning and danger texts use the colors
+  of Odoo 20.
 
 19.0.1.0.0 (2027-01-02)
 -----------------------
@@ -210,6 +217,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/19.0/deltatech_backend_theme>`_ project on GitHub.
+This module is part of the `dhongu/deltatech <https://github.com/dhongu/deltatech/tree/20.0/deltatech_backend_theme>`_ project on GitHub.
 
 You are welcome to contribute.

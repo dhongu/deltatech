@@ -6,7 +6,6 @@
 # Rulare:
 #   ./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_backend_theme,deltatech_doc_screenshots \
 #       --test-tags=fise_screenshots --stop-after-init
-import base64
 import io
 import os
 import unittest
@@ -15,6 +14,7 @@ from unittest.mock import patch
 from PIL import Image, ImageDraw
 
 from odoo.tests import tagged
+from odoo.tools import BinaryBytes
 
 try:
     from odoo.addons.deltatech_doc_screenshots.tests.gif_recorder import GifRecorder
@@ -53,7 +53,7 @@ def _logo():
     draw.ellipse((280, 60, 360, 140), fill="#d9825b")
     stream = io.BytesIO()
     image.save(stream, "PNG")
-    return base64.b64encode(stream.getvalue())
+    return BinaryBytes(stream.getvalue())
 
 
 def _save_gif(recorder, path, scale=1.0, **kwargs):
@@ -99,7 +99,6 @@ class TestBackendThemeScreenshots(ScreenshotCase or object):
             [
                 {
                     "name": name,
-                    "is_company": True,
                     "email": "office@example.ro",
                     "phone": f"+40 21 555 01{number:02d}",
                     "country_id": cls.env.ref("base.ro").id,
@@ -156,9 +155,9 @@ class TestBackendThemeScreenshots(ScreenshotCase or object):
                 "url": self.partners_url,
                 "wait": ".o_list_view, .o_kanban_view",
                 "name": "04_meniu_companii.png",
-                "click_btn": ".o_switch_company_menu button",
+                "click_btn": "button.o_switch_company_menu",
                 "wait_after": ".log_into",
-                "highlight": ".o_switch_company_menu button",
+                "highlight": "button.o_switch_company_menu",
             },
         )
         self.admin.company_id = self.other_company
@@ -200,7 +199,7 @@ class TestBackendThemeScreenshots(ScreenshotCase or object):
                 "goto": self.partners_url,
                 "wait": ".o_list_view, .o_kanban_view",
                 "caption": "Another company has its own colors",
-                "click": ".o_switch_company_menu button",
+                "click": "button.o_switch_company_menu",
                 "wait_after": ".log_into",
                 "hold": 1000,
             },

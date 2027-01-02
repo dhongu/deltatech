@@ -1,7 +1,6 @@
 # © 2027 Terrabit
 # See README.rst file on addons root folder for license details
 
-import base64
 import colorsys
 import io
 import re
@@ -10,7 +9,7 @@ from PIL import Image
 
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
-from odoo.tools import file_open
+from odoo.tools import BinaryBytes, file_open
 
 from odoo.addons.base.models.assetsbundle import ScssStylesheetAsset
 
@@ -31,13 +30,13 @@ PAIRS = (
 
 
 def make_logo(*colors):
-    """Base64 PNG with one vertical band per color; the first band is the widest."""
+    """PNG with one vertical band per color; the first band is the widest."""
     image = Image.new("RGB", (100, 50), colors[0])
     for index, color in enumerate(colors[1:]):
         image.paste(color, (70 + index * 15, 0, 85 + index * 15, 50))
     stream = io.BytesIO()
     image.save(stream, "PNG")
-    return base64.b64encode(stream.getvalue())
+    return BinaryBytes(stream.getvalue())
 
 
 def contrast(first, second):

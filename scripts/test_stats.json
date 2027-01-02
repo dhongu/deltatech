@@ -65,6 +65,9 @@
       "lines": 135,
       "tests": 12
     },
+    "deltatech_backend_theme": {
+      "tests": 21
+    },
     "deltatech_backup_attachment": {
       "coverage": 47.1,
       "lines": 34,
