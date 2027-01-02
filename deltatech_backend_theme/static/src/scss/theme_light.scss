@@ -1,0 +1,17 @@
+// Light mode: from the six palette colors ($dbt-color-1 is the darkest) to the variables of Odoo.
+// Success, info, warning and danger keep the colors of Odoo.
+
+$o-brand-odoo: $dbt-color-2;
+$o-enterprise-color: $dbt-color-2;
+$o-brand-primary: $dbt-color-3;
+$o-enterprise-action-color: $dbt-color-3;
+$o-action: $dbt-color-3;
+$o-main-link-color: $dbt-color-3;
+
+$o-webclient-background-color: mix($dbt-color-6, #fff, 35%);
+
+$o-navbar-background: $dbt-color-2;
+$o-navbar-entry-color: $dbt-color-6;
+$o-navbar-entry-color--hover: #fff;
+$o-navbar-entry-bg--hover: mix($dbt-color-3, $dbt-color-2, 60%);
+$o-navbar-brand-color: $dbt-color-6;
