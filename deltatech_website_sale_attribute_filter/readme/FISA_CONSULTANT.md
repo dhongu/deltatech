@@ -23,6 +23,10 @@ deci se pot bifa mai multe valori ale aceluiași atribut (de exemplu *Roșu* și
 În plus, după fiecare selecție (care reîncarcă pagina), modulul păstrează deschise secțiunile de
 filtre desfăcute, panoul de filtre de pe mobil și poziția de derulare.
 
+Opțional, pe fiecare site, filtrarea se poate face **fără reîncărcarea paginii**: după alegerea unui
+atribut, a unei etichete sau a unui interval de preț, se actualizează pe loc doar lista de produse și
+filtrele.
+
 ## 2. Bază legală și context
 
 Modulul nu are temei legal: este o îmbunătățire a interfeței magazinului online, fără efect asupra
@@ -65,17 +69,19 @@ Ce arată filtrele, cu și fără modul:
 | Categoria Tricouri | Roșu, Albastru | S, M | toate cele 5 culori și 5 mărimi |
 | Căutarea `hanorac` | Negru, Alb | L, XL | toate cele 5 culori și 5 mărimi |
 
-Modulul nu adaugă câmpuri și nu are setări.
+Modulul adaugă o singură setare, pe site: **Filtrare fără reîncărcarea paginii** (oprită implicit).
 
 ## 5. Configurare inițială
 
-1. Instalați modulul (depinde doar de **eCommerce**, `website_sale`). Efectul este imediat, fără
-   configurare.
+1. Instalați modulul (depinde doar de **eCommerce**, `website_sale`). Restrângerea valorilor are efect
+   imediat, fără configurare.
 2. Verificați că filtrele de atribute sunt afișate pe pagina **Magazin** (opțiune standard, activă
    implicit, din editorul site-ului); altfel nu există filtre de restrâns.
 3. Pe atributele de filtrat, **Filtru pentru magazinul online** trebuie să fie *Vizibil* (implicit).
 4. Pentru meniul **Atribute** de la pasul 1, activați **Variante** în *Setări* (secțiunea produselor);
    fără această setare meniul nu apare.
+5. Opțional, în *Site web → Configurare → Setări*, alegeți site-ul, activați **Filtrare fără
+   reîncărcarea paginii** și salvați.
 
 ## 6. Flux de utilizare
 
@@ -136,6 +142,20 @@ Modulul nu adaugă câmpuri și nu are setări.
 
 ![Toate produsele cu Roșu bifat: filtrele (1) Culoare cu toate cele patru culori, roșu bifat, și Mărime doar cu S și M; în dreapta, Tricou bumbac și Tricou sport](../static/description/05_doua_valori_acelasi_atribut.png)
 
+### Pasul 6 — Filtrarea fără reîncărcarea paginii (opțional)
+
+**Condiție:** setarea **Filtrare fără reîncărcarea paginii** este activă pe site (secțiunea 5, pasul 5).
+
+1. În magazin, bifați *Roșu* în filtrul **Culoare**. Lista de produse și filtrele se schimbă, iar restul
+   paginii rămâne pe loc.
+2. **Verificați** că adresa din browser conține filtrul ales. Adresa se poate trimite altcuiva și
+   deschide aceeași listă.
+3. Apăsați *Înapoi* în browser: apare lista dinaintea selecției.
+4. Pe mobil, deschideți panoul de filtre și alegeți mai multe valori: panoul rămâne deschis.
+
+Sortarea, numerele de pagină, categoriile și căutarea reîncarcă pagina, ca în Odoo standard. Dacă
+serverul nu răspunde cu lista de produse, pagina se reîncarcă automat.
+
 ### Note de monografie și raportare
 
 Modulul nu generează note contabile și nu apare în rapoarte sau declarații. Nu există monografie
@@ -149,7 +169,7 @@ contabilă asociată.
 | `product` (Produse) | Atributele, valorile și liniile de atribute ale produselor, din care se află valorile folosite |
 
 **Ce e automat:** calculul valorilor folosite de produsele găsite (categorie, căutare, filtre alese),
-ascunderea celorlalte, păstrarea stării filtrelor la reîncărcarea paginii.
+ascunderea celorlalte, păstrarea stării filtrelor după fiecare selecție.
 
 **Ce rămâne manual:** definirea atributelor și a valorilor, alegerea tipului de afișare, publicarea
 produselor.
@@ -169,6 +189,9 @@ produselor.
       desfăcută după alegerea unei valori; pe mobil, panoul de filtre se redeschide singur.
 - [ ] După alegerea unei valori, celelalte atribute se restrâng la valorile produselor rămase, iar
       atributul ales își păstrează valorile; o valoare bifată rămâne în filtru și se poate debifa.
+- [ ] Cu **Filtrare fără reîncărcarea paginii** activă, alegerea unui atribut, a unei etichete sau a unui
+      preț schimbă lista fără reîncărcare, iar butonul *Înapoi* revine la lista anterioară.
+- [ ] Cu setarea oprită, alegerea unui filtru reîncarcă pagina.
 
 ## 9. Mesaje de eroare frecvente
 
@@ -178,6 +201,8 @@ Modulul nu afișează mesaje proprii. Situații întâlnite:
 |---|---|---|
 | Un atribut nu apare deloc în filtre | Atributul are **Filtru pentru magazinul online** = *Ascuns* sau niciun produs găsit nu îl folosește | Setați *Vizibil* pe atribut; verificați produsele |
 | O valoare existentă lipsește din filtre | Niciun produs găsit nu are valoarea pe linia lui de atribute | Adăugați valoarea pe produs (tabul **Atribute și variante**) |
+| Pagina se reîncarcă la fiecare filtru, deși setarea este activă | Setarea este activă pe alt site sau serverul a refuzat cererea (de exemplu, protecția anti-bot) | Verificați site-ul ales în *Setări*; verificați limitele protecției anti-bot |
+| Google Analytics 4 numără o vizualizare la fiecare filtru | În GA4 este activă măsurarea îmbunătățită pentru evenimentele din istoricul browserului | Dezactivați opțiunea în Google Analytics, dacă nu doriți aceste vizualizări |
 | Filtrele nu apar deloc | Filtrele de atribute sunt dezactivate pe pagina **Magazin** | Activați-le din editorul site-ului, pe pagina **Magazin** |
 
 ## 10. Capturi de ecran
@@ -210,6 +235,8 @@ Capturile în engleză pentru `readme/USAGE.md` (Odoo Apps) se generează din ac
 - Menționați că filtrele țin cont de tot rezultatul, nu doar de pagina curentă.
 - Explicați că după alegerea unei valori se restrâng celelalte atribute, iar atributul ales își
   păstrează valorile, ca să se poată bifa mai multe (de exemplu două culori).
+- Prezentați filtrarea fără reîncărcare ca opțiune: activați-o întâi pe un site de test și verificați
+  magazinul împreună cu tema și modulele clientului.
 - Recomandați verificarea pe mobil: panoul de filtre rămâne deschis între selecții.
 
 ---

@@ -1,4 +1,4 @@
-The module needs no configuration: once installed, the attribute filters of the shop show only the
+The module works without configuration: once installed, the attribute filters of the shop show only the
 values used by the products found.
 
 1. An attribute can carry values that no published product uses, such as *Green* here
@@ -26,6 +26,21 @@ values used by the products found.
    products. The shop then lists the products of any ticked colour.
 
    ![All products with Red ticked: the filters (1) with all four colours, red ticked, and sizes S and M only](static/description/en/05_doua_valori_acelasi_atribut.png)
+
+## Filter without page reload
+
+1. Open *Website > Configuration > Settings* and select the website.
+2. In the shop section, enable *Filter Without Page Reload* and save.
+3. In the shop, select an attribute value, a tag or a price range. The product list and the filters change,
+   and the rest of the page stays in place. On mobile, the filters panel stays open.
+4. Press *Back* in the browser to return to the previous selection.
+
+Sorting, page numbers, categories and the search box load the page as in standard Odoo.
+
+If the website uses Google Analytics 4 with the enhanced measurement option for *browser history events*,
+each selection can also be counted as a page view. This option is set in Google Analytics.
+
+## How the values are computed
 
 The values are computed from all the products found (every result page), after the filters already
 selected. For an attribute that has a selected value, its own values are computed without that

@@ -48,4 +48,16 @@
             >sorted(a.value_ids.filtered(lambda v: not active_attribute_value_ids or v.id in active_attribute_value_ids), key=lambda v: v.id not in attrib_set)</attribute>
         </xpath>
     </template>
+
+    <!-- Filtrarea fără reîncărcare: marcajul citit de JS și textul anunțat cititoarelor de ecran. -->
+    <template id="products" inherit_id="website_sale.products">
+        <xpath expr="//div[@id='o_wsale_container']" position="attributes">
+            <attribute name="t-att-data-shop-filter-no-reload">website.shop_filter_no_reload and '1' or None</attribute>
+        </xpath>
+        <xpath expr="//div[@id='products_grid']" position="inside">
+            <div t-if="website.shop_filter_no_reload" class="tb_shop_filter_status d-none">Products found: <t
+                    t-out="search_count"
+                /></div>
+        </xpath>
+    </template>
 </odoo>
