@@ -114,6 +114,17 @@ Pasul se aplică doar pe Odoo Enterprise. Odoo Community nu are mod întunecat.
 
 ![Lista de clienți a companiei RO Company în mod întunecat: fundal turcoaz foarte închis, text deschis și buton principal turcoaz](../static/description/06_mod_intunecat.png)
 
+### Pasul 6 — Verificați ecranul de start
+
+Pasul se aplică doar pe Odoo Enterprise.
+
+1. Apăsați butonul ecranului de start, în stânga barei de meniu.
+2. Verificați că bara de sus are culoarea paletei.
+
+![Ecranul de start Odoo Enterprise al companiei RO Company: bara de sus este turcoaz, iar fundalul este deschis](../static/description/07_ecran_start.png)
+
+Odoo desenează fundalul din culorile backend-ului. O imagine de fundal aleasă de dumneavoastră rămâne.
+
 ### Cazuri speciale
 
 | Situație | Ce se întâmplă |
@@ -124,6 +135,7 @@ Pasul se aplică doar pe Odoo Enterprise. Odoo Community nu are mod întunecat.
 | Ați folosit deja o culoare de pornire | Culoarea rămâne salvată și după trecerea la altă paletă. Pentru culoarea logoului, apăsați **Folosește culoarea principală din logo** |
 | Logoul este SVG | Modulul nu poate citi culorile. Alegeți **Culoare de pornire** și salvați |
 | Reveniți la aspectul Odoo | Selectați **Standard Odoo** și apăsați **Salvează** |
+| Dezinstalați modulul | Toate companiile revin la culorile Odoo. Modulul șterge și foile de stil create pentru paletele **Din logo** |
 
 ### Note de monografie și raportare
 
@@ -155,6 +167,9 @@ cerere, pagina de autentificare, site-ul, portalul, punctul de vânzare și rapo
 - [ ] **Folosește a doua culoare din logo** schimbă culorile.
 - [ ] După înlocuirea logoului, culorile rămân aceleași.
 - [ ] Pe Enterprise, tema **Întunecat** folosește versiunea întunecată a paletei.
+- [ ] Pe Enterprise, ecranul de start are bara de sus în culoarea paletei.
+- [ ] O imagine de fundal aleasă de client pentru ecranul de start rămâne.
+- [ ] După dezinstalare, backend-ul are culorile Odoo.
 - [ ] Mesajele de succes, informare, avertizare și eroare își păstrează culorile din Odoo.
 
 ## 9. Mesaje de eroare frecvente
@@ -176,6 +191,7 @@ Capturile sunt generate automat din `tests/test_screenshots.py`, cu mixinul `Scr
 4. `04_meniu_companii.png` — meniul de companii deschis
 5. `05_alta_companie.png` — aceeași listă în culorile celeilalte companii
 6. `06_mod_intunecat.png` — modul întunecat, pe Enterprise
+7. `07_ecran_start.png` — ecranul de start, pe Enterprise
 
 Comanda de regenerare:
 

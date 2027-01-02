@@ -3,7 +3,7 @@
 
 {
     "name": "Backend Theme",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "license": "OPL-1",
     "consultant_sheet": "full",
@@ -63,6 +63,7 @@
         ],
     },
     "images": ["static/description/main_screenshot.png"],
+    "uninstall_hook": "uninstall_hook",
     "development_status": "Beta",
     "maintainers": ["dhongu"],
 }

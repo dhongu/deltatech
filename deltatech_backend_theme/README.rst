@@ -37,6 +37,8 @@ companies see at a glance which company is active.
 - Light and dark mode on Odoo Enterprise, light mode on Odoo Community.
 - Texts, links, buttons and the menu keep a contrast of at least 4.5:1
   (WCAG AA), whatever the logo color is.
+- On the home screen of Odoo Enterprise, the top bar keeps the palette
+  color. A background picture that you choose stays.
 - Success, information, warning and error colors stay the ones of Odoo.
 - The installation changes nothing: every company starts with the
   standard colors.
@@ -143,6 +145,15 @@ red colors of the palette Rosewood|
 If several companies are active, the colors are those of the main
 company. The menu bar shows the name of this company.
 
+**Home screen of Odoo Enterprise**
+
+With a palette, the top bar of the home screen has the palette color.
+Odoo draws the background from the backend colors. A background picture
+that you selected stays.
+
+|The home screen of Odoo Enterprise for RO Company: the top bar is teal
+and the background is light|
+
 **Dark mode**
 
 On Odoo Enterprise, each palette also has a dark version. Odoo uses it
@@ -171,10 +182,18 @@ In **Backend Colors**, select **Odoo Standard** and click **Save**.
 .. |Backend Colors with the option Company Logo: the starting color is teal, as the logo, and the buttons Use Main Logo Color and Use Second Logo Color are below it| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/03_paleta_din_logo.png
 .. |The customer list in the teal colors of RO Company, with the company menu open and the companies RO Company and RO Servicii| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/04_meniu_companii.png
 .. |The same customer list after the switch to RO Servicii, now in the dark red colors of the palette Rosewood| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/05_alta_companie.png
+.. |The home screen of Odoo Enterprise for RO Company: the top bar is teal and the background is light| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/07_ecran_start.png
 .. |The customer list of RO Company in dark mode: dark teal background, light text| image:: https://raw.githubusercontent.com/dhongu/deltatech/20.0/deltatech_backend_theme/static/description/en/06_mod_intunecat.png
 
 Changelog
 =========
+
+20.0.1.0.1 (2027-01-02)
+-----------------------
+
+- The uninstall removes the stylesheets and the asset records of the
+  logo palettes.
+- The documentation describes the home screen of Odoo Enterprise.
 
 20.0.1.0.0 (2027-01-02)
 -----------------------

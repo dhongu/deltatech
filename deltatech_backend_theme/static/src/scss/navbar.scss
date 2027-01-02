@@ -9,12 +9,9 @@
     --NavBar-entry-backgroundColor--focus: #{$o-navbar-entry-bg--hover};
 }
 
-// Home menu of Enterprise: keep the colored top bar, which shows the company, and drop the purple
-// picture. A background picture chosen by the customer is left alone.
+// Home menu of Enterprise: keep the colored top bar, which shows the company. A background picture
+// chosen by the customer is left alone.
 .o_home_menu_background:not(.o_home_menu_background_custom):not(.o_in_studio) {
-    --homeMenu-bg-color: #{$o-webclient-background-color};
-    --homeMenu-bg-image: none;
-
     .o_main_navbar {
         background-color: $o-navbar-background;
     }

@@ -13,6 +13,7 @@ from odoo.tools import BinaryBytes, file_open
 
 from odoo.addons.base.models.assetsbundle import ScssStylesheetAsset
 
+from .. import uninstall_hook
 from ..color_scale import color_scale
 
 MODULE = "deltatech_backend_theme"
@@ -182,6 +183,16 @@ class TestBackendTheme(TransactionCase):
         self.assertEqual(self.env["ir.asset"].search_count(domain), 4)
         self.assertEqual(self.env["ir.attachment"].search_count(attachment_domain), 1)
         self.company.backend_palette = "mocha"
+        self.assertFalse(self.env["ir.asset"].search_count(domain))
+        self.assertFalse(self.env["ir.attachment"].search_count(attachment_domain))
+
+    def test_uninstall_removes_records(self):
+        """Uninstalling removes the logo palettes, of archived companies too."""
+        self.company.backend_palette = "logo"
+        self.company.active = False
+        uninstall_hook(self.env)
+        domain = [("bundle", "like", f"{MODULE}.company_")]
+        attachment_domain = [("url", "=like", f"/_custom/{MODULE}/%")]
         self.assertFalse(self.env["ir.asset"].search_count(domain))
         self.assertFalse(self.env["ir.attachment"].search_count(attachment_domain))
 
