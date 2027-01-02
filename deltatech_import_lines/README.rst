@@ -103,6 +103,13 @@ decimal number.
 Changelog
 =========
 
+20.0.1.0.1 (2027-01-02)
+-----------------------
+
+- Fix: Next and Preview in the import wizard no longer raise an access
+  error for users that are not the superuser; the file reader deletes
+  its temporary standard import record with elevated rights.
+
 19.0.1.0.0 (2026-10-26)
 -----------------------
 
