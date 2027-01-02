@@ -1,0 +1,18 @@
+// Enterprise sets these as CSS variables made for a white top bar; the palettes have a dark one.
+.o_main_navbar {
+    --NavBar-brand-color: #{$dbt-color-6};
+    --NavBar-menuToggle-color: #{$dbt-color-6};
+    --NavBar-entry-color--active: #fff;
+    --NavBar-entry-borderColor-active: #{$dbt-color-5};
+    --NavBar-entry-backgroundColor--active: #{$o-navbar-entry-bg--hover};
+    --NavBar-entry-backgroundColor--hover: #{$o-navbar-entry-bg--hover};
+    --NavBar-entry-backgroundColor--focus: #{$o-navbar-entry-bg--hover};
+}
+
+// Home menu of Enterprise: keep the colored top bar, which shows the company. A background picture
+// chosen by the customer is left alone.
+.o_home_menu_background:not(.o_home_menu_background_custom):not(.o_in_studio) {
+    .o_main_navbar {
+        background-color: $o-navbar-background;
+    }
+}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.deltatech_backend_theme</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="inside">
+                <setting
+                    id="backend_theme_setting"
+                    string="Backend Colors"
+                    help="Give each company its own colors, so that users see in which company they work"
+                    company_dependent="1"
+                >
+                    <div class="content-group">
+                        <field name="backend_palette" class="w-auto" />
+                        <div class="d-flex mt-2" invisible="backend_palette != 'midnight'">
+                            <span style="width: 2rem; height: 1.25rem; background-color: #111522;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #1e263b;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #303d59;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #536684;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #98a9c4;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #dce3ef;" />
+                        </div>
+                        <div class="d-flex mt-2" invisible="backend_palette != 'rosewood'">
+                            <span style="width: 2rem; height: 1.25rem; background-color: #1d1015;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #421b29;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #702b40;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #a64c61;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #d28b96;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #f1dde0;" />
+                        </div>
+                        <div class="d-flex mt-2" invisible="backend_palette != 'sage'">
+                            <span style="width: 2rem; height: 1.25rem; background-color: #17251f;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #344b3a;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #65745a;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #a6a078;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #d6c99a;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #f1ebdd;" />
+                        </div>
+                        <div class="d-flex mt-2" invisible="backend_palette != 'mocha'">
+                            <span style="width: 2rem; height: 1.25rem; background-color: #211b1a;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #382a28;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #60433d;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #916b60;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #c1a094;" />
+                            <span style="width: 2rem; height: 1.25rem; background-color: #e8d8ce;" />
+                        </div>
+                        <div invisible="backend_palette != 'logo'">
+                            <div class="d-flex align-items-center mt-2">
+                                <label for="backend_palette_color" class="me-2 o_light_label" />
+                                <field name="backend_palette_color" widget="color" />
+                            </div>
+                            <div class="text-muted mb-2">Leave it empty to take the main color of the logo when you save.</div>
+                            <button
+                                name="action_backend_palette_main_color"
+                                type="object"
+                                string="Use Main Logo Color"
+                                class="btn-link"
+                                icon="refresh"
+                            />
+                            <button
+                                name="action_backend_palette_second_color"
+                                type="object"
+                                string="Use Second Logo Color"
+                                class="btn-link"
+                                icon="refresh"
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

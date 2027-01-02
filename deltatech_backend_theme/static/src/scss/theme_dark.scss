@@ -1,0 +1,32 @@
+// Dark mode: from the six palette colors ($dbt-color-1 is the darkest) to the variables of Odoo.
+// Success, info, warning and danger keep the colors of Odoo.
+
+$dbt-dark-surface-mix: 40% !default;
+$dbt-dark-button: $dbt-color-4 !default;
+
+$o-brand-odoo: $dbt-color-1;
+$o-enterprise-color: $dbt-color-1;
+$o-brand-primary: $dbt-dark-button;
+$o-enterprise-action-color: $dbt-color-5;
+$o-action: $dbt-color-5;
+$o-main-link-color: $dbt-color-5;
+
+$o-gray-100: $dbt-color-1;
+$o-gray-200: mix($dbt-color-2, $dbt-color-1, $dbt-dark-surface-mix);
+$o-gray-300: mix($dbt-color-2, $dbt-color-3, 80%);
+$o-webclient-background-color: $dbt-color-1;
+
+// Same map as in web_enterprise; only "primary" changes (purple in Odoo).
+$o-theme-text-colors: (
+    "primary": $dbt-color-5,
+    "success": #30c06e,
+    "info": #71adea,
+    "warning": #d89d54,
+    "danger": #ff5757,
+);
+
+$o-navbar-background: $dbt-color-1;
+$o-navbar-entry-color: $dbt-color-6;
+$o-navbar-entry-color--hover: #fff;
+$o-navbar-entry-bg--hover: $dbt-color-2;
+$o-navbar-brand-color: $dbt-color-6;

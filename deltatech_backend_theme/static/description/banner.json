@@ -1,0 +1,13 @@
+{
+  "title": "Backend Theme",
+  "summary": "Each company in its own colors",
+  "features": [
+    "Four ready-made palettes",
+    "Or a palette from the company logo",
+    "Colors follow the active company",
+    "Dark mode on Odoo Enterprise"
+  ],
+  "max_features": 4,
+  "screenshot": {"file": "static/description/en/palettes.png"},
+  "theme": "neutru"
+}
